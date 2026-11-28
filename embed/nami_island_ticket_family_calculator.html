@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>남이섬 입장권 계산기 | 어라운드툴</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.aroundtool.com/nami_island_ticket_family_calculator.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css?v=98a3e440">
+<style>html body{background:#fff!important}.at-tool{margin:0;max-width:none;border:1px solid var(--at-line-2);border-radius:16px}
+.at-embed-credit{margin:.6rem 0 0;font-size:.8125rem;color:var(--at-sub);text-align:right}
+.at-embed-credit a{color:var(--at-ink);font-weight:700;text-decoration:none}.at-embed-credit a:hover{text-decoration:underline}</style>
+
+
+</head>
+<body style="padding:8px">
+<section class="at-tool" aria-label="남이섬 입장권 계산기">
+<p style="margin:0 0 1rem;font-weight:800;font-size:1.0625rem">남이섬 입장권 계산기</p>
+<label for="ni1">어른 (명, 일반)</label>
+<input id="ni1" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="ni2">중·고등학생 (명, 우대)</label>
+<input id="ni2" type="number" inputmode="numeric" value="0" placeholder="예: 0"/>
+<label for="ni3">36개월~초등학생 (명, 특별우대)</label>
+<input id="ni3" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="ni4">36개월 미만 (명, 요금표에 없어 0원으로 계산)</label>
+<input id="ni4" type="number" inputmode="numeric" value="1" placeholder="예: 1"/>
+<label for="ni5">입장권 요금 일반 · 우대 · 특별우대 (원, 왕복 배 포함)</label>
+<input id="ni5" type="number" inputmode="decimal" value="19000" placeholder="일반, 예: 19000"/>
+<input id="ni6" type="number" inputmode="decimal" value="16000" placeholder="우대(중·고등학생), 예: 16000"/>
+<input id="ni7" type="number" inputmode="decimal" value="13000" placeholder="특별우대(36개월~초등), 예: 13000"/>
+<label for="ni8">입장권 할인율 (%, 제휴·단체 등, 없으면 0)</label>
+<input id="ni8" type="number" inputmode="decimal" value="0" placeholder="예: 0"/>
+<label for="ni9">가평역까지 가는 방법</label>
+<select id="ni9"><option value="i" selected>ITX-청춘 (청량리↔가평)</option><option value="s">경춘선 전철</option><option value="c">자가용 (선착장 주차)</option></select>
+<label for="ni10">ITX-청춘 편도 요금 어른·청소년 · 어린이 (원)</label>
+<input id="ni10" type="number" inputmode="decimal" value="5700" placeholder="어른, 예매 화면 금액, 예: 5700"/>
+<input id="ni11" type="number" inputmode="decimal" value="2800" placeholder="어린이, 예매 화면 금액, 예: 2800"/>
+<label for="ni12">경춘선 전철 1인 편도 (원, 교통카드 금액)</label>
+<input id="ni12" type="number" inputmode="decimal" value="3000" placeholder="출발역에 따라 다름, 예: 3000"/>
+<label for="ni13">자가용 왕복 유류비·통행료 · 선착장 주차 (원)</label>
+<input id="ni13" type="number" inputmode="decimal" value="30000" placeholder="유류비·통행료, 예: 30000"/>
+<input id="ni14" type="number" inputmode="decimal" value="6000" placeholder="소형 주차, 예: 6000"/>
+<label for="ni15">스카이라인 짚와이어 탈 어른 (명, 입장·배 포함 요금이라 그만큼 일반 입장권에서 뺌)</label>
+<input id="ni15" type="number" inputmode="numeric" value="1" placeholder="예: 1"/>
+<label for="ni16">짚와이어 1인 요금 (원)</label>
+<input id="ni16" type="number" inputmode="decimal" value="55000" placeholder="패밀리코스, 예: 55000"/>
+<label for="ni17">식비·간식·기타 (일행 전체, 원)</label>
+<input id="ni17" type="number" inputmode="decimal" value="40000" placeholder="예: 40000"/>
+<button onclick="calc_nami_ticket()">남이섬 가족 요금 계산</button>
+<div class="result" id="result">
+<div class="result-row"><span class="result-label">가족 합계</span><span class="result-value" id="niT">-</span></div>
+<div class="result-row"><span class="result-label">남이섬 입장권 (배 포함)</span><span class="result-value" id="niE" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">교통 · 짚와이어 · 기타</span><span class="result-value" id="niB" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">유료 1인 평균</span><span class="result-value" id="niP" style="font-size:1.1rem;color:var(--text);">-</span></div>
+</div>
+<script>
+function ni_v(i){var x=parseFloat(document.getElementById(i).value);return isNaN(x)||x<0?0:x;}
+function ni_s(i,t){document.getElementById(i).textContent=t;}
+function ni_w(x){return Math.round(x).toLocaleString('ko-KR')+'원';}
+function calc_nami_ticket(){
+ var a=Math.floor(ni_v('ni1')),t=Math.floor(ni_v('ni2')),c=Math.floor(ni_v('ni3')),b=Math.floor(ni_v('ni4'));
+ if(a+t+c<1) return alert('인원을 입력해주세요.');
+ var z=Math.min(Math.floor(ni_v('ni15')),a);
+ var ent=((a-z)*ni_v('ni5')+t*ni_v('ni6')+c*ni_v('ni7'))*(1-Math.min(ni_v('ni8'),100)/100);
+ var zip=z*ni_v('ni16'),m=document.getElementById('ni9').value,tr,lab;
+ if(m==='i'){tr=((a+t)*ni_v('ni10')+c*ni_v('ni11'))*2;lab='ITX-청춘 왕복';}
+ else if(m==='s'){tr=(a+t+c)*ni_v('ni12')*2;lab='전철 왕복';}
+ else{tr=ni_v('ni13')+ni_v('ni14');lab='자가용·주차';}
+ var etc=ni_v('ni17'),tot=ent+zip+tr+etc,paid=a+t+c;
+ ni_s('niT',ni_w(tot)+' (유료 '+paid+'명'+(b?' + 36개월 미만 '+b+'명':'')+')');
+ ni_s('niE',ni_w(ent)+(z?' (짚와이어 '+z+'명 제외)':''));
+ ni_s('niB',lab+' '+ni_w(tr)+' · 짚와이어 '+ni_w(zip)+' · 기타 '+ni_w(etc));
+ ni_s('niP',ni_w(tot/paid));
+ document.getElementById('result').classList.add('show');
+}
+</script>
+</section>
+<p class="at-embed-credit">계산기 제공 <a href="https://www.aroundtool.com/nami_island_ticket_family_calculator.html?utm_source=embed&amp;utm_campaign=nami_island_ticket_family_calculator" target="_blank" rel="noopener">어라운드툴 남이섬 입장권 계산기</a></p>
+</body>
+</html>

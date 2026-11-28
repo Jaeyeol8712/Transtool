@@ -1,0 +1,55 @@
+<label for="nb1">인원 (명)</label>
+<input id="nb1" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="nb2">숙박 수 (박)</label>
+<input id="nb2" type="number" inputmode="numeric" value="1" placeholder="당일이면 0, 예: 1"/>
+<label for="nb3">서울에서 남해까지</label>
+<select id="nb3"><option value="b" selected>버스 (서울남부터미널↔남해공용터미널)</option><option value="c">자가용</option></select>
+<label for="nb4">버스 1인 편도 요금 (원)</label>
+<input id="nb4" type="number" inputmode="decimal" value="42000" placeholder="예매 화면 금액, 예: 42000"/>
+<label for="nb5">자가용 왕복 거리 (km)</label>
+<input id="nb5" type="number" inputmode="decimal" value="760" placeholder="예: 760"/>
+<label for="nb6">연비 (km/L)</label>
+<input id="nb6" type="number" inputmode="decimal" value="12" placeholder="예: 12"/>
+<label for="nb7">휘발유 가격 (원/L)</label>
+<input id="nb7" type="number" inputmode="decimal" value="1700" placeholder="주유소 가격, 예: 1700"/>
+<label for="nb8">고속도로 통행료 왕복 (원)</label>
+<input id="nb8" type="number" inputmode="decimal" value="40000" placeholder="길 찾기 앱 금액, 예: 40000"/>
+<label for="nb9">남해 금산 보리암 1인 입장료 · 1인 셔틀(마을버스) 왕복 (원)</label>
+<input id="nb9" type="number" inputmode="decimal" value="1000" placeholder="입장료, 예: 1000"/>
+<input id="nb10" type="number" inputmode="decimal" value="2500" placeholder="셔틀 왕복, 방문 전 확인, 예: 2500"/>
+<label for="nb11">보리암 주차 (원, 자가용일 때만 더함)</label>
+<input id="nb11" type="number" inputmode="decimal" value="5000" placeholder="소형, 예: 5000"/>
+<label for="nb12">남해 독일마을 파독전시관 1인 입장료 (원, 안 들르면 0)</label>
+<input id="nb12" type="number" inputmode="decimal" value="1000" placeholder="예: 1000"/>
+<label for="nb13">남해 안 이동 (군내버스·택시, 일행 전체, 원)</label>
+<input id="nb13" type="number" inputmode="decimal" value="30000" placeholder="자가용이면 0, 예: 30000"/>
+<label for="nb14">숙박 1박 요금 (방 전체, 원)</label>
+<input id="nb14" type="number" inputmode="decimal" value="100000" placeholder="당일이면 0, 예: 100000"/>
+<label for="nb15">1인 하루 식비 (원)</label>
+<input id="nb15" type="number" inputmode="decimal" value="40000" placeholder="멸치쌈밥 등, 예: 40000"/>
+<button onclick="calc_namhae_budget()">남해 경비 계산</button>
+<div class="result" id="result">
+<div class="result-row"><span class="result-label">총 경비</span><span class="result-value" id="nbT">-</span></div>
+<div class="result-row"><span class="result-label">1인당</span><span class="result-value" id="nbP" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">교통 · 보리암 · 독일마을</span><span class="result-value" id="nbE" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">숙박 · 식비 · 남해 안 이동</span><span class="result-value" id="nbB" style="font-size:1.1rem;color:var(--text);">-</span></div>
+</div>
+<script>
+function nb_v(i){var x=parseFloat(document.getElementById(i).value);return isNaN(x)||x<0?0:x;}
+function nb_s(i,t){document.getElementById(i).textContent=t;}
+function nb_w(x){return Math.round(x).toLocaleString('ko-KR')+'원';}
+function calc_namhae_budget(){
+ var p=Math.floor(nb_v('nb1'));if(p<1) return alert('인원을 입력해주세요.');
+ var n=Math.floor(nb_v('nb2')),car=document.getElementById('nb3').value==='c',tr,lab;
+ if(car){var eff=nb_v('nb6');tr=(eff>0?nb_v('nb5')/eff*nb_v('nb7'):0)+nb_v('nb8');lab='자가용 ';}
+ else{tr=nb_v('nb4')*2*p;lab='버스 ';}
+ var bori=(nb_v('nb9')+nb_v('nb10'))*p+(car?nb_v('nb11'):0),ger=nb_v('nb12')*p;
+ var room=nb_v('nb14')*n,food=nb_v('nb15')*p*(n+1),loc=nb_v('nb13');
+ var tot=tr+bori+ger+room+food+loc;
+ nb_s('nbT',nb_w(tot)+' ('+(n?n+'박 '+(n+1)+'일':'당일')+')');
+ nb_s('nbP',nb_w(tot/p));
+ nb_s('nbE',lab+nb_w(tr)+' · 보리암 '+nb_w(bori)+' · 독일마을 '+nb_w(ger));
+ nb_s('nbB','숙박 '+nb_w(room)+' · 식비 '+nb_w(food)+' · 이동 '+nb_w(loc));
+ document.getElementById('result').classList.add('show');
+}
+</script>

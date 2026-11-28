@@ -1,0 +1,62 @@
+<label for="hd1">환율 (1홍콩달러당 원)</label>
+<input id="hd1" type="number" inputmode="decimal" value="171.33" placeholder="예: 171.33"/>
+<label for="hd2">인원 (명, 어른)</label>
+<input id="hd2" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="hd3">숙박 수 (박)</label>
+<input id="hd3" type="number" inputmode="numeric" value="3" placeholder="예: 3"/>
+<label for="hd4">옥토퍼스 카드 보증금 · 처음 충전액 (홍콩달러, 1장)</label>
+<input id="hd4" type="number" inputmode="decimal" value="50" placeholder="보증금, 예: 50"/>
+<input id="hd5" type="number" inputmode="decimal" value="150" placeholder="처음 충전액, 예: 150"/>
+<label for="hd6">옥토퍼스 반납</label>
+<select id="hd6"><option value="y" selected>출국 전 반납 (보증금·남은 금액 돌려받음)</option><option value="n">기념으로 가져옴</option></select>
+<label for="hd7">1인 하루 교통비 (홍콩달러, MTR·버스 등)</label>
+<input id="hd7" type="number" inputmode="decimal" value="60" placeholder="예: 60"/>
+<label for="hd8">피크트램</label>
+<select id="hd8"><option value="r" selected>왕복</option><option value="s">편도</option><option value="x">안 탐</option></select>
+<label for="hd9">피크트램 어른 왕복 · 편도 (홍콩달러)</label>
+<input id="hd9" type="number" inputmode="decimal" value="116" placeholder="왕복, 예: 116"/>
+<input id="hd10" type="number" inputmode="decimal" value="82" placeholder="편도, 예: 82"/>
+<label for="hd11">스타페리 1회 요금 (홍콩달러, 센트럴↔침사추이)</label>
+<input id="hd11" type="number" inputmode="decimal" value="5" placeholder="평일 위층 5, 주말 위층 6.5"/>
+<label for="hd12">스타페리 1인 탑승 횟수 (회)</label>
+<input id="hd12" type="number" inputmode="numeric" value="2" placeholder="왕복이면 2"/>
+<label for="hd13">숙박 1박 요금 (방 전체, 홍콩달러)</label>
+<input id="hd13" type="number" inputmode="decimal" value="900" placeholder="예약 화면 금액, 예: 900"/>
+<label for="hd14">1인 하루 식비 (홍콩달러)</label>
+<input id="hd14" type="number" inputmode="decimal" value="300" placeholder="예: 300"/>
+<label for="hd15">쇼핑·입장료·기타 (일행 전체, 홍콩달러)</label>
+<input id="hd15" type="number" inputmode="decimal" value="500" placeholder="예: 500"/>
+<label for="hd16">카드 해외결제 수수료율 (%)</label>
+<input id="hd16" type="number" inputmode="decimal" value="1.5" placeholder="환전 현금이면 0, 예: 1.5"/>
+<button onclick="calc_hkd_budget()">원화로 계산</button>
+<div class="result" id="result">
+<div class="result-row"><span class="result-label">원화 총액 (수수료 포함)</span><span class="result-value" id="hdT">-</span></div>
+<div class="result-row"><span class="result-label">홍콩달러 합계</span><span class="result-value" id="hdH" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">1인당</span><span class="result-value" id="hdP" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">교통 · 피크트램 · 스타페리</span><span class="result-value" id="hdE" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">숙박 · 식비 · 기타</span><span class="result-value" id="hdB" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">옥토퍼스 처음 낼 돈 · 추가 충전</span><span class="result-value" id="hdO" style="font-size:1.1rem;color:var(--text);">-</span></div>
+</div>
+<script>
+function hd_v(i){var x=parseFloat(document.getElementById(i).value);return isNaN(x)||x<0?0:x;}
+function hd_s(i,t){document.getElementById(i).textContent=t;}
+function hd_w(x){return Math.round(x).toLocaleString('ko-KR')+'원';}
+function hd_h(x){return 'HK$'+(Math.round(x*10)/10).toLocaleString('ko-KR');}
+function calc_hkd_budget(){
+ var r=hd_v('hd1'),p=Math.floor(hd_v('hd2')),n=Math.floor(hd_v('hd3')),d=n+1;
+ if(r<=0||p<1) return alert('환율과 인원을 입력해주세요.');
+ var dep=hd_v('hd4'),init=hd_v('hd5'),use1=hd_v('hd7')*d,keep=document.getElementById('hd6').value==='n';
+ var tr=use1*p+(keep?(dep+Math.max(0,init-use1))*p:0),top=Math.max(0,use1-init)*p;
+ var k=document.getElementById('hd8').value,peak=(k==='r'?hd_v('hd9'):(k==='s'?hd_v('hd10'):0))*p;
+ var ferry=hd_v('hd11')*Math.floor(hd_v('hd12'))*p;
+ var room=hd_v('hd13')*n,food=hd_v('hd14')*p*d,etc=hd_v('hd15');
+ var hk=tr+peak+ferry+room+food+etc,krw=hk*r,tot=krw*(1+hd_v('hd16')/100);
+ hd_s('hdT',hd_w(tot)+' ('+(n?n+'박 '+d+'일':'당일')+', 수수료 '+hd_w(tot-krw)+')');
+ hd_s('hdH',hd_h(hk)+' = '+hd_w(krw));
+ hd_s('hdP',hd_w(tot/p));
+ hd_s('hdE',hd_h(tr)+(keep?' (보증금 포함)':'')+' · '+hd_h(peak)+' · '+hd_h(ferry));
+ hd_s('hdB',hd_h(room)+' · '+hd_h(food)+' · '+hd_h(etc));
+ hd_s('hdO',hd_h((dep+init)*p)+' · '+hd_h(top));
+ document.getElementById('result').classList.add('show');
+}
+</script>

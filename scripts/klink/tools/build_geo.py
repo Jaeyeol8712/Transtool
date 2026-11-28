@@ -52,6 +52,8 @@ def region_of_code(code, name):
     if code == '31370': return 'gapyeong'  # 2026-11-27
     if code == '37040': return 'andong'  # 2026-11-28
     if code == '38350': return 'namhae'  # 2026-11-28
+    if code.startswith('25'): return 'daejeon'  # 2026-11-29 (대전 5개 구)
+    if code == '32020': return 'wonju'  # 2026-11-29
     if code.startswith('23') and code not in ('23310', '23320'): return 'incheon'  # 2026-11-27 (강화·옹진 제외)
     if code.startswith('22') and code != '22310': return 'daegu'  # 달성군 제외
     return None
@@ -76,7 +78,7 @@ GU_T = {
  '해운대구':['海云台区','Haeundae-gu','海雲台区'],'사하구':['沙下区','Saha-gu','沙下区'],'금정구':['金井区','Geumjeong-gu','金井区'],'연제구':['莲堤区','Yeonje-gu','蓮堤区'],
  '수영구':['水营区','Suyeong-gu','水営区'],'사상구':['沙上区','Sasang-gu','沙上区'],'기장군':['机张郡','Gijang-gun','機張郡'],'제주시':['济州市','Jeju-si','済州市'],
  '서귀포시':['西归浦市','Seogwipo-si','西帰浦市'],'경주시':['庆州市','Gyeongju-si','慶州市'],'강릉시':['江陵市','Gangneung-si','江陵市'],'여수시':['丽水市','Yeosu-si','麗水市'],
- '안동시':['安东市', 'Andong-si', '安東市'],'남해군':['南海郡', 'Namhae-gun', '南海郡'],
+ '안동시':['安东市', 'Andong-si', '安東市'],'원주시':['原州市', 'Wonju-si', '原州市'],'유성구':['儒城区', 'Yuseong-gu', '儒城区'],'대덕구':['大德区', 'Daedeok-gu', '大徳区'],'남해군':['南海郡', 'Namhae-gun', '南海郡'],
  '완산구':['完山区','Wansan-gu','完山区'],'군산시':['群山市','Gunsan-si','群山市'],'목포시':['木浦市','Mokpo-si','木浦市'],'단양군':['丹阳郡','Danyang-gun','丹陽郡'],'포항시남구':['浦项市南区','Nam-gu, Pohang','浦項市南区'],'포항시북구':['浦项市北区','Buk-gu, Pohang','浦項市北区'],'속초시':['束草市','Sokcho-si','束草市'],'춘천시':['春川市','Chuncheon-si','春川市'],'통영시':['统营市','Tongyeong-si','統営市'],'울주군':['蔚州郡','Ulju-gun','蔚州郡'],'담양군':['潭阳郡','Damyang-gun','潭陽郡'],'가평군':['加平郡','Gapyeong-gun','加平郡'],'연수구':['延寿区','Yeonsu-gu','延寿区'],'남동구':['南洞区','Namdong-gu','南洞区'],'남구':['南区','Nam-gu','南区'],'부평구':['富平区','Bupyeong-gu','富平区'],'계양구':['桂阳区','Gyeyang-gu','桂陽区'],'수성구':['寿城区','Suseong-gu','寿城区'],'달서구':['达西区','Dalseo-gu','達西区'],'덕진구':['德津区','Deokjin-gu','徳津区'],
 }
 ZONES = {
@@ -159,6 +161,18 @@ ZONES = {
            ('nh_sangju', ['nh_boriam', 'nh_sangju', 'nh_seolli'], ['상주·미조 (보리암·은모래비치·스카이워크)', '尚州·弥助（菩提庵·银沙海滩·天空步道）', 'Sangju & Mijo (Boriam, Beach & Skywalk)', '尚州・弥助（菩提庵・銀砂ビーチ・スカイウォーク）']),
            ('nh_nammyeon', ['nh_darangi'], ['남면 (다랭이마을)', '南面（梯田村）', 'Nam-myeon (Darangi Village)', '南面（ダレンイ村）']),
            ('nh_eup', ['nh_market'], ['남해읍 (전통시장)', '南海邑（传统市场）', 'Namhae-eup (Traditional Market)', '南海邑（伝統市場）']),
+],
+ 'daejeon': [
+           ('dj_expo', ['dj_hanbat', 'dj_hanbit', 'dj_science'], ['엑스포·둔산 (한밭수목원·한빛탑·국립중앙과학관)', '世博·屯山（树木园·韩光塔·中央科学馆）', 'Expo & Dunsan (Arboretum, Hanbit Tower, Science Museum)', 'エキスポ・屯山（樹木園・ハンビッ塔・中央科学館）']),
+           ('dj_old', ['dj_jungang'], ['원도심 (대전역·중앙시장)', '旧城区（大田站·中央市场）', 'Old downtown (Daejeon Station & Jungang Market)', '旧市街（大田駅・中央市場）']),
+           ('dj_east', ['dj_gyejok', 'dj_daecheong'], ['동쪽 대덕구 (계족산 황톳길·대청댐)', '东部大德区（鸡足山黄土路·大清坝）', 'East Daedeok (Gyejoksan Trail & Daecheong Dam)', '東部大徳区（鶏足山黄土の道・大清ダム）']),
+           ('dj_west', ['dj_jangtae', 'dj_footbath'], ['서쪽 (장태산·유성온천)', '西部（长泰山·儒城温泉）', 'West (Jangtaesan & Yuseong Hot Spring)', '西部（長泰山・儒城温泉）']),
+],
+ 'wonju': [
+           ('wj_west', ['wj_sogeumsan', 'wj_museumsan', 'wj_bangye'], ['지정·문막 (소금산·뮤지엄 산·반계리)', '地正·文幕（小金山·山博物馆·盘溪里）', 'Jijeong & Munmak (Sogeumsan, Museum SAN, Bangye-ri)', '地正・文幕（小金山・ミュージアムSAN・盤渓里）']),
+           ('wj_downtown', ['wj_gamyeong', 'wj_market'], ['원도심 (강원감영·중앙시장)', '老城区（江原监营·中央市场）', 'Downtown (Gamyeong & Jungang Market)', '旧市街（江原監営・中央市場）']),
+           ('wj_musil', ['wj_hanji'], ['무실동 (한지테마파크)', '武实洞（韩纸主题公园）', 'Musil-dong (Hanji Theme Park)', '武実洞（韓紙テーマパーク）']),
+           ('wj_chiak', ['wj_guryongsa'], ['치악산 (구룡사)', '雉岳山（龟龙寺）', 'Chiaksan (Guryongsa)', '雉岳山（亀龍寺）']),
 ]
 }
 HAN = [(37.598,126.808),(37.582,126.826),(37.570,126.860),(37.553,126.893),(37.5435,126.905),(37.536,126.925),(37.534,126.940),(37.527,126.950),

@@ -729,4 +729,36 @@ P yk_yamashita nature 35.4458 139.6503 1 o=A | 야마시타 공원|山下公园|
 P yk_chinatown food 35.4429 139.6460 1.5 lunch o=F | 요코하마 차이나타운|横滨中华街|Yokohama Chinatown|横浜中華街 | 600곳 넘는 가게가 모인 중화 거리 | Over 600 shops in one of the largest Chinatowns
 Z yk_z3 | 혼모쿠 | Honmoku
 P yk_sankeien nature 35.4174 139.6629 2 am o=D | 산케이엔|三溪园|Sankeien Garden|三溪園 | 옛 건축 17동을 옮겨 놓은 일본 정원 | Japanese garden with 17 relocated historic buildings
+
+C miyakojima jp 24.8050 125.2810 0 150 | 미야코지마|宫古岛|Miyakojima|宮古島 | 이라부 대교와 요나하 마에하마 비치, 다리로 섬을 잇는 바다 드라이브 | Bridge-hopping sea drives past Irabu Bridge and Yonaha Maehama Beach
+A MMY 24.7828 125.2950 15 | 미야코 공항|宫古机场|Miyako (MMY)|宮古空港
+A SHI 24.8267 125.1447 25 | 시모지시마 공항|下地岛机场|Shimojishima (SHI)|下地島空港
+S mk_stay_hirara 24.8040 125.2800 | 히라라 시내|平良市区|Hirara Downtown|平良市街地 | 미야코 공항에서 가깝고 식당이 모인 섬 중심가 | Island center with restaurants, close to Miyako Airport
+S mk_stay_south 24.7280 125.3560 | 남부 리조트 해안|南部度假海岸|South Coast Resorts|南部リゾート | 시기라 비치 쪽 리조트가 모인 남쪽 해안 | Resort strip on the south coast near Shigira Beach
+Z mk_z1 | 이라부·시모지시마 | Irabu & Shimoji
+P mk_irabu nature 24.8150 125.2430 0.75 o=A | 이라부 대교|伊良部大桥|Irabu Bridge|伊良部大橋 | 길이 3,540m, 통행료 없는 다리 중 일본에서 가장 긴 다리 | 3,540 m, Japan's longest toll-free bridge
+P mk_17end nature 24.8440 125.1480 1 eve o=A | 시모지시마 17END|下地岛17END|Shimoji 17END|下地島17END | 활주로 북쪽 끝 해변, 수영 금지 | Beach at the runway's north end, no swimming
+P mk_tooriike nature 24.8125 125.1380 0.75 o=A | 도오리이케|通池|Tooriike Ponds|通り池 | 바다와 동굴로 이어진 두 연못, 현 천연기념물 | Twin ponds linked to the sea by caves, prefectural natural monument
+Z mk_z2 | 남부·동부 | South & East
+P mk_maehama nature 24.7330 125.2620 1.5 o=A | 요나하 마에하마 비치|与那霸前滨海滩|Yonaha Maehama Beach|与那覇前浜ビーチ | 약 7km 이어지는 흰 모래 해변 | White sand beach stretching about 7 km
+P mk_kurima nature 24.7290 125.2520 0.75 o=A | 구리마 대교|来间大桥|Kurima Bridge|来間大橋 | 마에하마 남쪽에서 구리마섬으로 가는 1,690m 다리 | 1,690 m bridge to Kurima Island south of Maehama
+P mk_hennazaki nature 24.7190 125.4710 1.25 o=D | 히가시헨나자키|东平安名崎|Cape Higashi-Hennazaki|東平安名崎 | 약 2km 뻗은 동쪽 끝 곶과 24.5m 흰 등대 | Eastern cape about 2 km long with a 24.5 m white lighthouse
+Z mk_z3 | 북부·시내 근교 | North & near Hirara
+P mk_sunayama nature 24.8290 125.2830 1 o=A | 스나야마 비치|砂山海滩|Sunayama Beach|砂山ビーチ | 모래 언덕 너머 작은 만, 아치 바위 | Small cove past a sand dune with an arch rock
+P mk_ikema nature 24.9190 125.2630 0.75 o=A | 이케마 대교|池间大桥|Ikema Bridge|池間大橋 | 섬 북쪽 끝에서 이케마섬으로 가는 1,425m 다리 | 1,425 m bridge from the north tip to Ikema Island
+
+C zhangjiajie cn 29.1170 110.4790 0 200 | 장가계|张家界|Zhangjiajie|張家界 | 천문산과 무릉원 사암 봉우리 숲, 케이블카·엘리베이터로 오르는 산 | Tianmen Mountain and the sandstone pillars of Wulingyuan, reached by cable car and lift
+A DYG 29.1028 110.4433 20 | 장가계 허화 공항|张家界荷花国际机场|Zhangjiajie Hehua (DYG)|張家界荷花空港
+S zj_stay_city 29.1250 110.4700 | 장가계 시내·장가계 서역 주변|张家界市区·张家界西站周边|Zhangjiajie City & West Stn|張家界市街・張家界西駅周辺 | 공항·고속철역이 가깝고 천문산 산문까지 셔틀로 가는 곳 | Near the airport and high-speed rail, shuttle to the Tianmen gate
+S zj_stay_wly 29.3460 110.5470 | 무릉원 지구|武陵源区|Wulingyuan District|武陵源地区 | 무릉원 입구 마을, 4일 유효 입장권으로 경구를 며칠 드나들기 좋은 곳 | Gateway town for multi-day entry to the Wulingyuan core area
+Z zj_z1 | 장가계 시내·천문산 | Zhangjiajie City & Tianmen
+P zj_tianmen nature 29.0525 110.4825 5 am o=D | 장가계 천문산|张家界天门山|Tianmen Mountain|天門山 | 천문동 구멍과 절벽 잔도가 있는 시내 남쪽 산, 지금은 C선 케이블카로 올라요 | Mountain with the Heaven's Gate arch and cliff walkways, now reached via Line C
+Z zj_z2 | 무릉원 핵심 경구 | Wulingyuan Core Area
+P zj_jinbian nature 29.3300 110.4450 3 am o=D | 장가계 금편계곡|金鞭溪|Golden Whip Stream|金鞭渓 | 사암 봉우리 사이 7.5km 계곡 산책길 | 7.5 km stream trail between sandstone pillars
+P zj_yuanjiajie nature 29.3480 110.4400 4 am o=D | 원가계·백룡 엘리베이터|袁家界·百龙天梯|Yuanjiajie & Bailong Elevator|袁家界・百龍エレベーター | 326m 절벽 엘리베이터로 오르는 봉우리 숲 전망 구역 | Pillar-forest viewpoints reached by a 326 m cliff lift
+P zj_huangshizhai nature 29.3200 110.4500 3 o=D | 장가계 황석채|黄石寨|Huangshi Village|黄石寨 | 케이블카로 오르는 국가삼림공원 안 높은 전망대 | Cable-car summit lookout inside the forest park
+P zj_tianzi nature 29.3950 110.4500 3 o=D | 장가계 천자산|天子山|Tianzi Mountain|天子山 | 서해 봉우리 숲과 하룡 공원이 있는 북쪽 고원 | Northern plateau with the West Sea pillars and He Long Park
+P zj_shili nature 29.3700 110.4930 1.5 o=D | 장가계 십리화랑|十里画廊|Ten-Mile Gallery|十里画廊 | 소형 관광열차로 보는 봉우리 협곡 | Canyon of rock pillars seen from a small sightseeing train
+Z zj_z3 | 장가계 대협곡 | Zhangjiajie Grand Canyon
+P zj_canyon nature 29.3990 110.6970 3 am o=D | 장가계 대협곡 유리다리|张家界大峡谷玻璃桥|Grand Canyon Glass Bridge|張家界大峡谷ガラス橋 | 협곡 위 약 300m 높이에 걸린 길이 430m 유리다리 | 430 m glass bridge about 300 m above the canyon floor
 """

@@ -202,6 +202,21 @@ nh_garden 34.7948 128.0392 9 18 day - 1.5
 nh_market 34.8379 127.8926 8 19 am any 1
 nh_jukbang 34.8255 128.03 9 18 day - 0.5
 nh_seolli 34.7195 128.03 9 18 day - 0.7
+dj_hanbat 36.367 127.388 7 19 am - 1.5
+dj_hanbit 36.3762 127.387 9.5 17.7 day - 1
+dj_science 36.376 127.376 9.5 17.5 day - 2
+dj_jangtae 36.218 127.341 9 17 am - 2
+dj_daecheong 36.477 127.481 0 24 day - 1
+dj_gyejok 36.388 127.459 0 24 am - 2
+dj_footbath 36.3545 127.344 7 22 eve - 0.5
+dj_jungang 36.33 127.43 9 19 day any 1
+wj_museumsan 37.4155 127.825 10 18 day - 2
+wj_sogeumsan 37.395 127.8145 9 17 am - 2.5
+wj_guryongsa 37.406 128.0505 0 24 am - 1
+wj_gamyeong 37.348 127.95 9 22 eve - 0.7
+wj_market 37.3488 127.9527 9 20 eve any 1
+wj_bangye 37.317 127.825 0 24 day - 0.5
+wj_hanji 37.3325 127.928 9 18 day - 1
 """
 
 # Changes to existing places (Korean text, category, flags)
@@ -514,6 +529,37 @@ NEW = [
      ['지족해협 죽방렴', '멸치 잡는 V자 전통 어구'], ['知足海峡竹防帘', '捕鳀鱼的V形传统渔具'], ['Jijok Strait Jukbangnyeom Weirs', 'Traditional V-shaped anchovy weirs'], ['知足海峡竹防簾', 'カタクチイワシを獲るV字の伝統漁具']),
     ('nh_seolli', 'fun', 'namhae', 2000, {'closed': [2]}, '경남 남해군 미조면 미송로303번길 176',
      ['남해 설리 스카이워크', '바다 위 43m 전망 다리·그네'], ['南海雪里天空步道', '伸出43米的海上观景桥与秋千'], ['Namhae Seolli Skywalk', '43 m cantilever sea deck with a swing'], ['南海ソルリスカイウォーク', '海へ43m突き出た展望橋とブランコ']),
+    # 2026-11-29 매일 콘텐츠: K링크 새 지역 대전·원주
+    ('dj_hanbat', 'nature', 'daejeon', 0, {}, '대전 서구 둔산대로 169',
+     ['대전 한밭수목원', '둔산 도심 속 무료 수목원'], ['大田韩巴树木园', '市中心的免费树木园'], ['Daejeon Hanbat Arboretum', 'Free arboretum in downtown Dunsan'], ['大田ハンバッ樹木園', '屯山都心の無料樹木園']),
+    ('dj_hanbit', 'fun', 'daejeon', 0, {'closed': [1]}, '대전 유성구 대덕대로 480',
+     ['대전 엑스포 한빛탑', '1993 엑스포 기념 93m 전망대'], ['大田世博韩光塔', '1993世博会纪念观景塔'], ['Daejeon Expo Hanbit Tower', "93 m observation tower from Expo '93"], ['大田エキスポ・ハンビッ塔', '1993年万博記念の展望塔']),
+    ('dj_science', 'fun', 'daejeon', 0, {'closed': [1]}, '대전 유성구 대덕대로 481',
+     ['국립중앙과학관', '체험 전시 많은 국립 과학관'], ['国立中央科学馆', '可体验的国立科学馆'], ['National Science Museum', 'National museum with hands-on exhibits'], ['国立中央科学館', '体験展示が多い国立科学館']),
+    ('dj_jangtae', 'nature', 'daejeon', 0, {}, '대전 서구 장안로 461',
+     ['대전 장태산자연휴양림', '메타세쿼이아 숲·출렁다리'], ['大田長泰山自然休养林', '水杉林与吊桥'], ['Daejeon Jangtaesan Forest', 'Metasequoia forest and suspension bridge'], ['大田長泰山自然休養林', 'メタセコイアの森と吊り橋']),
+    ('dj_daecheong', 'nature', 'daejeon', 0, {}, '대전 대덕구 대청로 618-136',
+     ['대전 대청댐', '대청호를 품은 1980년 댐'], ['大田大清坝', '1980年建成的大清湖大坝'], ['Daejeon Daecheong Dam', '1980 dam holding Daecheongho Lake'], ['大田大清ダム', '大清湖をたたえる1980年のダム']),
+    ('dj_gyejok', 'nature', 'daejeon', 0, {}, '대전 대덕구 장동 산 85 일대',
+     ['대전 계족산 황톳길', '맨발로 걷는 황토 숲길'], ['大田鸡足山黄土路', '赤脚走的黄土林道'], ['Daejeon Gyejoksan Red Clay Trail', 'Barefoot red-clay forest trail'], ['大田鶏足山黄土の道', '裸足で歩く黄土の森道']),
+    ('dj_footbath', 'fun', 'daejeon', 0, {}, '대전 유성구 봉명동 (유성온천지구)',
+     ['유성온천 족욕체험장', '40도 온천수 무료 족욕장'], ['儒城温泉足浴体验场', '免费露天温泉足浴'], ['Yuseong Hot Spring Foot Spa', 'Free outdoor foot bath with 40°C spring water'], ['儒城温泉足湯体験場', '40度の温泉水の無料足湯']),
+    ('dj_jungang', 'shop', 'daejeon', 0, {}, '대전 동구 대전로 783',
+     ['대전 중앙시장', '대전역 앞 큰 전통시장'], ['大田中央市场', '大田站前的大型传统市场'], ['Daejeon Jungang Market', 'Big traditional market by Daejeon Station'], ['大田中央市場', '大田駅前の大きな在来市場']),
+    ('wj_museumsan', 'fun', 'wonju', 23000, {'closed': [1]}, '강원특별자치도 원주시 지정면 오크밸리2길 260',
+     ['원주 뮤지엄 산', '안도 타다오 설계 산속 미술관'], ['原州山博物馆', '安藤忠雄设计的山中美术馆'], ['Wonju Museum SAN', 'Hilltop museum designed by Tadao Ando'], ['原州ミュージアムSAN', '安藤忠雄設計の山の美術館']),
+    ('wj_sogeumsan', 'nature', 'wonju', 10000, {'closed': [1]}, '강원특별자치도 원주시 지정면 지정로 317',
+     ['원주 소금산 그랜드밸리', '출렁다리·울렁다리·케이블카'], ['原州小金山大峡谷', '吊桥、悬崖栈道与缆车'], ['Wonju Sogeumsan Grand Valley', 'Suspension bridges, cliff walk and cable car'], ['原州小金山グランドバレー', '吊り橋・崖の桟道・ケーブルカー']),
+    ('wj_guryongsa', 'palace', 'wonju', 0, {}, '강원특별자치도 원주시 소초면 구룡사로 500',
+     ['치악산 구룡사', '치악산 자락 천년 고찰'], ['雉岳山龟龙寺', '雉岳山脚下的千年古刹'], ['Chiaksan Guryongsa Temple', 'Ancient temple at the foot of Chiaksan'], ['雉岳山亀龍寺', '雉岳山の麓の古刹']),
+    ('wj_gamyeong', 'palace', 'wonju', 0, {}, '강원특별자치도 원주시 원일로 85',
+     ['원주 강원감영', '500년 강원도 관찰사 관청'], ['原州江原监营', '朝鲜时代江原道观察使官衙'], ['Wonju Gangwon Gamyeong', "Joseon provincial governor's office"], ['原州江原監営', '朝鮮時代の江原道観察使の官庁']),
+    ('wj_market', 'food', 'wonju', 0, {}, '강원특별자치도 원주시 중앙시장길 6',
+     ['원주 중앙시장', '2층 미로예술시장 품은 원도심 시장'], ['原州中央市场', '二楼有迷路艺术市场的老城市场'], ['Wonju Jungang Market', 'Downtown market with the Maze Art Market upstairs'], ['原州中央市場', '2階に迷路芸術市場がある旧市街の市場']),
+    ('wj_bangye', 'nature', 'wonju', 0, {}, '강원특별자치도 원주시 문막읍 반계리 일대',
+     ['원주 반계리 은행나무', '800년 넘은 문막 은행나무'], ['原州盘溪里银杏树', '树龄800年以上的银杏'], ['Wonju Bangye-ri Ginkgo Tree', 'Ginkgo tree over 800 years old'], ['原州盤渓里イチョウ', '樹齢800年超のイチョウ']),
+    ('wj_hanji', 'fun', 'wonju', 0, {'closed': [1]}, '강원특별자치도 원주시 한지공원길 151',
+     ['원주 한지테마파크', '한지 역사 전시·한지뜨기 체험'], ['原州韩纸主题公园', '韩纸历史展示与造纸体验'], ['Wonju Hanji Theme Park', 'Korean paper exhibits and papermaking'], ['原州韓紙テーマパーク', '韓紙の展示と紙すき体験']),
 ]
 
 # 장소 이름 별칭 (2026-11-13 컨펌 i261113-02) — 사이트 빌드(scripts/build.py link_keys)가 글↔장소 연결에 함께 쓴다.

@@ -862,3 +862,5 @@ from daily_1127 import GUIDES_1127  # noqa: E402  (2026-11-27 매일 콘텐츠: 
 GUIDES += GUIDES_1127
 from daily_1128 import GUIDES_1128  # noqa: E402  (2026-11-28 매일 콘텐츠: 요코하마 가는 법·삿포로 날씨)
 GUIDES += GUIDES_1128
+from daily_1129 import GUIDES_1129  # noqa: E402  (2026-11-29 매일 콘텐츠: 장가계 날씨·하노이 공항에서 시내)
+GUIDES += GUIDES_1129

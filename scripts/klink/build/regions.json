@@ -147,6 +147,20 @@
 "ov": false
 },
 {
+"id": "daejeon",
+"name": "대전",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "wonju",
+"name": "원주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
 "id": "tokyo",
 "name": "도쿄",
 "cc": "jp",
@@ -294,6 +308,13 @@
 "ov": true
 },
 {
+"id": "miyakojima",
+"name": "미야코지마",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
 "id": "taipei",
 "name": "타이베이",
 "cc": "tw",
@@ -338,6 +359,13 @@
 {
 "id": "qingdao",
 "name": "칭다오",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "zhangjiajie",
+"name": "장가계",
 "cc": "cn",
 "country": "중국",
 "ov": true

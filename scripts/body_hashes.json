@@ -20,8 +20,8 @@
 "h": "e0a8f18560820f9c"
 },
 "airport_transport_compare_calculator.html": {
-"d": "2026-11-26",
-"h": "105dabab874e7549"
+"d": "2026-11-29",
+"h": "bc2bd4a0ee2d041d"
 },
 "alcohol_calorie_calculator.html": {
 "d": "2026-11-03",
@@ -240,8 +240,8 @@
 "h": "cef1c5123f7029f1"
 },
 "etc.html": {
-"d": "2026-11-28",
-"h": "c522e4a1433f50d8"
+"d": "2026-11-29",
+"h": "074c226858293278"
 },
 "ev_charging_cost_calculator.html": {
 "d": null,
@@ -264,8 +264,8 @@
 "h": "3a322e3a1240bff4"
 },
 "exchange_rate_calculator.html": {
-"d": "2026-11-28",
-"h": "b4eb5ae1c9dc5f36"
+"d": "2026-11-29",
+"h": "a582c03a30c425d6"
 },
 "exercise_met_calorie_calculator.html": {
 "d": null,
@@ -280,8 +280,8 @@
 "h": "3ced11921d056bfb"
 },
 "food.html": {
-"d": "2026-11-28",
-"h": "a39283f8dd9fcad5"
+"d": "2026-11-29",
+"h": "b4eb2d6c5f7ff007"
 },
 "four_insurance_calculator.html": {
 "d": "2026-11-05",
@@ -364,24 +364,24 @@
 "h": "2d7165369b22e1e1"
 },
 "guide-annual-leave-rules.html": {
-"d": "2026-11-28",
-"h": "24f566098c569ddc"
+"d": "2026-11-29",
+"h": "28bbf989b6b0bf66"
 },
 "guide-baggage-delay-compensation.html": {
-"d": "2026-11-28",
-"h": "ff02bc577465b172"
+"d": "2026-11-29",
+"h": "51538c55b49486e5"
 },
 "guide-black-friday-direct-purchase-refund.html": {
-"d": "2026-11-28",
-"h": "380f33d945126b2e"
+"d": "2026-11-29",
+"h": "4557f45e3eae6107"
 },
 "guide-black-ice-safe-driving.html": {
 "d": "2026-11-18",
 "h": "225c9dafa4fe242d"
 },
 "guide-bmi-normal-range.html": {
-"d": "2026-11-28",
-"h": "4b0b208d7dd2f353"
+"d": "2026-11-29",
+"h": "92d1193457d5e23e"
 },
 "guide-boiler-away-mode-vs-off.html": {
 "d": "2026-11-11",
@@ -392,8 +392,8 @@
 "h": "3fbd89753e44b356"
 },
 "guide-boracay-how-to-get-there.html": {
-"d": "2026-11-28",
-"h": "1c728d88a7b74470"
+"d": "2026-11-29",
+"h": "c1ac027afca63b86"
 },
 "guide-brokerage-fee-rates.html": {
 "d": "2026-11-19",
@@ -432,28 +432,28 @@
 "h": "e0ca919ea4fa1305"
 },
 "guide-card-point-expiry-check.html": {
-"d": "2026-11-28",
-"h": "0afdfab43cae1032"
+"d": "2026-11-29",
+"h": "edba6336fa302e8a"
 },
 "guide-carry-on-liquids-rules.html": {
 "d": "2026-11-28",
 "h": "aadd1bf96407e81f"
 },
 "guide-china-visa-free-30-days.html": {
-"d": "2026-11-19",
-"h": "7302d71242660e03"
+"d": "2026-11-29",
+"h": "427e1132a71e9e2c"
 },
 "guide-cold-illness-prevention.html": {
-"d": "2026-11-28",
-"h": "713191631ee0ba66"
+"d": "2026-11-29",
+"h": "359bfae3d8afea03"
 },
 "guide-cold-wave-action-guide.html": {
 "d": "2026-11-11",
 "h": "b1b5ef80d0325502"
 },
 "guide-comprehensive-property-tax-schedule.html": {
-"d": "2026-11-28",
-"h": "bd39ac662bcb2c75"
+"d": "2026-11-29",
+"h": "2225b98356ba4406"
 },
 "guide-credit-card-deduction-yearend-check.html": {
 "d": null,
@@ -464,12 +464,12 @@
 "h": "1556b77bd9f208fe"
 },
 "guide-drunk-driving-penalty.html": {
-"d": "2026-11-28",
-"h": "68b70050285e8c29"
+"d": "2026-11-29",
+"h": "a581558c4e717a09"
 },
 "guide-dutch-pay-settlement.html": {
-"d": "2026-11-28",
-"h": "44887d02f1c59be7"
+"d": "2026-11-29",
+"h": "f7cc3a3c78ce34e3"
 },
 "guide-earned-income-credit-schedule-2026.html": {
 "d": "2026-11-06",
@@ -484,12 +484,12 @@
 "h": "3dd008ed78d56096"
 },
 "guide-flight-delay-compensation.html": {
-"d": "2026-11-28",
-"h": "ee6edf42678fbf37"
+"d": "2026-11-29",
+"h": "5398b4532d24c0fb"
 },
 "guide-flu-vaccine-2026-2027.html": {
-"d": "2026-11-28",
-"h": "8cee173ca34ec531"
+"d": "2026-11-29",
+"h": "57378eb3b3db9f40"
 },
 "guide-four-insurance-rates-2026.html": {
 "d": "2026-11-06",
@@ -504,12 +504,16 @@
 "h": "ec375d3b2c162d14"
 },
 "guide-gift-tax-exemption-by-family.html": {
-"d": "2026-11-28",
-"h": "67c5644c7d83a85a"
+"d": "2026-11-29",
+"h": "0cca92b1e258d921"
 },
 "guide-hakone-freepass.html": {
 "d": "2026-11-28",
 "h": "cfe288cb8962783f"
+},
+"guide-hanoi-airport-to-city.html": {
+"d": null,
+"h": "e4844a58a9b69d04"
 },
 "guide-health-insurance-continued-coverage.html": {
 "d": "2026-11-06",
@@ -520,8 +524,8 @@
 "h": "6822a54c8e8ab91c"
 },
 "guide-hidden-money-finder.html": {
-"d": "2026-11-28",
-"h": "aac1c5d307ca76e2"
+"d": "2026-11-29",
+"h": "504a1c5922ca1d08"
 },
 "guide-hiroshima-transport.html": {
 "d": "2026-11-28",
@@ -536,8 +540,8 @@
 "h": "86f57da6b763c5b0"
 },
 "guide-housing-subscription-score-guide.html": {
-"d": "2026-11-28",
-"h": "971a63933ef04b9d"
+"d": "2026-11-29",
+"h": "135c4026a595610e"
 },
 "guide-incheon-airport-arex-limousine.html": {
 "d": "2026-11-28",
@@ -552,24 +556,24 @@
 "h": "59491f3bef4b349e"
 },
 "guide-increase-rate-formula.html": {
-"d": "2026-11-28",
-"h": "25343b694cf43573"
+"d": "2026-11-29",
+"h": "73b80383a33f74ff"
 },
 "guide-interior-cost-by-pyeong.html": {
-"d": "2026-11-28",
-"h": "94ea3cc2e95f83ff"
+"d": "2026-11-29",
+"h": "d9d9bfef5208e4f3"
 },
 "guide-interior-estimate-items.html": {
-"d": "2026-11-28",
-"h": "420c0d2b10784b12"
+"d": "2026-11-29",
+"h": "7413372102ef2b31"
 },
 "guide-international-driving-permit.html": {
-"d": "2026-11-28",
-"h": "fabb3a3c5b1ed65b"
+"d": "2026-11-29",
+"h": "9ffb425725dd6ab7"
 },
 "guide-japan-tax-free-refund-2026.html": {
-"d": "2026-11-28",
-"h": "2a3d18ac7d054355"
+"d": "2026-11-29",
+"h": "be3f492291b48fde"
 },
 "guide-japan-travel-budget.html": {
 "d": "2026-11-28",
@@ -580,52 +584,52 @@
 "h": "f62676044475fa2f"
 },
 "guide-kimjang-cost.html": {
-"d": "2026-11-28",
-"h": "fa9f7ae01efc298a"
+"d": "2026-11-29",
+"h": "6fd89a962f35ca21"
 },
 "guide-kimjang-kimchi-storage.html": {
-"d": "2026-11-28",
-"h": "99a450cdd9383575"
+"d": "2026-11-29",
+"h": "0aef356764563ca8"
 },
 "guide-kimjang-timing-2026.html": {
-"d": "2026-11-28",
-"h": "af930c7a586a1d93"
+"d": "2026-11-29",
+"h": "daaa99cb964b42ee"
 },
 "guide-korail-ticket-refund-fee.html": {
 "d": "2026-11-19",
 "h": "98994b42457352f0"
 },
 "guide-korea-entry-meat-fruit-quarantine.html": {
-"d": "2026-11-27",
-"h": "8b76510ebe17b330"
+"d": "2026-11-29",
+"h": "56b96344acb9d8af"
 },
 "guide-korean-age-rules.html": {
 "d": "2026-11-19",
 "h": "7187328e266a5e44"
 },
 "guide-kota-kinabalu-airport-to-city.html": {
-"d": "2026-11-28",
-"h": "895f05f801c04ac1"
+"d": "2026-11-29",
+"h": "fb2f7c71d9e65b61"
 },
 "guide-kuala-lumpur-airport-to-city.html": {
-"d": "2026-11-28",
-"h": "48c2b7bc051ca264"
+"d": "2026-11-29",
+"h": "24518ef4ee0df8a2"
 },
 "guide-loan-repayment-methods.html": {
-"d": "2026-11-28",
-"h": "44e50f1e099022c2"
+"d": "2026-11-29",
+"h": "d0571809c7091a85"
 },
 "guide-lost-passport-abroad.html": {
-"d": "2026-11-28",
-"h": "d5e077ccfee0a3f7"
+"d": "2026-11-29",
+"h": "931252123cde2187"
 },
 "guide-lotto-prize-tax.html": {
-"d": "2026-11-28",
-"h": "76cb74ef1980984d"
+"d": "2026-11-29",
+"h": "55a0386de6f004e4"
 },
 "guide-malaysia-mdac.html": {
-"d": "2026-11-19",
-"h": "3721cc3207441a8e"
+"d": "2026-11-29",
+"h": "800b09ec537118f7"
 },
 "guide-medical-expense-tax-credit.html": {
 "d": "2026-11-19",
@@ -644,8 +648,8 @@
 "h": "ed54469f83fe6753"
 },
 "guide-move-in-report-fixed-date.html": {
-"d": "2026-11-28",
-"h": "c0fdba16e852b904"
+"d": "2026-11-29",
+"h": "4fb32055f45c62e9"
 },
 "guide-nara-from-osaka.html": {
 "d": "2026-11-28",
@@ -656,16 +660,16 @@
 "h": "9464064080d00d0d"
 },
 "guide-norovirus-prevention.html": {
-"d": "2026-11-28",
-"h": "b8cbd54d64e51226"
+"d": "2026-11-29",
+"h": "d7b684824e3a123a"
 },
 "guide-overseas-direct-purchase-duty-free.html": {
-"d": "2026-11-28",
-"h": "d4dde015cf75888e"
+"d": "2026-11-29",
+"h": "4f5839e2755879c8"
 },
 "guide-overseas-trip-departure-checklist.html": {
-"d": "2026-11-28",
-"h": "0614242946f6918f"
+"d": "2026-11-29",
+"h": "33d2b24104d64698"
 },
 "guide-parcel-loss-damage-compensation.html": {
 "d": "2026-11-19",
@@ -688,40 +692,40 @@
 "h": "fc2b1da598b2f029"
 },
 "guide-philippines-etravel.html": {
-"d": "2026-11-28",
-"h": "b9cee0c97bfc9b0d"
+"d": "2026-11-29",
+"h": "2fd1e8a34cd49103"
 },
 "guide-power-bank-airplane-rules.html": {
-"d": "2026-11-28",
-"h": "415776583708d258"
+"d": "2026-11-29",
+"h": "c037b82aa8ad6f0d"
 },
 "guide-pyeong-area-types.html": {
 "d": "2026-11-19",
 "h": "e384591732301753"
 },
 "guide-real-estate-price-lookup-tax.html": {
-"d": "2026-11-28",
-"h": "3f8cf4b72cdd23a3"
+"d": "2026-11-29",
+"h": "25a4ae12856ec16f"
 },
 "guide-retirement-income-tax-method.html": {
 "d": "2026-11-19",
 "h": "5afe7b469a341b7e"
 },
 "guide-saipan-entry.html": {
-"d": "2026-11-28",
-"h": "a7e76d66715bf43d"
+"d": "2026-11-29",
+"h": "a58832d1f0f68a5c"
 },
 "guide-sapporo-winter-weather.html": {
 "d": null,
 "h": "e5136bd632dc5492"
 },
 "guide-savings-interest-tax.html": {
-"d": "2026-11-28",
-"h": "f0cadd5b35d0cf4d"
+"d": "2026-11-29",
+"h": "cef8bb93ab58cd6a"
 },
 "guide-seogwipo-galchi-jorim-gui.html": {
-"d": "2026-11-28",
-"h": "9caefeae61b00915"
+"d": "2026-11-29",
+"h": "5084dcb549cc4692"
 },
 "guide-severance-pay-conditions.html": {
 "d": "2026-11-19",
@@ -732,8 +736,8 @@
 "h": "9e4dbd4655143928"
 },
 "guide-singapore-sg-arrival-card.html": {
-"d": "2026-11-28",
-"h": "112abee6e18df703"
+"d": "2026-11-29",
+"h": "630918e179493074"
 },
 "guide-smart-entry-service.html": {
 "d": "2026-11-28",
@@ -752,44 +756,44 @@
 "h": "27a82116648b19c6"
 },
 "guide-sweet-potato-storage.html": {
-"d": "2026-11-28",
-"h": "62ba6bcfcacbc8d0"
+"d": "2026-11-29",
+"h": "816edaad19186927"
 },
 "guide-taiwan-online-arrival-card.html": {
-"d": "2026-11-28",
-"h": "565fc2ae609f8d56"
+"d": "2026-11-29",
+"h": "c41099e1cab41f98"
 },
 "guide-tangerine-storage.html": {
 "d": "2026-11-19",
 "h": "0b85665554a47138"
 },
 "guide-thailand-digital-arrival-card.html": {
-"d": "2026-11-28",
-"h": "5a17de2892ac8c9d"
+"d": "2026-11-29",
+"h": "6f1b5d6881a2313b"
 },
 "guide-tire-dot-date-winter.html": {
 "d": "2026-11-19",
 "h": "41d72fdb3ac5d82f"
 },
 "guide-tokyo-skyliner.html": {
-"d": "2026-11-28",
-"h": "95828923fbc61429"
+"d": "2026-11-29",
+"h": "8d6d791ce44004fc"
 },
 "guide-travel-advisory-levels.html": {
-"d": "2026-11-19",
-"h": "b37a2962435bcfe9"
+"d": "2026-11-29",
+"h": "9f5abb43d37be830"
 },
 "guide-travel-duty-free-allowance.html": {
-"d": "2026-11-28",
-"h": "51c4a21de5346225"
+"d": "2026-11-29",
+"h": "27fccde1ea01a453"
 },
 "guide-travel-insurance-coverage.html": {
-"d": "2026-11-25",
-"h": "2bf53db95d736f00"
+"d": "2026-11-29",
+"h": "93bb0f065c739fad"
 },
 "guide-uk-eta.html": {
-"d": "2026-11-28",
-"h": "f9557f39bed42e62"
+"d": "2026-11-29",
+"h": "d7404178468f9593"
 },
 "guide-unemployment-benefit-application-steps.html": {
 "d": "2026-11-19",
@@ -804,24 +808,24 @@
 "h": "4502ec4f7f7f143a"
 },
 "guide-us-esta-application.html": {
-"d": "2026-11-19",
-"h": "af6e641c127ad329"
+"d": "2026-11-29",
+"h": "554fcd2b5904d0f0"
 },
 "guide-vat-filing-schedule.html": {
-"d": "2026-11-28",
-"h": "d585b18f3030d8a3"
+"d": "2026-11-29",
+"h": "00748ea8ecb5d878"
 },
 "guide-vietnam-evisa.html": {
-"d": "2026-11-19",
-"h": "a9a91e1853837837"
+"d": "2026-11-29",
+"h": "e803d9f3bf403e76"
 },
 "guide-visit-japan-web.html": {
-"d": "2026-11-28",
-"h": "baba6f9c3bf9c1fe"
+"d": "2026-11-29",
+"h": "2a81063ca3e800c4"
 },
 "guide-weekly-holiday-pay-rules.html": {
-"d": "2026-11-28",
-"h": "4cfdb6d37c1e16de"
+"d": "2026-11-29",
+"h": "1c52ae076b75ea8b"
 },
 "guide-winter-camping-checklist.html": {
 "d": "2026-11-18",
@@ -836,12 +840,12 @@
 "h": "1ad7df758d6cb08e"
 },
 "guide-winter-dog-walking-safety.html": {
-"d": "2026-11-28",
-"h": "24c9e125b3a56379"
+"d": "2026-11-29",
+"h": "4615323121982952"
 },
 "guide-winter-dry-cracked-hands.html": {
-"d": "2026-11-28",
-"h": "2034a74254272427"
+"d": "2026-11-29",
+"h": "28e80f8160630915"
 },
 "guide-winter-electric-gas-safety-check.html": {
 "d": "2026-11-11",
@@ -888,8 +892,8 @@
 "h": "9ef5df2a21b7d156"
 },
 "guide-year-end-tax-2026-changes.html": {
-"d": "2026-11-28",
-"h": "f573097ec4a5ee70"
+"d": "2026-11-29",
+"h": "011ef54999839373"
 },
 "guide-year-end-tax-preview.html": {
 "d": "2026-11-06",
@@ -902,6 +906,10 @@
 "guide-yokohama-from-tokyo.html": {
 "d": null,
 "h": "82aee3833f95c4c9"
+},
+"guide-zhangjiajie-weather-prep.html": {
+"d": null,
+"h": "47b7fab803202f08"
 },
 "guide_2026_tax.html": {
 "d": "2026-11-03",
@@ -991,6 +999,10 @@
 "d": null,
 "h": "4590645b8048107e"
 },
+"hkd_hongkong_budget_calculator.html": {
+"d": null,
+"h": "e4c3477426258085"
+},
 "holiday_leave_planner.html": {
 "d": "2026-11-03",
 "h": "cd0803ab5ede22ac"
@@ -1024,8 +1036,8 @@
 "h": "d2d90e2084eace77"
 },
 "index.html": {
-"d": "2026-11-28",
-"h": "90eea54c41c707b9"
+"d": "2026-11-29",
+"h": "39b8a36dd34accc4"
 },
 "inflation_calculator.html": {
 "d": null,
@@ -1263,6 +1275,14 @@
 "d": null,
 "h": "20135ba4081d1d65"
 },
+"namhae_trip_budget_calculator.html": {
+"d": null,
+"h": "cab011f453653636"
+},
+"nami_island_ticket_family_calculator.html": {
+"d": null,
+"h": "1345a0721e615dda"
+},
 "okinawa_rentcar_cost_calculator.html": {
 "d": null,
 "h": "327e629ed2fa36a0"
@@ -1276,8 +1296,8 @@
 "h": "86694d2516510a28"
 },
 "overseas_travel_budget_calculator.html": {
-"d": "2026-11-19",
-"h": "89df888d64b2d41e"
+"d": "2026-11-29",
+"h": "ed2eb042df7cdc4a"
 },
 "paint_amount_calculator.html": {
 "d": null,
@@ -1356,8 +1376,8 @@
 "h": "a29750e45b4529b3"
 },
 "roaming_esim_compare_calculator.html": {
-"d": "2026-11-19",
-"h": "affcabf783dfb6bf"
+"d": "2026-11-29",
+"h": "1aedd1f534b21bb6"
 },
 "room_split_calculator.html": {
 "d": null,
@@ -1435,6 +1455,10 @@
 "d": "2026-11-19",
 "h": "7beed751f6ca27d5"
 },
+"season-daejeon-food.html": {
+"d": null,
+"h": "b9d15f333bd171a1"
+},
 "season-damyang-food.html": {
 "d": null,
 "h": "6772cb7d4ef16d95"
@@ -1450,6 +1474,10 @@
 "season-danyang-gugyeong-market.html": {
 "d": "2026-11-19",
 "h": "118ce0daf01a7168"
+},
+"season-eonyang-bulgogi.html": {
+"d": null,
+"h": "63d7888beec30085"
 },
 "season-ganghwa-sunmu.html": {
 "d": "2026-11-19",
@@ -1566,6 +1594,10 @@
 "season-jeju-hallabong.html": {
 "d": "2026-11-19",
 "h": "ab86f0d7c0732caa"
+},
+"season-jeju-heukdwaeji.html": {
+"d": null,
+"h": "d1f086faf3feff96"
 },
 "season-jeju-winter-fish-market.html": {
 "d": "2026-11-19",
@@ -2000,8 +2032,8 @@
 "h": "b40c20c411500ecb"
 },
 "sitemap.html": {
-"d": "2026-11-28",
-"h": "22bf076ed4ec2734"
+"d": "2026-11-29",
+"h": "f25fb0c5c5177dc2"
 },
 "sleep_calculator.html": {
 "d": "2026-11-06",
@@ -2092,8 +2124,8 @@
 "h": "f6ae1b533c792c82"
 },
 "tools.html": {
-"d": "2026-11-28",
-"h": "152ea0a540989f7e"
+"d": "2026-11-29",
+"h": "5133e4a05b9ff16d"
 },
 "travel-andong-attractions.html": {
 "d": null,
@@ -2219,9 +2251,13 @@
 "d": "2026-11-21",
 "h": "c223665d74842212"
 },
+"travel-daejeon-attractions.html": {
+"d": null,
+"h": "2c34af6b7416555b"
+},
 "travel-daejeon.html": {
-"d": "2026-11-19",
-"h": "58dcc443c42cb1df"
+"d": "2026-11-29",
+"h": "d76e0503586b9150"
 },
 "travel-dalat.html": {
 "d": "2026-11-26",
@@ -2399,6 +2435,10 @@
 "d": "2026-11-19",
 "h": "aaa9045dec18bd9e"
 },
+"travel-hongkong-food.html": {
+"d": null,
+"h": "70b02b44abf4f90f"
+},
 "travel-hongkong-peak-tram.html": {
 "d": "2026-11-21",
 "h": "28e92c14fb8f0269"
@@ -2531,6 +2571,10 @@
 "d": "2026-11-25",
 "h": "f48588751bdcdf55"
 },
+"travel-miyakojima-attractions.html": {
+"d": null,
+"h": "ccdad638cf585fe9"
+},
 "travel-mokpo-attractions.html": {
 "d": "2026-11-21",
 "h": "a2fffa1c84537dcf"
@@ -2571,6 +2615,10 @@
 "d": "2026-11-21",
 "h": "4ecbcefe0edc46de"
 },
+"travel-namhae-boriam.html": {
+"d": null,
+"h": "78517a6f30457534"
+},
 "travel-namhae.html": {
 "d": "2026-11-28",
 "h": "43132ba6910c2243"
@@ -2582,6 +2630,10 @@
 "travel-nara.html": {
 "d": "2026-11-27",
 "h": "d2d204e1672871d8"
+},
+"travel-nhatrang-hopping.html": {
+"d": null,
+"h": "d01145eab06330d6"
 },
 "travel-nhatrang-vinwonders.html": {
 "d": "2026-11-21",
@@ -2783,6 +2835,10 @@
 "d": null,
 "h": "8838b6c56a265527"
 },
+"travel-tokyo-kamakura.html": {
+"d": null,
+"h": "46068dac63830308"
+},
 "travel-tokyo.html": {
 "d": "2026-11-19",
 "h": "aab1cd9865959078"
@@ -2811,9 +2867,13 @@
 "d": "2026-11-26",
 "h": "95693cbf965b8aa9"
 },
+"travel-wonju-attractions.html": {
+"d": null,
+"h": "d38db019de4a3949"
+},
 "travel-wonju.html": {
-"d": "2026-11-19",
-"h": "f8203be1e51fd015"
+"d": "2026-11-29",
+"h": "7c1e9841f678c124"
 },
 "travel-yangpyeong.html": {
 "d": "2026-11-19",
@@ -2848,8 +2908,8 @@
 "h": "d6f0c6bcf4787464"
 },
 "travel.html": {
-"d": "2026-11-28",
-"h": "98c665de73c44523"
+"d": "2026-11-29",
+"h": "c5c561b8e8a92dac"
 },
 "travel_cash_amount_calculator.html": {
 "d": "2026-11-19",
@@ -2888,8 +2948,8 @@
 "h": "6f4944e14f687125"
 },
 "visa_free_last_day_calculator.html": {
-"d": null,
-"h": "eecc5c9d503e0532"
+"d": "2026-11-29",
+"h": "6c362191e357ed0e"
 },
 "volumetric_weight_calculator.html": {
 "d": "2026-11-19",
