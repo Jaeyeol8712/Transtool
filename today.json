@@ -1,21 +1,21 @@
 {
- "date": "2026-11-28",
+ "date": "2026-11-29",
  "reports": [
   {
    "type": "daily",
-   "file": "reports/daily-2026-11-27.html",
-   "title": "일간 보고서 · 2026-11-27(금)",
+   "file": "reports/daily-2026-11-28.html",
+   "title": "일간 보고서 · 2026-11-28(토)",
    "kpi": {
+    "views": 2,
+    "viewers": 1,
+    "clicks": 1,
+    "clickers": 1
+   },
+   "prev": {
     "views": 3,
     "viewers": 2,
     "clicks": 2,
     "clickers": 1
-   },
-   "prev": {
-    "views": 8,
-    "viewers": 6,
-    "clicks": 2,
-    "clickers": 2
    },
    "ai": {
     "sessions": 7,
@@ -29,11 +29,6 @@
     ]
    },
    "site": {
-    "20261121": {
-     "views": 25,
-     "users": 22,
-     "sessions": 22
-    },
     "20261122": {
      "views": 29,
      "users": 27,
@@ -63,18 +58,14 @@
      "views": 57,
      "users": 46,
      "sessions": 51
+    },
+    "20261128": {
+     "views": 72,
+     "users": 37,
+     "sessions": 39
     }
    },
    "days7": [
-    {
-     "key": "20261121",
-     "label": "11.21(토)",
-     "views": 6,
-     "viewers": 6,
-     "clicks": 1,
-     "clickers": 1,
-     "site": 25
-    },
     {
      "key": "20261122",
      "label": "11.22(일)",
@@ -128,6 +119,15 @@
      "clicks": 2,
      "clickers": 1,
      "site": 57
+    },
+    {
+     "key": "20261128",
+     "label": "11.28(토)",
+     "views": 2,
+     "viewers": 1,
+     "clicks": 1,
+     "clickers": 1,
+     "site": 72
     }
    ],
    "weeks8": [
@@ -205,11 +205,11 @@
      "key": "202648",
      "label": "11.23~(진행 중)",
      "done": false,
-     "views": 23,
-     "viewers": 19,
-     "clicks": 6,
-     "clickers": 5,
-     "site": 335
+     "views": 25,
+     "viewers": 20,
+     "clicks": 7,
+     "clickers": 6,
+     "site": 407
     }
    ],
    "clickSrc7": [
@@ -246,16 +246,16 @@
      "clicks": 2
     },
     {
-     "post": "경동나비엔 온수매트 추천 가격 고르는 법",
-     "views": 3,
+     "post": "건전지 AA 10입 추천 가격 비교법",
+     "views": 2,
      "clicks": 1
     }
    ],
    "sources": [
     {
      "name": "m.search.naver.com / referral",
-     "sessions": 17,
-     "users": 17
+     "sessions": 12,
+     "users": 12
     },
     {
      "name": "naver / organic",
@@ -277,12 +277,6 @@
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "navien-water-mat",
-     "sessions": 3
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
      "post": "neck-traction",
      "sessions": 3
     },
@@ -291,12 +285,6 @@
      "query": "(검색어 미전달)",
      "post": "east-europe-3countries",
      "sessions": 3
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
-     "post": "c-type-65w-charger",
-     "sessions": 2
     },
     {
      "engine": "네이버",
@@ -319,7 +307,19 @@
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
+     "post": "aa-battery-10pack",
+     "sessions": 1
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
      "post": "food-waste-disposer",
+     "sessions": 1
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "galaxy-s26-ultra",
      "sessions": 1
     }
    ],
@@ -330,6 +330,13 @@
      "clicks": 0,
      "impressions": 1,
      "position": 50
+    },
+    {
+     "query": "디퓨저 선물",
+     "post": "premium-diffuser-gift",
+     "clicks": 0,
+     "impressions": 1,
+     "position": 54
     },
     {
      "query": "쉐이빙폼 추천",
