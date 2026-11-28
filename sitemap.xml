@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- aroundtool.com · scripts/build.py 가 생성 · 2026-10-24 · 764 URL -->
+<!-- aroundtool.com · scripts/build.py 가 생성 · 2026-10-24 · 765 URL -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.aroundtool.com/</loc>
@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/about.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/accommodation_cost_compare_calculator.html</loc>
@@ -2489,6 +2489,10 @@
     <loc>https://www.aroundtool.com/tire_date_calculator.html</loc>
     <lastmod>2026-11-19</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/t-tire-2.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.aroundtool.com/tojeong_bigyeol_2027.html</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/tokyo_subway_ticket_calculator.html</loc>
