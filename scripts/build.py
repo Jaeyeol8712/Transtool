@@ -212,7 +212,8 @@ TOOL_GROUPS = [
                      "jeju_rentcar_cost_calculator", "lotteworld_ticket_family_calculator", "taiwan_dollar_taipei_budget_calculator",  # 11-26 매일 콘텐츠
                      "daegu_trip_budget_calculator", "ulsan_trip_budget_calculator", "thai_baht_pattaya_budget_calculator",  # 11-27 매일 콘텐츠
                      "eworld_ticket_family_calculator", "mokpo_trip_budget_calculator", "okinawa_rentcar_cost_calculator",  # 11-28 매일 콘텐츠
-                     "nami_island_ticket_family_calculator", "namhae_trip_budget_calculator", "hkd_hongkong_budget_calculator"]),  # 11-29 매일 콘텐츠
+                     "nami_island_ticket_family_calculator", "namhae_trip_budget_calculator", "hkd_hongkong_budget_calculator",  # 11-29 매일 콘텐츠
+                     "andong_trip_budget_calculator", "sogeumsan_ticket_family_calculator", "myr_kualalumpur_budget_calculator"]),  # 11-30 매일 콘텐츠
     ("text", "텍스트", ["character_counter", "spell_checker", "spacing_checker"]),
 ]
 TOOL_NAMES = {  # 새 템플릿이 아닌 계산기의 짧은 이름
@@ -278,6 +279,9 @@ PAGE_DATES.update({f: "2026-11-28" for f in FILES_1128})
 from daily_1129 import TRIP_PAGES_1129, FILES_1129, KLINK_EXTRA_1129  # noqa: E402  (2026-11-29 매일 콘텐츠 15개: 새 지역 대전·원주·미야코지마·장가계)
 TRIP_PAGES += TRIP_PAGES_1129
 PAGE_DATES.update({f: "2026-11-29" for f in FILES_1129})
+from daily_1130 import TRIP_PAGES_1130, FILES_1130, KLINK_EXTRA_1130  # noqa: E402  (2026-11-30 매일 콘텐츠 15개: 새 지역 청주·파주·센다이·마닐라)
+TRIP_PAGES += TRIP_PAGES_1130
+PAGE_DATES.update({f: "2026-11-30" for f in FILES_1130})
 from food_1103 import PAGES_1103 as _FOOD_1103  # noqa: E402
 PAGE_DATES.update({x["file"]: "2026-11-03" for x in _FOOD_1103})
 from food_1105 import PAGES_1105 as _FOOD_1105  # noqa: E402  (2026-11-03 겨울 메뉴별 빕 구르망 10곳)
@@ -1330,6 +1334,7 @@ KLINK_REGIONS = {  # K링크 지역 id → (지역 이름, 맛집 FOOD_AREAS 지
     "gapyeong": ("가평", None, []), "incheon": ("인천", "incheon", []),  # 2026-11-27 매일 콘텐츠 새 지역
     "andong": ("안동", None, []), "namhae": ("남해", None, []),  # 2026-11-28 매일 콘텐츠 새 지역
     "daejeon": ("대전", "daejeon", []), "wonju": ("원주", None, []),  # 2026-11-29 매일 콘텐츠 새 지역
+    "cheongju": ("청주", None, []), "paju": ("파주", None, []),  # 2026-11-30 매일 콘텐츠 새 지역
 }
 
 
@@ -1626,7 +1631,7 @@ def klink_links(pl, zone, gus):
         o["f"] = [{"url": f"{SITE}/{fl}", "name": PAGES[fl].get("name") if PAGES[fl].get("region") != "season" else PAGES[fl].get("cat") or PAGES[fl]["title"],
                    "desc": PAGES[fl].get("detail", "")} for fl in (ranked(foods, 1) + ranked(near, 2))[:3]]
         trips = [f"{slug}.html" for slug, _, _ in TRIP_PAGES if f"{slug}.html" in PAGES and slug != f"travel-{pl['r']}"]
-        trips += [fl for fl in KLINK_EXTRA_1121B + KLINK_EXTRA_1125 + KLINK_EXTRA_1126 + KLINK_EXTRA_1127 + KLINK_EXTRA_1128 + KLINK_EXTRA_1129 if fl in PAGES]  # 2026-11-21: 가이드·계산기도 K링크 '이 장소가 나오는 글'에
+        trips += [fl for fl in KLINK_EXTRA_1121B + KLINK_EXTRA_1125 + KLINK_EXTRA_1126 + KLINK_EXTRA_1127 + KLINK_EXTRA_1128 + KLINK_EXTRA_1129 + KLINK_EXTRA_1130 if fl in PAGES]  # 2026-11-21: 가이드·계산기도 K링크 '이 장소가 나오는 글'에
         trips = [fl for fl in trips if (klink_region_of_detail(fl) or klink_region_of(PAGES[fl])) in (None, pl["r"])]  # 2026-11-21(2차): 다른 K링크 지역 여행 글은 빼기(하코다테 모토마치 ↔ 고베 모토마치 상점가)
         o["t"] = [{"url": f"{SITE}/{fl}", "name": PAGES[fl].get("name") or PAGES[fl]["title"]} for fl in ranked(trips, 3)]
     z = (zone or "").split("·")[0].split(" ")[0]
@@ -1757,6 +1762,10 @@ KLINK_FILE_REGION = {  # 2026-11-28: 파일명으로 지역을 알 수 없는 �
     "season-daejeon-food.html": "daejeon", "season-jeju-heukdwaeji.html": "jeju", "season-eonyang-bulgogi.html": "ulsan",
     "guide-zhangjiajie-weather-prep.html": "zhangjiajie", "guide-hanoi-airport-to-city.html": "hanoi",
     "nami_island_ticket_family_calculator.html": "gapyeong", "namhae_trip_budget_calculator.html": "namhae", "hkd_hongkong_budget_calculator.html": "hongkong",
+    # 2026-11-30
+    "season-cheongju-food.html": "cheongju", "season-wonju-food.html": "wonju",
+    "guide-manila-airport-to-city.html": "manila", "guide-nagoya-airport-to-city.html": "nagoya",
+    "andong_trip_budget_calculator.html": "andong", "sogeumsan_ticket_family_calculator.html": "wonju", "myr_kualalumpur_budget_calculator.html": "kualalumpur",
 }
 
 

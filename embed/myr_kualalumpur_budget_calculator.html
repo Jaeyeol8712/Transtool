@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>말레이시아 환율 계산기 | 어라운드툴</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.aroundtool.com/myr_kualalumpur_budget_calculator.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css?v=2e6d58d0">
+<style>html body{background:#fff!important}.at-tool{margin:0;max-width:none;border:1px solid var(--at-line-2);border-radius:16px}
+.at-embed-credit{margin:.6rem 0 0;font-size:.8125rem;color:var(--at-sub);text-align:right}
+.at-embed-credit a{color:var(--at-ink);font-weight:700;text-decoration:none}.at-embed-credit a:hover{text-decoration:underline}</style>
+
+
+</head>
+<body style="padding:8px">
+<section class="at-tool" aria-label="말레이시아 환율 계산기">
+<p style="margin:0 0 1rem;font-weight:800;font-size:1.0625rem">말레이시아 환율 계산기</p>
+<label for="my1">환율 (1링깃당 원)</label>
+<input id="my1" type="number" inputmode="decimal" value="326.1" placeholder="예: 326.1"/>
+<label for="my2">인원 (명, 어른)</label>
+<input id="my2" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="my3">숙박 수 (박)</label>
+<input id="my3" type="number" inputmode="numeric" value="3" placeholder="예: 3"/>
+<label for="my4">KLIA 익스프레스 (공항↔KL Sentral)</label>
+<select id="my4"><option value="r" selected>왕복표</option><option value="s">편도 2번</option><option value="o">편도 1번</option><option value="x">안 탐 (그랩 등)</option></select>
+<label for="my5">KLIA 익스프레스 어른 왕복 · 편도 (링깃)</label>
+<input id="my5" type="number" inputmode="decimal" value="100" placeholder="왕복, 2027.1.1부터 118"/>
+<input id="my6" type="number" inputmode="decimal" value="55" placeholder="편도, 2027.1.1부터 65"/>
+<label for="my7">시내 그랩·MRT (일행 전체 하루, 링깃)</label>
+<input id="my7" type="number" inputmode="decimal" value="40" placeholder="예: 40"/>
+<label for="my8">숙박 1박 요금 (방 전체, 링깃)</label>
+<input id="my8" type="number" inputmode="decimal" value="250" placeholder="예약 화면 금액, 예: 250"/>
+<label for="my9">1인 하루 식비 (링깃)</label>
+<input id="my9" type="number" inputmode="decimal" value="80" placeholder="야시장·푸드코트 등, 예: 80"/>
+<label for="my10">쇼핑·입장료·기타 (일행 전체, 링깃)</label>
+<input id="my10" type="number" inputmode="decimal" value="300" placeholder="예: 300"/>
+<label for="my11">카드 해외결제 수수료율 (%)</label>
+<input id="my11" type="number" inputmode="decimal" value="1.5" placeholder="환전 현금이면 0, 예: 1.5"/>
+<button onclick="calc_myr_budget()">원화로 계산</button>
+<div class="result" id="result">
+<div class="result-row"><span class="result-label">원화 총액 (수수료 포함)</span><span class="result-value" id="myT">-</span></div>
+<div class="result-row"><span class="result-label">링깃 합계</span><span class="result-value" id="myH" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">1인당</span><span class="result-value" id="myP" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">KLIA 익스프레스 · 그랩·MRT</span><span class="result-value" id="myE" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">숙박 · 식비 · 기타</span><span class="result-value" id="myB" style="font-size:1.1rem;color:var(--text);">-</span></div>
+</div>
+<script>
+function my_v(i){var x=parseFloat(document.getElementById(i).value);return isNaN(x)||x<0?0:x;}
+function my_s(i,t){document.getElementById(i).textContent=t;}
+function my_w(x){return Math.round(x).toLocaleString('ko-KR')+'원';}
+function my_r(x){return 'RM'+(Math.round(x*10)/10).toLocaleString('ko-KR');}
+function calc_myr_budget(){
+ var r=my_v('my1'),p=Math.floor(my_v('my2')),n=Math.floor(my_v('my3')),d=n+1;
+ if(r<=0||p<1) return alert('환율과 인원을 입력해주세요.');
+ var k=document.getElementById('my4').value;
+ var klia=(k==='r'?my_v('my5'):(k==='s'?my_v('my6')*2:(k==='o'?my_v('my6'):0)))*p;
+ var grab=my_v('my7')*d,room=my_v('my8')*n,food=my_v('my9')*p*d,etc=my_v('my10');
+ var rm=klia+grab+room+food+etc,krw=rm*r,tot=krw*(1+my_v('my11')/100);
+ my_s('myT',my_w(tot)+' ('+(n?n+'박 '+d+'일':'당일')+', 수수료 '+my_w(tot-krw)+')');
+ my_s('myH',my_r(rm)+' = '+my_w(krw));
+ my_s('myP',my_w(tot/p));
+ my_s('myE',my_r(klia)+' · '+my_r(grab));
+ my_s('myB',my_r(room)+' · '+my_r(food)+' · '+my_r(etc));
+ document.getElementById('result').classList.add('show');
+}
+</script>
+</section>
+<p class="at-embed-credit">계산기 제공 <a href="https://www.aroundtool.com/myr_kualalumpur_budget_calculator.html?utm_source=embed&amp;utm_campaign=myr_kualalumpur_budget_calculator" target="_blank" rel="noopener">어라운드툴 말레이시아 환율 계산기</a></p>
+</body>
+</html>

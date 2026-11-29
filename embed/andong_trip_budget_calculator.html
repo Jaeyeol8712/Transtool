@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안동 여행 경비 계산기 | 어라운드툴</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.aroundtool.com/andong_trip_budget_calculator.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css?v=2e6d58d0">
+<style>html body{background:#fff!important}.at-tool{margin:0;max-width:none;border:1px solid var(--at-line-2);border-radius:16px}
+.at-embed-credit{margin:.6rem 0 0;font-size:.8125rem;color:var(--at-sub);text-align:right}
+.at-embed-credit a{color:var(--at-ink);font-weight:700;text-decoration:none}.at-embed-credit a:hover{text-decoration:underline}</style>
+
+
+</head>
+<body style="padding:8px">
+<section class="at-tool" aria-label="안동 여행 경비 계산기">
+<p style="margin:0 0 1rem;font-weight:800;font-size:1.0625rem">안동 여행 경비 계산기</p>
+<label for="ab1">인원 (명)</label>
+<input id="ab1" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="ab2">숙박 수 (박)</label>
+<input id="ab2" type="number" inputmode="numeric" value="1" placeholder="당일이면 0, 예: 1"/>
+<label for="ab3">서울에서 안동까지</label>
+<select id="ab3"><option value="t" selected>KTX-이음 (청량리↔안동)</option><option value="c">자가용</option></select>
+<label for="ab4">KTX-이음 1인 편도 요금 (원, 일반실 어른)</label>
+<input id="ab4" type="number" inputmode="decimal" value="27700" placeholder="예매 화면 금액, 예: 27700"/>
+<label for="ab5">자가용 왕복 거리 (km)</label>
+<input id="ab5" type="number" inputmode="decimal" value="420" placeholder="예: 420"/>
+<label for="ab6">연비 (km/L)</label>
+<input id="ab6" type="number" inputmode="decimal" value="12" placeholder="예: 12"/>
+<label for="ab7">휘발유 가격 (원/L)</label>
+<input id="ab7" type="number" inputmode="decimal" value="1700" placeholder="주유소 가격, 예: 1700"/>
+<label for="ab8">고속도로 통행료 왕복 (원)</label>
+<input id="ab8" type="number" inputmode="decimal" value="24000" placeholder="길 찾기 앱 금액, 예: 24000"/>
+<label for="ab9">안동 하회마을 1인 입장료 (원)</label>
+<input id="ab9" type="number" inputmode="decimal" value="5000" placeholder="일반 5000, 청소년 2500, 어린이 1500"/>
+<label for="ab10">안동 도산서원 1인 입장료 (원, 안 들르면 0)</label>
+<input id="ab10" type="number" inputmode="decimal" value="2000" placeholder="성인, 예: 2000"/>
+<label for="ab11">안동 안 이동 (시내버스·택시, 일행 전체, 원)</label>
+<input id="ab11" type="number" inputmode="decimal" value="50000" placeholder="자가용이면 0, 예: 50000"/>
+<label for="ab12">숙박 1박 요금 (방 전체, 원)</label>
+<input id="ab12" type="number" inputmode="decimal" value="100000" placeholder="당일이면 0, 예: 100000"/>
+<label for="ab13">1인 하루 식비 (원)</label>
+<input id="ab13" type="number" inputmode="decimal" value="40000" placeholder="찜닭·간고등어 등, 예: 40000"/>
+<button onclick="calc_andong_budget()">안동 경비 계산</button>
+<div class="result" id="result">
+<div class="result-row"><span class="result-label">총 경비</span><span class="result-value" id="abT">-</span></div>
+<div class="result-row"><span class="result-label">1인당</span><span class="result-value" id="abP" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">교통 · 하회마을 · 도산서원</span><span class="result-value" id="abE" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">숙박 · 식비 · 안동 안 이동</span><span class="result-value" id="abB" style="font-size:1.1rem;color:var(--text);">-</span></div>
+</div>
+<script>
+function ab_v(i){var x=parseFloat(document.getElementById(i).value);return isNaN(x)||x<0?0:x;}
+function ab_s(i,t){document.getElementById(i).textContent=t;}
+function ab_w(x){return Math.round(x).toLocaleString('ko-KR')+'원';}
+function calc_andong_budget(){
+ var p=Math.floor(ab_v('ab1'));if(p<1) return alert('인원을 입력해주세요.');
+ var n=Math.floor(ab_v('ab2')),car=document.getElementById('ab3').value==='c',tr,lab;
+ if(car){var eff=ab_v('ab6');tr=(eff>0?ab_v('ab5')/eff*ab_v('ab7'):0)+ab_v('ab8');lab='자가용 ';}
+ else{tr=ab_v('ab4')*2*p;lab='KTX-이음 ';}
+ var hahoe=ab_v('ab9')*p,dosan=ab_v('ab10')*p;
+ var room=ab_v('ab12')*n,food=ab_v('ab13')*p*(n+1),loc=ab_v('ab11');
+ var tot=tr+hahoe+dosan+room+food+loc;
+ ab_s('abT',ab_w(tot)+' ('+(n?n+'박 '+(n+1)+'일':'당일')+')');
+ ab_s('abP',ab_w(tot/p));
+ ab_s('abE',lab+ab_w(tr)+' · 하회마을 '+ab_w(hahoe)+' · 도산서원 '+ab_w(dosan));
+ ab_s('abB','숙박 '+ab_w(room)+' · 식비 '+ab_w(food)+' · 이동 '+ab_w(loc));
+ document.getElementById('result').classList.add('show');
+}
+</script>
+</section>
+<p class="at-embed-credit">계산기 제공 <a href="https://www.aroundtool.com/andong_trip_budget_calculator.html?utm_source=embed&amp;utm_campaign=andong_trip_budget_calculator" target="_blank" rel="noopener">어라운드툴 안동 여행 경비 계산기</a></p>
+</body>
+</html>

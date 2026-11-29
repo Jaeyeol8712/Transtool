@@ -761,4 +761,37 @@ P zj_tianzi nature 29.3950 110.4500 3 o=D | 장가계 천자산|天子山|Tianzi
 P zj_shili nature 29.3700 110.4930 1.5 o=D | 장가계 십리화랑|十里画廊|Ten-Mile Gallery|十里画廊 | 소형 관광열차로 보는 봉우리 협곡 | Canyon of rock pillars seen from a small sightseeing train
 Z zj_z3 | 장가계 대협곡 | Zhangjiajie Grand Canyon
 P zj_canyon nature 29.3990 110.6970 3 am o=D | 장가계 대협곡 유리다리|张家界大峡谷玻璃桥|Grand Canyon Glass Bridge|張家界大峡谷ガラス橋 | 협곡 위 약 300m 높이에 걸린 길이 430m 유리다리 | 430 m glass bridge about 300 m above the canyon floor
+
+C sendai jp 38.2601 140.8822 1 130 | 센다이|仙台|Sendai|仙台 | 즈이호덴과 센다이성터, 규탄과 마쓰시마 당일치기 | Date Masamune's Zuihoden, castle ruins, beef tongue and Matsushima day trips
+A SDJ 38.1397 140.9170 25 | 센다이공항|仙台机场|Sendai (SDJ)|仙台空港
+S sd_stay_station 38.2601 140.8822 | 센다이역 주변|仙台站周边|Around Sendai Stn|仙台駅周辺 | 공항 액세스선·센세키선·루프루 버스가 모두 서는 곳 | Hub for the airport line, Senseki Line and Loople bus
+S sd_stay_kokubuncho 38.2650 140.8720 | 이치반초·고쿠분초|一番町·国分町|Ichibancho & Kokubuncho|一番町・国分町 | 아케이드 상점가와 식당이 모인 시내 중심 | Downtown arcades and restaurants
+Z sd_z1 | 센다이 시내 | Central Sendai
+P sd_zuihoden palace 38.2522 140.8790 1 am o=D | 즈이호덴|瑞凤殿|Zuihoden Mausoleum|瑞鳳殿 | 다테 마사무네의 영묘, 화려한 모모야마 양식 | Date Masamune's mausoleum in ornate Momoyama style
+P sd_castle palace 38.2530 140.8560 1 o=A | 센다이성터|仙台城迹|Sendai Castle Ruins|仙台城跡 | 아오바성 터, 마사무네 기마상과 시내 전망 | Aoba Castle site with Masamune's statue and city views
+P sd_jozenji nature 38.2660 140.8680 0.75 eve o=A | 조젠지 거리|定禅寺通|Jozenji-dori Avenue|定禅寺通 | 느티나무 가로수 길, 겨울 빛의 페이전트 | Zelkova-lined avenue, lit up for the winter Pageant of Starlight
+P sd_gyutan food 38.2601 140.8822 1 lunch dinner o=F | 센다이역 규탄 거리|仙台站牛舌街|Sendai Stn Gyutan Street|仙台駅牛たん通り | 역 3층 규탄(소 혀 구이) 식당 골목 | Beef tongue restaurant row on the station's 3rd floor
+Z sd_z2 | 마쓰시마 | Matsushima
+P sd_zuiganji palace 38.3712 141.0597 1.25 am o=D | 마쓰시마 즈이간지|松岛瑞严寺|Zuiganji Temple|瑞巌寺 | 마사무네가 1609년 다시 지은 국보 선종 사찰 | National Treasure Zen temple rebuilt by Masamune in 1609
+P sd_godaido palace 38.3697 141.0629 0.5 o=D | 마쓰시마 고다이도|松岛五大堂|Matsushima Godaido|松島五大堂 | 다리로 건너는 작은 섬 위 불당, 1604년 | Small 1604 hall on an islet reached by bridges
+P sd_oshima nature 38.3670 141.0575 0.75 o=D | 마쓰시마 오지마|松岛雄岛|Ojima Island|雄島 | 바위굴과 비석이 남은 수행의 섬 | Island of carved meditation caves and stone monuments
+Z sd_z3 | 아키우 | Akiu
+P sd_akiu nature 38.2265 140.7180 3 o=D | 아키우 온천|秋保温泉|Akiu Onsen|秋保温泉 | 센다이 시내에서 버스로 가는 온천 마을 | Hot spring town reached by bus from Sendai
+
+C manila ph 14.5995 120.9842 0 240 | 마닐라|马尼拉|Manila|マニラ | 스페인 시대 성벽 도시 인트라무로스와 마닐라만 노을, 마카티·BGC 도심 | Spanish-era walled city of Intramuros, Manila Bay sunsets and the Makati and BGC business districts
+A MNL 14.5086 121.0198 40 | 니노이 아키노 국제공항|尼诺伊·阿基诺国际机场|Ninoy Aquino Intl (MNL)|ニノイ・アキノ国際空港
+S ml_stay_makati 14.5547 121.0244 | 마카티|马卡蒂|Makati|マカティ | 쇼핑몰·호텔이 모인 업무 지구, 공항·BGC가 가깝고 그랩 잡기 쉬운 곳 | Business district of malls and hotels, close to the airport and BGC
+S ml_stay_malate 14.5720 120.9850 | 말라테·에르미타|马拉特·埃尔米塔|Malate & Ermita|マラテ・エルミタ | 마닐라만·리살 공원 옆, 인트라무로스까지 가까운 구시가 쪽 | Bay-side old town near Rizal Park and Intramuros
+Z ml_z1 | 인트라무로스 | Intramuros
+P ml_intramuros palace 14.5896 120.9747 3 am o=A | 인트라무로스|王城区|Intramuros|イントラムロス | 스페인 시대 성벽으로 둘러싸인 마닐라의 옛 중심 | Manila's historic core inside Spanish-era walls
+P ml_fortsantiago palace 14.5953 120.9707 1.5 am o=D | 산티아고 요새|圣地亚哥堡|Fort Santiago|サンチャゴ要塞 | 파시그강 어귀의 옛 요새, 리살이 갇혔던 국립 성지 | Old fort at the Pasig River mouth, a national shrine linked to Rizal
+P ml_sanagustin palace 14.5889 120.9751 1 am o=D | 산 아구스틴 성당|圣奥古斯丁教堂|San Agustin Church|サン・オーガスチン教会 | 유네스코 세계유산 필리핀 바로크 성당, 박물관이 붙어 있어요 | UNESCO-listed baroque church with a museum
+Z ml_z2 | 에르미타·말라테 | Ermita & Malate
+P ml_rizal nature 14.5826 120.9787 1 am o=A | 리살 공원|黎刹公园|Rizal Park (Luneta)|リサール公園 | 리살 기념비와 순교지가 있는 국가 대표 공원 | National park with the Rizal Monument and martyrdom site
+P ml_baywalk night 14.5700 120.9810 1 eve o=A | 마닐라 베이 산책로|马尼拉湾海滨步道|Manila Bay Baywalk|マニラ湾ベイウォーク | 록사스 대로를 따라 마닐라만 노을을 보는 길 | Roxas Boulevard walk for Manila Bay sunsets
+Z ml_z3 | 비논도 | Binondo
+P ml_binondo food 14.6000 120.9743 2 lunch o=F | 비논도 차이나타운|岷伦洛华人区|Binondo Chinatown|ビノンド・チャイナタウン | 1594년에 생긴 세계에서 가장 오래된 차이나타운 | The world's oldest Chinatown, founded in 1594
+Z ml_z4 | 마카티·BGC | Makati & BGC
+P ml_ayala nature 14.5570 121.0240 1 eve o=A | 아얄라 트라이앵글 가든|阿亚拉三角花园|Ayala Triangle Gardens|アヤラ・トライアングル・ガーデン | 마카티 업무 지구 한가운데 공원, 연말 빛 축제 | Park in the heart of Makati, with a year-end light show
+P ml_bgc shop 14.5509 121.0509 2 eve o=S | BGC 하이 스트리트|BGC高街|Bonifacio High Street|ボニファシオ・ハイストリート | 보니파시오 글로벌 시티의 걷기 좋은 쇼핑·식당 거리 | Walkable shopping and dining street in Bonifacio Global City
 """

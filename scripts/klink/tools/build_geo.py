@@ -54,6 +54,8 @@ def region_of_code(code, name):
     if code == '38350': return 'namhae'  # 2026-11-28
     if code.startswith('25'): return 'daejeon'  # 2026-11-29 (대전 5개 구)
     if code == '32020': return 'wonju'  # 2026-11-29
+    if code in ('33011', '33012', '33310'): return 'cheongju'  # 2026-11-30 (KOSTAT 2013 청주시 상당구·흥덕구 + 청원군)
+    if code == '31200': return 'paju'  # 2026-11-30
     if code.startswith('23') and code not in ('23310', '23320'): return 'incheon'  # 2026-11-27 (강화·옹진 제외)
     if code.startswith('22') and code != '22310': return 'daegu'  # 달성군 제외
     return None
@@ -78,7 +80,7 @@ GU_T = {
  '해운대구':['海云台区','Haeundae-gu','海雲台区'],'사하구':['沙下区','Saha-gu','沙下区'],'금정구':['金井区','Geumjeong-gu','金井区'],'연제구':['莲堤区','Yeonje-gu','蓮堤区'],
  '수영구':['水营区','Suyeong-gu','水営区'],'사상구':['沙上区','Sasang-gu','沙上区'],'기장군':['机张郡','Gijang-gun','機張郡'],'제주시':['济州市','Jeju-si','済州市'],
  '서귀포시':['西归浦市','Seogwipo-si','西帰浦市'],'경주시':['庆州市','Gyeongju-si','慶州市'],'강릉시':['江陵市','Gangneung-si','江陵市'],'여수시':['丽水市','Yeosu-si','麗水市'],
- '안동시':['安东市', 'Andong-si', '安東市'],'원주시':['原州市', 'Wonju-si', '原州市'],'유성구':['儒城区', 'Yuseong-gu', '儒城区'],'대덕구':['大德区', 'Daedeok-gu', '大徳区'],'남해군':['南海郡', 'Namhae-gun', '南海郡'],
+ '안동시':['安东市', 'Andong-si', '安東市'],'원주시':['原州市', 'Wonju-si', '原州市'],'청주시상당구':['清州市上党区', 'Sangdang-gu, Cheongju', '清州市上党区'],'청주시흥덕구':['清州市兴德区', 'Heungdeok-gu, Cheongju', '清州市興徳区'],'청원군':['清原郡', 'Cheongwon-gun', '清原郡'],'파주시':['坡州市', 'Paju-si', '坡州市'],'유성구':['儒城区', 'Yuseong-gu', '儒城区'],'대덕구':['大德区', 'Daedeok-gu', '大徳区'],'남해군':['南海郡', 'Namhae-gun', '南海郡'],
  '완산구':['完山区','Wansan-gu','完山区'],'군산시':['群山市','Gunsan-si','群山市'],'목포시':['木浦市','Mokpo-si','木浦市'],'단양군':['丹阳郡','Danyang-gun','丹陽郡'],'포항시남구':['浦项市南区','Nam-gu, Pohang','浦項市南区'],'포항시북구':['浦项市北区','Buk-gu, Pohang','浦項市北区'],'속초시':['束草市','Sokcho-si','束草市'],'춘천시':['春川市','Chuncheon-si','春川市'],'통영시':['统营市','Tongyeong-si','統営市'],'울주군':['蔚州郡','Ulju-gun','蔚州郡'],'담양군':['潭阳郡','Damyang-gun','潭陽郡'],'가평군':['加平郡','Gapyeong-gun','加平郡'],'연수구':['延寿区','Yeonsu-gu','延寿区'],'남동구':['南洞区','Namdong-gu','南洞区'],'남구':['南区','Nam-gu','南区'],'부평구':['富平区','Bupyeong-gu','富平区'],'계양구':['桂阳区','Gyeyang-gu','桂陽区'],'수성구':['寿城区','Suseong-gu','寿城区'],'달서구':['达西区','Dalseo-gu','達西区'],'덕진구':['德津区','Deokjin-gu','徳津区'],
 }
 ZONES = {
@@ -173,6 +175,18 @@ ZONES = {
            ('wj_downtown', ['wj_gamyeong', 'wj_market'], ['원도심 (강원감영·중앙시장)', '老城区（江原监营·中央市场）', 'Downtown (Gamyeong & Jungang Market)', '旧市街（江原監営・中央市場）']),
            ('wj_musil', ['wj_hanji'], ['무실동 (한지테마파크)', '武实洞（韩纸主题公园）', 'Musil-dong (Hanji Theme Park)', '武実洞（韓紙テーマパーク）']),
            ('wj_chiak', ['wj_guryongsa'], ['치악산 (구룡사)', '雉岳山（龟龙寺）', 'Chiaksan (Guryongsa)', '雉岳山（亀龍寺）']),
+],
+ 'cheongju': [
+           ('cj_lake', ['cj_cheongnamdae', 'cj_munui'], ['대청호·문의면 (청남대·문의문화재단지)', '大清湖·文义面（青南台·文义文化遗产园区）', 'Daecheongho Lake & Munui (Cheongnamdae, Heritage Complex)', '大清湖・文義面（青南台・文義文化財団地）']),
+           ('cj_east', ['cj_sangdang', 'cj_suamgol'], ['동쪽 상당구 (상당산성·수암골)', '东部上党区（上党山城·寿岩谷）', 'East Sangdang-gu (Sangdangsanseong, Suamgol)', '東部上党区（上党山城・寿岩谷）']),
+           ('cj_center', ['cj_seongan', 'cj_seomun', 'cj_yukgeori'], ['도심 (성안길·서문시장·육거리시장)', '市中心（城内街·西门市场·六岔路市场）', 'Downtown (Seongan-gil, Seomun & Yukgeori markets)', '都心（城内通り・西門市場・六叉路市場）']),
+           ('cj_north', ['cj_mmca'], ['북쪽 내덕동 (국립현대미술관 청주)', '北部内德洞（国立现代美术馆清州馆）', 'North Naedeok-dong (MMCA Cheongju)', '北部内徳洞（国立現代美術館 清州）']),
+],
+ 'paju': [
+           ('pj_north', ['pj_imjingak', 'pj_gondola', 'pj_dmz'], ['임진각·DMZ (평화누리·곤돌라·제3땅굴)', '临津阁·DMZ（和平世界·缆车·第三地道）', 'Imjingak & DMZ (Peace Nuri, Gondola, 3rd Tunnel)', '臨津閣・DMZ（平和ヌリ・ゴンドラ・第3トンネル）']),
+           ('pj_west', ['pj_heyri', 'pj_wisdom'], ['헤이리·출판도시 (예술마을·지혜의숲)', 'Heyri·出版城（艺术村·智慧之林）', 'Heyri & Book City (Art Valley, Forest of Wisdom)', 'ヘイリ・出版都市（芸術村・知恵の森）']),
+           ('pj_majang', ['pj_majang'], ['마장호수 (광탄면 출렁다리)', '马场湖（广滩面吊桥）', 'Majang Lake (Gwangtan suspension bridge)', '馬場湖（広灘面の吊り橋）']),
+           ('pj_gamak', ['pj_gamak'], ['감악산 (적성면 출렁다리)', '绀岳山（积城面吊桥）', 'Gamaksan (Jeokseong suspension bridge)', '紺岳山（積城面の吊り橋）']),
 ]
 }
 HAN = [(37.598,126.808),(37.582,126.826),(37.570,126.860),(37.553,126.893),(37.5435,126.905),(37.536,126.925),(37.534,126.940),(37.527,126.950),

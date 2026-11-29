@@ -161,6 +161,20 @@
 "ov": false
 },
 {
+"id": "cheongju",
+"name": "청주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "paju",
+"name": "파주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
 "id": "tokyo",
 "name": "도쿄",
 "cc": "jp",
@@ -315,6 +329,13 @@
 "ov": true
 },
 {
+"id": "sendai",
+"name": "센다이",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
 "id": "taipei",
 "name": "타이베이",
 "cc": "tw",
@@ -464,6 +485,13 @@
 {
 "id": "boracay",
 "name": "보라카이",
+"cc": "ph",
+"country": "필리핀",
+"ov": true
+},
+{
+"id": "manila",
+"name": "마닐라",
 "cc": "ph",
 "country": "필리핀",
 "ov": true

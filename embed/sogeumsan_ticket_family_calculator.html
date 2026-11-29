@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소금산 출렁다리 입장료 계산기 | 어라운드툴</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.aroundtool.com/sogeumsan_ticket_family_calculator.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css?v=2e6d58d0">
+<style>html body{background:#fff!important}.at-tool{margin:0;max-width:none;border:1px solid var(--at-line-2);border-radius:16px}
+.at-embed-credit{margin:.6rem 0 0;font-size:.8125rem;color:var(--at-sub);text-align:right}
+.at-embed-credit a{color:var(--at-ink);font-weight:700;text-decoration:none}.at-embed-credit a:hover{text-decoration:underline}</style>
+
+
+</head>
+<body style="padding:8px">
+<section class="at-tool" aria-label="소금산 출렁다리 입장료 계산기">
+<p style="margin:0 0 1rem;font-weight:800;font-size:1.0625rem">소금산 출렁다리 입장료 계산기</p>
+<label for="sg1">대인 (명, 만 13세 이상)</label>
+<input id="sg1" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="sg2">소인 (명, 만 7세~만 12세)</label>
+<input id="sg2" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="sg3">만 7세 미만 (명, 요금표에서 확인 못 해 0원으로 계산)</label>
+<input id="sg3" type="number" inputmode="numeric" value="1" placeholder="예: 1"/>
+<label for="sg4">코스</label>
+<select id="sg4"><option value="c" selected>케이블카 코스 (미디어아트센터 포함)</option><option value="t">트레킹 코스 (걸어서)</option></select>
+<label for="sg5">케이블카 코스 대인 · 소인 (원)</label>
+<input id="sg5" type="number" inputmode="decimal" value="18000" placeholder="대인, 예: 18000"/>
+<input id="sg6" type="number" inputmode="decimal" value="10000" placeholder="소인, 예: 10000"/>
+<label for="sg7">트레킹 코스 대인 · 소인 (원)</label>
+<input id="sg7" type="number" inputmode="decimal" value="10000" placeholder="대인, 예: 10000"/>
+<input id="sg8" type="number" inputmode="decimal" value="6000" placeholder="소인, 예: 6000"/>
+<label for="sg9">소금산 미디어아트센터 따로 (트레킹 코스일 때만 더함)</label>
+<select id="sg9"><option value="n" selected>안 봄</option><option value="y">봄</option></select>
+<label for="sg10">미디어아트센터 대인 · 소인 (원)</label>
+<input id="sg10" type="number" inputmode="decimal" value="5000" placeholder="대인, 예: 5000"/>
+<input id="sg11" type="number" inputmode="decimal" value="3000" placeholder="소인, 예: 3000"/>
+<label for="sg12">입장권 할인율 (%, 우대·단체 등, 없으면 0)</label>
+<input id="sg12" type="number" inputmode="decimal" value="0" placeholder="예: 0"/>
+<label for="sg13">교통비 (자가용 왕복 유류비·통행료 또는 기차·버스, 일행 전체, 원)</label>
+<input id="sg13" type="number" inputmode="decimal" value="30000" placeholder="주차는 무료, 예: 30000"/>
+<label for="sg14">식비·간식·기타 (일행 전체, 원)</label>
+<input id="sg14" type="number" inputmode="decimal" value="40000" placeholder="예: 40000"/>
+<button onclick="calc_sogeumsan_ticket()">소금산 가족 요금 계산</button>
+<div class="result" id="result">
+<div class="result-row"><span class="result-label">가족 합계</span><span class="result-value" id="sgT">-</span></div>
+<div class="result-row"><span class="result-label">소금산 입장권</span><span class="result-value" id="sgE" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">교통 · 기타</span><span class="result-value" id="sgB" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">유료 1인 평균</span><span class="result-value" id="sgP" style="font-size:1.1rem;color:var(--text);">-</span></div>
+</div>
+<script>
+function sg_v(i){var x=parseFloat(document.getElementById(i).value);return isNaN(x)||x<0?0:x;}
+function sg_s(i,t){document.getElementById(i).textContent=t;}
+function sg_w(x){return Math.round(x).toLocaleString('ko-KR')+'원';}
+function calc_sogeumsan_ticket(){
+ var a=Math.floor(sg_v('sg1')),c=Math.floor(sg_v('sg2')),b=Math.floor(sg_v('sg3'));
+ if(a+c<1) return alert('인원을 입력해주세요.');
+ var cable=document.getElementById('sg4').value==='c',ent,lab;
+ if(cable){ent=a*sg_v('sg5')+c*sg_v('sg6');lab='케이블카 코스';}
+ else{ent=a*sg_v('sg7')+c*sg_v('sg8');lab='트레킹 코스';
+  if(document.getElementById('sg9').value==='y'){ent+=a*sg_v('sg10')+c*sg_v('sg11');lab+=' + 미디어아트센터';}}
+ ent=ent*(1-Math.min(sg_v('sg12'),100)/100);
+ var tr=sg_v('sg13'),etc=sg_v('sg14'),tot=ent+tr+etc,paid=a+c;
+ sg_s('sgT',sg_w(tot)+' (유료 '+paid+'명'+(b?' + 만 7세 미만 '+b+'명':'')+')');
+ sg_s('sgE',sg_w(ent)+' ('+lab+')');
+ sg_s('sgB','교통 '+sg_w(tr)+' · 기타 '+sg_w(etc));
+ sg_s('sgP',sg_w(tot/paid));
+ document.getElementById('result').classList.add('show');
+}
+</script>
+</section>
+<p class="at-embed-credit">계산기 제공 <a href="https://www.aroundtool.com/sogeumsan_ticket_family_calculator.html?utm_source=embed&amp;utm_campaign=sogeumsan_ticket_family_calculator" target="_blank" rel="noopener">어라운드툴 소금산 출렁다리 입장료 계산기</a></p>
+</body>
+</html>

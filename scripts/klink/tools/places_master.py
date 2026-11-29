@@ -217,6 +217,21 @@ wj_gamyeong 37.348 127.95 9 22 eve - 0.7
 wj_market 37.3488 127.9527 9 20 eve any 1
 wj_bangye 37.317 127.825 0 24 day - 0.5
 wj_hanji 37.3325 127.928 9 18 day - 1
+cj_cheongnamdae 36.461 127.489 9 18 am - 2.5
+cj_munui 36.506 127.495 9 17 day - 1
+cj_sangdang 36.658 127.528 0 24 am - 1.5
+cj_suamgol 36.641 127.496 9 21 eve - 1
+cj_mmca 36.652 127.489 10 18 day - 1.5
+cj_seongan 36.636 127.489 10 21 day any 1
+cj_yukgeori 36.63 127.489 9 22 am any 1
+cj_seomun 36.6335 127.486 11 22 eve any 1.5
+pj_majang 37.777 126.924 9 17 day - 1
+pj_imjingak 37.8893 126.74 9 18 am - 1
+pj_gondola 37.888 126.743 9 18 day - 1
+pj_dmz 37.9165 126.698 9 14.5 am - 3
+pj_gamak 37.936 126.959 9 18 day - 1
+pj_heyri 37.789 126.699 11 19 day any 2
+pj_wisdom 37.711 126.687 10 18 day - 1
 """
 
 # Changes to existing places (Korean text, category, flags)
@@ -560,6 +575,37 @@ NEW = [
      ['원주 반계리 은행나무', '800년 넘은 문막 은행나무'], ['原州盘溪里银杏树', '树龄800年以上的银杏'], ['Wonju Bangye-ri Ginkgo Tree', 'Ginkgo tree over 800 years old'], ['原州盤渓里イチョウ', '樹齢800年超のイチョウ']),
     ('wj_hanji', 'fun', 'wonju', 0, {'closed': [1]}, '강원특별자치도 원주시 한지공원길 151',
      ['원주 한지테마파크', '한지 역사 전시·한지뜨기 체험'], ['原州韩纸主题公园', '韩纸历史展示与造纸体验'], ['Wonju Hanji Theme Park', 'Korean paper exhibits and papermaking'], ['原州韓紙テーマパーク', '韓紙の展示と紙すき体験']),
+    # 2026-11-30 매일 콘텐츠: K링크 새 지역 청주·파주
+    ('cj_cheongnamdae', 'palace', 'cheongju', 6000, {'closed': [1]}, '청주 상당구 문의면 청남대길 646',
+     ['청남대', '대청호 옛 대통령 별장'], ['青南台', '大清湖畔的前总统别墅'], ['Cheongnamdae', 'Former presidential villa on Daecheongho Lake'], ['青南台', '大清湖畔の旧大統領別荘']),
+    ('cj_munui', 'palace', 'cheongju', 1000, {'closed': [1]}, '청주 상당구 문의면 대청호반로 721',
+     ['청주 문의문화재단지', '대청호 옆 옛 객사·민가 단지'], ['清州文义文化遗产园区', '大清湖畔的古客舍与民居'], ['Cheongju Munui Cultural Heritage Complex', 'Relocated old guesthouse and homes by the lake'], ['清州文義文化財団地', '大清湖畔の客舎と古民家']),
+    ('cj_sangdang', 'nature', 'cheongju', 0, {}, '청주 상당구 성내로 70',
+     ['청주 상당산성', '1716년 돌로 쌓은 4km 산성'], ['清州上党山城', '1716年改建的石筑山城'], ['Cheongju Sangdangsanseong Fortress', 'Stone mountain fortress rebuilt in 1716'], ['清州上党山城', '1716年に石で築き直した山城']),
+    ('cj_suamgol', 'night', 'cheongju', 0, {}, '청주 상당구 수암로56번길 13-6',
+     ['수암골 벽화마을', '야경 보이는 언덕 벽화 골목'], ['寿岩谷壁画村', '可看夜景的山坡壁画巷'], ['Suamgol Mural Village', 'Hillside mural alleys with city views'], ['寿岩谷壁画村', '夜景が見える坂の壁画路地']),
+    ('cj_mmca', 'fun', 'cheongju', 0, {'closed': [1]}, '청주 청원구 상당로 314',
+     ['국립현대미술관 청주', '옛 담배공장 개방 수장고 미술관'], ['国立现代美术馆清州馆', '旧烟草厂改建的开放式库房美术馆'], ['MMCA Cheongju', 'Open-storage art museum in a former tobacco plant'], ['国立現代美術館 清州', '旧たばこ工場の開放型収蔵庫美術館']),
+    ('cj_seongan', 'shop', 'cheongju', 0, {}, '청주 상당구 상당로59번길 59',
+     ['청주 성안길', '옛 읍성 큰길의 차 없는 거리'], ['清州城内街', '旧邑城大路改成的步行购物街'], ['Cheongju Seongan-gil', 'Car-free shopping street on the old walled-town road'], ['清州城内通り', '旧邑城の大通りの歩行者天国']),
+    ('cj_yukgeori', 'shop', 'cheongju', 0, {}, '청주 상당구 청남로2197번길 46',
+     ['청주 육거리종합시장', '새벽장·오일장 서는 큰 시장'], ['清州六岔路综合市场', '有早市和五日集的大市场'], ['Cheongju Yukgeori Market', 'Big market with a dawn market and 5-day market'], ['清州六叉路総合市場', '朝市と五日市が立つ大市場']),
+    ('cj_seomun', 'food', 'cheongju', 0, {}, '청주 상당구 무심동로392번길 18',
+     ['청주 서문시장 삼겹살거리', '간장에 담가 굽는 청주식 삼겹살'], ['清州西门市场五花肉街', '酱油浸泡烤制的清州式五花肉'], ['Cheongju Seomun Market Samgyeopsal Street', 'Cheongju-style soy-dipped grilled pork belly'], ['清州西門市場サムギョプサル通り', '醤油に浸して焼く清州式サムギョプサル']),
+    ('pj_majang', 'nature', 'paju', 0, {}, '경기도 파주시 광탄면 기산로 313',
+     ['파주 마장호수 출렁다리', '220m 호수 위 출렁다리'], ['坡州马场湖吊桥', '湖上220米吊桥'], ['Paju Majang Lake Suspension Bridge', '220 m bridge over the lake'], ['坡州馬場湖吊り橋', '湖上の220m吊り橋']),
+    ('pj_imjingak', 'palace', 'paju', 0, {}, '경기도 파주시 문산읍 임진각로 177',
+     ['파주 임진각 평화누리', '망배단·임진철교 분단 공원'], ['坡州临津阁和平世界', '临津江边的分断象征公园'], ['Paju Imjingak Peace Nuri', 'Park by the Imjin River and DMZ'], ['坡州臨津閣平和ヌリ', '臨津江沿いの分断の公園']),
+    ('pj_gondola', 'fun', 'paju', 12000, {}, '경기도 파주시 문산읍 임진각로 148-73',
+     ['파주 임진각 평화곤돌라', '민통선 넘는 임진강 곤돌라'], ['坡州临津阁和平缆车', '跨越临津江的缆车'], ['Paju Imjingak Peace Gondola', 'Gondola over the Imjin River into the CCZ'], ['坡州臨津閣平和ゴンドラ', '臨津江を渡るゴンドラ']),
+    ('pj_dmz', 'palace', 'paju', 0, {'closed': [1]}, '경기도 파주시 군내면 제3땅굴로 210-358',
+     ['파주 DMZ 제3땅굴', '신분증 필수 DMZ 투어'], ['坡州DMZ第三地道', '需带身份证的DMZ参观'], ['Paju DMZ 3rd Tunnel', 'DMZ tour, ID required'], ['坡州DMZ第3トンネル', '身分証必須のDMZツアー']),
+    ('pj_gamak', 'nature', 'paju', 0, {}, '경기도 파주시 적성면 설마천로 238',
+     ['파주 감악산 출렁다리', '설마리 골짜기 150m 현수교'], ['坡州绀岳山吊桥', '横跨雪马里山谷的150米吊桥'], ['Paju Gamaksan Suspension Bridge', '150 m bridge over Seolma-ri Valley'], ['坡州紺岳山吊り橋', '雪馬里の谷を渡る150m吊り橋']),
+    ('pj_heyri', 'cafe', 'paju', 0, {}, '경기도 파주시 탄현면 헤이리마을길 70-21',
+     ['파주 헤이리 예술마을', '갤러리·박물관 모인 예술 마을'], ['坡州Heyri艺术村', '画廊与博物馆聚集的艺术村'], ['Paju Heyri Art Valley', "Artists' village of galleries and museums"], ['坡州ヘイリ芸術村', 'ギャラリーと博物館の芸術村']),
+    ('pj_wisdom', 'fun', 'paju', 0, {}, '경기도 파주시 회동길 145',
+     ['파주출판도시 지혜의숲', '벽면 서가 열린 도서관'], ['坡州出版城智慧之林', '满墙书架的开放图书馆'], ['Paju Book City Forest of Wisdom', 'Open library with towering shelves'], ['坡州出版都市 知恵の森', '壁一面の本棚の図書空間']),
 ]
 
 # 장소 이름 별칭 (2026-11-13 컨펌 i261113-02) — 사이트 빌드(scripts/build.py link_keys)가 글↔장소 연결에 함께 쓴다.

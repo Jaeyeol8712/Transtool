@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- aroundtool.com · scripts/build.py 가 생성 · 2026-10-24 · 765 URL -->
+<!-- aroundtool.com · scripts/build.py 가 생성 · 2026-10-24 · 780 URL -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.aroundtool.com/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/klink/</loc>
@@ -11,23 +11,23 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/food.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/tools.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/etc.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/about.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/accommodation_cost_compare_calculator.html</loc>
@@ -49,11 +49,15 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/airport_transport_compare_calculator.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/alcohol_calorie_calculator.html</loc>
     <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.aroundtool.com/andong_trip_budget_calculator.html</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/apartment_fee_per_area_calculator.html</loc>
@@ -315,7 +319,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/exchange_rate_calculator.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/t-won-1.jpg</image:loc></image:image>
   </url>
   <url>
@@ -423,16 +427,16 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-annual-leave-rules.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-baggage-delay-compensation.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/d-baggage-claim.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-black-friday-direct-purchase-refund.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-black-ice-safe-driving.html</loc>
@@ -440,7 +444,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-bmi-normal-range.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-boiler-away-mode-vs-off.html</loc>
@@ -452,7 +456,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-boracay-how-to-get-there.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-brokerage-fee-rates.html</loc>
@@ -492,7 +496,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-card-point-expiry-check.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-carry-on-liquids-rules.html</loc>
@@ -505,7 +509,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-cold-illness-prevention.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-cold-wave-action-guide.html</loc>
@@ -513,7 +517,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-comprehensive-property-tax-schedule.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-credit-card-deduction-yearend-check.html</loc>
@@ -525,11 +529,11 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-drunk-driving-penalty.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-dutch-pay-settlement.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-earned-income-credit-schedule-2026.html</loc>
@@ -545,11 +549,11 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-flight-delay-compensation.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-flu-vaccine-2026-2027.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-four-insurance-rates-2026.html</loc>
@@ -565,7 +569,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-gift-tax-exemption-by-family.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-hakone-freepass.html</loc>
@@ -573,7 +577,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-hanoi-airport-to-city.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-health-insurance-continued-coverage.html</loc>
@@ -585,7 +589,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-hidden-money-finder.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-hiroshima-transport.html</loc>
@@ -601,7 +605,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-housing-subscription-score-guide.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-incheon-airport-arex-limousine.html</loc>
@@ -620,24 +624,24 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-increase-rate-formula.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-interior-cost-by-pyeong.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-interior-estimate-items.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-international-driving-permit.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/d-driving-permit.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-japan-tax-free-refund-2026.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/d-japan-taxfree.jpg</image:loc></image:image>
   </url>
   <url>
@@ -650,15 +654,15 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-kimjang-cost.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-kimjang-kimchi-storage.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-kimjang-timing-2026.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-korail-ticket-refund-fee.html</loc>
@@ -675,29 +679,33 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-kota-kinabalu-airport-to-city.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-kuala-lumpur-airport-to-city.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-loan-repayment-methods.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-lost-passport-abroad.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/d-passport-lost.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-lotto-prize-tax.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-malaysia-mdac.html</loc>
     <lastmod>2026-11-29</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/d-malaysia.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.aroundtool.com/guide-manila-airport-to-city.html</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-medical-expense-tax-credit.html</loc>
@@ -717,7 +725,11 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-move-in-report-fixed-date.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.aroundtool.com/guide-nagoya-airport-to-city.html</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-nara-from-osaka.html</loc>
@@ -729,11 +741,11 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-norovirus-prevention.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-overseas-direct-purchase-duty-free.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-overseas-trip-departure-checklist.html</loc>
@@ -761,11 +773,11 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-philippines-etravel.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-power-bank-airplane-rules.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/c-power-bank.jpg</image:loc></image:image>
   </url>
   <url>
@@ -774,7 +786,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-real-estate-price-lookup-tax.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/guide/real-estate-tax-banner.jpg</image:loc></image:image>
   </url>
   <url>
@@ -783,7 +795,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-saipan-entry.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-sapporo-winter-weather.html</loc>
@@ -791,11 +803,11 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-savings-interest-tax.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-seogwipo-galchi-jorim-gui.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-severance-pay-conditions.html</loc>
@@ -807,7 +819,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-singapore-sg-arrival-card.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/d-singapore.jpg</image:loc></image:image>
   </url>
   <url>
@@ -829,11 +841,11 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-sweet-potato-storage.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-taiwan-online-arrival-card.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/d-taiwan.jpg</image:loc></image:image>
   </url>
   <url>
@@ -842,7 +854,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-thailand-digital-arrival-card.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/d-bangkok-airport.jpg</image:loc></image:image>
   </url>
   <url>
@@ -851,7 +863,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-tokyo-skyliner.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-travel-advisory-levels.html</loc>
@@ -859,7 +871,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-travel-duty-free-allowance.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/d-duty-free.jpg</image:loc></image:image>
   </url>
   <url>
@@ -869,7 +881,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-uk-eta.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/d-uk.jpg</image:loc></image:image>
   </url>
   <url>
@@ -890,21 +902,21 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-vat-filing-schedule.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-vietnam-evisa.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/d-hanoi-airport.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-visit-japan-web.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/c-japan-immigration.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-weekly-holiday-pay-rules.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-winter-camping-checklist.html</loc>
@@ -920,11 +932,11 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-winter-dog-walking-safety.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-winter-dry-cracked-hands.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-winter-electric-gas-safety-check.html</loc>
@@ -972,7 +984,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-year-end-tax-2026-changes.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/guide-year-end-tax-preview.html</loc>
@@ -1400,6 +1412,10 @@
     <lastmod>2026-11-11</lastmod>
   </url>
   <url>
+    <loc>https://www.aroundtool.com/myr_kualalumpur_budget_calculator.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
     <loc>https://www.aroundtool.com/namhae_trip_budget_calculator.html</loc>
     <lastmod>2026-11-29</lastmod>
   </url>
@@ -1506,7 +1522,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/roaming_esim_compare_calculator.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/room_split_calculator.html</loc>
@@ -1563,6 +1579,10 @@
   <url>
     <loc>https://www.aroundtool.com/season-cheonbuk-gul.html</loc>
     <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.aroundtool.com/season-cheongju-food.html</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/season-cheongsong-sagwa.html</loc>
@@ -1907,6 +1927,10 @@
   <url>
     <loc>https://www.aroundtool.com/season-wando-jeonbok.html</loc>
     <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.aroundtool.com/season-wonju-food.html</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/season-yeongdeok-daege.html</loc>
@@ -2394,11 +2418,15 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/sitemap.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/sleep_calculator.html</loc>
     <lastmod>2026-11-06</lastmod>
+  </url>
+  <url>
+    <loc>https://www.aroundtool.com/sogeumsan_ticket_family_calculator.html</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/sokcho-abai.html</loc>
@@ -2525,6 +2553,10 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/t-bali.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.aroundtool.com/travel-bangkok-food.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
     <loc>https://www.aroundtool.com/travel-bangkok-wat-arun.html</loc>
     <lastmod>2026-11-21</lastmod>
   </url>
@@ -2617,8 +2649,12 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-cb-moalboal.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.aroundtool.com/travel-cheongju-attractions.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
     <loc>https://www.aroundtool.com/travel-cheongju.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-chiangmai-food.html</loc>
@@ -2664,6 +2700,10 @@
   <url>
     <loc>https://www.aroundtool.com/travel-daejeon-attractions.html</loc>
     <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.aroundtool.com/travel-daejeon-jangtaesan.html</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-daejeon.html</loc>
@@ -2772,6 +2812,10 @@
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
+    <loc>https://www.aroundtool.com/travel-guam-food.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
     <loc>https://www.aroundtool.com/travel-guam.html</loc>
     <lastmod>2026-11-28</lastmod>
   </url>
@@ -2863,6 +2907,10 @@
     <loc>https://www.aroundtool.com/travel-hiroshima.html</loc>
     <lastmod>2026-11-21</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/t-hiroshima.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.aroundtool.com/travel-hochiminh-attractions.html</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-hochiminh-cu-chi.html</loc>
@@ -3132,8 +3180,12 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/osaka-castle.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.aroundtool.com/travel-paju-attractions.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
     <loc>https://www.aroundtool.com/travel-paju.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/t-paju.jpg</image:loc></image:image>
   </url>
   <url>
@@ -3171,6 +3223,10 @@
     <lastmod>2026-11-21</lastmod>
   </url>
   <url>
+    <loc>https://www.aroundtool.com/travel-pohang-spacewalk.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
     <loc>https://www.aroundtool.com/travel-pohang.html</loc>
     <lastmod>2026-11-21</lastmod>
   </url>
@@ -3206,6 +3262,10 @@
   <url>
     <loc>https://www.aroundtool.com/travel-sapporo.html</loc>
     <lastmod>2026-11-21</lastmod>
+  </url>
+  <url>
+    <loc>https://www.aroundtool.com/travel-sendai-attractions.html</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-seoul-deoksugung.html</loc>

@@ -864,3 +864,5 @@ from daily_1128 import GUIDES_1128  # noqa: E402  (2026-11-28 매일 콘텐츠: 
 GUIDES += GUIDES_1128
 from daily_1129 import GUIDES_1129  # noqa: E402  (2026-11-29 매일 콘텐츠: 장가계 날씨·하노이 공항에서 시내)
 GUIDES += GUIDES_1129
+from daily_1130 import GUIDES_1130  # noqa: E402  (2026-11-30 매일 콘텐츠: 마닐라 공항에서 시내·나고야 공항에서 시내)
+GUIDES += GUIDES_1130
