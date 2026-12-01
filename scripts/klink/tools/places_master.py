@@ -232,6 +232,19 @@ pj_dmz 37.9165 126.698 9 14.5 am - 3
 pj_gamak 37.936 126.959 9 18 day - 1
 pj_heyri 37.789 126.699 11 19 day any 2
 pj_wisdom 37.711 126.687 10 18 day - 1
+sc_garden 34.931 127.509 9 20 day - 3
+sc_wetland 34.884 127.509 8 17 am - 2
+sc_naganeupseong 34.907 127.344 9 17.5 day any 1.5
+sc_utjang 34.949 127.487 8 20 day any 1
+sc_seonamsa 35.001 127.321 8 17 am - 1.5
+sc_openset 34.956 127.537 9 18 day - 1.5
+sw_haenggung 37.2819 127.0142 9 18 day - 1.5
+sw_hwaseong 37.287 127.0107 0 24 am - 2.5
+sw_haenggungdong 37.2845 127.012 9 21 day any 1
+sw_hwaryeong 37.283 127.0135 9 17 day - 0.5
+sw_tongdak 37.2788 127.0152 11 23 eve any 1
+sw_paldal 37.278 127.0165 9 21 day any 1
+sw_jidong 37.275 127.02 10 21 day any 1
 """
 
 # Changes to existing places (Korean text, category, flags)
@@ -606,6 +619,32 @@ NEW = [
      ['파주 헤이리 예술마을', '갤러리·박물관 모인 예술 마을'], ['坡州Heyri艺术村', '画廊与博物馆聚集的艺术村'], ['Paju Heyri Art Valley', "Artists' village of galleries and museums"], ['坡州ヘイリ芸術村', 'ギャラリーと博物館の芸術村']),
     ('pj_wisdom', 'fun', 'paju', 0, {}, '경기도 파주시 회동길 145',
      ['파주출판도시 지혜의숲', '벽면 서가 열린 도서관'], ['坡州出版城智慧之林', '满墙书架的开放图书馆'], ['Paju Book City Forest of Wisdom', 'Open library with towering shelves'], ['坡州出版都市 知恵の森', '壁一面の本棚の図書空間']),
+    ('sc_garden', 'nature', 'suncheon', 10000, {}, '순천시 국가정원1호길 47',
+     ['순천만국가정원', '대한민국 제1호 국가정원'], ['顺天湾国家庭园', '韩国第一号国家庭园'], ['Suncheonman National Garden', "Korea's first national garden"], ['順天湾国家庭園', '韓国第1号の国家庭園']),
+    ('sc_wetland', 'nature', 'suncheon', 10000, {}, '순천시 순천만길 513-25',
+     ['순천만습지', '갈대밭과 갯벌 철새 습지'], ['顺天湾湿地', '芦苇荡与滩涂候鸟湿地'], ['Suncheonman Bay Wetland', 'Reed fields, tidal flats and migratory birds'], ['順天湾湿地', '葦原と干潟の渡り鳥湿地']),
+    ('sc_naganeupseong', 'palace', 'suncheon', 4000, {}, '순천시 낙안면 충민길 30',
+     ['순천 낙안읍성', '주민이 사는 사적 초가 마을'], ['顺天乐安邑城', '居民仍居住的史迹草屋村'], ['Suncheon Naganeupseong Folk Village', 'Walled thatched village still lived in'], ['順天楽安邑城', '住民が暮らす史跡の草屋根の村']),
+    ('sc_utjang', 'food', 'suncheon', 0, {}, '순천시 북문길 40',
+     ['순천 웃장', '국밥거리 있는 5·10일 오일장'], ['顺天上场', '有汤饭街的五日集市场'], ['Suncheon Utjang Market', 'Market with a gukbap street and 5-day fair'], ['順天ウッチャン市場', 'クッパ通りと五日市のある市場']),
+    ('sc_seonamsa', 'palace', 'suncheon', 0, {}, '순천시 승주읍 선암사길 450',
+     ['순천 선암사', '산자락 유네스코 세계유산 사찰'], ['顺天仙岩寺', '山间的联合国世界遗产寺庙'], ['Suncheon Seonamsa Temple', 'UNESCO World Heritage mountain temple'], ['順天仙巖寺', '山あいのユネスコ世界遺産の寺']),
+    ('sc_openset', 'fun', 'suncheon', 3000, {}, '순천시 비례골길 24',
+     ['순천 오픈세트장', '1960~80년대 재현 드라마 촬영장'], ['顺天露天拍摄场', '还原1960~80年代的剧组外景地'], ['Suncheon Open Set', '1960s-80s drama set town'], ['順天オープンセット', '1960〜80年代を再現したロケ地']),
+    ('sw_haenggung', 'palace', 'suwon', 2000, {}, '경기도 수원시 팔달구 정조로 825',
+     ['수원 화성행궁', '정조가 머물던 임시 궁궐'], ['水原华城行宫', '正祖驻跸的临时行宫'], ['Hwaseong Haenggung Palace', 'Temporary palace of King Jeongjo'], ['水原華城行宮', '正祖が滞在した仮の宮殿']),
+    ('sw_hwaseong', 'nature', 'suwon', 0, {}, '경기도 수원시 팔달구 정조로 780 일대',
+     ['수원화성 성곽길', '세계유산 성곽을 따라 걷는 길'], ['水原华城城郭路', '沿世界遗产城墙漫步'], ['Suwon Hwaseong Fortress Wall Walk', 'Walk along the UNESCO fortress wall'], ['水原華城の城郭道', '世界遺産の城壁沿いの散策路']),
+    ('sw_haenggungdong', 'cafe', 'suwon', 0, {}, '경기도 수원시 팔달구 화서문로72번길 9-7',
+     ['수원 행궁동 벽화마을', '화성 둘레 골목 벽화와 카페'], ['水原行宫洞壁画村', '华城旁的壁画小巷与咖啡馆'], ['Suwon Haenggung-dong Mural Village', 'Mural alleys and cafes by the fortress'], ['水原行宮洞壁画村', '華城そばの壁画路地とカフェ']),
+    ('sw_hwaryeong', 'palace', 'suwon', 2000, {}, '경기도 수원시 팔달구 신풍로23번길 15',
+     ['수원 화령전', '정조 초상을 모신 영전'], ['水原华宁殿', '供奉正祖画像的影殿'], ['Suwon Hwaryeongjeon Shrine', 'Portrait shrine of King Jeongjo'], ['水原華寧殿', '正祖の肖像を祀る影殿']),
+    ('sw_tongdak', 'food', 'suwon', 0, {}, '경기도 수원시 팔달구 정조로 일대 (팔달문시장 곁)',
+     ['수원 통닭거리', '가마솥 통닭집이 모인 골목'], ['水原炸鸡街', '聚集铁锅炸鸡店的小巷'], ['Suwon Fried Chicken Street', 'Alley of cauldron-fried whole chicken shops'], ['水原チキン通り', '釜揚げ丸鶏の店が並ぶ路地']),
+    ('sw_paldal', 'shop', 'suwon', 0, {}, '경기도 수원시 팔달구 정조로 776-2',
+     ['수원 팔달문시장', '정조 때부터 이어진 전통시장'], ['水原八达门市场', '正祖时期延续至今的传统市场'], ['Suwon Paldalmun Market', "Traditional market dating to King Jeongjo's era"], ['水原八達門市場', '正祖の時代から続く伝統市場']),
+    ('sw_jidong', 'food', 'suwon', 0, {}, '경기도 수원시 팔달구 팔달문로 19',
+     ['수원 지동시장 순대골목', '순대전문점 20여 곳이 모인 시장'], ['水原池洞市场血肠巷', '聚集约20家血肠店的市场'], ['Suwon Jidong Market Sundae Alley', 'Market alley of about 20 sundae restaurants'], ['水原池洞市場スンデ通り', '約20軒のスンデ店が集まる市場']),
 ]
 
 # 장소 이름 별칭 (2026-11-13 컨펌 i261113-02) — 사이트 빌드(scripts/build.py link_keys)가 글↔장소 연결에 함께 쓴다.

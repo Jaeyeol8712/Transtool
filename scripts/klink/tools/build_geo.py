@@ -56,6 +56,8 @@ def region_of_code(code, name):
     if code == '32020': return 'wonju'  # 2026-11-29
     if code in ('33011', '33012', '33310'): return 'cheongju'  # 2026-11-30 (KOSTAT 2013 청주시 상당구·흥덕구 + 청원군)
     if code == '31200': return 'paju'  # 2026-11-30
+    if code == '36030': return 'suncheon'  # 2026-12-02 (KOSTAT 2013 순천시)
+    if code in ('31011', '31012', '31013', '31014'): return 'suwon'  # 2026-12-02 (수원시 4개 구)
     if code.startswith('23') and code not in ('23310', '23320'): return 'incheon'  # 2026-11-27 (강화·옹진 제외)
     if code.startswith('22') and code != '22310': return 'daegu'  # 달성군 제외
     return None
@@ -80,7 +82,7 @@ GU_T = {
  '해운대구':['海云台区','Haeundae-gu','海雲台区'],'사하구':['沙下区','Saha-gu','沙下区'],'금정구':['金井区','Geumjeong-gu','金井区'],'연제구':['莲堤区','Yeonje-gu','蓮堤区'],
  '수영구':['水营区','Suyeong-gu','水営区'],'사상구':['沙上区','Sasang-gu','沙上区'],'기장군':['机张郡','Gijang-gun','機張郡'],'제주시':['济州市','Jeju-si','済州市'],
  '서귀포시':['西归浦市','Seogwipo-si','西帰浦市'],'경주시':['庆州市','Gyeongju-si','慶州市'],'강릉시':['江陵市','Gangneung-si','江陵市'],'여수시':['丽水市','Yeosu-si','麗水市'],
- '안동시':['安东市', 'Andong-si', '安東市'],'원주시':['原州市', 'Wonju-si', '原州市'],'청주시상당구':['清州市上党区', 'Sangdang-gu, Cheongju', '清州市上党区'],'청주시흥덕구':['清州市兴德区', 'Heungdeok-gu, Cheongju', '清州市興徳区'],'청원군':['清原郡', 'Cheongwon-gun', '清原郡'],'파주시':['坡州市', 'Paju-si', '坡州市'],'유성구':['儒城区', 'Yuseong-gu', '儒城区'],'대덕구':['大德区', 'Daedeok-gu', '大徳区'],'남해군':['南海郡', 'Namhae-gun', '南海郡'],
+ '안동시':['安东市', 'Andong-si', '安東市'],'원주시':['原州市', 'Wonju-si', '原州市'],'청주시상당구':['清州市上党区', 'Sangdang-gu, Cheongju', '清州市上党区'],'청주시흥덕구':['清州市兴德区', 'Heungdeok-gu, Cheongju', '清州市興徳区'],'청원군':['清原郡', 'Cheongwon-gun', '清原郡'],'파주시':['坡州市', 'Paju-si', '坡州市'],'순천시':['顺天市', 'Suncheon-si', '順天市'],'수원시장안구':['水原市长安区', 'Jangan-gu, Suwon', '水原市長安区'],'수원시권선구':['水原市劝善区', 'Gwonseon-gu, Suwon', '水原市勧善区'],'수원시팔달구':['水原市八达区', 'Paldal-gu, Suwon', '水原市八達区'],'수원시영통구':['水原市灵通区', 'Yeongtong-gu, Suwon', '水原市霊通区'],'유성구':['儒城区', 'Yuseong-gu', '儒城区'],'대덕구':['大德区', 'Daedeok-gu', '大徳区'],'남해군':['南海郡', 'Namhae-gun', '南海郡'],
  '완산구':['完山区','Wansan-gu','完山区'],'군산시':['群山市','Gunsan-si','群山市'],'목포시':['木浦市','Mokpo-si','木浦市'],'단양군':['丹阳郡','Danyang-gun','丹陽郡'],'포항시남구':['浦项市南区','Nam-gu, Pohang','浦項市南区'],'포항시북구':['浦项市北区','Buk-gu, Pohang','浦項市北区'],'속초시':['束草市','Sokcho-si','束草市'],'춘천시':['春川市','Chuncheon-si','春川市'],'통영시':['统营市','Tongyeong-si','統営市'],'울주군':['蔚州郡','Ulju-gun','蔚州郡'],'담양군':['潭阳郡','Damyang-gun','潭陽郡'],'가평군':['加平郡','Gapyeong-gun','加平郡'],'연수구':['延寿区','Yeonsu-gu','延寿区'],'남동구':['南洞区','Namdong-gu','南洞区'],'남구':['南区','Nam-gu','南区'],'부평구':['富平区','Bupyeong-gu','富平区'],'계양구':['桂阳区','Gyeyang-gu','桂陽区'],'수성구':['寿城区','Suseong-gu','寿城区'],'달서구':['达西区','Dalseo-gu','達西区'],'덕진구':['德津区','Deokjin-gu','徳津区'],
 }
 ZONES = {
@@ -187,8 +189,20 @@ ZONES = {
            ('pj_west', ['pj_heyri', 'pj_wisdom'], ['헤이리·출판도시 (예술마을·지혜의숲)', 'Heyri·出版城（艺术村·智慧之林）', 'Heyri & Book City (Art Valley, Forest of Wisdom)', 'ヘイリ・出版都市（芸術村・知恵の森）']),
            ('pj_majang', ['pj_majang'], ['마장호수 (광탄면 출렁다리)', '马场湖（广滩面吊桥）', 'Majang Lake (Gwangtan suspension bridge)', '馬場湖（広灘面の吊り橋）']),
            ('pj_gamak', ['pj_gamak'], ['감악산 (적성면 출렁다리)', '绀岳山（积城面吊桥）', 'Gamaksan (Jeokseong suspension bridge)', '紺岳山（積城面の吊り橋）']),
+],
+ 'suncheon': [
+           ('sc_bay', ['sc_garden', 'sc_wetland'], ['순천만 (국가정원·순천만습지)', '顺天湾（国家庭园·顺天湾湿地）', 'Suncheonman Bay (National Garden, Wetland)', '順天湾（国家庭園・順天湾湿地）']),
+           ('sc_city', ['sc_utjang', 'sc_openset'], ['시내 (웃장·오픈세트장)', '市区（上场·露天拍摄场）', 'Downtown (Utjang Market, Open Set)', '市内（ウッチャン市場・オープンセット）']),
+           ('sc_naganeup', ['sc_naganeupseong'], ['낙안면 (낙안읍성)', '乐安面（乐安邑城）', 'Nagan-myeon (Naganeupseong)', '楽安面（楽安邑城）']),
+           ('sc_seungju', ['sc_seonamsa'], ['승주읍 (선암사)', '升州邑（仙岩寺）', 'Seungju-eup (Seonamsa)', '昇州邑（仙巖寺）']),
+],
+ 'suwon': [
+           ('sw_castle', ['sw_haenggung', 'sw_hwaryeong', 'sw_haenggungdong'], ['화성행궁 (행궁·화령전·행궁동 벽화마을)', '华城行宫（行宫·华宁殿·行宫洞壁画村）', 'Hwaseong Haenggung (Palace, Hwaryeongjeon, Mural Village)', '華城行宮（行宮・華寧殿・行宮洞壁画村）']),
+           ('sw_wall', ['sw_hwaseong'], ['성곽길 (수원화성 장안문 일대)', '城郭路（华城长安门一带）', 'Fortress wall walk (Janganmun area)', '城郭道（華城・長安門一帯）']),
+           ('sw_market', ['sw_tongdak', 'sw_paldal', 'sw_jidong'], ['팔달문 먹거리 (통닭거리·팔달문시장·지동시장)', '八达门美食（炸鸡街·八达门市场·池洞市场）', 'Paldalmun eats (Chicken Street, Paldalmun & Jidong markets)', '八達門グルメ（チキン通り・八達門市場・池洞市場）']),
 ]
 }
+
 HAN = [(37.598,126.808),(37.582,126.826),(37.570,126.860),(37.553,126.893),(37.5435,126.905),(37.536,126.925),(37.534,126.940),(37.527,126.950),
        (37.517,126.959),(37.510,126.980),(37.513,126.996),(37.527,127.012),(37.536,127.018),(37.537,127.035),(37.534,127.059),(37.525,127.065),
        (37.524,127.092),(37.534,127.105),(37.542,127.120),(37.555,127.140),(37.565,127.165)]

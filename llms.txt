@@ -1,6 +1,6 @@
 # 어라운드툴 (aroundtool.com)
 
-> 무료 생활 계산기 171종과, 광고·협찬을 배제하고 선정 근거를 밝힌 전국 28개 지역 맛집 196곳 기록, 국내외 여행 코스·예산 가이드를 제공하는 한국어 사이트입니다. 회원가입 없이 모든 페이지를 볼 수 있습니다.
+> 무료 생활 계산기 174종과, 광고·협찬을 배제하고 선정 근거를 밝힌 전국 28개 지역 맛집 196곳 기록, 국내외 여행 코스·예산 가이드를 제공하는 한국어 사이트입니다. 회원가입 없이 모든 페이지를 볼 수 있습니다.
 
 - 최종 갱신: 2026-10-24
 - 전체 페이지 목록: https://www.aroundtool.com/sitemap.html
@@ -193,6 +193,9 @@
 - [안동 여행 경비](https://www.aroundtool.com/andong_trip_budget_calculator.html): 인원과 박수, 청량리↔안동 KTX-이음 요금 또는 자가용 거리·연비·기름값·통행료, 안동 하회마을·안동 도산서원 입장료, 숙박·식비·안동 안 이동비를 넣으면 안동여행 총경비와 1인당 비용을 계산합니다.
 - [소금산 출렁다리 입장권 가족 요금](https://www.aroundtool.com/sogeumsan_ticket_family_calculator.html): 대인·소인 인원과 코스(케이블카 코스·트레킹 코스)를 고르면 원주 소금산 그랜드밸리 출렁다리·울렁다리 입장권 가족 합계에 미디어아트센터·교통비·식비를 더해 하루 나들이 총액과 1인 평균을 계산합니다.
 - [말레이시아 환율 쿠알라룸푸르 경비](https://www.aroundtool.com/myr_kualalumpur_budget_calculator.html): 1링깃당 환율과 인원, 숙박 수, KLIA 익스프레스 왕복·편도 요금, 시내 그랩·MRT, 숙박·식비를 링깃으로 넣으면 카드 수수료를 더한 쿠알라룸푸르 여행 원화 총액과 1인당 비용을 계산합니다.
+- [가평 입장료 합계](https://www.aroundtool.com/gapyeong_ticket_combo_calculator.html): 성인·청소년·어린이 인원을 넣으면 가평 아침고요수목원과 쁘띠프랑스 입장료를 인원별로 더하고, 교통비·식비를 합쳐 하루 나들이 총액과 1인 평균을 계산합니다.
+- [춘천 스카이워크 케이블카 요금](https://www.aroundtool.com/chuncheon_skywalk_cable_ticket_calculator.html): 소양강 스카이워크 유료·무료 인원과 삼악산 호수케이블카 대인·소인 인원, 일반·크리스탈 캐빈을 고르면 춘천 두 명소 요금 합계와 교통·식비를 더한 총액, 1인 평균을 계산합니다.
+- [싱가포르 환율 경비](https://www.aroundtool.com/sgd_singapore_budget_calculator.html): 1싱가포르달러당 환율과 인원, 숙박 수, 마리나베이샌즈 전망대·가든스 바이 더 베이 온실 입장료, MRT·숙박·식비를 싱가포르달러로 넣으면 카드 수수료를 더한 원화 총액과 1인당 비용을 계산합니다.
 
 ### 텍스트
 - [글자수 세기](https://www.aroundtool.com/character_counter.html): 자기소개서·블로그 원고를 붙여 넣으면 공백 포함·제외 글자 수, 단어 수, 문장 수, 줄 수, 바이트를 실시간으로 세는 글자수 세기 계산기입니다. 입력 내용은 서버로 전송되지 않습니다.
@@ -229,7 +232,7 @@
 - [전남 중부권 맛집 5곳 — 카테고리별 전체 정리](https://www.aroundtool.com/jeonnam-jungbu.html)
 - [전남 서부권 맛집 5곳 — 카테고리별 전체 정리](https://www.aroundtool.com/jeonnam-seobu.html)
 - [전남 남부권 맛집 7곳 — 카테고리별 전체 정리](https://www.aroundtool.com/jeonnam-nambu.html)
-- [제철 음식·시장 안내 95가지 — 제철 시기·먹는 법](https://www.aroundtool.com/season.html)
+- [제철 음식·시장 안내 98가지 — 제철 시기·먹는 법](https://www.aroundtool.com/season.html)
 
 ## 지역별 맛집
 
@@ -369,6 +372,7 @@
 - [제철 제철 음식·시장 고흥 유자](https://www.aroundtool.com/season-goheung-yuja.html)
 - [제철 제철 음식·시장 고성 가리비](https://www.aroundtool.com/season-goseong-garibi.html)
 - [제철 제철 음식·시장 군산 맛집 먹거리](https://www.aroundtool.com/season-gunsan-food.html)
+- [제철 제철 음식·시장 군산이성당](https://www.aroundtool.com/season-gunsan-isungdang.html)
 - [제철 제철 음식·시장 광천 토굴 새우젓](https://www.aroundtool.com/season-gwangcheon-saeujeot.html)
 - [제철 제철 음식·시장 광장시장 먹거리](https://www.aroundtool.com/season-gwangjang-market-food.html)
 - [제철 제철 음식·시장 광주 양동시장 통닭·홍어](https://www.aroundtool.com/season-gwangju-yangdong-market-food.html)
@@ -418,6 +422,8 @@
 - [제철 제철 음식·시장 도루묵](https://www.aroundtool.com/season-sokcho-dorumuk.html)
 - [제철 제철 음식·시장 속초관광수산시장 먹거리](https://www.aroundtool.com/season-sokcho-tourist-fish-market.html)
 - [제철 제철 음식·시장 소래포구 김장 젓갈](https://www.aroundtool.com/season-sorae-jeotgal.html)
+- [제철 제철 음식·시장 순천 맛집 전에 볼 순천 먹거리](https://www.aroundtool.com/season-suncheon-food.html)
+- [제철 제철 음식·시장 수원 맛집 전에 볼 수원 먹거리](https://www.aroundtool.com/season-suwon-food.html)
 - [제철 제철 음식·시장 수원 통닭거리](https://www.aroundtool.com/season-suwon-tongdak-street.html)
 - [제철 제철 음식·시장 통인시장 엽전 도시락](https://www.aroundtool.com/season-tongin-market-dosirak.html)
 - [제철 제철 음식·시장 통영 맛집 전에 볼 통영 먹거리](https://www.aroundtool.com/season-tongyeong-food.html)
@@ -638,6 +644,13 @@
 - [호치민 도심 명소](https://www.aroundtool.com/travel-hochiminh-attractions.html): 호치민 도심 옛 1군의 통일궁 입장료·매표 시간, 중앙우체국, 벤탄 시장 문별 품목과 저녁 시장, 부이비엔 거리 밤 분위기를 하루 걷는 순서로 통일궁 공식·호치민시 관광진흥센터 안내 기준으로 정리했습니다.
 - [괌 먹거리](https://www.aroundtool.com/travel-guam-food.html): 레드라이스·켈라구엔·바비큐·피나데니 소스 같은 차모로 음식과 디저트, 수요일 차모로 빌리지 야시장과 일요일 투몬 쇼핑몰 앞 야시장, 식당 팁 계산까지 괌정부관광청 공식 안내 기준으로 정리했습니다.
 - [방콕 먹거리](https://www.aroundtool.com/travel-bangkok-food.html): 팟타이·똠얌꿍·카오만까이·망고 찰밥이 어떤 음식인지, 짜뚜짝 주말시장과 길 건너 오또꼬 시장, 카오산 로드 근처 미쉐린 빕 구르망 가게, 길거리 음식 먹을 때 주의할 점을 태국관광청·미쉐린 가이드 공식 기준으로 정리했습니다.
+- [유후인 여행](https://www.aroundtool.com/travel-yufuin-attractions.html): 유후인 당일치기와 1박 볼거리를 유후인 역, 유노츠보 거리, 긴린코, 우나기히메 신사, 유후다케까지 걷는 시간과 열차·버스 시각 기준으로 정리했습니다.
+- [코사무이 여행](https://www.aroundtool.com/travel-samui-attractions.html): 코사무이 여행 명소를 빅붓, 나무앙 폭포, 나무앙 사파리 파크, 힌타 힌야이, 왓 쿠나람, 앙통 국립해양공원까지 위치·요금·섬 안 이동 기준으로 정리했습니다.
+- [원주 뮤지엄 산](https://www.aroundtool.com/travel-wonju-museumsan.html): 원주 뮤지엄 산의 기본·단일·시그니처 패스권 요금과 매표 마감, 월요일 휴관, 정원에서 본관·스톤가든·제임스 터렐관으로 이어지는 관람 동선, 같은 지정면 소금산 그랜드밸리와 묶는 순서를 정리했습니다.
+- [남해 독일마을](https://www.aroundtool.com/travel-namhae-german-village.html): 남해 독일마을의 파독전시관 입장료와 화요일 휴무, 걸어서 이어지는 남해 원예예술촌 운영 시간, 차로 옮겨 남해 상주은모래비치에서 마무리하는 반나절 순서를 정리했습니다.
+- [푸꾸옥 가볼 곳](https://www.aroundtool.com/travel-phuquoc-attractions.html): 푸꾸옥 북서쪽 빈원더스·사파리 시간과 입장료, 남쪽 안토이의 혼텀 케이블카·선셋타운 공연 시각, 사오 해변, 즈엉동 야시장 운영 시간을 빈원더스·Sun World 공식 안내 기준으로 정리했습니다.
+- [상하이 가볼 곳](https://www.aroundtool.com/travel-shanghai-attractions.html): 상하이 와이탄 조명 시간, 난징루 보행자 거리, 예원·위위안 상가 야간 관람, 지하철로 가는 주자자오 수향까지 가볼 곳의 운영 시간·요금·이동을 상하이시 정부 공식 안내 기준으로 정리했습니다.
+- [상하이 먹거리](https://www.aroundtool.com/travel-shanghai-food.html): 난샹 샤오룽바오와 먹는 법, 팬에 구운 셩젠, 난징루 노포 쭝쯔 가게와 주자자오 수향의 쭝쯔 집까지 상하이 먹거리를 상하이시 정부 공식 안내 기준으로 정리했습니다.
 
 ## 가이드
 
@@ -783,6 +796,8 @@
 - [하노이 공항에서 시내 — 노이바이 공항 86번 버스·택시·그랩 요금과 시간, 호안끼엠·36거리까지](https://www.aroundtool.com/guide-hanoi-airport-to-city.html)
 - [마닐라 공항에서 시내 — NAIA 터미널별 그랩·공항 택시·UBE 익스프레스 버스 요금과 시간, 인트라무로스·마카티·BGC 가는 법](https://www.aroundtool.com/guide-manila-airport-to-city.html)
 - [나고야 공항에서 시내 — 센트레아 뮤스카이·특급 요금과 시간, 사카에·나고야성·오스 상점가 가는 법](https://www.aroundtool.com/guide-nagoya-airport-to-city.html)
+- [유후인 가는 법 — 후쿠오카 공항·하카타에서 유후인노모리와 고속버스 요금·시간·예약](https://www.aroundtool.com/guide-yufuin-from-fukuoka.html)
+- [괌 렌트카 — 한국 면허·국제운전면허증, 보험, 안전벨트·카시트와 운전 규칙, 투몬에서 사랑의 절벽·이나라한까지](https://www.aroundtool.com/guide-guam-rental-car.html)
 - [2026년 최저임금 및 노동법 변경사항 핵심 요약](https://www.aroundtool.com/guide_2026_wage.html)
 - [2026년 달라지는 연말정산 및 종소세 절세 가이드](https://www.aroundtool.com/guide_2026_tax.html)
 

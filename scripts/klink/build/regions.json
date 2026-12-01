@@ -175,6 +175,20 @@
 "ov": false
 },
 {
+"id": "suncheon",
+"name": "순천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "suwon",
+"name": "수원",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
 "id": "tokyo",
 "name": "도쿄",
 "cc": "jp",
@@ -336,6 +350,13 @@
 "ov": true
 },
 {
+"id": "yufuin",
+"name": "유후인",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
 "id": "taipei",
 "name": "타이베이",
 "cc": "tw",
@@ -457,6 +478,13 @@
 {
 "id": "pattaya",
 "name": "파타야",
+"cc": "th",
+"country": "태국",
+"ov": true
+},
+{
+"id": "samui",
+"name": "코사무이",
 "cc": "th",
 "country": "태국",
 "ov": true

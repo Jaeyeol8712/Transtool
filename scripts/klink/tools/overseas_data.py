@@ -794,4 +794,32 @@ P ml_binondo food 14.6000 120.9743 2 lunch o=F | 비논도 차이나타운|岷�
 Z ml_z4 | 마카티·BGC | Makati & BGC
 P ml_ayala nature 14.5570 121.0240 1 eve o=A | 아얄라 트라이앵글 가든|阿亚拉三角花园|Ayala Triangle Gardens|アヤラ・トライアングル・ガーデン | 마카티 업무 지구 한가운데 공원, 연말 빛 축제 | Park in the heart of Makati, with a year-end light show
 P ml_bgc shop 14.5509 121.0509 2 eve o=S | BGC 하이 스트리트|BGC高街|Bonifacio High Street|ボニファシオ・ハイストリート | 보니파시오 글로벌 시티의 걷기 좋은 쇼핑·식당 거리 | Walkable shopping and dining street in Bonifacio Global City
+
+C yufuin jp 33.2647 131.3564 0 80 | 유후인|由布院|Yufuin|由布院 | 긴린코와 유노츠보 거리, 유후다케가 보이는 온천 마을 | Hot-spring town with Lake Kinrin, Yunotsubo Street and Mt. Yufu views
+A FUK 33.5859 130.4507 130 | 후쿠오카공항|福冈机场|Fukuoka (FUK)|福岡空港
+S yf_stay_station 33.2640 131.3562 | 유후인 역 주변|由布院站周边|Around Yufuin Stn|由布院駅周辺 | 열차·고속버스가 서는 곳, 짐 두고 걷기 편함 | Train and highway-bus hub, easy to arrive and leave
+S yf_stay_kinrinko 33.2652 131.3680 | 긴린코·가와카미|金鳞湖·川上|Lake Kinrin & Kawakami|金鱗湖・川上 | 호수와 유노츠보 거리가 가까운 마을 안쪽 | Inner town by the lake and Yunotsubo Street
+Z yf_z1 | 유후인 마을 | Yufuin Town
+P yf_station fun 33.2647 131.3564 0.5 o=A | 유후인 역|由布院站|Yufuin Station|由布院駅 | 건축가 이소자키 아라타가 설계한 역, 지금은 임시역사 | Isozaki Arata-designed station, now in a temporary building
+P yf_bus fun 33.2642 131.3568 0.25 o=D | 유후인 버스센터|由布院巴士中心|Yufuin Bus Center|由布院駅前バスセンター | 후쿠오카행 고속버스와 유후다케 가는 버스를 타는 곳 | Highway buses to Fukuoka and local buses to Mt. Yufu
+P yf_yunotsubo shop 33.2652 131.3640 1.5 o=S | 유노츠보 거리|汤之坪街道|Yunotsubo Street|湯の坪街道 | 역에서 긴린코로 이어지는 가게·카페·갤러리 길 | Street of shops, cafes and galleries toward Lake Kinrin
+P yf_kinrinko nature 33.2659 131.3690 1 am o=A | 긴린코|金鳞湖|Lake Kinrin|金鱗湖 | 한 바퀴 약 400m 산책로, 겨울 이른 아침 물안개 | 400m lakeside path, morning mist in winter
+P yf_unagi palace 33.2590 131.3630 0.5 o=D | 우나기히메 신사|宇奈岐日女神社|Unagihime Shrine|宇奈岐日女神社 | 유수 도랑이 둘러싼 유후인 마을의 신사 | Village shrine ringed by a flowing moat
+Z yf_z2 | 유후다케 | Mt. Yufu
+P yf_yufudake nature 33.2825 131.3890 5 am o=A | 유후다케|由布岳|Mt. Yufu|由布岳 | 해발 1,583m, 유후인 어디서나 보이는 산 | 1,583m mountain visible from all over Yufuin
+
+C samui th 9.5300 100.0620 0 450 | 코사무이|苏梅岛|Koh Samui|サムイ島 | 빅붓과 폭포, 해변과 앙통 해양공원 | Big Buddha, waterfalls, beaches and Ang Thong Marine Park
+A USM 9.5478 100.0622 15 | 사무이공항|苏梅机场|Samui (USM)|サムイ空港
+S sm_stay_chaweng 9.5300 100.0630 | 차웽|查汶|Chaweng|チャウエン | 공항에서 가깝고 가게와 식당이 많은 번화한 해변 | Busy beach close to the airport with shops and restaurants
+S sm_stay_lamai 9.4760 100.0560 | 라마이|拉迈|Lamai|ラマイ | 힌타 힌야이와 가까운 섬 남동쪽 해변 | Southeast beach near Hin Ta Hin Yai
+Z sm_z1 | 북동쪽 | Northeast
+P sm_bigbuddha palace 9.5316 100.0643 1 am o=D | 빅붓|大佛寺|Big Buddha (Wat Phra Yai)|ビッグブッダ | 코팬섬 위 높이 12m 황금 불상 | 12 m golden Buddha on Ko Fan islet
+Z sm_z2 | 남동쪽·섬 안 | South and interior
+P sm_hintahinyai nature 9.4577 100.0467 0.75 o=A | 힌타 힌야이|公公婆婆石|Hin Ta Hin Yai|ヒンタ・ヒンヤイ | 라마이 남쪽 바닷가의 두 바위 | Two rock formations on the coast south of Lamai
+P sm_khunaram palace 9.4630 100.0020 0.75 o=D | 왓 쿠나람|昆拿兰寺|Wat Khunaram|ワット・クナーラーム | 미라 승려를 모신 절 | Temple that houses a mummified monk
+Z sm_z3 | 나무앙 일대 | Na Muang area
+P sm_namuang nature 9.4667 99.9726 2 am o=D | 나무앙 폭포|那木昂瀑布|Na Muang Waterfall|ナムアン滝 | 2단으로 떨어지는 섬 안 폭포 | Two-tier waterfall in the island's interior
+P sm_safari fun 9.4700 99.9755 2 o=D | 나무앙 사파리 파크|那木昂野生动物园|Namuang Safari Park|ナムアン・サファリパーク | 폭포 두 번째 입구 옆 동물 쇼 | Animal shows beside the second entrance to the waterfall
+Z sm_z4 | 바다 | Sea
+P sm_angthong nature 9.6279 99.6791 8 am o=D | 앙통 국립해양공원|红统国家海洋公园|Ang Thong Marine Park|アントン国立海洋公園 | 42개 섬이 모인 바다 공원, 투어로만 가요 | Archipelago of 42 islands reached by tour
 """

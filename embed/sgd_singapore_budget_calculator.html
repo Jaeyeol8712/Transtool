@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>싱가포르 환율 계산기 | 어라운드툴</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.aroundtool.com/sgd_singapore_budget_calculator.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css?v=2e6d58d0">
+<style>html body{background:#fff!important}.at-tool{margin:0;max-width:none;border:1px solid var(--at-line-2);border-radius:16px}
+.at-embed-credit{margin:.6rem 0 0;font-size:.8125rem;color:var(--at-sub);text-align:right}
+.at-embed-credit a{color:var(--at-ink);font-weight:700;text-decoration:none}.at-embed-credit a:hover{text-decoration:underline}</style>
+
+
+</head>
+<body style="padding:8px">
+<section class="at-tool" aria-label="싱가포르 환율 계산기">
+<p style="margin:0 0 1rem;font-weight:800;font-size:1.0625rem">싱가포르 환율 계산기</p>
+<label for="sd1">환율 (1싱가포르달러당 원)</label>
+<input id="sd1" type="number" inputmode="decimal" value="1038.93" placeholder="예: 1038.93"/>
+<label for="sd2">어른 (명)</label>
+<input id="sd2" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="sd3">어린이 (명, 3~12세)</label>
+<input id="sd3" type="number" inputmode="numeric" value="0" placeholder="예: 0"/>
+<label for="sd4">숙박 수 (박)</label>
+<input id="sd4" type="number" inputmode="numeric" value="3" placeholder="예: 3"/>
+<label for="sd5">마리나베이샌즈 전망대 (스카이파크)</label>
+<select id="sd5"><option value="y" selected>올라간다</option><option value="n">안 간다</option></select>
+<label for="sd6">전망대 어른 · 어린이 (S$, 17시 전 35, 17시 이후 39 / 어린이는 공식 확인 후 입력)</label>
+<input id="sd6" type="number" inputmode="decimal" value="35" placeholder="어른, 예: 35"/>
+<input id="sd7" type="number" inputmode="decimal" value="0" placeholder="어린이, 예: 0"/>
+<label for="sd8">가든스 바이 더 베이 두 온실 통합권</label>
+<select id="sd8"><option value="y" selected>들어간다</option><option value="n">야외 정원만 (무료)</option></select>
+<label for="sd9">온실 통합권 어른 · 어린이 (S$, 외국인)</label>
+<input id="sd9" type="number" inputmode="decimal" value="46" placeholder="어른, 예: 46"/>
+<input id="sd10" type="number" inputmode="decimal" value="32" placeholder="어린이, 예: 32"/>
+<label for="sd11">MRT·버스 (1인 하루, S$, 가정값)</label>
+<input id="sd11" type="number" inputmode="decimal" value="10" placeholder="예: 10"/>
+<label for="sd12">숙박 (1박, S$, 가정값)</label>
+<input id="sd12" type="number" inputmode="decimal" value="200" placeholder="예: 200"/>
+<label for="sd13">식비 (1인 하루, S$, 가정값)</label>
+<input id="sd13" type="number" inputmode="decimal" value="50" placeholder="예: 50"/>
+<label for="sd14">쇼핑·기타 (일행 전체, S$)</label>
+<input id="sd14" type="number" inputmode="decimal" value="100" placeholder="예: 100"/>
+<label for="sd15">카드 수수료율 (%, 현금 환전이면 0)</label>
+<input id="sd15" type="number" inputmode="decimal" value="1.5" placeholder="예: 1.5"/>
+<button onclick="calc_sgd_budget()">싱가포르 경비 계산</button>
+<div class="result" id="result">
+<div class="result-row"><span class="result-label">원화 총액</span><span class="result-value" id="sdT">-</span></div>
+<div class="result-row"><span class="result-label">싱가포르달러 합계</span><span class="result-value" id="sdS" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">1인당</span><span class="result-value" id="sdP" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">입장 · 이동</span><span class="result-value" id="sdE" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">숙박 · 식비 · 기타</span><span class="result-value" id="sdB" style="font-size:1.1rem;color:var(--text);">-</span></div>
+</div>
+<script>
+function sd_v(i){var x=parseFloat(document.getElementById(i).value);return isNaN(x)||x<0?0:x;}
+function sd_s(i,t){document.getElementById(i).textContent=t;}
+function sd_w(x){return Math.round(x).toLocaleString('ko-KR')+'원';}
+function sd_d(x){return 'S$'+(Math.round(x*100)/100).toLocaleString('en-US');}
+function calc_sgd_budget(){
+ var fx=sd_v('sd1'),a=Math.floor(sd_v('sd2')),c=Math.floor(sd_v('sd3')),n=a+c,nt=Math.floor(sd_v('sd4'));
+ if(n<1||fx<=0) return alert('환율과 인원을 입력해주세요.');
+ var mbs=document.getElementById('sd5').value==='y'?a*sd_v('sd6')+c*sd_v('sd7'):0;
+ var gdn=document.getElementById('sd8').value==='y'?a*sd_v('sd9')+c*sd_v('sd10'):0;
+ var mrt=sd_v('sd11')*n*(nt+1),ent=mbs+gdn+mrt;
+ var hot=sd_v('sd12')*nt,food=sd_v('sd13')*n*(nt+1),etc=sd_v('sd14'),sgd=ent+hot+food+etc;
+ var base=sgd*fx,fee=base*Math.min(sd_v('sd15'),100)/100,tot=base+fee;
+ sd_s('sdT',sd_w(tot)+' ('+nt+'박 '+(nt+1)+'일, 수수료 '+sd_w(fee)+')');
+ sd_s('sdS',sd_d(sgd)+' = '+sd_w(base));
+ sd_s('sdP',sd_w(tot/n));
+ sd_s('sdE','전망대 '+sd_d(mbs)+' · 온실 '+sd_d(gdn)+' · MRT '+sd_d(mrt));
+ sd_s('sdB','숙박 '+sd_d(hot)+' · 식비 '+sd_d(food)+' · 기타 '+sd_d(etc));
+ document.getElementById('result').classList.add('show');
+}
+</script>
+</section>
+<p class="at-embed-credit">계산기 제공 <a href="https://www.aroundtool.com/sgd_singapore_budget_calculator.html?utm_source=embed&amp;utm_campaign=sgd_singapore_budget_calculator" target="_blank" rel="noopener">어라운드툴 싱가포르 환율 계산기</a></p>
+</body>
+</html>

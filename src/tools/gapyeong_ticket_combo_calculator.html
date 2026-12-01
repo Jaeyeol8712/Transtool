@@ -1,0 +1,48 @@
+<label for="gp1">성인 (명, 만 19세 이상 등 일반)</label>
+<input id="gp1" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="gp2">청소년 (명, 쁘띠프랑스는 성인과 같은 요금)</label>
+<input id="gp2" type="number" inputmode="numeric" value="1" placeholder="예: 1"/>
+<label for="gp3">어린이 (명, 쁘띠프랑스 36개월~초등학생)</label>
+<input id="gp3" type="number" inputmode="numeric" value="1" placeholder="예: 1"/>
+<label for="gp4">쁘띠프랑스 방문</label>
+<select id="gp4"><option value="y" selected>간다</option><option value="n">안 간다</option></select>
+<label for="gp5">쁘띠프랑스 성인·청소년 · 어린이 (원)</label>
+<input id="gp5" type="number" inputmode="decimal" value="12000" placeholder="성인·청소년, 예: 12000"/>
+<input id="gp6" type="number" inputmode="decimal" value="10000" placeholder="어린이, 예: 10000"/>
+<label for="gp7">아침고요수목원 방문</label>
+<select id="gp7"><option value="y" selected>간다</option><option value="n">안 간다</option></select>
+<label for="gp8">아침고요수목원 성인 · 청소년 · 어린이 (원)</label>
+<input id="gp8" type="number" inputmode="decimal" value="11000" placeholder="성인, 예: 11000"/>
+<input id="gp9" type="number" inputmode="decimal" value="8500" placeholder="청소년, 예: 8500"/>
+<input id="gp10" type="number" inputmode="decimal" value="7500" placeholder="어린이, 예: 7500"/>
+<label for="gp11">교통비 (ITX-청춘·버스·자가용 유류비, 일행 전체, 원)</label>
+<input id="gp11" type="number" inputmode="decimal" value="60000" placeholder="예: 60000"/>
+<label for="gp12">식비 (1인, 원)</label>
+<input id="gp12" type="number" inputmode="decimal" value="20000" placeholder="예: 20000"/>
+<label for="gp13">기타 (간식·체험·기념품, 일행 전체, 원)</label>
+<input id="gp13" type="number" inputmode="decimal" value="0" placeholder="예: 0"/>
+<button onclick="calc_gapyeong_ticket()">가평 입장료 합계 계산</button>
+<div class="result" id="result">
+<div class="result-row"><span class="result-label">가평 나들이 총액</span><span class="result-value" id="gpT">-</span></div>
+<div class="result-row"><span class="result-label">입장료 합계</span><span class="result-value" id="gpE" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">교통 · 식비 · 기타</span><span class="result-value" id="gpB" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">1인 평균</span><span class="result-value" id="gpP" style="font-size:1.1rem;color:var(--text);">-</span></div>
+</div>
+<script>
+function gp_v(i){var x=parseFloat(document.getElementById(i).value);return isNaN(x)||x<0?0:x;}
+function gp_s(i,t){document.getElementById(i).textContent=t;}
+function gp_w(x){return Math.round(x).toLocaleString('ko-KR')+'원';}
+function calc_gapyeong_ticket(){
+ var a=Math.floor(gp_v('gp1')),y=Math.floor(gp_v('gp2')),c=Math.floor(gp_v('gp3')),n=a+y+c;
+ if(n<1) return alert('인원을 입력해주세요.');
+ var pf=0,mc=0,lab=[];
+ if(document.getElementById('gp4').value==='y'){pf=(a+y)*gp_v('gp5')+c*gp_v('gp6');lab.push('쁘띠프랑스 '+gp_w(pf));}
+ if(document.getElementById('gp7').value==='y'){mc=a*gp_v('gp8')+y*gp_v('gp9')+c*gp_v('gp10');lab.push('아침고요수목원 '+gp_w(mc));}
+ var ent=pf+mc,tr=gp_v('gp11'),food=gp_v('gp12')*n,etc=gp_v('gp13'),tot=ent+tr+food+etc;
+ gp_s('gpT',gp_w(tot)+' ('+n+'명)');
+ gp_s('gpE',gp_w(ent)+(lab.length?' ('+lab.join(' · ')+')':''));
+ gp_s('gpB','교통 '+gp_w(tr)+' · 식비 '+gp_w(food)+' · 기타 '+gp_w(etc));
+ gp_s('gpP',gp_w(tot/n));
+ document.getElementById('result').classList.add('show');
+}
+</script>

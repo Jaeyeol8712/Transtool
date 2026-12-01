@@ -42,7 +42,9 @@ const REGIONS = {
   daejeon:   { lat: 36.3500, lng: 127.3850, sub: true, air: 'ICN', fromSeoul: 60, t: ['대전', '大田', 'Daejeon', '大田'] },
   wonju:     { lat: 37.3600, lng: 127.9200, sub: false, air: 'ICN', fromSeoul: 60, t: ['원주', '原州', 'Wonju', '原州'] },
   cheongju:  { lat: 36.6400, lng: 127.4890, sub: false, air: 'ICN', fromSeoul: 100, t: ['청주', '清州', 'Cheongju', '清州'] },
-  paju:      { lat: 37.8100, lng: 126.8000, sub: false, air: 'ICN', fromSeoul: 60, t: ['파주', '坡州', 'Paju', '坡州'] }
+  paju:      { lat: 37.8100, lng: 126.8000, sub: false, air: 'ICN', fromSeoul: 60, t: ['파주', '坡州', 'Paju', '坡州'] },
+  suncheon:  { lat: 34.9500, lng: 127.4870, sub: false, air: 'ICN', fromSeoul: 150, t: ['순천', '顺天', 'Suncheon', '順天'] },
+  suwon:     { lat: 37.2636, lng: 127.0286, sub: false, air: 'ICN', fromSeoul: 60, t: ['수원', '水原', 'Suwon', '水原'] }
 };
 const KR_IDS = Object.keys(REGIONS);
 for (const r of KR_IDS) REGIONS[r].cc = 'kr';
@@ -151,7 +153,11 @@ const STAYS = [
   ["cj_stay_center", "cheongju", 36.635, 127.488, ["성안길·도심 주변 (상당구)", "城内街·市中心周边（上党区）", "Seongan-gil & downtown (Sangdang-gu)", "城内通り・都心周辺（上党区）"], ["삼겹살거리·육거리시장·수암골까지 걸어서나 짧은 택시로 다니기 편해요", "步行或短程出租车可到五花肉街、六岔路市场和寿岩谷", "Walk or take a short taxi to the pork belly street, Yukgeori Market and Suamgol", "サムギョプサル通り・六叉路市場・寿岩谷へ徒歩や短いタクシーで"]],
   ["cj_stay_terminal", "cheongju", 36.626, 127.432, ["청주고속버스터미널 주변 (흥덕구 가경동)", "清州高速巴士客运站周边（兴德区佳景洞）", "Cheongju Express Bus Terminal area (Gagyeong-dong)", "清州高速バスターミナル周辺（興徳区佳景洞）"], ["서울에서 버스로 오가기 편하고 오송역 방면으로 나가기 좋은 거점", "往返首尔的巴士方便，去五松站也顺路", "Handy for buses to Seoul and heading out toward Osong Station", "ソウル行きバスに便利で五松駅方面へも出やすい拠点"]],
   ["pj_stay_munsan", "paju", 37.8546, 126.788, ["문산역 주변 (문산읍)", "汶山站周边", "Munsan Station area", "汶山駅周辺"], ["경의중앙선 역 앞이라 아침 일찍 임진각 DMZ 매표소로 가기 편해요", "京义中央线站前，早上去临津阁DMZ售票处方便", "By the Gyeongui-Jungang Line, handy for an early Imjingak DMZ ticket", "京義中央線の駅前、朝早く臨津閣DMZ売り場へ便利"]],
-  ["pj_stay_unjeong", "paju", 37.715, 126.755, ["운정신도시 주변 (운정역)", "云井新城周边（云井站）", "Unjeong New Town (Unjeong Station)", "雲井新都市周辺（雲井駅）"], ["헤이리·출판도시와 가깝고 서울로 돌아가기 쉬운 남쪽 거점", "靠近Heyri和出版城，回首尔方便", "Near Heyri and Book City, easy back to Seoul", "ヘイリ・出版都市に近くソウルへ戻りやすい"]]
+  ["pj_stay_unjeong", "paju", 37.715, 126.755, ["운정신도시 주변 (운정역)", "云井新城周边（云井站）", "Unjeong New Town (Unjeong Station)", "雲井新都市周辺（雲井駅）"], ["헤이리·출판도시와 가깝고 서울로 돌아가기 쉬운 남쪽 거점", "靠近Heyri和出版城，回首尔方便", "Near Heyri and Book City, easy back to Seoul", "ヘイリ・出版都市に近くソウルへ戻りやすい"]],
+  ["sc_stay_station", "suncheon", 34.945, 127.504, ["순천역 주변 (조곡동)", "顺天站周边（鸟谷洞）", "Suncheon Station area", "順天駅周辺"], ["KTX로 오가기 편하고 웃장까지 짧은 택시로 다니기 좋아요", "乘KTX往返方便，到上场乘短程出租车即可", "Handy for KTX arrivals and a short taxi to Utjang Market", "KTXで行き来しやすく、ウッチャン市場へもタクシーですぐ"]],
+  ["sc_stay_bay", "suncheon", 34.925, 127.508, ["순천만·국가정원 주변 (오천동)", "顺天湾·国家庭园周边（梧川洞）", "Suncheonman Bay & National Garden area", "順天湾・国家庭園周辺"], ["국가정원·순천만습지를 아침 일찍 가기 좋은 거점", "便于清早前往国家庭园和顺天湾湿地", "A good base for early starts at the garden and wetland", "国家庭園・順天湾湿地へ朝早く行きやすい拠点"]],
+  ["sw_stay_haenggung", "suwon", 37.28, 127.015, ["화성행궁·팔달문 주변 (팔달구)", "华城行宫·八达门周边（八达区）", "Hwaseong Haenggung & Paldalmun area (Paldal-gu)", "華城行宮・八達門周辺（八達区）"], ["행궁·시장·통닭거리가 걸어서 닿는 중심가", "行宫、市场和炸鸡街都在步行范围内的市中心", "Palace, markets and chicken street all within walking distance", "行宮・市場・チキン通りが徒歩圏の中心街"]],
+  ["sw_stay_station", "suwon", 37.266, 127.001, ["수원역 주변 (팔달구)", "水原站周边（八达区）", "Suwon Station area (Paldal-gu)", "水原駅周辺（八達区）"], ["지하철·기차로 오가기 편하고 버스로 화성행궁까지 약 15분", "地铁和火车往返方便，乘公交约15分钟到华城行宫", "Easy by subway and train; about 15 min by bus to Hwaseong Haenggung", "地下鉄・列車で便利、バスで華城行宮まで約15分"]]
 ].concat(OVD.stays).map(([id, r, lat, lng, t, st]) => ({ id, r, lat, lng, t, st }));
 const STAY_BY = Object.fromEntries(STAYS.map(s => [s.id, s]));
 const REGION_TAG = {
@@ -179,7 +185,9 @@ const REGION_TAG = {
   daejeon: ["한빛탑·한밭수목원과 칼국수·성심당 빵으로 이름난 KTX 1시간 과학 도시", "以韩光塔、树木园、刀切面和圣心堂面包闻名的科学之城", "Science city of Hanbit Tower, kalguksu and Sungsimdang bread, an hour by KTX", "ハンビッ塔と樹木園、カルグクスと聖心堂のパンで知られる科学の町"],
   wonju: ["뮤지엄 산과 소금산 출렁다리, 치악산을 KTX-이음으로 잇는 강원 관문 도시", "以山博物馆、小金山吊桥和雉岳山闻名的江原门户城市", "Gangwon's gateway city of Museum SAN, Sogeumsan bridges and Chiaksan", "ミュージアムSAN・小金山の吊り橋・雉岳山の江原の玄関都市"],
   cheongju: ["대통령 별장 청남대와 상당산성, 간장 삼겹살로 이름난 충북 도청 도시", "以青南台、上党山城和酱油五花肉闻名的忠北首府", "Chungbuk's capital of Cheongnamdae villa, Sangdang fortress and soy-dipped pork belly", "青南台と上党山城、醤油サムギョプサルで知られる忠北の道庁所在地"],
-  paju: ["임진각·DMZ와 마장호수·감악산 출렁다리, 헤이리 예술마을을 묶는 서울 북쪽 근교 도시", "临津阁·DMZ、马场湖与绀岳山吊桥、Heyri艺术村所在的首尔北郊城市", "Seoul's northern neighbor of Imjingak, the DMZ, lake bridges and Heyri", "臨津閣・DMZ、二つの吊り橋、ヘイリ芸術村のソウル北の近郊都市"]
+  paju: ["임진각·DMZ와 마장호수·감악산 출렁다리, 헤이리 예술마을을 묶는 서울 북쪽 근교 도시", "临津阁·DMZ、马场湖与绀岳山吊桥、Heyri艺术村所在的首尔北郊城市", "Seoul's northern neighbor of Imjingak, the DMZ, lake bridges and Heyri", "臨津閣・DMZ、二つの吊り橋、ヘイリ芸術村のソウル北の近郊都市"],
+  suncheon: ["순천만 갈대와 국가정원, 낙안읍성이 있는 전남 동부 도시", "有顺天湾芦苇、国家庭园和乐安邑城的全南东部城市", "Jeonnam city of Suncheonman reeds, national garden and Naganeupseong", "順天湾の葦原と国家庭園、楽安邑城がある全南東部の都市"],
+  suwon: ["세계유산 수원화성과 화성행궁, 왕갈비·통닭·순대로 이름난 경기도 도청 도시", "以世界遗产水原华城、华城行宫和排骨、炸鸡、血肠闻名的京畿道首府", "Gyeonggi's capital of Hwaseong Fortress, the palace, galbi, fried chicken and sundae", "世界遺産の水原華城と華城行宮、カルビ・チキン・スンデで知られる京畿道の道庁所在地"]
 };
 
 for (const r of OV_IDS) REGION_TAG[r] = REGIONS[r].tag;

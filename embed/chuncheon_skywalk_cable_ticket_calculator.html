@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소양강 스카이워크 입장료 계산기 | 어라운드툴</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.aroundtool.com/chuncheon_skywalk_cable_ticket_calculator.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css?v=2e6d58d0">
+<style>html body{background:#fff!important}.at-tool{margin:0;max-width:none;border:1px solid var(--at-line-2);border-radius:16px}
+.at-embed-credit{margin:.6rem 0 0;font-size:.8125rem;color:var(--at-sub);text-align:right}
+.at-embed-credit a{color:var(--at-ink);font-weight:700;text-decoration:none}.at-embed-credit a:hover{text-decoration:underline}</style>
+
+
+</head>
+<body style="padding:8px">
+<section class="at-tool" aria-label="소양강 스카이워크 입장료 계산기">
+<p style="margin:0 0 1rem;font-weight:800;font-size:1.0625rem">소양강 스카이워크 입장료 계산기</p>
+<label for="cc1">소양강 스카이워크 유료 인원 (명)</label>
+<input id="cc1" type="number" inputmode="numeric" value="4" placeholder="예: 4"/>
+<label for="cc2">소양강 스카이워크 무료 인원 (명, 만 65세 이상·미취학·장애인·국가유공자·춘천 시민, 표는 받아야 함)</label>
+<input id="cc2" type="number" inputmode="numeric" value="0" placeholder="예: 0"/>
+<label for="cc3">스카이워크 입장료 (1인, 원)</label>
+<input id="cc3" type="number" inputmode="decimal" value="2000" placeholder="예: 2000"/>
+<label for="cc4">삼악산 호수케이블카 대인 (명)</label>
+<input id="cc4" type="number" inputmode="numeric" value="4" placeholder="예: 4"/>
+<label for="cc5">삼악산 호수케이블카 소인 (명, 요금은 방문 전 확인)</label>
+<input id="cc5" type="number" inputmode="numeric" value="0" placeholder="예: 0"/>
+<label for="cc6">케이블카 캐빈</label>
+<select id="cc6"><option value="n" selected>일반 캐빈</option><option value="c">크리스탈 캐빈</option></select>
+<label for="cc7">일반 캐빈 대인 (원, 관광공사 표기 23,000~24,000원)</label>
+<input id="cc7" type="number" inputmode="decimal" value="24000" placeholder="예: 24000"/>
+<label for="cc8">크리스탈 캐빈 대인 (원)</label>
+<input id="cc8" type="number" inputmode="decimal" value="28000" placeholder="예: 28000"/>
+<label for="cc9">케이블카 소인 (1인, 원, 확인 못 해 0으로 둠 - 공식 요금 확인 후 입력)</label>
+<input id="cc9" type="number" inputmode="decimal" value="0" placeholder="예: 0"/>
+<label for="cc10">교통비 (ITX-청춘·자가용 유류비 등, 일행 전체, 원)</label>
+<input id="cc10" type="number" inputmode="decimal" value="30000" placeholder="예: 30000"/>
+<label for="cc11">식비·간식·기타 (일행 전체, 원)</label>
+<input id="cc11" type="number" inputmode="decimal" value="60000" placeholder="예: 60000"/>
+<button onclick="calc_chuncheon_ticket()">춘천 요금 합계 계산</button>
+<div class="result" id="result">
+<div class="result-row"><span class="result-label">춘천 나들이 총액</span><span class="result-value" id="ccT">-</span></div>
+<div class="result-row"><span class="result-label">스카이워크 · 케이블카</span><span class="result-value" id="ccE" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">교통 · 기타</span><span class="result-value" id="ccB" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">1인 평균</span><span class="result-value" id="ccP" style="font-size:1.1rem;color:var(--text);">-</span></div>
+</div>
+<script>
+function cc_v(i){var x=parseFloat(document.getElementById(i).value);return isNaN(x)||x<0?0:x;}
+function cc_s(i,t){document.getElementById(i).textContent=t;}
+function cc_w(x){return Math.round(x).toLocaleString('ko-KR')+'원';}
+function calc_chuncheon_ticket(){
+ var sp=Math.floor(cc_v('cc1')),sf=Math.floor(cc_v('cc2')),ca=Math.floor(cc_v('cc4')),ck=Math.floor(cc_v('cc5'));
+ var n=Math.max(sp+sf,ca+ck);
+ if(n<1) return alert('인원을 입력해주세요.');
+ var sky=sp*cc_v('cc3'),adult=document.getElementById('cc6').value==='c'?cc_v('cc8'):cc_v('cc7');
+ var cab=ca*adult+ck*cc_v('cc9'),ent=sky+cab,tr=cc_v('cc10'),etc=cc_v('cc11'),tot=ent+tr+etc;
+ cc_s('ccT',cc_w(tot)+' ('+n+'명 기준)');
+ cc_s('ccE','스카이워크 '+cc_w(sky)+' · 케이블카 '+cc_w(cab)+' ('+(document.getElementById('cc6').value==='c'?'크리스탈':'일반')+' 캐빈)');
+ cc_s('ccB','교통 '+cc_w(tr)+' · 기타 '+cc_w(etc));
+ cc_s('ccP',cc_w(tot/n));
+ document.getElementById('result').classList.add('show');
+}
+</script>
+</section>
+<p class="at-embed-credit">계산기 제공 <a href="https://www.aroundtool.com/chuncheon_skywalk_cable_ticket_calculator.html?utm_source=embed&amp;utm_campaign=chuncheon_skywalk_cable_ticket_calculator" target="_blank" rel="noopener">어라운드툴 소양강 스카이워크 입장료 계산기</a></p>
+</body>
+</html>

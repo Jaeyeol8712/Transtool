@@ -2370,5 +2370,105 @@
  "k-ml-bgc": [
   "Bonifacio High Street",
   "Bonifacio High Street Philippines"
+ ],
+ "k-sc-garden": [
+  "Suncheonman National Garden",
+  "Suncheonman National Garden Korea"
+ ],
+ "k-sc-wetland": [
+  "Suncheonman Bay Wetland",
+  "Suncheonman Bay Wetland Korea"
+ ],
+ "k-sc-naganeupseong": [
+  "Suncheon Naganeupseong Folk Village",
+  "Suncheon Naganeupseong Folk Village Korea"
+ ],
+ "k-sc-utjang": [
+  "Suncheon Utjang Market",
+  "Suncheon Utjang Market Korea"
+ ],
+ "k-sc-seonamsa": [
+  "Suncheon Seonamsa Temple",
+  "Suncheon Seonamsa Temple Korea"
+ ],
+ "k-sc-openset": [
+  "Suncheon Open Set",
+  "Suncheon Open Set Korea"
+ ],
+ "k-sw-haenggung": [
+  "Hwaseong Haenggung Palace",
+  "Hwaseong Haenggung Palace Korea"
+ ],
+ "k-sw-hwaseong": [
+  "Suwon Hwaseong Fortress Wall Walk",
+  "Suwon Hwaseong Fortress Wall Walk Korea"
+ ],
+ "k-sw-haenggungdong": [
+  "Suwon Haenggung-dong Mural Village",
+  "Suwon Haenggung-dong Mural Village Korea"
+ ],
+ "k-sw-tongdak": [
+  "Suwon Fried Chicken Street",
+  "Suwon Fried Chicken Street Korea"
+ ],
+ "k-sw-paldal": [
+  "Suwon Paldalmun Market",
+  "Suwon Paldalmun Market Korea"
+ ],
+ "k-sw-jidong": [
+  "Suwon Jidong Market Sundae Alley",
+  "Suwon Jidong Market Sundae Alley Korea"
+ ],
+ "k-sw-hwaryeong": [
+  "Suwon Hwaryeongjeon Shrine",
+  "Suwon Hwaryeongjeon Shrine Korea"
+ ],
+ "k-yf-station": [
+  "Yufuin Station",
+  "Yufuin Station Japan"
+ ],
+ "k-yf-bus": [
+  "Yufuin Bus Center",
+  "Yufuin Bus Center Japan"
+ ],
+ "k-yf-yunotsubo": [
+  "Yunotsubo Street",
+  "Yunotsubo Street Japan"
+ ],
+ "k-yf-kinrinko": [
+  "Lake Kinrin",
+  "Lake Kinrin Japan"
+ ],
+ "k-yf-unagi": [
+  "Unagihime Shrine",
+  "Unagihime Shrine Japan"
+ ],
+ "k-yf-yufudake": [
+  "Mt. Yufu",
+  "Mt. Yufu Japan"
+ ],
+ "k-sm-bigbuddha": [
+  "Big Buddha (Wat Phra Yai)",
+  "Big Buddha (Wat Phra Yai) Thailand"
+ ],
+ "k-sm-namuang": [
+  "Na Muang Waterfall",
+  "Na Muang Waterfall Thailand"
+ ],
+ "k-sm-safari": [
+  "Namuang Safari Park",
+  "Namuang Safari Park Thailand"
+ ],
+ "k-sm-hintahinyai": [
+  "Hin Ta Hin Yai",
+  "Hin Ta Hin Yai Thailand"
+ ],
+ "k-sm-khunaram": [
+  "Wat Khunaram",
+  "Wat Khunaram Thailand"
+ ],
+ "k-sm-angthong": [
+  "Ang Thong Marine Park",
+  "Ang Thong Marine Park Thailand"
  ]
 }
