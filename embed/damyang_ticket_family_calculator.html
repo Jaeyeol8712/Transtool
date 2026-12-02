@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>담양 죽녹원 입장료 계산기 | 어라운드툴</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.aroundtool.com/damyang_ticket_family_calculator.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css?v=2e6d58d0">
+<style>html body{background:#fff!important}.at-tool{margin:0;max-width:none;border:1px solid var(--at-line-2);border-radius:16px}
+.at-embed-credit{margin:.6rem 0 0;font-size:.8125rem;color:var(--at-sub);text-align:right}
+.at-embed-credit a{color:var(--at-ink);font-weight:700;text-decoration:none}.at-embed-credit a:hover{text-decoration:underline}</style>
+
+
+</head>
+<body style="padding:8px">
+<section class="at-tool" aria-label="담양 죽녹원 입장료 계산기">
+<p style="margin:0 0 1rem;font-weight:800;font-size:1.0625rem">담양 죽녹원 입장료 계산기</p>
+<label for="dy1">성인 (명)</label>
+<input id="dy1" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="dy2">청소년 (명)</label>
+<input id="dy2" type="number" inputmode="numeric" value="1" placeholder="예: 1"/>
+<label for="dy3">어린이 (명, 죽녹원은 초등학생)</label>
+<input id="dy3" type="number" inputmode="numeric" value="1" placeholder="예: 1"/>
+<label for="dy4">죽녹원 방문</label>
+<select id="dy4"><option value="y" selected>간다</option><option value="n">안 간다</option></select>
+<label for="dy5">죽녹원 성인 · 청소년 · 어린이 (원)</label>
+<input id="dy5" type="number" inputmode="decimal" value="3000" placeholder="성인, 예: 3000"/>
+<input id="dy6" type="number" inputmode="decimal" value="1500" placeholder="청소년, 예: 1500"/>
+<input id="dy7" type="number" inputmode="decimal" value="1000" placeholder="어린이, 예: 1000"/>
+<label for="dy8">담양 메타세쿼이아길 방문</label>
+<select id="dy8"><option value="y" selected>간다</option><option value="n">안 간다</option></select>
+<label for="dy9">메타세쿼이아길 성인 · 청소년 · 어린이 (원, 청소년 요금은 확인 못 해 성인 값)</label>
+<input id="dy9" type="number" inputmode="decimal" value="2000" placeholder="성인, 예: 2000"/>
+<input id="dy10" type="number" inputmode="decimal" value="2000" placeholder="청소년, 예: 2000"/>
+<input id="dy11" type="number" inputmode="decimal" value="1000" placeholder="어린이, 예: 1000"/>
+<label for="dy12">소쇄원 방문</label>
+<select id="dy12"><option value="y" selected>간다</option><option value="n">안 간다</option></select>
+<label for="dy13">소쇄원 성인 · 청소년 · 어린이 (원)</label>
+<input id="dy13" type="number" inputmode="decimal" value="2000" placeholder="성인, 예: 2000"/>
+<input id="dy14" type="number" inputmode="decimal" value="1000" placeholder="청소년, 예: 1000"/>
+<input id="dy15" type="number" inputmode="decimal" value="700" placeholder="어린이, 예: 700"/>
+<label for="dy16">교통비 (버스·자가용 유류비·통행료, 일행 전체, 원)</label>
+<input id="dy16" type="number" inputmode="decimal" value="60000" placeholder="예: 60000"/>
+<label for="dy17">식비 (1인, 원)</label>
+<input id="dy17" type="number" inputmode="decimal" value="20000" placeholder="예: 20000"/>
+<label for="dy18">기타 (간식·주차·기념품, 일행 전체, 원)</label>
+<input id="dy18" type="number" inputmode="decimal" value="0" placeholder="예: 0"/>
+<button onclick="calc_damyang_ticket()">담양 입장료 합계 계산</button>
+<div class="result" id="result">
+<div class="result-row"><span class="result-label">담양 나들이 총액</span><span class="result-value" id="dyT">-</span></div>
+<div class="result-row"><span class="result-label">입장료 합계</span><span class="result-value" id="dyE" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">교통 · 식비 · 기타</span><span class="result-value" id="dyB" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">1인 평균</span><span class="result-value" id="dyP" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">메타세쿼이아길 환급 상품권</span><span class="result-value" id="dyR" style="font-size:1.1rem;color:var(--text);">-</span></div>
+</div>
+<script>
+function dy_v(i){var x=parseFloat(document.getElementById(i).value);return isNaN(x)||x<0?0:x;}
+function dy_s(i,t){document.getElementById(i).textContent=t;}
+function dy_w(x){return Math.round(x).toLocaleString('ko-KR')+'원';}
+function calc_damyang_ticket(){
+ var a=Math.floor(dy_v('dy1')),y=Math.floor(dy_v('dy2')),c=Math.floor(dy_v('dy3')),n=a+y+c;
+ if(n<1) return alert('인원을 입력해주세요.');
+ var ent=0,mt=0,lb=[];
+ function sum(s,i,j,k,name){if(document.getElementById(s).value!=='y') return 0;var x=a*dy_v(i)+y*dy_v(j)+c*dy_v(k);ent+=x;lb.push(name+' '+dy_w(x));return x;}
+ sum('dy4','dy5','dy6','dy7','죽녹원');
+ mt=sum('dy8','dy9','dy10','dy11','메타세쿼이아길');
+ sum('dy12','dy13','dy14','dy15','소쇄원');
+ var tr=dy_v('dy16'),food=dy_v('dy17')*n,etc=dy_v('dy18'),tot=ent+tr+food+etc;
+ dy_s('dyT',dy_w(tot)+' ('+n+'명)');
+ dy_s('dyE',dy_w(ent)+(lb.length?' ('+lb.join(' · ')+')':''));
+ dy_s('dyB','교통 '+dy_w(tr)+' · 식비 '+dy_w(food)+' · 기타 '+dy_w(etc));
+ dy_s('dyP',dy_w(tot/n));
+ dy_s('dyR',mt>0?dy_w(mt)+' (담양 가맹점에서 사용, 총액에서 빼지 않음)':'해당 없음');
+ document.getElementById('result').classList.add('show');
+}
+</script>
+</section>
+<p class="at-embed-credit">계산기 제공 <a href="https://www.aroundtool.com/damyang_ticket_family_calculator.html?utm_source=embed&amp;utm_campaign=damyang_ticket_family_calculator" target="_blank" rel="noopener">어라운드툴 담양 죽녹원 입장료 계산기</a></p>
+</body>
+</html>

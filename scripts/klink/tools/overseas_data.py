@@ -822,4 +822,36 @@ P sm_namuang nature 9.4667 99.9726 2 am o=D | 나무앙 폭포|那木昂瀑布|N
 P sm_safari fun 9.4700 99.9755 2 o=D | 나무앙 사파리 파크|那木昂野生动物园|Namuang Safari Park|ナムアン・サファリパーク | 폭포 두 번째 입구 옆 동물 쇼 | Animal shows beside the second entrance to the waterfall
 Z sm_z4 | 바다 | Sea
 P sm_angthong nature 9.6279 99.6791 8 am o=D | 앙통 국립해양공원|红统国家海洋公园|Ang Thong Marine Park|アントン国立海洋公園 | 42개 섬이 모인 바다 공원, 투어로만 가요 | Archipelago of 42 islands reached by tour
+
+C beijing cn 39.9100 116.3970 1 130 | 베이징|北京|Beijing|北京 | 자금성과 천단공원, 이화원과 만리장성 | Forbidden City, Temple of Heaven, Summer Palace and the Great Wall
+A PEK 40.0799 116.6031 40 | 베이징 서우두공항|首都机场|Beijing Capital (PEK)|北京首都空港
+A PKX 39.5098 116.4105 50 | 베이징 다싱공항|大兴机场|Beijing Daxing (PKX)|北京大興空港
+S bj_stay_wangfujing 39.9140 116.4110 | 왕푸징|王府井|Wangfujing|王府井 | 자금성 동쪽의 번화가 | Busy shopping area east of the Forbidden City
+S bj_stay_qianmen 39.8990 116.3980 | 첸먼|前门|Qianmen|前門 | 천안문광장 남쪽, 천단공원으로 가기 좋은 곳 | South of Tiananmen Square, handy for the Temple of Heaven
+Z bj_z1 | 도심 | Central Beijing
+P bj_forbidden palace 39.9163 116.3972 3 am o=D x=1 | 자금성|故宫|Forbidden City|紫禁城 | 고궁박물원, 월요일 휴관·예약제 | The Palace Museum, booking required, closed Mondays
+P bj_tiananmen palace 39.9055 116.3976 1 am o=D | 천안문광장|天安门广场|Tiananmen Square|天安門広場 | 실명 예약 후 들어가는 광장 | Square entered with a real-name reservation
+P bj_shichahai night 39.9400 116.3850 2 eve o=A | 스차하이|什刹海|Shichahai|什刹海 | 호수와 후통, 저녁 산책 거리 | Lakes and hutong lanes for an evening stroll
+Z bj_z2 | 남쪽 | South
+P bj_tiantan palace 39.8822 116.4066 2 am o=D | 천단공원|天坛公园|Temple of Heaven|天壇公園 | 기년전과 원구단이 있는 제단 공원 | Altar park with the Hall of Prayer for Good Harvests
+Z bj_z3 | 서북쪽 | Northwest
+P bj_summerpalace palace 39.9999 116.2755 3.5 o=D | 이화원|颐和园|Summer Palace|頤和園 | 쿤밍호와 만수산의 황실 정원 | Imperial garden of Kunming Lake and Longevity Hill
+Z bj_z4 | 근교 | Day trip
+P bj_badaling nature 40.3560 116.0200 5 am o=D | 만리장성 팔달령|八达岭长城|Badaling Great Wall|八達嶺長城 | 시내 서북쪽 약 60km의 장성 | Great Wall section about 60 km northwest of the city
+
+C sapa vn 22.3364 103.8438 0 280 | 사파|沙坝|Sa Pa|サパ | 판시판 케이블카와 계단식 논, 소수민족 마을의 고원 도시 | Highland town with the Fansipan cable car, rice terraces and hill villages
+A HAN 21.2212 105.8072 330 | 노이바이공항|内排机场|Noi Bai (HAN)|ノイバイ空港
+S sa_stay_center 22.3358 103.8425 | 사파 성당·시내 중심|沙坝石教堂·镇中心|Church Square & Town Center|サパ教会・中心部 | 광장과 야시장, 판시판행 열차 타는 곳이 가까운 중심가 | Town center near the square, night market and the train toward Fansipan
+S sa_stay_valley 22.2990 103.8840 | 타반·므엉호아 계곡|大湾村·芒花谷|Ta Van & Muong Hoa Valley|タヴァン・ムオンホア谷 | 계단식 논 사이 홈스테이가 있는 조용한 마을 | Quiet homestays among the rice terraces
+Z sa_z1 | 사파 시내 | Sa Pa Town
+P sa_church palace 22.3355 103.8420 0.5 o=A | 사파 성당|沙坝石教堂|Sa Pa Stone Church|サパ石の教会 | 1935년 완공한 시내 한가운데 화강암 성당 | Granite church in the town center, completed in 1935
+P sa_hamrong nature 22.3372 103.8455 2 am o=D | 함롱산|含龙山|Ham Rong Mountain|ハムロン山 | 성당 뒤로 올라 시내를 내려다보는 산 | Hill behind the church with views over town
+Z sa_z2 | 판시판·깟깟 | Fansipan & Cat Cat
+P sa_fansipan nature 22.3220 103.8220 5 am o=D | 판시판|番西邦峰|Fansipan|ファンシーパン | 케이블카로 오르는 높이 3,143m 봉우리 | 3,143 m summit reached by cable car
+P sa_catcat nature 22.3290 103.8325 2.5 am o=D | 깟깟 마을|猫猫村|Cat Cat Village|カットカット村 | 시내에서 가까운 흐몽족 마을과 폭포 | Hmong village and waterfall close to town
+Z sa_z3 | 므엉호아 계곡 | Muong Hoa Valley
+P sa_tavan nature 22.2985 103.8845 3 o=A | 타반 마을|大湾村|Ta Van Village|タヴァン村 | 계단식 논에 둘러싸인 자이족 마을 | Giay village surrounded by rice terraces
+Z sa_z4 | 폭포·고개 (서쪽) | Waterfall & Pass (west)
+P sa_silverfall nature 22.3615 103.7790 0.75 o=D | 실버 폭포|银瀑布|Silver Waterfall (Thac Bac)|シルバー滝 | 성당에서 약 12km, 100m 넘게 떨어지는 폭포 | Falls of over 100 m, about 12 km from the church
+P sa_oquyho nature 22.3540 103.7735 1 eve o=A | 오꾸이호 고개|乌归湖垭口|O Quy Ho Pass|オクイホー峠 | 라이쩌우로 넘어가는 약 50km 산악 도로 | Mountain road of about 50 km toward Lai Chau
 """

@@ -868,3 +868,5 @@ from daily_1130 import GUIDES_1130  # noqa: E402  (2026-11-30 매일 콘텐츠: 
 GUIDES += GUIDES_1130
 from daily_1202 import GUIDES_1202  # noqa: E402  (2026-12-02 매일 콘텐츠: 유후인 가는 법·괌 렌트카)
 GUIDES += GUIDES_1202
+from daily_1203 import GUIDES_1203  # noqa: E402  (2026-12-03 매일 콘텐츠: 사파 가는 법·가나자와 가는 법)
+GUIDES += GUIDES_1203

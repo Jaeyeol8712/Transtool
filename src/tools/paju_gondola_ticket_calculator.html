@@ -1,0 +1,59 @@
+<label for="pg1">성인 (명, 만 19~64세)</label>
+<input id="pg1" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="pg2">중·고등학생 (명)</label>
+<input id="pg2" type="number" inputmode="numeric" value="0" placeholder="예: 0"/>
+<label for="pg3">초등학생 (명)</label>
+<input id="pg3" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="pg4">경로 (명, 만 65세 이상)</label>
+<input id="pg4" type="number" inputmode="numeric" value="0" placeholder="예: 0"/>
+<label for="pg5">평화곤돌라 (왕복)</label>
+<select id="pg5"><option value="s" selected>일반 캐빈</option><option value="c">크리스탈 캐빈</option><option value="n">안 탄다</option></select>
+<label for="pg6">일반 캐빈 대인(중학생~64세) · 소인 · 우대(65세 이상) (원)</label>
+<input id="pg6" type="number" inputmode="decimal" value="12000" placeholder="대인, 예: 12000"/>
+<input id="pg7" type="number" inputmode="decimal" value="10000" placeholder="소인, 예: 10000"/>
+<input id="pg8" type="number" inputmode="decimal" value="10000" placeholder="우대, 예: 10000"/>
+<label for="pg9">크리스탈 캐빈 대인 · 소인 · 우대 (원)</label>
+<input id="pg9" type="number" inputmode="decimal" value="15000" placeholder="대인, 예: 15000"/>
+<input id="pg10" type="number" inputmode="decimal" value="13000" placeholder="소인, 예: 13000"/>
+<input id="pg11" type="number" inputmode="decimal" value="13000" placeholder="우대, 예: 13000"/>
+<label for="pg12">제3땅굴 (DMZ 평화관광)</label>
+<select id="pg12"><option value="l" selected>승강기(모노레일) 관람</option><option value="w">도보 관람</option><option value="n">안 간다</option></select>
+<label for="pg13">승강기 일반 · 청소년·어린이 · 경로 (원)</label>
+<input id="pg13" type="number" inputmode="decimal" value="12200" placeholder="일반, 예: 12200"/>
+<input id="pg14" type="number" inputmode="decimal" value="9500" placeholder="청소년·어린이, 예: 9500"/>
+<input id="pg15" type="number" inputmode="decimal" value="7700" placeholder="경로, 예: 7700"/>
+<label for="pg16">도보 일반 · 청소년·어린이 · 경로 (원)</label>
+<input id="pg16" type="number" inputmode="decimal" value="9200" placeholder="일반, 예: 9200"/>
+<input id="pg17" type="number" inputmode="decimal" value="7000" placeholder="청소년·어린이, 예: 7000"/>
+<input id="pg18" type="number" inputmode="decimal" value="6200" placeholder="경로, 예: 6200"/>
+<label for="pg19">교통비 (전철·버스·자가용 유류비·주차, 일행 전체, 원)</label>
+<input id="pg19" type="number" inputmode="decimal" value="60000" placeholder="예: 60000"/>
+<label for="pg20">식비 (1인, 원)</label>
+<input id="pg20" type="number" inputmode="decimal" value="20000" placeholder="예: 20000"/>
+<label for="pg21">기타 (간식·기념품 등, 일행 전체, 원)</label>
+<input id="pg21" type="number" inputmode="decimal" value="0" placeholder="예: 0"/>
+<button onclick="calc_paju_gondola()">파주 곤돌라 요금 계산</button>
+<div class="result" id="result">
+<div class="result-row"><span class="result-label">파주 나들이 총액</span><span class="result-value" id="pgT">-</span></div>
+<div class="result-row"><span class="result-label">요금 합계</span><span class="result-value" id="pgE" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">교통 · 식비 · 기타</span><span class="result-value" id="pgB" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">1인 평균</span><span class="result-value" id="pgP" style="font-size:1.1rem;color:var(--text);">-</span></div>
+</div>
+<script>
+function pg_v(i){var x=parseFloat(document.getElementById(i).value);return isNaN(x)||x<0?0:x;}
+function pg_s(i,t){document.getElementById(i).textContent=t;}
+function pg_w(x){return Math.round(x).toLocaleString('ko-KR')+'원';}
+function calc_paju_gondola(){
+ var a=Math.floor(pg_v('pg1')),t=Math.floor(pg_v('pg2')),c=Math.floor(pg_v('pg3')),o=Math.floor(pg_v('pg4')),n=a+t+c+o;
+ if(n<1) return alert('인원을 입력해주세요.');
+ var g=document.getElementById('pg5').value,d=document.getElementById('pg12').value,gv=0,dv=0,lb=[];
+ if(g!=='n'){var p=g==='c'?['pg9','pg10','pg11']:['pg6','pg7','pg8'];gv=(a+t)*pg_v(p[0])+c*pg_v(p[1])+o*pg_v(p[2]);lb.push('곤돌라 '+pg_w(gv));}
+ if(d!=='n'){var q=d==='w'?['pg16','pg17','pg18']:['pg13','pg14','pg15'];dv=a*pg_v(q[0])+(t+c)*pg_v(q[1])+o*pg_v(q[2]);lb.push('제3땅굴 '+pg_w(dv));}
+ var ent=gv+dv,tr=pg_v('pg19'),food=pg_v('pg20')*n,etc=pg_v('pg21'),tot=ent+tr+food+etc;
+ pg_s('pgT',pg_w(tot)+' ('+n+'명)');
+ pg_s('pgE',pg_w(ent)+(lb.length?' ('+lb.join(' · ')+')':''));
+ pg_s('pgB','교통 '+pg_w(tr)+' · 식비 '+pg_w(food)+' · 기타 '+pg_w(etc));
+ pg_s('pgP',pg_w(tot/n));
+ document.getElementById('result').classList.add('show');
+}
+</script>

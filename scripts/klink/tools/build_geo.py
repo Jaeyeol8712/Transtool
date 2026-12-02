@@ -58,6 +58,8 @@ def region_of_code(code, name):
     if code == '31200': return 'paju'  # 2026-11-30
     if code == '36030': return 'suncheon'  # 2026-12-02 (KOSTAT 2013 순천시)
     if code in ('31011', '31012', '31013', '31014'): return 'suwon'  # 2026-12-02 (수원시 4개 구)
+    if code == '33030': return 'jecheon'  # 2026-12-03 (KOSTAT 2013 제천시, 코드 확인 필요)
+    if code == '31270': return 'pocheon'  # 2026-12-03 (KOSTAT 2013 포천시, 코드 확인 필요)
     if code.startswith('23') and code not in ('23310', '23320'): return 'incheon'  # 2026-11-27 (강화·옹진 제외)
     if code.startswith('22') and code != '22310': return 'daegu'  # 달성군 제외
     return None
@@ -82,10 +84,21 @@ GU_T = {
  '해운대구':['海云台区','Haeundae-gu','海雲台区'],'사하구':['沙下区','Saha-gu','沙下区'],'금정구':['金井区','Geumjeong-gu','金井区'],'연제구':['莲堤区','Yeonje-gu','蓮堤区'],
  '수영구':['水营区','Suyeong-gu','水営区'],'사상구':['沙上区','Sasang-gu','沙上区'],'기장군':['机张郡','Gijang-gun','機張郡'],'제주시':['济州市','Jeju-si','済州市'],
  '서귀포시':['西归浦市','Seogwipo-si','西帰浦市'],'경주시':['庆州市','Gyeongju-si','慶州市'],'강릉시':['江陵市','Gangneung-si','江陵市'],'여수시':['丽水市','Yeosu-si','麗水市'],
- '안동시':['安东市', 'Andong-si', '安東市'],'원주시':['原州市', 'Wonju-si', '原州市'],'청주시상당구':['清州市上党区', 'Sangdang-gu, Cheongju', '清州市上党区'],'청주시흥덕구':['清州市兴德区', 'Heungdeok-gu, Cheongju', '清州市興徳区'],'청원군':['清原郡', 'Cheongwon-gun', '清原郡'],'파주시':['坡州市', 'Paju-si', '坡州市'],'순천시':['顺天市', 'Suncheon-si', '順天市'],'수원시장안구':['水原市长安区', 'Jangan-gu, Suwon', '水原市長安区'],'수원시권선구':['水原市劝善区', 'Gwonseon-gu, Suwon', '水原市勧善区'],'수원시팔달구':['水原市八达区', 'Paldal-gu, Suwon', '水原市八達区'],'수원시영통구':['水原市灵通区', 'Yeongtong-gu, Suwon', '水原市霊通区'],'유성구':['儒城区', 'Yuseong-gu', '儒城区'],'대덕구':['大德区', 'Daedeok-gu', '大徳区'],'남해군':['南海郡', 'Namhae-gun', '南海郡'],
+ '안동시':['安东市', 'Andong-si', '安東市'],'원주시':['原州市', 'Wonju-si', '原州市'],'청주시상당구':['清州市上党区', 'Sangdang-gu, Cheongju', '清州市上党区'],'청주시흥덕구':['清州市兴德区', 'Heungdeok-gu, Cheongju', '清州市興徳区'],'청원군':['清原郡', 'Cheongwon-gun', '清原郡'],'파주시':['坡州市', 'Paju-si', '坡州市'],'제천시':['堤川市', 'Jecheon-si', '堤川市'],'포천시':['抱川市', 'Pocheon-si', '抱川市'],'순천시':['顺天市', 'Suncheon-si', '順天市'],'수원시장안구':['水原市长安区', 'Jangan-gu, Suwon', '水原市長安区'],'수원시권선구':['水原市劝善区', 'Gwonseon-gu, Suwon', '水原市勧善区'],'수원시팔달구':['水原市八达区', 'Paldal-gu, Suwon', '水原市八達区'],'수원시영통구':['水原市灵通区', 'Yeongtong-gu, Suwon', '水原市霊通区'],'유성구':['儒城区', 'Yuseong-gu', '儒城区'],'대덕구':['大德区', 'Daedeok-gu', '大徳区'],'남해군':['南海郡', 'Namhae-gun', '南海郡'],
  '완산구':['完山区','Wansan-gu','完山区'],'군산시':['群山市','Gunsan-si','群山市'],'목포시':['木浦市','Mokpo-si','木浦市'],'단양군':['丹阳郡','Danyang-gun','丹陽郡'],'포항시남구':['浦项市南区','Nam-gu, Pohang','浦項市南区'],'포항시북구':['浦项市北区','Buk-gu, Pohang','浦項市北区'],'속초시':['束草市','Sokcho-si','束草市'],'춘천시':['春川市','Chuncheon-si','春川市'],'통영시':['统营市','Tongyeong-si','統営市'],'울주군':['蔚州郡','Ulju-gun','蔚州郡'],'담양군':['潭阳郡','Damyang-gun','潭陽郡'],'가평군':['加平郡','Gapyeong-gun','加平郡'],'연수구':['延寿区','Yeonsu-gu','延寿区'],'남동구':['南洞区','Namdong-gu','南洞区'],'남구':['南区','Nam-gu','南区'],'부평구':['富平区','Bupyeong-gu','富平区'],'계양구':['桂阳区','Gyeyang-gu','桂陽区'],'수성구':['寿城区','Suseong-gu','寿城区'],'달서구':['达西区','Dalseo-gu','達西区'],'덕진구':['德津区','Deokjin-gu','徳津区'],
 }
 ZONES = {
+ 'jecheon': [
+           ('jc_zone_city', ['jc_uirimji', 'jc_museum', 'jc_jungang'], ['시내 (의림지·박물관·중앙시장)', '市区（义林池·博物馆·中央市场）', 'Downtown (Uirimji, Museum, Jungang Market)', '市内（義林池・博物館・中央市場）']),
+           ('jc_zone_lake', ['jc_cablecar', 'jc_cheongpung', 'jc_oksunbong'], ['청풍호 (케이블카·문화유산단지·출렁다리)', '清风湖（缆车·文化遗产园区·吊桥）', 'Cheongpung Lake (Cable Car, Heritage, Bridge)', '清風湖（ケーブルカー・文化遺産・つり橋）']),
+           ('jc_zone_bongyang', ['jc_baeron'], ['봉양읍 (배론성지)', '凤阳邑（舟论圣地）', 'Bongyang (Baeron Holy Site)', '鳳陽邑（舟論聖地）']),
+],
+ 'pocheon': [
+           ('pc_lake', ['pc_sanjeong', 'pc_bidulgi', 'pc_skybridge'], ['영북면 (산정호수·비둘기낭·하늘다리)', '永北面（山井湖·鸽子囊瀑布·天空桥）', 'Yeongbuk (Sanjeong Lake, Falls, Sky Bridge)', '永北面（山井湖・滝・ハヌル橋）']),
+           ('pc_east', ['pc_galbi', 'pc_sansawon'], ['동쪽 (이동갈비마을·산사원)', '东部（二东排骨村·山楂园）', 'East (Idong Galbi Village, Sansawon)', '東部（二東カルビ村・山査園）']),
+           ('pc_central', ['pc_artvalley', 'pc_herbisland'], ['신북면 (아트밸리·허브아일랜드)', '新北面（艺术谷·香草岛）', 'Sinbuk (Art Valley, Herb Island)', '新北面（アートバレー・ハーブアイランド）']),
+           ('pc_south', ['pc_arboretum'], ['남쪽 소흘읍 (국립수목원)', '南部苏屹邑（国立树木园）', 'South, Soheul (National Arboretum)', '南部・蘇屹邑（国立樹木園）']),
+],
  'jeju': [('jj_city', ['jj_pork','jj_dongmun','jj_dutyfree'], ['제주 시내','济州市区','Jeju City','済州市内']),
           ('jj_aewol', ['jj_aewol','jj_sunset'], ['애월','涯月','Aewol','涯月']),
           ('jj_hallim', ['jj_hyeopjae'], ['한림·협재','翰林·挟才','Hallim & Hyeopjae','翰林・挟才']),

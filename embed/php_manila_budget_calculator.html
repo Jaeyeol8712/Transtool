@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>필리핀 환율 계산기 | 어라운드툴</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.aroundtool.com/php_manila_budget_calculator.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css?v=2e6d58d0">
+<style>html body{background:#fff!important}.at-tool{margin:0;max-width:none;border:1px solid var(--at-line-2);border-radius:16px}
+.at-embed-credit{margin:.6rem 0 0;font-size:.8125rem;color:var(--at-sub);text-align:right}
+.at-embed-credit a{color:var(--at-ink);font-weight:700;text-decoration:none}.at-embed-credit a:hover{text-decoration:underline}</style>
+
+
+</head>
+<body style="padding:8px">
+<section class="at-tool" aria-label="필리핀 환율 계산기">
+<p style="margin:0 0 1rem;font-weight:800;font-size:1.0625rem">필리핀 환율 계산기</p>
+<label for="ph1">환율 (1필리핀페소당 원)</label>
+<input id="ph1" type="number" inputmode="decimal" value="20.73" placeholder="예: 20.73"/>
+<label for="ph2">일반 (명)</label>
+<input id="ph2" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="ph3">할인 대상 (명, 18세 미만·60세 이상·학생 등)</label>
+<input id="ph3" type="number" inputmode="numeric" value="0" placeholder="예: 0"/>
+<label for="ph4">숙박 수 (박)</label>
+<input id="ph4" type="number" inputmode="numeric" value="3" placeholder="예: 3"/>
+<label for="ph5">산티아고 요새</label>
+<select id="ph5"><option value="y" selected>들어간다</option><option value="n">안 간다</option></select>
+<label for="ph6">산티아고 요새 일반 · 할인 (페소)</label>
+<input id="ph6" type="number" inputmode="decimal" value="75" placeholder="일반, 예: 75"/>
+<input id="ph7" type="number" inputmode="decimal" value="50" placeholder="할인, 예: 50"/>
+<label for="ph8">산 아구스틴 박물관</label>
+<select id="ph8"><option value="y" selected>들어간다</option><option value="n">안 간다</option></select>
+<label for="ph9">산 아구스틴 박물관 일반 · 할인 (페소)</label>
+<input id="ph9" type="number" inputmode="decimal" value="200" placeholder="일반, 예: 200"/>
+<input id="ph10" type="number" inputmode="decimal" value="160" placeholder="할인, 예: 160"/>
+<label for="ph11">공항 왕복 이동 (일행 전체, 페소, 그랩 편도 약 300~500)</label>
+<input id="ph11" type="number" inputmode="decimal" value="800" placeholder="예: 800"/>
+<label for="ph12">시내 이동 (일행 전체 하루, 페소, 가정값)</label>
+<input id="ph12" type="number" inputmode="decimal" value="400" placeholder="예: 400"/>
+<label for="ph13">숙박 (1박, 페소, 가정값)</label>
+<input id="ph13" type="number" inputmode="decimal" value="3000" placeholder="예: 3000"/>
+<label for="ph14">식비 (1인 하루, 페소, 가정값)</label>
+<input id="ph14" type="number" inputmode="decimal" value="1000" placeholder="예: 1000"/>
+<label for="ph15">쇼핑·기타 (일행 전체, 페소, 가정값)</label>
+<input id="ph15" type="number" inputmode="decimal" value="2000" placeholder="예: 2000"/>
+<label for="ph16">카드 수수료율 (%, 현금 환전이면 0)</label>
+<input id="ph16" type="number" inputmode="decimal" value="1.5" placeholder="예: 1.5"/>
+<button onclick="calc_php_budget()">마닐라 경비 계산</button>
+<div class="result" id="result">
+<div class="result-row"><span class="result-label">원화 총액</span><span class="result-value" id="phT">-</span></div>
+<div class="result-row"><span class="result-label">필리핀페소 합계</span><span class="result-value" id="phS" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">1인당</span><span class="result-value" id="phP" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">입장 · 이동</span><span class="result-value" id="phE" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">숙박 · 식비 · 기타</span><span class="result-value" id="phB" style="font-size:1.1rem;color:var(--text);">-</span></div>
+</div>
+<script>
+function ph_v(i){var x=parseFloat(document.getElementById(i).value);return isNaN(x)||x<0?0:x;}
+function ph_s(i,t){document.getElementById(i).textContent=t;}
+function ph_w(x){return Math.round(x).toLocaleString('ko-KR')+'원';}
+function ph_d(x){return (Math.round(x*100)/100).toLocaleString('en-US')+'페소';}
+function calc_php_budget(){
+ var fx=ph_v('ph1'),a=Math.floor(ph_v('ph2')),c=Math.floor(ph_v('ph3')),n=a+c,nt=Math.floor(ph_v('ph4'));
+ if(n<1||fx<=0) return alert('환율과 인원을 입력해주세요.');
+ var fs=document.getElementById('ph5').value==='y'?a*ph_v('ph6')+c*ph_v('ph7'):0;
+ var sa=document.getElementById('ph8').value==='y'?a*ph_v('ph9')+c*ph_v('ph10'):0;
+ var mv=ph_v('ph11')+ph_v('ph12')*(nt+1),ent=fs+sa+mv;
+ var hot=ph_v('ph13')*nt,food=ph_v('ph14')*n*(nt+1),etc=ph_v('ph15'),php=ent+hot+food+etc;
+ var base=php*fx,fee=base*Math.min(ph_v('ph16'),100)/100,tot=base+fee;
+ ph_s('phT',ph_w(tot)+' ('+nt+'박 '+(nt+1)+'일, 수수료 '+ph_w(fee)+')');
+ ph_s('phS',ph_d(php)+' = '+ph_w(base));
+ ph_s('phP',ph_w(tot/n));
+ ph_s('phE','산티아고 요새 '+ph_d(fs)+' · 산 아구스틴 '+ph_d(sa)+' · 이동 '+ph_d(mv));
+ ph_s('phB','숙박 '+ph_d(hot)+' · 식비 '+ph_d(food)+' · 기타 '+ph_d(etc));
+ document.getElementById('result').classList.add('show');
+}
+</script>
+</section>
+<p class="at-embed-credit">계산기 제공 <a href="https://www.aroundtool.com/php_manila_budget_calculator.html?utm_source=embed&amp;utm_campaign=php_manila_budget_calculator" target="_blank" rel="noopener">어라운드툴 필리핀 환율 계산기</a></p>
+</body>
+</html>

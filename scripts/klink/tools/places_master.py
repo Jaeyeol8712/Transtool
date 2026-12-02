@@ -245,6 +245,21 @@ sw_hwaryeong 37.283 127.0135 9 17 day - 0.5
 sw_tongdak 37.2788 127.0152 11 23 eve any 1
 sw_paldal 37.278 127.0165 9 21 day any 1
 sw_jidong 37.275 127.02 10 21 day any 1
+jc_uirimji 37.174 128.2105 0 24 day - 1
+jc_museum 37.1715 128.2095 9 18 day - 1
+jc_cablecar 36.999 128.17 9.5 18.5 day - 1.5
+jc_cheongpung 37.002 128.172 9 17 day - 1
+jc_oksunbong 36.95 128.248 10 17 day - 1
+jc_baeron 37.16 128.076 9 17 am - 1.5
+jc_jungang 37.137 128.212 9 22 day any 1
+pc_sanjeong 38.0655 127.3144 0 24 day any 1.5
+pc_artvalley 37.9237 127.239 9 18 day - 2
+pc_herbisland 37.9662 127.1335 10 21 eve any 2
+pc_arboretum 37.7595 127.1689 9 17 am - 2.5
+pc_bidulgi 38.082 127.219 9 18 day - 0.5
+pc_skybridge 38.0858 127.2208 9 18 day - 1
+pc_galbi 38.03 127.369 10 21 any any 1.5
+pc_sansawon 37.906 127.3099 8.5 17.5 day - 1
 """
 
 # Changes to existing places (Korean text, category, flags)
@@ -645,6 +660,36 @@ NEW = [
      ['수원 팔달문시장', '정조 때부터 이어진 전통시장'], ['水原八达门市场', '正祖时期延续至今的传统市场'], ['Suwon Paldalmun Market', "Traditional market dating to King Jeongjo's era"], ['水原八達門市場', '正祖の時代から続く伝統市場']),
     ('sw_jidong', 'food', 'suwon', 0, {}, '경기도 수원시 팔달구 팔달문로 19',
      ['수원 지동시장 순대골목', '순대전문점 20여 곳이 모인 시장'], ['水原池洞市场血肠巷', '聚集约20家血肠店的市场'], ['Suwon Jidong Market Sundae Alley', 'Market alley of about 20 sundae restaurants'], ['水原池洞市場スンデ通り', '約20軒のスンデ店が集まる市場']),
+    ('jc_uirimji', 'nature', 'jecheon', 0, {}, '제천시 의림지로 33',
+     ['제천 의림지', '둘레 1.8km의 오래된 저수지'], ['堤川义林池', '环湖1.8公里的古老水库'], ['Uirimji Reservoir', 'Ancient reservoir with a 1.8km lakeside walk'], ['堤川義林池', '周囲1.8kmの古いため池']),
+    ('jc_museum', 'fun', 'jecheon', 2000, {'closed': [1]}, '제천시 의림대로47길 7',
+     ['의림지 역사박물관', '의림지 역사와 생태 전시'], ['义林池历史博物馆', '展示义林池的历史与生态'], ['Uirimji History Museum', 'History and ecology of the old reservoir'], ['義林池歴史博物館', '義林池の歴史と生態の展示']),
+    ('jc_cablecar', 'fun', 'jecheon', 18000, {}, '제천시 청풍면 문화재길 166',
+     ['청풍호반케이블카', '비봉산에 올라 보는 청풍호'], ['清风湖畔缆车', '登飞凤山俯瞰清风湖'], ['Cheongpung Lake Cable Car', 'Ride up Bibongsan for lake views'], ['清風湖畔ケーブルカー', '飛鳳山から清風湖を一望']),
+    ('jc_cheongpung', 'palace', 'jecheon', 3000, {}, '제천시 청풍면 청풍호로 2048',
+     ['청풍문화유산단지', '수몰 지역 문화유산을 옮긴 곳'], ['清风文化遗产园区', '迁建淹没区文化遗产的园区'], ['Cheongpung Cultural Heritage Complex', 'Relocated heritage buildings by the lake'], ['清風文化遺産団地', '水没地域の文化財を移した団地']),
+    ('jc_oksunbong', 'nature', 'jecheon', 3000, {'closed': [1]}, '제천시 수산면 옥순봉로 342-1',
+     ['제천 옥순봉 출렁다리', '청풍호 위 222m 출렁다리'], ['堤川玉笋峰吊桥', '清风湖上222米吊桥'], ['Oksunbong Suspension Bridge', '222m bridge over Cheongpung Lake'], ['堤川玉筍峰つり橋', '清風湖にかかる222mのつり橋']),
+    ('jc_baeron', 'palace', 'jecheon', 0, {}, '제천시 봉양읍 배론성지길 296',
+     ['배론성지', '산골의 천주교 박해기 성지'], ['舟论圣地', '山村里的天主教迫害时期圣地'], ['Baeron Holy Site', 'Catholic shrine from the persecution era'], ['舟論聖地', '山あいのカトリック迫害期の聖地']),
+    ('jc_jungang', 'food', 'jecheon', 0, {}, '제천시 풍양로 108',
+     ['제천 중앙시장', '3·8일 오일장 서는 시장'], ['堤川中央市场', '逢3、8日开集的传统市场'], ['Jecheon Jungang Market', 'Market with a fair on days ending in 3 and 8'], ['堤川中央市場', '3と8の日に市が立つ市場']),
+    ('pc_sanjeong', 'nature', 'pocheon', 0, {}, '포천시 영북면 산정호수로 402',
+     ['포천 산정호수', '둘레길 걷는 산속 호수'], ['抱川山井湖', '可环湖散步的山中湖泊'], ['Pocheon Sanjeong Lake', 'Mountain lake with a walking loop'], ['抱川山井湖', '遊歩道がめぐる山の湖']),
+    ('pc_artvalley', 'fun', 'pocheon', 6000, {}, '포천시 신북면 아트밸리로 234',
+     ['포천아트밸리', '채석장이 변한 호수 공원'], ['抱川艺术谷', '由采石场改造的艺术公园'], ['Pocheon Art Valley', 'Art park in a former granite quarry'], ['抱川アートバレー', '採石場跡のアート公園']),
+    ('pc_herbisland', 'fun', 'pocheon', 10000, {'closed': [3]}, '포천시 신북면 청신로947번길 51',
+     ['포천 허브아일랜드', '허브 정원과 야간 불빛'], ['抱川香草岛', '香草庭园与夜间灯光'], ['Pocheon Herb Island', 'Herb gardens and evening lights'], ['抱川ハーブアイランド', 'ハーブ庭園と夜の灯り']),
+    ('pc_arboretum', 'nature', 'pocheon', 1000, {'closed': [1]}, '포천시 소흘읍 광릉수목원로 509',
+     ['포천 국립수목원', '광릉숲 예약제 수목원'], ['抱川国立树木园', '光陵林中的预约制树木园'], ['Korea National Arboretum', 'Arboretum in Gwangneung Forest'], ['抱川国立樹木園', '光陵の森の予約制樹木園']),
+    ('pc_bidulgi', 'nature', 'pocheon', 0, {}, '포천시 영북면 대회산리 415-2',
+     ['포천 비둘기낭폭포', '현무암 협곡 속 폭포'], ['抱川鸽子囊瀑布', '玄武岩峡谷中的瀑布'], ['Pocheon Bidulginang Falls', 'Waterfall in a basalt gorge'], ['抱川ピドゥルギナン滝', '玄武岩の峡谷にある滝']),
+    ('pc_skybridge', 'nature', 'pocheon', 0, {}, '포천시 영북면 비둘기낭길 211',
+     ['포천 한탄강 하늘다리', '협곡 위 200m 보행교'], ['抱川汉滩江天空桥', '横跨峡谷的200米步行桥'], ['Pocheon Hantangang Sky Bridge', '200 m footbridge over the gorge'], ['抱川漢灘江ハヌル橋', '峡谷に架かる200mの歩道橋']),
+    ('pc_galbi', 'food', 'pocheon', 0, {}, '포천시 이동면 화동로 2078 일대',
+     ['포천 이동갈비마을', '이동갈비 원조 마을'], ['抱川二东排骨村', '二东烤排骨的发源村'], ['Pocheon Idong Galbi Village', 'Home village of Idong short ribs'], ['抱川二東カルビ村', '二東カルビ発祥の村']),
+    ('pc_sansawon', 'fun', 'pocheon', 4000, {}, '포천시 화현면 화동로432번길 25',
+     ['포천 산사원', '시음하는 전통술 박물관'], ['抱川山楂园', '可试饮的传统酒博物馆'], ['Pocheon Sansawon', 'Traditional liquor museum with tasting'], ['抱川山査園', '試飲できる伝統酒の博物館']),
 ]
 
 # 장소 이름 별칭 (2026-11-13 컨펌 i261113-02) — 사이트 빌드(scripts/build.py link_keys)가 글↔장소 연결에 함께 쓴다.

@@ -189,6 +189,20 @@
 "ov": false
 },
 {
+"id": "jecheon",
+"name": "제천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "pocheon",
+"name": "포천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
 "id": "tokyo",
 "name": "도쿄",
 "cc": "jp",
@@ -413,6 +427,13 @@
 "ov": true
 },
 {
+"id": "beijing",
+"name": "베이징",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
 "id": "danang",
 "name": "다낭",
 "cc": "vn",
@@ -450,6 +471,13 @@
 {
 "id": "dalat",
 "name": "달랏",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
+"id": "sapa",
+"name": "사파",
 "cc": "vn",
 "country": "베트남",
 "ov": true
