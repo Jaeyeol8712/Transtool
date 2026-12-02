@@ -2582,5 +2582,13 @@
  "k-pc-sansawon": [
   "Sansawon",
   "Sansawon Pocheon Korea"
- ]
+ ],
+ "b-phuquoc": ["Phu Quoc beach", "Sao beach Phu Quoc"],
+ "b-phuquoc2": ["Phu Quoc cable car", "Duong Dong night market"],
+ "b-yufuin": ["Yufuin no Mori train"],
+ "b-yufuin2": ["Lake Kinrin Yufuin", "Yufuin Mount Yufu"],
+ "b-shanghai": ["Shanghai Bund night"],
+ "b-shanghai2": ["Zhujiajiao ancient town", "Zhujiajiao canal"],
+ "b-guam": ["Guam road car", "Guam Two Lovers Point"],
+ "b-guam2": ["Inarajan natural pool Guam", "Tumon bay Guam"]
 }
