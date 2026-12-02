@@ -60,9 +60,9 @@
      "sessions": 44
     },
     "20261202": {
-     "views": 71,
-     "users": 44,
-     "sessions": 51
+     "views": 80,
+     "users": 47,
+     "sessions": 54
     }
    },
    "days7": [
@@ -127,7 +127,7 @@
      "viewers": 4,
      "clicks": 1,
      "clickers": 1,
-     "site": 71
+     "site": 80
     }
    ],
    "weeks8": [
@@ -209,7 +209,7 @@
      "viewers": 7,
      "clicks": 1,
      "clickers": 1,
-     "site": 207
+     "site": 216
     }
    ],
    "clickSrc7": [
