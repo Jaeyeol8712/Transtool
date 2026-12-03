@@ -4,9 +4,49 @@
     <title>어라운드툴 — 생활 계산기·전국 맛집·여행 가이드</title>
     <link>https://www.aroundtool.com/</link>
     <atom:link href="https://www.aroundtool.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>어딜 가나 가볍게, 여행을 엽니다. 가고 싶은 곳을 저장하면 날짜별 동선과 숙소를 짜 주는 여행 플래너 K링크, 국내외 여행 코스 217곳, 대가 없이 근거를 밝힌 28개 지역 맛집 196곳, 환율·여행 경비를 비롯한 무료 계산기 177종을 한곳에서.</description>
+    <description>어딜 가나 가볍게, 여행을 엽니다. 가고 싶은 곳을 저장하면 날짜별 동선과 숙소를 짜 주는 여행 플래너 K링크, 국내외 여행 코스 220곳, 대가 없이 근거를 밝힌 28개 지역 맛집 196곳, 환율·여행 경비를 비롯한 무료 계산기 178종을 한곳에서.</description>
     <language>ko</language>
     <lastBuildDate>Sat, 24 Oct 2026 09:00:00 +0900</lastBuildDate>
+    <item>
+      <title>유후인 맛집 — 유노츠보 거리·유후인 역 주변 단고지루·도리텐·지도리 가게 시간과 휴무</title>
+      <link>https://www.aroundtool.com/travel-yufuin-food.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/travel-yufuin-food.html</guid>
+      <category>여행</category>
+      <description>유후인에서 먹을 단고지루·도리텐·지도리·분고규를 유후인 역 주변, 유노츠보 거리, 긴린코 순서로 나누고, 오이타현과 유후인 관광 공식에 나온 가게의 가게별 가격, 영업 시간과 쉬는 요일, 역에서 걷는 시간까지 2026년 확인 기준으로 정리했습니다.</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>시라카와고 가는 법 — 다카야마·나고야 버스 요금, 합장가옥 관람, 2027 라이트업 예약</title>
+      <link>https://www.aroundtool.com/travel-takayama-shirakawago.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/travel-takayama-shirakawago.html</guid>
+      <category>여행</category>
+      <description>시라카와고를 다카야마·나고야에서 버스로 가는 시간과 요금, 와다가·민가원 관람료와 겨울 휴무, 전망대 셔틀, 2027년 1월 라이트업 날짜와 사전 예약, 눈길 주의점까지 공식 안내를 바탕으로 정리했습니다.</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>백제문화단지 요금·겨울 관람 시간·휴무·야간개장·관람 동선·주차</title>
+      <link>https://www.aroundtool.com/travel-buyeo-baekje-land.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/travel-buyeo-baekje-land.html</guid>
+      <category>여행</category>
+      <description>부여 백제문화단지의 11~2월 관람 시간과 매표 마감, 월요일 휴무, 입장료와 할인, 야간개장 기간, 사비궁에서 위례성까지의 동선, 정시 해설, 부여 읍내에서 가는 법을 공식 안내로 정리했습니다.</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>미야코지마 렌트카 — 공항 두 곳 수령, 요금 예시와 섬 운전 규칙, 다리·곶 이동 시간</title>
+      <link>https://www.aroundtool.com/guide-miyakojima-rental-car.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/guide-miyakojima-rental-car.html</guid>
+      <category>가이드</category>
+      <description>미야코지마 렌트카를 미야코 공항과 시모지시마 공항에서 받는 방법, 현지 업체 1박 2일 요금과 취소료, 2026년 바뀐 생활도로 속도와 음주 기준, 이라부 대교·히가시헨나자키까지 이동 시간을 정리했습니다.</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>위안화 환율 계산기 — 위안 원화 환산·베이징 자금성·천단공원·만리장성 겨울 여행 경비</title>
+      <link>https://www.aroundtool.com/cny_beijing_budget_calculator.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/cny_beijing_budget_calculator.html</guid>
+      <category>생활툴</category>
+      <description>1위안당 환율과 인원, 숙박 수를 넣으면 베이징 자금성·천단공원·만리장성 팔달령의 겨울 입장료에 교통·숙박·식비와 카드 수수료를 더해 원화 총액과 1인당 비용을 계산합니다.</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>요코하마 가볼 곳 — 컵누들 뮤지엄·에어 캐빈·아카렌가 창고·차이나타운 시간과 요금</title>
       <link>https://www.aroundtool.com/travel-yokohama-attractions.html</link>

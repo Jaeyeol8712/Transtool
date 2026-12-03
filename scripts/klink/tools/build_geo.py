@@ -58,6 +58,7 @@ def region_of_code(code, name):
     if code == '31200': return 'paju'  # 2026-11-30
     if code == '36030': return 'suncheon'  # 2026-12-02 (KOSTAT 2013 순천시)
     if code in ('31011', '31012', '31013', '31014'): return 'suwon'  # 2026-12-02 (수원시 4개 구)
+    if code == '34330': return 'buyeo'  # 2026-12-04 (KOSTAT 2013 부여군, 코드 확인 필요)
     if code == '33030': return 'jecheon'  # 2026-12-03 (KOSTAT 2013 제천시, 코드 확인 필요)
     if code == '31270': return 'pocheon'  # 2026-12-03 (KOSTAT 2013 포천시, 코드 확인 필요)
     if code.startswith('23') and code not in ('23310', '23320'): return 'incheon'  # 2026-11-27 (강화·옹진 제외)
@@ -92,6 +93,12 @@ ZONES = {
            ('jc_zone_city', ['jc_uirimji', 'jc_museum', 'jc_jungang'], ['시내 (의림지·박물관·중앙시장)', '市区（义林池·博物馆·中央市场）', 'Downtown (Uirimji, Museum, Jungang Market)', '市内（義林池・博物館・中央市場）']),
            ('jc_zone_lake', ['jc_cablecar', 'jc_cheongpung', 'jc_oksunbong'], ['청풍호 (케이블카·문화유산단지·출렁다리)', '清风湖（缆车·文化遗产园区·吊桥）', 'Cheongpung Lake (Cable Car, Heritage, Bridge)', '清風湖（ケーブルカー・文化遺産・つり橋）']),
            ('jc_zone_bongyang', ['jc_baeron'], ['봉양읍 (배론성지)', '凤阳邑（舟论圣地）', 'Bongyang (Baeron Holy Site)', '鳳陽邑（舟論聖地）']),
+],
+ 'buyeo': [
+           ('by_zone_town', ['by_busosan', 'by_jeongnimsa', 'by_gungnamji', 'by_museum'], ['부여읍 (부소산성·정림사지·궁남지·박물관)', '扶余邑（扶苏山城·定林寺址·宫南池·博物馆）', 'Buyeo town (Fortress, Jeongnimsa, Pond, Museum)', '扶余邑（扶蘇山城・定林寺址・宮南池・博物館）']),
+           ('by_zone_tombs', ['by_tombs'], ['동쪽 능산리 (부여 왕릉원)', '东部陵山里（扶余王陵园）', 'East, Neungsan-ri (Royal Tombs)', '東部・陵山里（扶余王陵園）']),
+           ('by_zone_gyuam', ['by_land'], ['규암면 (백제문화단지)', '窥岩面（百济文化园区）', 'Gyuam (Baekje Cultural Land)', '窺岩面（百済文化団地）']),
+           ('by_zone_jangam', ['by_giwa'], ['장암면 (백제기와문화관)', '场岩面（百济瓦当文化馆）', 'Jangam (Roof Tile Culture Center)', '場岩面（百済瓦文化館）']),
 ],
  'pocheon': [
            ('pc_lake', ['pc_sanjeong', 'pc_bidulgi', 'pc_skybridge'], ['영북면 (산정호수·비둘기낭·하늘다리)', '永北面（山井湖·鸽子囊瀑布·天空桥）', 'Yeongbuk (Sanjeong Lake, Falls, Sky Bridge)', '永北面（山井湖・滝・ハヌル橋）']),

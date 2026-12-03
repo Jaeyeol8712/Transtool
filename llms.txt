@@ -1,6 +1,6 @@
 # 어라운드툴 (aroundtool.com)
 
-> 무료 생활 계산기 177종과, 광고·협찬을 배제하고 선정 근거를 밝힌 전국 28개 지역 맛집 196곳 기록, 국내외 여행 코스·예산 가이드를 제공하는 한국어 사이트입니다. 회원가입 없이 모든 페이지를 볼 수 있습니다.
+> 무료 생활 계산기 178종과, 광고·협찬을 배제하고 선정 근거를 밝힌 전국 28개 지역 맛집 196곳 기록, 국내외 여행 코스·예산 가이드를 제공하는 한국어 사이트입니다. 회원가입 없이 모든 페이지를 볼 수 있습니다.
 
 - 최종 갱신: 2026-10-24
 - 전체 페이지 목록: https://www.aroundtool.com/sitemap.html
@@ -199,6 +199,7 @@
 - [담양 입장료 합계](https://www.aroundtool.com/damyang_ticket_family_calculator.html): 성인·청소년·어린이 인원을 넣으면 담양 죽녹원, 메타세쿼이아길, 소쇄원 입장료를 인원별로 더하고 교통비·식비를 합친 나들이 총액과 1인 평균, 돌려받는 상품권을 계산합니다.
 - [파주 곤돌라 요금](https://www.aroundtool.com/paju_gondola_ticket_calculator.html): 성인·중고생·초등학생·경로 인원과 평화곤돌라 캐빈, 제3땅굴 관람 방식을 고르면 파주 임진각 평화곤돌라와 DMZ 평화관광 요금에 교통·식비를 더한 총액과 1인 평균을 계산합니다.
 - [필리핀 환율 경비](https://www.aroundtool.com/php_manila_budget_calculator.html): 1필리핀페소당 환율과 인원, 숙박 수, 산티아고 요새 등 입장료와 이동·숙박·식비를 페소로 넣으면 카드 수수료를 더한 마닐라 여행 원화 총액과 1인당 비용을 계산합니다.
+- [위안화 환율 경비](https://www.aroundtool.com/cny_beijing_budget_calculator.html): 1위안당 환율과 인원, 숙박 수를 넣으면 베이징 자금성·천단공원·만리장성 팔달령의 겨울 입장료에 교통·숙박·식비와 카드 수수료를 더해 원화 총액과 1인당 비용을 계산합니다.
 
 ### 텍스트
 - [글자수 세기](https://www.aroundtool.com/character_counter.html): 자기소개서·블로그 원고를 붙여 넣으면 공백 포함·제외 글자 수, 단어 수, 문장 수, 줄 수, 바이트를 실시간으로 세는 글자수 세기 계산기입니다. 입력 내용은 서버로 전송되지 않습니다.
@@ -664,6 +665,9 @@
 - [달랏 가볼 곳](https://www.aroundtool.com/travel-dalat-attractions.html): 베트남 달랏의 크레이지 하우스 입장료와 시간, 다딴라 폭포 알파인 코스터 요금, 죽림선원·로빈힐 케이블카 점심 휴무, 쑤언흐엉 호수 산책까지 하루 반 동선으로 묶어 2026년 기준으로 정리했습니다.
 - [요코하마 가볼 곳](https://www.aroundtool.com/travel-yokohama-attractions.html): 요코하마 컵누들 뮤지엄 휴관일과 입장료, 에어 캐빈 편도·왕복 요금, 아카렌가 창고와 2026년 크리스마스 마켓 입장료, 차이나타운 가는 역까지 하루 순서로 공식 안내를 따라 정리했습니다.
 - [구마모토 먹거리](https://www.aroundtool.com/travel-kumamoto-food.html): 구마모토에서 먹을 바사시, 마늘 향 구마모토 라멘, 당면 요리 타이피엔의 특징과 상점가 주변 가게 시간, 성 아래 사쿠라노바바 조사이엔 영업 시간을 구마모토시·현 관광 안내로 정리했습니다.
+- [백제문화단지 관람 안내](https://www.aroundtool.com/travel-buyeo-baekje-land.html): 부여 백제문화단지의 11~2월 관람 시간과 매표 마감, 월요일 휴무, 입장료와 할인, 야간개장 기간, 사비궁에서 위례성까지의 동선, 정시 해설, 부여 읍내에서 가는 법을 공식 안내로 정리했습니다.
+- [시라카와고·다카야마](https://www.aroundtool.com/travel-takayama-shirakawago.html): 시라카와고를 다카야마·나고야에서 버스로 가는 시간과 요금, 와다가·민가원 관람료와 겨울 휴무, 전망대 셔틀, 2027년 1월 라이트업 날짜와 사전 예약, 눈길 주의점까지 공식 안내를 바탕으로 정리했습니다.
+- [유후인 맛집](https://www.aroundtool.com/travel-yufuin-food.html): 유후인에서 먹을 단고지루·도리텐·지도리·분고규를 유후인 역 주변, 유노츠보 거리, 긴린코 순서로 나누고, 오이타현과 유후인 관광 공식에 나온 가게의 가게별 가격, 영업 시간과 쉬는 요일, 역에서 걷는 시간까지 2026년 확인 기준으로 정리했습니다.
 
 ## 가이드
 
@@ -811,6 +815,7 @@
 - [나고야 공항에서 시내 — 센트레아 뮤스카이·특급 요금과 시간, 사카에·나고야성·오스 상점가 가는 법](https://www.aroundtool.com/guide-nagoya-airport-to-city.html)
 - [유후인 가는 법 — 후쿠오카 공항·하카타에서 유후인노모리와 고속버스 요금·시간·예약](https://www.aroundtool.com/guide-yufuin-from-fukuoka.html)
 - [괌 렌트카 — 한국 면허·국제운전면허증, 보험, 안전벨트·카시트와 운전 규칙, 투몬에서 사랑의 절벽·이나라한까지](https://www.aroundtool.com/guide-guam-rental-car.html)
+- [미야코지마 렌트카 — 공항 두 곳 수령, 요금 예시와 섬 운전 규칙, 다리·곶 이동 시간](https://www.aroundtool.com/guide-miyakojima-rental-car.html)
 - [베트남 사파 가는 법 — 하노이에서 버스·리무진·라오까이 야간열차 시간·요금과 주의점](https://www.aroundtool.com/guide-sapa-from-hanoi.html)
 - [가나자와 가는 법 — 도쿄 출발 호쿠리쿠 신칸센, 고마쓰공항 버스 요금, 주유버스 1일권](https://www.aroundtool.com/guide-kanazawa-from-tokyo.html)
 - [2026년 최저임금 및 노동법 변경사항 핵심 요약](https://www.aroundtool.com/guide_2026_wage.html)

@@ -260,6 +260,13 @@ pc_bidulgi 38.082 127.219 9 18 day - 0.5
 pc_skybridge 38.0858 127.2208 9 18 day - 1
 pc_galbi 38.03 127.369 10 21 any any 1.5
 pc_sansawon 37.906 127.3099 8.5 17.5 day - 1
+by_land 36.3069 126.907 9 17 day - 3
+by_busosan 36.287 126.913 9 17 am - 2
+by_jeongnimsa 36.2795 126.914 9 17 day - 1
+by_gungnamji 36.2695 126.912 0 24 day - 1
+by_museum 36.2757 126.919 9 18 day - 1.5
+by_tombs 36.2776 126.943 9 17 day - 1
+by_giwa 36.248 126.873 10 16 day - 1
 """
 
 # Changes to existing places (Korean text, category, flags)
@@ -690,6 +697,20 @@ NEW = [
      ['포천 이동갈비마을', '이동갈비 원조 마을'], ['抱川二东排骨村', '二东烤排骨的发源村'], ['Pocheon Idong Galbi Village', 'Home village of Idong short ribs'], ['抱川二東カルビ村', '二東カルビ発祥の村']),
     ('pc_sansawon', 'fun', 'pocheon', 4000, {}, '포천시 화현면 화동로432번길 25',
      ['포천 산사원', '시음하는 전통술 박물관'], ['抱川山楂园', '可试饮的传统酒博物馆'], ['Pocheon Sansawon', 'Traditional liquor museum with tasting'], ['抱川山査園', '試飲できる伝統酒の博物館']),
+    ('by_land', 'palace', 'buyeo', 6000, {'closed': [1]}, '부여군 규암면 백제문로 455',
+     ['백제문화단지', '사비궁을 재현한 역사 단지'], ['百济文化园区', '复原百济王宫与寺院的园区'], ['Baekje Cultural Land', 'Recreated Baekje palace and temple'], ['百済文化団地', '百済の王宮と寺を再現した団地']),
+    ('by_busosan', 'nature', 'buyeo', 2000, {}, '부여군 부여읍 부소로 31',
+     ['부소산성', '낙화암을 품은 백제 산성'], ['扶苏山城', '有落花岩的百济山城'], ['Busosanseong Fortress', 'Baekje hill fortress with Nakhwaam cliff'], ['扶蘇山城', '落花岩を抱く百済の山城']),
+    ('by_jeongnimsa', 'palace', 'buyeo', 0, {}, '부여군 부여읍 정림로 83',
+     ['정림사지', '오층석탑이 남은 백제 절터'], ['定林寺址', '保存五层石塔的百济寺址'], ['Jeongnimsa Temple Site', 'Temple site with a five-story stone pagoda'], ['定林寺址', '五重石塔が残る百済の寺跡']),
+    ('by_gungnamji', 'nature', 'buyeo', 0, {}, '부여군 부여읍 궁남로 52',
+     ['궁남지', '백제 무왕 때의 인공 연못'], ['宫南池', '百济武王时期的人工池'], ['Gungnamji Pond', 'Baekje-era man-made pond'], ['宮南池', '百済武王の時代の人工池']),
+    ('by_museum', 'fun', 'buyeo', 0, {'closed': [1]}, '부여군 부여읍 금성로 5',
+     ['국립부여박물관', '금동대향로가 있는 박물관'], ['国立扶余博物馆', '收藏百济金铜大香炉'], ['Buyeo National Museum', 'Home of the Baekje gilt-bronze incense burner'], ['国立扶余博物館', '百済金銅大香炉を所蔵']),
+    ('by_tombs', 'palace', 'buyeo', 1000, {}, '부여군 부여읍 왕릉로 61',
+     ['부여 왕릉원', '사비 백제의 왕릉 고분군'], ['扶余王陵园', '泗沘时期百济王陵群'], ['Buyeo Royal Tombs', 'Royal tumuli of Sabi-era Baekje'], ['扶余王陵園', '泗沘時代の百済王陵群']),
+    ('by_giwa', 'fun', 'buyeo', 0, {'closed': [1]}, '부여군 장암면 의자로 1059',
+     ['백제기와문화관', '백제 기와 전시·체험관'], ['百济瓦当文化馆', '百济瓦片展示与体验馆'], ['Baekje Roof Tile Culture Center', 'Exhibits and crafts on Baekje roof tiles'], ['百済瓦文化館', '百済の瓦の展示・体験館']),
 ]
 
 # 장소 이름 별칭 (2026-11-13 컨펌 i261113-02) — 사이트 빌드(scripts/build.py link_keys)가 글↔장소 연결에 함께 쓴다.

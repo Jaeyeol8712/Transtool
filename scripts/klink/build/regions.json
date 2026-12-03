@@ -203,6 +203,13 @@
 "ov": false
 },
 {
+"id": "buyeo",
+"name": "부여",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
 "id": "tokyo",
 "name": "도쿄",
 "cc": "jp",
@@ -366,6 +373,13 @@
 {
 "id": "yufuin",
 "name": "유후인",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "takayama",
+"name": "다카야마·시라카와고",
 "cc": "jp",
 "country": "일본",
 "ov": true

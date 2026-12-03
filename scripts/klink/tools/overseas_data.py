@@ -854,4 +854,20 @@ P sa_tavan nature 22.2985 103.8845 3 o=A | 타반 마을|大湾村|Ta Van Villag
 Z sa_z4 | 폭포·고개 (서쪽) | Waterfall & Pass (west)
 P sa_silverfall nature 22.3615 103.7790 0.75 o=D | 실버 폭포|银瀑布|Silver Waterfall (Thac Bac)|シルバー滝 | 성당에서 약 12km, 100m 넘게 떨어지는 폭포 | Falls of over 100 m, about 12 km from the church
 P sa_oquyho nature 22.3540 103.7735 1 eve o=A | 오꾸이호 고개|乌归湖垭口|O Quy Ho Pass|オクイホー峠 | 라이쩌우로 넘어가는 약 50km 산악 도로 | Mountain road of about 50 km toward Lai Chau
+
+C takayama jp 36.1408 137.2513 0 110 | 다카야마·시라카와고|高山·白川乡|Takayama & Shirakawa-go|高山・白川郷 | 옛 상인 거리와 눈 덮인 합장가옥 마을 | Old merchant streets and snowy gassho-zukuri villages
+A NGO 34.8584 136.8054 200 | 주부공항|中部机场|Chubu Centrair (NGO)|中部国際空港
+S tky_stay_station 36.1410 137.2525 | 다카야마역 주변|高山站周边|Takayama Station|高山駅周辺 | 버스센터 옆, 옛 거리까지 걸어가는 권역 | By the bus center, walkable to the old town
+S tky_stay_ogimachi 36.2578 136.9063 | 시라카와고 오기마치|白川乡荻町|Shirakawa-go Ogimachi|白川郷荻町 | 합장가옥 마을 안팎의 민박 권역 | Farmhouse inns in and around the village
+Z tky_z1 | 다카야마 시내 | Central Takayama
+P tky_sanmachi shop 36.1417 137.2595 1.5 o=S | 산마치 옛 거리|三町古街|Sanmachi Old Town|さんまち通り | 격자창 상가와 양조장이 남은 거리 | Latticed merchant houses and sake breweries
+P tky_jinya palace 36.1397 137.2577 0.75 am o=D | 다카야마 진야|高山阵屋|Takayama Jinya|高山陣屋 | 에도 시대 관청 건물 | Edo-period government office
+P tky_morningmarket food 36.1440 137.2592 0.75 am o=M | 미야가와 아침시장|宫川朝市|Miyagawa Morning Market|宮川朝市 | 강변에서 오전에만 서는 시장 | Riverside market held in the morning
+Z tky_z2 | 다카야마 서쪽 | West Takayama
+P tky_hidanosato palace 36.1328 137.2352 2 o=D | 히다 민속촌|飞驒民俗村|Hida Folk Village|飛騨の里 | 옛 민가를 옮겨 모은 야외 박물관 | Open-air museum of old farmhouses
+Z tky_z3 | 시라카와고 | Shirakawa-go
+P tky_ogimachi palace 36.2578 136.9061 3 am o=D | 시라카와고 합장촌|白川乡合掌村|Shirakawa-go Gassho Village|白川郷合掌造り集落 | 사람이 사는 세계유산 합장가옥 마을 | Lived-in World Heritage village of thatched houses
+P tky_viewpoint nature 36.2636 136.9078 0.75 o=D | 오기마치성터 전망대|荻町城迹展望台|Ogimachi Castle Ruins Viewpoint|荻町城跡展望台 | 마을 전체를 내려다보는 언덕 | Hilltop view over the whole village
+P tky_wadake palace 36.2610 136.9076 0.5 o=D | 시라카와고 와다가|和田家|Wada House|和田家 | 안을 볼 수 있는 국가 중요문화재 합장가옥 | Gassho house open to visitors, an Important Cultural Property
+P tky_minkaen palace 36.2573 136.9005 1.25 o=D x=4 | 합장가옥 민가원|合掌造民家园|Gassho-zukuri Minka-en|合掌造り民家園 | 합장가옥 25동을 모은 야외 박물관 | Open-air museum of 25 preserved buildings
 """
