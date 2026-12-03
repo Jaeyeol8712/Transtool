@@ -21,6 +21,7 @@ def rings_of(g, nd):
     for p in ([g] if g.geom_type == 'Polygon' else list(getattr(g, 'geoms', []))):
         if p.is_empty or p.geom_type != 'Polygon':
             continue
+        p = orient(p, sign=-1.0)  # 화면은 바깥 고리가 시계 방향이어야 땅으로 그림
         out.append([[[round(x, nd), round(y, nd)] for x, y in r.coords] for r in [p.exterior] + list(p.interiors)])
     return out
 

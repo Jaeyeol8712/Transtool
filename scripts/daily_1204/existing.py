@@ -162,3 +162,5 @@ GUIDE = {
   ("오키나와현 — 태풍 때 이라부·이케마 대교 통행 (확인 2026.12.04)", "https://www.pref.okinawa.jp/machizukuri/doboku/1013660/1022503/1013681.html"),
  ],
 }
+
+GUIDE["photos"] = ["b-1204-miyako"]  # 가이드는 photo_map 이 아니라 photos 키를 씀
