@@ -2583,12 +2583,106 @@
   "Sansawon",
   "Sansawon Pocheon Korea"
  ],
- "b-phuquoc": ["Phu Quoc beach", "Sao beach Phu Quoc"],
- "b-phuquoc2": ["Phu Quoc cable car", "Duong Dong night market"],
- "b-yufuin": ["Yufuin no Mori train"],
- "b-yufuin2": ["Lake Kinrin Yufuin", "Yufuin Mount Yufu"],
- "b-shanghai": ["Shanghai Bund night"],
- "b-shanghai2": ["Zhujiajiao ancient town", "Zhujiajiao canal"],
- "b-guam": ["Guam road car", "Guam Two Lovers Point"],
- "b-guam2": ["Inarajan natural pool Guam", "Tumon bay Guam"]
+ "b-phuquoc": [
+  "Phu Quoc beach",
+  "Sao beach Phu Quoc"
+ ],
+ "b-phuquoc2": [
+  "Phu Quoc cable car",
+  "Duong Dong night market"
+ ],
+ "b-yufuin": [
+  "Yufuin no Mori train"
+ ],
+ "b-yufuin2": [
+  "Lake Kinrin Yufuin",
+  "Yufuin Mount Yufu"
+ ],
+ "b-shanghai": [
+  "Shanghai Bund night"
+ ],
+ "b-shanghai2": [
+  "Zhujiajiao ancient town",
+  "Zhujiajiao canal"
+ ],
+ "b-guam": [
+  "Guam road car",
+  "Guam Two Lovers Point"
+ ],
+ "b-guam2": [
+  "Inarajan natural pool Guam",
+  "Tumon bay Guam"
+ ],
+ "b-1204-buyeo": [
+  "Baekje Cultural Land Buyeo",
+  "Baekje Cultural Complex",
+  "백제문화단지"
+ ],
+ "b-1204-shirakawago": [
+  "Shirakawa-go winter snow gassho",
+  "Ogimachi village snow",
+  "Shirakawa-go"
+ ],
+ "b-1204-yufuin-food": [
+  "Yufuin food",
+  "Yunotsubo street Yufuin",
+  "toriten Oita",
+  "dango jiru Oita"
+ ],
+ "b-1204-cny": [
+  "Renminbi banknotes",
+  "Chinese yuan banknotes",
+  "100 yuan note"
+ ],
+ "b-1204-miyako": [
+  "Irabu Ohashi bridge",
+  "Miyako island road",
+  "Kurima bridge Miyakojima"
+ ],
+ "k-by-land": [
+  "Sabigung Baekje Cultural Land",
+  "백제문화단지 사비궁"
+ ],
+ "k-by-busosan": [
+  "Busosanseong Buyeo",
+  "Nakhwaam Buyeo",
+  "낙화암"
+ ],
+ "k-by-jeongnimsa": [
+  "Jeongnimsa pagoda Buyeo",
+  "정림사지"
+ ],
+ "k-by-gungnamji": [
+  "Gungnamji pond Buyeo",
+  "궁남지"
+ ],
+ "k-by-museum": [
+  "Buyeo National Museum",
+  "국립부여박물관"
+ ],
+ "k-by-tombs": [
+  "Neungsan-ri tombs Buyeo",
+  "부여 왕릉원"
+ ],
+ "k-tky-ogimachi": [
+  "Ogimachi Shirakawa village",
+  "Shirakawa-go gassho houses"
+ ],
+ "k-tky-sanmachi": [
+  "Sanmachi Suji Takayama",
+  "Takayama old town"
+ ],
+ "k-tky-jinya": [
+  "Takayama Jinya"
+ ],
+ "k-tky-morningmarket": [
+  "Takayama morning market Miyagawa"
+ ],
+ "k-tky-hidanosato": [
+  "Hida Folk Village Takayama"
+ ],
+ "k-tky-viewpoint": [
+  "Shirakawa-go observation deck view",
+  "Shiroyama viewpoint Shirakawa"
+ ]
 }
