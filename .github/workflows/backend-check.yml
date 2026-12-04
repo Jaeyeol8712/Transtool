@@ -1,0 +1,49 @@
+name: 백엔드 키 점검
+
+# scripts/backend_check.txt 를 바꿔 푸시하면 실행. 키 값은 출력하지 않고 통과 여부만 backend-check 브랜치에 남깁니다.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/backend_check.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 점검
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          r() { echo "$1: $2" >> result.txt; }
+          for v in CF_API_TOKEN CF_ACCOUNT_ID SUPABASE_URL SUPABASE_SECRET_KEY; do
+            if [ -z "${!v}" ]; then r "$v 존재" "없음"; else r "$v 존재" "있음(길이 ${#v} 이름, 값 있음)"; fi
+          done
+          c=$(curl -s -o /tmp/a -w '%{http_code}' -H "Authorization: Bearer $CF_API_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify)
+          r "Cloudflare 토큰 확인" "$c $(jq -r '.result.status // .errors[0].message // "?"' /tmp/a 2>/dev/null)"
+          c=$(curl -s -o /tmp/b -w '%{http_code}' -H "Authorization: Bearer $CF_API_TOKEN" https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/workers/scripts)
+          r "Cloudflare 계정·Workers 권한" "$c $(jq -r 'if .success then "OK" else (.errors[0].message // "?") end' /tmp/b 2>/dev/null)"
+          c=$(curl -s -o /tmp/s -w '%{http_code}' -H "Authorization: Bearer $CF_API_TOKEN" https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/workers/subdomain)
+          r "workers.dev 하위 주소" "$c $(jq -r '.result.subdomain // .errors[0].message // "없음"' /tmp/s 2>/dev/null)"
+          u="${SUPABASE_URL%/}"; u="${u%/rest/v1}"
+          case "$u" in https://*.supabase.co) r "SUPABASE_URL 형식" "OK";; *) r "SUPABASE_URL 형식" "확인 필요(https://xxx.supabase.co 형태여야 함)";; esac
+          k="$SUPABASE_SECRET_KEY"
+          case "$k" in sb_secret_*) r "키 종류" "secret(OK)";; sb_publishable_*) r "키 종류" "publishable(잘못됨: secret 키 필요)";; eyJ*) r "키 종류" "JWT(legacy, service_role인지 아래로 판단)";; *) r "키 종류" "알 수 없음";; esac
+          c=$(curl -s -o /dev/null -w '%{http_code}' "$u/rest/v1/" -H "apikey: $k" -H "Authorization: Bearer $k")
+          r "Supabase 서버 키 접속(/rest/v1/)" "$c"
+          c=$(curl -s -o /dev/null -w '%{http_code}' "$u/auth/v1/admin/users?per_page=1" -H "apikey: $k" -H "Authorization: Bearer $k")
+          r "Supabase 관리자 권한(service 키만 200)" "$c"
+          date -u +%FT%TZ >> result.txt; cat result.txt
+      - name: 결과 저장
+        run: |
+          cp result.txt /tmp/result.txt
+          git init -q . 2>/dev/null; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan backend-check; cp /tmp/result.txt result.txt; git add result.txt
+          git commit -qm "백엔드 키 점검 [skip ci]"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" backend-check
