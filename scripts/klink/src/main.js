@@ -14,7 +14,8 @@ function init() {
   loadAround(() => { if (S.ui.tab !== 'saved') renderPanel(); });
   renderChrome(); renderPanel(); safeStage();
   if (course) { try { loadCourse(course); } catch (e) { console.error(e); } try { history.replaceState(null, '', '#' + h); } catch (e) {} }
-  if (!S.seenIntro) showIntro();
+  if (!S.seenIntro && !/[?&]trip=/.test(location.search)) showIntro();
+  Share.boot();
 }
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;

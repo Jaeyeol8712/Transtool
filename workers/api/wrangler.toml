@@ -1,0 +1,5 @@
+# 어라운드툴 백엔드 API (K링크 일정 저장·공유). 배포: .github/workflows/api-deploy.yml
+name = "aroundtool-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true

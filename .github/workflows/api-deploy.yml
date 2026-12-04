@@ -1,0 +1,45 @@
+name: 백엔드 API 배포 (Cloudflare Workers)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["workers/api/**", ".github/workflows/api-deploy.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 배포
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CF_API_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          workingDirectory: workers/api
+          secrets: |
+            SUPABASE_URL
+            SUPABASE_SECRET_KEY
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      - name: 동작 시험 (저장 → 열기 → 시험 데이터 삭제)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          set +e; B=https://aroundtool-api.aroundtool.workers.dev; sleep 8
+          { echo "시각: $(date -u +%FT%TZ)"
+            echo "health: $(curl -s $B/health)"
+            R=$(curl -s -X POST $B/trips -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d '{"v":1,"test":true,"saved":[],"trip":{}}')
+            echo "저장: $R"; ID=$(echo "$R" | jq -r .id)
+            echo "열기: $(curl -s $B/trips/$ID | head -c 200)"
+            echo "없는 링크: $(curl -s -o /dev/null -w '%{http_code}' $B/trips/ZZZZZZZZ)"
+            D=$(curl -s -o /dev/null -w '%{http_code}' -X DELETE "${SUPABASE_URL%/}/rest/v1/trips?id=eq.$ID" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY")
+            echo "시험 데이터 삭제: $D"; } > result.txt; cat result.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp result.txt /tmp/r.txt; git checkout -q --orphan api-test; git rm -rq --cached . ; cp /tmp/r.txt result.txt; git add -f result.txt
+          git commit -qm "API 시험 결과 [skip ci]"; git push -q -f origin api-test
