@@ -1,30 +1,30 @@
 {
- "date": "2026-12-04",
+ "date": "2026-12-05",
  "reports": [
   {
    "type": "daily",
-   "file": "reports/daily-2026-12-03.html",
-   "title": "일간 보고서 · 2026-12-03(목)",
+   "file": "reports/daily-2026-12-04.html",
+   "title": "일간 보고서 · 2026-12-04(금)",
    "kpi": {
+    "views": 5,
+    "viewers": 5,
+    "clicks": 1,
+    "clickers": 1
+   },
+   "prev": {
     "views": 13,
     "viewers": 8,
     "clicks": 3,
     "clickers": 3
    },
-   "prev": {
-    "views": 7,
-    "viewers": 4,
-    "clicks": 1,
-    "clickers": 1
-   },
    "ai": {
-    "sessions": 5,
-    "users": 5,
+    "sessions": 4,
+    "users": 4,
     "sources": [
      {
       "name": "chatgpt.com",
-      "sessions": 4,
-      "users": 4
+      "sessions": 3,
+      "users": 3
      },
      {
       "name": "gemini.google.com",
@@ -34,11 +34,6 @@
     ]
    },
    "site": {
-    "20261127": {
-     "views": 57,
-     "users": 46,
-     "sessions": 51
-    },
     "20261128": {
      "views": 72,
      "users": 37,
@@ -68,18 +63,14 @@
      "views": 117,
      "users": 70,
      "sessions": 81
+    },
+    "20261204": {
+     "views": 92,
+     "users": 48,
+     "sessions": 57
     }
    },
    "days7": [
-    {
-     "key": "20261127",
-     "label": "11.27(금)",
-     "views": 3,
-     "viewers": 2,
-     "clicks": 2,
-     "clickers": 1,
-     "site": 57
-    },
     {
      "key": "20261128",
      "label": "11.28(토)",
@@ -133,6 +124,15 @@
      "clicks": 3,
      "clickers": 3,
      "site": 117
+    },
+    {
+     "key": "20261204",
+     "label": "12.4(금)",
+     "views": 5,
+     "viewers": 5,
+     "clicks": 1,
+     "clickers": 1,
+     "site": 92
     }
    ],
    "weeks8": [
@@ -210,18 +210,18 @@
      "key": "202649",
      "label": "11.30~(진행 중)",
      "done": false,
-     "views": 23,
-     "viewers": 15,
-     "clicks": 4,
-     "clickers": 4,
-     "site": 333
+     "views": 28,
+     "viewers": 20,
+     "clicks": 5,
+     "clickers": 5,
+     "site": 425
     }
    ],
    "clickSrc7": [
     {
      "channel": "Organic Search",
      "keyword": "(검색어 미전달)",
-     "clicks": 6
+     "clicks": 5
     },
     {
      "channel": "AI Assistant",
@@ -236,8 +236,8 @@
    ],
    "topPosts": [
     {
-     "post": "음식물처리기 추천 가격 비교 종류별 정리",
-     "views": 3,
+     "post": "마장동 투풀 한우 선물 세트 고르는 법",
+     "views": 2,
      "clicks": 2
     },
     {
@@ -254,8 +254,8 @@
    "sources": [
     {
      "name": "m.search.naver.com / referral",
-     "sessions": 19,
-     "users": 18
+     "sessions": 21,
+     "users": 20
     },
     {
      "name": "naver / organic",
@@ -263,9 +263,14 @@
      "users": 3
     },
     {
-     "name": "daum / organic",
+     "name": "(direct) / (none)",
      "sessions": 2,
      "users": 2
+    },
+    {
+     "name": "daum / organic",
+     "sessions": 1,
+     "users": 1
     },
     {
      "name": "gemini.google.com / ai-assistant",
@@ -283,19 +288,13 @@
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "calf-foot-air-massager",
-     "sessions": 2
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
-     "post": "food-waste-disposer",
-     "sessions": 2
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
      "post": "navien-water-mat",
+     "sessions": 3
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "calf-foot-air-massager",
      "sessions": 2
     },
     {
@@ -305,15 +304,15 @@
      "sessions": 2
     },
     {
-     "engine": "다음",
-     "query": "목 늘리는견인기구",
-     "post": "neck-traction",
-     "sessions": 1
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "majangdong-hanwoo-gift",
+     "sessions": 2
     },
     {
      "engine": "다음",
-     "query": "삼성tv 50인치",
-     "post": "samsung-business-tv-50",
+     "query": "목 늘리는견인기구",
+     "post": "neck-traction",
      "sessions": 1
     },
     {
@@ -321,17 +320,15 @@
      "query": "(검색어 미전달)",
      "post": "aa-battery-10pack",
      "sessions": 1
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "c-type-65w-charger",
+     "sessions": 1
     }
    ],
-   "google": [
-    {
-     "query": "jbl 어센틱 200",
-     "post": "jbl-authentics-200",
-     "clicks": 0,
-     "impressions": 1,
-     "position": 54
-    }
-   ]
+   "google": []
   }
  ],
  "errors": []
