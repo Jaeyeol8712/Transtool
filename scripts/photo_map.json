@@ -588,5 +588,23 @@
  ],
  "cny_beijing_budget_calculator.html": [
   "b-1204-beijing"
+ ],
+ "travel-asan-onyang-oncheon.html": [
+  "b-1205a-onyang-station",
+  "b-1205a-onyang-sign",
+  "b-1205a-hyeonchungsa",
+  "b-1205a-oeam"
+ ],
+ "travel-takamatsu-udon.html": [
+  "b-1205a-udon-ten",
+  "b-1205a-udon-kamaage",
+  "b-1205a-udon-bukkake",
+  "b-1205a-takamatsu-station"
+ ],
+ "macau_pataca_budget_calculator.html": [
+  "b-1205a-macau-stpaul",
+  "b-1205a-macau-senado",
+  "b-1205a-macau-tower",
+  "b-1205a-macau-senado-night"
  ]
 }

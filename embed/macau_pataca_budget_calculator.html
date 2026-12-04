@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마카오 환율 계산기 | 어라운드툴</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.aroundtool.com/macau_pataca_budget_calculator.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css?v=2e6d58d0">
+<style>html body{background:#fff!important}.at-tool{margin:0;max-width:none;border:1px solid var(--at-line-2);border-radius:16px}
+.at-embed-credit{margin:.6rem 0 0;font-size:.8125rem;color:var(--at-sub);text-align:right}
+.at-embed-credit a{color:var(--at-ink);font-weight:700;text-decoration:none}.at-embed-credit a:hover{text-decoration:underline}</style>
+
+
+</head>
+<body style="padding:8px">
+<section class="at-tool" aria-label="마카오 환율 계산기">
+<p style="margin:0 0 1rem;font-weight:800;font-size:1.0625rem">마카오 환율 계산기</p>
+<label for="mo1">환율 (1파타카당 원)</label>
+<input id="mo1" type="number" inputmode="decimal" value="163.40" placeholder="예: 163.40"/>
+<label for="mo2">인원 (명)</label>
+<input id="mo2" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="mo3">숙박 수 (박)</label>
+<input id="mo3" type="number" inputmode="numeric" value="3" placeholder="예: 3"/>
+<label for="mo4">마카오 타워 전망대</label>
+<select id="mo4"><option value="y" selected>올라간다</option><option value="n">안 간다</option></select>
+<label for="mo5">타워 성인 요금 (파타카, 현장 208)</label>
+<input id="mo5" type="number" inputmode="decimal" value="208" placeholder="예: 208"/>
+<label for="mo6">타워 3~11세·65세 이상 인원 (명, 138파타카)</label>
+<input id="mo6" type="number" inputmode="numeric" value="0" placeholder="예: 0"/>
+<label for="mo7">마카오 박물관</label>
+<select id="mo7"><option value="y" selected>간다 (유료일)</option><option value="f">간다 (화요일·15일 무료)</option><option value="n">안 간다</option></select>
+<label for="mo8">박물관 1인 요금 (파타카, 성인 15)</label>
+<input id="mo8" type="number" inputmode="decimal" value="15" placeholder="예: 15"/>
+<label for="mo9">베네시안 곤돌라</label>
+<select id="mo9"><option value="y">탄다</option><option value="n" selected>안 탄다</option></select>
+<label for="mo10">곤돌라 1인 요금 (파타카, 성인 평일 165)</label>
+<input id="mo10" type="number" inputmode="decimal" value="165" placeholder="예: 165"/>
+<label for="mo11">홍콩에서 사는 페리 편도 수 (1인, 안 타면 0)</label>
+<input id="mo11" type="number" inputmode="numeric" value="1" placeholder="예: 1"/>
+<label for="mo12">마카오에서 사는 페리 편도 수 (1인, 안 타면 0)</label>
+<input id="mo12" type="number" inputmode="numeric" value="1" placeholder="예: 1"/>
+<label for="mo13">페리 편도 요금 (홍콩 구매는 HKD, 마카오 구매는 MOP, 터보젯 평일 낮 194)</label>
+<input id="mo13" type="number" inputmode="decimal" value="194" placeholder="예: 194"/>
+<label for="mo14">시내버스 (1인 하루 탑승 횟수, 1회 6파타카, 횟수는 가정값)</label>
+<input id="mo14" type="number" inputmode="numeric" value="4" placeholder="예: 4"/>
+<label for="mo15">택시 (일행 전체 여행 합계, 파타카, 가정값)</label>
+<input id="mo15" type="number" inputmode="decimal" value="100" placeholder="예: 100"/>
+<label for="mo16">숙박 (일행 전체 1박, 파타카, 가정값)</label>
+<input id="mo16" type="number" inputmode="decimal" value="900" placeholder="예: 900"/>
+<label for="mo17">식비 (1인 하루, 파타카, 가정값)</label>
+<input id="mo17" type="number" inputmode="decimal" value="300" placeholder="예: 300"/>
+<label for="mo18">쇼핑·기타 (일행 전체, 파타카, 가정값)</label>
+<input id="mo18" type="number" inputmode="decimal" value="500" placeholder="예: 500"/>
+<label for="mo19">카드 수수료율 (%, 가정값, 현금 환전이면 0)</label>
+<input id="mo19" type="number" inputmode="decimal" value="1.5" placeholder="예: 1.5"/>
+<button onclick="calc_macau_budget()">마카오 경비 계산</button>
+<div class="result" id="result">
+<div class="result-row"><span class="result-label">원화 총액</span><span class="result-value" id="moT">-</span></div>
+<div class="result-row"><span class="result-label">파타카 합계</span><span class="result-value" id="moS" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">1인당</span><span class="result-value" id="moP" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">입장 · 페리 · 교통</span><span class="result-value" id="moE" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">숙박 · 식비 · 기타</span><span class="result-value" id="moB" style="font-size:1.1rem;color:var(--text);">-</span></div>
+</div>
+<script>
+function mo_v(i){var x=parseFloat(document.getElementById(i).value);return isNaN(x)||x<0?0:x;}
+function mo_o(i){return document.getElementById(i).value;}
+function mo_s(i,t){document.getElementById(i).textContent=t;}
+function mo_w(x){return Math.round(x).toLocaleString('ko-KR')+'원';}
+function mo_d(x){return (Math.round(x*100)/100).toLocaleString('en-US')+'파타카';}
+function calc_macau_budget(){
+ var fx=mo_v('mo1'),n=Math.floor(mo_v('mo2')),nt=Math.floor(mo_v('mo3'));
+ if(n<1||fx<=0) return alert('환율과 인원을 입력해주세요.');
+ var dc=Math.min(Math.floor(mo_v('mo6')),n);
+ var tw=mo_o('mo4')==='y'?(n-dc)*mo_v('mo5')+dc*138:0;
+ var ms=mo_o('mo7')==='y'?n*mo_v('mo8'):0;
+ var gd=mo_o('mo9')==='y'?n*mo_v('mo10'):0;
+ var fr=n*mo_v('mo13')*(Math.floor(mo_v('mo11'))*1.032+Math.floor(mo_v('mo12')));
+ var mv=n*(nt+1)*Math.floor(mo_v('mo14'))*6+mo_v('mo15');
+ var hot=mo_v('mo16')*nt,food=mo_v('mo17')*n*(nt+1),etc=mo_v('mo18');
+ var mop=tw+ms+gd+fr+mv+hot+food+etc;
+ var base=mop*fx,fee=base*Math.min(mo_v('mo19'),100)/100,tot=base+fee;
+ mo_s('moT',mo_w(tot)+' ('+nt+'박 '+(nt+1)+'일, 수수료 '+mo_w(fee)+')');
+ mo_s('moS',mo_d(mop)+' = '+mo_w(base));
+ mo_s('moP',mo_w(tot/n));
+ mo_s('moE','타워 '+mo_d(tw)+' · 박물관 '+mo_d(ms)+' · 곤돌라 '+mo_d(gd)+' · 페리 '+mo_d(fr)+' · 버스·택시 '+mo_d(mv));
+ mo_s('moB','숙박 '+mo_d(hot)+' · 식비 '+mo_d(food)+' · 기타 '+mo_d(etc));
+ document.getElementById('result').classList.add('show');
+}
+</script>
+</section>
+<p class="at-embed-credit">계산기 제공 <a href="https://www.aroundtool.com/macau_pataca_budget_calculator.html?utm_source=embed&amp;utm_campaign=macau_pataca_budget_calculator" target="_blank" rel="noopener">어라운드툴 마카오 환율 계산기</a></p>
+</body>
+</html>

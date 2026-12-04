@@ -1,7 +1,7 @@
 {
 "about.html": {
-"d": "2026-12-04",
-"h": "99b35fa5995954c3"
+"d": "2026-12-05",
+"h": "af022db35555d2e0"
 },
 "accommodation_cost_compare_calculator.html": {
 "d": null,
@@ -1084,8 +1084,8 @@
 "h": "d2d90e2084eace77"
 },
 "index.html": {
-"d": "2026-12-04",
-"h": "1e40978b81f0b0dc"
+"d": "2026-12-05",
+"h": "2c3642652c4096d6"
 },
 "inflation_calculator.html": {
 "d": null,
@@ -1290,6 +1290,10 @@
 "ltv_calculator.html": {
 "d": "2026-11-05",
 "h": "53f0284f820b794e"
+},
+"macau_pataca_budget_calculator.html": {
+"d": null,
+"h": "05c8853ea0c39119"
 },
 "mapo-michelin-hansik.html": {
 "d": "2026-11-19",
@@ -2132,8 +2136,8 @@
 "h": "b40c20c411500ecb"
 },
 "sitemap.html": {
-"d": "2026-12-04",
-"h": "bd3a533664a372bd"
+"d": "2026-12-05",
+"h": "78069ab1a6dde889"
 },
 "sleep_calculator.html": {
 "d": "2026-11-06",
@@ -2232,8 +2236,8 @@
 "h": "f6ae1b533c792c82"
 },
 "tools.html": {
-"d": "2026-12-04",
-"h": "4c34bbf3d70b689d"
+"d": "2026-12-05",
+"h": "af7e78cd40537e19"
 },
 "travel-andong-attractions.html": {
 "d": null,
@@ -2243,9 +2247,13 @@
 "d": "2026-11-28",
 "h": "cb59dcc0299ce9d8"
 },
+"travel-asan-onyang-oncheon.html": {
+"d": "2026-12-05",
+"h": "2a1689309368eac9"
+},
 "travel-asan.html": {
-"d": "2026-11-19",
-"h": "f6df0dea89b1ff74"
+"d": "2026-12-05",
+"h": "ac0a98eac3991816"
 },
 "travel-bali-tourist-levy.html": {
 "d": "2026-11-21",
@@ -3011,6 +3019,10 @@
 "d": null,
 "h": "8d2eb3604d736973"
 },
+"travel-takamatsu-udon.html": {
+"d": "2026-12-05",
+"h": "ddbbcdf6861bf9a9"
+},
 "travel-takamatsu.html": {
 "d": "2026-11-25",
 "h": "191a5c5e5d961d02"
@@ -3116,8 +3128,8 @@
 "h": "19cbdb762f4e1425"
 },
 "travel.html": {
-"d": "2026-12-04",
-"h": "8a29c7d2a7b3abb3"
+"d": "2026-12-05",
+"h": "dd24590524883c5d"
 },
 "travel_cash_amount_calculator.html": {
 "d": "2026-11-19",

@@ -58,6 +58,7 @@ def region_of_code(code, name):
     if code == '31200': return 'paju'  # 2026-11-30
     if code == '36030': return 'suncheon'  # 2026-12-02 (KOSTAT 2013 순천시)
     if code in ('31011', '31012', '31013', '31014'): return 'suwon'  # 2026-12-02 (수원시 4개 구)
+    if code == '34040': return 'asan'  # 2026-12-05 (KOSTAT 2013 아산시)
     if code == '34330': return 'buyeo'  # 2026-12-04 (KOSTAT 2013 부여군, 코드 확인 필요)
     if code == '33030': return 'jecheon'  # 2026-12-03 (KOSTAT 2013 제천시, 코드 확인 필요)
     if code == '31270': return 'pocheon'  # 2026-12-03 (KOSTAT 2013 포천시, 코드 확인 필요)
@@ -93,6 +94,12 @@ ZONES = {
            ('jc_zone_city', ['jc_uirimji', 'jc_museum', 'jc_jungang'], ['시내 (의림지·박물관·중앙시장)', '市区（义林池·博物馆·中央市场）', 'Downtown (Uirimji, Museum, Jungang Market)', '市内（義林池・博物館・中央市場）']),
            ('jc_zone_lake', ['jc_cablecar', 'jc_cheongpung', 'jc_oksunbong'], ['청풍호 (케이블카·문화유산단지·출렁다리)', '清风湖（缆车·文化遗产园区·吊桥）', 'Cheongpung Lake (Cable Car, Heritage, Bridge)', '清風湖（ケーブルカー・文化遺産・つり橋）']),
            ('jc_zone_bongyang', ['jc_baeron'], ['봉양읍 (배론성지)', '凤阳邑（舟论圣地）', 'Bongyang (Baeron Holy Site)', '鳳陽邑（舟論聖地）']),
+],
+ 'asan': [
+           ('as_zone_onyang', ['as_oncheon', 'as_market', 'as_sinjeong'], ['온양 시내 (족욕장·시장·신정호)', '温阳市区（足浴场·市场·神井湖）', 'Onyang (Footbath, Market, Sinjeongho)', '温陽市内（足湯・市場・神井湖）']),
+           ('as_zone_yeomchi', ['as_hyeonchungsa', 'as_ginkgo', 'as_museum'], ['현충사 방면 (현충사·은행나무길·박물관)', '显忠祠方向（显忠祠·银杏树路·博物馆）', 'Toward Hyeonchungsa (Shrine, Ginkgo Road, Museum)', '顕忠祠方面（顕忠祠・並木道・博物館）']),
+           ('as_zone_songak', ['as_oeam'], ['송악면 (외암민속마을)', '松岳面（外岩民俗村）', 'Songak (Oeam Folk Village)', '松岳面（外岩民俗村）']),
+           ('as_zone_inju', ['as_gongseri'], ['인주면 (공세리성당)', '仁州面（贡税里圣堂）', 'Inju (Gongseri Church)', '仁州面（貢税里聖堂）']),
 ],
  'buyeo': [
            ('by_zone_town', ['by_busosan', 'by_jeongnimsa', 'by_gungnamji', 'by_museum'], ['부여읍 (부소산성·정림사지·궁남지·박물관)', '扶余邑（扶苏山城·定林寺址·宫南池·博物馆）', 'Buyeo town (Fortress, Jeongnimsa, Pond, Museum)', '扶余邑（扶蘇山城・定林寺址・宮南池・博物館）']),

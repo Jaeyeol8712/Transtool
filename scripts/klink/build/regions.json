@@ -210,6 +210,13 @@
 "ov": false
 },
 {
+"id": "asan",
+"name": "아산",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
 "id": "tokyo",
 "name": "도쿄",
 "cc": "jp",

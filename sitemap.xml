@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- aroundtool.com · scripts/build.py 가 생성 · 2026-10-24 · 788 URL -->
+<!-- aroundtool.com · scripts/build.py 가 생성 · 2026-10-24 · 791 URL -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.aroundtool.com/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/klink/</loc>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/food.html</loc>
@@ -19,7 +19,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/tools.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/etc.html</loc>
@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/about.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/accommodation_cost_compare_calculator.html</loc>
@@ -1306,6 +1306,14 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/t-apartment-3.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.aroundtool.com/macau_pataca_budget_calculator.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1205a-macau-stpaul.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1205a-macau-senado.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1205a-macau-tower.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1205a-macau-senado-night.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.aroundtool.com/mapo-michelin-hansik.html</loc>
     <lastmod>2026-11-19</lastmod>
   </url>
@@ -2388,7 +2396,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/sitemap.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/sleep_calculator.html</loc>
@@ -2506,8 +2514,21 @@
     <lastmod>2026-11-28</lastmod>
   </url>
   <url>
+    <loc>https://www.aroundtool.com/travel-asan-onyang-oncheon.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1205a-onyang-station.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1205a-onyang-sign.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1205a-hyeonchungsa.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1205a-oeam.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.aroundtool.com/travel-asan.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-as-hyeonchungsa.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-as-oeam.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-as-gongseri.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-as-sinjeong.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-as-ginkgo.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-bali-tourist-levy.html</loc>
@@ -3382,6 +3403,14 @@
   <url>
     <loc>https://www.aroundtool.com/travel-takamatsu-ritsurin.html</loc>
     <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://www.aroundtool.com/travel-takamatsu-udon.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1205a-udon-ten.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1205a-udon-kamaage.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1205a-udon-bukkake.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1205a-takamatsu-station.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-takamatsu.html</loc>
