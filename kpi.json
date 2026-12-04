@@ -230,12 +230,12 @@
    "position": 35.1
   }
  ],
- "made": "2026-12-03T23:24:50.310Z",
+ "made": "2026-12-04T11:32:49.845Z",
  "range": "2026-11-27 ~ 2026-12-03",
  "prevRange": "2026-11-20 ~ 2026-11-26",
  "cur": {
   "users": 324,
-  "sessions": 380,
+  "sessions": 379,
   "views": 538
  },
  "prev": {
@@ -244,15 +244,14 @@
   "views": 385
  },
  "organic": {
-  "cur": 324,
+  "cur": 323,
   "prev": 202
  },
  "channels": {
   "cur": {
-   "Organic Search": 324,
+   "Organic Search": 323,
    "Direct": 46,
    "AI Assistant": 5,
-   "Unassigned": 4,
    "Organic Social": 2,
    "Referral": 2
   },
@@ -407,16 +406,16 @@
  ],
  "landing": [
   {
+   "page": "(not set)",
+   "sessions": 24
+  },
+  {
    "page": "/gas_bill_calculator.html",
    "sessions": 22
   },
   {
    "page": "/",
    "sessions": 21
-  },
-  {
-   "page": "(not set)",
-   "sessions": 18
   },
   {
    "page": "/wind_chill_calculator.html",
@@ -435,15 +434,15 @@
    "sessions": 11
   },
   {
-   "page": "",
-   "sessions": 10
-  },
-  {
    "page": "/travel-muju.html",
    "sessions": 10
   },
   {
    "page": "/travel-nhatrang.html",
+   "sessions": 10
+  },
+  {
+   "page": "/travel-okinawa.html",
    "sessions": 10
   }
  ],
@@ -605,8 +604,8 @@
     "bing": 2,
     "ai": 2,
     "direct": 14,
-    "other": 4,
-    "total": 85
+    "other": 0,
+    "total": 81
    }
   ],
   "monthly": [
@@ -662,8 +661,8 @@
     "bing": 3,
     "ai": 3,
     "direct": 25,
-    "other": 4,
-    "total": 182
+    "other": 0,
+    "total": 178
    }
   ],
   "note": "세션 기준. google·naver·daum·bing = 각 검색엔진(자연 검색), ai = ChatGPT·Perplexity 등, direct = 직접 방문, other = SNS·다른 사이트·광고"
