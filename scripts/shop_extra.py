@@ -212,3 +212,5 @@ from posts_1119 import EXTRA_1119  # noqa: E402
 SHOP_EXTRA.update(EXTRA_1119)
 from posts_1126 import EXTRA_1126  # noqa: E402
 SHOP_EXTRA.update(EXTRA_1126)
+from posts_1204 import EXTRA_1204  # noqa: E402
+SHOP_EXTRA.update(EXTRA_1204)

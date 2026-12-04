@@ -983,3 +983,5 @@ from posts_1119 import POSTS_1119  # noqa: E402  (2026-11-19 대표 상품 6개,
 POSTS = POSTS_1119 + POSTS
 from posts_1126 import POSTS_1126  # noqa: E402  (2026-11-26 대표 상품 6개, 제목 키워드는 네이버 월간 검색수 기준)
 POSTS = POSTS_1126 + POSTS
+from posts_1204 import POSTS_1204  # noqa: E402  (2026-12-04 대표 상품: LG 세탁기·건조기·스타일러, 제목은 대표 지정)
+POSTS = POSTS_1204 + POSTS
