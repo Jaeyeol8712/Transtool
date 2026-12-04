@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: "41 22 * * 0"
   workflow_dispatch:
+    inputs:
+      days:
+        description: "기간(일)"
+        default: "30"
   push:
     branches: [main]
     paths: ["scripts/gsc_run.txt"]
@@ -33,6 +37,7 @@ jobs:
         run: node scripts/gsc-report.mjs
         env:
           GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
+          GSC_DAYS: ${{ inputs.days || '30' }}
       - name: seo-report 브랜치에 저장
         run: |
           [ -d _report ] || exit 0

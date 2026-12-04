@@ -19,7 +19,8 @@ const site = (sites.siteEntry || []).map((e) => e.siteUrl).find((u) => /aroundto
 if (!site) { console.log("✗ 서치콘솔 속성을 찾지 못했습니다."); process.exit(1); }
 
 const day = (d) => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
-const range = { startDate: day(30), endDate: day(2) };   // 최근 데이터는 2~3일 늦게 확정됩니다
+const DAYS = +(process.env.GSC_DAYS || 30);
+const range = { startDate: day(DAYS), endDate: day(2) };   // 최근 데이터는 2~3일 늦게 확정됩니다
 
 async function q(dimensions, rowLimit = 1000) {
   const r = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, {
@@ -29,7 +30,7 @@ async function q(dimensions, rowLimit = 1000) {
   return (await r.json()).rows || [];
 }
 
-const [byQuery, byPage, byQP, byDate] = await Promise.all([q(["query"]), q(["page"]), q(["query", "page"], 5000), q(["date"])]);
+const [byQuery, byPage, byQP, byDate] = await Promise.all([q(["query"]), q(["page"], 5000), q(["query", "page"], 5000), q(["date"])]);
 const pick = (r) => ({ clicks: r.clicks, impressions: r.impressions, ctr: +(r.ctr * 100).toFixed(1), position: +r.position.toFixed(1) });
 const rows = {
   site, range,
