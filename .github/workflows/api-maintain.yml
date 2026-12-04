@@ -1,0 +1,28 @@
+name: 백엔드 정리·백업 (주 1회)
+
+# 매주 월요일 04:37(한국): 1년 동안 아무도 안 연 일정 삭제 + 전체 백업(Actions 아티팩트, 90일 보관, 공개 저장소에 올리지 않음)
+on:
+  schedule:
+    - cron: "37 19 * * 0"
+  workflow_dispatch:
+
+jobs:
+  maintain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 정리·백업
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          K: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          U="${SUPABASE_URL%/}/rest/v1/trips"; Y=$(date -u -d '-365 days' +%FT%TZ)
+          H=(-H "apikey: $K" -H "Authorization: Bearer $K")
+          curl -s "${H[@]}" "$U?select=*&order=created_at" -o trips-backup.json
+          echo "백업 $(jq length trips-backup.json)건"
+          curl -s -o /dev/null -w "오래된 일정 삭제: %{http_code}\n" -X DELETE "${H[@]}" \
+            "$U?or=(and(last_viewed_at.is.null,created_at.lt.$Y),last_viewed_at.lt.$Y)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trips-backup
+          path: trips-backup.json
+          retention-days: 90
