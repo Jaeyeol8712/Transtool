@@ -1,0 +1,19 @@
+CF_API_TOKEN 존재: 있음(길이 12 이름, 값 있음)
+CF_ACCOUNT_ID 존재: 있음(길이 13 이름, 값 있음)
+SUPABASE_URL 존재: 있음(길이 12 이름, 값 있음)
+SUPABASE_SECRET_KEY 존재: 있음(길이 19 이름, 값 있음)
+토큰 길이: 53자
+토큰 공백: 없음
+토큰 줄바꿈: 없음
+토큰 문자: 영문·숫자·_·-만(OK)
+토큰에 섞인 특수문자(영문·숫자 제외):       1 _ 
+토큰 앞 4자 종류: aaaa
+Account ID 형식: 32자리(OK)
+Cloudflare 토큰 확인: 200 active
+Cloudflare 계정·Workers 권한: 200 OK
+workers.dev 하위 주소: 404 You do not have a workers.dev subdomain. Please go to https://dash.cloudflare.com/?to=/:account/workers/workers-and-pages. Opening the Workers & Pages landing page for the first time will create a workers.dev subdomain automatically.
+SUPABASE_URL 형식: OK
+키 종류: secret(OK)
+Supabase 서버 키 접속(/rest/v1/): 200
+Supabase 관리자 권한(service 키만 200): 200
+2026-12-04T08:40:27Z
