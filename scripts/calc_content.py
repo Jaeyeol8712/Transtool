@@ -577,7 +577,39 @@ add("pyeong_calculator",
 <ul><li><b>전용면적</b>: 현관문 안쪽, 가족만 쓰는 공간. 발코니는 제외됩니다.</li>
 <li><b>공급면적</b>: 전용면적 + 계단·복도·엘리베이터 같은 주거공용면적.</li>
 <li><b>계약면적</b>: 공급면적 + 관리사무소·주차장 같은 기타공용면적.</li>
-<li><b>서비스면적</b>: 발코니처럼 면적 계산에서 빠지는 공간.</li></ul>""",
+<li><b>서비스면적</b>: 발코니처럼 면적 계산에서 빠지는 공간.</li></ul>
+<h2>자주 찾는 평수 ↔ ㎡ 환산표</h2>
+<div class="at-table"><table><thead><tr><th>평</th><th>㎡</th><th>자주 쓰는 곳</th></tr></thead><tbody>
+<tr><th>10평</th><td class="r">약 33.06㎡</td><td>원룸·소형 상가</td></tr>
+<tr><th>20평</th><td class="r">약 66.12㎡</td><td>소형 아파트 공급면적, 사무실</td></tr>
+<tr><th>24평</th><td class="r">약 79.34㎡</td><td>전용 59㎡ 아파트의 흔한 공급 평형</td></tr>
+<tr><th>30평</th><td class="r">약 99.17㎡</td><td>중형 아파트·매장</td></tr>
+<tr><th>33평</th><td class="r">약 109.09㎡</td><td>전용 84㎡ 아파트의 흔한 공급 평형</td></tr>
+<tr><th>34평</th><td class="r">약 112.40㎡</td><td>전용 84㎡ 아파트의 흔한 공급 평형</td></tr>
+<tr><th>40평</th><td class="r">약 132.23㎡</td><td>대형 아파트</td></tr>
+<tr><th>50평</th><td class="r">약 165.29㎡</td><td>대형 아파트·단독주택</td></tr>
+<tr><th>100평</th><td class="r">약 330.58㎡</td><td>단독주택 대지</td></tr>
+<tr><th>200평</th><td class="r">약 661.16㎡</td><td>전원주택 부지</td></tr>
+<tr><th>300평</th><td class="r">약 991.74㎡</td><td>농지·전원주택 부지</td></tr>
+<tr><th>1,000평</th><td class="r">약 3,305.79㎡</td><td>농지·임야</td></tr>
+</tbody></table></div>
+<p>모든 값은 1평 = 400/121㎡(약 3.305785㎡)로 계산해 소수 둘째 자리에서 반올림했습니다. 반대로 땅 1,000㎡는 약 302.5평, 500㎡는 약 151.2평입니다.</p>
+<!--PHOTO1-->
+<h2>실제로 계산해 보기</h2>
+<h3>분양 공고의 공급면적을 평형으로</h3>
+<p>공고문에 주거전용 84㎡, 주거공용 28㎡로 적힌 집이라면 공급면적은 84 + 28 = 112㎡이고, 112 ÷ 3.305785 = 약 33.9평이라 ‘34평형’으로 부르게 됩니다. 실제 집 안 넓이에 가까운 전용면적만 따지면 84 ÷ 3.305785 = 약 25.4평입니다. 주거공용면적은 단지마다 달라서, 같은 전용 84㎡라도 32평형·34평형처럼 부르는 이름이 달라질 수 있습니다.</p>
+<h3>오피스텔 계약면적과 실제 넓이</h3>
+<p>계약면적 66㎡(약 20평)인 오피스텔의 전용률이 50%라면 전용면적은 33㎡, 약 10평입니다. 오피스텔 광고의 평수는 계약면적 기준인 경우가 많으니 전용면적과 전용률을 따로 확인해야 실제로 쓰는 넓이를 알 수 있습니다.</p>
+<h3>3.3㎡당 가격을 ㎡당 가격으로</h3>
+<p>기사에 ‘3.3㎡당 3,000만 원’으로 나온 시세는 평당 가격과 같은 뜻입니다. ㎡당 가격으로 바꾸면 3,000만 ÷ 3.305785 = 약 907.5만 원입니다. 반대로 ㎡당 가격에 3.305785를 곱하면 평당(3.3㎡당) 가격이 됩니다.</p>
+<!--PHOTO2-->
+<h2>더 알아보기</h2>
+<ul><li><a href="/guide-pyeong-area-types.html">전용·공급·계약면적 차이</a>: 면적 용어를 분양 공고 기준으로 정리했습니다.</li>
+<li><a href="/guide-interior-cost-by-pyeong.html">평수별 인테리어 비용</a>: 평수를 알았다면 공사 범위별 비용을 가늠해 보세요.</li>
+<li><a href="/brokerage_fee_calculator.html">중개보수 계산기</a>: 거래 금액으로 중개보수 상한을 계산합니다.</li></ul>
+<h2>근거 자료 (2026년 12월 6일 확인)</h2>
+<ul><li><a href="https://www.kats.go.kr/content.do?cmsid=78" rel="nofollow noopener" target="_blank">국가기술표준원: 법정단위와 비법정단위 (평은 비법정단위, 1평 ≒ 3.3058㎡, 넓이는 ㎡ 사용)</a></li>
+<li><a href="https://www.law.go.kr/LSW/expcInfoP.do?expcSeq=329069" rel="nofollow noopener" target="_blank">법제처 법령해석 19-0240: 주택법 시행규칙 제2조제2호 (복도·계단·현관 등 주거공용면적, 지하층·관리사무소 등 그 밖의 공용면적)</a></li></ul>""",
     faq=[("국민주택규모 85㎡는 몇 평인가요?",
           "전용 85㎡는 약 25.7평입니다. 청약·세금 기준에서 자주 쓰이는 경계입니다."),
          ("오피스텔 평수가 아파트보다 좁게 느껴지는 이유는?",
@@ -1038,6 +1070,12 @@ for _k, _v in EXTRA_FAQ.items():
     if _k in CALCS:
         _have = {q for q, _ in CALCS[_k]["faq"]}
         CALCS[_k]["faq"] = CALCS[_k]["faq"] + [x for x in _v if x[0] not in _have]
+# 화면 FAQ는 5개까지만 보이므로(hub_v2), 검색어에 답하는 질문을 앞에 둔다 (2026-12-06 간판 글 보강)
+from calc_extra import FAQ_FIRST  # noqa: E402
+for _k, _qs in FAQ_FIRST.items():
+    if _k in CALCS:
+        _f = CALCS[_k]["faq"]
+        CALCS[_k]["faq"] = [x for q in _qs for x in _f if x[0] == q] + [x for x in _f if x[0] not in _qs]
 for _k, _v in EXTRA_BODY.items():
     if _k in CALCS:
         CALCS[_k]["body"] = CALCS[_k]["body"] + "\n" + _v
