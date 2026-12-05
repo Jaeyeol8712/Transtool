@@ -206,7 +206,7 @@ function courseCards(r) {
   return `<div class="sec"><h3>${T.coursesTitle}</h3><small>${T.coursesSub}</small></div><div class="crs">${cs.map((c, k) => `<div class="crs-c">
     <div class="crs-h"><b lang="ko">${esc(c.t.replace(/\s*—.*$/, ''))}</b>${c.t.includes('—') ? `<small lang="ko">${esc(c.t.replace(/^.*?—\s*/, ''))}</small>` : ''}</div>
     <ol class="crs-d">${c.days.map((d, i) => `<li style="--lc:${LINE[i % LINE.length]}"><span class="n">${i + 1}</span><span class="s">${d.ids.filter(id => PBY[id]).map(id => esc(pn(id))).join(' → ') || `<em lang="ko">${esc(d.t)}</em>`}</span></li>`).join('')}</ol>
-    <div class="crs-a"><button class="btn sm" data-act="loadCourse" data-v="${r}:${k}">${ICONS.magic}${T.courseLoad}</button>${ext(c.url, T.courseOpen, 'btn sm ghost')}</div></div>`).join('')}</div>`;
+    <div class="crs-a"><button class="btn sm" data-act="loadCourse" data-v="${r}:${k}">${ICONS.magic}${T.courseLoad}</button>${c.url ? ext(c.url, T.courseOpen, 'btn sm ghost') : ''}</div></div>`).join('')}</div>`;
 }
 function loadCourse(v) {
   const [r, k] = v.split(':'), c = ((aroundRegion(r) || {}).courses || []).filter(c => c.days.some(d => d.ids.some(id => PBY[id])))[+k]; if (!c) return;

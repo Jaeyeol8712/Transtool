@@ -1669,7 +1669,7 @@ def klink_courses(rid, P):
     f = f"travel-{rid}.html"
     g = guide_parts(f) if f in PAGES else None
     if not g or not g["days"]:
-        return []
+        return klink_auto_course(rid, P)
     mine = [p for p in P if p["r"] == rid]
     def match(tok):
         tok = tok.strip()
@@ -1690,7 +1690,41 @@ def klink_courses(rid, P):
             if i and i not in ids and not any(i in d["ids"] for d in cur["days"]):
                 ids.append(i)
         cur["days"].append({"d": dn, "t": dt, "ids": ids})
-    return [c for c in out if sum(len(d["ids"]) for d in c["days"]) >= 3]
+    out = [c for c in out if sum(len(d["ids"]) for d in c["days"]) >= 3]
+    return out or klink_auto_course(rid, P)
+
+
+def klink_auto_course(rid, P):
+    """가이드 코스가 없거나 장소와 이어지지 않는 지역용 K링크 기본 코스 (2026-12-05 대표 지시: 빈 추천 코스 채우기).
+    새 글을 만들지 않고, 그 지역 장소를 거리로 묶어 하루 3~4곳씩 가까운 순서로 잇는다(근교 far 제외)."""
+    import math
+    if not any(p["r"] == rid for p in P):   # 해외 장소는 K링크 places.json 에 있다
+        P = json.load(open("scripts/klink/build/places.json", encoding="utf-8"))
+    mine = [p for p in P if p["r"] == rid and not p.get("far")] or [p for p in P if p["r"] == rid]
+    if len(mine) < 3:
+        return []
+    nd = 1 if len(mine) <= 4 else 2 if len(mine) <= 8 else 3
+    pts = sorted(mine, key=lambda p: (p["lng"], p["lat"]))
+    cent = [(pts[int(i * (len(pts) - 1) / max(1, nd - 1))]["lat"], pts[int(i * (len(pts) - 1) / max(1, nd - 1))]["lng"]) for i in range(nd)]
+    dist = lambda a, b: math.hypot(a[0] - b[0], (a[1] - b[1]) * math.cos(math.radians(a[0])))
+    for _ in range(12):
+        groups = [[] for _ in range(nd)]
+        for p in mine:
+            groups[min(range(nd), key=lambda k: dist((p["lat"], p["lng"]), cent[k]))].append(p)
+        cent = [(sum(q["lat"] for q in g) / len(g), sum(q["lng"] for q in g) / len(g)) if g else cent[k] for k, g in enumerate(groups)]
+    groups = [g for g in groups if g]
+    days = []
+    for g in sorted(groups, key=lambda g: -len(g)):
+        order, rest = [], sorted(g, key=lambda q: (q.get("best") != "am", -q["lat"]))
+        cur = rest.pop(0); order.append(cur)
+        while rest:
+            cur = min(rest, key=lambda q: dist((cur["lat"], cur["lng"]), (q["lat"], q["lng"]))); rest.remove(cur); order.append(cur)
+        night = [q for q in order if q.get("best") in ("eve", "night")]
+        order = [q for q in order if q not in night] + night   # 노을·야경 장소는 그날 마지막으로
+        days.append(order[:5])
+    trip = f"travel-{rid}.html"
+    return [{"t": f"K링크 기본 코스 · {len(days)}일 — 가까운 곳끼리 묶은 자동 동선", "url": f"{SITE}/{trip}" if trip in PAGES else None, "auto": True,
+             "days": [{"d": f"DAY {i + 1}", "t": "가까운 곳끼리", "ids": [q["id"] for q in d]} for i, d in enumerate(days)]}]
 
 
 def klink_spots(regions=None):
@@ -1844,7 +1878,7 @@ def inject_klink_course():
         if end < 0:
             continue
         rid = klink_region_of(p) or det or klink_region_of_detail(f)
-        cs = klink_courses(rid, P) if rid else []
+        cs = [c for c in (klink_courses(rid, P) if rid else []) if not c.get("auto")]   # K링크 자동 코스는 가이드 버튼에 쓰지 않는다(가이드 코스와 다름)
         if cs:
             href, sub = f"/klink/#course-{rid}-0", f"「{cs[0]['t']}」 코스를 지도에 담아 날짜별 동선으로 봐요"
             label = "K링크에서 이 코스 담기"
