@@ -183,3 +183,49 @@ ACT.pwaHide = () => { S.pwaHide = 1; persist(); renderPanel(); };
     return r;
   };
 }
+
+/* ---------- F4 일정 안 장소 끌어서 순서 바꾸기 (같은 날 안에서) ----------
+   휴대폰: 카드를 0.35초 누르고 있다가 끌기 · PC: 카드를 위아래로 끌기. 메뉴의 위로·아래로도 그대로 쓸 수 있다. */
+const DRAG_T = { ko: { hint: '꾹 눌러 끌면 순서를 바꿀 수 있어요', hintPc: '카드를 위아래로 끌면 순서를 바꿀 수 있어요', moved: '순서를 바꿨어요' }, en: { hint: 'Press and drag to reorder', hintPc: 'Drag cards up or down to reorder', moved: 'Order changed' }, zh: { hint: '长按拖动可调整顺序', hintPc: '上下拖动卡片可调整顺序', moved: '已调整顺序' }, ja: { hint: '長押しでドラッグすると順番を変えられます', hintPc: 'カードを上下にドラッグすると順番を変えられます', moved: '順番を変えました' } };
+let DRAG_FIN = null; window.addEventListener('pointerup', () => { if (DRAG_FIN) DRAG_FIN(); });
+function planDrag() {
+  const tl = pin.querySelector('.tl'); if (!tl || !S.plan) return;
+  const ents = () => [...tl.querySelectorAll('.ent')].filter(e => !e.classList.contains('sp') && e.querySelector('[data-act="stopMenu"]'));
+  if (ents().length < 2) return;
+  if (!tl.previousElementSibling || !tl.previousElementSibling.classList.contains('k-draghint')) tl.insertAdjacentHTML('beforebegin', `<p class="k-draghint">${esc((DRAG_T[S.lang] || DRAG_T.en)[window.matchMedia && matchMedia('(hover:hover)').matches ? 'hintPc' : 'hint'])}</p>`);
+  let st = null, timer = 0, suppress = false;
+  const siOf = e => +e.querySelector('[data-act="stopMenu"]').dataset.v;
+  const begin = () => { if (!st) return; st.on = true; st.el.classList.add('k-dragging'); tl.classList.add('k-dragmode'); if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+    st.line = document.createElement('div'); st.line.className = 'k-dropline'; tl.appendChild(st.line); };
+  const target = y => { const L = ents().filter(e => e !== st.el); let to = null;
+    for (const e of L) { const r = e.getBoundingClientRect(); if (y < r.top + r.height / 2) { to = e; break; } }
+    return to; };
+  const moveTo = y => { const dy = y - st.y0; st.el.style.transform = `translateY(${dy}px)`; const to = target(y), tr = tl.getBoundingClientRect();
+    const ref = to ? to.getBoundingClientRect().top - 4 : (ents().filter(e => e !== st.el).pop().getBoundingClientRect().bottom + 2);
+    st.line.style.top = (ref - tr.top) + 'px'; st.to = to; };
+  const finish = () => { clearTimeout(timer); if (!st) return; const s = st; st = null; tl.classList.remove('k-dragmode');
+    if (!s.on) return; suppress = true; setTimeout(() => suppress = false, 50); s.el.classList.remove('k-dragging'); s.el.style.transform = ''; s.line.remove();
+    const L = ents(), from = siOf(s.el), order = L.map(siOf);
+    let toSi = s.to ? siOf(s.to) : order[order.length - 1] + 1; let dest = toSi > from ? toSi - 1 : toSi;   // 목적지 인덱스(stops 기준)
+    const i = S.ui.day, n = S.plan.days[i].stops.length; dest = clamp(dest, 0, n - 1); if (dest === from) return;
+    let cur = from; const dir = dest > from ? 1 : -1; while (cur !== dest) { Plan.move(i, cur, dir); cur += dir; }
+    track('klink_drag', {}); toast((DRAG_T[S.lang] || DRAG_T.en).moved); renderPanel(); if (isDesk()) renderStage(); };
+  ents().forEach(el => {
+    const bx = el.querySelector('.bx'); if (!bx) return;
+    bx.addEventListener('pointerdown', e => { if (e.target.closest('[data-act="stopMenu"]') || e.button > 0) return;
+      st = { el, y0: e.clientY, x0: e.clientX, on: false, touch: e.pointerType !== 'mouse' };
+      if (st.touch) timer = setTimeout(begin, 350); });
+    bx.addEventListener('click', e => { if (suppress) { e.stopPropagation(); e.preventDefault(); } }, true);
+  });
+  const onMove = (y, x, ev) => { if (!st) return;
+    if (!st.on) { if (st.touch) { if (Math.abs(y - st.y0) > 8 || Math.abs(x - st.x0) > 8) { clearTimeout(timer); st = null; } return; }
+      if (Math.abs(y - st.y0) > 6) begin(); else return; }
+    if (ev && ev.cancelable) ev.preventDefault(); moveTo(y); };
+  tl.addEventListener('pointermove', e => { if (st && !st.touch) onMove(e.clientY, e.clientX, e); });
+  tl.addEventListener('touchmove', e => { if (st) onMove(e.touches[0].clientY, e.touches[0].clientX, e); }, { passive: false });
+  DRAG_FIN = finish; tl.addEventListener('touchend', finish); tl.addEventListener('pointercancel', () => { if (st && !st.on) { clearTimeout(timer); st = null; } });
+}
+{
+  const _ap = afterPlanRender;
+  afterPlanRender = function () { const r = _ap.apply(this, arguments); try { planDrag(); } catch (e) {} return r; };
+}

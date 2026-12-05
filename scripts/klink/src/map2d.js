@@ -125,7 +125,7 @@ const MapSVG = (() => {
     const reg = GEO.regions[r];
     const neigh = polyFeat(reg.neigh), munis = reg.munis.map(m => Object.assign(polyFeat(m.g), { code: m.code }));
     gW.append('path').datum(neigh).attr('class', 'land').attr('d', path()).attr('fill', 'var(--land2)').attr('stroke', '#DCE2EC').attr('vector-effect', 'non-scaling-stroke').attr('fill-rule', 'evenodd');
-    gW.selectAll('path.muni').data(munis).join('path').attr('class', 'land muni').attr('d', path()).attr('fill', faint ? '#F7F8FB' : 'var(--land)').attr('stroke', '#D5DCE9').attr('stroke-width', 1).attr('vector-effect', 'non-scaling-stroke').attr('fill-rule', 'evenodd');
+    gW.selectAll('path.muni').data(munis).join('path').attr('class', 'land muni').attr('d', path()).attr('fill', faint ? 'var(--land-faint,#F7F8FB)' : 'var(--land)').attr('stroke', '#D5DCE9').attr('stroke-width', 1).attr('vector-effect', 'non-scaling-stroke').attr('fill-rule', 'evenodd');
     if (reg.water.length) gW.append('path').datum(polyFeat(reg.water)).attr('d', path()).attr('fill', 'var(--river)').attr('pointer-events', 'none');
     return { reg, munis };
   }
