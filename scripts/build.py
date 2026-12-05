@@ -571,6 +571,8 @@ register_misc()
 # 2026-12-05 간판 글 보강: 목록 순서(date)는 두고 수정일(updated)만 갱신합니다.
 for _f in ("japan_travel_calculator.html", "fuel_economy_calculator.html"):
     PAGES[_f]["updated"] = "2026-12-05"
+# 2026-12-05 밤: 퍼센트 계산기 (대표 지시 "오늘 하나만")
+PAGES["percent_calculator.html"]["updated"] = "2026-12-05"
 
 
 def register_gu_hubs():

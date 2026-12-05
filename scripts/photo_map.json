@@ -268,7 +268,9 @@
   "t-calculator-3"
  ],
  "fuel_economy_calculator.html": [
-  "t-fuel-2", "t-car-8", "b-coldwave-2"
+  "t-fuel-2",
+  "t-car-8",
+  "b-coldwave-2"
  ],
  "gas_bill_calculator.html": [
   "t-gas-3"
@@ -304,7 +306,9 @@
   "t-retire-2"
  ],
  "percent_calculator.html": [
-  "t-sale-1"
+  "t-sale-1",
+  "t-calculator-3",
+  "t-coins-1"
  ],
  "prepayment_penalty_calculator.html": [
   "t-calculator-3"
