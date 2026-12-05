@@ -182,7 +182,8 @@ function panelPrep() {
   const mineN = R.map(r => REGIONS[r] && REGIONS[r].t[0]).filter(Boolean), otherN = Object.keys(REGIONS).filter(r => !R.includes(r)).map(r => REGIONS[r].t[0]).filter(w => w && w.length > 1);
   const sc = x => { const k = keys.findIndex(w => x.name.includes(w)); return (k < 0 ? 99 : k) + (mineN.some(w => x.name.includes(w)) ? -10 : 0) + (otherN.some(w => x.name.includes(w)) ? 200 : 0); };
   const tools = it.tools.slice().sort((a, b) => sc(a) - sc(b)), top = tools.slice(0, 3), restT = tools.slice(3);
-  const tile = x => ext(x.url, `<b lang="ko">${esc(x.name)}</b>`, 'k-ptile');
+  const tIc = n => /KTX|열차|기차/.test(n) ? 'rail' : /호텔|숙소|숙박/.test(n) ? 'house' : /주유|통행료|자가용|렌터카/.test(n) ? 'taxi' : /환율|환전/.test(n) ? 'globe' : /여권|입국|항공/.test(n) ? 'plane' : 'ticket';
+  const tile = x => ext(x.url, `<span class="k-pti">${ICONS[tIc(x.name)]}</span><b lang="ko">${esc(x.name)}</b>${x.desc ? `<small lang="ko">${esc(x.desc.length > 30 ? x.desc.slice(0, 29) + '…' : x.desc)}</small>` : ''}`, 'k-ptile');
   const line = (u, t) => `<a class="k-pl" href="${esc(u)}" target="_blank" rel="noopener" lang="ko">${esc(t)}</a>`;
   const mine = R.map(r => { const ar = aroundRegion(r); if (!ar) return ''; return `<div class="k-prow"><b>${esc(rn(r))}</b>${ar.trip ? line(ar.trip.url, '여행 가이드') : ''}${ar.food ? line(ar.food.url, `맛집 ${ar.food.count}곳`) : ''}</div>`; }).join('');
   return `<h1 class="h1">${T.prepTitle}</h1>

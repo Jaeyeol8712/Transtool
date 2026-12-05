@@ -833,3 +833,40 @@ a.p2-it{text-decoration:none;color:inherit}
 .app.t-map .grab i{width:44px;height:5px;background:#CBD2DE;transition:background .15s,width .15s}
 .app.t-map .panel.drag .grab i,.app.t-map .grab:active i{background:var(--faint);width:52px}
 .app.t-map .panel.drag .panel-in{overflow:hidden}
+/* 2026-12-05 2차: F3 체크리스트 */
+.k-chk{margin-top:22px;background:var(--white);border-radius:var(--r-md);box-shadow:var(--sh1);padding:16px}
+.k-chk-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.k-chk-hd h3{font-size:16px}.k-chk-hd small{font-size:12px;color:var(--mute)}
+.k-chk-n{font-size:13px;color:var(--mute);white-space:nowrap}.k-chk-n b{font-family:var(--serif);font-size:20px;color:var(--ink);margin-right:2px}
+.k-chk-bar{height:6px;border-radius:999px;background:var(--soft);margin:12px 0 6px;overflow:hidden}.k-chk-bar i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .25s}
+.k-chk-l{list-style:none}.k-chk-l li{display:flex;align-items:center;border-bottom:1px solid var(--soft)}.k-chk-l li:last-child{border-bottom:0}
+.k-chk-b{flex:1;display:flex;align-items:center;gap:12px;padding:11px 2px;text-align:left;font-size:14.5px}
+.k-chk-b i{width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1.8px var(--line);display:grid;place-items:center;color:transparent;flex-shrink:0;transition:background .15s}
+.k-chk-b i svg{width:15px;height:15px}
+.k-chk-l li.on .k-chk-b i{background:var(--green);box-shadow:none;color:#fff}
+.k-chk-l li.on .k-chk-b span{color:var(--faint);text-decoration:line-through}
+.k-chk-x{width:32px;height:32px;display:grid;place-items:center;color:var(--faint)}.k-chk-x svg{width:16px;height:16px}
+.k-chk-f{display:flex;gap:8px;margin-top:10px}.k-chk-f input{flex:1;min-width:0;height:40px;border-radius:var(--r-sm);border:1.5px solid var(--line);padding:0 12px;font-size:14px;background:var(--paper)}
+.k-chk-f input:focus{outline:none;border-color:var(--cobalt);background:var(--white)}
+/* F6 D-day */
+.k-dd{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:var(--cobalt-soft);color:var(--cobalt);font-size:12px;font-weight:700;margin-bottom:6px}
+.k-dd.on{background:var(--green-soft);color:var(--green)}
+.k-todaybtn{margin-top:12px}
+/* F5 인원 경비 */
+.k-cost-vs{display:flex;align-items:baseline;gap:6px}.k-cost-vs small{font-size:12px;color:var(--mute)}
+.k-cost-tot{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 4px;padding-top:6px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--ink2)}.k-cost-tot b{font-size:15px}
+/* G1 준비 탭 카드 */
+.k-ptile{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;background:var(--white);border-color:transparent;box-shadow:var(--sh1);min-height:118px;padding:14px 12px}
+.k-pti{width:32px;height:32px;border-radius:10px;background:var(--cobalt-soft);color:var(--cobalt);display:grid;place-items:center;margin-bottom:2px}.k-pti svg{width:18px;height:18px}
+.k-ptile b{font-size:14px!important;line-height:1.3}.k-ptile small{font-size:11.5px;color:var(--mute);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.k-pmore{background:var(--white);border:0!important;box-shadow:var(--sh1);border-radius:var(--r-md)!important}
+.k-pmore summary{list-style:none;display:flex;align-items:center;justify-content:space-between}
+.k-pmore summary::-webkit-details-marker{display:none}
+.k-pmore summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
+.k-pmore[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+/* G2 저장 목록 사진 */
+.k-th{position:relative;width:52px;height:52px;flex-shrink:0}
+.k-th img{width:52px;height:52px;border-radius:var(--r-sm);object-fit:cover;display:block;background:var(--soft)}
+.k-th .cicon{position:absolute;right:-4px;bottom:-4px;box-shadow:0 0 0 2px var(--white)}
+.app.t-saved .prow .heart{width:34px;height:34px}.app.t-saved .prow .heart.on{background:none}.app.t-saved .prow .heart svg{width:20px;height:20px}
+.k-th .cicon.sm{width:22px;height:22px}.k-th .cicon.sm svg{width:12px;height:12px}

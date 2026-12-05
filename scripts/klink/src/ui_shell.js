@@ -72,7 +72,7 @@ function renderChrome() {
   $('#tabbar').innerHTML = items.map(t => `<button class="${S.ui.tab === t.k ? 'on' : ''}" data-tab="${t.k}">${ICONS[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
   $('#tabtop').innerHTML = items.map(t => `<button class="${S.ui.tab === t.k ? 'on' : ''}" data-tab="${t.k}">${ICONS[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
   $$('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
-  app.classList.toggle('t-map', S.ui.tab === 'map');
+  app.classList.toggle('t-map', S.ui.tab === 'map'); ['saved', 'plan', 'prep'].forEach(t => app.classList.toggle('t-' + t, S.ui.tab === t));
 }
 function go(tab) {
   if (S.ui.tab === tab && tab === 'map' && S.ui.sel) { S.ui.sel = null; }
