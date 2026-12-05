@@ -82,7 +82,7 @@ const TRIP_T = {
 };
 const TT = () => TRIP_T[S.lang] || TRIP_T.en;
 const TRIP_KEYS = ['trip', 'saved', 'order', 'orderManual', 'plan', 'stayOv', 'check'];
-const tripId = () => S.tripId || (S.tripId = 't' + Date.now().toString(36));
+const tripId = () => S.tripId || (S.tripId = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
 function tripSnap() { const o = { id: tripId(), at: Date.now() }; TRIP_KEYS.forEach(k => { if (S[k] !== undefined) o[k] = JSON.parse(JSON.stringify(S[k])); }); return o; }
 function tripList() { if (!Array.isArray(S.trips)) S.trips = []; return S.trips; }
 function tripStash() { const L = tripList(), cur = tripSnap(); const i = L.findIndex(t => t.id === cur.id);
