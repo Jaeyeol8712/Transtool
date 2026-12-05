@@ -95,3 +95,41 @@ function costLine(P, totals) {
   if (ov) return `<div class="k-cost"><small>${esc(t.ov)}</small> ${a('/exchange_rate_calculator.html', t.fx)}</div>`;
   return `<div class="k-cost"><div class="row" style="justify-content:space-between;align-items:baseline"><b>${esc(t.t)}</b><b class="k-cost-v">${esc(F.money(totals.cost))}</b></div><small>${esc(t.sub)}</small> ${a('/domestic_trip_cost_calculator.html', t.calc)}</div>`;
 }
+
+/* ---------- 다국어 빠진 곳 채우기 (2026-12-05): 영어·중국어·일본어 화면에서 한국어로만 쓰인 고정 문구를 바꾼다.
+   장소 안내·글 제목 같은 내용(한국어 데이터)은 그대로 두고, 버튼·제목·단위만 바꾼다. ---------- */
+const UI_DICT = {
+  '이전': ['Back', '返回', '戻る'], '즐기는 꿀팁': ['Tips', '游玩小贴士', '楽しみ方のコツ'], '무료': ['Free', '免费', '無料'],
+  '입장료': ['Admission', '门票', '入場料'], '머무는 시간': ['Time needed', '停留时间', '滞在時間'], '추천 시간': ['Best time', '推荐时间', 'おすすめ時間'],
+  '여행지 저장': ['Save place', '收藏地点', '保存する'], '주변 추천 여행지': ['Nearby picks', '附近推荐', '近くのおすすめ'],
+  '이 장소가 나오는 글': ['Articles about this place', '相关文章', 'この場所の記事'], '여행': ['Travel', '旅行', '旅行'], '맛집': ['Food', '美食', 'グルメ'],
+  '코스': ['Route', '路线', 'コース'], '꿀팁': ['Tip', '贴士', 'コツ'], '어라운드툴에서 보기': ['More on AroundTool', '在 AroundTool 查看', 'AroundToolで見る'],
+  '교통편': ['Getting there', '交通', 'アクセス'], '시간은 약, 요금은 예매 사이트 확인': ['Times are approximate; check fares when booking', '时间为大约，票价以订票网站为准', '時間は目安、料金は予約サイトで確認'],
+  '도착': ['Arrive', '到达', '到着'], '출국': ['Depart', '出发', '出発'], '귀가': ['Return', '返程', '帰宅'], '숙소': ['Stay', '住宿', '宿泊'],
+  '누르면 자세히': ['Tap for details', '点击查看', 'タップで詳細'], '숙소 위치 바꾸기': ['Change stay area', '更换住宿区域', '宿泊エリアを変更'],
+  '꼭 확인할 것': ['Must check', '必看', '必ず確認'], '내 여행지': ['My places', '我的目的地', '私の旅行先'], '코레일 예매 ›': ['Korail booking ›', 'Korail 订票 ›', 'KORAIL予約 ›'],
+  '어라운드툴': ['AroundTool', 'AroundTool', 'AroundTool'], '지도 앱으로 길찾기': ['Directions', '导航', '道案内']
+};
+const UI_RE = [
+  [/^글 (\d+)개 더 보기$/, ['$1 more articles', '还有 $1 篇文章', '記事をあと$1件']],
+  [/^계산기 (\d+)개 더 보기$/, ['$1 more calculators', '还有 $1 个计算器', '計算機をあと$1個']],
+  [/^가이드 (\d+)개 더 보기$/, ['$1 more guides', '还有 $1 篇指南', 'ガイドをあと$1件']],
+  [/^전체 (.+) · 이동 (.+)$/, ['Total $1 · Travel $2', '共 $1 · 移动 $2', '合計 $1 · 移動 $2']],
+  [/(^|\s)약 (?=\d)/g, ['$1~', '$1约', '$1約']], [/(\d+)시간 (\d+)분/g, ['$1h $2m', '$1小时$2分', '$1時間$2分']], [/^(\d+)시간$/, ['$1h', '$1小时', '$1時間']], [/ 숙소 /g, [' stay ', ' 住宿 ', ' 宿泊 ']], [/평균 (\d+)분/g, ['avg $1 min', '平均 $1 分钟', '平均$1分']],
+  [/(\d+)박 ·/g, ['$1 nights ·', '$1晚 ·', '$1泊 ·']], [/· ([^·]+?)까지 /g, ['· to $1 ', '· 到 $1 ', '· $1まで ']]
+];
+function uiTr(root) {
+  const k = { en: 0, zh: 1, ja: 2 }[S.lang]; if (k == null || !root) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const todo = [];
+  while ((n = w.nextNode())) { if (/[가-힣]/.test(n.nodeValue) && !(n.parentElement && n.parentElement.closest('[lang="ko"], .p2-it .tx'))) todo.push(n); }
+  for (const t of todo) {
+    const raw = t.nodeValue, s = raw.trim(); let v = s;
+    if (UI_DICT[s]) v = UI_DICT[s][k];
+    else for (const [re, rep] of UI_RE) v = v.replace(re, rep[k]);
+    if (v !== s) t.nodeValue = raw.replace(s, v);
+  }
+}
+{
+  const _bp = bindPanel; bindPanel = function () { try { uiTr(pin); } catch (e) {} return _bp.apply(this, arguments); };
+  const _rc = renderChrome; renderChrome = function () { const r = _rc.apply(this, arguments); try { uiTr(document.querySelector('header, .k-top, #top') || document.body.firstElementChild); } catch (e) {} return r; };
+}
