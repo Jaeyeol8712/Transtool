@@ -986,3 +986,18 @@ html.k-big .modal{zoom:1.1}
 .k-sw2.on{background:var(--green)}.k-sw2.on i{transform:translateX(18px)}
 /* M12 첫 안내: 작은 화면에서 그림 줄이기 */
 @media (max-height:720px){.intro-map{display:none}}
+/* ---------- 경로 표시 + 뒤로 (2026-12-05) ---------- */
+.k-crumb{position:sticky;top:0;z-index:7;display:flex;align-items:center;gap:6px;margin:0 -18px 10px;padding:8px 12px 8px 10px;background:var(--white);border-bottom:1px solid var(--soft)}
+.k-crumb-up{width:36px;height:36px;flex-shrink:0;border-radius:var(--r-sm);display:grid;place-items:center;color:var(--ink)}.k-crumb-up:active{background:var(--soft)}
+.k-crumb-up svg{width:22px;height:22px}
+.k-crumb-p{flex:1;min-width:0;display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;font-size:14px}
+.k-crumb-p::-webkit-scrollbar{display:none}
+.k-crumb-p button{height:32px;padding:0 9px;border-radius:999px;background:var(--soft);font-weight:600;color:var(--ink2);flex-shrink:0}
+.k-crumb-p button:active{background:var(--line)}
+.k-crumb-p i{font-style:normal;color:var(--faint);padding:0 2px;flex-shrink:0}
+.k-crumb-p .cur{font-weight:700;color:var(--ink);padding:0 4px;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+@media (pointer:coarse){.k-crumb-up{width:44px;height:44px}.k-crumb-p button{height:36px}}
+@media (min-width:980px){.k-crumb{margin:-18px -18px 12px;padding-top:12px}}
+.k-atlogo{width:22px;height:22px;border-radius:6px;display:block}
+.brand.at-home{border:0!important;padding:6px 6px 6px 2px!important;gap:8px!important;box-shadow:none!important}
+@media (max-width:979px){.k-crumb{top:-6px;margin-top:-6px}}

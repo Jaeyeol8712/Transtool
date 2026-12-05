@@ -1002,6 +1002,21 @@ html.k-big .modal{zoom:1.1}
 .k-sw2.on{background:var(--green)}.k-sw2.on i{transform:translateX(18px)}
 /* M12 첫 안내: 작은 화면에서 그림 줄이기 */
 @media (max-height:720px){.intro-map{display:none}}
+/* ---------- 경로 표시 + 뒤로 (2026-12-05) ---------- */
+.k-crumb{position:sticky;top:0;z-index:7;display:flex;align-items:center;gap:6px;margin:0 -18px 10px;padding:8px 12px 8px 10px;background:var(--white);border-bottom:1px solid var(--soft)}
+.k-crumb-up{width:36px;height:36px;flex-shrink:0;border-radius:var(--r-sm);display:grid;place-items:center;color:var(--ink)}.k-crumb-up:active{background:var(--soft)}
+.k-crumb-up svg{width:22px;height:22px}
+.k-crumb-p{flex:1;min-width:0;display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;font-size:14px}
+.k-crumb-p::-webkit-scrollbar{display:none}
+.k-crumb-p button{height:32px;padding:0 9px;border-radius:999px;background:var(--soft);font-weight:600;color:var(--ink2);flex-shrink:0}
+.k-crumb-p button:active{background:var(--line)}
+.k-crumb-p i{font-style:normal;color:var(--faint);padding:0 2px;flex-shrink:0}
+.k-crumb-p .cur{font-weight:700;color:var(--ink);padding:0 4px;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+@media (pointer:coarse){.k-crumb-up{width:44px;height:44px}.k-crumb-p button{height:36px}}
+@media (min-width:980px){.k-crumb{margin:-18px -18px 12px;padding-top:12px}}
+.k-atlogo{width:22px;height:22px;border-radius:6px;display:block}
+.brand.at-home{border:0!important;padding:6px 6px 6px 2px!important;gap:8px!important;box-shadow:none!important}
+@media (max-width:979px){.k-crumb{top:-6px;margin-top:-6px}}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -4289,6 +4304,71 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
   const _ot = openTrip;
   openTrip = function () { if (K_INTRO) { K_INTRO = false; const f = INTRO_T[S.lang] || INTRO_T.en; setTimeout(() => toast(f(`${F.date(S.trip.start)} – ${F.date(S.trip.end)}`)), 300); return; }
     return _ot.apply(this, arguments); };
+}
+
+</script>
+<script>
+'use strict';
+/* ---------- 2026-12-05 '이전' 개선 (대표 승인) ----------
+   B2+B3 패널 맨 위 고정 경로: [전국] › [부산] › [해운대구] › 장소 — 누르면 그 단계로 바로
+   B1 휴대폰 뒤로가기 = 한 단계 위로 (열린 창 → 다른 탭이면 지도 → 장소 → 동네 → 지역 → 전국 → K링크 밖)
+   B4 맨 위 '‹ 어라운드툴'은 화살표 없는 로고로 (뒤로가기와 헷갈리지 않게) */
+const NAV2_T = { ko: { kr: '전국', ov: '해외' }, en: { kr: 'Korea', ov: 'Overseas' }, zh: { kr: '全国', ov: '海外' }, ja: { kr: '韓国全体', ov: '海外' } };
+function crumbBar() {
+  if (S.ui.tab !== 'map' || (S.ui.lvl === 'korea' && !S.ui.sel)) return '';
+  const t = NAV2_T[S.lang] || NAV2_T.en, p = S.ui.sel ? PBY[S.ui.sel] : null, r = S.ui.r || (p && p.r);
+  if (!r) return '';
+  const ov = isOv(r), d = S.ui.lvl === 'district' ? S.ui.d : (p && p.dist && DISTRICTS[p.dist] && DISTRICTS[p.dist].r === r ? p.dist : null);
+  const parts = [`<button data-act="korea">${esc(ov ? t.ov : t.kr)}</button>`];
+  const here = (label) => `<span class="cur" aria-current="page">${esc(label)}</span>`;
+  if (!p && S.ui.lvl === 'region') parts.push(here(rn(r)));
+  else parts.push(`<button data-act="region" data-v="${r}">${esc(rn(r))}</button>`);
+  if (d) { if (!p && S.ui.lvl === 'district') parts.push(here(dn(d))); else parts.push(`<button data-act="district" data-v="${d}">${esc(dn(d))}</button>`); }
+  if (p) parts.push(here(pn(p.id)));
+  const up = p ? 'unsel' : S.ui.lvl === 'district' ? 'region' : 'korea';
+  return `<nav class="k-crumb" aria-label="path"><button class="k-crumb-up" data-act="${up}" ${up === 'region' ? `data-v="${r}"` : ''} aria-label="${esc(T.back || 'back')}">${ICONS.left}</button><div class="k-crumb-p">${parts.join('<i>›</i>')}</div></nav>`;
+}
+backBtn = function () { return crumbBar(); };
+{
+  const _pd = placeDetail2;   // 장소 안의 경로 줄은 위 고정 경로와 겹치므로 뺀다
+  placeDetail2 = function () { return _pd.apply(this, arguments).replace(/<div class="p2-path">[\s\S]*?<\/div>/, ''); };
+}
+/* 경로가 길면 현재 위치가 보이도록 오른쪽 끝으로 */
+function crumbScroll() { const c = document.querySelector('.k-crumb-p'); if (c) c.scrollLeft = c.scrollWidth; }
+
+/* ---------- B1 휴대폰 뒤로가기 ---------- */
+const NAVB = {
+  root: () => !document.querySelector('.scrim') && S.ui.tab === 'map' && S.ui.lvl === 'korea' && !S.ui.sel,
+  up() {
+    if (document.querySelector('.scrim')) { closeModal(); return; }
+    if (S.ui.tab !== 'map') { go('map'); return; }
+    if (S.ui.sel) { clearSel(); return; }
+    if (S.ui.lvl === 'district') { openRegion(S.ui.r); return; }
+    if (S.ui.lvl === 'region') { openKorea(); return; }
+  },
+  trap: false, leaving: false,
+  sync() { if (NAVB.leaving) return; try {
+    if (!NAVB.root() && !(history.state && history.state.kl)) { history.pushState({ kl: 1 }, '', location.href); }
+  } catch (e) {} }
+};
+window.addEventListener('popstate', () => {
+  if (NAVB.leaving) return;
+  if (NAVB.root()) { NAVB.leaving = true; history.back(); setTimeout(() => { NAVB.leaving = false; }, 800); return; }   // 전국 화면에서 뒤로 → K링크 밖으로
+  NAVB.up(); track('klink_back', {});
+  setTimeout(NAVB.sync, 0);
+});
+{
+  const _rp = renderPanel;
+  renderPanel = function () { const r = _rp.apply(this, arguments); crumbScroll(); setTimeout(NAVB.sync, 0); return r; };
+  const _om = openModal;
+  openModal = function () { const r = _om.apply(this, arguments); setTimeout(NAVB.sync, 0); return r; };
+}
+
+/* ---------- B4 맨 위 링크: 화살표 대신 로고 ---------- */
+{
+  const fix = () => { const a = document.querySelector('.appbar .brand.at-home'); if (!a || a.dataset.logo) return; a.dataset.logo = 1;
+    const sv = a.querySelector('svg'); if (sv) sv.outerHTML = '<img class="k-atlogo" src="/favicon.svg" alt="" width="22" height="22">'; };
+  const _rc = renderChrome; renderChrome = function () { const r = _rc.apply(this, arguments); try { fix(); } catch (e) {} return r; };
 }
 
 </script>
