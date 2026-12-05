@@ -210,7 +210,7 @@ function courseCards(r) {
 }
 function loadCourse(v) {
   const [r, k] = v.split(':'), c = ((aroundRegion(r) || {}).courses || []).filter(c => c.days.some(d => d.ids.some(id => PBY[id])))[+k]; if (!c) return;
-  const days = c.days.map(d => d.ids.filter(id => PBY[id])), ids = days.flat();
+  const days = c.days.map(d => d.ids.filter(id => PBY[id])).filter(d => d.length), ids = days.flat();   // 장소가 없는 날은 빼고 날짜 수를 맞춘다 (2026-12-05)
   S.saved = [...S.saved.filter(id => PBY[id].r !== r), ...ids]; savedRegions();
   if (S.order.length === 1) S.trip.end = addDays(S.trip.start, days.length - 1);
   S.course = { r, days }; S.plan = generatePlan(); S.ui.day = 0; persist(); track('klink_course', { region: r }); go('plan'); toast(T.courseLoaded(ids.length));

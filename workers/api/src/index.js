@@ -52,6 +52,23 @@ export default {
       return json(req, { error: 'id_collision' }, 503);
     }
 
+    if (p === '/requests' && req.method === 'POST') {   // 장소 제보 (2026-12-05)
+      const o = req.headers.get('Origin') || '';
+      if (o && !ORIGINS.includes(o) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return json(req, { error: 'origin' }, 403);
+      const raw = await req.text(); if (raw.length > 2000) return json(req, { error: 'too_large' }, 413);
+      let b; try { b = JSON.parse(raw); } catch (e) { return json(req, { error: 'bad_json' }, 400); }
+      const cut = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : null) || null;
+      const row = { q: cut(b.q, 80), region: cut(b.region, 40), note: cut(b.note, 300), lang: cut(b.lang, 5) };
+      if (!row.q) return json(req, { error: 'empty' }, 400);
+      const ip = req.headers.get('CF-Connecting-IP') || 'none';
+      const ipHash = await sha(ip + '|' + new Date().toISOString().slice(0, 10) + '|aroundtool');
+      const since = new Date(Date.now() - 864e5).toISOString();
+      const c = await sb(env, `place_requests?select=id&ip_hash=eq.${ipHash}&created_at=gte.${encodeURIComponent(since)}`, { method: 'HEAD', headers: { Prefer: 'count=exact' } });
+      if (+((c.headers.get('content-range') || '*/0').split('/')[1] || 0) >= 20) return json(req, { error: 'rate_limited' }, 429);
+      const r = await sb(env, 'place_requests', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ ...row, ip_hash: ipHash }) });
+      return r.ok ? json(req, { ok: true }, 201) : json(req, { error: 'db', status: r.status }, 502);
+    }
+
     const m = /^\/trips\/([A-Za-z0-9]{8})$/.exec(p);
     if (m && req.method === 'GET') {
       const r = await sb(env, 'rpc/trip_view', { method: 'POST', body: JSON.stringify({ p_id: m[1] }) });

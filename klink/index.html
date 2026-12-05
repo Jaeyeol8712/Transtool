@@ -785,6 +785,7 @@ a.p2-it{text-decoration:none;color:inherit}
 .k-load{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 168px);transform:translateX(-50%);background:rgba(17,24,39,.86);color:#fff;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;z-index:60;opacity:0;pointer-events:none;transition:opacity .15s}
 .k-load.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.k-load{transition:none}}
+.k-reqbtn{margin:4px 0 8px;width:100%;box-sizing:border-box;font-size:14px}.k-reql{display:block;margin-top:12px;font-size:13px;color:#4b5563}.k-reql .txtin{display:block;width:100%;margin-top:4px;font-size:16px}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -2693,6 +2694,8 @@ function showSearch(v) {
   box.hidden = false;
   box.innerHTML = hits.length ? hits.map(({ p }) => `<button class="prow" data-hit="${p.id}">${cicon(p.c, 'sm')}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc(rn(p.r))} · ${esc(dn(p.dist))}</span></span></button>`).join('') : `<div class="empty" style="padding:16px">${esc(T.noResult(v.trim()))}</div>`;
   $$('[data-hit]', box).forEach(b => b.onclick = () => { const id = b.dataset.hit; S.ui.q = ''; box.hidden = true; selectPlace(id); });
+  if (!hits.length && typeof Req !== 'undefined') box.insertAdjacentHTML('beforeend', Req.button(v.trim()));
+  $$('[data-req]', box).forEach(b => b.onclick = e => { e.stopPropagation(); Req.open(b.dataset.req); });
 }
 
 /* ---------- map tab: panel ---------- */
@@ -3301,7 +3304,7 @@ function courseCards(r) {
 }
 function loadCourse(v) {
   const [r, k] = v.split(':'), c = ((aroundRegion(r) || {}).courses || []).filter(c => c.days.some(d => d.ids.some(id => PBY[id])))[+k]; if (!c) return;
-  const days = c.days.map(d => d.ids.filter(id => PBY[id])), ids = days.flat();
+  const days = c.days.map(d => d.ids.filter(id => PBY[id])).filter(d => d.length), ids = days.flat();   // 장소가 없는 날은 빼고 날짜 수를 맞춘다 (2026-12-05)
   S.saved = [...S.saved.filter(id => PBY[id].r !== r), ...ids]; savedRegions();
   if (S.order.length === 1) S.trip.end = addDays(S.trip.start, days.length - 1);
   S.course = { r, days }; S.plan = generatePlan(); S.ui.day = 0; persist(); track('klink_course', { region: r }); go('plan'); toast(T.courseLoaded(ids.length));
@@ -3404,6 +3407,38 @@ ACT.quickCourse = r => {
   loadSpots = track_(loadSpots);
   loadGeo = track_(loadGeo);
 }
+
+/* ---------- ⑥ 장소 제보 (2026-12-05): 검색에 없으면 '이 장소 추가 요청' → 서버(place_requests) ---------- */
+const REQ_T = {
+  ko: { btn: '찾는 곳이 없나요? 추가 요청하기', title: '장소 추가 요청', lead: '요청이 모이면 다음 업데이트 때 먼저 넣어요.', q: '장소 이름', note: '메모 (선택, 예: 어느 지역인지)', send: '요청 보내기', done: '요청을 받았어요. 고마워요!', fail: '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.', many: '오늘은 요청을 너무 많이 보냈어요.' },
+  en: { btn: "Can't find it? Request this place", title: 'Request a place', lead: 'We add the most-requested places first.', q: 'Place name', note: 'Note (optional, e.g. which city)', send: 'Send request', done: 'Thanks! Request received.', fail: "Couldn't send. Please try again.", many: 'Too many requests today.' },
+  zh: { btn: '找不到？申请添加这个地点', title: '申请添加地点', lead: '申请多的地点会优先添加。', q: '地点名称', note: '备注（可选，如所在城市）', send: '提交申请', done: '已收到申请，谢谢！', fail: '提交失败，请稍后再试。', many: '今天提交次数过多。' },
+  ja: { btn: '見つからない？追加をリクエスト', title: '場所の追加リクエスト', lead: 'リクエストが多い場所から追加します。', q: '場所の名前', note: 'メモ（任意、例：どの地域か）', send: 'リクエストを送る', done: 'リクエストを受け付けました。ありがとうございます！', fail: '送れませんでした。少し後でお試しください。', many: '今日はリクエストが多すぎます。' }
+};
+const Req = {
+  t: () => REQ_T[S.lang] || REQ_T.en,
+  button: q => `<button class="btn ghost block k-reqbtn" data-req="${esc(q)}">${ICONS.plus || ''}${esc(Req.t().btn)}</button>`,
+  open(q) {
+    const t = Req.t(); track('klink_req_open');
+    openModal(`<h3>${esc(t.title)}</h3><p class="lead" style="margin-top:6px">${esc(t.lead)}</p>
+      <label class="k-reql">${esc(t.q)}<input class="txtin" id="rq-q" maxlength="80" value="${esc(q || '')}"></label>
+      <label class="k-reql">${esc(t.note)}<input class="txtin" id="rq-n" maxlength="300" value="${esc(S.ui.r ? rn(S.ui.r) : '')}"></label>
+      <button class="btn block ink" id="rq-send" style="margin-top:14px">${esc(t.send)}</button>
+      <button class="btn block ghost" style="margin-top:8px" data-close>${esc(T.close)}</button>`, m => {
+      const btn = $('#rq-send', m);
+      btn.onclick = async () => {
+        const qq = $('#rq-q', m).value.trim(); if (!qq) { $('#rq-q', m).focus(); return; }
+        btn.disabled = true;
+        try {
+          const r = await fetch(SHARE_API + '/requests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: qq, note: $('#rq-n', m).value, region: S.ui.r || null, lang: S.lang }) });
+          if (r.status === 429) { toast(t.many); btn.disabled = false; return; }
+          if (!r.ok) throw new Error(r.status);
+          track('klink_req_send'); closeModal(); toast(t.done);
+        } catch (e) { console.error(e); toast(t.fail); btn.disabled = false; }
+      };
+    });
+  }
+};
 
 </script>
 <script>

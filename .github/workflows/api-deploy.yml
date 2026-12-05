@@ -38,6 +38,8 @@ jobs:
             echo "저장: $R"; ID=$(echo "$R" | jq -r .id)
             echo "열기: $(curl -s $B/trips/$ID | head -c 200)"
             echo "없는 링크: $(curl -s -o /dev/null -w '%{http_code}' $B/trips/ZZZZZZZZ)"
+            echo "제보: $(curl -s -X POST $B/requests -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d '{"q":"__test__","region":"seoul","lang":"ko"}')"
+            curl -s -o /dev/null -X DELETE "${SUPABASE_URL%/}/rest/v1/place_requests?q=eq.__test__" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY"
             D=$(curl -s -o /dev/null -w '%{http_code}' -X DELETE "${SUPABASE_URL%/}/rest/v1/trips?id=eq.$ID" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY")
             echo "시험 데이터 삭제: $D"; } > result.txt; cat result.txt
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

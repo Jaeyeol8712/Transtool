@@ -48,3 +48,35 @@ ACT.quickCourse = r => {
   loadSpots = track_(loadSpots);
   loadGeo = track_(loadGeo);
 }
+
+/* ---------- ⑥ 장소 제보 (2026-12-05): 검색에 없으면 '이 장소 추가 요청' → 서버(place_requests) ---------- */
+const REQ_T = {
+  ko: { btn: '찾는 곳이 없나요? 추가 요청하기', title: '장소 추가 요청', lead: '요청이 모이면 다음 업데이트 때 먼저 넣어요.', q: '장소 이름', note: '메모 (선택, 예: 어느 지역인지)', send: '요청 보내기', done: '요청을 받았어요. 고마워요!', fail: '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.', many: '오늘은 요청을 너무 많이 보냈어요.' },
+  en: { btn: "Can't find it? Request this place", title: 'Request a place', lead: 'We add the most-requested places first.', q: 'Place name', note: 'Note (optional, e.g. which city)', send: 'Send request', done: 'Thanks! Request received.', fail: "Couldn't send. Please try again.", many: 'Too many requests today.' },
+  zh: { btn: '找不到？申请添加这个地点', title: '申请添加地点', lead: '申请多的地点会优先添加。', q: '地点名称', note: '备注（可选，如所在城市）', send: '提交申请', done: '已收到申请，谢谢！', fail: '提交失败，请稍后再试。', many: '今天提交次数过多。' },
+  ja: { btn: '見つからない？追加をリクエスト', title: '場所の追加リクエスト', lead: 'リクエストが多い場所から追加します。', q: '場所の名前', note: 'メモ（任意、例：どの地域か）', send: 'リクエストを送る', done: 'リクエストを受け付けました。ありがとうございます！', fail: '送れませんでした。少し後でお試しください。', many: '今日はリクエストが多すぎます。' }
+};
+const Req = {
+  t: () => REQ_T[S.lang] || REQ_T.en,
+  button: q => `<button class="btn ghost block k-reqbtn" data-req="${esc(q)}">${ICONS.plus || ''}${esc(Req.t().btn)}</button>`,
+  open(q) {
+    const t = Req.t(); track('klink_req_open');
+    openModal(`<h3>${esc(t.title)}</h3><p class="lead" style="margin-top:6px">${esc(t.lead)}</p>
+      <label class="k-reql">${esc(t.q)}<input class="txtin" id="rq-q" maxlength="80" value="${esc(q || '')}"></label>
+      <label class="k-reql">${esc(t.note)}<input class="txtin" id="rq-n" maxlength="300" value="${esc(S.ui.r ? rn(S.ui.r) : '')}"></label>
+      <button class="btn block ink" id="rq-send" style="margin-top:14px">${esc(t.send)}</button>
+      <button class="btn block ghost" style="margin-top:8px" data-close>${esc(T.close)}</button>`, m => {
+      const btn = $('#rq-send', m);
+      btn.onclick = async () => {
+        const qq = $('#rq-q', m).value.trim(); if (!qq) { $('#rq-q', m).focus(); return; }
+        btn.disabled = true;
+        try {
+          const r = await fetch(SHARE_API + '/requests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: qq, note: $('#rq-n', m).value, region: S.ui.r || null, lang: S.lang }) });
+          if (r.status === 429) { toast(t.many); btn.disabled = false; return; }
+          if (!r.ok) throw new Error(r.status);
+          track('klink_req_send'); closeModal(); toast(t.done);
+        } catch (e) { console.error(e); toast(t.fail); btn.disabled = false; }
+      };
+    });
+  }
+};
