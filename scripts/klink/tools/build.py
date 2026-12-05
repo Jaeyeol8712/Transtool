@@ -85,7 +85,7 @@ html = f'''<!DOCTYPE html>
 <meta property="og:description" content="가고 싶은 곳만 저장하면 날짜별 동선과 숙소 위치를 짜 드려요. 국내 {sum(1 for r in _ov if not r.get("ov"))}곳·해외 {sum(1 for r in _ov if r.get("ov"))}개 도시 지도, 일정 링크 공유.">
 <meta property="og:url" content="https://www.aroundtool.com/klink/">
 <meta property="og:image" content="https://www.aroundtool.com/assets/og/og-klink.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta property="og:site_name" content="어라운드툴"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="manifest" href="/klink/manifest.webmanifest"><meta name="theme-color" content="#2443E8"><link rel="apple-touch-icon" href="/klink/icon-192.png"><meta name="apple-mobile-web-app-title" content="K링크"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>

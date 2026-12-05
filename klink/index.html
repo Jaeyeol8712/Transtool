@@ -10,7 +10,7 @@
 <meta property="og:description" content="가고 싶은 곳만 저장하면 날짜별 동선과 숙소 위치를 짜 드려요. 국내 31곳·해외 57개 도시 지도, 일정 링크 공유.">
 <meta property="og:url" content="https://www.aroundtool.com/klink/">
 <meta property="og:image" content="https://www.aroundtool.com/assets/og/og-klink.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta property="og:site_name" content="어라운드툴"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="manifest" href="/klink/manifest.webmanifest"><meta name="theme-color" content="#2443E8"><link rel="apple-touch-icon" href="/klink/icon-192.png"><meta name="apple-mobile-web-app-title" content="K링크"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -886,6 +886,23 @@ a.p2-it{text-decoration:none;color:inherit}
 .k-th .cicon{position:absolute;right:-4px;bottom:-4px;box-shadow:0 0 0 2px var(--white)}
 .app.t-saved .prow .heart{width:34px;height:34px}.app.t-saved .prow .heart.on{background:none}.app.t-saved .prow .heart svg{width:20px;height:20px}
 .k-th .cicon.sm{width:22px;height:22px}.k-th .cicon.sm svg{width:12px;height:12px}
+/* F2 내 여행 */
+.k-h1row{display:flex;justify-content:flex-end;margin-bottom:-6px}
+.k-tripsbtn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:999px;background:var(--soft);font-size:12.5px;font-weight:600;color:var(--ink2)}
+.k-sum-ft{display:flex;justify-content:flex-end;margin-top:12px}
+.k-tripsbtn svg{width:14px;height:14px;color:var(--cobalt)}
+.k-trows{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto}
+.k-trow{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 14px;border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line)}
+.k-trow.on{box-shadow:inset 0 0 0 2px var(--cobalt);background:var(--cobalt-soft)}
+.k-trow .tx{flex:1;min-width:0;display:flex;flex-direction:column}.k-trow b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.k-trow small{font-size:12px;color:var(--mute)}
+.k-tnow{font-size:12px;font-weight:700;color:var(--cobalt);white-space:nowrap}
+.k-tdel{height:32px;min-width:32px;padding:0 6px;border-radius:var(--r-sm);display:grid;place-items:center;color:var(--faint);font-size:12px;font-weight:700;white-space:nowrap}.k-tdel svg{width:17px;height:17px}
+.k-tdel.sure{background:var(--blossom-soft);color:var(--heart-ink)}
+/* F1 홈 화면 추가 */
+.k-pwa{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 10px 12px 12px;border-radius:var(--r-md);background:var(--cobalt-soft)}
+.k-pwa img{width:44px;height:44px;border-radius:var(--r-sm);flex-shrink:0}
+.k-pwa .tx{flex:1;min-width:0;display:flex;flex-direction:column}.k-pwa b{font-size:14.5px}.k-pwa small{font-size:12px;color:var(--ink2);line-height:1.45}
+.k-pwa-x{width:28px;height:28px;display:grid;place-items:center;color:var(--mute);flex-shrink:0}.k-pwa-x svg{width:15px;height:15px}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -3816,6 +3833,95 @@ try { const tt = tripToday(); if (tt && tt.during != null && RESTORED) S.ui.day 
   placeRow = function (p, opts) { const h = _pr.apply(this, arguments); if (S.ui.tab !== 'saved') return h;
     const ph = (spotOf(p.id).s || {}).photo; if (!ph || !ph.src) return h;
     return h.replace(cicon(p.c), `<span class="k-th"><img src="${esc(ph.src)}" alt="" loading="lazy" decoding="async">${cicon(p.c, 'sm')}</span>`); };
+}
+
+/* ---------- F2 여행 여러 개 (이 기기에만 저장, 최대 10개) ---------- */
+const TRIP_T = {
+  ko: { my: '내 여행', n: n => `내 여행 ${n}`, title: '내 여행', sub: '이 기기에 저장된 여행이에요. 눌러서 열어요.', now: '지금 보는 여행', open: '열기', del: '삭제', sure: '정말 삭제', new: '새 여행 시작', empty: '저장한 곳 없음', spots: n => `${n}곳`, planned: '일정 있음', max: '여행은 10개까지 저장돼요. 안 쓰는 여행을 지워 주세요.', started: '새 여행을 시작했어요', opened: '여행을 열었어요' },
+  en: { my: 'My trips', n: n => `My trips ${n}`, title: 'My trips', sub: 'Trips saved on this device. Tap to open.', now: 'Current trip', open: 'Open', del: 'Delete', sure: 'Delete?', new: 'Start a new trip', empty: 'No places yet', spots: n => `${n} places`, planned: 'Planned', max: 'Up to 10 trips. Delete one you no longer need.', started: 'New trip started', opened: 'Trip opened' },
+  zh: { my: '我的旅行', n: n => `我的旅行 ${n}`, title: '我的旅行', sub: '保存在本设备的旅行，点击打开。', now: '当前旅行', open: '打开', del: '删除', sure: '确认删除', new: '开始新旅行', empty: '还没有地点', spots: n => `${n} 个地点`, planned: '已有行程', max: '最多保存 10 个旅行，请删除不用的。', started: '已开始新旅行', opened: '已打开旅行' },
+  ja: { my: 'マイ旅行', n: n => `マイ旅行 ${n}`, title: 'マイ旅行', sub: 'この端末に保存した旅行です。タップで開きます。', now: '表示中の旅行', open: '開く', del: '削除', sure: '本当に削除', new: '新しい旅行を始める', empty: 'まだ場所がありません', spots: n => `${n}か所`, planned: '日程あり', max: '旅行は10件まで保存できます。不要な旅行を削除してください。', started: '新しい旅行を始めました', opened: '旅行を開きました' }
+};
+const TT = () => TRIP_T[S.lang] || TRIP_T.en;
+const TRIP_KEYS = ['trip', 'saved', 'order', 'orderManual', 'plan', 'stayOv', 'check'];
+const tripId = () => S.tripId || (S.tripId = 't' + Date.now().toString(36));
+function tripSnap() { const o = { id: tripId(), at: Date.now() }; TRIP_KEYS.forEach(k => { if (S[k] !== undefined) o[k] = JSON.parse(JSON.stringify(S[k])); }); return o; }
+function tripList() { if (!Array.isArray(S.trips)) S.trips = []; return S.trips; }
+function tripStash() { const L = tripList(), cur = tripSnap(); const i = L.findIndex(t => t.id === cur.id);
+  if (!S.saved.length && !S.plan) { if (i >= 0) L.splice(i, 1); return true; }
+  if (i >= 0) L[i] = cur; else { if (L.length >= 10) return false; L.unshift(cur); } return true; }
+function tripLabel(t) { const rs = [...new Set((t.saved || []).map(id => PBY[id] && PBY[id].r).filter(Boolean))];
+  return { name: rs.length ? rs.slice(0, 3).map(rn).join(' · ') + (rs.length > 3 ? ` +${rs.length - 3}` : '') : TT().empty, date: t.trip ? `${F.date(t.trip.start)} – ${F.date(t.trip.end)}` : '' }; }
+function tripCount() { return tripList().filter(t => t.id !== S.tripId).length + 1; }
+function tripsModal() {
+  const t = TT(), others = tripList().filter(x => x.id !== tripId()), cur = tripLabel(tripSnap());
+  const row = (x, on) => { const L = tripLabel(x), n = (x.saved || []).filter(id => PBY[id]).length;
+    return `<div class="k-trow ${on ? 'on' : ''}"><div class="tx"><b>${esc(L.name)}</b><small>${esc(L.date)} · ${esc(t.spots(n))}${x.plan ? ' · ' + esc(t.planned) : ''}</small></div>
+      ${on ? `<span class="k-tnow">${esc(t.now)}</span>` : `<button class="btn sm soft" data-tact="tripOpen" data-v="${esc(x.id)}">${esc(t.open)}</button><button class="k-tdel" data-tact="tripDel" data-v="${esc(x.id)}" aria-label="${esc(t.del)}">${ICONS.trash}</button>`}</div>`; };
+  openModal(`<h2 class="h2" style="margin-bottom:4px">${esc(t.title)}</h2><p class="lead" style="margin-bottom:14px">${esc(t.sub)}</p>
+    <div class="k-trows">${row(Object.assign(tripSnap(), {}), true)}${others.map(x => row(x, false)).join('')}</div>
+    <button class="btn block" style="margin-top:16px" data-tact="tripNew">${ICONS.plus}${esc(t.new)}</button>`, m => {
+    $$('[data-tact]', m).forEach(b => b.onclick = () => {
+      const a = b.dataset.tact, v = b.dataset.v;
+      if (a === 'tripDel') { if (!b.classList.contains('sure')) { b.classList.add('sure'); b.innerHTML = esc(t.sure); return; }
+        S.trips = tripList().filter(x => x.id !== v); persist(); tripsModal(); return; }
+      ACT[a](v);
+    });
+  });
+}
+ACT.trips = () => tripsModal();
+ACT.tripNew = () => { if (!tripStash()) { toast(TT().max); return; } const base = DEFAULT();
+  TRIP_KEYS.forEach(k => { S[k] = base[k] !== undefined ? base[k] : (k === 'orderManual' ? false : undefined); }); S.check = undefined; S.tripId = null; tripId();
+  S.ui.day = 0; S.ui.sel = null; persist(); closeModal(); go('map'); toast(TT().started); };
+ACT.tripOpen = id => { const L = tripList(), x = L.find(t => t.id === id); if (!x) return; if (!tripStash()) { toast(TT().max); return; }
+  S.trips = tripList().filter(t => t.id !== id); TRIP_KEYS.forEach(k => { S[k] = x[k] !== undefined ? x[k] : (k === 'stayOv' ? {} : k === 'order' || k === 'saved' ? [] : k === 'plan' ? null : undefined); });
+  S.tripId = x.id; S.saved = S.saved.filter(id => PBY[id]); S.ui.day = 0; S.ui.sel = null; persist(); closeModal(); go(S.plan ? 'plan' : 'saved'); toast(TT().opened); };
+/* 진입점: 저장 탭 제목 옆 · 일정 요약 카드 · 빈 저장 화면 */
+function tripsBtn() { const n = tripCount(); return `<button class="k-tripsbtn" data-act="trips">${ICONS.cal}<span>${esc(n > 1 ? TT().n(n) : TT().my)}</span></button>`; }
+{
+  const _ps = panelSaved, _pp = panelPlan;
+  panelSaved = function () { const h = _ps.apply(this, arguments); if (!S.saved.length && tripCount() < 2) return h;
+    return h.replace(/<h1 class="h1">/, `<div class="k-h1row">${tripsBtn()}</div><h1 class="h1">`); };
+  panelPlan = function () { const h = _pp.apply(this, arguments); if (!S.plan) return h;
+    return h.replace(/(<div class="k-sum-st">[\s\S]*?<\/div>)(\s*<\/section>)/, `$1<div class="k-sum-ft">${tripsBtn()}</div>$2`); };
+}
+/* 공유 링크(?trip=)로 열 때 기기에 있던 여행을 지우지 않고 '내 여행'에 보관 */
+try {
+  if (/[?&]trip=/.test(location.search)) { const d = JSON.parse(localStorage.getItem(KEY3) || 'null');
+    if (d && d.v === 3) { S.trips = Array.isArray(d.trips) ? d.trips : [];
+      if ((d.saved || []).length || d.plan) { const o = { id: d.tripId || ('t' + Date.now().toString(36) + 'x'), at: Date.now() }; TRIP_KEYS.forEach(k => { if (d[k] !== undefined) o[k] = d[k]; });
+        S.trips = S.trips.filter(t => t.id !== o.id); S.trips.unshift(o); S.trips = S.trips.slice(0, 10); }
+      S.tripId = null; } }
+} catch (e) {}
+
+/* ---------- F1 홈 화면에 추가 · 오프라인 ---------- */
+const PWA_T = {
+  ko: { t: '홈 화면에 K링크 추가', sub: '앱처럼 바로 열리고, 한 번 연 일정은 인터넷이 약해도 볼 수 있어요.', btn: '추가하기', ios: 'Safari 아래 공유 버튼 → "홈 화면에 추가"를 눌러 주세요.', off: '인터넷 연결이 없어요. 저장해 둔 일정만 볼 수 있어요.' },
+  en: { t: 'Add K-Link to your home screen', sub: 'Opens like an app, and plans you opened stay viewable on weak connections.', btn: 'Add', ios: 'In Safari, tap Share → "Add to Home Screen".', off: "You're offline. Only saved plans are available." },
+  zh: { t: '将 K-Link 添加到主屏幕', sub: '像应用一样打开，打开过的行程在网络差时也能查看。', btn: '添加', ios: '在 Safari 点“分享”→“添加到主屏幕”。', off: '当前没有网络，只能查看已保存的行程。' },
+  ja: { t: 'K-Linkをホーム画面に追加', sub: 'アプリのようにすぐ開き、一度開いた日程は電波が弱くても見られます。', btn: '追加', ios: 'Safariの共有ボタン →「ホーム画面に追加」を押してください。', off: 'オフラインです。保存した日程だけ見られます。' }
+};
+const PW = () => PWA_T[S.lang] || PWA_T.en;
+let PWA_EVT = null;
+const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) && !window.MSStream;
+try {
+  if ('serviceWorker' in navigator && /(^|\.)aroundtool\.com$/.test(location.hostname)) window.addEventListener('load', () => navigator.serviceWorker.register('/klink/sw.js', { scope: '/klink/' }).catch(() => {}));
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); PWA_EVT = e; if (S.ui.tab === 'prep') renderPanel(); });
+  window.addEventListener('appinstalled', () => { PWA_EVT = null; track('klink_pwa_installed', {}); });
+  const offT = () => { if (!navigator.onLine) toast(PW().off); }; window.addEventListener('offline', offT); setTimeout(offT, 1500);
+} catch (e) {}
+function pwaCard() {
+  if (isStandalone() || S.pwaHide) return ''; const t = PW(), can = !!PWA_EVT, ios = isIOS();
+  if (!can && !ios) return '';
+  return `<section class="k-pwa"><img src="/klink/icon-192.png" alt="" width="48" height="48"><div class="tx"><b>${esc(t.t)}</b><small>${esc(ios && !can ? t.ios : t.sub)}</small></div>
+    ${can ? `<button class="btn sm" data-act="pwaAdd">${esc(t.btn)}</button>` : ''}<button class="k-pwa-x" data-act="pwaHide" aria-label="close">${ICONS.x}</button></section>`;
+}
+ACT.pwaAdd = async () => { if (!PWA_EVT) return; PWA_EVT.prompt(); try { const r = await PWA_EVT.userChoice; track('klink_pwa_prompt', { outcome: r && r.outcome }); } catch (e) {} PWA_EVT = null; renderPanel(); };
+ACT.pwaHide = () => { S.pwaHide = 1; persist(); renderPanel(); };
+{
+  const _pp = panelPrep;
+  panelPrep = function () { const h = _pp.apply(this, arguments), c = pwaCard(); if (!c) return h; const at = h.indexOf('</h1>'); return at > 0 ? h.slice(0, at + 5) + c + h.slice(at + 5) : c + h; };
 }
 
 </script>
