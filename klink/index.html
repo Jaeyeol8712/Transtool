@@ -3333,7 +3333,9 @@ Object.assign(ACT, {
     const items = [{ icon: 'up', label: T.mUp, disabled: si === 0, fn: () => { Plan.move(i, si, -1); renderPanel(); if (isDesk()) renderStage(); } },
       { icon: 'down', label: T.mDown, disabled: si === st.length - 1, fn: () => { Plan.move(i, si, 1); renderPanel(); if (isDesk()) renderStage(); } }];
     if (e.k === 'meal') items.push({ icon: 'swap', label: T.mSwap, fn: () => { if (!Plan.swapMeal(i, si)) toast(T.noOther); renderPanel(); if (isDesk()) renderStage(); } });
-    others.forEach(x => items.push({ icon: 'move', label: T.mMoveTo(x.k + 1), fn: () => { Plan.moveTo(i, si, x.k); toast(T.movedTo(x.k + 1)); renderPanel(); if (isDesk()) renderStage(); } }));
+    const pp = e.id ? PBY[e.id] : null, shutHere = pp && !openOn(pp, S.plan.days[i].date);   // 휴무일이면 영업하는 날을 먼저 (2026-12-05)
+    if (shutHere) others.sort((a, b) => openOn(pp, b.d.date) - openOn(pp, a.d.date));
+    others.forEach(x => items.push({ icon: 'move', label: T.mMoveTo(x.k + 1) + (shutHere && openOn(pp, x.d.date) ? ' ✓' : ''), fn: () => { Plan.moveTo(i, si, x.k); toast(T.movedTo(x.k + 1)); renderPanel(); if (isDesk()) renderStage(); } }));
     if (e.id) items.push({ icon: 'taxi', label: T.taxiCard, fn: () => openTaxi(e.id) });
     if (e.id) { const q = PBY[e.id], t = NAV_T[S.lang] || NAV_T.en, nm = encodeURIComponent((q.n && (q.n.ko || q.n.en)) || ''), ll = `${q.lat},${q.lng}`;   // 길찾기 (2026-12-05)
       const u = isOv(q.r) ? `https://www.google.com/maps/dir/?api=1&destination=${ll}` : `https://map.kakao.com/link/to/${nm},${ll}`;
