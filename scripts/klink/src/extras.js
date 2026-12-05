@@ -161,3 +161,25 @@ ACT.pwaHide = () => { S.pwaHide = 1; persist(); renderPanel(); };
   const _pp = panelPrep;
   panelPrep = function () { const h = _pp.apply(this, arguments), c = pwaCard(); if (!c) return h; const at = h.indexOf('</h1>'); return at > 0 ? h.slice(0, at + 5) + c + h.slice(at + 5) : c + h; };
 }
+
+/* ---------- G3 일정 지도: 날짜를 바꾸면 경로를 1→2→3 순서로 한 번 그린다 ---------- */
+{
+  let lastKey = '';
+  const _sr = MapSVG.showRoute;
+  MapSVG.showRoute = function (plan, i) {
+    const r = _sr.apply(this, arguments);
+    try {
+      const key = (plan && plan.sig || '') + ':' + i; if (key === lastKey) return r; lastKey = key;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return r;
+      let tries = 0; const run = () => { const ps = MapSVG.host ? MapSVG.host.querySelectorAll('path.route') : []; if ((!ps.length || !ps[0].getAttribute('d')) && tries++ < 30) { setTimeout(run, 60); return; } if (!ps.length || !ps[0].getTotalLength) return;
+        const main = ps[0], L = main.getTotalLength(); if (!L) return;
+        const dots = [...ps].slice(1);
+        main.style.strokeDasharray = L; main.style.strokeDashoffset = L; dots.forEach(d => d.style.opacity = 0);
+        main.getBoundingClientRect();
+        main.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(.45,.05,.25,1)'; main.style.strokeDashoffset = 0;
+        setTimeout(() => { main.style.transition = ''; main.style.strokeDasharray = ''; main.style.strokeDashoffset = ''; dots.forEach(d => { d.style.transition = 'opacity .3s'; d.style.opacity = ''; }); }, 1150);
+      }; requestAnimationFrame(run);
+    } catch (e) {}
+    return r;
+  };
+}

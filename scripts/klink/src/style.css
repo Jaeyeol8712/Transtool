@@ -887,3 +887,9 @@ a.p2-it{text-decoration:none;color:inherit}
 .k-pwa img{width:44px;height:44px;border-radius:var(--r-sm);flex-shrink:0}
 .k-pwa .tx{flex:1;min-width:0;display:flex;flex-direction:column}.k-pwa b{font-size:14.5px}.k-pwa small{font-size:12px;color:var(--ink2);line-height:1.45}
 .k-pwa-x{width:28px;height:28px;display:grid;place-items:center;color:var(--mute);flex-shrink:0}.k-pwa-x svg{width:15px;height:15px}
+/* G4 불러오는 동안 뼈대 */
+.k-skel{border-radius:var(--r-md);background:var(--paper);padding:14px;margin:12px 0;display:flex;flex-direction:column;gap:9px}
+.k-skel i{display:block;height:12px;width:100%;border-radius:6px;background:linear-gradient(90deg,var(--soft) 0%,#F8F9FC 50%,var(--soft) 100%);background-size:200% 100%;animation:kskel 1.2s linear infinite}
+.k-skel i:first-child{height:15px}
+@keyframes kskel{from{background-position:100% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.k-skel i{animation:none}}

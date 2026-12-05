@@ -903,6 +903,12 @@ a.p2-it{text-decoration:none;color:inherit}
 .k-pwa img{width:44px;height:44px;border-radius:var(--r-sm);flex-shrink:0}
 .k-pwa .tx{flex:1;min-width:0;display:flex;flex-direction:column}.k-pwa b{font-size:14.5px}.k-pwa small{font-size:12px;color:var(--ink2);line-height:1.45}
 .k-pwa-x{width:28px;height:28px;display:grid;place-items:center;color:var(--mute);flex-shrink:0}.k-pwa-x svg{width:15px;height:15px}
+/* G4 불러오는 동안 뼈대 */
+.k-skel{border-radius:var(--r-md);background:var(--paper);padding:14px;margin:12px 0;display:flex;flex-direction:column;gap:9px}
+.k-skel i{display:block;height:12px;width:100%;border-radius:6px;background:linear-gradient(90deg,var(--soft) 0%,#F8F9FC 50%,var(--soft) 100%);background-size:200% 100%;animation:kskel 1.2s linear infinite}
+.k-skel i:first-child{height:15px}
+@keyframes kskel{from{background-position:100% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.k-skel i{animation:none}}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -3035,7 +3041,7 @@ function placeDetail2(id) {
   return `<div class="p2">${hero}
     <div class="p2-path"><button data-act="korea">${esc(isOv(p.r) ? countryName(REGIONS[p.r].cc) : T.korea)}</button> › <button data-act="region" data-v="${p.r}">${esc(rn(p.r))}</button> › <span>${esc(dn(p.dist))}</span></div>
     <h2 class="p2-name">${esc(pn(id))}</h2><p class="p2-one">${esc(pd(id))}</p>
-    ${sp && sp.tips && sp.tips.length ? `<div class="p2-tips"><h3>즐기는 꿀팁</h3><ol>${sp.tips.slice(0, 3).map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>` : ''}
+    ${sp && sp.tips && sp.tips.length ? `<div class="p2-tips"><h3>즐기는 꿀팁</h3><ol>${sp.tips.slice(0, 3).map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>` : (!SPOT_DONE[p.r] && (window.__SPOTREG__ || []).includes(p.r) ? `<div class="k-skel" aria-hidden="true"><i style="width:38%"></i><i></i><i style="width:82%"></i></div>` : '')}
     <div class="p2-nums">${nums.map(([v, k]) => `<div><b>${short(v)}</b><small>${k}</small></div>`).join('')}</div>
     <p class="p2-sub">${esc(p.st || '')}${F_ && F_.hours ? ` · ${esc(String(F_.hours).split(' · ')[0])}` : ''}</p>
     <div class="p2-acts"><button class="btn ghost k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}">${isSaved(id) ? ICONS.heartF : ICONS.heart}<span>여행지 저장</span></button></div>
@@ -3922,6 +3928,28 @@ ACT.pwaHide = () => { S.pwaHide = 1; persist(); renderPanel(); };
 {
   const _pp = panelPrep;
   panelPrep = function () { const h = _pp.apply(this, arguments), c = pwaCard(); if (!c) return h; const at = h.indexOf('</h1>'); return at > 0 ? h.slice(0, at + 5) + c + h.slice(at + 5) : c + h; };
+}
+
+/* ---------- G3 일정 지도: 날짜를 바꾸면 경로를 1→2→3 순서로 한 번 그린다 ---------- */
+{
+  let lastKey = '';
+  const _sr = MapSVG.showRoute;
+  MapSVG.showRoute = function (plan, i) {
+    const r = _sr.apply(this, arguments);
+    try {
+      const key = (plan && plan.sig || '') + ':' + i; if (key === lastKey) return r; lastKey = key;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return r;
+      let tries = 0; const run = () => { const ps = MapSVG.host ? MapSVG.host.querySelectorAll('path.route') : []; if ((!ps.length || !ps[0].getAttribute('d')) && tries++ < 30) { setTimeout(run, 60); return; } if (!ps.length || !ps[0].getTotalLength) return;
+        const main = ps[0], L = main.getTotalLength(); if (!L) return;
+        const dots = [...ps].slice(1);
+        main.style.strokeDasharray = L; main.style.strokeDashoffset = L; dots.forEach(d => d.style.opacity = 0);
+        main.getBoundingClientRect();
+        main.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(.45,.05,.25,1)'; main.style.strokeDashoffset = 0;
+        setTimeout(() => { main.style.transition = ''; main.style.strokeDasharray = ''; main.style.strokeDashoffset = ''; dots.forEach(d => { d.style.transition = 'opacity .3s'; d.style.opacity = ''; }); }, 1150);
+      }; requestAnimationFrame(run);
+    } catch (e) {}
+    return r;
+  };
 }
 
 </script>
