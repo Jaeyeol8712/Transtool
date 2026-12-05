@@ -1,24 +1,32 @@
 <label for="fiPay">월 보수 (세전, 비과세 제외, 원)</label>
 <input id="fiPay" type="number" inputmode="numeric" placeholder="3000000"/>
+<label for="fiYr">기준 연도</label>
+<select id="fiYr" onchange="fiLabels()"><option value="2026">2026년 요율</option><option value="2027">2027년 1월부터 요율</option></select>
 <label for="fiSize">회사 규모 (회사 고용보험 부담)</label>
 <select id="fiSize"><option value="0.0025">150인 미만</option><option value="0.0045">150인 이상 우선지원대상기업</option><option value="0.0065">150~1,000인 미만</option><option value="0.0085">1,000인 이상·국가기관 등</option></select>
 <button onclick="calcFi()">4대보험 계산</button>
 <div class="result" id="result">
-<div class="result-row"><span class="result-label">국민연금 (4.75%)</span><span class="result-value" id="fiNp" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label" id="fiLnp">국민연금 (4.75%)</span><span class="result-value" id="fiNp" style="font-size:1.1rem;color:var(--text);">-</span></div>
 <div class="result-row"><span class="result-label">건강보험 (3.595%)</span><span class="result-value" id="fiHi" style="font-size:1.1rem;color:var(--text);">-</span></div>
-<div class="result-row"><span class="result-label">장기요양 (건보료의 13.14%)</span><span class="result-value" id="fiLt" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label" id="fiLlt">장기요양 (건보료의 13.14%)</span><span class="result-value" id="fiLt" style="font-size:1.1rem;color:var(--text);">-</span></div>
 <div class="result-row"><span class="result-label">고용보험 (0.9%)</span><span class="result-value" id="fiEi" style="font-size:1.1rem;color:var(--text);">-</span></div>
 <div class="result-row"><span class="result-label">근로자 부담 합계</span><span class="result-value" id="fiSum">-</span></div>
 <div class="result-row"><span class="result-label">회사 부담 합계 (산재 제외)</span><span class="result-value" id="fiCo" style="font-size:1.1rem;color:var(--text);">-</span></div>
 </div>
+<p class="hint" id="fiNote"></p>
 <script>
+/* 2026-12-05: 2027년 요율 — 국민연금 10%(본인 5%, 연금개혁 법정 일정), 건강 7.19% 동결(2026-09-08 건정심), 장기요양 소득 대비 0.9994% = 건보료의 13.90%(2026-10-30 장기요양위원회). 고용보험 1.0%는 정부안(미확정)이라 0.9% 유지. */
+var FI_R={2026:{np:0.0475,lt:0.1314},2027:{np:0.05,lt:0.139}};
+function fiYr(){return document.getElementById('fiYr').value;}
+function fiLabels(){var r=FI_R[fiYr()];document.getElementById('fiLnp').textContent='국민연금 ('+parseFloat((r.np*100).toFixed(2))+'%)';document.getElementById('fiLlt').textContent='장기요양 (건보료의 '+(r.lt*100).toFixed(2)+'%)';document.getElementById('fiNote').textContent=fiYr()==='2027'?'2027년: 국민연금 본인 5%, 건강 3.595% 동결, 장기요양 건보료의 13.90%. 고용보험 근로자 1.0% 인상은 정부안으로 아직 확정 전이라 0.9%로 계산합니다.':'';}
+(function(){var d=new Date();if(d.getFullYear()>=2027)document.getElementById('fiYr').value='2027';fiLabels();})();
 function f10(x){return Math.floor(Math.round(x)/10)*10;}
 function won(n){return n.toLocaleString('ko-KR')+'원';}
 function calcFi(){
  var p=parseFloat(document.getElementById('fiPay').value), cs=parseFloat(document.getElementById('fiSize').value);
  if(!(p>0)) return alert('월 보수를 입력해주세요.');
  var base=Math.min(Math.max(p,410000),6590000);
- var np=f10(base*0.0475), hi=f10(p*0.03595), lt=f10(hi*0.1314), ei=f10(p*0.009);
+ var R=FI_R[fiYr()], np=f10(base*R.np), hi=f10(p*0.03595), lt=f10(hi*R.lt), ei=f10(p*0.009);
  var me=np+hi+lt+ei, co=np+hi+lt+ei+f10(p*cs);
  document.getElementById('fiNp').textContent=won(np);
  document.getElementById('fiHi').textContent=won(hi);

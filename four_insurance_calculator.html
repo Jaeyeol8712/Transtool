@@ -78,25 +78,33 @@
 <section aria-label="4대보험 계산기" class="at-tool">
 <label for="fiPay">월 보수 (세전, 비과세 제외, 원)</label>
 <input id="fiPay" inputmode="numeric" placeholder="3000000" type="number"/>
+<label for="fiYr">기준 연도</label>
+<select id="fiYr" onchange="fiLabels()"><option value="2026">2026년 요율</option><option value="2027">2027년 1월부터 요율</option></select>
 <label for="fiSize">회사 규모 (회사 고용보험 부담)</label>
 <select id="fiSize"><option value="0.0025">150인 미만</option><option value="0.0045">150인 이상 우선지원대상기업</option><option value="0.0065">150~1,000인 미만</option><option value="0.0085">1,000인 이상·국가기관 등</option></select>
 <button onclick="calcFi()">4대보험 계산</button>
 <div class="result" id="result">
-<div class="result-row"><span class="result-label">국민연금 (4.75%)</span><span class="result-value" id="fiNp" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label" id="fiLnp">국민연금 (4.75%)</span><span class="result-value" id="fiNp" style="font-size:1.1rem;color:var(--text);">-</span></div>
 <div class="result-row"><span class="result-label">건강보험 (3.595%)</span><span class="result-value" id="fiHi" style="font-size:1.1rem;color:var(--text);">-</span></div>
-<div class="result-row"><span class="result-label">장기요양 (건보료의 13.14%)</span><span class="result-value" id="fiLt" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label" id="fiLlt">장기요양 (건보료의 13.14%)</span><span class="result-value" id="fiLt" style="font-size:1.1rem;color:var(--text);">-</span></div>
 <div class="result-row"><span class="result-label">고용보험 (0.9%)</span><span class="result-value" id="fiEi" style="font-size:1.1rem;color:var(--text);">-</span></div>
 <div class="result-row"><span class="result-label">근로자 부담 합계</span><span class="result-value" id="fiSum">-</span></div>
 <div class="result-row"><span class="result-label">회사 부담 합계 (산재 제외)</span><span class="result-value" id="fiCo" style="font-size:1.1rem;color:var(--text);">-</span></div>
 </div>
+<p class="hint" id="fiNote"></p>
 <script>
+/* 2026-12-05: 2027년 요율 — 국민연금 10%(본인 5%, 연금개혁 법정 일정), 건강 7.19% 동결(2026-09-08 건정심), 장기요양 소득 대비 0.9994% = 건보료의 13.90%(2026-10-30 장기요양위원회). 고용보험 1.0%는 정부안(미확정)이라 0.9% 유지. */
+var FI_R={2026:{np:0.0475,lt:0.1314},2027:{np:0.05,lt:0.139}};
+function fiYr(){return document.getElementById('fiYr').value;}
+function fiLabels(){var r=FI_R[fiYr()];document.getElementById('fiLnp').textContent='국민연금 ('+parseFloat((r.np*100).toFixed(2))+'%)';document.getElementById('fiLlt').textContent='장기요양 (건보료의 '+(r.lt*100).toFixed(2)+'%)';document.getElementById('fiNote').textContent=fiYr()==='2027'?'2027년: 국민연금 본인 5%, 건강 3.595% 동결, 장기요양 건보료의 13.90%. 고용보험 근로자 1.0% 인상은 정부안으로 아직 확정 전이라 0.9%로 계산합니다.':'';}
+(function(){var d=new Date();if(d.getFullYear()>=2027)document.getElementById('fiYr').value='2027';fiLabels();})();
 function f10(x){return Math.floor(Math.round(x)/10)*10;}
 function won(n){return n.toLocaleString('ko-KR')+'원';}
 function calcFi(){
  var p=parseFloat(document.getElementById('fiPay').value), cs=parseFloat(document.getElementById('fiSize').value);
  if(!(p>0)) return alert('월 보수를 입력해주세요.');
  var base=Math.min(Math.max(p,410000),6590000);
- var np=f10(base*0.0475), hi=f10(p*0.03595), lt=f10(hi*0.1314), ei=f10(p*0.009);
+ var R=FI_R[fiYr()], np=f10(base*R.np), hi=f10(p*0.03595), lt=f10(hi*R.lt), ei=f10(p*0.009);
  var me=np+hi+lt+ei, co=np+hi+lt+ei+f10(p*cs);
  document.getElementById('fiNp').textContent=won(np);
  document.getElementById('fiHi').textContent=won(hi);
@@ -109,19 +117,6 @@ function calcFi(){
 </script>
 </section>
 <div class="at-prose">
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="at-answer b-sum"><p>2026년 근로자 부담 4대보험은 <b>국민연금 4.75%, 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%</b>입니다. 월 보수 300만 원이면 국민연금 142,500원, 건강보험 107,850원, 장기요양 14,170원, 고용보험 27,000원으로 <b>합계 약 29만 1천 원</b>입니다.</p></div><section class="b-card" id="b-s1"><h2><span aria-hidden="true" class="b-num">1</span><span class="b-ht">사용 방법</span></h2><ol class="at-steps"><li>비과세 (식대 등)를 뺀 월 보수를 넣습니다.</li><li>회사 규모를 고르면 회사 고용보험 추가 부담이 반영됩니다.</li><li>항목별 근로자 부담액과 회사 부담 합계가 나옵니다.</li></ol></section><section class="b-card" id="b-s2"><h2><span aria-hidden="true" class="b-num">2</span><span class="b-ht">계산 방법</span></h2><div class="at-formula"><div class="f-row"><span class="f-k">국민연금</span><span class="f-v">= 기준소득월액(41만~659만 원) × 4.75%</span></div><div class="f-row"><span class="f-k">건강보험</span><span class="f-v">= 보수월액 × 3.595%</span></div><div class="f-row"><span class="f-k">장기요양</span><span class="f-v">= 건강보험료 × 13.14%</span></div><div class="f-row"><span class="f-k">고용보험</span><span class="f-v">= 보수월액 × 0.9%</span></div><div class="f-row f-note"><span class="f-v"><small>각 항목 10원 미만 절사</small></span></div></div></section><section class="b-card" id="b-s3"><h2><span aria-hidden="true" class="b-num">3</span><span class="b-ht">2026년 요율 한눈에</span></h2><div class="at-table"><table class="b-stack"><thead><tr><th>보험</th><th>근로자</th><th>회사</th></tr></thead><tbody><tr><th>국민연금</th><td class="r" data-label="근로자">4.75%</td><td class="r" data-label="회사">4.75%</td></tr><tr><th>건강보험</th><td class="r" data-label="근로자">3.595%</td><td class="r" data-label="회사">3.595%</td></tr><tr><th>장기요양</th><td class="r" data-label="근로자">건보료의 6.57%분</td><td class="r" data-label="회사">같은 금액</td></tr><tr><th>고용보험</th><td class="r" data-label="근로자">0.9%</td><td class="r" data-label="회사">0.9% + 0.25~0.85%</td></tr><tr><th>산재보험</th><td class="r" data-label="근로자">없음</td><td class="r" data-label="회사">업종별 전액</td></tr></tbody></table></div><p>자세한 설명은 <a href="/guide-four-insurance-rates-2026.html">2026년 4대보험 요율 가이드</a>에 있습니다. 소득세까지 뺀 실수령액은 연봉 실수령액 계산기로 확인하세요.</p></section><section class="b-card" id="b-s4"><h2 id="faq"><span class="b-ht">자주 묻는 질문</span></h2><div class="at-faq"><details><summary>2026년 4대보험 근로자 요율은?</summary><div class="a"><p>국민연금 4.75%, 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%입니다.</p></div></details><details><summary>월급 300만 원이면 4대보험은?</summary><div class="a"><p>근로자 부담 합계 약 29만 1천 원입니다.</p></div></details><details><summary>국민연금 상한이 있나요?</summary><div class="a"><p>기준소득월액 상·하한이 있어 이 계산기는 월 41만~659만 원 범위로 계산합니다.</p></div></details><details><summary>비과세 식대도 보험료에 들어가나요?</summary><div class="a"><p>보통 비과세 급여는 보수월액에서 빠집니다. 비과세를 뺀 금액을 넣으세요.</p></div></details><details><summary>급여명세서와 왜 다른가요?</summary><div class="a"><p>회사 신고 보수월액, 절사 방식, 연말 정산분에 따라 차이가 날 수 있습니다.</p></div></details></div></section><section class="b-card" id="b-s7"><h2 id="embed"><span aria-hidden="true" class="b-num">4</span><span class="b-ht">이 계산기를 내 블로그·홈페이지에 넣기</span></h2><p>아래 코드를 복사해 HTML 편집 화면에 붙여 넣으면 계산기가 그대로 들어갑니다. 무료이며, 출처 링크만 지워지지 않게 두면 됩니다. 티스토리·워드프레스·개인 홈페이지에서 쓸 수 있고, 네이버 블로그는 외부 코드를 막아 두어 링크로 공유하는 편이 좋습니다.</p><div class="at-embed"><textarea aria-label="퍼가기 코드" id="embed-code" readonly="" rows="4">&lt;iframe src="https://www.aroundtool.com/embed/four_insurance_calculator.html" title="4대보험 계산기" width="100%" height="560" style="border:0;max-width:640px" loading="lazy"&gt;&lt;/iframe&gt;
 &lt;p style="font-size:13px"&gt;출처: &lt;a href="https://www.aroundtool.com/four_insurance_calculator.html"&gt;어라운드툴 4대보험 계산기&lt;/a&gt;&lt;/p&gt;</textarea>
 <button class="at-copy" data-copy="embed-code" type="button">코드 복사</button></div><p class="at-note">계산 결과는 입력값과 일반적인 기준을 바탕으로 한 참고용 추정치이며 법적 효력이 없습니다. 입력값은 브라우저 안에서만 처리되고 저장·전송되지 않습니다. 오류를 발견하면 <a href="/contact.html">문의하기</a>로 알려 주세요.</p></section></div>
