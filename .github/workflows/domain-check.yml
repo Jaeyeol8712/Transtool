@@ -1,6 +1,6 @@
 name: domain-check
 on:
-  workflow_dispatch:  # rerun 2026-12-05 21:30
+  workflow_dispatch:  # rerun 2026-12-05 21:40
   push:
     paths: ['.github/workflows/domain-check.yml']
 permissions:
@@ -22,7 +22,7 @@ jobs:
               printf '%s try%s -> ' "$u" "$i"; curl -s -o /tmp/b -m 20 -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' -w '%{http_code} redirect=%{redirect_url} server=' -D /tmp/h "$u"; grep -i '^server:\|^cf-ray' /tmp/h | tr -d '\r' | tr '\n' ' '; echo
             done
           done
-          echo "### apex body head"; curl -s -m 20 https://aroundtool.com/ | head -c 600
+          echo "### apex robots"; curl -s -m 20 https://aroundtool.com/robots.txt | head -c 1500
           } > report.md 2>&1
           cat report.md
       - name: save
