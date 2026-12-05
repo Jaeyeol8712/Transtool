@@ -2694,7 +2694,7 @@ function showSearch(v) {
   box.hidden = false;
   box.innerHTML = hits.length ? hits.map(({ p }) => `<button class="prow" data-hit="${p.id}">${cicon(p.c, 'sm')}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc(rn(p.r))} · ${esc(dn(p.dist))}</span></span></button>`).join('') : `<div class="empty" style="padding:16px">${esc(T.noResult(v.trim()))}</div>`;
   $$('[data-hit]', box).forEach(b => b.onclick = () => { const id = b.dataset.hit; S.ui.q = ''; box.hidden = true; selectPlace(id); });
-  if (!hits.length && typeof Req !== 'undefined') box.insertAdjacentHTML('beforeend', Req.button(v.trim()));
+  if (!hits.length && typeof Req !== 'undefined' && Req.on) box.insertAdjacentHTML('beforeend', Req.button(v.trim()));
   $$('[data-req]', box).forEach(b => b.onclick = e => { e.stopPropagation(); Req.open(b.dataset.req); });
 }
 
@@ -3416,6 +3416,7 @@ const REQ_T = {
   ja: { btn: '見つからない？追加をリクエスト', title: '場所の追加リクエスト', lead: 'リクエストが多い場所から追加します。', q: '場所の名前', note: 'メモ（任意、例：どの地域か）', send: 'リクエストを送る', done: 'リクエストを受け付けました。ありがとうございます！', fail: '送れませんでした。少し後でお試しください。', many: '今日はリクエストが多すぎます。' }
 };
 const Req = {
+  on: false,   // Supabase place_requests 표를 만든 뒤 true 로 켠다 (대표가 12/7 월요일에 만들 예정)
   t: () => REQ_T[S.lang] || REQ_T.en,
   button: q => `<button class="btn ghost block k-reqbtn" data-req="${esc(q)}">${ICONS.plus || ''}${esc(Req.t().btn)}</button>`,
   open(q) {

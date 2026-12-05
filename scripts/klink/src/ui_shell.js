@@ -184,7 +184,7 @@ function showSearch(v) {
   box.hidden = false;
   box.innerHTML = hits.length ? hits.map(({ p }) => `<button class="prow" data-hit="${p.id}">${cicon(p.c, 'sm')}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc(rn(p.r))} · ${esc(dn(p.dist))}</span></span></button>`).join('') : `<div class="empty" style="padding:16px">${esc(T.noResult(v.trim()))}</div>`;
   $$('[data-hit]', box).forEach(b => b.onclick = () => { const id = b.dataset.hit; S.ui.q = ''; box.hidden = true; selectPlace(id); });
-  if (!hits.length && typeof Req !== 'undefined') box.insertAdjacentHTML('beforeend', Req.button(v.trim()));
+  if (!hits.length && typeof Req !== 'undefined' && Req.on) box.insertAdjacentHTML('beforeend', Req.button(v.trim()));
   $$('[data-req]', box).forEach(b => b.onclick = e => { e.stopPropagation(); Req.open(b.dataset.req); });
 }
 
