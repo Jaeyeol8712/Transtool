@@ -2822,5 +2822,81 @@
  "b-1206-shimotori": [
   "Shimotori arcade Kumamoto",
   "Josaien Kumamoto"
+ ],
+ "d1206-mz-aoshima": [
+  "Aoshima Shrine Miyazaki",
+  "青島神社 宮崎"
+ ],
+ "d1206-mz-washboard": [
+  "Aoshima Devil's Washboard Miyazaki",
+  "鬼の洗濯板"
+ ],
+ "d1206-mz-udo": [
+  "Udo Shrine Nichinan",
+  "鵜戸神宮"
+ ],
+ "d1206-mz-obi": [
+  "Obi castle Otemon Nichinan",
+  "飫肥城"
+ ],
+ "d1206-mz-takachiho": [
+  "Takachiho Gorge Manai Falls",
+  "高千穂峡"
+ ],
+ "d1206-mz-horikiri": [
+  "Horikiri Pass Miyazaki",
+  "堀切峠"
+ ],
+ "d1206-mz-jingu": [
+  "Miyazaki Jingu shrine",
+  "宮崎神宮"
+ ],
+ "d1206-mz-sunmesse": [
+  "Sun Messe Nichinan moai",
+  "サンメッセ日南"
+ ],
+ "d1206-by-yeonnip": [
+  "Yeonnipbap lotus leaf rice",
+  "연잎밥"
+ ],
+ "d1206-by-ssambap": [
+  "Ssambap Korean",
+  "Korean leaf wrap rice table"
+ ],
+ "d1206-by-makguksu": [
+  "Makguksu",
+  "막국수"
+ ],
+ "d1206-by-gungnamji": [
+  "Gungnamji Pond Buyeo",
+  "궁남지"
+ ],
+ "d1206-by-jeongnimsa": [
+  "Jeongnimsa five-story stone pagoda",
+  "정림사지 오층석탑"
+ ],
+ "d1206-by-busosan": [
+  "Busosanseong Nakhwaam Baengma River",
+  "부소산성"
+ ],
+ "d1206-cn-daxing": [
+  "Beijing Daxing International Airport terminal",
+  "北京大兴国际机场"
+ ],
+ "d1206-cn-capital": [
+  "Beijing Capital Airport Terminal 3",
+  "Beijing Capital International Airport T3 interior"
+ ],
+ "d1206-cn-pudong": [
+  "Shanghai Pudong International Airport terminal",
+  "浦东机场 航站楼"
+ ],
+ "d1206-cn-qingdao": [
+  "Qingdao Jiaodong International Airport",
+  "青岛胶东国际机场"
+ ],
+ "d1206-cn-forbidden": [
+  "Forbidden City Meridian Gate",
+  "故宫午门"
  ]
 }
