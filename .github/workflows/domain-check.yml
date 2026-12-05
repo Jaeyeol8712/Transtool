@@ -1,0 +1,32 @@
+name: domain-check
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/domain-check.yml']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check
+        run: |
+          {
+          echo "## $(date -u +%FT%TZ)"
+          for h in aroundtool.com www.aroundtool.com; do
+            echo "### DNS $h"; dig +short A $h; dig +short AAAA $h; dig +short CNAME $h
+          done
+          echo "### NS"; dig +short NS aroundtool.com
+          for u in http://aroundtool.com/ https://aroundtool.com/ https://aroundtool.com/favicon.ico https://aroundtool.com/robots.txt https://aroundtool.com/klink/ https://www.aroundtool.com/ https://www.aroundtool.com/favicon.ico https://www.aroundtool.com/robots.txt; do
+            for i in 1 2 3; do
+              printf '%s try%s -> ' "$u" "$i"; curl -s -o /tmp/b -m 20 -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' -w '%{http_code} redirect=%{redirect_url} server=' -D /tmp/h "$u"; grep -i '^server:\|^cf-ray' /tmp/h | tr -d '\r' | tr '\n' ' '; echo
+            done
+          done
+          echo "### apex body head"; curl -s -m 20 https://aroundtool.com/ | head -c 600
+          } > report.md 2>&1
+          cat report.md
+      - name: save
+        run: |
+          git init -q out && cd out && cp ../report.md . && git checkout -q -b domain-check
+          git -c user.name=bot -c user.email=bot@example.com add report.md && git -c user.name=bot -c user.email=bot@example.com commit -qm report
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" domain-check
