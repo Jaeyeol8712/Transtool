@@ -778,6 +778,14 @@ a.p2-it{text-decoration:none;color:inherit}
 /* 길찾기 (2026-12-05) */
 .p2-nav{margin-top:10px}.p2-nav small{display:block;color:#6b7280;font-size:12px;margin-bottom:-4px}.p2-nav .p2-acts .btn{font-size:14px;gap:6px;text-decoration:none;color:var(--ink,#111)}.p2-nav .p2-acts .btn:only-child{grid-column:1/-1}
 
+/* 쓰기 편하게 (2026-12-05) */
+.k-quick{margin-top:22px;padding:16px;border:1px solid var(--line,#e5e7eb);border-radius:16px;background:#fff;text-align:left}
+.k-quick b{display:block;font-size:16px}.k-quick small{display:block;color:#6b7280;margin-top:2px}
+.k-quick-rs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.k-load{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 168px);transform:translateX(-50%);background:rgba(17,24,39,.86);color:#fff;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;z-index:60;opacity:0;pointer-events:none;transition:opacity .15s}
+.k-load.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.k-load{transition:none}}
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zj3h69kfyh");</script>
@@ -1557,20 +1565,40 @@ const arrBuf = () => tripAir().home ? 0 : 1, depBuf = () => tripAir().home ? 0.4
 function regionOfPoint(pt) { let best = 'seoul', bd = 1e9; for (const r of REGION_IDS) { const d = hav(REGIONS[r], pt); if (d < bd) { bd = d; best = r; } } return best; }
 
 /* ---------- state & persistence ---------- */
-const KEY = 'klink-v2';
+const KEY = 'klink-v2', KEY3 = 'klink-v3';
+/* 기본 여행 날짜 (2026-12-05): 오늘 기준 다음 금요일부터 2박 3일 */
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function nextWeekend() { const d = new Date(); let add = (5 - d.getDay() + 7) % 7; if (add === 0) add = 7; d.setDate(d.getDate() + add); const e = new Date(d); e.setDate(e.getDate() + 2); return [ymd(d), ymd(e)]; }
 const DEFAULT = () => ({
   v: 2, lang: null, seenIntro: false,
-  trip: { start: '2026-11-14', end: '2026-11-17', people: 2, party: 1, budget: 1, pace: 1, interests: ['palace', 'food', 'night'], kind: null,
+  trip: { start: nextWeekend()[0], end: nextWeekend()[1], people: 2, party: 1, budget: 1, pace: 1, interests: ['palace', 'food', 'night'], kind: null,
           arr: 'ICN', arrT: 9, dep: 'ICN', depT: 19 },
   saved: [], order: [], plan: null, stayOv: {},
   ui: { tab: 'map', lvl: 'korea', scope: 'kr', r: null, d: null, sel: null, filter: 'all', day: 0, mode3d: false }
 });
 let S = DEFAULT();
-// Browser storage is off: state lives only in memory and resets on reload. Remove anything an earlier version stored.
-try { localStorage.removeItem(KEY); } catch (e) {}
-S.saved = S.saved.filter(id => PBY[id]);
+/* 이 기기에 자동 저장 (2026-12-05 대표 승인): 새로고침·뒤로 가기에도 저장한 곳·일정이 남는다. 서버로 보내지 않는다.
+   공유 링크(?trip=)로 열었을 때는 그 일정을 먼저 보여 준다. 여행 날짜가 이미 지났으면 같은 길이로 다음 주말로 옮긴다. */
+let RESTORED = false;
+try {
+  localStorage.removeItem(KEY);
+  const raw = localStorage.getItem(KEY3);
+  if (raw && !/[?&]trip=/.test(location.search)) {
+    const d = JSON.parse(raw), base = DEFAULT();
+    if (d && d.v === 3) {
+      S = Object.assign(base, d, { trip: Object.assign(base.trip, d.trip || {}), ui: Object.assign(base.ui, d.ui || {}, { sel: null }) });
+      RESTORED = true;
+      if (S.trip.end < ymd(new Date())) { const n = Math.max(0, Math.round((new Date(S.trip.end) - new Date(S.trip.start)) / 864e5)), [a] = nextWeekend(), e = new Date(a); e.setDate(e.getDate() + n); S.trip.start = a; S.trip.end = ymd(e); S.plan = null; S._replan = true; }
+    }
+  }
+} catch (e) { S = DEFAULT(); }
+S.saved = S.saved.filter(id => PBY[id]); S.order = (S.order || []).filter(r => REGIONS[r]);
 let saveT = null;
-function persist() { /* storage disabled on purpose */ }
+function persist() {
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { try { const o = Object.assign({}, S, { v: 3 }); delete o._replan; localStorage.setItem(KEY3, JSON.stringify(o)); } catch (e) {} }, 300);
+}
+window.addEventListener('pagehide', () => { if (saveT) { clearTimeout(saveT); try { localStorage.setItem(KEY3, JSON.stringify(Object.assign({}, S, { v: 3 }))); } catch (e) {} } });
 
 function savedRegions() {
   const rs = [...new Set(S.saved.map(id => PBY[id].r))];
@@ -3327,6 +3355,59 @@ renderPanel = function () { _renderPanel0(); if (S.ui.tab === 'plan') afterPlanR
 </script>
 <script>
 'use strict';
+/* ---------- 쓰기 편하게 (2026-12-05 대표 승인 1~5번) ----------
+   ③ 빈 화면에서 '추천 코스로 바로 시작'  ④ 지도에서 3곳 이상 저장하면 'n곳으로 일정 만들기' 고정 버튼
+   ⑤ 지역 지도·안내를 받는 동안 '불러오는 중…' 표시  (① 기기 자동 저장·② 기본 날짜는 core.js) */
+const UX_T = {
+  ko: { quick: '추천 코스로 바로 시작', quickSub: '인기 여행지의 코스를 한 번에 담아요', loading: '불러오는 중…', resumed: n => `저장해 둔 ${n}곳을 이어서 보여 드려요`, make: n => `${n}곳으로 일정 만들기`, view: '내 일정 보기' },
+  en: { quick: 'Start with a ready-made route', quickSub: 'Load a popular route in one tap', loading: 'Loading…', resumed: n => `Picking up where you left off (${n} places)`, make: n => `Plan my trip with ${n} places`, view: 'See my plan' },
+  zh: { quick: '用推荐路线快速开始', quickSub: '一键载入热门目的地路线', loading: '加载中…', resumed: n => `已恢复您保存的 ${n} 个地点`, make: n => `用 ${n} 个地点生成行程`, view: '查看我的行程' },
+  ja: { quick: 'おすすめコースですぐ始める', quickSub: '人気の旅行先のコースをまとめて入れます', loading: '読み込み中…', resumed: n => `保存した${n}か所を続きから表示します`, make: n => `${n}か所で日程を作る`, view: '日程を見る' }
+};
+const KL_UX = () => UX_T[S.lang] || UX_T.en;
+const QUICK = { kr: ['seoul', 'busan', 'jeju', 'gyeongju'], ov: ['tokyo', 'osaka', 'fukuoka', 'danang'], visit: ['seoul', 'busan', 'jeju', 'gyeongju'] };
+
+function quickStart() {
+  const t = KL_UX(), rs = (QUICK[tripKind()] || QUICK.kr).filter(r => REGIONS[r]);
+  if (!rs.length) return '';
+  return `<div class="k-quick"><b>${esc(t.quick)}</b><small>${esc(t.quickSub)}</small><div class="k-quick-rs">${rs.map(r => `<button class="btn ghost sm" data-act="quickCourse" data-v="${r}">${esc(rn(r))}</button>`).join('')}</div></div>`;
+}
+ACT.quickCourse = r => {
+  const cs = ((aroundRegion(r) || {}).courses || []).filter(c => c.days.some(d => d.ids.some(id => PBY[id])));
+  track('klink_quick', { region: r });
+  if (cs.length) loadCourse(`${r}:0`); else { go('map'); openRegion(r); }
+};
+
+/* ③ 빈 화면에 덧붙이기 */
+{
+  const _ps = panelSaved, _pp = panelPlan;
+  panelSaved = function () { const h = _ps.apply(this, arguments); return S.saved.length ? h : h + quickStart(); };
+  panelPlan = function () { const h = _pp.apply(this, arguments); return S.saved.length ? h : h + quickStart(); };
+}
+/* ④ 지도 탭 고정 버튼 */
+{
+  const _pm = panelMap;
+  panelMap = function () {
+    const h = _pm.apply(this, arguments), n = S.saved.length;
+    if (n < 3 || S.ui.sel) return h;
+    const fresh = S.plan && S.plan.sig === planSig(), t = KL_UX();
+    return h + `<div class="stickycta k-mapcta"><button class="btn block" data-act="${fresh ? 'toPlanTab' : 'genPlan'}">${ICONS.magic}${esc(fresh ? t.view : t.make(n))}</button></div>`;
+  };
+}
+/* ⑤ 불러오는 중 표시 (150ms 넘게 걸릴 때만) */
+{
+  let pending = 0, tm = null;
+  const el = () => { let e = document.getElementById('k-load'); if (!e) { e = document.createElement('div'); e.id = 'k-load'; e.className = 'k-load'; e.setAttribute('role', 'status'); document.body.appendChild(e); } return e; };
+  const on = () => { pending++; if (pending === 1) tm = setTimeout(() => { const e = el(); e.textContent = KL_UX().loading; e.classList.add('on'); }, 150); };
+  const off = () => { pending = Math.max(0, pending - 1); if (!pending) { clearTimeout(tm); const e = document.getElementById('k-load'); if (e) e.classList.remove('on'); } };
+  const track_ = fn => function () { const pr = fn.apply(this, arguments); if (pr && pr.then) { on(); pr.then(off, off); } return pr; };
+  loadSpots = track_(loadSpots);
+  loadGeo = track_(loadGeo);
+}
+
+</script>
+<script>
+'use strict';
 /* ---------- 일정 저장·공유 (백엔드 1차, 2026-12-04) ----------
    공유 링크 형식(바꾸지 않음): https://www.aroundtool.com/klink/?trip=<8자리>
    서버: Cloudflare Workers(aroundtool-api) → Supabase trips 표. 화면은 이 API만 부른다. */
@@ -3383,7 +3464,7 @@ const Share = {
       S.plan = d.plan && d.plan.sig === planSig() ? d.plan : (S.saved.length ? generatePlan() : null);
       S.ui.day = 0; S.ui.tab = S.plan ? 'plan' : 'saved';
       $$('.intro, .k-intro').forEach(x => x.remove());
-      renderAll(); toast(shT().loaded); track('klink_share_open', { places: S.saved.length });
+      renderAll(); persist(); toast(shT().loaded); track('klink_share_open', { places: S.saved.length });
     } catch (e) { console.error(e); toast(shT().missing); }
   }
 };
@@ -3441,10 +3522,13 @@ function init() {
   else if (h === 'overseas') { S.seenIntro = true; S.ui.scope = 'ov'; }
   else if (PBY[h]) { S.seenIntro = true; S.ui.lvl = 'region'; S.ui.r = PBY[h].r; S.ui.scope = isOv(PBY[h].r) ? 'ov' : 'kr'; S.ui.sel = h; }   // 여행 가이드 '명소 안내'에서 바로 이 장소로
   setLang(l); setKindTimes(S.trip, tripKind()); buildShell();
+  if (S._replan) { delete S._replan; if (S.saved.length) { try { S.plan = generatePlan(); } catch (e) { S.plan = null; } } persist(); }
+  if (S.plan && S.plan.days && S.plan.days.some(d => d.stops.some(x => x.id && !PBY[x.id]))) S.plan = S.saved.length ? generatePlan() : null;
   loadAround(() => { if (S.ui.tab !== 'saved') renderPanel(); });
   renderChrome(); renderPanel(); safeStage();
   if (course) { try { loadCourse(course); } catch (e) { console.error(e); } try { history.replaceState(null, '', '#' + h); } catch (e) {} }
   if (!S.seenIntro && !/[?&]trip=/.test(location.search)) showIntro();
+  else if (RESTORED && S.saved.length) toast(KL_UX().resumed(S.saved.length));
   Share.boot();
 }
 document.addEventListener('click', e => {

@@ -336,20 +336,40 @@ const arrBuf = () => tripAir().home ? 0 : 1, depBuf = () => tripAir().home ? 0.4
 function regionOfPoint(pt) { let best = 'seoul', bd = 1e9; for (const r of REGION_IDS) { const d = hav(REGIONS[r], pt); if (d < bd) { bd = d; best = r; } } return best; }
 
 /* ---------- state & persistence ---------- */
-const KEY = 'klink-v2';
+const KEY = 'klink-v2', KEY3 = 'klink-v3';
+/* 기본 여행 날짜 (2026-12-05): 오늘 기준 다음 금요일부터 2박 3일 */
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function nextWeekend() { const d = new Date(); let add = (5 - d.getDay() + 7) % 7; if (add === 0) add = 7; d.setDate(d.getDate() + add); const e = new Date(d); e.setDate(e.getDate() + 2); return [ymd(d), ymd(e)]; }
 const DEFAULT = () => ({
   v: 2, lang: null, seenIntro: false,
-  trip: { start: '2026-11-14', end: '2026-11-17', people: 2, party: 1, budget: 1, pace: 1, interests: ['palace', 'food', 'night'], kind: null,
+  trip: { start: nextWeekend()[0], end: nextWeekend()[1], people: 2, party: 1, budget: 1, pace: 1, interests: ['palace', 'food', 'night'], kind: null,
           arr: 'ICN', arrT: 9, dep: 'ICN', depT: 19 },
   saved: [], order: [], plan: null, stayOv: {},
   ui: { tab: 'map', lvl: 'korea', scope: 'kr', r: null, d: null, sel: null, filter: 'all', day: 0, mode3d: false }
 });
 let S = DEFAULT();
-// Browser storage is off: state lives only in memory and resets on reload. Remove anything an earlier version stored.
-try { localStorage.removeItem(KEY); } catch (e) {}
-S.saved = S.saved.filter(id => PBY[id]);
+/* 이 기기에 자동 저장 (2026-12-05 대표 승인): 새로고침·뒤로 가기에도 저장한 곳·일정이 남는다. 서버로 보내지 않는다.
+   공유 링크(?trip=)로 열었을 때는 그 일정을 먼저 보여 준다. 여행 날짜가 이미 지났으면 같은 길이로 다음 주말로 옮긴다. */
+let RESTORED = false;
+try {
+  localStorage.removeItem(KEY);
+  const raw = localStorage.getItem(KEY3);
+  if (raw && !/[?&]trip=/.test(location.search)) {
+    const d = JSON.parse(raw), base = DEFAULT();
+    if (d && d.v === 3) {
+      S = Object.assign(base, d, { trip: Object.assign(base.trip, d.trip || {}), ui: Object.assign(base.ui, d.ui || {}, { sel: null }) });
+      RESTORED = true;
+      if (S.trip.end < ymd(new Date())) { const n = Math.max(0, Math.round((new Date(S.trip.end) - new Date(S.trip.start)) / 864e5)), [a] = nextWeekend(), e = new Date(a); e.setDate(e.getDate() + n); S.trip.start = a; S.trip.end = ymd(e); S.plan = null; S._replan = true; }
+    }
+  }
+} catch (e) { S = DEFAULT(); }
+S.saved = S.saved.filter(id => PBY[id]); S.order = (S.order || []).filter(r => REGIONS[r]);
 let saveT = null;
-function persist() { /* storage disabled on purpose */ }
+function persist() {
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { try { const o = Object.assign({}, S, { v: 3 }); delete o._replan; localStorage.setItem(KEY3, JSON.stringify(o)); } catch (e) {} }, 300);
+}
+window.addEventListener('pagehide', () => { if (saveT) { clearTimeout(saveT); try { localStorage.setItem(KEY3, JSON.stringify(Object.assign({}, S, { v: 3 }))); } catch (e) {} } });
 
 function savedRegions() {
   const rs = [...new Set(S.saved.map(id => PBY[id].r))];

@@ -761,3 +761,11 @@ a.p2-it{text-decoration:none;color:inherit}
 
 /* 길찾기 (2026-12-05) */
 .p2-nav{margin-top:10px}.p2-nav small{display:block;color:#6b7280;font-size:12px;margin-bottom:-4px}.p2-nav .p2-acts .btn{font-size:14px;gap:6px;text-decoration:none;color:var(--ink,#111)}.p2-nav .p2-acts .btn:only-child{grid-column:1/-1}
+
+/* 쓰기 편하게 (2026-12-05) */
+.k-quick{margin-top:22px;padding:16px;border:1px solid var(--line,#e5e7eb);border-radius:16px;background:#fff;text-align:left}
+.k-quick b{display:block;font-size:16px}.k-quick small{display:block;color:#6b7280;margin-top:2px}
+.k-quick-rs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.k-load{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 168px);transform:translateX(-50%);background:rgba(17,24,39,.86);color:#fff;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;z-index:60;opacity:0;pointer-events:none;transition:opacity .15s}
+.k-load.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.k-load{transition:none}}

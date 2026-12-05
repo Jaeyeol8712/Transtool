@@ -11,10 +11,13 @@ function init() {
   else if (h === 'overseas') { S.seenIntro = true; S.ui.scope = 'ov'; }
   else if (PBY[h]) { S.seenIntro = true; S.ui.lvl = 'region'; S.ui.r = PBY[h].r; S.ui.scope = isOv(PBY[h].r) ? 'ov' : 'kr'; S.ui.sel = h; }   // 여행 가이드 '명소 안내'에서 바로 이 장소로
   setLang(l); setKindTimes(S.trip, tripKind()); buildShell();
+  if (S._replan) { delete S._replan; if (S.saved.length) { try { S.plan = generatePlan(); } catch (e) { S.plan = null; } } persist(); }
+  if (S.plan && S.plan.days && S.plan.days.some(d => d.stops.some(x => x.id && !PBY[x.id]))) S.plan = S.saved.length ? generatePlan() : null;
   loadAround(() => { if (S.ui.tab !== 'saved') renderPanel(); });
   renderChrome(); renderPanel(); safeStage();
   if (course) { try { loadCourse(course); } catch (e) { console.error(e); } try { history.replaceState(null, '', '#' + h); } catch (e) {} }
   if (!S.seenIntro && !/[?&]trip=/.test(location.search)) showIntro();
+  else if (RESTORED && S.saved.length) toast(KL_UX().resumed(S.saved.length));
   Share.boot();
 }
 document.addEventListener('click', e => {

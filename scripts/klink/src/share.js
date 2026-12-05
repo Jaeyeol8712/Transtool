@@ -55,7 +55,7 @@ const Share = {
       S.plan = d.plan && d.plan.sig === planSig() ? d.plan : (S.saved.length ? generatePlan() : null);
       S.ui.day = 0; S.ui.tab = S.plan ? 'plan' : 'saved';
       $$('.intro, .k-intro').forEach(x => x.remove());
-      renderAll(); toast(shT().loaded); track('klink_share_open', { places: S.saved.length });
+      renderAll(); persist(); toast(shT().loaded); track('klink_share_open', { places: S.saved.length });
     } catch (e) { console.error(e); toast(shT().missing); }
   }
 };
