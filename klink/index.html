@@ -2848,6 +2848,9 @@ function setupSheet() {
     if (moved < 5 && src === 'grab') { setSheet(S.ui.sheet === 'peek' ? 'half' : S.ui.sheet === 'half' ? 'full' : 'half'); return; }
     const a = hist[0], z = hist[hist.length - 1], v = (z[1] - a[1]) / Math.max(16, z[0] - a[0]); /* px/ms, +면 아래로 */
     const cur = ORDER.indexOf(S.ui.sheet) < 0 ? 1 : ORDER.indexOf(S.ui.sheet);
+    /* B6 (2026-12-05): 장소 안내에서 맨 아래(peek)보다 더 내리거나, peek에서 아래로 튕기면 장소를 닫고 지역 목록으로 */
+    const hNow = panel.getBoundingClientRect().height;
+    if (S.ui.sel && S.ui.tab === 'map' && (hNow < sheetPx('peek') - 22 || (cur === 0 && v > .45))) { clearSel(); setSheet('half'); track('klink_sheet_close', {}); return; }
     if (Math.abs(v) > .45) { setSheet(ORDER[clamp(cur + (v < 0 ? 1 : -1), 0, 2)]); return; }
     const h = panel.getBoundingClientRect().height;
     setSheet(ORDER.map(k => [k, sheetPx(k)]).sort((p, q) => Math.abs(p[1] - h) - Math.abs(q[1] - h))[0][0]); };
@@ -2856,7 +2859,7 @@ function setupSheet() {
   g.addEventListener('pointerup', e => finish(e.clientY)); g.addEventListener('pointercancel', e => finish(e.clientY));
   /* 목록 맨 위에서 아래로 끌기(터치) */
   let ty = null;
-  pin.addEventListener('touchstart', e => { ty = (!isDesk() && S.ui.tab === 'map' && pin.scrollTop <= 0 && S.ui.sheet !== 'peek') ? e.touches[0].clientY : null; }, { passive: true });
+  pin.addEventListener('touchstart', e => { ty = (!isDesk() && S.ui.tab === 'map' && pin.scrollTop <= 0 && (S.ui.sheet !== 'peek' || S.ui.sel)) ? e.touches[0].clientY : null; }, { passive: true });
   pin.addEventListener('touchmove', e => { if (ty == null) return; const y = e.touches[0].clientY;
     if (!drag) { if (y - ty > 12 && pin.scrollTop <= 0) start(ty, 'pin'); else if (ty - y > 6) { ty = null; return; } }
     if (drag && src === 'pin') { move(y); if (e.cancelable) e.preventDefault(); } }, { passive: false });
@@ -4369,6 +4372,31 @@ window.addEventListener('popstate', () => {
   const fix = () => { const a = document.querySelector('.appbar .brand.at-home'); if (!a || a.dataset.logo) return; a.dataset.logo = 1;
     const sv = a.querySelector('svg'); if (sv) sv.outerHTML = '<img class="k-atlogo" src="/favicon.svg" alt="" width="22" height="22">'; };
   const _rc = renderChrome; renderChrome = function () { const r = _rc.apply(this, arguments); try { fix(); } catch (e) {} return r; };
+}
+
+/* ---------- B5 열린 창: 위쪽 손잡이나 맨 위에서 아래로 끌면 닫기 ---------- */
+{
+  let m = null;
+  document.addEventListener('touchstart', e => { m = null; const md = e.target.closest && e.target.closest('.scrim .modal'); if (!md) return;
+    if (md.scrollTop > 0 && !e.target.closest('.grab2')) return; if (e.target.closest('input, textarea, select, .k-trows, .k-nl')) { if (!e.target.closest('.grab2')) return; }
+    m = { md, y: e.touches[0].clientY, t: Date.now(), on: false }; }, { passive: true });
+  document.addEventListener('touchmove', e => { if (!m) return; const dy = e.touches[0].clientY - m.y;
+    if (!m.on) { if (dy < -4) { m = null; return; } if (dy < 10) return; m.on = true; m.md.style.transition = 'none'; }
+    if (e.cancelable) e.preventDefault(); m.dy = Math.max(0, dy); m.md.style.transform = `translateY(${m.dy}px)`; }, { passive: false });
+  document.addEventListener('touchend', () => { if (!m || !m.on) { m = null; return; } const { md, dy, t } = m; m = null; const fast = dy / Math.max(1, Date.now() - t) > .6;
+    md.style.transition = 'transform .22s cubic-bezier(.3,.7,.2,1)';
+    if (dy > 110 || (fast && dy > 30)) { md.style.transform = 'translateY(100%)'; setTimeout(closeModal, 200); } else md.style.transform = ''; });
+}
+
+/* ---------- B7 탭을 옮겨도 보던 자리 기억 (지도: 보던 지역·장소는 원래 유지, 스크롤 위치까지) ---------- */
+{
+  const POS = {};
+  const key = () => S.ui.tab === 'map' ? `map:${S.ui.lvl}:${S.ui.r}:${S.ui.d}:${S.ui.sel}` : S.ui.tab;
+  const save = () => { const inn = document.querySelector('.panel-in'); POS[key()] = [panel.scrollTop, inn ? inn.scrollTop : 0]; };
+  const _g = go;
+  go = function (tab) { const same = tab === S.ui.tab; if (!same) save(); const r = _g.apply(this, arguments);
+    if (!same) { const v = POS[key()]; if (v) requestAnimationFrame(() => { const inn = document.querySelector('.panel-in'); panel.scrollTop = v[0]; if (inn) inn.scrollTop = v[1]; }); }
+    return r; };
 }
 
 </script>

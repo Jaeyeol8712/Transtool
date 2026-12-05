@@ -107,6 +107,9 @@ function setupSheet() {
     if (moved < 5 && src === 'grab') { setSheet(S.ui.sheet === 'peek' ? 'half' : S.ui.sheet === 'half' ? 'full' : 'half'); return; }
     const a = hist[0], z = hist[hist.length - 1], v = (z[1] - a[1]) / Math.max(16, z[0] - a[0]); /* px/ms, +면 아래로 */
     const cur = ORDER.indexOf(S.ui.sheet) < 0 ? 1 : ORDER.indexOf(S.ui.sheet);
+    /* B6 (2026-12-05): 장소 안내에서 맨 아래(peek)보다 더 내리거나, peek에서 아래로 튕기면 장소를 닫고 지역 목록으로 */
+    const hNow = panel.getBoundingClientRect().height;
+    if (S.ui.sel && S.ui.tab === 'map' && (hNow < sheetPx('peek') - 22 || (cur === 0 && v > .45))) { clearSel(); setSheet('half'); track('klink_sheet_close', {}); return; }
     if (Math.abs(v) > .45) { setSheet(ORDER[clamp(cur + (v < 0 ? 1 : -1), 0, 2)]); return; }
     const h = panel.getBoundingClientRect().height;
     setSheet(ORDER.map(k => [k, sheetPx(k)]).sort((p, q) => Math.abs(p[1] - h) - Math.abs(q[1] - h))[0][0]); };
@@ -115,7 +118,7 @@ function setupSheet() {
   g.addEventListener('pointerup', e => finish(e.clientY)); g.addEventListener('pointercancel', e => finish(e.clientY));
   /* 목록 맨 위에서 아래로 끌기(터치) */
   let ty = null;
-  pin.addEventListener('touchstart', e => { ty = (!isDesk() && S.ui.tab === 'map' && pin.scrollTop <= 0 && S.ui.sheet !== 'peek') ? e.touches[0].clientY : null; }, { passive: true });
+  pin.addEventListener('touchstart', e => { ty = (!isDesk() && S.ui.tab === 'map' && pin.scrollTop <= 0 && (S.ui.sheet !== 'peek' || S.ui.sel)) ? e.touches[0].clientY : null; }, { passive: true });
   pin.addEventListener('touchmove', e => { if (ty == null) return; const y = e.touches[0].clientY;
     if (!drag) { if (y - ty > 12 && pin.scrollTop <= 0) start(ty, 'pin'); else if (ty - y > 6) { ty = null; return; } }
     if (drag && src === 'pin') { move(y); if (e.cancelable) e.preventDefault(); } }, { passive: false });

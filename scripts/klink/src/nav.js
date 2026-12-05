@@ -60,3 +60,28 @@ window.addEventListener('popstate', () => {
     const sv = a.querySelector('svg'); if (sv) sv.outerHTML = '<img class="k-atlogo" src="/favicon.svg" alt="" width="22" height="22">'; };
   const _rc = renderChrome; renderChrome = function () { const r = _rc.apply(this, arguments); try { fix(); } catch (e) {} return r; };
 }
+
+/* ---------- B5 열린 창: 위쪽 손잡이나 맨 위에서 아래로 끌면 닫기 ---------- */
+{
+  let m = null;
+  document.addEventListener('touchstart', e => { m = null; const md = e.target.closest && e.target.closest('.scrim .modal'); if (!md) return;
+    if (md.scrollTop > 0 && !e.target.closest('.grab2')) return; if (e.target.closest('input, textarea, select, .k-trows, .k-nl')) { if (!e.target.closest('.grab2')) return; }
+    m = { md, y: e.touches[0].clientY, t: Date.now(), on: false }; }, { passive: true });
+  document.addEventListener('touchmove', e => { if (!m) return; const dy = e.touches[0].clientY - m.y;
+    if (!m.on) { if (dy < -4) { m = null; return; } if (dy < 10) return; m.on = true; m.md.style.transition = 'none'; }
+    if (e.cancelable) e.preventDefault(); m.dy = Math.max(0, dy); m.md.style.transform = `translateY(${m.dy}px)`; }, { passive: false });
+  document.addEventListener('touchend', () => { if (!m || !m.on) { m = null; return; } const { md, dy, t } = m; m = null; const fast = dy / Math.max(1, Date.now() - t) > .6;
+    md.style.transition = 'transform .22s cubic-bezier(.3,.7,.2,1)';
+    if (dy > 110 || (fast && dy > 30)) { md.style.transform = 'translateY(100%)'; setTimeout(closeModal, 200); } else md.style.transform = ''; });
+}
+
+/* ---------- B7 탭을 옮겨도 보던 자리 기억 (지도: 보던 지역·장소는 원래 유지, 스크롤 위치까지) ---------- */
+{
+  const POS = {};
+  const key = () => S.ui.tab === 'map' ? `map:${S.ui.lvl}:${S.ui.r}:${S.ui.d}:${S.ui.sel}` : S.ui.tab;
+  const save = () => { const inn = document.querySelector('.panel-in'); POS[key()] = [panel.scrollTop, inn ? inn.scrollTop : 0]; };
+  const _g = go;
+  go = function (tab) { const same = tab === S.ui.tab; if (!same) save(); const r = _g.apply(this, arguments);
+    if (!same) { const v = POS[key()]; if (v) requestAnimationFrame(() => { const inn = document.querySelector('.panel-in'); panel.scrollTop = v[0]; if (inn) inn.scrollTop = v[1]; }); }
+    return r; };
+}
