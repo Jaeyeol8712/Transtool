@@ -230,7 +230,7 @@
    "position": 35.9
   }
  ],
- "made": "2026-12-04T23:24:40.521Z",
+ "made": "2026-12-05T04:22:02.591Z",
  "range": "2026-11-28 ~ 2026-12-04",
  "prevRange": "2026-11-21 ~ 2026-11-27",
  "cur": {
@@ -253,8 +253,8 @@
    "Direct": 52,
    "AI Assistant": 4,
    "Referral": 4,
-   "Unassigned": 3,
-   "Organic Social": 2
+   "Organic Social": 2,
+   "Unassigned": 1
   },
   "prev": {
    "Organic Search": 227,
@@ -411,16 +411,16 @@
    "sessions": 24
   },
   {
+   "page": "(not set)",
+   "sessions": 21
+  },
+  {
    "page": "/gas_bill_calculator.html",
    "sessions": 20
   },
   {
    "page": "/wind_chill_calculator.html",
    "sessions": 20
-  },
-  {
-   "page": "(not set)",
-   "sessions": 18
   },
   {
    "page": "/kerosene_heating_cost_calculator.html",
@@ -605,8 +605,8 @@
     "bing": 0,
     "ai": 0,
     "direct": 11,
-    "other": 3,
-    "total": 59
+    "other": 1,
+    "total": 57
    }
   ],
   "monthly": [
@@ -662,8 +662,8 @@
     "bing": 3,
     "ai": 3,
     "direct": 36,
-    "other": 3,
-    "total": 237
+    "other": 1,
+    "total": 235
    }
   ],
   "note": "세션 기준. google·naver·daum·bing = 각 검색엔진(자연 검색), ai = ChatGPT·Perplexity 등, direct = 직접 방문, other = SNS·다른 사이트·광고"
