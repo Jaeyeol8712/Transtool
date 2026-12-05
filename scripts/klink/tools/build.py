@@ -3,6 +3,30 @@ root = sys.argv[1]; out = sys.argv[2]
 src = lambda f: open(os.path.join(root, 'src', f), encoding='utf-8').read()
 places = open(os.path.join(root, 'build', 'places.json'), encoding='utf-8').read()
 _g = json.loads(open(os.path.join(root, 'build', 'geo.json'), encoding='utf-8').read()); _g.pop('diorama', None)   # 3D 거리 모형은 더 쓰지 않는다
+# 2026-12-05 속도 개선 2단계: 지역 경계선(munis·neigh·water·구역 g)은 klink/geo/<지역>.json 으로 나누고, 목록 카드용 작은 윤곽(thumbs)만 미리 만들어 넣는다
+import math, hashlib
+import re as _re
+_regs = {m.group(1): {'lat': float(m.group(2))} for m in _re.finditer(r"^\s*'?([a-z0-9_]+)'?\s*:\s*\{\s*lat:\s*([0-9.]+)", src('core.js'), _re.M)}
+_gdir = os.path.join(os.path.dirname(os.path.abspath(out)), 'geo'); os.makedirs(_gdir, exist_ok=True)
+for _f in os.listdir(_gdir):
+    if _f.endswith('.json'): os.remove(os.path.join(_gdir, _f))
+_thumbs, _gh = {}, hashlib.md5()
+for _r, _reg in _g.get('regions', {}).items():
+    _part = {'munis': _reg.get('munis', []), 'neigh': _reg.get('neigh', []), 'water': _reg.get('water', []), 'dg': {d['id']: d.get('g', []) for d in _reg.get('districts', [])}}
+    _txt = json.dumps(_part, ensure_ascii=False, separators=(',', ':')); _gh.update(_txt.encode())
+    open(os.path.join(_gdir, _r + '.json'), 'w', encoding='utf-8').write(_txt)
+    _lat = (_regs.get(_r) or {}).get('lat')
+    if _lat is not None and _reg.get('munis'):   # map2d.js thumb() 와 같은 계산
+        _k = math.cos(_lat * math.pi / 180); _rings = [[(x * _k, -y) for x, y in poly[0]] for m in _reg['munis'] for poly in m['g']]
+        _xs = [q[0] for rg in _rings for q in rg]; _ys = [q[1] for rg in _rings for q in rg]
+        if _xs:
+            _x0, _x1, _y0, _y1 = min(_xs), max(_xs), min(_ys), max(_ys); _sc = 40 / max(_x1 - _x0, _y1 - _y0)
+            _ox, _oy = (48 - (_x1 - _x0) * _sc) / 2, (48 - (_y1 - _y0) * _sc) / 2
+            _thumbs[_r] = ''.join('M' + 'L'.join(f'{(x - _x0) * _sc + _ox:.1f} {(y - _y0) * _sc + _oy:.1f}' for i, (x, y) in enumerate(rg) if i % 2 == 0 or len(rg) < 40) + 'Z' for rg in _rings)
+    _reg['munis'], _reg['neigh'], _reg['water'], _reg['_lazy'] = [], [], [], 1
+    for d in _reg.get('districts', []): d.pop('g', None)
+_g['thumbs'] = _thumbs
+geov = _gh.hexdigest()[:8]
 geo = json.dumps(_g, ensure_ascii=False, separators=(',', ':'))
 ovp = os.path.join(root, 'build', 'overseas.json')
 ov = open(ovp, encoding='utf-8').read() if os.path.exists(ovp) else 'null'
@@ -25,7 +49,7 @@ if around != 'null':
     spotv = hashlib.md5(json.dumps(_sp, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:8]
     _A['spots'] = {_id: {'s': {'photo': _v['s']['photo']}} for _id, _v in _sp.items() if (_v.get('s') or {}).get('photo')}
     around = json.dumps(_A, ensure_ascii=False, separators=(',', ':'))
-js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'ui_shell.js', 'ui_views.js', 'share.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
+js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'ui_views.js', 'share.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
 import json as _j
 _P = _j.loads(places); _R = {}
 for _p in _P: _R.setdefault(_p['r'], []).append(_p['n']['ko'])
@@ -62,7 +86,7 @@ html = f'''<!DOCTYPE html>
 </head>
 <body>
 {static}
-<script>window.__PLACES__={places};window.__GEO__={geo};window.__OV__={ov};window.__AROUND__={around};window.__SPOTREG__={json.dumps(spotreg)};window.__SPOTV__='{spotv}';</script>
+<script>window.__PLACES__={places};window.__GEO__={geo};window.__OV__={ov};window.__AROUND__={around};window.__SPOTREG__={json.dumps(spotreg)};window.__SPOTV__='{spotv}';window.__GEOV__='{geov}';</script>
 ''' + '\n'.join(f'<script>\n{src(f)}\n</script>' for f in js) + '\n</body>\n</html>\n'
 open(out, 'w', encoding='utf-8').write(html)
 print('bytes', len(html.encode('utf-8')))

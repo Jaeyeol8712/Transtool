@@ -225,6 +225,7 @@ const MapSVG = (() => {
   function thumb(r) {
     if (thumbs[r]) return thumbs[r];
     if (isOv(r)) return (thumbs[r] = `<span class="cc">${REGIONS[r].cc.toUpperCase()}</span>`);   // 해외는 나라 코드 배지
+    if (GEO.thumbs && GEO.thumbs[r]) return (thumbs[r] = `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="${GEO.thumbs[r]}" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>`);   // 2026-12-05: 경계선을 나눠 받으므로 미리 만든 그림을 쓴다
     const k = Math.cos(REGIONS[r].lat * Math.PI / 180), rings = [];
     for (const m of GEO.regions[r].munis) for (const poly of m.g) rings.push(poly[0].map(([x, y]) => [x * k, -y]));
     const xs = rings.flat().map(q => q[0]), ys = rings.flat().map(q => q[1]);
