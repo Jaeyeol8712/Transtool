@@ -241,6 +241,9 @@ Object.assign(ACT, {
     if (e.k === 'meal') items.push({ icon: 'swap', label: T.mSwap, fn: () => { if (!Plan.swapMeal(i, si)) toast(T.noOther); renderPanel(); if (isDesk()) renderStage(); } });
     others.forEach(x => items.push({ icon: 'move', label: T.mMoveTo(x.k + 1), fn: () => { Plan.moveTo(i, si, x.k); toast(T.movedTo(x.k + 1)); renderPanel(); if (isDesk()) renderStage(); } }));
     if (e.id) items.push({ icon: 'taxi', label: T.taxiCard, fn: () => openTaxi(e.id) });
+    if (e.id) { const q = PBY[e.id], t = NAV_T[S.lang] || NAV_T.en, nm = encodeURIComponent((q.n && (q.n.ko || q.n.en)) || ''), ll = `${q.lat},${q.lng}`;   // 길찾기 (2026-12-05)
+      const u = isOv(q.r) ? `https://www.google.com/maps/dir/?api=1&destination=${ll}` : `https://map.kakao.com/link/to/${nm},${ll}`;
+      items.push({ icon: 'pin', label: isOv(q.r) ? t[3] : t[2], fn: () => { track('klink_nav', { app: isOv(q.r) ? 'google' : 'kakao', from: 'plan' }); window.open(u, '_blank', 'noopener'); } }); }
     items.push('-', { icon: 'trash', label: T.mRemove, danger: true, fn: () => { Plan.remove(i, si); renderPanel(); if (isDesk()) renderStage(); } });
     openMenu(el, items); },
   optDay: v => { Plan.optimize(+v); toast(T.optimized); renderPanel(); if (isDesk()) renderStage(); },

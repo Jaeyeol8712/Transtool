@@ -775,6 +775,9 @@ a.p2-it{text-decoration:none;color:inherit}
 
 .p2-tips{background:#FFF8D6;border-radius:14px;padding:12px 14px;margin:12px 0}.p2-tips h3{margin:0 0 6px;font-size:15px;font-weight:800;color:#111}.p2-tips ol{margin:0;padding-left:20px;font-size:14px;line-height:1.5;color:#222}.p2-tips li{margin:3px 0}.p2-tips li::marker{color:#d32f2f;font-weight:800}
 
+/* 길찾기 (2026-12-05) */
+.p2-nav{margin-top:10px}.p2-nav small{display:block;color:#6b7280;font-size:12px;margin-bottom:-4px}.p2-nav .p2-acts .btn{font-size:14px;gap:6px;text-decoration:none;color:var(--ink,#111)}.p2-nav .p2-acts .btn:only-child{grid-column:1/-1}
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zj3h69kfyh");</script>
@@ -2822,6 +2825,16 @@ function p2Posts(lk) {
   const more = rows.slice(3);
   return `<h3 class="p2-h p2-line">이 장소가 나오는 글</h3>${rows.slice(0, 3).map(row).join('')}${more.length ? `<details class="p2-more"><summary>글 ${more.length}개 더 보기</summary>${more.map(row).join('')}</details>` : ''}`;
 }
+/* 길찾기 (2026-12-05): 국내는 네이버지도·카카오맵, 해외는 구글 지도. 좌표로 바로 연다 */
+const NAV_T = { ko: ['지도 앱으로 길찾기', '네이버지도', '카카오맵 길찾기', '구글 지도 길찾기'], en: ['Directions', 'Naver Map', 'KakaoMap route', 'Google Maps route'], zh: ['导航', 'Naver地图', 'Kakao地图导航', 'Google地图导航'], ja: ['道案内', 'NAVER地図', 'カカオマップで経路', 'Googleマップで経路'] };
+function navLinks(p) {
+  const t = NAV_T[S.lang] || NAV_T.en, nm = (p.n && (p.n.ko || p.n.en)) || '', ll = `${p.lat},${p.lng}`;
+  const a = (u, lb, k) => `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener" onclick="track('klink_nav',{app:'${k}'})">${ICONS.pin}<span>${esc(lb)}</span></a>`;
+  const btns = isOv(p.r)
+    ? a(`https://www.google.com/maps/dir/?api=1&destination=${ll}`, t[3], 'google')
+    : a(`https://map.naver.com/p/search/${encodeURIComponent(nm)}?c=${p.lng},${p.lat},15,0,0,0,dh`, t[1], 'naver') + a(`https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`, t[2], 'kakao');
+  return `<div class="p2-nav"><small>${esc(t[0])}</small><div class="p2-acts">${btns}</div></div>`;
+}
 function placeDetail2(id) {
   const { p, lk, items } = p2Data(id), sp = lk.s, F_ = sp ? sp.facts : null;
   const near = PLACES.filter(q => q.r === p.r && q.id !== id).map(q => [hav(p, q), q]).sort((a, b) => a[0] - b[0]).slice(0, 3);
@@ -2838,6 +2851,7 @@ function placeDetail2(id) {
     <div class="p2-nums">${nums.map(([v, k]) => `<div><b>${short(v)}</b><small>${k}</small></div>`).join('')}</div>
     <p class="p2-sub">${esc(p.st || '')}${F_ && F_.hours ? ` · ${esc(String(F_.hours).split(' · ')[0])}` : ''}</p>
     <div class="p2-acts"><button class="btn ghost k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}">${isSaved(id) ? ICONS.heartF : ICONS.heart}<span>여행지 저장</span></button></div>
+    ${navLinks(p)}
     ${nearHtml ? `<h3 class="p2-h">주변 추천 여행지</h3><div class="p2-nears">${nearHtml}</div>` : ''}
     ${p2Posts(lk)}
     <h3 class="p2-h p2-line">어라운드툴에서 보기</h3>
@@ -3290,6 +3304,9 @@ Object.assign(ACT, {
     if (e.k === 'meal') items.push({ icon: 'swap', label: T.mSwap, fn: () => { if (!Plan.swapMeal(i, si)) toast(T.noOther); renderPanel(); if (isDesk()) renderStage(); } });
     others.forEach(x => items.push({ icon: 'move', label: T.mMoveTo(x.k + 1), fn: () => { Plan.moveTo(i, si, x.k); toast(T.movedTo(x.k + 1)); renderPanel(); if (isDesk()) renderStage(); } }));
     if (e.id) items.push({ icon: 'taxi', label: T.taxiCard, fn: () => openTaxi(e.id) });
+    if (e.id) { const q = PBY[e.id], t = NAV_T[S.lang] || NAV_T.en, nm = encodeURIComponent((q.n && (q.n.ko || q.n.en)) || ''), ll = `${q.lat},${q.lng}`;   // 길찾기 (2026-12-05)
+      const u = isOv(q.r) ? `https://www.google.com/maps/dir/?api=1&destination=${ll}` : `https://map.kakao.com/link/to/${nm},${ll}`;
+      items.push({ icon: 'pin', label: isOv(q.r) ? t[3] : t[2], fn: () => { track('klink_nav', { app: isOv(q.r) ? 'google' : 'kakao', from: 'plan' }); window.open(u, '_blank', 'noopener'); } }); }
     items.push('-', { icon: 'trash', label: T.mRemove, danger: true, fn: () => { Plan.remove(i, si); renderPanel(); if (isDesk()) renderStage(); } });
     openMenu(el, items); },
   optDay: v => { Plan.optimize(+v); toast(T.optimized); renderPanel(); if (isDesk()) renderStage(); },

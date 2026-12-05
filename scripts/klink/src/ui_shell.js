@@ -344,6 +344,16 @@ function p2Posts(lk) {
   const more = rows.slice(3);
   return `<h3 class="p2-h p2-line">이 장소가 나오는 글</h3>${rows.slice(0, 3).map(row).join('')}${more.length ? `<details class="p2-more"><summary>글 ${more.length}개 더 보기</summary>${more.map(row).join('')}</details>` : ''}`;
 }
+/* 길찾기 (2026-12-05): 국내는 네이버지도·카카오맵, 해외는 구글 지도. 좌표로 바로 연다 */
+const NAV_T = { ko: ['지도 앱으로 길찾기', '네이버지도', '카카오맵 길찾기', '구글 지도 길찾기'], en: ['Directions', 'Naver Map', 'KakaoMap route', 'Google Maps route'], zh: ['导航', 'Naver地图', 'Kakao地图导航', 'Google地图导航'], ja: ['道案内', 'NAVER地図', 'カカオマップで経路', 'Googleマップで経路'] };
+function navLinks(p) {
+  const t = NAV_T[S.lang] || NAV_T.en, nm = (p.n && (p.n.ko || p.n.en)) || '', ll = `${p.lat},${p.lng}`;
+  const a = (u, lb, k) => `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener" onclick="track('klink_nav',{app:'${k}'})">${ICONS.pin}<span>${esc(lb)}</span></a>`;
+  const btns = isOv(p.r)
+    ? a(`https://www.google.com/maps/dir/?api=1&destination=${ll}`, t[3], 'google')
+    : a(`https://map.naver.com/p/search/${encodeURIComponent(nm)}?c=${p.lng},${p.lat},15,0,0,0,dh`, t[1], 'naver') + a(`https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`, t[2], 'kakao');
+  return `<div class="p2-nav"><small>${esc(t[0])}</small><div class="p2-acts">${btns}</div></div>`;
+}
 function placeDetail2(id) {
   const { p, lk, items } = p2Data(id), sp = lk.s, F_ = sp ? sp.facts : null;
   const near = PLACES.filter(q => q.r === p.r && q.id !== id).map(q => [hav(p, q), q]).sort((a, b) => a[0] - b[0]).slice(0, 3);
@@ -360,6 +370,7 @@ function placeDetail2(id) {
     <div class="p2-nums">${nums.map(([v, k]) => `<div><b>${short(v)}</b><small>${k}</small></div>`).join('')}</div>
     <p class="p2-sub">${esc(p.st || '')}${F_ && F_.hours ? ` · ${esc(String(F_.hours).split(' · ')[0])}` : ''}</p>
     <div class="p2-acts"><button class="btn ghost k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}">${isSaved(id) ? ICONS.heartF : ICONS.heart}<span>여행지 저장</span></button></div>
+    ${navLinks(p)}
     ${nearHtml ? `<h3 class="p2-h">주변 추천 여행지</h3><div class="p2-nears">${nearHtml}</div>` : ''}
     ${p2Posts(lk)}
     <h3 class="p2-h p2-line">어라운드툴에서 보기</h3>
