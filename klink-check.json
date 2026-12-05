@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-05T08:51:52.660Z",
+ "meta": {
+  "places": 621,
+  "regions": 88,
+  "around": true,
+  "photos": 621,
+  "spotReg": 88
+ },
+ "regions": 88,
+ "fail": 0,
+ "failed": [],
+ "badResponses": []
+}
