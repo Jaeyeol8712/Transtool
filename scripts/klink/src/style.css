@@ -770,3 +770,4 @@ a.p2-it{text-decoration:none;color:inherit}
 .k-load.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.k-load{transition:none}}
 .k-reqbtn{margin:4px 0 8px;width:100%;box-sizing:border-box;font-size:14px}.k-reql{display:block;margin-top:12px;font-size:13px;color:#4b5563}.k-reql .txtin{display:block;width:100%;margin-top:4px;font-size:16px}
+.k-cost{margin-top:10px;padding:12px 14px;border:1px solid var(--line,#e5e7eb);border-radius:14px;background:#fff}.k-cost small{color:#6b7280;font-size:12px}.k-cost-v{font-size:18px}.k-cost a{font-size:12px;color:var(--cobalt,#2443E8);text-decoration:none}

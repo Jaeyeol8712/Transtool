@@ -81,3 +81,17 @@ const Req = {
     });
   }
 };
+
+/* ---------- 1인 예상 경비 (2026-12-05): 국내 일정의 입장료·식사·현지 교통 합계(숙박·왕복 교통 제외) ---------- */
+const COST_T = {
+  ko: { t: '1인 예상 경비', sub: '입장료·식사·현지 교통 기준, 숙박·왕복 교통 제외 · 실제와 다를 수 있어요', ov: '해외 일정은 현지 물가가 달라 합계를 내지 않아요.', fx: '환율 계산기로 경비 잡기', calc: '여행 경비 계산기' },
+  en: { t: 'Estimated cost per person', sub: 'Tickets, meals and local transport; excludes stays and round trip · rough estimate', ov: 'Overseas plans are not totaled because local prices vary.', fx: 'Exchange rate calculator', calc: 'Trip budget calculator' },
+  zh: { t: '人均预计花费', sub: '门票·餐饮·当地交通，不含住宿与往返交通 · 仅供参考', ov: '海外行程因当地物价不同不计算合计。', fx: '汇率计算器', calc: '旅行预算计算器' },
+  ja: { t: '1人あたりの予想費用', sub: '入場料・食事・現地交通、宿泊・往復交通は除く · 目安です', ov: '海外の日程は現地の物価が違うため合計を出しません。', fx: '為替計算機', calc: '旅行費用計算機' }
+};
+function costLine(P, totals) {
+  const t = COST_T[S.lang] || COST_T.en, ov = P.days.some(d => isOv(d.r));
+  const a = (u, l) => `<a href="${u}" target="_blank" rel="noopener" style="font-weight:600">${esc(l)} ›</a>`;
+  if (ov) return `<div class="k-cost"><small>${esc(t.ov)}</small> ${a('/exchange_rate_calculator.html', t.fx)}</div>`;
+  return `<div class="k-cost"><div class="row" style="justify-content:space-between;align-items:baseline"><b>${esc(t.t)}</b><b class="k-cost-v">${esc(F.money(totals.cost))}</b></div><small>${esc(t.sub)}</small> ${a('/domestic_trip_cost_calculator.html', t.calc)}</div>`;
+}

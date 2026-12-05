@@ -786,6 +786,7 @@ a.p2-it{text-decoration:none;color:inherit}
 .k-load.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.k-load{transition:none}}
 .k-reqbtn{margin:4px 0 8px;width:100%;box-sizing:border-box;font-size:14px}.k-reql{display:block;margin-top:12px;font-size:13px;color:#4b5563}.k-reql .txtin{display:block;width:100%;margin-top:4px;font-size:16px}
+.k-cost{margin-top:10px;padding:12px 14px;border:1px solid var(--line,#e5e7eb);border-radius:14px;background:#fff}.k-cost small{color:#6b7280;font-size:12px}.k-cost-v{font-size:18px}.k-cost a{font-size:12px;color:var(--cobalt,#2443E8);text-decoration:none}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -3253,6 +3254,7 @@ function panelPlan() {
       return `<div class="prow">${cicon(p.c)}<span class="tx"><span class="nm">${esc(pn(u.id))}</span><span class="ds">${esc(rn(p.r))} · ${T.why[u.why] || ''}</span></span>${can ? `<button class="btn sm soft" data-act="placeUns" data-v="${u.id}">${T.putIn}</button>` : ''}</div>`; }).join('')}</div>` : ''}
     <div class="sec"><h3>숙소</h3><small>누르면 자세히</small></div><div class="k-stays">${stays}</div>
     <p class="k-tot">전체 ${T.spots(totals.places)} · 이동 ${F.dur(totals.move)}</p>
+    ${costLine(P, totals)}
     ${Share.button()}
     <div class="stickycta"><button class="btn block" data-act="toPrep">${ICONS.ticket}${T.toPrep}</button></div>`;
 }
@@ -3442,6 +3444,20 @@ const Req = {
     });
   }
 };
+
+/* ---------- 1인 예상 경비 (2026-12-05): 국내 일정의 입장료·식사·현지 교통 합계(숙박·왕복 교통 제외) ---------- */
+const COST_T = {
+  ko: { t: '1인 예상 경비', sub: '입장료·식사·현지 교통 기준, 숙박·왕복 교통 제외 · 실제와 다를 수 있어요', ov: '해외 일정은 현지 물가가 달라 합계를 내지 않아요.', fx: '환율 계산기로 경비 잡기', calc: '여행 경비 계산기' },
+  en: { t: 'Estimated cost per person', sub: 'Tickets, meals and local transport; excludes stays and round trip · rough estimate', ov: 'Overseas plans are not totaled because local prices vary.', fx: 'Exchange rate calculator', calc: 'Trip budget calculator' },
+  zh: { t: '人均预计花费', sub: '门票·餐饮·当地交通，不含住宿与往返交通 · 仅供参考', ov: '海外行程因当地物价不同不计算合计。', fx: '汇率计算器', calc: '旅行预算计算器' },
+  ja: { t: '1人あたりの予想費用', sub: '入場料・食事・現地交通、宿泊・往復交通は除く · 目安です', ov: '海外の日程は現地の物価が違うため合計を出しません。', fx: '為替計算機', calc: '旅行費用計算機' }
+};
+function costLine(P, totals) {
+  const t = COST_T[S.lang] || COST_T.en, ov = P.days.some(d => isOv(d.r));
+  const a = (u, l) => `<a href="${u}" target="_blank" rel="noopener" style="font-weight:600">${esc(l)} ›</a>`;
+  if (ov) return `<div class="k-cost"><small>${esc(t.ov)}</small> ${a('/exchange_rate_calculator.html', t.fx)}</div>`;
+  return `<div class="k-cost"><div class="row" style="justify-content:space-between;align-items:baseline"><b>${esc(t.t)}</b><b class="k-cost-v">${esc(F.money(totals.cost))}</b></div><small>${esc(t.sub)}</small> ${a('/domestic_trip_cost_calculator.html', t.calc)}</div>`;
+}
 
 </script>
 <script>
