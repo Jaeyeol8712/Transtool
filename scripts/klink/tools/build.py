@@ -67,9 +67,9 @@ html = f'''<!DOCTYPE html>
 <meta name="description" content="K링크 — 국내·해외 지도에서 가고 싶은 곳을 저장하면 날짜별 동선과 숙소 위치를 추천하는 여행 일정 플래너. 어라운드툴의 여행 가이드·맛집 기록·계산기와 연결됩니다.">
 <link rel="canonical" href="https://www.aroundtool.com/klink/">
 <meta property="og:title" content="K링크 — 여행 일정 플래너 | 어라운드툴">
-<meta property="og:description" content="가고 싶은 곳만 저장하면 날짜별 동선과 숙소 위치를 짜 드려요. 국내 7곳·해외 도시 지도.">
+<meta property="og:description" content="가고 싶은 곳만 저장하면 날짜별 동선과 숙소 위치를 짜 드려요. 국내 {sum(1 for r in _ov if not r.get("ov"))}곳·해외 {sum(1 for r in _ov if r.get("ov"))}개 도시 지도, 일정 링크 공유.">
 <meta property="og:url" content="https://www.aroundtool.com/klink/">
-<meta property="og:image" content="https://www.aroundtool.com/assets/og/og-trip.png">
+<meta property="og:image" content="https://www.aroundtool.com/assets/og/og-klink.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta property="og:site_name" content="어라운드툴"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
