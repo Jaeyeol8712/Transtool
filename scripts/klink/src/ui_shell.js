@@ -83,6 +83,8 @@ function renderAll(keepStage) { renderChrome(); renderPanel(); renderStage(!keep
 function renderPanel() {
   const fn = { map: panelMap, saved: panelSaved, plan: panelPlan, prep: panelPrep }[S.ui.tab];
   pin.innerHTML = fn(); bindPanel();
+  const rs = spotRegions();
+  if (rs.some(r => r && !SPOT_DONE[r] && (window.__SPOTREG__ || []).includes(r))) loadSpots(rs).then(ch => { if (ch) { const y = pin.scrollTop; pin.innerHTML = { map: panelMap, saved: panelSaved, plan: panelPlan, prep: panelPrep }[S.ui.tab](); bindPanel(); pin.scrollTop = y; } });
 }
 function bindPanel() {
   $$('[data-act]', pin).forEach(el => { el.onclick = ev => { ev.stopPropagation(); ACT[el.dataset.act] && ACT[el.dataset.act](el.dataset.v, el, ev); }; });
@@ -251,7 +253,20 @@ function placeRow(p, opts = {}) {
 }
 function placeInPlan(id) { if (!S.plan) return -1; return S.plan.days.findIndex(d => d.stops.some(s => s.id === id)); }
 /* ---------- 장소 상세: 어라운드툴 명소 안내 + 가이드 코스 (2026-11-12) ---------- */
-const spotOf = id => (AROUND && AROUND.spots && AROUND.spots[id]) || {};
+/* 2026-12-05 속도 개선: 명소 안내(spots)는 페이지에 사진만 넣고, 전체 안내는 /klink/spots/<지역>.json 을 필요할 때 불러온다 */
+const SPOTS = {}, SPOT_DONE = {}, SPOT_WAIT = {};
+const spotOf = id => SPOTS[id] || (AROUND && AROUND.spots && AROUND.spots[id]) || {};
+function loadSpots(rs) {
+  const need = [...new Set(rs.filter(r => r && !SPOT_DONE[r] && (window.__SPOTREG__ || []).includes(r)))];
+  return Promise.all(need.map(r => SPOT_WAIT[r] || (SPOT_WAIT[r] = fetch(`/klink/spots/${r}.json?v=${window.__SPOTV__ || 1}`)
+    .then(x => x.ok ? x.json() : {}).then(j => { Object.assign(SPOTS, j); SPOT_DONE[r] = 1; }).catch(() => { delete SPOT_WAIT[r]; }))))
+    .then(() => need.length > 0);
+}
+function spotRegions() {
+  const rs = [S.ui.r];
+  if (S.ui.sel && PBY[S.ui.sel]) rs.push(PBY[S.ui.sel].r);
+  return rs;
+}
 const hiRoute = (txt, keys) => { let h = esc(txt); for (const k of (keys || []).slice().sort((a, b) => b.length - a.length)) { const e = esc(k); if (e && h.includes(e)) { h = h.split(e).join(`<b>${e}</b>`); break; } } return h; };
 const ic = (name, s = 18) => ICONS[name].replace('<svg ', `<svg width="${s}" height="${s}" `);
 function placeDetail(id) {

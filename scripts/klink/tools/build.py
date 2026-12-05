@@ -8,6 +8,23 @@ ovp = os.path.join(root, 'build', 'overseas.json')
 ov = open(ovp, encoding='utf-8').read() if os.path.exists(ovp) else 'null'
 ap = sys.argv[3] if len(sys.argv) > 3 else ''
 around = open(ap, encoding='utf-8').read() if ap and os.path.exists(ap) else 'null'
+# 2026-12-05 속도 개선: 명소 안내(spots, 약 1.1MB)는 지역별 파일(klink/spots/<지역>.json)로 나누고, 페이지에는 첫 화면 사진만 남긴다
+spotreg, spotv = [], '0'
+if around != 'null':
+    import hashlib
+    _A = json.loads(around); _sp = _A.get('spots') or {}
+    _reg = {p['id']: p['r'] for p in json.loads(places)}
+    _by = {}
+    for _id, _v in _sp.items(): _by.setdefault(_reg.get(_id, '_etc'), {})[_id] = _v
+    _dir = os.path.join(os.path.dirname(os.path.abspath(out)), 'spots'); os.makedirs(_dir, exist_ok=True)
+    for _f in os.listdir(_dir):
+        if _f.endswith('.json'): os.remove(os.path.join(_dir, _f))
+    for _r, _d in _by.items():
+        open(os.path.join(_dir, _r + '.json'), 'w', encoding='utf-8').write(json.dumps(_d, ensure_ascii=False, separators=(',', ':')))
+    spotreg = sorted(_by)
+    spotv = hashlib.md5(json.dumps(_sp, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:8]
+    _A['spots'] = {_id: {'s': {'photo': _v['s']['photo']}} for _id, _v in _sp.items() if (_v.get('s') or {}).get('photo')}
+    around = json.dumps(_A, ensure_ascii=False, separators=(',', ':'))
 js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'ui_shell.js', 'ui_views.js', 'share.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
 import json as _j
 _P = _j.loads(places); _R = {}
@@ -45,7 +62,7 @@ html = f'''<!DOCTYPE html>
 </head>
 <body>
 {static}
-<script>window.__PLACES__={places};window.__GEO__={geo};window.__OV__={ov};window.__AROUND__={around};</script>
+<script>window.__PLACES__={places};window.__GEO__={geo};window.__OV__={ov};window.__AROUND__={around};window.__SPOTREG__={json.dumps(spotreg)};window.__SPOTV__='{spotv}';</script>
 ''' + '\n'.join(f'<script>\n{src(f)}\n</script>' for f in js) + '\n</body>\n</html>\n'
 open(out, 'w', encoding='utf-8').write(html)
 print('bytes', len(html.encode('utf-8')))
