@@ -214,13 +214,30 @@ function panelMap0() {
   const cats = CAT_ORDER.filter(c => PLACES.some(p => p.r === r && (!inD || p.dist === S.ui.d) && p.c === c));
   const head = inD
     ? `<div class="eyebrow"><button data-act="region" data-v="${r}">${esc(rn(r))}</button><span class="sep">›</span><span>${esc(dn(S.ui.d))}</span></div><h1 class="h1">${esc(dn(S.ui.d))}</h1>`
-    : `<div class="eyebrow"><button data-act="korea">${esc(isOv(r) ? `${T.scopeOv} · ${countryName(REGIONS[r].cc)}` : T.korea)}</button><span class="sep">›</span><span>${esc(rn(r))}</span></div><h1 class="h1">${esc(rn(r))}</h1>
+    : `<div class="eyebrow"><button data-act="korea">${esc(isOv(r) ? `${T.scopeOv} · ${countryName(REGIONS[r].cc)}` : T.korea)}</button><span class="sep">›</span><span>${esc(rn(r))}</span></div>${regionHero(r)}
        <div class="sec"><h3>${T.pickDistrict}</h3></div>
        <div class="chips scroll">${ds.map(d => `<button class="chip" data-act="district" data-v="${d.id}">${ICONS.pin.replace('<svg ', '<svg width="16" height="16" ')}${esc(tr4(d.n))}<span class="muted" style="font-weight:500">${d.ids.length}</span></button>`).join('')}</div>`;
   return `${head}
     <div class="sec"><h3>${inD ? T.inDistrict : T.allPlaces}</h3><small>${list.length}</small></div>
     <div class="chips scroll" style="margin-bottom:12px"><button class="chip ${S.ui.filter === 'all' ? 'on' : ''}" data-act="filter" data-v="all">${T.all}</button>${cats.map(c => `<button class="chip ${S.ui.filter === c ? 'on' : ''}" data-act="filter" data-v="${c}"><span class="ci" style="background:${CATS[c].col}">${catIcon(c)}</span>${T.cats[c]}</button>`).join('')}</div>
     <div class="list k-short">${list.map(p => placeRow(p, { sub: ' ' })).join('') || `<div class="empty">${T.noneFilter}</div>`}</div>`;
+}
+/* ---------- 디자인 D2 (2026-12-05): 지역 화면 머리 — 커버 사진·한 줄 소개·숫자·추천 코스 바로 담기 ---------- */
+const photoCredit = ph => `${T.photoBy || '사진'} ${ph.link ? `<a href="${esc(ph.link)}" target="_blank" rel="noopener nofollow">${esc(ph.by)}</a>` : esc(ph.by || '')}${ph.lic ? ` · ${esc(ph.lic)}` : ''}`;
+function regionCover(r) {
+  const pl = PLACES.filter(p => p.r === r);
+  const q = pl.find(p => !p.far && (spotOf(p.id).s || {}).photo) || pl.find(p => (spotOf(p.id).s || {}).photo);
+  return q ? spotOf(q.id).s.photo : null;
+}
+function regionHero(r) {
+  const ph = regionCover(r), ar = aroundRegion(r) || {}, n = PLACES.filter(p => p.r === r).length;
+  const cs = (ar.courses || []).filter(c => c.days.some(d => d.ids.some(id => PBY[id])));
+  const top = PLACES.filter(p => p.r === r && !p.far).slice(0, 4).map(p => pn(p.id)), one = top.length ? top.join(' · ') : '';
+  const t = { ko: ['곳', '추천 코스', '추천 코스 바로 담기'], en: ['places', 'routes', 'Load a ready-made route'], zh: ['个地点', '推荐路线', '直接载入推荐路线'], ja: ['か所', 'おすすめコース', 'おすすめコースを入れる'] }[S.lang] || ['places', 'routes', 'Load a route'];
+  return `<div class="rh">${ph ? `<figure class="rh-ph"><img src="${esc(ph.src)}" alt="${esc(ph.alt || rn(r))}" decoding="async"><figcaption>${photoCredit(ph)}</figcaption></figure>` : ''}
+    <h1 class="h1 rh-name">${esc(rn(r))}</h1>${one ? `<p class="rh-one">${esc(one)}</p>` : ''}
+    <div class="rh-stats"><span><b>${n}</b>${esc(t[0])}</span>${cs.length ? `<span><b>${cs.length}</b>${esc(t[1])}</span>` : ''}${ar.food ? `<span><b>${ar.food.count}</b>${S.lang === 'ko' ? '맛집 기록' : 'food spots'}</span>` : ''}</div>
+    ${cs.length ? `<button class="btn block rh-go" data-act="loadCourse" data-v="${r}:0">${ICONS.magic}${esc(t[2])}</button>` : ''}</div>`;
 }
 /* ---------- 어라운드툴 연결 ---------- */
 const ext = (url, inner, cls = '') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`;
@@ -365,7 +382,9 @@ function placeDetail2(id) {
   const bestL = { am: '오전', eve: '해 질 무렵', night: '밤', any: '언제나' }[p.best] || '언제나';
   const nums = F_ ? [[F_.fee, '입장료'], [F_.stay, '머무는 시간'], [F_.when, '추천 시간']] : [[fee, '입장료'], [F.dur(p.h * 60), '머무는 시간'], [bestL, '추천 시간']];
   const di = placeInPlan(id);
-  return `<div class="p2">
+  const hph = (sp && sp.photo) || ((spotOf(id).s || {}).photo);   // 디자인 D3: 큰 대표 사진 + 분류·저장 버튼
+  const hero = hph ? `<figure class="p2-hero"><img src="${esc(hph.src)}" alt="${esc(hph.alt || pn(id))}" decoding="async"><span class="p2-hcat">${cicon(p.c, 'sm')}${esc(T.cats[p.c] || '')}</span><button class="p2-hsave k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}" aria-label="${esc(T.save || '저장')}">${isSaved(id) ? ICONS.heartF : ICONS.heart}</button><figcaption>${photoCredit(hph)}</figcaption></figure>` : '';
+  return `<div class="p2">${hero}
     <div class="p2-path"><button data-act="korea">${esc(isOv(p.r) ? countryName(REGIONS[p.r].cc) : T.korea)}</button> › <button data-act="region" data-v="${p.r}">${esc(rn(p.r))}</button> › <span>${esc(dn(p.dist))}</span></div>
     <h2 class="p2-name">${esc(pn(id))}</h2><p class="p2-one">${esc(pd(id))}</p>
     ${sp && sp.tips && sp.tips.length ? `<div class="p2-tips"><h3>즐기는 꿀팁</h3><ol>${sp.tips.slice(0, 3).map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>` : ''}
