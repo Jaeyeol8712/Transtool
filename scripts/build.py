@@ -568,6 +568,9 @@ def register_misc():
 register_food()
 register_tools()
 register_misc()
+# 2026-12-05 간판 글 보강: 목록 순서(date)는 두고 수정일(updated)만 갱신합니다.
+for _f in ("japan_travel_calculator.html", "fuel_economy_calculator.html"):
+    PAGES[_f]["updated"] = "2026-12-05"
 
 
 def register_gu_hubs():
@@ -1892,7 +1895,7 @@ def page_ld(p, extra=None):
         typ = "SearchResultsPage"
     wp = {"@type": typ, "@id": u + "#webpage", "url": u, "name": p["title"], "description": p["desc"],
           "inLanguage": "ko-KR", "isPartOf": {"@id": SITE + "/#website"},
-          "publisher": {"@id": SITE + "/#org"}, "dateModified": p["date"],
+          "publisher": {"@id": SITE + "/#org"}, "dateModified": p.get("updated", p["date"]),
           "primaryImageOfPage": image_ld("/assets/og/og-default.png", "어라운드툴 대표 이미지")}
     if p["section"] == "connect" and p.get("post") and shop_og(p["post"]):
         cp = p["post"].get("cta_photo") or {}
@@ -1949,7 +1952,7 @@ def head_block(p, robots=None):
 <meta name="twitter:title" content="{esc(p['title'])}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{img}">
-<meta property="article:modified_time" content="{p['date']}">
+<meta property="article:modified_time" content="{p.get('updated', p['date'])}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -2312,7 +2315,7 @@ def build_calc(slug):
 <header class="at-page-head">
   <h1 itemprop="name">{esc(c['h1'])}</h1>
   <p class="lede" itemprop="description">{esc(c['lede'])}</p>
-  <p class="meta"><span>생활툴 · {esc(g)}</span><span>최종 수정 <time datetime="{p['date']}">{p['date'].replace('-', '.')}</time></span><span>로그인 없이 무료</span></p>
+  <p class="meta"><span>생활툴 · {esc(g)}</span><span>최종 수정 <time datetime="{p.get('updated', p['date'])}">{p.get('updated', p['date']).replace('-', '.')}</time></span><span>로그인 없이 무료</span></p>
 </header>
 <div class="at-page">
 <section class="at-tool" aria-label="{esc(c['h1'])}">

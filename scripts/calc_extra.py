@@ -75,10 +75,10 @@ def _tire_table():
 
 def _fuel_table():
     rows = []
-    for km, eff in ((100, 10), (100, 15), (400, 12), (400, 16)):
-        liters = km / eff
-        rows.append([f"{km}km", f"{eff}km/L", f"{liters:.1f}L", _won(liters * 1700)])
-    return _tbl(["거리", "연비", "필요 연료", "리터당 1,700원 가정 시"], rows, (3,))
+    for km in (100, 200, 400, 800):
+        liters = km / 13
+        rows.append([f"{km}km", f"{liters:.1f}L"] + [f"약 {round(liters * p, -3):,.0f}원" for p in (1853.4, 1840.7)])
+    return _tbl(["거리", "필요 연료", "휘발유 1,853.4원", "경유 1,840.7원"], rows, (2, 3))
 
 
 def _service_table():
@@ -117,8 +117,12 @@ EXTRA_BODY = {
         "<p>고지서는 사용량에 지역 도시가스사의 평균 열량과 온압보정계수를 곱해 계산하므로 숫자가 조금 다를 수 있습니다.</p>",
     "age_calculator": "<h2>출생연도별 만 나이 (2026년 기준)</h2>" + _age_table(),
     "tire_date_calculator": "<h2>DOT 번호 읽는 예시</h2>" + _tire_table(),
-    "fuel_economy_calculator": "<h2>거리·연비별 유류비 예시</h2>" + _fuel_table() +
-        "<p>리터당 1,700원은 계산 예시를 위한 가정입니다. 실제 기름값을 넣어 계산하세요.</p>",
+    "fuel_economy_calculator": "<h2>거리별 기름값 예시</h2>" + _fuel_table() +
+        '<p>연비 13km/L를 가정했습니다. 단가는 2026년 11월 29일~12월 3일 전국 주유소 평균(오피넷)입니다. 서울 휘발유 평균은 1,898.1원이었습니다. 지역과 주유소마다 다르니 오피넷에서 확인한 값을 넣으세요.</p>'
+        '<h2>근거 자료 (2026년 12월 5일 확인)</h2><ul>'
+        '<li><a href="https://www.opinet.co.kr" rel="nofollow noopener" target="_blank">한국석유공사 오피넷: 주유소 유가 정보</a></li>'
+        '<li><a href="https://biz.heraldcorp.com/article/10959887" rel="nofollow noopener" target="_blank">헤럴드경제: 12월 첫째 주 전국 평균 유가 (오피넷 인용)</a></li>'
+        '<li><a href="https://www.data.go.kr/data/15139827/openapi.do" rel="nofollow noopener" target="_blank">공공데이터포털: 한국에너지공단 자동차 표시연비</a></li></ul>',
     "service_years_calculator": "<h2>재직일수 계산 예시</h2>" + _service_table(),
     "date_calculator": "<h2>N일째 날짜 예시</h2>" + _date_table(),
     "qr_generator": "<h2>인쇄 크기 가이드</h2>" + _tbl(["스캔 거리", "권장 최소 크기(한 변)"],
@@ -280,7 +284,7 @@ EXTRA_FAQ = {
          "네, 재미로 보는 메시지라 몇 번이든 다시 볼 수 있습니다. 결과는 무작위이며 합격 여부와 관계가 없습니다.")],
     "fuel_economy_calculator": [
         ("서울에서 부산까지 기름값은 얼마인가요?",
-         "약 400km를 연비 12km/L 차로 가면 약 33.3L가 필요합니다. 리터당 1,700원이라면 약 5만 6천 원이고, 왕복이면 두 배입니다. 고속도로 통행료는 별도입니다."),
+         "약 400km를 연비 12km/L 차로 가면 약 33.3L가 필요합니다. 2026년 12월 첫째 주 휘발유 전국 평균 1,853.4원이면 약 6만 2천 원이고, 왕복이면 두 배입니다. 고속도로 통행료는 별도입니다."),
         ("고속도로 연비와 시내 연비는 왜 다른가요?",
          "시내는 정지·출발이 잦아 연료를 더 씁니다. 장거리 계산에는 계기판 평균 연비나 고속도로 연비를 넣는 편이 정확합니다.")],
     "exchange_rate_calculator": [

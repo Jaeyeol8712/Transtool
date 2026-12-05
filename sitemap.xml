@@ -358,8 +358,10 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/fuel_economy_calculator.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/t-fuel-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/t-car-8.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-coldwave-2.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/gangnam-bapjip.html</loc>
@@ -1088,7 +1090,10 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/japan_travel_calculator.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/fukuoka-city-view.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/osaka-castle.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-tk-sensoji.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/jeju-jejusi-bapjip.html</loc>
