@@ -92,11 +92,21 @@ function panelPlan() {
       ${!sp ? `<button class="more" data-act="stopMenu" data-v="${e.si}" aria-label="${T.more}">${ICONS.more}</button>` : ''}</div></div>`;
   });
   const uns = P.unsched.filter(u => PBY[u.id]);
-  return `<div class="eyebrow">${F.date(ds[0].date)} – ${F.date(ds[n - 1].date)} · ${F.nights(n)}</div>
-    <div class="row" style="justify-content:space-between;align-items:flex-start"><h1 class="h1">${T.planTitle}</h1><button class="btn sm ghost" data-act="genPlan">${ICONS.magic}${T.replanShort}</button></div>
-    <div class="route">${route}</div>
+  return `<section class="k-sum">
+      <div class="k-sum-hd"><div><div class="eyebrow">${F.date(ds[0].date)} – ${F.date(ds[n - 1].date)} · ${F.nights(n)}</div><h1 class="h1">${T.planTitle}</h1></div><button class="btn sm ghost" data-act="genPlan">${ICONS.magic}${T.replanShort}</button></div>
+      <div class="route">${route}</div>
+      <div class="k-sum-st"><span><b>${totals.places}</b><small>장소</small></span><span><b>${F.dur(totals.move)}</b><small>이동</small></span><span><b>${R.length}</b><small>지역</small></span></div>
+    </section>
     ${stale ? `<div class="banner">${ICONS.info.replace('<svg ', '<svg width="20" height="20" style="flex-shrink:0" ')}<span class="grow">${T.stale}</span><button class="btn sm" data-act="genPlan">${T.replanShort}</button></div>` : ''}
     ${P.warn && P.warn.k === 'farDep' ? `<div class="banner">${ICONS.warn.replace('<svg ', '<svg width="20" height="20" style="flex-shrink:0" ')}<span class="grow">${T.farDep(rn(P.warn.r), F.dur(P.warn.min))}</span><button class="btn sm ghost" data-act="trip">${T.editTrip}</button></div>` : ''}
+    <div class="sec"><h3>${T.byDay}</h3></div>
+    <div class="days">${ds.map((d, k) => `<button class="dchip ${k === i ? 'on' : ''}" style="--c:${LINE[k % LINE.length]}" data-act="day" data-v="${k}"><span class="n">${k + 1}</span><span class="d"><b>${F.date(d.date)}</b><small>${esc(rn(d.r))}</small></span></button>`).join('')}</div>
+    <div class="dhead"><div><h2>${T.day(i + 1)} · ${esc(rn(day.r))}</h2><small>${F.date(day.date, true)} · ${T.daySumOv(sc.places, F.dur(sc.moveMin))}</small></div></div>
+    <div class="routebox inline" id="rbox"></div>
+    <div class="tl">${tl}</div>
+    <div class="dayacts"><button class="btn sm ghost" data-act="optDay" data-v="${i}">${ICONS.magic}${T.optimize}</button><button class="btn sm ghost" data-act="addStop" data-v="${i}">${ICONS.plus}${T.addStop}</button></div>
+    ${uns.length ? `<div class="sec"><h3>${T.unsched}</h3><small>${T.unschedSub}</small></div><div class="list">${uns.map(u => { const p = PBY[u.id]; const can = ds.some(d => d.r === p.r);
+      return `<div class="prow">${cicon(p.c)}<span class="tx"><span class="nm">${esc(pn(u.id))}</span><span class="ds">${esc(rn(p.r))} · ${T.why[u.why] || ''}</span></span>${can ? `<button class="btn sm soft" data-act="placeUns" data-v="${u.id}">${T.putIn}</button>` : ''}</div>`; }).join('')}</div>` : ''}
     ${(() => { const ta = tripAir(), st0 = STAY_BY[P.stays[R[0]]], stN = STAY_BY[P.stays[R[R.length - 1]]];
       const lk = m => m === 'rail' ? ['https://www.letskorail.com/', '코레일'] : m === 'flight' ? null : (ta.arr === 'ICN' || ta.dep === 'ICN') && m !== 'walk' ? ['https://www.arex.or.kr/', '공항철도'] : null;
       const row = (k, from, to, L) => { const l = lk(L.mode); const body = `<span class="k">${k}</span><span class="tx"><b>${esc(from)} → ${esc(to)}</b><small>${esc(modeLabel(L))} · 약 ${F.dur(L.min)}</small></span>${l ? `<span class="go">${l[1]} ›</span>` : ''}`;
@@ -148,17 +158,8 @@ function panelPlan() {
       try { rows.push(row2('도착', an(ta.arr), `${rn(R[0])} 숙소 ${sn(st0.id)}`, airportLeg(ta.arr, st0, R[0]), arrSteps(ta.arr, R[0], st0))); } catch (e) {}
       R.forEach((r, k) => { if (k) { const t = interRegion(R[k - 1], r); if (t) rows.push(row2('이동', rn(R[k - 1]), rn(r), Object.assign({}, t, { min: t.ride || t.min }), isOv(r) || isOv(R[k - 1]) ? null : between(R[k - 1], r, STAY_BY[P.stays[r]]))); } });
       try { rows.push(row2(ta.home ? '귀가' : '출국', `${rn(R[R.length - 1])} 숙소 ${sn(stN.id)}`, an(ta.dep), airportLeg(ta.dep, stN, R[R.length - 1]), depSteps(ta.dep, R[R.length - 1], stN))); } catch (e) {}
-      return rows.length ? `<div class="sec"><h3>교통편</h3><small>시간은 약, 요금은 예매 사이트 확인</small></div><div class="k-trs">${rows.join('')}</div>` : ''; })()}
-    <div class="sec"><h3>${T.byDay}</h3></div>
-    <div class="days">${ds.map((d, k) => `<button class="dchip ${k === i ? 'on' : ''}" style="--c:${LINE[k % LINE.length]}" data-act="day" data-v="${k}"><span class="n">${k + 1}</span><span class="d"><b>${F.date(d.date)}</b><small>${esc(rn(d.r))}</small></span></button>`).join('')}</div>
-    <div class="dhead"><div><h2>${T.day(i + 1)} · ${esc(rn(day.r))}</h2><small>${F.date(day.date, true)} · ${T.daySumOv(sc.places, F.dur(sc.moveMin))}</small></div></div>
-    <div class="routebox inline" id="rbox"></div>
-    <div class="tl">${tl}</div>
-    <div class="dayacts"><button class="btn sm ghost" data-act="optDay" data-v="${i}">${ICONS.magic}${T.optimize}</button><button class="btn sm ghost" data-act="addStop" data-v="${i}">${ICONS.plus}${T.addStop}</button></div>
-    ${uns.length ? `<div class="sec"><h3>${T.unsched}</h3><small>${T.unschedSub}</small></div><div class="list">${uns.map(u => { const p = PBY[u.id]; const can = ds.some(d => d.r === p.r);
-      return `<div class="prow">${cicon(p.c)}<span class="tx"><span class="nm">${esc(pn(u.id))}</span><span class="ds">${esc(rn(p.r))} · ${T.why[u.why] || ''}</span></span>${can ? `<button class="btn sm soft" data-act="placeUns" data-v="${u.id}">${T.putIn}</button>` : ''}</div>`; }).join('')}</div>` : ''}
+      return rows.length ? `<details class="k-trd"><summary><span class="tx"><b>교통편</b><small>시간은 약, 요금은 예매 사이트 확인</small></span><span class="n">${rows.length}</span></summary><div class="k-trs">${rows.join('')}</div></details>` : ''; })()}
     <div class="sec"><h3>숙소</h3><small>누르면 자세히</small></div><div class="k-stays">${stays}</div>
-    <p class="k-tot">전체 ${T.spots(totals.places)} · 이동 ${F.dur(totals.move)}</p>
     ${costLine(P, totals)}
     ${Share.button()}
     <div class="stickycta"><button class="btn block" data-act="toPrep">${ICONS.ticket}${T.toPrep}</button></div>`;
@@ -178,7 +179,8 @@ function prepCard(max) {
 function panelPrep() {
   const it = prepItems(), P = S.plan, R = P ? [...new Set(P.days.map(d => d.r))] : savedRegions();
   const keys = tripAir().ov ? ['환율', '여권', '입국', '면세'] : ['KTX', '호텔', '주유', '통행료'];
-  const sc = x => { const k = keys.findIndex(w => x.name.includes(w)); return k < 0 ? 99 : k; };
+  const mineN = R.map(r => REGIONS[r] && REGIONS[r].t[0]).filter(Boolean), otherN = Object.keys(REGIONS).filter(r => !R.includes(r)).map(r => REGIONS[r].t[0]).filter(w => w && w.length > 1);
+  const sc = x => { const k = keys.findIndex(w => x.name.includes(w)); return (k < 0 ? 99 : k) + (mineN.some(w => x.name.includes(w)) ? -10 : 0) + (otherN.some(w => x.name.includes(w)) ? 200 : 0); };
   const tools = it.tools.slice().sort((a, b) => sc(a) - sc(b)), top = tools.slice(0, 3), restT = tools.slice(3);
   const tile = x => ext(x.url, `<b lang="ko">${esc(x.name)}</b>`, 'k-ptile');
   const line = (u, t) => `<a class="k-pl" href="${esc(u)}" target="_blank" rel="noopener" lang="ko">${esc(t)}</a>`;

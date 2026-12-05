@@ -108,7 +108,7 @@ const UI_DICT = {
   '도착': ['Arrive', '到达', '到着'], '출국': ['Depart', '出发', '出発'], '귀가': ['Return', '返程', '帰宅'], '숙소': ['Stay', '住宿', '宿泊'],
   '누르면 자세히': ['Tap for details', '点击查看', 'タップで詳細'], '숙소 위치 바꾸기': ['Change stay area', '更换住宿区域', '宿泊エリアを変更'],
   '꼭 확인할 것': ['Must check', '必看', '必ず確認'], '내 여행지': ['My places', '我的目的地', '私の旅行先'], '코레일 예매 ›': ['Korail booking ›', 'Korail 订票 ›', 'KORAIL予約 ›'],
-  '어라운드툴': ['AroundTool', 'AroundTool', 'AroundTool'], '지도 앱으로 길찾기': ['Directions', '导航', '道案内']
+  '어라운드툴': ['AroundTool', 'AroundTool', 'AroundTool'], '지도 앱으로 길찾기': ['Directions', '导航', '道案内'], '장소': ['Places', '地点', 'スポット'], '이동': ['Travel', '移动', '移動'], '지역': ['Regions', '地区', '地域']
 };
 const UI_RE = [
   [/^글 (\d+)개 더 보기$/, ['$1 more articles', '还有 $1 篇文章', '記事をあと$1件']],

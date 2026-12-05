@@ -99,13 +99,27 @@ function setSheet(state, quiet) {
   if (!quiet && S.ui.tab === 'map' && Map2D.mode === 'region' && S.ui.sel) { const p = PBY[S.ui.sel]; setTimeout(() => Map2D.focusOn(p.lat, p.lng), 340); }
 }
 function setupSheet() {
-  const g = $('#grab'); let y0 = 0, h0 = 0, drag = false;
-  g.addEventListener('pointerdown', e => { if (isDesk()) return; drag = true; y0 = e.clientY; h0 = panel.getBoundingClientRect().height; panel.classList.add('drag'); g.setPointerCapture(e.pointerId); });
-  g.addEventListener('pointermove', e => { if (!drag) return; const h = clamp(h0 + (y0 - e.clientY), 120, sheetPx('full')); app.style.setProperty('--sheet-h', h + 'px'); });
-  const end = e => { if (!drag) return; drag = false; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height, moved = Math.abs(e.clientY - y0);
-    if (moved < 5) { setSheet(S.ui.sheet === 'peek' ? 'half' : S.ui.sheet === 'half' ? 'full' : 'half'); return; }
-    const c = [['peek', sheetPx('peek')], ['half', sheetPx('half')], ['full', sheetPx('full')]].sort((a, b) => Math.abs(a[1] - h) - Math.abs(b[1] - h))[0][0]; setSheet(c); };
-  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+  /* D5 (2026-12-05): 손잡이 드래그 + 빠르게 튕기면 다음 높이로, 목록이 맨 위일 때 아래로 끌면 시트도 내려감 */
+  const g = $('#grab'), ORDER = ['peek', 'half', 'full']; let y0 = 0, h0 = 0, drag = false, src = null, hist = [];
+  const start = (y, from) => { drag = true; src = from; y0 = y; h0 = panel.getBoundingClientRect().height; hist = [[performance.now(), y]]; panel.classList.add('drag'); };
+  const move = y => { const h = clamp(h0 + (y0 - y), 110, sheetPx('full')); app.style.setProperty('--sheet-h', h + 'px'); hist.push([performance.now(), y]); if (hist.length > 6) hist.shift(); };
+  const finish = y => { if (!drag) return; drag = false; panel.classList.remove('drag'); const moved = Math.abs(y - y0);
+    if (moved < 5 && src === 'grab') { setSheet(S.ui.sheet === 'peek' ? 'half' : S.ui.sheet === 'half' ? 'full' : 'half'); return; }
+    const a = hist[0], z = hist[hist.length - 1], v = (z[1] - a[1]) / Math.max(16, z[0] - a[0]); /* px/ms, +면 아래로 */
+    const cur = ORDER.indexOf(S.ui.sheet) < 0 ? 1 : ORDER.indexOf(S.ui.sheet);
+    if (Math.abs(v) > .45) { setSheet(ORDER[clamp(cur + (v < 0 ? 1 : -1), 0, 2)]); return; }
+    const h = panel.getBoundingClientRect().height;
+    setSheet(ORDER.map(k => [k, sheetPx(k)]).sort((p, q) => Math.abs(p[1] - h) - Math.abs(q[1] - h))[0][0]); };
+  g.addEventListener('pointerdown', e => { if (isDesk()) return; start(e.clientY, 'grab'); g.setPointerCapture(e.pointerId); });
+  g.addEventListener('pointermove', e => { if (drag && src === 'grab') move(e.clientY); });
+  g.addEventListener('pointerup', e => finish(e.clientY)); g.addEventListener('pointercancel', e => finish(e.clientY));
+  /* 목록 맨 위에서 아래로 끌기(터치) */
+  let ty = null;
+  pin.addEventListener('touchstart', e => { ty = (!isDesk() && S.ui.tab === 'map' && pin.scrollTop <= 0 && S.ui.sheet !== 'peek') ? e.touches[0].clientY : null; }, { passive: true });
+  pin.addEventListener('touchmove', e => { if (ty == null) return; const y = e.touches[0].clientY;
+    if (!drag) { if (y - ty > 12 && pin.scrollTop <= 0) start(ty, 'pin'); else if (ty - y > 6) { ty = null; return; } }
+    if (drag && src === 'pin') { move(y); if (e.cancelable) e.preventDefault(); } }, { passive: false });
+  pin.addEventListener('touchend', e => { if (drag && src === 'pin') finish(e.changedTouches[0].clientY); ty = null; });
   setSheet(S.ui.sheet || 'half', true);
 }
 
