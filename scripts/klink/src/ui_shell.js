@@ -204,10 +204,17 @@ function panelMap0() {
     const card = r => { const L = PLACES.filter(p => p.r === r), f = L.filter(p => isSaved(p.id)).length;
       return `<button class="k-rt" data-act="region" data-v="${r}"><b>${esc(rn(r))}</b>${f ? `<span class="hrt">♥ ${f}</span>` : ''}</button>`; };
     const seg = `<div class="segc scope" role="tablist"><button role="tab" class="${ov ? '' : 'on'}" data-act="scope" data-v="kr">${T.scopeKr}</button><button role="tab" class="${ov ? 'on' : ''}" data-act="scope" data-v="ov">${T.scopeOv}</button></div>`;
-    if (!ov) return `<h1 class="h1">${T.where}</h1>${seg}
-      <div class="k-rts" style="margin-top:14px">${KR_IDS.map(card).join('')}</div>`;
-    return `<h1 class="h1">${T.where}</h1>${seg}
-      ${OVD.order.map(cc => { const rs = OV_IDS.filter(r => REGIONS[r].cc === cc); return rs.length ? `<details class="k-cc"><summary><b>${esc(countryName(cc))}</b><span>${rs.length}</span></summary><div class="k-rts">${rs.map(card).join('')}</div></details>` : ''; }).join('')}`;
+    /* 디자인 D1 (2026-12-05): 인기 지역은 사진 카드, 나머지는 윤곽 칩 */
+    const TOPR = (ov ? ['tokyo', 'osaka', 'fukuoka', 'danang', 'bangkok', 'taipei', 'kyoto', 'cebu', 'hanoi', 'okinawa', 'sapporo', 'chiangmai'] : ['seoul', 'busan', 'jeju', 'gyeongju', 'gangneung', 'jeonju', 'yeosu', 'sokcho', 'tongyeong']).filter(r => REGIONS[r] && regionCover(r)).slice(0, 6);
+    const ptxt = { ko: '곳', en: ' places', zh: '个地点', ja: 'か所' }[S.lang] || ' places';
+    const pcard = r => { const ph = regionCover(r), n = PLACES.filter(p => p.r === r).length, f = PLACES.filter(p => p.r === r && isSaved(p.id)).length;
+      return `<button class="k-pc" data-act="region" data-v="${r}">${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy" decoding="async">` : ''}<span class="k-pc-t"><b>${esc(rn(r))}</b><small>${n}${ptxt}${f ? ` · ♥${f}` : ''}</small></span></button>`; };
+    const chip = r => { const f = PLACES.filter(p => p.r === r && isSaved(p.id)).length; return `<button class="k-rc" data-act="region" data-v="${r}">${ov ? '' : `<span class="k-rc-s">${Map2D.thumb(r)}</span>`}<b>${esc(rn(r))}</b>${f ? `<span class="hrt">♥${f}</span>` : ''}</button>`; };
+    const topHtml = `<div class="k-pcs">${TOPR.map(pcard).join('')}</div>`;
+    if (!ov) return `<h1 class="h1">${T.where}</h1>${seg}${topHtml}
+      <div class="k-rcs">${KR_IDS.filter(r => !TOPR.includes(r)).map(chip).join('')}</div>`;
+    return `<h1 class="h1">${T.where}</h1>${seg}${topHtml}
+      ${OVD.order.map(cc => { const rs = OV_IDS.filter(r => REGIONS[r].cc === cc); return rs.length ? `<details class="k-cc"><summary><b>${esc(countryName(cc))}</b><span>${rs.length}</span></summary><div class="k-rcs">${rs.map(chip).join('')}</div></details>` : ''; }).join('')}`;
   }
   const r = S.ui.r, inD = lvl === 'district', ds = GEO.regions[r].districts;
   const list = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d) && (S.ui.filter === 'all' || p.c === S.ui.filter));
@@ -227,7 +234,7 @@ const photoCredit = ph => `${T.photoBy || '사진'} ${ph.link ? `<a href="${esc(
 function regionCover(r) {
   const pl = PLACES.filter(p => p.r === r);
   const q = pl.find(p => !p.far && (spotOf(p.id).s || {}).photo) || pl.find(p => (spotOf(p.id).s || {}).photo);
-  return q ? spotOf(q.id).s.photo : null;
+  return q ? spotOf(q.id).s.photo : ((GEO.covers || {})[r] || null);
 }
 function regionHero(r) {
   const ph = regionCover(r), ar = aroundRegion(r) || {}, n = PLACES.filter(p => p.r === r).length;

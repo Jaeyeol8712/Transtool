@@ -27,6 +27,21 @@ for _r, _reg in _g.get('regions', {}).items():
     for d in _reg.get('districts', []): d.pop('g', None)
 _g['thumbs'] = _thumbs
 geov = _gh.hexdigest()[:8]
+# 2026-12-05 디자인: 명소 사진이 없는 지역의 커버 사진 — scripts/photos.json 에서 지역 이름이 들어간 무료 사진(로컬 파일 있는 것)
+_covers = {}
+_pj = os.path.join(root, '..', 'photos.json')
+if os.path.exists(_pj):
+    _ph = json.load(open(_pj, encoding='utf-8'))
+    _site = os.path.dirname(os.path.dirname(os.path.abspath(out)))
+    for _r in _g.get('regions', {}).keys():
+        for _k in sorted(_ph, key=lambda k: (not k.startswith(_r + '-'), not k.startswith('c-' + _r + '-'), k)):
+            if not (_k.startswith(_r + '-') or _k.startswith('c-' + _r + '-') or _k.startswith('d-' + _r + '-')): continue
+            _f = f'assets/photos/{_k}.jpg'
+            if not os.path.exists(os.path.join(_site, _f)) or _k.endswith('airport'): continue
+            _v = _ph[_k]
+            _covers[_r] = {'src': '/' + _f, 'alt': _v.get('alt') or _v.get('caption') or '', 'by': _v.get('creator') or '', 'lic': ((lambda L: L if L.startswith(('CC', 'PD')) else 'CC ' + L)(str(_v.get('license', '')).upper()) + ' ' + str(_v.get('license_version') or '')).strip(), 'link': _v.get('foreign_landing_url')}
+            break
+_g['covers'] = _covers
 geo = json.dumps(_g, ensure_ascii=False, separators=(',', ':'))
 ovp = os.path.join(root, 'build', 'overseas.json')
 ov = open(ovp, encoding='utf-8').read() if os.path.exists(ovp) else 'null'

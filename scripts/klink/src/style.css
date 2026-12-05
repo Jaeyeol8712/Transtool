@@ -792,3 +792,18 @@ a.p2-it{text-decoration:none;color:inherit}
 @media (min-width:900px){.p2-hero{aspect-ratio:16/10}}
 .p2-hero .p2-hsave{background:rgba(255,255,255,.95);color:#d32f2f;border:0;padding:0}.p2-hero .p2-hsave svg{width:22px;height:22px;stroke-width:2.2}
 .p2-hero .p2-hsave svg{color:#d32f2f;stroke:#d32f2f}.p2-hero .p2-hsave.on svg{fill:#d32f2f}
+
+/* 디자인 D1 첫 화면 (2026-12-05) */
+.k-pcs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.k-pc{position:relative;aspect-ratio:4/3;border-radius:var(--r-md);overflow:hidden;background:var(--soft);text-align:left;padding:0;border:0}
+.k-pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.k-pc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.62))}
+.k-pc-t{position:absolute;left:12px;bottom:10px;z-index:1;color:#fff;display:flex;flex-direction:column}
+.k-pc-t b{font-size:17px;font-weight:800;letter-spacing:-.01em}.k-pc-t small{font-size:12px;opacity:.92}
+.k-pc:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.k-rcs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.k-rc{display:flex;align-items:center;gap:6px;min-height:46px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;font-size:14px;color:var(--ink)}
+.k-rc b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-rc-s{width:26px;height:26px;flex:none;color:var(--cobalt);opacity:.55}.k-rc-s svg{width:26px;height:26px}
+.k-rc .hrt{margin-left:auto;font-size:11.5px}
+@media (min-width:900px){.k-pcs{grid-template-columns:1fr 1fr}.k-rcs{grid-template-columns:1fr 1fr}}
