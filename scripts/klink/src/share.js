@@ -19,13 +19,15 @@ const Share = {
   },
   button() { return S.plan ? `<div style="margin-top:14px"><button class="btn block soft" data-act="shareTrip">${ICONS.copy}${esc(shT().btn)}</button><button class="btn block ghost" style="margin-top:8px" data-act="planImage">${ICONS.cal || ''}${esc(shT().img)}</button><small style="display:block;margin-top:6px;color:#6b7280">${esc(shT().note)}</small></div>` : ''; },
   async create(btn) {
-    const t = shT(); if (btn) { btn.disabled = true; btn.dataset.l = btn.innerHTML; btn.textContent = t.busy; }
+    const t = shT(), sig = JSON.stringify(Share.snapshot());
+    if (Share._last && Share._last.sig === sig) { Share.show(Share._last.u); return; }   // 바뀐 게 없으면 같은 링크 다시 (M4, 2026-12-05)
+    if (btn) { btn.disabled = true; btn.dataset.l = btn.innerHTML; btn.textContent = t.busy; }
     try {
       const r = await fetch(SHARE_API + '/trips', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Share.snapshot()) });
       if (r.status === 429) { toast(t.many); return; }
       const j = await r.json(); if (!r.ok || !j.id) throw new Error(j.error || r.status);
       track('klink_share_create', { places: S.saved.length });
-      Share.show(Share.url(j.id));
+      Share._last = { sig, u: Share.url(j.id) }; Share.show(Share._last.u);
     } catch (e) { console.error(e); toast(t.fail); }
     finally { if (btn) { btn.disabled = false; if (btn.dataset.l) btn.innerHTML = btn.dataset.l; } }
   },
@@ -33,10 +35,11 @@ const Share = {
     const t = shT();
     openModal(`<h3>${esc(t.title)}</h3><p style="margin:8px 0 12px;color:#4b5563">${esc(t.sub)}</p>
       <input class="txtin" id="sh-url" readonly value="${esc(u)}" style="width:100%;font-size:15px" onclick="this.select()">
-      <div class="row" style="gap:8px;margin-top:12px"><button class="btn grow ink" id="sh-copy">${esc(t.copy)}</button>${navigator.share ? `<button class="btn grow soft" id="sh-share">${esc(t.share)}</button>` : ''}</div>
+      ${navigator.share && !isDesk() ? `<div class="row" style="gap:8px;margin-top:12px"><button class="btn grow" id="sh-share">${ICONS.chat || ''}${esc(t.share)}</button><button class="btn grow soft" id="sh-copy">${esc(t.copy)}</button></div>` : `<div class="row" style="gap:8px;margin-top:12px"><button class="btn grow ink" id="sh-copy">${esc(t.copy)}</button>${navigator.share ? `<button class="btn grow soft" id="sh-share">${esc(t.share)}</button>` : ''}</div>`}
       <button class="btn block ghost" style="margin-top:8px" data-close>${esc(T.close)}</button>`, m => {
       $('#sh-copy', m).onclick = async () => { try { await navigator.clipboard.writeText(u); toast(t.copied); } catch (e) { const i = $('#sh-url', m); i.select(); } track('klink_share_copy'); };
       const s = $('#sh-share', m); if (s) s.onclick = async () => { try { await navigator.share({ title: 'K링크 여행 일정', url: u }); track('klink_share_native'); } catch (e) {} };
+      if (s && !isDesk()) setTimeout(() => { navigator.share({ title: 'K링크 여행 일정', url: u }).then(() => track('klink_share_native', { auto: 1 })).catch(() => {}); }, 60);   // 휴대폰: 공유창 바로 열기(안 되면 버튼으로)
     });
   },
   async boot() {
