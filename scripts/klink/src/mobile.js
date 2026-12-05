@@ -107,3 +107,88 @@ function nearMe() {
       b.onclick = e => { e.stopPropagation(); nearMe(); }; c.insertBefore(b, c.firstChild); } } catch (e) {}
     return r; };
 }
+
+/* ---------- M5 저장 목록: 왼쪽으로 밀면 저장 해제(되돌리기 가능), 오른쪽으로 밀면 일정에 넣기 ---------- */
+const SW_T = { ko: { del: '저장 해제', add: '일정에 넣기', undo: '되돌리기', removed: '저장에서 뺐어요', added: n => `${n}일차에 넣었어요`, hint: '밀어서 정리: ← 저장 해제 · → 일정에 넣기', inPlan: '이미 일정에 있어요' },
+  en: { del: 'Remove', add: 'Add to plan', undo: 'Undo', removed: 'Removed from saved', added: n => `Added to day ${n}`, hint: 'Swipe: ← remove · → add to plan', inPlan: 'Already in the plan' },
+  zh: { del: '取消收藏', add: '加入行程', undo: '撤销', removed: '已取消收藏', added: n => `已加入第 ${n} 天`, hint: '滑动整理：← 取消收藏 · → 加入行程', inPlan: '已在行程中' },
+  ja: { del: '保存解除', add: '日程に追加', undo: '元に戻す', removed: '保存から外しました', added: n => `${n}日目に追加しました`, hint: 'スワイプで整理：← 保存解除 · → 日程に追加', inPlan: 'すでに日程にあります' } };
+const SWT = () => SW_T[S.lang] || SW_T.en;
+function undoBar(msg, fn) { $$('.k-undo').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'k-undo'; d.setAttribute('role', 'status');
+  d.innerHTML = `<span>${esc(msg)}</span>${fn ? `<button>${esc(SWT().undo)}</button>` : ''}`; document.body.appendChild(d);
+  if (fn) d.querySelector('button').onclick = () => { d.remove(); fn(); }; setTimeout(() => d.remove(), 4500); }
+{
+  let s = null;
+  document.addEventListener('touchstart', e => { s = null; if (S.ui.tab !== 'saved' || !isPhone()) return; const row = e.target.closest && e.target.closest('#pin .list .prow'); if (!row || e.target.closest('.heart')) return;
+    const b = row.querySelector('[data-act="place"]'); if (!b) return; s = { row, id: b.dataset.v, x: e.touches[0].clientX, y: e.touches[0].clientY, on: false, w: row.offsetWidth }; }, { passive: true });
+  document.addEventListener('touchmove', e => { if (!s) return; const dx = e.touches[0].clientX - s.x, dy = e.touches[0].clientY - s.y;
+    if (!s.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { s = null; return; } if (Math.abs(dx) < 12) return; s.on = true; s.row.classList.add('k-sw'); }
+    if (e.cancelable) e.preventDefault(); s.dx = dx; s.row.style.transform = `translateX(${dx}px)`; s.row.dataset.dir = dx < 0 ? 'l' : 'r';
+    s.row.classList.toggle('k-sw-go', Math.abs(dx) > s.w * .35); }, { passive: false });
+  document.addEventListener('touchend', () => { if (!s || !s.on) { s = null; return; } const { row, id, dx, w } = s; s = null; row.style.transition = 'transform .2s'; 
+    const go_ = Math.abs(dx || 0) > w * .35;
+    if (!go_) { row.style.transform = ''; setTimeout(() => { row.classList.remove('k-sw', 'k-sw-go'); row.style.transition = ''; }, 200); return; }
+    const sup = ev => { ev.stopPropagation(); ev.preventDefault(); }; row.addEventListener('click', sup, { capture: true, once: true }); setTimeout(() => row.removeEventListener('click', sup, true), 400);
+    const t = SWT();
+    if (dx < 0) { row.style.transform = `translateX(${-w}px)`; setTimeout(() => { const prevSaved = S.saved.slice(), prevOrder = S.order.slice(); toggleSave(id); afterSaveChange(id); try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+        undoBar(t.removed, () => { S.saved = prevSaved; S.order = prevOrder; persist(); renderAll(true); }); }, 180); }
+    else { row.style.transform = ''; setTimeout(() => { row.classList.remove('k-sw', 'k-sw-go'); row.style.transition = ''; }, 200);
+      if (!S.plan) { ACT.genPlan && ACT.genPlan(); return; }
+      if (S.plan.days.some(d => d.stops.some(x => x.id === id))) { undoBar(t.inPlan); return; }
+      const p = PBY[id], k = S.plan.days.findIndex(d => d.r === p.r); if (k < 0) { ACT.genPlan && ACT.genPlan(); return; }
+      Plan.add(id, k); undoBar(t.added(k + 1)); renderPanel(); } });
+  const _ps = panelSaved;
+  panelSaved = function () { const h = _ps.apply(this, arguments); if (!S.saved.length || !isPhone()) return h;
+    return h.replace(/(<div class="sec"><h3>[^<]*<\/h3>)/, `<p class="k-swhint">${esc(SWT().hint)}</p>$1`); };
+}
+
+/* ---------- M6 검색: 비어 있을 때 최근 본 장소와 인기 지역 ---------- */
+const SR_T = { ko: { rec: '최근 본 장소', pop: '인기 지역', clr: '지우기' }, en: { rec: 'Recently viewed', pop: 'Popular areas', clr: 'Clear' }, zh: { rec: '最近浏览', pop: '热门地区', clr: '清除' }, ja: { rec: '最近見た場所', pop: '人気エリア', clr: '消去' } };
+{
+  const _ss = showSearch;
+  showSearch = function (v) { const r = _ss.apply(this, arguments); const box = $('#sres'), q = $('#q');
+    if (box && !String(v || '').trim() && q && document.activeElement === q) {
+      const t = SR_T[S.lang] || SR_T.en, rec = (S.recent || []).filter(id => PBY[id]).slice(0, 5);
+      const pops = (S.ui.scope === 'ov' ? ['tokyo', 'osaka', 'fukuoka', 'danang', 'bangkok', 'taipei'] : ['seoul', 'busan', 'jeju', 'gyeongju', 'gangneung', 'yeosu']).filter(x => REGIONS[x]);
+      box.hidden = false;
+      box.innerHTML = `${rec.length ? `<div class="k-srh"><b>${esc(t.rec)}</b><button data-rclr>${esc(t.clr)}</button></div>${rec.map(id => `<button class="prow" data-hit="${id}">${cicon(PBY[id].c, 'sm')}<span class="tx"><span class="nm">${esc(pn(id))}</span><span class="ds">${esc(rn(PBY[id].r))}</span></span></button>`).join('')}` : ''}
+        <div class="k-srh"><b>${esc(t.pop)}</b></div><div class="k-srchips">${pops.map(x => `<button class="chip" data-reg="${x}">${esc(rn(x))}</button>`).join('')}</div>`;
+      $$('[data-hit]', box).forEach(b => b.onmousedown = b.onclick = e => { e.preventDefault(); box.hidden = true; q.blur(); selectPlace(b.dataset.hit); });
+      $$('[data-reg]', box).forEach(b => b.onmousedown = b.onclick = e => { e.preventDefault(); box.hidden = true; q.blur(); openRegion(b.dataset.reg); });
+      const c = box.querySelector('[data-rclr]'); if (c) c.onmousedown = c.onclick = e => { e.preventDefault(); S.recent = []; persist(); showSearch(''); };
+    }
+    return r; };
+  const _sp = selectPlace;
+  selectPlace = function (id) { try { if (PBY[id]) { S.recent = [id].concat((S.recent || []).filter(x => x !== id)).slice(0, 8); } } catch (e) {} return _sp.apply(this, arguments); };
+  document.addEventListener('pointerdown', e => { const box = $('#sres'); if (box && !box.hidden && !e.target.closest('.ov-top') && !($('#q') || {}).value) box.hidden = true; });
+}
+
+/* ---------- M9 일정 타임라인: 시간대 색 + 휴대폰 글자 조금 크게 ---------- */
+{
+  const _ap = afterPlanRender;
+  afterPlanRender = function () { const r = _ap.apply(this, arguments);
+    try { const M = { [T.slotAm]: 's-am', [T.lunch]: 's-lunch', [T.slotPm]: 's-pm', [T.dinner]: 's-din', [T.slotEve]: 's-eve' };
+      $$('.tl .ent .tm', pin).forEach(x => { const c = M[x.textContent.trim()]; if (c) x.classList.add('k-slot', c); }); } catch (e) {}
+    return r; };
+}
+
+/* ---------- M11 글자 크게 보기(준비 탭 맨 아래 켜기/끄기) + 작은 버튼 누르는 영역 넓히기 ---------- */
+const BIG_T = { ko: ['글자 크게 보기', '일정·장소 안내 글자를 조금 키워요'], en: ['Larger text', 'Makes plan and place text a bit bigger'], zh: ['放大字体', '稍微放大行程和地点文字'], ja: ['文字を大きく', '日程・スポット案内の文字を少し大きくします'] };
+const applyBig = () => { try { document.documentElement.classList.toggle('k-big', !!S.big); } catch (e) {} };
+applyBig();
+ACT.bigText = () => { S.big = !S.big; persist(); applyBig(); renderPanel(); track('klink_bigtext', { on: S.big ? 1 : 0 }); };
+{
+  const _pp = panelPrep;
+  panelPrep = function () { const h = _pp.apply(this, arguments), t = BIG_T[S.lang] || BIG_T.en;
+    return h + `<button class="k-bigrow" data-act="bigText" role="switch" aria-checked="${!!S.big}"><span class="tx"><b>${esc(t[0])}</b><small>${esc(t[1])}</small></span><span class="k-sw2 ${S.big ? 'on' : ''}"><i></i></span></button>`; };
+}
+
+/* ---------- M12 첫 안내: 국내 여행은 날짜 창을 건너뛰고 바로 지도로 (날짜는 위 달력 버튼에서) ---------- */
+const INTRO_T = { ko: d => `${d} 일정으로 시작했어요. 날짜는 위 달력 버튼에서 바꿀 수 있어요`, en: d => `Started with ${d}. Change dates with the calendar button above`, zh: d => `已按 ${d} 开始，可用上方日历按钮更改日期`, ja: d => `${d}の日程で始めました。日付は上のカレンダーボタンで変更できます` };
+let K_INTRO = false;
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.intro [data-k="kr"]')) K_INTRO = true; }, true);
+{
+  const _ot = openTrip;
+  openTrip = function () { if (K_INTRO) { K_INTRO = false; const f = INTRO_T[S.lang] || INTRO_T.en; setTimeout(() => toast(f(`${F.date(S.trip.start)} – ${F.date(S.trip.end)}`)), 300); return; }
+    return _ot.apply(this, arguments); };
+}

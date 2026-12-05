@@ -957,3 +957,32 @@ a.p2-it{text-decoration:none;color:inherit}
 .k-nrow b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.k-nrow small{font-size:12px;color:var(--mute)}
 .k-nrow .km{font-size:13px;font-weight:700;color:var(--cobalt);white-space:nowrap}
 .iconbtn.sm{width:34px;height:34px;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--cobalt)}.iconbtn.sm svg{width:17px;height:17px}
+/* M5 밀어서 정리 */
+.k-swhint{font-size:12px;color:var(--faint);margin:14px 0 -6px}
+.prow.k-sw{position:relative;background:var(--white);z-index:1}
+.list{position:relative}
+.prow.k-sw[data-dir="l"]{box-shadow:12px 0 0 0 var(--heart),40px 0 0 0 var(--heart)}
+.prow.k-sw[data-dir="r"]{box-shadow:-12px 0 0 0 var(--green),-40px 0 0 0 var(--green)}
+.prow.k-sw.k-sw-go{opacity:.85}
+.k-undo{white-space:nowrap;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--safe-b) + 24px);z-index:210;display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;padding:10px 10px 10px 18px;border-radius:999px;font-size:14px;box-shadow:var(--sh3);max-width:calc(100vw - 32px)}
+.k-undo button{color:#9DB0FF;font-weight:700;padding:6px 10px}
+@media (prefers-color-scheme:dark){.k-undo{background:#2A3350}}
+/* M6 검색 기록 */
+.k-srh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 4px;font-size:12.5px;color:var(--mute)}.k-srh button{font-size:12.5px;color:var(--faint)}
+.k-srchips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 12px 12px}.k-srchips .chip{height:32px}
+/* M9 시간대 색 */
+.ent .tm.k-slot{font-family:var(--sans);font-size:13px}
+.tm.s-am{color:#C27A00}.tm.s-lunch,.tm.s-din{color:#D9620F}.tm.s-pm{color:var(--cobalt)}.tm.s-eve{color:#7A4CC2}
+@media (prefers-color-scheme:dark){.tm.s-am{color:#F0B44C}.tm.s-lunch,.tm.s-din{color:#FF9A57}.tm.s-eve{color:#B497F0}}
+@media (max-width:979px){.ent .nm{font-size:16px}.ent .sub{font-size:13px}.ent .bx{padding:13px 8px 13px 14px}}
+/* M11 글자 크게 + 누르는 영역 */
+html.k-big .panel-in{zoom:1.14}
+html.k-big .modal{zoom:1.1}
+@media (pointer:coarse){.ent .more{width:44px;height:44px}.btn.sm{min-height:44px}.k-chk-x,.k-tdel,.k-pwa-x{min-width:44px;min-height:44px}.heart{width:44px;height:44px}}
+.k-bigrow{display:flex;align-items:center;gap:12px;width:100%;margin-top:18px;padding:14px 16px;border-radius:var(--r-md);background:var(--white);box-shadow:var(--sh1);text-align:left}
+.k-bigrow .tx{flex:1;display:flex;flex-direction:column}.k-bigrow b{font-size:15px}.k-bigrow small{font-size:12px;color:var(--mute)}
+.k-sw2{width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;flex-shrink:0;transition:background .2s}
+.k-sw2 i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.k-sw2.on{background:var(--green)}.k-sw2.on i{transform:translateX(18px)}
+/* M12 첫 안내: 작은 화면에서 그림 줄이기 */
+@media (max-height:720px){.intro-map{display:none}}
