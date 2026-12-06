@@ -1,21 +1,21 @@
 {
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "reports": [
   {
    "type": "daily",
-   "file": "reports/daily-2026-12-04.html",
-   "title": "일간 보고서 · 2026-12-04(금)",
+   "file": "reports/daily-2026-12-05.html",
+   "title": "일간 보고서 · 2026-12-05(토)",
    "kpi": {
+    "views": 10,
+    "viewers": 8,
+    "clicks": 4,
+    "clickers": 2
+   },
+   "prev": {
     "views": 5,
     "viewers": 5,
     "clicks": 1,
     "clickers": 1
-   },
-   "prev": {
-    "views": 13,
-    "viewers": 8,
-    "clicks": 3,
-    "clickers": 3
    },
    "ai": {
     "sessions": 4,
@@ -34,11 +34,6 @@
     ]
    },
    "site": {
-    "20261128": {
-     "views": 72,
-     "users": 37,
-     "sessions": 39
-    },
     "20261129": {
      "views": 76,
      "users": 55,
@@ -68,18 +63,14 @@
      "views": 92,
      "users": 48,
      "sessions": 57
+    },
+    "20261205": {
+     "views": 100,
+     "users": 36,
+     "sessions": 42
     }
    },
    "days7": [
-    {
-     "key": "20261128",
-     "label": "11.28(토)",
-     "views": 2,
-     "viewers": 1,
-     "clicks": 1,
-     "clickers": 1,
-     "site": 72
-    },
     {
      "key": "20261129",
      "label": "11.29(일)",
@@ -133,6 +124,15 @@
      "clicks": 1,
      "clickers": 1,
      "site": 92
+    },
+    {
+     "key": "20261205",
+     "label": "12.5(토)",
+     "views": 10,
+     "viewers": 8,
+     "clicks": 4,
+     "clickers": 2,
+     "site": 100
     }
    ],
    "weeks8": [
@@ -210,22 +210,27 @@
      "key": "202649",
      "label": "11.30~(진행 중)",
      "done": false,
-     "views": 28,
-     "viewers": 20,
-     "clicks": 5,
-     "clickers": 5,
-     "site": 425
+     "views": 38,
+     "viewers": 27,
+     "clicks": 9,
+     "clickers": 7,
+     "site": 525
     }
    ],
    "clickSrc7": [
     {
      "channel": "Organic Search",
      "keyword": "(검색어 미전달)",
-     "clicks": 5
+     "clicks": 7
     },
     {
      "channel": "AI Assistant",
      "keyword": "(검색어 미전달)",
+     "clicks": 1
+    },
+    {
+     "channel": "Direct",
+     "keyword": "(직접·내부)",
      "clicks": 1
     },
     {
@@ -236,36 +241,36 @@
    ],
    "topPosts": [
     {
+     "post": "경동나비엔 온수매트 추천 가격 고르는 법",
+     "views": 5,
+     "clicks": 3
+    },
+    {
      "post": "마장동 투풀 한우 선물 세트 고르는 법",
-     "views": 2,
+     "views": 3,
      "clicks": 2
     },
     {
-     "post": "무선청소기 추천 고르는 법 5가지",
-     "views": 3,
-     "clicks": 1
-    },
-    {
      "post": "대학생 노트북 추천 인강용 사무용 가격",
-     "views": 3,
+     "views": 4,
      "clicks": 1
     }
    ],
    "sources": [
     {
      "name": "m.search.naver.com / referral",
-     "sessions": 21,
-     "users": 20
+     "sessions": 26,
+     "users": 24
+    },
+    {
+     "name": "(direct) / (none)",
+     "sessions": 3,
+     "users": 3
     },
     {
      "name": "naver / organic",
      "sessions": 3,
      "users": 3
-    },
-    {
-     "name": "(direct) / (none)",
-     "sessions": 2,
-     "users": 2
     },
     {
      "name": "daum / organic",
@@ -289,6 +294,18 @@
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "navien-water-mat",
+     "sessions": 4
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "student-office-laptop",
+     "sessions": 3
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "majangdong-hanwoo-gift",
      "sessions": 3
     },
     {
@@ -300,13 +317,7 @@
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "student-office-laptop",
-     "sessions": 2
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
-     "post": "majangdong-hanwoo-gift",
+     "post": "food-waste-disposer",
      "sessions": 2
     },
     {
@@ -319,12 +330,6 @@
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "aa-battery-10pack",
-     "sessions": 1
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
-     "post": "c-type-65w-charger",
      "sessions": 1
     }
    ],

@@ -1,17 +1,17 @@
 {
  "yday": {
+  "date": "2026-12-05",
+  "users": 36,
+  "sessions": 42,
+  "views": 100,
+  "organic": 32
+ },
+ "yday0": {
   "date": "2026-12-04",
   "users": 48,
   "sessions": 57,
   "views": 92,
   "organic": 43
- },
- "yday0": {
-  "date": "2026-12-03",
-  "users": 70,
-  "sessions": 81,
-  "views": 117,
-  "organic": 63
  },
  "weeks": [
   {
@@ -89,10 +89,10 @@
    "start": "2026-11-30",
    "end": "2026-12-06",
    "done": false,
-   "users": 239,
-   "sessions": 286,
-   "views": 425,
-   "organic": 235
+   "users": 270,
+   "sessions": 328,
+   "views": 525,
+   "organic": 267
   }
  ],
  "lastWeek": {
@@ -226,49 +226,44 @@
    "end": "2026-12-06",
    "complete": false,
    "clicks": 1,
-   "impressions": 28,
-   "position": 35.9
+   "impressions": 32,
+   "position": 33
   }
  ],
- "made": "2026-12-05T04:22:02.591Z",
- "range": "2026-11-28 ~ 2026-12-04",
- "prevRange": "2026-11-21 ~ 2026-11-27",
+ "made": "2026-12-06T03:56:53.103Z",
+ "range": "2026-11-29 ~ 2026-12-05",
+ "prevRange": "2026-11-22 ~ 2026-11-28",
  "cur": {
-  "users": 326,
-  "sessions": 386,
-  "views": 573
+  "users": 323,
+  "sessions": 390,
+  "views": 601
  },
  "prev": {
-  "users": 244,
-  "sessions": 279,
-  "views": 389
+  "users": 259,
+  "sessions": 296,
+  "views": 436
  },
  "organic": {
-  "cur": 322,
-  "prev": 227
+  "cur": 319,
+  "prev": 242
  },
  "channels": {
   "cur": {
-   "Organic Search": 322,
-   "Direct": 52,
+   "Organic Search": 319,
+   "Direct": 57,
+   "Referral": 5,
    "AI Assistant": 4,
-   "Referral": 4,
-   "Organic Social": 2,
+   "Organic Social": 3,
    "Unassigned": 1
   },
   "prev": {
-   "Organic Search": 227,
-   "Direct": 44,
+   "Organic Search": 242,
+   "Direct": 46,
    "AI Assistant": 7,
    "Organic Social": 1
   }
  },
  "daily": [
-  {
-   "date": "20261107",
-   "users": 17,
-   "sessions": 21
-  },
   {
    "date": "20261108",
    "users": 14,
@@ -403,32 +398,29 @@
    "date": "20261204",
    "users": 48,
    "sessions": 57
+  },
+  {
+   "date": "20261205",
+   "users": 36,
+   "sessions": 42
   }
  ],
  "landing": [
   {
    "page": "/",
-   "sessions": 24
+   "sessions": 28
   },
   {
    "page": "(not set)",
    "sessions": 21
   },
   {
-   "page": "/gas_bill_calculator.html",
-   "sessions": 20
-  },
-  {
    "page": "/wind_chill_calculator.html",
-   "sessions": 20
+   "sessions": 21
   },
   {
-   "page": "/kerosene_heating_cost_calculator.html",
-   "sessions": 12
-  },
-  {
-   "page": "/travel-seoul-deoksugung.html",
-   "sessions": 11
+   "page": "/gas_bill_calculator.html",
+   "sessions": 14
   },
   {
    "page": "/travel-tokyo.html",
@@ -439,25 +431,33 @@
    "sessions": 11
   },
   {
+   "page": "/travel-seoul-deoksugung.html",
+   "sessions": 9
+  },
+  {
+   "page": "/travel-gangneung.html",
+   "sessions": 8
+  },
+  {
    "page": "/travel-muju.html",
-   "sessions": 10
+   "sessions": 8
   },
   {
    "page": "/travel-okinawa.html",
-   "sessions": 10
+   "sessions": 8
   }
  ],
  "google": {
-  "range": "2026-11-26 ~ 2026-12-02",
+  "range": "2026-11-27 ~ 2026-12-03",
   "cur": {
    "clicks": 1,
-   "impressions": 44,
-   "position": 37.84090909090909
+   "impressions": 43,
+   "position": 34.23255813953488
   },
   "prev": {
    "clicks": 1,
-   "impressions": 34,
-   "position": 43.470588235294116
+   "impressions": 33,
+   "position": 47.45454545454545
   }
  },
  "ai": {
@@ -491,30 +491,30 @@
  },
  "klink": {
   "cur": {
-   "views": 26,
+   "views": 44,
    "users": 12,
-   "fromSite": 25,
+   "fromSite": 43,
    "fromTravel": 7,
    "events": {
-    "klink_save": 21,
-    "klink_course": 3,
-    "klink_plan": 6,
-    "klink_prep": 5,
-    "klink_out": 8,
+    "klink_save": 29,
+    "klink_course": 5,
+    "klink_plan": 10,
+    "klink_prep": 8,
+    "klink_out": 13,
     "klink_from_travel": 5
    }
   },
   "prev": {
-   "views": 19,
+   "views": 21,
    "users": 10,
-   "fromSite": 19,
+   "fromSite": 21,
    "fromTravel": 7,
    "events": {
     "klink_save": 1,
     "klink_course": 0,
     "klink_plan": 1,
     "klink_prep": 0,
-    "klink_out": 4,
+    "klink_out": 6,
     "klink_from_travel": 0
    }
   },
@@ -531,17 +531,6 @@
    "other"
   ],
   "daily": [
-   {
-    "date": "2026-11-28",
-    "google": 0,
-    "naver": 34,
-    "daum": 2,
-    "bing": 0,
-    "ai": 1,
-    "direct": 2,
-    "other": 0,
-    "total": 39
-   },
    {
     "date": "2026-11-29",
     "google": 0,
@@ -607,6 +596,17 @@
     "direct": 11,
     "other": 1,
     "total": 57
+   },
+   {
+    "date": "2026-12-05",
+    "google": 0,
+    "naver": 31,
+    "daum": 2,
+    "bing": 0,
+    "ai": 1,
+    "direct": 7,
+    "other": 1,
+    "total": 42
    }
   ],
   "monthly": [
@@ -657,13 +657,13 @@
    {
     "month": "2026-12",
     "google": 0,
-    "naver": 176,
-    "daum": 16,
+    "naver": 207,
+    "daum": 18,
     "bing": 3,
-    "ai": 3,
-    "direct": 36,
-    "other": 1,
-    "total": 235
+    "ai": 4,
+    "direct": 43,
+    "other": 2,
+    "total": 277
    }
   ],
   "note": "세션 기준. google·naver·daum·bing = 각 검색엔진(자연 검색), ai = ChatGPT·Perplexity 등, direct = 직접 방문, other = SNS·다른 사이트·광고"
