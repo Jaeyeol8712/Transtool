@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>벳푸 지옥온천 요금 계산기 | 어라운드툴</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.aroundtool.com/beppu_jigoku_fee_calculator.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css?v=2e6d58d0">
+<style>html body{background:#fff!important}.at-tool{margin:0;max-width:none;border:1px solid var(--at-line-2);border-radius:16px}
+.at-embed-credit{margin:.6rem 0 0;font-size:.8125rem;color:var(--at-sub);text-align:right}
+.at-embed-credit a{color:var(--at-ink);font-weight:700;text-decoration:none}.at-embed-credit a:hover{text-decoration:underline}</style>
+
+
+</head>
+<body style="padding:8px">
+<section class="at-tool" aria-label="벳푸 지옥온천 요금 계산기">
+<p style="margin:0 0 1rem;font-weight:800;font-size:1.0625rem">벳푸 지옥온천 요금 계산기</p>
+<label for="bp1">환율 (100엔당 원, 가정값)</label>
+<input id="bp1" type="number" inputmode="decimal" value="820" placeholder="예: 820"/>
+<label for="bp2">어른 (명, 대학생 이상)</label>
+<input id="bp2" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="bp3">고등학생 (명)</label>
+<input id="bp3" type="number" inputmode="numeric" value="0" placeholder="예: 0"/>
+<label for="bp4">중학생 (명)</label>
+<input id="bp4" type="number" inputmode="numeric" value="0" placeholder="예: 0"/>
+<label for="bp5">초등학생 (명)</label>
+<input id="bp5" type="number" inputmode="numeric" value="1" placeholder="예: 1"/>
+<label for="bp6">볼 지옥 수 (0~7곳)</label>
+<input id="bp6" type="number" inputmode="numeric" value="7" placeholder="예: 7"/>
+<label for="bp7">공통권 인쇄 할인권 (어른 200엔·소인 100엔, 5명까지)</label>
+<select id="bp7"><option value="n" selected>안 쓴다</option><option value="y">쓴다</option></select>
+<label for="bp8">이동 방법</label>
+<select id="bp8"><option value="auto" selected>노선버스 (편도와 1일권 중 싼 쪽)</option><option value="one">노선버스 편도만</option><option value="pass">1일 미니 프리 승차권</option><option value="tour">정기 관광버스 (7곳 입장료 포함)</option><option value="own">버스 안 탐 (렌터카·도보)</option></select>
+<label for="bp9">벳푸역↔칸나와 편도 탑승 횟수 (1인, 어른 330엔)</label>
+<input id="bp9" type="number" inputmode="numeric" value="1" placeholder="예: 1"/>
+<label for="bp10">벳푸역↔피의 연못 지옥 편도 탑승 횟수 (1인, 어른 390엔)</label>
+<input id="bp10" type="number" inputmode="numeric" value="1" placeholder="예: 1"/>
+<label for="bp11">칸나와↔피의 연못 지옥 편도 탑승 횟수 (1인)</label>
+<input id="bp11" type="number" inputmode="numeric" value="1" placeholder="예: 1"/>
+<label for="bp12">칸나와↔피의 연못 지옥 어른 편도 요금 (엔, 가정값)</label>
+<input id="bp12" type="number" inputmode="numeric" value="200" placeholder="예: 200"/>
+<label for="bp13">다케가와라 온천</label>
+<select id="bp13"><option value="n" selected>안 간다</option><option value="bath">일반탕</option><option value="sand">모래찜질</option></select>
+<label for="bp14">지옥찜 기본 찜솥 사용 횟수 (일행 전체, 15분 400엔)</label>
+<input id="bp14" type="number" inputmode="numeric" value="1" placeholder="예: 1"/>
+<label for="bp15">식비·찜 재료 (1인, 엔, 가정값)</label>
+<input id="bp15" type="number" inputmode="numeric" value="1500" placeholder="예: 1500"/>
+<label for="bp16">기타 (일행 전체, 엔)</label>
+<input id="bp16" type="number" inputmode="numeric" value="0" placeholder="예: 0"/>
+<label for="bp17">카드 수수료율 (%, 가정값, 현금이면 0)</label>
+<input id="bp17" type="number" inputmode="decimal" value="1.5" placeholder="예: 1.5"/>
+<button onclick="calc_beppu_jigoku()">벳푸 지옥 순례 요금 계산</button>
+<div class="result" id="result">
+<div class="result-row"><span class="result-label">원화 총액</span><span class="result-value" id="bpT">-</span></div>
+<div class="result-row"><span class="result-label">엔 합계</span><span class="result-value" id="bpS" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">1인당</span><span class="result-value" id="bpP" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">지옥 관람권</span><span class="result-value" id="bpA" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">버스</span><span class="result-value" id="bpB" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">온천 · 지옥찜 · 식비 · 기타</span><span class="result-value" id="bpE" style="font-size:1.1rem;color:var(--text);">-</span></div>
+</div>
+<script>
+function bp_v(i){var x=parseFloat(document.getElementById(i).value);return isNaN(x)||x<0?0:x;}
+function bp_n(i){return Math.floor(bp_v(i));}
+function bp_o(i){return document.getElementById(i).value;}
+function bp_s(i,t){document.getElementById(i).textContent=t;}
+function bp_w(x){return Math.round(x).toLocaleString('ko-KR')+'원';}
+function bp_y(x){return Math.round(x).toLocaleString('ko-KR')+'엔';}
+function bp_half(x){return Math.ceil(x/20)*10;}
+function calc_beppu_jigoku(){
+ var fx=bp_v('bp1')/100,ad=bp_n('bp2'),hs=bp_n('bp3'),ms=bp_n('bp4'),es=bp_n('bp5');
+ var n=ad+hs+ms+es;
+ if(n<1||fx<=0) return alert('환율과 인원을 입력해주세요.');
+ var big=ad+hs,small=ms+es,h=Math.min(bp_n('bp6'),7),mode=bp_o('bp8');
+ var single=big*500*h+small*250*h;
+ var cb=0,cs=0;
+ if(bp_o('bp7')==='y'){cb=Math.min(big,5);cs=Math.min(small,5-cb);}
+ var common=big*2400+small*1200-cb*200-cs*100;
+ var adm=0,admText='0엔';
+ if(mode==='tour'){admText='정기 관광버스 요금에 7곳 입장료 포함';}
+ else if(h>0){
+  if(common<single){adm=common;admText='공통권 '+bp_y(common)+' (개별권이면 '+bp_y(single)+')';}
+  else{adm=single;admText='개별권 '+h+'곳 '+bp_y(single)+' (공통권이면 '+bp_y(common)+')';}
+ }
+ var a=bp_n('bp9'),b=bp_n('bp10'),c=bp_n('bp11'),cf=bp_v('bp12');
+ var oneBig=a*330+b*390+c*cf,oneKid=a*bp_half(330)+b*bp_half(390)+c*bp_half(cf);
+ var groups=[['어른',ad,oneBig,1100],['고등학생',hs,oneBig,900],['중학생',ms,oneBig,900],['초등학생',es,oneKid,550]];
+ var bus=0,parts=[];
+ if(mode==='tour'){
+  bus=(ad+hs)*4500+ms*3500+es*2300;
+  parts.push('정기 관광버스 '+bp_y(bus));
+ }else if(mode==='own'){
+  parts.push('0엔');
+ }else{
+  for(var i=0;i<groups.length;i++){
+   var g=groups[i];
+   if(g[1]<1) continue;
+   var usePass=mode==='pass'||(mode==='auto'&&g[3]<g[2]);
+   var each=usePass?g[3]:g[2];
+   bus+=each*g[1];
+   parts.push(g[0]+' '+(usePass?'1일권 ':'편도 합 ')+bp_y(each)+'×'+g[1]);
+  }
+ }
+ var bath=bp_o('bp13'),on=bath==='bath'?(ad+hs+ms)*300+es*100:(bath==='sand'?n*1500:0);
+ var kama=bp_n('bp14')*400,food=bp_v('bp15')*n,etc=bp_v('bp16');
+ var yen=adm+bus+on+kama+food+etc;
+ var base=yen*fx,fee=base*Math.min(bp_v('bp17'),100)/100,tot=base+fee;
+ bp_s('bpT',bp_w(tot)+' ('+n+'명, 수수료 '+bp_w(fee)+')');
+ bp_s('bpS',bp_y(yen)+' = '+bp_w(base));
+ bp_s('bpP',bp_w(tot/n));
+ bp_s('bpA',admText);
+ bp_s('bpB',parts.join(' · ')+' / 합계 '+bp_y(bus));
+ bp_s('bpE','온천 '+bp_y(on)+' · 찜솥 '+bp_y(kama)+' · 식비 '+bp_y(food)+' · 기타 '+bp_y(etc));
+ document.getElementById('result').classList.add('show');
+}
+</script>
+</section>
+<p class="at-embed-credit">계산기 제공 <a href="https://www.aroundtool.com/beppu_jigoku_fee_calculator.html?utm_source=embed&amp;utm_campaign=beppu_jigoku_fee_calculator" target="_blank" rel="noopener">어라운드툴 벳푸 지옥온천 요금 계산기</a></p>
+</body>
+</html>

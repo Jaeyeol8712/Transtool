@@ -626,5 +626,23 @@
   "b-1206-by-ssambap",
   "b-1206-by-makguksu",
   "b-1206-by-jeongnimsa"
+ ],
+ "season-namwon-chueotang.html": [
+  "b-1207-nw-chueotang",
+  "b-1207-nw-gwanghanlu",
+  "b-1207-nw-chueotang2",
+  "b-1207-nw-gwanghanlu2"
+ ],
+ "travel-pocheon-art-valley.html": [
+  "b-1207-pc-cheonjuho",
+  "b-1207-pc-deck",
+  "b-1207-pc-stage",
+  "b-1207-pc-cliff"
+ ],
+ "beppu_jigoku_fee_calculator.html": [
+  "b-1207-bp-umi",
+  "b-1207-bp-chinoike",
+  "b-1207-bp-umisign",
+  "b-1207-bp-kannawa"
  ]
 }

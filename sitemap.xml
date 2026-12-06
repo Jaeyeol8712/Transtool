@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- aroundtool.com · scripts/build.py 가 생성 · 2026-10-24 · 794 URL -->
+<!-- aroundtool.com · scripts/build.py 가 생성 · 2026-10-24 · 797 URL -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.aroundtool.com/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/klink/</loc>
@@ -11,23 +11,23 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/food.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/tools.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/etc.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/about.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/accommodation_cost_compare_calculator.html</loc>
@@ -62,6 +62,14 @@
   <url>
     <loc>https://www.aroundtool.com/apartment_fee_per_area_calculator.html</loc>
     <lastmod>2026-11-11</lastmod>
+  </url>
+  <url>
+    <loc>https://www.aroundtool.com/beppu_jigoku_fee_calculator.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1207-bp-umi.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1207-bp-chinoike.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1207-bp-umisign.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1207-bp-kannawa.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/bmi_calculator.html</loc>
@@ -1536,7 +1544,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/season-buyeo-food.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1206-by-yeonnip.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1206-by-gungnamji.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1206-by-ssambap.jpg</image:loc></image:image>
@@ -1808,6 +1816,14 @@
   <url>
     <loc>https://www.aroundtool.com/season-namhae-food.html</loc>
     <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.aroundtool.com/season-namwon-chueotang.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1207-nw-chueotang.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1207-nw-gwanghanlu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1207-nw-chueotang2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1207-nw-gwanghanlu2.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/season-nonsan-ttalgi.html</loc>
@@ -2420,7 +2436,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/sitemap.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/sleep_calculator.html</loc>
@@ -3131,11 +3147,10 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-miyazaki.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1206-mz-aoshima.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1206-mz-udo.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1206-mz-sunmesse.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1206-mz-obi.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-mz-jingu.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-mz-aoshima.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-mz-horikiri.jpg</image:loc></image:image>
@@ -3143,6 +3158,7 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-mz-udo.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-mz-obi.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-mz-takachiho.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1206-mz-takachiho.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-mokpo-attractions.html</loc>
@@ -3199,7 +3215,12 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-namwon.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-nw-gwanghanlu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-nw-chueo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-nw-themepark.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-nw-manin.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-nw-silsang.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-nara.html</loc>
@@ -3278,6 +3299,14 @@
   <url>
     <loc>https://www.aroundtool.com/travel-phuquoc.html</loc>
     <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://www.aroundtool.com/travel-pocheon-art-valley.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1207-pc-cheonjuho.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1207-pc-deck.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1207-pc-stage.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1207-pc-cliff.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-pocheon.html</loc>

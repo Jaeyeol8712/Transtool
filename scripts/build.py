@@ -217,7 +217,8 @@ TOOL_GROUPS = [
                      "gapyeong_ticket_combo_calculator", "chuncheon_skywalk_cable_ticket_calculator", "sgd_singapore_budget_calculator",  # 12-02 매일 콘텐츠
                      "damyang_ticket_family_calculator", "paju_gondola_ticket_calculator", "php_manila_budget_calculator",  # 12-03 매일 콘텐츠
                      "cny_beijing_budget_calculator",  # 12-04 매일 콘텐츠
-                     "macau_pataca_budget_calculator"]),  # 12-05 매일 콘텐츠
+                     "macau_pataca_budget_calculator",  # 12-05 매일 콘텐츠
+                     "beppu_jigoku_fee_calculator"]),  # 12-07 매일 콘텐츠
     ("text", "텍스트", ["character_counter", "spell_checker", "spacing_checker"]),
 ]
 TOOL_NAMES = {  # 새 템플릿이 아닌 계산기의 짧은 이름
@@ -301,6 +302,9 @@ PAGE_DATES.update({f: "2026-12-05" for f in FILES_1205})
 from daily_1206 import TRIP_PAGES_1206, FILES_1206, KLINK_EXTRA_1206  # noqa: E402  (2026-12-06 매일 콘텐츠 3개: 새 지역 미야자키)
 TRIP_PAGES += TRIP_PAGES_1206
 PAGE_DATES.update({f: "2026-12-06" for f in FILES_1206})
+from daily_1207 import TRIP_PAGES_1207, FILES_1207, KLINK_EXTRA_1207  # noqa: E402  (2026-12-07 매일 콘텐츠 3개: 새 지역 남원)
+TRIP_PAGES += TRIP_PAGES_1207
+PAGE_DATES.update({f: "2026-12-07" for f in FILES_1207})
 from food_1103 import PAGES_1103 as _FOOD_1103  # noqa: E402
 PAGE_DATES.update({x["file"]: "2026-11-03" for x in _FOOD_1103})
 from food_1105 import PAGES_1105 as _FOOD_1105  # noqa: E402  (2026-11-03 겨울 메뉴별 빕 구르망 10곳)
@@ -1365,6 +1369,7 @@ KLINK_REGIONS = {  # K링크 지역 id → (지역 이름, 맛집 FOOD_AREAS 지
     "jecheon": ("제천", None, []), "pocheon": ("포천", None, []),  # 2026-12-03 매일 콘텐츠 새 지역
     "buyeo": ("부여", None, []),  # 2026-12-04 매일 콘텐츠 새 지역
     "asan": ("아산", None, []),  # 2026-12-05 매일 콘텐츠 새 지역
+    "namwon": ("남원", None, []),  # 2026-12-07 매일 콘텐츠 새 지역
 }
 
 
@@ -1661,7 +1666,7 @@ def klink_links(pl, zone, gus):
         o["f"] = [{"url": f"{SITE}/{fl}", "name": PAGES[fl].get("name") if PAGES[fl].get("region") != "season" else PAGES[fl].get("cat") or PAGES[fl]["title"],
                    "desc": PAGES[fl].get("detail", "")} for fl in (ranked(foods, 1) + ranked(near, 2))[:3]]
         trips = [f"{slug}.html" for slug, _, _ in TRIP_PAGES if f"{slug}.html" in PAGES and slug != f"travel-{pl['r']}"]
-        trips += [fl for fl in KLINK_EXTRA_1121B + KLINK_EXTRA_1125 + KLINK_EXTRA_1126 + KLINK_EXTRA_1127 + KLINK_EXTRA_1128 + KLINK_EXTRA_1129 + KLINK_EXTRA_1130 + KLINK_EXTRA_1202 + KLINK_EXTRA_1203 + KLINK_EXTRA_1204 + KLINK_EXTRA_1205 + KLINK_EXTRA_1206 if fl in PAGES]  # 2026-11-21: 가이드·계산기도 K링크 '이 장소가 나오는 글'에
+        trips += [fl for fl in KLINK_EXTRA_1121B + KLINK_EXTRA_1125 + KLINK_EXTRA_1126 + KLINK_EXTRA_1127 + KLINK_EXTRA_1128 + KLINK_EXTRA_1129 + KLINK_EXTRA_1130 + KLINK_EXTRA_1202 + KLINK_EXTRA_1203 + KLINK_EXTRA_1204 + KLINK_EXTRA_1205 + KLINK_EXTRA_1206 + KLINK_EXTRA_1207 if fl in PAGES]  # 2026-11-21: 가이드·계산기도 K링크 '이 장소가 나오는 글'에
         trips = [fl for fl in trips if (klink_region_of_detail(fl) or klink_region_of(PAGES[fl])) in (None, pl["r"])]  # 2026-11-21(2차): 다른 K링크 지역 여행 글은 빼기(하코다테 모토마치 ↔ 고베 모토마치 상점가)
         o["t"] = [{"url": f"{SITE}/{fl}", "name": PAGES[fl].get("name") or PAGES[fl]["title"]} for fl in ranked(trips, 3)]
     z = (zone or "").split("·")[0].split(" ")[0]
@@ -1835,6 +1840,8 @@ KLINK_FILE_REGION = {  # 2026-11-28: 파일명으로 지역을 알 수 없는 �
     "guide-yufuin-from-fukuoka.html": "yufuin", "guide-guam-rental-car.html": "guam",
     "gapyeong_ticket_combo_calculator.html": "gapyeong", "chuncheon_skywalk_cable_ticket_calculator.html": "chuncheon", "sgd_singapore_budget_calculator.html": "singapore",
     "gunsan_trip_budget_calculator.html": "gunsan",  # 2026-12-03: 제천 의림지 역사박물관에 잘못 붙던 것 수정
+    # 2026-12-07
+    "season-namwon-chueotang.html": "namwon", "travel-pocheon-art-valley.html": "pocheon", "beppu_jigoku_fee_calculator.html": "beppu",
     # 2026-12-06
     "season-buyeo-food.html": "buyeo", "travel-miyazaki.html": "miyazaki",
     # 2026-12-05

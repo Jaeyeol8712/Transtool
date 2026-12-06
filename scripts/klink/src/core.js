@@ -48,7 +48,8 @@ const REGIONS = {
   jecheon:   { lat: 37.1320, lng: 128.1910, sub: false, air: 'ICN', fromSeoul: 65, t: ['제천', '堤川', 'Jecheon', '堤川'] },
   pocheon:   { lat: 37.9500, lng: 127.2400, sub: false, air: 'ICN', fromSeoul: 80, t: ['포천', '抱川', 'Pocheon', '抱川'] },
   buyeo:     { lat: 36.278, lng: 126.913, sub: false, air: 'ICN', fromSeoul: 120, t: ['부여', '扶余', 'Buyeo', '扶余'] },
-  asan:      { lat: 36.781, lng: 127.003, sub: false, air: 'ICN', fromSeoul: 120, t: ['아산', '牙山', 'Asan', '牙山'] }
+  asan:      { lat: 36.781, lng: 127.003, sub: false, air: 'ICN', fromSeoul: 120, t: ['아산', '牙山', 'Asan', '牙山'] },
+  namwon:    { lat: 35.41, lng: 127.382, sub: false, air: 'ICN', fromSeoul: 120, t: ['남원', '南原', 'Namwon', '南原'] }
 };
 const KR_IDS = Object.keys(REGIONS);
 for (const r of KR_IDS) REGIONS[r].cc = 'kr';
@@ -162,6 +163,8 @@ const STAYS = [
   ["sc_stay_bay", "suncheon", 34.925, 127.508, ["순천만·국가정원 주변 (오천동)", "顺天湾·国家庭园周边（梧川洞）", "Suncheonman Bay & National Garden area", "順天湾・国家庭園周辺"], ["국가정원·순천만습지를 아침 일찍 가기 좋은 거점", "便于清早前往国家庭园和顺天湾湿地", "A good base for early starts at the garden and wetland", "国家庭園・順天湾湿地へ朝早く行きやすい拠点"]],
   ["sw_stay_haenggung", "suwon", 37.28, 127.015, ["화성행궁·팔달문 주변 (팔달구)", "华城行宫·八达门周边（八达区）", "Hwaseong Haenggung & Paldalmun area (Paldal-gu)", "華城行宮・八達門周辺（八達区）"], ["행궁·시장·통닭거리가 걸어서 닿는 중심가", "行宫、市场和炸鸡街都在步行范围内的市中心", "Palace, markets and chicken street all within walking distance", "行宮・市場・チキン通りが徒歩圏の中心街"]],
   ["sw_stay_station", "suwon", 37.266, 127.001, ["수원역 주변 (팔달구)", "水原站周边（八达区）", "Suwon Station area (Paldal-gu)", "水原駅周辺（八達区）"], ["지하철·기차로 오가기 편하고 버스로 화성행궁까지 약 15분", "地铁和火车往返方便，乘公交约15分钟到华城行宫", "Easy by subway and train; about 15 min by bus to Hwaseong Haenggung", "地下鉄・列車で便利、バスで華城行宮まで約15分"]],
+  ["nw_stay_gwanghanlu", "namwon", 35.404, 127.381, ["광한루원 주변", "广寒楼苑周边", "Gwanghalluwon area", "広寒楼苑周辺"], ["추어탕거리와 저녁 광한루원을 걸어서 다니기 좋아요", "步行即可前往泥鳅汤街和夜间的广寒楼苑", "Walk to the loach soup street and the garden in the evening", "チュオタン通りと夜の広寒楼苑を歩いて回れます"]],
+  ["nw_stay_station", "namwon", 35.411, 127.361, ["남원역 주변", "南原站周边", "Namwon Station area", "南原駅周辺"], ["KTX 도착이 늦거나 아침 일찍 떠날 때 편해요", "适合KTX晚到或清早出发", "Handy for late KTX arrivals or early departures", "KTXの遅い到着や早朝の出発に便利"]],
   ["as_stay_onyang", "asan", 36.781, 127.002, ["온양온천역 주변", "温阳温泉站周边", "Onyangoncheon Station area", "温陽温泉駅周辺"], ["전철로 와서 온천탕과 시장을 걸어 다니기 좋아요", "乘地铁抵达后可步行前往温泉和市场", "Walk to the baths and market after arriving by train", "電車で着いて温泉と市場を歩いて回るのに便利"]],
   ["as_stay_ktx", "asan", 36.7945, 127.1045, ["천안아산역·아산역 주변", "天安牙山站·牙山站周边", "Cheonan-Asan and Asan station area", "天安牙山駅・牙山駅周辺"], ["KTX를 타기 편하고 1호선으로 온천에 갈 수 있어요", "方便乘坐KTX，可换乘1号线去温泉", "Handy for KTX, with Line 1 to the hot springs", "KTXに便利で、1号線で温泉へ行ける"]],
   ["by_stay_town", "buyeo", 36.2785, 126.9105, ["부여읍 터미널·정림사지 주변", "扶余邑客运站·定林寺址周边", "Buyeo town, terminal and Jeongnimsa area", "扶余邑のターミナル・定林寺址周辺"], ["버스로 와서 읍내 유적을 걸어 다니기 좋아요", "适合乘巴士前来、步行游览市区遗迹", "Good for bus arrivals and walking to the town sites", "バスで来て町の遺跡を歩いて回るのに便利"]],
@@ -201,6 +204,7 @@ const REGION_TAG = {
   suncheon: ["순천만 갈대와 국가정원, 낙안읍성이 있는 전남 동부 도시", "有顺天湾芦苇、国家庭园和乐安邑城的全南东部城市", "Jeonnam city of Suncheonman reeds, national garden and Naganeupseong", "順天湾の葦原と国家庭園、楽安邑城がある全南東部の都市"],
   suwon: ["세계유산 수원화성과 화성행궁, 왕갈비·통닭·순대로 이름난 경기도 도청 도시", "以世界遗产水原华城、华城行宫和排骨、炸鸡、血肠闻名的京畿道首府", "Gyeonggi's capital of Hwaseong Fortress, the palace, galbi, fried chicken and sundae", "世界遺産の水原華城と華城行宮、カルビ・チキン・スンデで知られる京畿道の道庁所在地"],
   jecheon: ["의림지와 청풍호, 약초 음식으로 알려진 충북 북부 호수 도시", "以义林池、清风湖和药膳闻名的忠北北部湖城", "Northern Chungbuk city of Uirimji, Cheongpung Lake and herbal cuisine", "義林池と清風湖、薬膳で知られる忠北北部の湖の町"],
+  namwon: ["광한루원과 추어탕, 지리산 자락의 전북 남원", "以广寒楼苑、泥鳅汤和智异山闻名的全北南原", "Namwon: Gwanghalluwon, loach soup and the foot of Jirisan", "広寒楼苑とチュオタン、智異山麓の全北南原"],
   asan: ["온천과 충무공 유적, 외암마을이 있는 전철로 가는 충남 도시", "有温泉、李舜臣史迹和外岩村、可乘地铁抵达的忠南城市", "A Chungnam city reachable by subway, with hot springs, Admiral Yi sites and Oeam Village", "温泉と李舜臣ゆかりの史跡、外岩村がある電車で行ける忠南の町"],
   buyeo: ["백제의 마지막 도읍 사비, 세계유산 유적과 백마강이 있는 충남의 역사 도시", "百济最后都城泗沘，拥有世界遗产与白马江的忠南历史城市", "Sabi, the last Baekje capital, with World Heritage sites on the Baengmagang River", "百済最後の都・泗沘、世界遺産と白馬江の忠南の歴史の町"],
   pocheon: ["산정호수와 한탄강 협곡, 이동갈비로 이름난 경기 북부 근교 여행지", "以山井湖、汉滩江峡谷和二东排骨闻名的京畿北部近郊旅游地", "Northern Gyeonggi getaway of Sanjeong Lake, the Hantan gorge and Idong galbi", "山井湖と漢灘江の峡谷、二東カルビで知られる京畿北部の近郊旅行地"]

@@ -6949,3 +6949,10 @@ from daily_1206.miyazaki import SPOTS as _MZ_SPOTS  # noqa: E402
 SPOTS.update(_MZ_SPOTS)
 for _i in ["mz_jingu", "mz_aoshima", "mz_horikiri", "mz_sunmesse", "mz_udo", "mz_obi", "mz_takachiho"]:
     SPOTS[_i]["photo"] = "k-" + _i.replace("_", "-")
+
+
+# 2026-12-07 새 지역 남원 명소 안내 (scripts/daily_1207, 꿀팁 포함)
+from daily_1207.namwon import SPOTS as _NW_SPOTS  # noqa: E402
+SPOTS.update(_NW_SPOTS)
+for _i, _n in {'nw_gwanghanlu': 'k-nw-gwanghanlu', 'nw_chueo': 'k-nw-chueo', 'nw_manin': 'k-nw-manin', 'nw_silsang': 'k-nw-silsang', 'nw_themepark': 'k-nw-themepark'}.items():
+    SPOTS[_i]["photo"] = _n
