@@ -612,5 +612,19 @@
   "b-1205a-macau-senado",
   "b-1205a-macau-tower",
   "b-1205a-macau-senado-night"
+ ],
+ "travel-miyazaki.html": [
+  "b-1206-mz-aoshima",
+  "b-1206-mz-udo",
+  "b-1206-mz-sunmesse",
+  "b-1206-mz-obi",
+  "b-1206-mz-takachiho"
+ ],
+ "season-buyeo-food.html": [
+  "b-1206-by-yeonnip",
+  "b-1206-by-gungnamji",
+  "b-1206-by-ssambap",
+  "b-1206-by-makguksu",
+  "b-1206-by-jeongnimsa"
  ]
 }

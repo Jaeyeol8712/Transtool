@@ -6942,3 +6942,10 @@ SPOTS.update({'as_ginkgo': {'checked': '2026-12-05',
 for _i, _p in {"as_hyeonchungsa": "k-as-hyeonchungsa", "as_oeam": "k-as-oeam", "as_gongseri": "k-as-gongseri",
                "as_sinjeong": "k-as-sinjeong", "as_ginkgo": "k-as-ginkgo"}.items():
     SPOTS[_i]["photo"] = _p
+
+
+# 2026-12-06 새 지역 미야자키 명소 안내 (scripts/daily_1206, 꿀팁 포함)
+from daily_1206.miyazaki import SPOTS as _MZ_SPOTS  # noqa: E402
+SPOTS.update(_MZ_SPOTS)
+for _i in ["mz_jingu", "mz_aoshima", "mz_horikiri", "mz_sunmesse", "mz_udo", "mz_obi", "mz_takachiho"]:
+    SPOTS[_i]["photo"] = "k-" + _i.replace("_", "-")

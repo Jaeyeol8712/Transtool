@@ -870,4 +870,20 @@ P tky_ogimachi palace 36.2578 136.9061 3 am o=D | 시라카와고 합장촌|白�
 P tky_viewpoint nature 36.2636 136.9078 0.75 o=D | 오기마치성터 전망대|荻町城迹展望台|Ogimachi Castle Ruins Viewpoint|荻町城跡展望台 | 마을 전체를 내려다보는 언덕 | Hilltop view over the whole village
 P tky_wadake palace 36.2610 136.9076 0.5 o=D | 시라카와고 와다가|和田家|Wada House|和田家 | 안을 볼 수 있는 국가 중요문화재 합장가옥 | Gassho house open to visitors, an Important Cultural Property
 P tky_minkaen palace 36.2573 136.9005 1.25 o=D x=4 | 합장가옥 민가원|合掌造民家园|Gassho-zukuri Minka-en|合掌造り民家園 | 합장가옥 25동을 모은 야외 박물관 | Open-air museum of 25 preserved buildings
+
+C miyazaki jp 31.9111 131.4239 0 100 | 미야자키|宫崎|Miyazaki|宮崎 | 남국 해안 드라이브와 신화의 신사, 협곡 | Southern coastline, myth-linked shrines and a deep gorge
+A KMI 31.8772 131.4486 15 | 미야자키 부겐빌리아 공항|宫崎机场|Miyazaki (KMI)|宮崎ブーゲンビリア空港
+S mz_stay_station 31.9157 131.4320 | 미야자키역 주변|宫崎站周边|Miyazaki Station|宮崎駅周辺 | 공항선·니치난선과 버스센터가 가까운 권역 | Close to the airport line, Nichinan Line and bus center
+S mz_stay_tachibana 31.9100 131.4220 | 다치바나도리|橘通|Tachibana-dori|橘通り | 식당가가 있는 시내 중심 권역 | Downtown street area with places to eat
+Z mz_z1 | 미야자키 시내 | Central Miyazaki
+P mz_jingu palace 31.9386 131.4236 1 am o=D | 미야자키 신궁|宫崎神宫|Miyazaki Jingu|宮崎神宮 | 숲에 둘러싸인 진무 천황 신사 | Forested shrine to Emperor Jimmu
+Z mz_z2 | 아오시마·호리키리 | Aoshima & Horikiri
+P mz_aoshima palace 31.8039 131.4752 1.5 am o=D | 아오시마 신사|青岛神社|Aoshima Shrine|青島神社 | 다리 건너 작은 섬 가운데의 신사 | Shrine on a small island reached by bridge
+P mz_horikiri nature 31.7736 131.4770 0.5 o=A | 호리키리 고개|堀切峠|Horikiri Pass|堀切峠 | 물결 모양 바위 해안을 내려다보는 고개 | Pass overlooking the washboard-like rock shore
+Z mz_z3 | 니치난 | Nichinan
+P mz_sunmesse fun 31.6720 131.4630 1.5 o=D x=3 | 산멧세 니치난|日南太阳花园|Sun Messe Nichinan|サンメッセ日南 | 바다를 등지고 선 모아이상 공원 | Seaside park with moai statues
+P mz_udo palace 31.6504 131.4665 1.25 o=D | 우도 신궁|鹈户神宫|Udo Jingu|鵜戸神宮 | 바닷가 동굴 안에 본전이 있는 신궁 | Shrine whose main hall sits in a seaside cave
+P mz_obi palace 31.6290 131.3510 2.5 o=D | 오비 성하마을|饫肥城下町|Obi Castle Town|飫肥城下町 | 이토 가문 성 아랫마을의 옛 거리 | Old streets of the Ito clan castle town
+Z mz_z4 | 다카치호 | Takachiho
+P mz_takachiho nature 32.7022 131.3010 2 am o=D | 다카치호 협곡|高千穗峡|Takachiho Gorge|高千穂峡 | 주상절리 절벽과 마나이 폭포 | Columnar basalt cliffs and Manai Falls
 """
