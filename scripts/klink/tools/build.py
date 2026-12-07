@@ -64,7 +64,7 @@ if around != 'null':
     spotv = hashlib.md5(json.dumps(_sp, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:8]
     _A['spots'] = {_id: {'s': {'photo': _v['s']['photo']}} for _id, _v in _sp.items() if (_v.get('s') or {}).get('photo')}
     around = json.dumps(_A, ensure_ascii=False, separators=(',', ':'))
-js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'mobile.js', 'nav.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
+js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'mobile.js', 'nav.js', 'v2.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
 import json as _j
 _P = _j.loads(places); _R = {}
 for _p in _P: _R.setdefault(_p['r'], []).append(_p['n']['ko'])
@@ -87,9 +87,10 @@ html = f'''<!DOCTYPE html>
 <meta property="og:image" content="https://www.aroundtool.com/assets/og/og-klink.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta property="og:site_name" content="어라운드툴"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/klink/manifest.webmanifest"><meta name="theme-color" content="#2443E8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171C27" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/klink/icon-192.png"><meta name="apple-mobile-web-app-title" content="K링크"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 {src('style.css')}
+{src('v2.css')}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script><script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","zj3h69kfyh");</script>
