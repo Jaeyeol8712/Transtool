@@ -35,7 +35,9 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
   /* 홈·내 여행은 자체 머리말을 쓰므로 위 막대를 숨긴다 */
   .app.t-home,.app.t-mine{grid-template-rows:var(--safe-t) minmax(0,1fr) calc(var(--tabbar) + var(--safe-b))!important}
   .app.t-home .appbar,.app.t-mine .appbar{visibility:hidden;padding:0;border:0}
-  .app.k-hidebar{grid-template-rows:var(--safe-t) 48px minmax(0,1fr) calc(var(--tabbar) + var(--safe-b))!important}
+  .app.k-hidebar{grid-template-rows:var(--safe-t) minmax(0,1fr) calc(var(--tabbar) + var(--safe-b))!important}
+  .app.k-hidebar .appbar{visibility:hidden;padding:0;border:0}
+  .tabbar .badge{position:absolute!important;margin:0!important}
 }
 @media (min-width:980px){
   .tabtop button svg{fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
@@ -136,3 +138,33 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 @keyframes v2word{0%,60%{opacity:0;transform:translateY(12px)}81%,100%{opacity:1;transform:none}}
 @keyframes v2tag{0%,78%{opacity:0}100%{opacity:.85}}
 @media (prefers-reduced-motion:reduce){.v2-splash *{animation:none!important}}
+
+/* ---------- 지도 (Z4) ---------- */
+.g-pin.g-ph .d{width:44px;height:44px;padding:0;background:#fff;border:3px solid #fff;box-shadow:0 6px 16px rgba(18,21,31,.28);overflow:visible}
+.g-pin.g-ph .d img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.g-pin.g-ph.on .d{width:52px;height:52px;border-color:var(--cobalt);transform:none;box-shadow:0 0 0 5px rgba(36,67,232,.2),0 8px 18px rgba(18,21,31,.3)}
+.g-pin .d{border-width:3px;box-shadow:0 4px 10px rgba(18,21,31,.25)}
+.g-pin .lb{border-radius:10px;padding:3px 8px;font-weight:700;box-shadow:0 2px 6px rgba(18,21,31,.12)}
+.g-pin.on .lb{background:var(--cobalt)}
+.g-pin.saved .d em{background:var(--cobalt)}
+#ovl .ov-top .search{height:48px;border-radius:24px;background:#fff;box-shadow:var(--sh2);border:0}
+#ovl .ov-top .search input{font-size:16px}
+#ovl .legend{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;flex-wrap:nowrap}
+#ovl .legend::-webkit-scrollbar{display:none}
+#ovl .legend button{flex:none;height:34px;padding:0 12px 0 6px;border-radius:17px;background:#fff;box-shadow:0 2px 8px rgba(18,21,31,.1);font-size:13px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#ovl .legend button i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff}
+#ovl .legend button i svg{width:12px;height:12px}
+#ovl .legend button.on{background:var(--ink);color:#fff}
+#ovl .crumbs button,#ovl .crumbs span{background:#fff;box-shadow:0 2px 8px rgba(18,21,31,.1);border-radius:16px}
+#ovl .ov-ctrl .iconbtn{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(18,21,31,.14);border:0}
+.app.t-map .panel{border-radius:24px 24px 0 0;box-shadow:var(--sh3)}
+.app.t-map .grab i{background:#D5D9E1}
+.prow{border-radius:16px}
+.prow .cicon{border-radius:12px}
+.g-reg i{background:var(--cobalt);box-shadow:0 0 0 4px rgba(36,67,232,.18)}
+.g-reg span{border-radius:12px;box-shadow:0 2px 8px rgba(18,21,31,.12)}
+@media (max-width:979px){#ovl .legend{display:flex!important;margin-top:8px}#ovl .search{max-width:none!important;height:48px!important}}
+/* 내 여행 안에서는 '저장한 곳' 큰 제목과 여행 목록 버튼을 겹쳐 보이지 않게 */
+.v2-mine-in .k-h1row,.v2-mine-in>.h1:first-of-type,.v2-mine-in>.k-h1row+.h1{display:none}
+.v2-mine-in>.lead:first-of-type{margin-top:12px}
+.k-sum-ft .k-tripsbtn{display:none}

@@ -18,7 +18,7 @@ const MapGL = (() => {
     map.touchZoomRotate.disableRotation();
     const inst = { el, map, ready: false, queue: null, markers: [], lang: null, is3d: false };
     map.once('style.load', () => {
-      inst.ready = true; addLayers(inst);
+      inst.ready = true; restyle(inst.map); addLayers(inst);
       const q = inst.queue; inst.queue = null; if (q) q();
     });
     map.on('error', e => { if (!inst.ready && e && e.error && /style|Failed to fetch|NetworkError/i.test(String(e.error.message || e.error))) glFail(); });
@@ -28,6 +28,25 @@ const MapGL = (() => {
       const f = e.features && e.features[0]; if (f && f.properties.id !== ctx.district && map.getZoom() < 13) ctx.onDistrict(f.properties.id); });
     insts.set(el, inst);
     return inst;
+  }
+  /* 2026-12-07 리디자인: 시안 색감(연회색 땅·하늘색 바다·흰 도로·옅은 초록 공원)으로 바탕 지도 색을 바꾼다 */
+  function restyle(m) {
+    const set = (id, k, v) => { try { m.setPaintProperty(id, k, v); } catch (e) {} };
+    for (const l of m.getStyle().layers) {
+      const id = l.id;
+      if (l.type === 'background') set(id, 'background-color', '#EEF0F2');
+      else if (l.type === 'fill' && /water|ocean|lake|river/.test(id)) set(id, 'fill-color', '#C9DDF2');
+      else if (l.type === 'line' && /water|river|waterway/.test(id)) set(id, 'line-color', '#B9D2EE');
+      else if (l.type === 'fill' && /park|grass|wood|forest|landcover|green|cemetery|pitch/.test(id)) { set(id, 'fill-color', '#DDEBD8'); set(id, 'fill-opacity', 0.8); }
+      else if (l.type === 'fill' && /landuse|residential|industrial|commercial/.test(id)) set(id, 'fill-color', '#E9ECEF');
+      else if (l.type === 'fill' && /building/.test(id)) { set(id, 'fill-color', '#E3E6EA'); set(id, 'fill-outline-color', '#D7DBE1'); }
+      else if (l.type === 'fill-extrusion') set(id, 'fill-extrusion-color', '#E3E6EA');
+      else if (l.type === 'line' && /casing/.test(id) && /road|highway|bridge|tunnel|street|path/.test(id)) set(id, 'line-color', '#DADEE5');
+      else if (l.type === 'line' && /motorway|trunk/.test(id) && !/casing/.test(id)) set(id, 'line-color', '#FBE3A6');
+      else if (l.type === 'line' && /road|highway|bridge|tunnel|street|primary|secondary|tertiary|minor|service/.test(id) && !/rail|transit/.test(id)) set(id, 'line-color', '#FFFFFF');
+      else if (l.type === 'line' && /boundary|admin/.test(id)) set(id, 'line-color', '#B8BFCC');
+      else if (l.type === 'symbol') { set(id, 'text-color', /water|ocean|sea|lake/.test(id) ? '#6F98C8' : '#7B8396'); set(id, 'text-halo-color', 'rgba(255,255,255,.9)'); }
+    }
   }
   function addLayers(inst) {
     const m = inst.map;
@@ -127,9 +146,11 @@ const MapGL = (() => {
       .sort((a, b) => ((a.id === ctx.sel) - (b.id === ctx.sel)) || (isSaved(a.id) - isSaved(b.id)));
     for (const p of list) {
       const sel = p.id === ctx.sel, sv = isSaved(p.id);
-      const el = mkEl('button', 'g-pin' + (sel ? ' on' : '') + (sv ? ' saved' : ''), `<span class="d" style="--c:${CATS[p.c].col}">${catIcon(p.c)}${sv ? '<em>♥</em>' : ''}</span><span class="lb">${esc(pn(p.id))}</span>`, () => ctx.onPlace && ctx.onPlace(p.id));
+      const ph = typeof spotOf === 'function' ? ((spotOf(p.id) || {}).s || {}).photo : null;   // 2026-12-07 리디자인: 사진이 있는 곳은 사진 핀
+      const el = ph && ph.src ? mkEl('button', 'g-pin g-ph' + (sel ? ' on' : '') + (sv ? ' saved' : ''), `<span class="d" style="--c:${CATS[p.c].col}"><img src="${esc(ph.src)}" alt="" loading="lazy" decoding="async">${sv ? '<em>♥</em>' : ''}</span><span class="lb">${esc(pn(p.id))}</span>`, () => ctx.onPlace && ctx.onPlace(p.id))
+        : mkEl('button', 'g-pin' + (sel ? ' on' : '') + (sv ? ' saved' : ''), `<span class="d" style="--c:${CATS[p.c].col}">${catIcon(p.c)}${sv ? '<em>♥</em>' : ''}</span><span class="lb">${esc(pn(p.id))}</span>`, () => ctx.onPlace && ctx.onPlace(p.id));
       el.setAttribute('aria-label', pn(p.id));
-      const mk = marker(inst, p.lng, p.lat, el, 'top', [0, -15]); if (sel) mk.getElement().style.zIndex = 5; else if (sv) mk.getElement().style.zIndex = 3;
+      const mk = marker(inst, p.lng, p.lat, el, 'top', [0, ph && ph.src ? -24 : -15]); mk.getElement().setAttribute('aria-label', pn(p.id)); if (sel) mk.getElement().style.zIndex = 5; else if (sv) mk.getElement().style.zIndex = 3;
     }
     if (refit) {
       const focus = ctx.district && reg.districts.find(d => d.id === ctx.district);
