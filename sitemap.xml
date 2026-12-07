@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- aroundtool.com · scripts/build.py 가 생성 · 2026-10-24 · 797 URL -->
+<!-- aroundtool.com · scripts/build.py 가 생성 · 2026-10-24 · 779 URL -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.aroundtool.com/</loc>
@@ -193,19 +193,9 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-kalguksu-1.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/daejeon-donggu-station.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-gukbap-8.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://www.aroundtool.com/daejeon-donggu.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/g-dj-donggu-1.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://www.aroundtool.com/daejeon-junggu-cafe.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-cafe-4.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/daejeon-junggu-durus.html</loc>
@@ -214,13 +204,8 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/daejeon-junggu.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/g-dj-junggu-1.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://www.aroundtool.com/daejeon-seogu-dunsan.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-gogi-1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/daejeon-yuseong-bongmyeong.html</loc>
@@ -374,11 +359,6 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-coldwave-2.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/gangnam-bapjip.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-bapjip-2.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://www.aroundtool.com/gangnam-cafe.html</loc>
     <lastmod>2026-11-19</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-cafe-3.jpg</image:loc></image:image>
@@ -392,11 +372,6 @@
     <loc>https://www.aroundtool.com/gangnam-gukmul-myeon.html</loc>
     <lastmod>2026-11-19</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-naengmyeon-4.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://www.aroundtool.com/gangnam-iguk.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-iguk-6.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/gangnam-michelin.html</loc>
@@ -414,7 +389,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/gangnam.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/g-gangnam-1.jpg</image:loc></image:image>
   </url>
   <url>
@@ -962,43 +937,14 @@
     <lastmod>2026-11-25</lastmod>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/gwangju-bukgu-bapjip.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-bapjip-3.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://www.aroundtool.com/gwangju-bukgu-oritang.html</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
-    <loc>https://www.aroundtool.com/gwangju-donggu-bapjip.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-bapjip-3.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://www.aroundtool.com/gwangju-gwangsan-cafe.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-cafe-4.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://www.aroundtool.com/gwangju-gwangsan-iguk.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-centralasia-8.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://www.aroundtool.com/gwangju-gwangsan-songjeong.html</loc>
     <lastmod>2026-11-19</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-tteokgalbi-3.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/gwangju-gwangsan.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/g-gj-gwangsan-5.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://www.aroundtool.com/gwangju-seogu-sangmu.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-gogi-3.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/haeundae-bapjip.html</loc>
@@ -1143,11 +1089,6 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/g-jejusi-3.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/jeju-seogwipo-bapjip.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-bapjip-3.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://www.aroundtool.com/jeju-seogwipo-cafe.html</loc>
     <lastmod>2026-11-19</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-cafe-4.jpg</image:loc></image:image>
@@ -1163,11 +1104,6 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-gogi-3.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/jeju-seogwipo-gukmul-myeon.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-naengmyeon-4.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://www.aroundtool.com/jeju-seogwipo-iguk.html</loc>
     <lastmod>2026-11-19</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-iguk-6.jpg</image:loc></image:image>
@@ -1179,7 +1115,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/jeju-seogwipo.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/g-seogwipo-4.jpg</image:loc></image:image>
   </url>
   <url>
@@ -1206,18 +1142,13 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/g-jn-dongbu-7.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/jeonnam-jungbu-bapjip.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-bapjip-2.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://www.aroundtool.com/jeonnam-jungbu-namdo.html</loc>
     <lastmod>2026-11-19</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-hanjeongsik-4.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/jeonnam-jungbu.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/g-jn-jungbu-3.jpg</image:loc></image:image>
   </url>
   <url>
@@ -1977,10 +1908,6 @@
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/seoul-junggu.html</loc>
-    <lastmod>2026-11-18</lastmod>
-  </url>
-  <url>
     <loc>https://www.aroundtool.com/seoul-winter-asian.html</loc>
     <lastmod>2026-11-19</lastmod>
   </url>
@@ -2438,7 +2365,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/sitemap.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/sleep_calculator.html</loc>
@@ -2459,28 +2386,13 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-galchi-8.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/sokcho-cafe.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-cafe-4.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://www.aroundtool.com/sokcho-gogi.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-gogi-1.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://www.aroundtool.com/sokcho-gukmul-myeon.html</loc>
     <lastmod>2026-11-19</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-mulhoe-2.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/sokcho-sul-anju.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/f-crab-1.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://www.aroundtool.com/sokcho.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/g-sokcho-1.jpg</image:loc></image:image>
   </url>
   <url>

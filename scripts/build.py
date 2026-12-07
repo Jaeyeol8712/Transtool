@@ -2925,6 +2925,37 @@ def restaurants_in(f):
     return out
 
 
+def merged_entries(f):
+    """2026-12-07 얇은 글 정리 2차: noindex한 맛집 소분류의 가게 항목을 구 페이지로 옮겨 보여 줍니다(사진 제외, 문구 그대로)."""
+    soup = BeautifulSoup(read(f), "html.parser")
+    out = []
+    for a in soup.select("article.entry"):
+        wrap = a.select_one(".wrap") or a
+        for el in wrap.find_all(recursive=False):
+            cls = el.get("class") or []
+            if el.name in ("figure", "span"):
+                continue
+            if el.name == "h2":
+                for r in el.select(".rom"):
+                    r.decompose()
+                out.append(f"<h3>{esc(el.get_text(' ', strip=True))}</h3>")
+            elif el.name == "h3":
+                out.append(f"<p><b>{esc(el.get_text(' ', strip=True))}</b></p>")
+            elif "meta" in cls:
+                out.append("<p>" + " · ".join(esc(x.get_text(" ", strip=True)) for x in el.find_all("span", recursive=False)) + "</p>")
+            elif "verify" in cls:
+                out.append("<ul>" + "".join(f"<li>{'확인' if 'pass' in (li.get('class') or []) else '미확인·주의'}: {li.decode_contents().strip()}</li>" for li in el.find_all("li")) + "</ul>")
+            elif "fit-grid" in cls:
+                for box in el.select(".fit"):
+                    out.append(f"<p><b>{esc(box.find('h4').get_text(strip=True))}</b></p>{box.find('ul')}")
+            else:
+                out.append(str(el))
+    if not out:   # 가게가 없는 글(시군 대표 음식 표)
+        for el in soup.select("section.compare .tablewrap, section.compare .note"):
+            out.append(str(el))
+    return "".join(out)
+
+
 def build_gu_hub(p):
     pages = [q for q in food_pages(p["prefix"]) if not q["research"]]
     total = gu_count(p["prefix"])
@@ -2933,17 +2964,21 @@ def build_gu_hub(p):
     blocks, names, ld_items = [], [], []
     for q in pages:
         rs = restaurants_in(q["file"])
+        merged = RETIRE.get(q["file"], {}).get("batch") == 2
         if rs:
             li = "".join(f'<li><a href="/{q["file"]}"><span class="t">{esc(n)}</span></a>' + (f'<span class="x">{esc(m)}</span>' if m else "") + "</li>" for n, m in rs)
             names.append(f"{q['cat']} {', '.join(n for n, _ in rs[:3])}")
             for n, _ in rs:
                 ld_items.append({"@type": "ListItem", "position": len(ld_items) + 1,
-                                 "item": {"@type": "Restaurant", "name": n, "url": url_of(q["file"]),
+                                 "item": {"@type": "Restaurant", "name": n, "url": url_of(p["file"] if merged else q["file"]),
                                           "address": {"@type": "PostalAddress", "addressRegion": p["region_name"], "addressLocality": p["gu"], "addressCountry": "KR"}}})
         else:
             li = f'<li><a href="/{q["file"]}"><span class="t">{esc(q["title"])}</span></a></li>'
         desc = q["desc"][:90] + ("…" if len(q["desc"]) > 90 else "")
         cnt = f'<span class="c">{q["count"]}곳</span>' if q["count"] else ""
+        if merged:
+            blocks.append(f'<section class="at-gu-cat"><h2>{esc(q["cat"])}{cnt}</h2>{merged_entries(q["file"])}</section>')
+            continue
         blocks.append(f'<section class="at-gu-cat"><h2><a href="/{q["file"]}">{esc(q["cat"])}</a>{cnt}</h2>'
                       f'<p class="d">{esc(desc)}</p><ul class="at-gu-list">{li}</ul></section>')
     p["desc"] = (f"{p['region_name']} {p['gu']} 맛집 {total}곳을 카테고리별로 모았습니다. "
@@ -2959,10 +2994,13 @@ def build_gu_hub(p):
     if p["region"] in REGION_TRAVEL:
         t = PAGES[REGION_TRAVEL[p["region"]]]
         travel = f'<p>여행 일정을 짜고 있다면 <a href="/{t["file"]}">{esc(t["name"])} 코스·예산·교통 정리</a>와 함께 보면 동선을 잡기 쉽습니다.</p>'
+    lede_tail = "가게 이름을 누르면 선정 근거와 단점, 가격과 영업시간 확인 여부를 볼 수 있습니다."
+    if any(RETIRE.get(q["file"], {}).get("batch") == 2 for q in pages):
+        lede_tail = "가게별 선정 근거와 단점, 가격과 영업시간 확인 여부를 함께 적었습니다."
     photo_blk, photo_ld = page_photo_block(p["file"])
     content = f"""<header class="at-page-head">
   <h1>{esc(area)} 맛집 {total}곳</h1>
-  <p class="lede">{esc(p['gu'])}에서 광고·협찬을 빼고 고른 가게를 카테고리별로 모았습니다. 가게 이름을 누르면 선정 근거와 단점, 가격과 영업시간 확인 여부를 볼 수 있습니다.</p>
+  <p class="lede">{esc(p['gu'])}에서 광고·협찬을 빼고 고른 가게를 카테고리별로 모았습니다. {lede_tail}</p>
   <p class="meta"><span>{len(pages)}개 카테고리</span><span>{int(max([x["date"] for x in pages] or [BASE_DATE])[:4])}년 {int(max([x["date"] for x in pages] or [BASE_DATE])[5:7])}월 조사</span><span><a href="/editorial.html">선정 기준</a></span></p>
 </header>
 <div class="at-page"><div class="at-prose" style="max-width:none">
