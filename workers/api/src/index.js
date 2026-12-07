@@ -30,6 +30,14 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
     if (p === '' || p === '/health') return json(req, { ok: true, service: 'aroundtool-api' });
 
+    // 카카오 로그인 시작 (2026-12-07 시험): Supabase Auth의 카카오 로그인으로 보낸다. 돌아올 곳은 우리 도메인만.
+    if (p === '/auth/kakao' && req.method === 'GET') {
+      const to = url.searchParams.get('to') || 'https://www.aroundtool.com/lab/kakao-test.html';
+      if (!/^https:\/\/www\.aroundtool\.com\//.test(to)) return json(req, { error: 'bad_to' }, 400);
+      const base = env.SUPABASE_URL.replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
+      return Response.redirect(base + '/auth/v1/authorize?provider=kakao&redirect_to=' + encodeURIComponent(to), 302);
+    }
+
     if (p === '/trips' && req.method === 'POST') {
       const o = req.headers.get('Origin') || '';
       if (o && !ORIGINS.includes(o) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return json(req, { error: 'origin' }, 403);

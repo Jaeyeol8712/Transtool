@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>카카오 로그인 시험</title>
+<style>body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;max-width:420px;margin:48px auto;padding:0 20px;color:#111;line-height:1.6}
+a.k{display:block;text-align:center;background:#FEE500;color:#191919;font-weight:700;padding:14px;border-radius:12px;text-decoration:none;margin:20px 0}
+.box{border:1px solid #ddd;border-radius:12px;padding:16px;margin-top:16px}.ok{color:#0a7a32;font-weight:700}.no{color:#c0262d;font-weight:700}
+img{width:56px;height:56px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px}</style></head>
+<body><h1 style="font-size:22px">카카오 로그인 시험</h1>
+<p>어라운드툴 회원 여행글을 위한 시험 페이지입니다. 검색에 나오지 않습니다.</p>
+<a class="k" href="https://aroundtool-api.aroundtool.workers.dev/auth/kakao">카카오로 시작하기</a>
+<div class="box" id="r">아직 로그인하지 않았습니다.</div>
+<script>
+(function(){
+  var r=document.getElementById('r'), h=new URLSearchParams(location.hash.slice(1)), q=new URLSearchParams(location.search);
+  var err=h.get('error_description')||q.get('error_description');
+  if(err){r.innerHTML='<span class="no">실패</span><br>'+err.replace(/[<>&]/g,'');return;}
+  var t=h.get('access_token'); if(!t)return;
+  try{var b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');var j=JSON.parse(decodeURIComponent(escape(atob(b+'==='.slice((b.length+3)%4)))));
+    var m=j.user_metadata||{}, nm=(m.name||m.full_name||m.nickname||m.preferred_username||'(이름 없음)'), pic=m.avatar_url||m.picture||'';
+    r.innerHTML='<span class="ok">로그인 성공</span><br>'+(pic?'<img alt="" src="'+pic.replace(/"/g,'')+'">':'')+'<b></b><br><small>회원 번호: '+String(j.sub).slice(0,8)+'… · 로그인 방식: '+((j.app_metadata||{}).provider||'')+'</small>';
+    r.querySelector('b').textContent=nm;
+    history.replaceState(null,'',location.pathname);
+  }catch(e){r.innerHTML='<span class="no">토큰을 읽지 못했습니다</span>';}
+})();
+</script></body></html>
