@@ -588,6 +588,9 @@ for _f in ("japan_travel_calculator.html", "fuel_economy_calculator.html"):
     PAGES[_f]["updated"] = "2026-12-05"
 # 2026-12-05 밤: 퍼센트 계산기 (대표 지시 "오늘 하나만")
 PAGES["percent_calculator.html"]["updated"] = "2026-12-05"
+# 2026-12-08 간판 글 보강: 증감률·대출
+for _f in ("increase_decrease_calculator.html", "loan_calculator.html"):
+    PAGES[_f]["updated"] = "2026-12-08"
 # 2026-12-06: 간판 글 보강 2일차 평수 계산기 (대표 지시)
 PAGES["pyeong_calculator.html"]["updated"] = "2026-12-06"
 # 2026-12-07: 간판 글 보강 3일차

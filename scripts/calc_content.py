@@ -47,7 +47,61 @@ add("loan_calculator",
 <tr><th>원금균등</th><td class="r">약 652,800원</td><td class="r">약 6,770만 원</td></tr>
 <tr><th>만기일시</th><td class="r">375,000원(이자만)</td><td class="r">1억 3,500만 원</td></tr>
 </tbody></table></div>
-<p>원금균등은 첫 달 부담이 원리금균등보다 약 15만 원 크지만, 30년 동안 내는 이자는 1,400만 원 이상 적습니다. 만기일시는 매달 부담이 가장 작은 대신 원금이 줄지 않아 총 이자가 가장 큽니다.</p>""",
+<p>원금균등은 첫 달 부담이 원리금균등보다 약 15만 원 크지만, 30년 동안 내는 이자는 1,400만 원 이상 적습니다. 만기일시는 매달 부담이 가장 작은 대신 원금이 줄지 않아 총 이자가 가장 큽니다.</p>
+<h2>원금균등·원리금균등 월 상환액 표</h2>
+<h3>1억·2억·3억 원, 30년</h3>
+<p>거치기간 없이 금리가 30년 내내 같다고 놓고 직접 계산한 값입니다. 만 원 아래는 반올림했습니다. 원금균등은 첫 달 금액이며 다달이 줄어듭니다.</p>
+<div class="at-table"><table><thead><tr><th>원금·금리</th><th>원리금균등 월</th><th>원금균등 첫 달</th></tr></thead><tbody>
+<tr><th>1억 · 3%</th><td class="r">42만 원</td><td class="r">53만 원</td></tr>
+<tr><th>1억 · 4%</th><td class="r">48만 원</td><td class="r">61만 원</td></tr>
+<tr><th>1억 · 5%</th><td class="r">54만 원</td><td class="r">69만 원</td></tr>
+<tr><th>1억 · 6%</th><td class="r">60만 원</td><td class="r">78만 원</td></tr>
+<tr><th>2억 · 3%</th><td class="r">84만 원</td><td class="r">106만 원</td></tr>
+<tr><th>2억 · 4%</th><td class="r">95만 원</td><td class="r">122만 원</td></tr>
+<tr><th>2억 · 5%</th><td class="r">107만 원</td><td class="r">139만 원</td></tr>
+<tr><th>2억 · 6%</th><td class="r">120만 원</td><td class="r">156만 원</td></tr>
+<tr><th>3억 · 3%</th><td class="r">126만 원</td><td class="r">158만 원</td></tr>
+<tr><th>3억 · 4%</th><td class="r">143만 원</td><td class="r">183만 원</td></tr>
+<tr><th>3억 · 5%</th><td class="r">161만 원</td><td class="r">208만 원</td></tr>
+<tr><th>3억 · 6%</th><td class="r">180만 원</td><td class="r">233만 원</td></tr>
+</tbody></table></div>
+<p>30년 총 이자는 원금균등이 더 적습니다. 1억 원이면 연 3%에서 665만 원, 4%에서 1,170만 원, 5%에서 1,805만 원, 6%에서 2,559만 원 차이입니다. 3억 원은 6%에서 약 7,676만 원까지 벌어집니다.</p>
+<!--PHOTO1-->
+<h3>첫 5회차 상환표</h3>
+<p>1억 원을 연 4.5%, 30년으로 빌린 경우입니다. 그달 이자는 남은 원금 × 4.5% ÷ 12로 계산합니다.</p>
+<p><b>원금균등상환</b>: 원금이 매달 277,778원으로 같습니다.</p>
+<div class="at-table"><table><thead><tr><th>회차</th><th>이자</th><th>납입액</th></tr></thead><tbody>
+<tr><th>1</th><td class="r">375,000</td><td class="r">652,778</td></tr>
+<tr><th>2</th><td class="r">373,958</td><td class="r">651,736</td></tr>
+<tr><th>3</th><td class="r">372,917</td><td class="r">650,694</td></tr>
+<tr><th>4</th><td class="r">371,875</td><td class="r">649,653</td></tr>
+<tr><th>5</th><td class="r">370,833</td><td class="r">648,611</td></tr>
+</tbody></table></div>
+<p><b>원리금균등상환</b>: 납입액이 매달 506,685원으로 같습니다.</p>
+<div class="at-table"><table><thead><tr><th>회차</th><th>원금</th><th>이자</th></tr></thead><tbody>
+<tr><th>1</th><td class="r">131,685</td><td class="r">375,000</td></tr>
+<tr><th>2</th><td class="r">132,179</td><td class="r">374,506</td></tr>
+<tr><th>3</th><td class="r">132,675</td><td class="r">374,011</td></tr>
+<tr><th>4</th><td class="r">133,172</td><td class="r">373,513</td></tr>
+<tr><th>5</th><td class="r">133,672</td><td class="r">373,014</td></tr>
+</tbody></table></div>
+<p>원금균등 납입액은 매달 약 1,042원씩 줄어, 142회차(12년째)부터 원리금균등보다 적어집니다.</p>
+<h2>실제로 계산해 보기</h2>
+<h3>주택담보대출 2억 원, 30년</h3>
+<p>2026년 10월 예금은행에서 새로 나간 주택담보대출 평균 금리는 연 4.98%였습니다(한국은행 집계, <a href="https://www.fnnews.com/news/202611251011333132" rel="nofollow noopener" target="_blank">파이낸셜뉴스 2026년 11월 25일 보도</a>). 이 금리가 그대로라면 원리금균등은 매달 1,071,200원, 총 이자는 약 1억 8,563만 원입니다. 원금균등은 첫 달 1,385,556원, 총 이자 1억 4,981만 5천 원입니다. 내가 받는 금리는 신용도·상품·우대조건에 따라 다릅니다.</p>
+<h3>같은 대출의 금리가 1%p 높다면</h3>
+<p>2억 원 · 30년 원리금균등에서 금리가 연 5.98%면 월 1,196,531원입니다. 4.98%일 때보다 매달 125,331원, 1년에 약 150만 원을 더 냅니다.</p>
+<h3>3,000만 원을 5년 동안</h3>
+<p>연 6%라고 놓으면 원리금균등은 월 579,984원(총 이자 약 479만 9천 원), 원금균등은 첫 달 650,000원에서 마지막 달 502,500원(총 이자 457만 5천 원)입니다. 기간이 짧아 두 방식의 이자 차이는 약 22만 원입니다.</p>
+<!--PHOTO2-->
+<h2>더 알아보기</h2>
+<ul><li><a href="/guide-loan-repayment-methods.html">대출 상환 방식 비교</a></li>
+<li><a href="/prepayment_penalty_calculator.html">중도상환수수료 계산기</a>: 중간에 갚을 때 드는 수수료를 계산합니다.</li>
+<li><a href="/dsr_calculator.html">DSR 계산기</a>: 소득 대비 원리금 비율을 확인합니다.</li></ul>
+<h2>근거 자료 (2026년 12월 8일 확인)</h2>
+<ul><li><a href="https://finlife.fss.or.kr/finlife/ldng/houseMrtg/list.do?menuNo=700007" rel="nofollow noopener" target="_blank">금융감독원 금융상품한눈에: 주택담보대출 비교와 상환방식 안내</a></li>
+<li><a href="https://www.bok.or.kr/portal/bbs/P0000559/view.do?depth=200690&menuNo=200690&nttId=11067084&programType=newsData&relate=Y" rel="nofollow noopener" target="_blank">한국은행: 통화정책방향 2026년 11월 26일 (기준금리 3.00% → 3.25%)</a></li></ul>
+<p>기준금리는 대출금리와 같은 값이 아닙니다. 은행별 실제 금리는 금융상품한눈에에서 비교하세요.</p>""",
     faq=[("원리금균등과 원금균등 중 어느 쪽이 유리한가요?",
           "총 이자만 보면 원금균등이 유리합니다. 다만 초기 상환액이 커서 소득 대비 부담이 크면 원리금균등이 현실적입니다. 중간에 여유 자금으로 일부 상환할 계획이 있다면 어느 방식이든 이자를 줄일 수 있습니다."),
          ("변동금리 대출도 계산할 수 있나요?",
@@ -267,7 +321,39 @@ add("increase_decrease_calculator",
 <div class="at-table"><table><thead><tr><th>하락률</th><th>원금 회복에 필요한 상승률</th></tr></thead><tbody>
 <tr><th>−10%</th><td class="r">+11.1%</td></tr><tr><th>−20%</th><td class="r">+25.0%</td></tr>
 <tr><th>−30%</th><td class="r">+42.9%</td></tr><tr><th>−50%</th><td class="r">+100%</td></tr>
-</tbody></table></div>""",
+</tbody></table></div>
+<h2>증감액·증감폭·증감률·%p 구분</h2>
+<div class="at-table"><table><thead><tr><th>용어</th><th>계산</th><th>예시</th></tr></thead><tbody>
+<tr><th>증감액(증감량)</th><td>현재 값 − 이전 값</td><td>매출 4,000만 → 4,600만 원: +600만 원</td></tr>
+<tr><th>증감률</th><td>증감액 ÷ 이전 값 × 100</td><td>600만 ÷ 4,000만 × 100 = +15%</td></tr>
+<tr><th>증감폭</th><td>늘거나 준 크기. 값의 단위를 그대로 씀</td><td>매출 증감폭 600만 원</td></tr>
+<tr><th>%p</th><td>나중 % − 처음 %</td><td>상승률 2.8% → 2.7%: −0.1%p</td></tr>
+</tbody></table></div>
+<p>‘증감폭’은 문맥에 따라 단위가 달라집니다. 금액·인원이 변한 크기면 원·명으로, 비율이 변한 크기면 %p로 씁니다.</p>
+<!--PHOTO1-->
+<h2>실제로 계산해 보기</h2>
+<h3>매출 증감률과 감소율</h3>
+<p>월 매출이 4,000만 원에서 4,600만 원이 되면 15% 증가입니다. 반대로 4,600만 원에서 4,000만 원이 되면 600만 ÷ 4,600만 × 100 = 약 13.04% 감소입니다. 줄어든 금액은 같지만 나누는 기준값이 다릅니다.</p>
+<h3>소비자물가 상승률 (2026년 11월)</h3>
+<p>국가데이터처의 총지수(2020년=100)는 2025년 11월 117.20, 2026년 10월 120.73, 2026년 11월 120.40입니다.</p>
+<div class="at-table"><table><thead><tr><th>비교</th><th>계산</th><th>결과</th></tr></thead><tbody>
+<tr><th>전년동월비</th><td>(120.40 − 117.20) ÷ 117.20 × 100</td><td class="r">+2.7%</td></tr>
+<tr><th>전월비</th><td>(120.40 − 120.73) ÷ 120.73 × 100</td><td class="r">−0.3%</td></tr>
+</tbody></table></div>
+<p>10월 전년동월비는 2.8%였으므로 11월 상승률은 0.1%p 낮아졌습니다. 상승률이 낮아진 것이지 1년 전보다 물가가 내린 것은 아닙니다.</p>
+<h3>엑셀 증감률 수식</h3>
+<p>A2에 이전 값 4000, B2에 현재 값 4600을 넣고 C2에 아래 수식을 입력한 뒤, 홈 탭의 백분율 스타일을 누르면 15%로 보입니다. 수식에 ×100을 붙이지 않습니다.</p>
+<div class="at-formula">=(B2-A2)/A2</div>
+<p>이전 값이 비었거나 0인 행이 섞여 있으면 <code>=IF(A2=0,"-",(B2-A2)/A2)</code>를 쓰면 오류 대신 ‘-’가 표시됩니다.</p>
+<!--PHOTO2-->
+<h2>더 알아보기</h2>
+<ul><li><a href="/guide-increase-rate-formula.html">증가율 계산 공식 정리</a></li>
+<li><a href="/guide-percent-vs-percentage-point.html">퍼센트와 퍼센트포인트 차이</a></li>
+<li><a href="/percent_calculator.html">퍼센트 계산기</a>: 전체의 몇 %인지, N% 오른 값이 얼마인지 계산합니다.</li></ul>
+<h2>근거 자료 (2026년 12월 8일 확인)</h2>
+<ul><li><a href="https://mods.go.kr/menu.es?mid=b70202020000" rel="nofollow noopener" target="_blank">국가데이터처: 소비자물가지수 등락률 계산식(전월비·전년동월비)과 %p 기여도</a></li>
+<li><a href="https://mods.go.kr/cpidtval.es?mid=b70201010000" rel="nofollow noopener" target="_blank">국가데이터처: 소비자물가 총지수 동향</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/calculate-percentages" rel="nofollow noopener" target="_blank">Microsoft 지원: Excel에서 백분율·증감 계산 (영문)</a></li></ul>""",
     faq=[("이전 값이 0이면 어떻게 하나요?",
           "0으로 나눌 수 없어 증감률을 계산할 수 없습니다. 이 경우에는 증감액(현재 값 − 이전 값)으로 표현합니다."),
          ("마이너스 값끼리 비교해도 되나요?",

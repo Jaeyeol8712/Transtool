@@ -281,7 +281,9 @@
   "t-won-1"
  ],
  "increase_decrease_calculator.html": [
-  "t-calculator-3"
+  "t-calculator-3",
+  "b-1208s2-price-drop",
+  "b-1208s2-price-shelf"
  ],
  "interior_calculator.html": [
   "t-interior-3"
@@ -293,7 +295,9 @@
   "t-clover-1"
  ],
  "loan_calculator.html": [
-  "t-apartment-3"
+  "t-apartment-3",
+  "t-apartment-6",
+  "b-1208s-bok-bank"
  ],
  "lotto_generator.html": [
   "t-lotto-1"
