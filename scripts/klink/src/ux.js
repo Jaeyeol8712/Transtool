@@ -57,7 +57,7 @@ const REQ_T = {
   ja: { btn: '見つからない？追加をリクエスト', title: '場所の追加リクエスト', lead: 'リクエストが多い場所から追加します。', q: '場所の名前', note: 'メモ（任意、例：どの地域か）', send: 'リクエストを送る', done: 'リクエストを受け付けました。ありがとうございます！', fail: '送れませんでした。少し後でお試しください。', many: '今日はリクエストが多すぎます。' }
 };
 const Req = {
-  on: false,   // Supabase place_requests 표를 만든 뒤 true 로 켠다 (대표가 12/7 월요일에 만들 예정)
+  on: true,    // 2026-12-07 대표가 Supabase place_requests 표 생성·권한 부여, api 시험 통과 후 켬
   t: () => REQ_T[S.lang] || REQ_T.en,
   button: q => `<button class="btn ghost block k-reqbtn" data-req="${esc(q)}">${ICONS.plus || ''}${esc(Req.t().btn)}</button>`,
   open(q) {
