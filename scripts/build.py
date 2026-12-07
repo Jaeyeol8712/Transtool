@@ -583,7 +583,7 @@ PAGES["percent_calculator.html"]["updated"] = "2026-12-05"
 # 2026-12-06: 간판 글 보강 2일차 평수 계산기 (대표 지시)
 PAGES["pyeong_calculator.html"]["updated"] = "2026-12-06"
 # 2026-12-07: 간판 글 보강 3일차
-for _f in ("character_counter.html",):
+for _f in ("character_counter.html", "yeonsu-hambak.html"):
     PAGES[_f]["updated"] = "2026-12-07"
 
 
