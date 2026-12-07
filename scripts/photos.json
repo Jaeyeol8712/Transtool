@@ -6843,5 +6843,53 @@
   "height": 3000,
   "alt": "뚝배기에 끓인 청국장찌개와 반찬",
   "caption": "청국장찌개 예시 사진 (본문 가게의 음식이 아니에요)"
+ },
+ "b-1208s2-price-drop": {
+  "id": "commons:107665899",
+  "title": "2021-06-28 E-ink price tag in Sydney supermarket.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/2021-06-28_E-ink_price_tag_in_Sydney_supermarket.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "creator": "Maksym Kozlenko",
+  "creator_url": null,
+  "license": "by-sa",
+  "license_version": "4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:2021-06-28_E-ink_price_tag_in_Sydney_supermarket.jpg",
+  "source": "wikimedia",
+  "width": 4032,
+  "height": 3024,
+  "alt": "마트 선반의 가격 인하 전자 가격표",
+  "caption": "호주 마트의 가격 인하 표시 (2021년 자료 사진)"
+ },
+ "b-1208s2-price-shelf": {
+  "id": "commons:32852404",
+  "title": "ESL Price Tag.JPG",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/ESL_Price_Tag.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "creator": "Banku",
+  "creator_url": null,
+  "license": "by-sa",
+  "license_version": "4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:ESL_Price_Tag.JPG",
+  "source": "wikimedia",
+  "width": 3264,
+  "height": 2448,
+  "alt": "향신료 병 아래 전자 가격표가 줄지은 마트 선반",
+  "caption": "마트 선반의 전자 가격표 (자료 사진)"
+ },
+ "b-1208s-bok-bank": {
+  "id": "commons:106836902",
+  "title": "Shinhan Bank 20190608 001.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Shinhan_Bank_20190608_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "creator": "Mobius6",
+  "creator_url": null,
+  "license": "by-sa",
+  "license_version": "4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Shinhan_Bank_20190608_001.jpg",
+  "source": "wikimedia",
+  "width": 3000,
+  "height": 2000,
+  "alt": "서울 도심의 은행 본점 건물",
+  "caption": "서울의 은행 본점 건물 — 특정 은행 상품과 관련 없는 자료 사진"
  }
 }
