@@ -173,3 +173,36 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 .g-cl img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .g-cl b{position:absolute;right:-6px;top:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--cobalt);color:#fff;font-size:13px;font-weight:900;line-height:20px;border:2px solid #fff;font-family:var(--sans)}
 .g-cl:not(:has(img)) b{position:static;border:0;font-size:17px;line-height:46px;background:none}
+/* 5. 위쪽 막대: 휴대폰은 모든 탭에서 예전 막대 숨김 */
+@media (max-width:979px){
+  .app,.app.t-home,.app.t-mine,.app.k-hidebar{grid-template-rows:var(--safe-t) minmax(0,1fr) calc(var(--tabbar) + var(--safe-b))!important}
+  .app .appbar{visibility:hidden;padding:0!important;border:0!important;overflow:hidden}
+  .app.t-map #ovl .ov-top{top:calc(10px + var(--safe-t))}
+}
+@media (min-width:980px){.v2-hd-sm{display:none}}
+.v2-top{padding:calc(10px + var(--safe-t)) 16px 0}
+.v2-hd-sm{margin-bottom:6px}
+.v2-hd-sm .v2-brand{text-decoration:none;color:var(--ink)}
+.v2-mine .v2-hd-sm{margin:-4px 0 10px}
+.v2-back{display:inline-block;margin-top:28px;font-size:13px;font-weight:700;color:var(--mute);text-decoration:none}
+/* 4. 준비물 진행 */
+.v2-prep{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;font-size:13px;font-weight:700;color:var(--ink2);text-align:left}
+.v2-prep i{flex:1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.v2-prep i b{display:block;height:100%;background:var(--cobalt);border-radius:3px}
+/* 3. 일정: 지난 곳·지금 갈 곳 */
+.tl .ent.v2-past{opacity:.45;filter:grayscale(1)}
+.tl .ent.v2-now .bx{box-shadow:0 0 0 2px var(--cobalt),var(--sh2)}
+.k-next{background:#fff!important;color:var(--ink)!important;border-radius:20px!important;box-shadow:0 10px 28px rgba(18,21,31,.16)!important;border-left:6px solid var(--cobalt)}
+.tl .ent .bx{border-radius:16px}
+/* 2. 장소 상세 (C) */
+.p2-path{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--faint)}
+.p2-path button,.p2-path span{height:30px;padding:0 12px;border-radius:15px;background:#fff;box-shadow:var(--sh1);font-size:13px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center}
+.p2-path span{background:var(--cobalt-soft);color:var(--cobalt)}
+.p2-name{font-size:26px!important;font-weight:900!important;letter-spacing:-.6px;margin-top:12px!important}
+.p2-hero{border-radius:20px!important;overflow:hidden}
+.p2-nums{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;background:none!important;padding:0!important}
+.p2-nums>div{background:#fff;border-radius:16px;padding:12px 10px;text-align:center;box-shadow:var(--sh1)}
+.p2-nums b{display:block;font-size:16px;font-weight:900;color:var(--ink)}
+.p2-nums small{font-size:12px;color:var(--mute)}
+.p2-acts .btn,.p2-go{border-radius:14px!important;height:48px}
+.p2-near{border-radius:16px!important;background:#fff}

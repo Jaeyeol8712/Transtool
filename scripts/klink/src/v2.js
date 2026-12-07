@@ -111,7 +111,7 @@ function panelHome() {
       <button class="v2-chip" data-act="v2date" aria-label="${esc(t.date)}">${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</button></header>
     <h1 class="v2-h1">${esc(t.h1)}</h1><p class="v2-lede">${esc(t.lede)}</p>
     <label class="v2-search">${V2_IC.search}<span class="vh">${esc(t.ph)}</span><input id="v2q" type="search" placeholder="${esc(t.ph)}" autocomplete="off" enterkeyhint="search"></label>
-    ${v2Ticket()}${v2Regions()}${v2Courses()}</div>`;
+    ${v2Ticket()}${v2Regions()}${v2Courses()}<a class="v2-back" href="/">← ${esc(t.site)}</a></div>`;
 }
 
 /* ---------- 내 여행 ---------- */
@@ -124,7 +124,7 @@ function panelMine() {
     const name = rs.slice(0, 3).map(rn).join(' · ');
     card = `<div class="v2-plan"><small>${esc(t.cur)}</small><b>${esc(name)}</b>
       <p>${esc(F.date(ds[0]))} – ${esc(F.date(ds[ds.length - 1]))} · ${esc(t.nDays(ds.length))} · ${esc(t.nPlaces(n))}${S.plan ? ' · ' + esc(t.planned) : ''}</p>
-      <div class="row"><button class="v2-btn" data-act="v2go" data-v="plan">${esc(t.openPlan)}</button><button class="v2-btn ghost" data-act="v2go" data-v="map">${esc(t.openMap)}</button></div></div>`;
+      ${v2Prep()}<div class="row"><button class="v2-btn" data-act="v2go" data-v="plan">${esc(t.openPlan)}</button><button class="v2-btn ghost" data-act="v2go" data-v="map">${esc(t.openMap)}</button></div></div>`;
   }
   const others = typeof tripCount === 'function' ? tripCount() - 1 : 0;
   const inner = seg ? panelPrep() : panelSaved();
@@ -192,3 +192,32 @@ function v2First() {
 }
 /* 언어 버튼 표기: KO / EN / JA / 中文 (대표 지시 2026-12-05) */
 try { LANGS.forEach(x => { if (V2_CODE[x[0]]) x[2] = V2_CODE[x[0]]; }); } catch (e) {}
+
+/* 4. 내 여행 카드: 준비물 진행 막대 */
+function v2Prep() {
+  try { const it = chkItems(), d = chkState().done, n = it.filter(x => d[x.k]).length, t = VT();
+    return `<button class="v2-prep" data-act="v2seg" data-v="prep"><span>${esc(t.prep(n, it.length))}</span><i><b style="width:${it.length ? Math.round(n / it.length * 100) : 0}%"></b></i></button>`; } catch (e) { return ''; }
+}
+/* 5. 위쪽 막대 통일: 휴대폰에서는 예전 막대를 숨기고, 일정·내 여행 위에 홈과 같은 작은 머리말을 둔다 */
+function v2Head() {
+  const t = VT(), ds = tripDates();
+  return `<header class="v2-hd v2-hd-sm"><a class="v2-brand" href="/" aria-label="어라운드툴 홈으로"><span class="mk">${V2_PIN}</span>${esc(t.brand)}</a><span class="sp"></span>
+    <button class="v2-chip" data-act="v2lang" aria-label="${esc(t.lang)}">${V2_CODE[S.lang] || 'EN'}</button>
+    <button class="v2-chip" data-act="v2date" aria-label="${esc(t.date)}">${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</button></header>`;
+}
+{
+  const _pp = panelPlan, _pm = panelMine;
+  panelPlan = function () { return `<div class="v2-top">${v2Head()}</div>` + _pp.apply(this, arguments); };
+  panelMine = function () { return _pm.apply(this, arguments).replace('<div class="v2-mine">', `<div class="v2-mine">${v2Head()}`); };
+}
+/* 3. 일정: 여행 중 오늘 일정에서 지난 곳은 회색 */
+{
+  const _rp = renderPanel;
+  renderPanel = function () { const r = _rp.apply(this, arguments);
+    try { if (S.ui.tab === 'plan' && typeof nextStop === 'function') { const ns = nextStop();
+      if (ns && ns.day === S.ui.day) { const ents = [...document.querySelectorAll('#pin .tl .ent')]; const nid = ns.o && ns.o.e && ns.o.e.id;
+        const at = nid ? ents.findIndex(e => e.querySelector(`[data-v="${nid}"]`)) : ents.length;
+        ents.forEach((e, i) => { if (i < at && !e.classList.contains('first')) e.classList.add('v2-past'); });
+        if (at >= 0 && ents[at]) ents[at].classList.add('v2-now'); } } } catch (e) {}
+    return r; };
+}

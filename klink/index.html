@@ -1193,6 +1193,39 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 .g-cl img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .g-cl b{position:absolute;right:-6px;top:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--cobalt);color:#fff;font-size:13px;font-weight:900;line-height:20px;border:2px solid #fff;font-family:var(--sans)}
 .g-cl:not(:has(img)) b{position:static;border:0;font-size:17px;line-height:46px;background:none}
+/* 5. 위쪽 막대: 휴대폰은 모든 탭에서 예전 막대 숨김 */
+@media (max-width:979px){
+  .app,.app.t-home,.app.t-mine,.app.k-hidebar{grid-template-rows:var(--safe-t) minmax(0,1fr) calc(var(--tabbar) + var(--safe-b))!important}
+  .app .appbar{visibility:hidden;padding:0!important;border:0!important;overflow:hidden}
+  .app.t-map #ovl .ov-top{top:calc(10px + var(--safe-t))}
+}
+@media (min-width:980px){.v2-hd-sm{display:none}}
+.v2-top{padding:calc(10px + var(--safe-t)) 16px 0}
+.v2-hd-sm{margin-bottom:6px}
+.v2-hd-sm .v2-brand{text-decoration:none;color:var(--ink)}
+.v2-mine .v2-hd-sm{margin:-4px 0 10px}
+.v2-back{display:inline-block;margin-top:28px;font-size:13px;font-weight:700;color:var(--mute);text-decoration:none}
+/* 4. 준비물 진행 */
+.v2-prep{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;font-size:13px;font-weight:700;color:var(--ink2);text-align:left}
+.v2-prep i{flex:1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.v2-prep i b{display:block;height:100%;background:var(--cobalt);border-radius:3px}
+/* 3. 일정: 지난 곳·지금 갈 곳 */
+.tl .ent.v2-past{opacity:.45;filter:grayscale(1)}
+.tl .ent.v2-now .bx{box-shadow:0 0 0 2px var(--cobalt),var(--sh2)}
+.k-next{background:#fff!important;color:var(--ink)!important;border-radius:20px!important;box-shadow:0 10px 28px rgba(18,21,31,.16)!important;border-left:6px solid var(--cobalt)}
+.tl .ent .bx{border-radius:16px}
+/* 2. 장소 상세 (C) */
+.p2-path{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--faint)}
+.p2-path button,.p2-path span{height:30px;padding:0 12px;border-radius:15px;background:#fff;box-shadow:var(--sh1);font-size:13px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center}
+.p2-path span{background:var(--cobalt-soft);color:var(--cobalt)}
+.p2-name{font-size:26px!important;font-weight:900!important;letter-spacing:-.6px;margin-top:12px!important}
+.p2-hero{border-radius:20px!important;overflow:hidden}
+.p2-nums{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;background:none!important;padding:0!important}
+.p2-nums>div{background:#fff;border-radius:16px;padding:12px 10px;text-align:center;box-shadow:var(--sh1)}
+.p2-nums b{display:block;font-size:16px;font-weight:900;color:var(--ink)}
+.p2-nums small{font-size:12px;color:var(--mute)}
+.p2-acts .btn,.p2-go{border-radius:14px!important;height:48px}
+.p2-near{border-radius:16px!important;background:#fff}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -4734,7 +4767,7 @@ function panelHome() {
       <button class="v2-chip" data-act="v2date" aria-label="${esc(t.date)}">${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</button></header>
     <h1 class="v2-h1">${esc(t.h1)}</h1><p class="v2-lede">${esc(t.lede)}</p>
     <label class="v2-search">${V2_IC.search}<span class="vh">${esc(t.ph)}</span><input id="v2q" type="search" placeholder="${esc(t.ph)}" autocomplete="off" enterkeyhint="search"></label>
-    ${v2Ticket()}${v2Regions()}${v2Courses()}</div>`;
+    ${v2Ticket()}${v2Regions()}${v2Courses()}<a class="v2-back" href="/">← ${esc(t.site)}</a></div>`;
 }
 
 /* ---------- 내 여행 ---------- */
@@ -4747,7 +4780,7 @@ function panelMine() {
     const name = rs.slice(0, 3).map(rn).join(' · ');
     card = `<div class="v2-plan"><small>${esc(t.cur)}</small><b>${esc(name)}</b>
       <p>${esc(F.date(ds[0]))} – ${esc(F.date(ds[ds.length - 1]))} · ${esc(t.nDays(ds.length))} · ${esc(t.nPlaces(n))}${S.plan ? ' · ' + esc(t.planned) : ''}</p>
-      <div class="row"><button class="v2-btn" data-act="v2go" data-v="plan">${esc(t.openPlan)}</button><button class="v2-btn ghost" data-act="v2go" data-v="map">${esc(t.openMap)}</button></div></div>`;
+      ${v2Prep()}<div class="row"><button class="v2-btn" data-act="v2go" data-v="plan">${esc(t.openPlan)}</button><button class="v2-btn ghost" data-act="v2go" data-v="map">${esc(t.openMap)}</button></div></div>`;
   }
   const others = typeof tripCount === 'function' ? tripCount() - 1 : 0;
   const inner = seg ? panelPrep() : panelSaved();
@@ -4815,6 +4848,35 @@ function v2First() {
 }
 /* 언어 버튼 표기: KO / EN / JA / 中文 (대표 지시 2026-12-05) */
 try { LANGS.forEach(x => { if (V2_CODE[x[0]]) x[2] = V2_CODE[x[0]]; }); } catch (e) {}
+
+/* 4. 내 여행 카드: 준비물 진행 막대 */
+function v2Prep() {
+  try { const it = chkItems(), d = chkState().done, n = it.filter(x => d[x.k]).length, t = VT();
+    return `<button class="v2-prep" data-act="v2seg" data-v="prep"><span>${esc(t.prep(n, it.length))}</span><i><b style="width:${it.length ? Math.round(n / it.length * 100) : 0}%"></b></i></button>`; } catch (e) { return ''; }
+}
+/* 5. 위쪽 막대 통일: 휴대폰에서는 예전 막대를 숨기고, 일정·내 여행 위에 홈과 같은 작은 머리말을 둔다 */
+function v2Head() {
+  const t = VT(), ds = tripDates();
+  return `<header class="v2-hd v2-hd-sm"><a class="v2-brand" href="/" aria-label="어라운드툴 홈으로"><span class="mk">${V2_PIN}</span>${esc(t.brand)}</a><span class="sp"></span>
+    <button class="v2-chip" data-act="v2lang" aria-label="${esc(t.lang)}">${V2_CODE[S.lang] || 'EN'}</button>
+    <button class="v2-chip" data-act="v2date" aria-label="${esc(t.date)}">${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</button></header>`;
+}
+{
+  const _pp = panelPlan, _pm = panelMine;
+  panelPlan = function () { return `<div class="v2-top">${v2Head()}</div>` + _pp.apply(this, arguments); };
+  panelMine = function () { return _pm.apply(this, arguments).replace('<div class="v2-mine">', `<div class="v2-mine">${v2Head()}`); };
+}
+/* 3. 일정: 여행 중 오늘 일정에서 지난 곳은 회색 */
+{
+  const _rp = renderPanel;
+  renderPanel = function () { const r = _rp.apply(this, arguments);
+    try { if (S.ui.tab === 'plan' && typeof nextStop === 'function') { const ns = nextStop();
+      if (ns && ns.day === S.ui.day) { const ents = [...document.querySelectorAll('#pin .tl .ent')]; const nid = ns.o && ns.o.e && ns.o.e.id;
+        const at = nid ? ents.findIndex(e => e.querySelector(`[data-v="${nid}"]`)) : ents.length;
+        ents.forEach((e, i) => { if (i < at && !e.classList.contains('first')) e.classList.add('v2-past'); });
+        if (at >= 0 && ents[at]) ents[at].classList.add('v2-now'); } } } catch (e) {}
+    return r; };
+}
 
 </script>
 <script>
