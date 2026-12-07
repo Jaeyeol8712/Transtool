@@ -64,6 +64,14 @@ textarea{min-height:240px;resize:vertical;line-height:1.7}
 .toast.on{opacity:1}
 .login{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center}
 .login p{color:var(--sub);margin:6px 0 16px}
+.sec{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 14px}
+.sec h2{font-size:18px;margin:0 0 4px;letter-spacing:-.01em}.sec .lead{margin:0 0 12px;font-size:14px}
+.prof{display:flex;align-items:center;gap:14px}.prof .av{width:56px;height:56px}.prof b{font-size:19px;display:block}
+.row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.row .tx{flex:1;min-width:0}.row .tx a{font-weight:700;text-decoration:none}.row small{display:block;color:var(--sub);font-size:13px}
+.kv{width:100%;border-collapse:collapse;font-size:14px}.kv th,.kv td{text-align:left;vertical-align:top;padding:10px 0;border-top:1px solid var(--line)}.kv tr:first-child th,.kv tr:first-child td{border-top:0}.kv th{width:34%;color:var(--sub);font-weight:600;padding-right:10px}
+.pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pl span{background:var(--bg);border-radius:999px;padding:3px 10px;font-size:13px}
+.danger{color:var(--hot);border-color:#F3C4C7}
 .sk{height:96px;border-radius:16px;background:linear-gradient(90deg,#eef1f6,#f7f8fb,#eef1f6);background-size:200% 100%;animation:sk 1.2s infinite}
 @keyframes sk{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}.toast{transition:none}}
@@ -119,7 +127,7 @@ function login(next){try{sessionStorage.setItem('story_next',next||location.path
 var ME=null;
 function drawWho(){
   who.innerHTML='';
-  if(ME){who.appendChild(h('a',{href:'/story/?mine=1',class:'who','aria-label':'내 글 보기'},[ME.pic?h('img',{class:'av',src:ME.pic,alt:''}):h('span',{class:'av'}),h('span',{text:ME.name})]))}
+  if(ME){who.appendChild(h('a',{href:'/story/?me=1',class:'who','aria-label':'마이페이지'},[ME.pic?h('img',{class:'av',src:ME.pic,alt:''}):h('span',{class:'av'}),h('span',{text:ME.name})]))}
   else who.appendChild(h('button',{class:'btn kakao sm',onclick:function(){login()}},['카카오 로그인']));
 }
 function loadMe(){if(!loadAuth()){ME=null;drawWho();return Promise.resolve()}return api('/me').then(function(j){ME=j.user||null;if(!ME)saveAuth(null);try{ME?localStorage.setItem('at_story_me',JSON.stringify(ME)):localStorage.removeItem('at_story_me')}catch(e){}drawWho()})}
@@ -165,7 +173,7 @@ function viewList(q){
 }
 function viewLogin(msg,next){
   app.innerHTML='';
-  app.appendChild(h('div',{class:'login'},[h('h1',{text:'로그인이 필요해요'}),h('p',{text:msg}),h('button',{class:'btn kakao block',onclick:function(){login(next)}},['카카오로 시작하기']),h('p',{style:'font-size:13px;margin:12px 0 0',text:'카카오 닉네임과 프로필 사진이 글쓴이로 표시됩니다.'})]));
+  app.appendChild(h('div',{class:'login'},[h('h1',{text:'로그인이 필요해요'}),h('p',{text:msg}),h('button',{class:'btn kakao block',onclick:function(){login(next)}},['카카오로 시작하기']),h('p',{style:'font-size:13px;margin:12px 0 0',text:'만 14세 이상만 가입할 수 있어요. 카카오 닉네임과 프로필 사진이 글쓴이로 표시됩니다.'}),h('p',{style:'font-size:13px;margin:6px 0 0'},[h('a',{href:'/privacy.html'},['개인정보처리방침'])])]));
 }
 function viewPost(id){
   if(!ME)return viewLogin('회원이 쓴 여행 이야기예요. 카카오로 로그인하면 바로 읽을 수 있어요.','/story/?id='+id);
@@ -186,7 +194,7 @@ function viewPost(id){
     var acts=h('div',{class:'acts'});
     acts.appendChild(h('button',{class:'btn ink',onclick:function(){share(p)}},['공유하기']));
     if(p.region&&RN[p.region])acts.appendChild(h('a',{class:'btn ghost',href:'/klink/#'+p.region},[RN[p.region]+' 지도에서 보기']));
-    if(p.mine)acts.appendChild(h('button',{class:'btn ghost',onclick:function(){del(p.id)}},['글 지우기']));
+    if(p.mine){acts.appendChild(link('/story/?edit='+p.id,'btn ghost',['고치기']));acts.appendChild(h('button',{class:'btn ghost',onclick:function(){del(p.id)}},['지우기']))}
     art.appendChild(acts);app.appendChild(art);
     track('story_view',{id:id});
   });
@@ -199,7 +207,7 @@ function share(p){
 }
 function del(id){
   if(!confirm('이 글을 지울까요? 목록과 글 주소에서 더 이상 보이지 않습니다.'))return;
-  api('/stories/'+id,{method:'DELETE'}).then(function(j){if(j.ok){toast('글을 지웠어요');go('/story/?mine=1')}else toast('지우지 못했어요. 다시 시도해 주세요.')});
+  api('/stories/'+id,{method:'DELETE'}).then(function(j){if(j.ok){toast('글을 지웠어요');go('/story/?me=1')}else toast('지우지 못했어요. 다시 시도해 주세요.')});
 }
 /* 사진 줄이기: 긴 변 1280px, JPEG */
 function shrink(file){
@@ -210,18 +218,21 @@ function shrink(file){
     img.onerror=function(){URL.revokeObjectURL(url);no()};img.src=url;
   });
 }
-function viewWrite(q){
+function viewWrite(q,P){
   if(!ME)return viewLogin('이야기를 쓰려면 로그인해 주세요.','/story/?write=1');
+  var eid=q.get('edit');
+  if(eid&&!P){app.innerHTML='';app.appendChild(h('div',{class:'sk',style:'height:300px'}));return api('/stories/'+eid).then(function(j){if(!j.data||!j.data.mine){app.innerHTML='';app.appendChild(h('div',{class:'empty',text:'고칠 수 있는 글이 아니에요.'}));return}viewWrite(q,j.data)})}
   app.innerHTML='';
   app.appendChild(link('/story/','back',['← 여행 이야기']));
-  app.appendChild(h('h1',{text:'여행 이야기 쓰기'}));
+  app.appendChild(h('h1',{text:P?'이야기 고치기':'여행 이야기 쓰기'}));
   app.appendChild(h('div',{class:'rule'},[h('b',{text:'올리기 전에 확인해 주세요'}),'직접 다녀온 여행만 써 주세요. 광고·홍보 글, 다른 사람이 찍은 사진, 다른 사람 얼굴이 크게 나온 사진은 올리지 마세요. 글은 올리는 즉시 모두에게 공개됩니다.']));
   var photos=[],busy=false;
   var title=h('input',{type:'text',id:'w-t',maxlength:'60',placeholder:'예: 비 오는 날 경주 대릉원 산책'});
   var reg=regionSelect('w-r',q.get('region')||'','지역 고르기 (선택)');
   var body=h('textarea',{id:'w-b',maxlength:'8000',placeholder:'언제, 누구와, 어디를 다녀왔는지, 좋았던 점과 아쉬웠던 점, 다음 사람에게 알려 주고 싶은 팁을 적어 주세요.'});
   var cnt=h('p',{class:'hint',text:'0 / 8,000자'});body.oninput=function(){cnt.textContent=body.value.length.toLocaleString()+' / 8,000자';try{localStorage.setItem('story_draft',JSON.stringify({t:title.value,r:reg.value,b:body.value}))}catch(e){}};title.oninput=body.oninput;
-  try{var dr=JSON.parse(localStorage.getItem('story_draft')||'null');if(dr){title.value=dr.t||'';body.value=dr.b||'';if(dr.r)reg.value=dr.r;body.oninput()}}catch(e){}
+  if(P){title.value=P.title;body.value=P.body;if(P.region)reg.value=P.region;cnt.textContent=body.value.length.toLocaleString()+' / 8,000자';title.oninput=body.oninput=function(){cnt.textContent=body.value.length.toLocaleString()+' / 8,000자'};(P.photos||[]).forEach(function(u){photos.push({url:u,prev:u})})}
+  else try{var dr=JSON.parse(localStorage.getItem('story_draft')||'null');if(dr){title.value=dr.t||'';body.value=dr.b||'';if(dr.r)reg.value=dr.r;body.oninput()}}catch(e){}
   var file=h('input',{type:'file',id:'w-p',accept:'image/*',multiple:'',style:'position:absolute;opacity:0;width:1px;height:1px'});
   var thumbs=h('div',{class:'thumbs'});
   function drawThumbs(){thumbs.innerHTML='';photos.forEach(function(p,i){thumbs.appendChild(h('div',null,[h('img',{src:p.prev,alt:'사진 '+(i+1)}),h('button',{type:'button','aria-label':'사진 '+(i+1)+' 빼기',onclick:function(){photos.splice(i,1);drawThumbs()}},['×'])]))});pick.disabled=photos.length>=5;pick.textContent=photos.length?'사진 더 고르기 ('+photos.length+'/5)':'사진 고르기 (최대 5장)'}
@@ -229,7 +240,7 @@ function viewWrite(q){
   file.onchange=function(){var fs=[].slice.call(file.files).slice(0,5-photos.length);file.value='';
     Promise.all(fs.map(function(f){return shrink(f).then(function(b){return{blob:b,prev:URL.createObjectURL(b)}},function(){return null})})).then(function(rs){rs.forEach(function(r){if(r)photos.push(r)});drawThumbs()})};
   var msg=h('p',{class:'msg',role:'alert'});
-  var send=h('button',{type:'submit',class:'btn brand block'},['올리기']);
+  var send=h('button',{type:'submit',class:'btn brand block'},[P?'고친 내용 저장':'올리기']);
   var form=h('form',{novalidate:''},[
     h('div',{class:'f'},[h('label',{for:'w-t',text:'제목'}),title]),
     h('div',{class:'f'},[h('label',{for:'w-r',text:'지역'}),reg]),
@@ -242,20 +253,88 @@ function viewWrite(q){
     if(body.value.trim().length<20){msg.textContent='이야기를 20자 이상 적어 주세요.';body.focus();return}
     busy=true;send.disabled=true;var urls=[];
     var chain=Promise.resolve();
-    photos.forEach(function(p,i){chain=chain.then(function(){send.textContent='사진 올리는 중 '+(i+1)+'/'+photos.length;return api('/stories/photo',{method:'POST',headers:{'Content-Type':'image/jpeg'},body:p.blob}).then(function(j){if(!j.url)throw j;urls.push(j.url)})})});
-    chain.then(function(){send.textContent='글 올리는 중';return api('/stories',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:title.value,region:reg.value||null,body:body.value,photos:urls})})})
-    .then(function(j){if(!j.id)throw j;try{localStorage.removeItem('story_draft')}catch(e){}track('story_post',{region:reg.value||''});toast('이야기를 올렸어요');go('/story/?id='+j.id)})
-    .catch(function(j){busy=false;send.disabled=false;send.textContent='올리기';
+    photos.forEach(function(p,i){chain=chain.then(function(){if(p.url){urls.push(p.url);return}send.textContent='사진 올리는 중 '+(i+1)+'/'+photos.length;return api('/stories/photo',{method:'POST',headers:{'Content-Type':'image/jpeg'},body:p.blob}).then(function(j){if(!j.url)throw j;urls.push(j.url)})})});
+    chain.then(function(){send.textContent='저장 중';return api(P?'/stories/'+P.id:'/stories',{method:P?'PATCH':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:title.value,region:reg.value||null,body:body.value,photos:urls})})})
+    .then(function(j){if(!j.id)throw j;if(!P)try{localStorage.removeItem('story_draft')}catch(e){}track(P?'story_edit':'story_post',{region:reg.value||''});toast(P?'고친 내용을 저장했어요':'이야기를 올렸어요');go('/story/?id='+j.id)})
+    .catch(function(j){busy=false;send.disabled=false;send.textContent=P?'고친 내용 저장':'올리기';
       var e=j&&j.error;msg.textContent=e==='login'?'로그인이 끝났어요. 다시 로그인한 뒤 올려 주세요. 쓰던 글은 남아 있어요.':e==='rate_limited'?'오늘은 더 올릴 수 없어요. 내일 다시 올려 주세요.':e==='too_large'?'사진이 너무 커요. 다른 사진을 골라 주세요.':'올리지 못했어요. 잠시 뒤 다시 눌러 주세요.'});
   };
   app.appendChild(form);drawThumbs();
+}
+/* ── 마이페이지 ── */
+function klinkData(){
+  var d=null;try{d=JSON.parse(localStorage.getItem('klink-v3')||'null')}catch(e){}
+  if(!d)return [];
+  var out=[];
+  var cur={saved:d.saved||[],trip:d.trip,plan:d.plan,now:true};if(cur.saved.length)out.push(cur);
+  (d.trips||[]).forEach(function(t){if(t.id!==d.tripId&&(t.saved||[]).length)out.push({saved:t.saved,trip:t.trip,plan:t.plan})});
+  return out;
+}
+var PL=null;
+function places(){return PL?Promise.resolve(PL):fetch('/story/places.json').then(function(r){return r.json()}).then(function(j){PL=j;return j}).catch(function(){return{}})}
+function fmtDay(s){if(!s)return'';var t=new Date(s);return isNaN(t)?'':t.getFullYear()+'년 '+(t.getMonth()+1)+'월 '+t.getDate()+'일'}
+function viewMe(){
+  if(!ME)return viewLogin('마이페이지는 로그인한 뒤 볼 수 있어요.','/story/?me=1');
+  app.innerHTML='';
+  app.appendChild(h('h1',{text:'마이페이지'}));
+  app.appendChild(h('p',{class:'lead',text:'내 글, 저장한 K링크, 내 정보와 권한을 한곳에서 관리해요.'}));
+  // 프로필
+  app.appendChild(h('section',{class:'sec'},[h('div',{class:'prof'},[ME.pic?h('img',{class:'av',src:ME.pic,alt:''}):h('span',{class:'av'}),h('div',null,[h('b',{text:ME.name}),h('small',{style:'color:var(--sub)',text:'카카오로 가입'+(ME.joined?' · '+fmtDay(ME.joined):'')})])]),
+    h('div',{class:'acts',style:'border-top:0;padding-top:0'},[link('/story/?write=1','btn brand sm',['이야기 쓰기']),h('button',{class:'btn ghost sm',onclick:function(){saveAuth(null);ME=null;toast('로그아웃했어요');location.href='/'}},['로그아웃'])])]));
+  // 내 글
+  var mine=h('section',{class:'sec',id:'my-posts'},[h('h2',{text:'내가 쓴 이야기'}),h('p',{class:'lead',text:'제목을 누르면 글을 볼 수 있어요. 고치거나 지울 수 있어요.'}),h('div',{class:'sk',style:'height:60px'})]);
+  app.appendChild(mine);
+  api('/stories?mine=1').then(function(j){
+    mine.removeChild(mine.lastChild);var d=j.data||[];
+    if(!d.length){mine.appendChild(h('div',{class:'empty'},['아직 쓴 글이 없어요. ',link('/story/?write=1','',['첫 이야기 쓰기'])]));return}
+    var tv=0;d.forEach(function(p){tv+=p.views});
+    mine.querySelector('.lead').textContent='글 '+d.length+'개 · 전체 조회 '+tv.toLocaleString()+'회';
+    d.forEach(function(p){mine.appendChild(h('div',{class:'row'},[h('div',{class:'tx'},[link('/story/?id='+p.id,'',[p.title]),h('small',{text:(p.region&&RN[p.region]?RN[p.region]+' · ':'')+ago(p.created_at)+' · 조회 '+p.views})]),link('/story/?edit='+p.id,'btn ghost sm',['고치기']),h('button',{class:'btn ghost sm',onclick:function(){del(p.id)}},['지우기'])]))});
+  });
+  // 저장한 K링크
+  var ks=h('section',{class:'sec'},[h('h2',{text:'저장한 K링크'}),h('p',{class:'lead',text:'K링크에서 저장한 장소와 여행이에요. 이 기기(브라우저)에만 저장돼 있어 다른 기기에서는 보이지 않아요.'})]);
+  app.appendChild(ks);
+  var kd=klinkData();
+  if(!kd.length)ks.appendChild(h('div',{class:'empty'},['이 기기에 저장한 K링크 장소가 없어요. ',h('a',{href:'/klink/'},['K링크 열기'])]));
+  else places().then(function(P){kd.forEach(function(t,i){
+    var regs=[],names=[];t.saved.forEach(function(id){var x=P[id];if(!x)return;names.push(x[0]);if(regs.indexOf(x[1])<0)regs.push(x[1])});
+    var ttl=(regs.length?regs.slice(0,3).map(function(r){return RN[r]||r}).join(' · '):'여행')+(t.now?' (지금 여행)':'');
+    var dt=t.trip&&t.trip.start?(t.trip.start+' ~ '+(t.trip.end||'')):'';
+    ks.appendChild(h('div',{class:'row',style:'display:block'},[h('div',{class:'tx'},[h('b',{text:ttl}),h('small',{text:[dt,'장소 '+names.length+'곳',t.plan?'일정 있음':''].filter(Boolean).join(' · ')})]),h('div',{class:'pl'},names.slice(0,12).map(function(n){return h('span',{text:n})}).concat(names.length>12?[h('span',{text:'+'+(names.length-12)})]:[]))]));
+  });ks.appendChild(h('div',{class:'acts',style:'border-top:0'},[h('a',{class:'btn ghost sm',href:'/klink/'},['K링크에서 열기'])]))});
+  // 내 정보와 권한
+  var rows=[
+    ['로그인 방식','카카오'],
+    ['가입일',fmtDay(ME.joined)||'-'],
+    ['받은 정보','카카오 닉네임 · 프로필 사진'+(ME.email?' · 이메일(동의함)':' (이메일은 동의하지 않음)')],
+    ['공개되는 정보','닉네임과 프로필 사진이 내가 쓴 글의 글쓴이로 표시돼요. 이메일은 공개하지 않아요.'],
+    ['할 수 있는 것','여행 이야기 읽기 · 쓰기 · 고치기 · 지우기, 공유하기'],
+    ['이용 한도','하루 글 5개 · 사진 30장 (글당 사진 5장)'],
+    ['포인트','준비 중이에요. 시작하면 이곳에서 내역을 볼 수 있어요.'],
+    ['기기에만 있는 정보','K링크 저장 장소·여행, 쓰다 만 글은 이 브라우저에만 있고 서버로 보내지 않아요.']
+  ];
+  var tb=h('tbody');rows.forEach(function(r){tb.appendChild(h('tr',null,[h('th',{scope:'row',text:r[0]}),h('td',{text:r[1]})]))});
+  app.appendChild(h('section',{class:'sec'},[h('h2',{text:'내 정보와 권한'}),h('table',{class:'kv'},[tb]),
+    h('p',{class:'hint',style:'font-size:13px;color:var(--sub);margin:12px 0 0'},['자세한 내용은 ',h('a',{href:'/privacy.html'},['개인정보처리방침']),'에서 볼 수 있어요. 카카오 쪽 연결은 카카오 계정의 \'연결된 서비스 관리\'에서도 끊을 수 있어요.'])]));
+  // 탈퇴
+  app.appendChild(h('section',{class:'sec'},[h('h2',{text:'회원 탈퇴'}),h('p',{class:'lead',text:'탈퇴하면 내가 쓴 글과 사진이 모두 지워지고 되돌릴 수 없어요. 이 기기의 K링크 저장 내용은 그대로 남아요.'}),
+    h('button',{class:'btn ghost danger',onclick:quit},['탈퇴하기'])]));
+}
+function quit(){
+  var v=prompt('탈퇴하면 내가 쓴 글과 사진이 모두 지워지고 되돌릴 수 없어요.\n계속하려면 \'탈퇴\'라고 입력해 주세요.');
+  if(v===null)return;if(v.trim()!=='탈퇴'){toast('\'탈퇴\'라고 입력해야 진행돼요');return}
+  api('/me',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({confirm:'탈퇴'})}).then(function(j){
+    if(j.ok){saveAuth(null);ME=null;track('story_quit');alert('탈퇴했어요. 그동안 이용해 주셔서 고마워요.');location.href='/'}
+    else toast('탈퇴하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+  });
 }
 function route(){
   var q=new URLSearchParams(location.search);
   if(q.get('login')){if(!ME)return login('/story/');history.replaceState(null,'','/story/');q=new URLSearchParams('')}
   document.title='여행 이야기 | 어라운드툴';
   if(q.get('id')&&/^[A-Za-z0-9]{8}$/.test(q.get('id')))return viewPost(q.get('id'));
-  if(q.get('write'))return viewWrite(q);
+  if(q.get('me')||q.get('mine'))return viewMe();
+  if(q.get('write')||q.get('edit'))return viewWrite(q);
   return viewList(q);
 }
 window.onpopstate=route;

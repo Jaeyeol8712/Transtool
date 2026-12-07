@@ -327,7 +327,7 @@
     var login=box.querySelector('.at-login');
     if(a && me && me.name){
       box.innerHTML='';
-      var l=document.createElement('a'); l.className='at-me'; l.href='/story/?mine=1'; l.setAttribute('aria-label','내 여행 이야기 ('+me.name+')');
+      var l=document.createElement('a'); l.className='at-me'; l.href='/story/?me=1'; l.setAttribute('aria-label','마이페이지 ('+me.name+')');
       var im; if(me.pic){im=document.createElement('img'); im.src=me.pic; im.alt='';} else im=document.createElement('i');
       var s=document.createElement('span'); s.textContent=me.name; l.appendChild(im); l.appendChild(s); box.appendChild(l);
     } else if(login){

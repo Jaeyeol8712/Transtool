@@ -13,3 +13,10 @@ t = t.replace('<link rel="icon"', '<script async src="https://www.googletagmanag
 os.makedirs(os.path.join(R, "story"), exist_ok=True)
 open(os.path.join(R, "story/index.html"), "w", encoding="utf-8").write(t)
 print("story/index.html", len(t))
+# 마이페이지 '저장한 K링크'용 장소 이름표 (id → [이름, 지역])
+_k = open(os.path.join(R, "klink/index.html"), encoding="utf-8").read()
+_m = re.search(r'__PLACES__\s*=\s*(\[.*?\]);\s*(?:window|</script>)', _k, re.S)
+if _m:
+    _P = json.loads(_m.group(1))
+    json.dump({p["id"]: [p["n"].get("ko") or p["n"].get("en"), p["r"]] for p in _P}, open(os.path.join(R, "story/places.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("story/places.json", len(_P))

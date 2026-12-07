@@ -19,7 +19,7 @@ async function me(req, env) {
   const name = String(m.name || m.full_name || m.nickname || m.preferred_username || '여행자').slice(0, 30);
   const p0 = String(m.avatar_url || m.picture || '').replace(/^http:\/\//, 'https://');
   const pic = /^https:\/\/[^\s"'<>]+$/.test(p0) ? p0.slice(0, 300) : null;
-  return { id: u.id, name, pic };
+  return { id: u.id, name, pic, joined: u.created_at || null, provider: (u.app_metadata || {}).provider || 'kakao', email: !!u.email };
 }
 
 const clean = (v, n) => (typeof v === 'string' ? v.replace(/\r\n/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, n) : '');
@@ -118,6 +118,35 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
     const r = await sb(env, `stories?id=eq.${m[1]}&user_id=eq.${u.id}`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ status: 'deleted', updated_at: new Date().toISOString() }) });
     if (!r.ok) return json(req, { error: 'db', status: r.status }, 502);
     return (await r.json()).length ? json(req, { ok: true }) : json(req, { error: 'not_found' }, 404);
+  }
+  // 내 글 고치기
+  if (m && req.method === 'PATCH') {
+    const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
+    const raw = await req.text(); if (raw.length > 30000) return json(req, { error: 'too_large' }, 413);
+    let b; try { b = JSON.parse(raw); } catch (e) { return json(req, { error: 'bad_json' }, 400); }
+    const title = clean(b.title, 60), body = clean(b.body, 8000), region = /^[a-z0-9-]{2,30}$/.test(b.region || '') ? b.region : null;
+    if (title.length < 2 || body.length < 20) return json(req, { error: 'short' }, 400);
+    const pre = base(env) + '/storage/v1/object/public/stories/' + u.id + '/';
+    const photos = Array.isArray(b.photos) ? b.photos.filter(x => typeof x === 'string' && x.startsWith(pre) && x.length < 300).slice(0, 5) : [];
+    const r = await sb(env, `stories?id=eq.${m[1]}&user_id=eq.${u.id}&status=eq.public`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ title, region, body, photos, author: u.name, author_pic: u.pic, updated_at: new Date().toISOString() }) });
+    if (!r.ok) return json(req, { error: 'db', status: r.status }, 502);
+    return (await r.json()).length ? json(req, { ok: true, id: m[1] }) : json(req, { error: 'not_found' }, 404);
+  }
+  // 탈퇴: 내 글·사진을 지우고 계정을 지운다 (되돌릴 수 없음)
+  if (p === '/me' && req.method === 'DELETE') {
+    const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
+    let b = {}; try { b = await req.json(); } catch (e) {}
+    if (b.confirm !== '탈퇴') return json(req, { error: 'confirm' }, 400);
+    // 사진: stories/<user>/<날짜>/<파일>
+    const ls = async prefix => { const r = await fetch(base(env) + '/storage/v1/object/list/stories', { method: 'POST', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefix, limit: 1000 }) }); return r.ok ? r.json() : []; };
+    const paths = [];
+    for (const d of await ls(u.id)) { if (d && d.name && !d.id) for (const f of await ls(`${u.id}/${d.name}`)) if (f && f.name) paths.push(`${u.id}/${d.name}/${f.name}`); }
+    for (let i = 0; i < paths.length; i += 100) await fetch(base(env) + '/storage/v1/object/stories', { method: 'DELETE', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefixes: paths.slice(i, i + 100) }) });
+    const r1 = await sb(env, `stories?user_id=eq.${u.id}`, { method: 'DELETE' });
+    if (!r1.ok) return json(req, { error: 'db', status: r1.status }, 502);
+    const r2 = await fetch(base(env) + '/auth/v1/admin/users/' + u.id, { method: 'DELETE', headers: hdr(env) });
+    if (!r2.ok) return json(req, { error: 'auth', status: r2.status }, 502);
+    return json(req, { ok: true, photos: paths.length });
   }
   return null;
 }
