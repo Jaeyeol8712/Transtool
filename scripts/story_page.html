@@ -71,7 +71,7 @@ textarea{min-height:240px;resize:vertical;line-height:1.7}
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="logo" href="/story/"><img src="/assets/logo-512.png" alt="">어라운드툴 <span>여행 이야기</span></a>
+  <a class="logo" href="/"><img src="/assets/logo-512.png" alt="">어라운드툴 <span>여행 이야기</span></a>
   <div class="sp"></div>
   <div id="who" class="who"></div>
 </div></header>
@@ -92,7 +92,7 @@ function ago(s){var d=(Date.now()-Date.parse(s))/1e3;if(d<60)return'방금';if(d
 
 /* ── 로그인 ── */
 function loadAuth(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
-function saveAuth(a){try{a?localStorage.setItem(KEY,JSON.stringify(a)):localStorage.removeItem(KEY)}catch(e){}}
+function saveAuth(a){try{if(a)localStorage.setItem(KEY,JSON.stringify(a));else{localStorage.removeItem(KEY);localStorage.removeItem('at_story_me')}}catch(e){}}
 function catchLogin(){
   var hs=new URLSearchParams(location.hash.slice(1)), qs=new URLSearchParams(location.search);
   var err=hs.get('error_description')||qs.get('error_description');
@@ -100,8 +100,9 @@ function catchLogin(){
   var t=hs.get('access_token');if(!t)return;
   saveAuth({access_token:t,refresh_token:hs.get('refresh_token'),expires_at:+hs.get('expires_at')||Math.floor(Date.now()/1e3)+3000});
   var nx='';try{nx=sessionStorage.getItem('story_next')||'';sessionStorage.removeItem('story_next')}catch(e){}
-  history.replaceState(null,'',nx&&/^\/story\//.test(nx)?nx:location.pathname+location.search);
   track('story_login');
+  if(nx&&/^\/(?!\/)/.test(nx)&&!/^\/story\//.test(nx)){location.replace(nx);return 'away'}
+  history.replaceState(null,'',nx&&/^\/story\//.test(nx)?nx.replace(/[?&]login=1/,''):location.pathname);
 }
 var refreshing=null;
 function token(){
@@ -121,7 +122,7 @@ function drawWho(){
   if(ME){who.appendChild(h('a',{href:'/story/?mine=1',class:'who','aria-label':'내 글 보기'},[ME.pic?h('img',{class:'av',src:ME.pic,alt:''}):h('span',{class:'av'}),h('span',{text:ME.name})]))}
   else who.appendChild(h('button',{class:'btn kakao sm',onclick:function(){login()}},['카카오 로그인']));
 }
-function loadMe(){if(!loadAuth()){ME=null;drawWho();return Promise.resolve()}return api('/me').then(function(j){ME=j.user||null;if(!ME)saveAuth(null);drawWho()})}
+function loadMe(){if(!loadAuth()){ME=null;drawWho();return Promise.resolve()}return api('/me').then(function(j){ME=j.user||null;if(!ME)saveAuth(null);try{ME?localStorage.setItem('at_story_me',JSON.stringify(ME)):localStorage.removeItem('at_story_me')}catch(e){}drawWho()})}
 
 /* ── 화면 ── */
 function go(u){history.pushState(null,'',u);route();window.scrollTo(0,0)}
@@ -139,12 +140,12 @@ function card(p){
 function viewList(q){
   var mine=q.get('mine'), region=q.get('region')||'';
   app.innerHTML='';
-  if(mine&&!ME){return viewLogin('내 글을 보려면 로그인해 주세요.','/story/?mine=1')}
+  if(!ME){return viewLogin('여행 이야기는 카카오 회원만 볼 수 있어요. 로그인하면 바로 읽고 쓸 수 있어요.',location.pathname+location.search)}
   app.appendChild(h('h1',{text:mine?'내가 쓴 이야기':'여행 이야기'}));
   app.appendChild(h('p',{class:'lead',text:mine?'내가 올린 글과 조회수를 볼 수 있어요.':'회원이 직접 다녀온 여행을 나누는 곳이에요. 다녀온 곳이 있다면 이야기를 들려주세요.'}));
   var bar=h('div',{class:'bar'});
   if(!mine){var sel=regionSelect('rf',region,'모든 지역');sel.setAttribute('aria-label','지역으로 보기');sel.onchange=function(){go('/story/'+(sel.value?'?region='+sel.value:''))};bar.appendChild(sel)}
-  else bar.appendChild(link('/story/','btn ghost sm',['← 전체 이야기']));
+  else{bar.appendChild(link('/story/','btn ghost sm',['← 전체 이야기']));bar.appendChild(h('button',{class:'btn ghost sm',onclick:function(){saveAuth(null);ME=null;toast('로그아웃했어요');location.href='/'}},['로그아웃']))}
   bar.appendChild(link('/story/?write=1'+(region?'&region='+region:''),'btn brand',['이야기 쓰기']));
   app.appendChild(bar);
   var list=h('div',{class:'list'},[h('div',{class:'sk'}),h('div',{class:'sk'})]);app.appendChild(list);
@@ -167,6 +168,7 @@ function viewLogin(msg,next){
   app.appendChild(h('div',{class:'login'},[h('h1',{text:'로그인이 필요해요'}),h('p',{text:msg}),h('button',{class:'btn kakao block',onclick:function(){login(next)}},['카카오로 시작하기']),h('p',{style:'font-size:13px;margin:12px 0 0',text:'카카오 닉네임과 프로필 사진이 글쓴이로 표시됩니다.'})]));
 }
 function viewPost(id){
+  if(!ME)return viewLogin('회원이 쓴 여행 이야기예요. 카카오로 로그인하면 바로 읽을 수 있어요.','/story/?id='+id);
   app.innerHTML='';app.appendChild(h('div',{class:'sk',style:'height:300px'}));
   var seen=false;try{seen=sessionStorage.getItem('sv_'+id)}catch(e){}
   api('/stories/'+id+(seen?'':'?view=1')).then(function(j){
@@ -250,14 +252,14 @@ function viewWrite(q){
 }
 function route(){
   var q=new URLSearchParams(location.search);
+  if(q.get('login')){if(!ME)return login('/story/');history.replaceState(null,'','/story/');q=new URLSearchParams('')}
   document.title='여행 이야기 | 어라운드툴';
   if(q.get('id')&&/^[A-Za-z0-9]{8}$/.test(q.get('id')))return viewPost(q.get('id'));
   if(q.get('write'))return viewWrite(q);
   return viewList(q);
 }
 window.onpopstate=route;
-catchLogin();
-loadMe().then(route,route);
+if(catchLogin()!=='away')loadMe().then(route,route);
 })();
 </script>
 </body>

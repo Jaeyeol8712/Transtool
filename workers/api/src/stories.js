@@ -1,4 +1,4 @@
-// 회원 여행 이야기 1단계 (2026-12-07 대표 지시: 카카오 로그인 → 글쓰기 → 목록·글 보기, 바로 공개)
+// 회원 여행 이야기 1단계 (2026-12-07 대표 지시: 카카오 로그인 → 글쓰기 → 목록·글 보기, 바로 공개, 카카오 회원만 이용)
 // 표: public.stories, 사진: Storage 버킷 'stories'(공개 읽기). 쓰기는 모두 이 Worker가 비밀 키로 한다.
 // 로그인 확인: 사용자의 Supabase access token을 /auth/v1/user 로 확인한다.
 
@@ -52,11 +52,12 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
 
   // 목록: 최신순, 지역 필터, before(created_at)로 다음 쪽
   if (p === '/stories' && req.method === 'GET') {
+    const viewer = await me(req, env); if (!viewer) return json(req, { error: 'login' }, 401);   // 대표 지시(12-07): 카카오 회원만 이용
     const q = [`select=${LIST_COLS}`, 'status=eq.public', 'order=created_at.desc', 'limit=20'];
     const region = url.searchParams.get('region'); if (region && /^[a-z0-9-]{2,30}$/.test(region)) q.push('region=eq.' + region);
     const before = url.searchParams.get('before'); if (before && !isNaN(Date.parse(before))) q.push('created_at=lt.' + encodeURIComponent(new Date(before).toISOString()));
     if (url.searchParams.get('mine')) {
-      const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
+      const u = viewer;
       q[1] = 'user_id=eq.' + u.id; q.push('status=neq.deleted');
     }
     const r = await sb(env, 'stories?' + q.join('&'));
@@ -102,13 +103,13 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
 
   const m = /^\/stories\/([A-Za-z0-9]{8})$/.exec(p);
   if (m && req.method === 'GET') {
+    const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);   // 회원만
     const r = await sb(env, `stories?select=${LIST_COLS},body,user_id&id=eq.${m[1]}&status=eq.public`);
     if (!r.ok) return json(req, { error: 'db', status: r.status }, 502);
     const d = (await r.json())[0];
     if (!d) return json(req, { error: 'not_found' }, 404);
     if (url.searchParams.get('view') === '1') { await sb(env, 'rpc/story_view', { method: 'POST', body: JSON.stringify({ p_id: m[1] }) }); d.views += 1; }
-    const u = req.headers.get('Authorization') ? await me(req, env) : null;
-    d.mine = !!(u && u.id === d.user_id); delete d.user_id;
+    d.mine = u.id === d.user_id; delete d.user_id;
     return json(req, { data: d }, 200, { 'Cache-Control': 'no-store' });
   }
   // 내 글 지우기(숨김 처리: status=deleted, 데이터는 남김)

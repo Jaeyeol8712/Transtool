@@ -318,3 +318,25 @@
     info.textContent = '검색 색인을 불러오지 못했습니다. 잠시 후 다시 시도하거나 사이트맵을 이용하세요.';
   });
 })();
+
+/* 2026-12-07 회원 로그인(카카오): 헤더 오른쪽. 로그인 정보는 /story/ 와 같은 localStorage(at_story_auth·at_story_me)를 쓴다. */
+(function(){
+  try{
+    var box=document.getElementById('at-auth'); if(!box) return;
+    var a=JSON.parse(localStorage.getItem('at_story_auth')||'null'), me=JSON.parse(localStorage.getItem('at_story_me')||'null');
+    var login=box.querySelector('.at-login');
+    if(a && me && me.name){
+      box.innerHTML='';
+      var l=document.createElement('a'); l.className='at-me'; l.href='/story/?mine=1'; l.setAttribute('aria-label','내 여행 이야기 ('+me.name+')');
+      var im; if(me.pic){im=document.createElement('img'); im.src=me.pic; im.alt='';} else im=document.createElement('i');
+      var s=document.createElement('span'); s.textContent=me.name; l.appendChild(im); l.appendChild(s); box.appendChild(l);
+    } else if(login){
+      login.addEventListener('click',function(e){
+        e.preventDefault();
+        try{sessionStorage.setItem('story_next',location.pathname+location.search)}catch(x){}
+        try{window.gtag&&gtag('event','story_login_start',{from:'header'})}catch(x){}
+        location.href='https://aroundtool-api.aroundtool.workers.dev/auth/kakao?to='+encodeURIComponent('https://www.aroundtool.com/story/');
+      });
+    }
+  }catch(e){}
+})();

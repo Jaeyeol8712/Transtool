@@ -1560,3 +1560,17 @@ body .b-more>section{border:0!important;margin:0!important}
 .ah-banner:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
 @media (max-width:480px){.ah-banner-go{display:none}}
 @media (max-width:43.99rem){.ah-banner{margin:12px 16px 0;padding:14px;border-radius:18px}.ah-banner-tx b{font-size:1rem}}
+
+/* 2026-12-07 회원 로그인(카카오) 자리 + '이야기' 메뉴 */
+.at-header .at-in{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"logo auth open" "search search search" "nav nav nav"}
+.at-gnb ul{grid-template-columns:repeat(7,minmax(0,1fr))}
+.at-auth{grid-area:auth;display:flex;align-items:center}
+.at-login{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 .8rem;border-radius:10px;background:#FEE500;color:#191919;font-weight:700;font-size:.875rem;text-decoration:none;white-space:nowrap}
+.at-login:hover{filter:brightness(.97)}
+.at-me{display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:0 .25rem;color:var(--at-ink);text-decoration:none;font-weight:600;font-size:.875rem;max-width:9rem}
+.at-me img,.at-me i{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--at-brand-tint);flex:none;display:block}
+.at-me span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:40rem){.at-me span{display:none}}
+@media (min-width:60rem){
+  .at-header .at-in{grid-template-columns:auto auto minmax(10rem,1fr) auto;grid-template-areas:"logo nav search auth"}
+}

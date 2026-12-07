@@ -753,7 +753,8 @@ def indexable(p):
 # 2026-11-12 대표 지시: 여행 중심 개편 — K링크가 맨 앞, 여행·맛집이 앞쪽, 계산기·추천·가이드는 여행을 돕는 서브
 GNB = [("klink/", "K링크", "g-klink", "klink"), ("travel.html", "여행", "g-trip", "trip"),
        ("food.html", "맛집", "g-food", "food"), ("tools.html", "계산기", "g-tool", "tools"),
-       ("connect.html", "추천", "g-shop", "connect"), ("etc.html", "가이드", "g-etc", "guide")]
+       ("connect.html", "추천", "g-shop", "connect"), ("etc.html", "가이드", "g-etc", "guide"),
+       ("story/", "이야기", "g-story", "story")]  # 2026-12-07 대표: 가이드 옆 회원 여행 이야기
 LOGO_SVG = ('<span class="at-logo-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" '
             'stroke-width="2.4" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 13h2M14 13h2M8 17h2M14 17h2"/></svg></span>')
 
@@ -784,6 +785,7 @@ def header_html(p):
     <input id="at-q" type="search" name="q" placeholder="오사카 여행, 해운대 맛집, 환율…" autocomplete="off">
     <button type="submit" aria-label="검색"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
   </form>
+  <div class="at-auth" id="at-auth"><a class="at-login" href="/story/?login=1">로그인</a></div>
 </div></header>"""
 
 
