@@ -4789,6 +4789,8 @@ function v2First() {
   if (!S.ui.tab || S.ui.tab === 'map' && S.ui.lvl === 'korea') S.ui.tab = 'home';
   persist();
 }
+/* 언어 버튼 표기: KO / EN / JA / 中文 (대표 지시 2026-12-05) */
+try { LANGS.forEach(x => { if (V2_CODE[x[0]]) x[2] = V2_CODE[x[0]]; }); } catch (e) {}
 
 </script>
 <script>
