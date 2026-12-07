@@ -6891,5 +6891,53 @@
   "height": 2000,
   "alt": "서울 도심의 은행 본점 건물",
   "caption": "서울의 은행 본점 건물 — 특정 은행 상품과 관련 없는 자료 사진"
+ },
+ "b-1208g-tsuzumi": {
+  "id": "commons:2500804",
+  "title": "Kanazawa-C-3073.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Kanazawa-C-3073.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "creator": "Fg2",
+  "creator_url": null,
+  "license": "pdm",
+  "license_version": "",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Kanazawa-C-3073.jpg",
+  "source": "wikimedia",
+  "width": 1500,
+  "height": 1125,
+  "alt": "가나자와역 동쪽 출구 앞의 북 모양 나무 문 쓰즈미몬",
+  "caption": "가나자와역 동쪽 출구 앞의 북 모양 나무 문 쓰즈미몬"
+ },
+ "b-1208g-cablecar": {
+  "id": "commons:88798030",
+  "title": "Fansipan Cable Car.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Fansipan_Cable_Car.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "creator": "Christophe95",
+  "creator_url": null,
+  "license": "by-sa",
+  "license_version": "4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Fansipan_Cable_Car.jpg",
+  "source": "wikimedia",
+  "width": 5184,
+  "height": 3888,
+  "alt": "구름 낀 산 위를 지나는 판시판 케이블카",
+  "caption": "구름 낀 산 위를 지나는 판시판 케이블카"
+ },
+ "b-1208g-terrace": {
+  "id": "commons:186615917",
+  "title": "Fansipan cable car terraced rice fields valley aerial view Sa Pa Vietnam.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Fansipan_cable_car_terraced_rice_fields_valley_aerial_view_Sa_Pa_Vietnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "creator": "Vivu Vietnam",
+  "creator_url": null,
+  "license": "by-sa",
+  "license_version": "4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Fansipan_cable_car_terraced_rice_fields_valley_aerial_view_Sa_Pa_Vietnam.jpg",
+  "source": "wikimedia",
+  "width": 2048,
+  "height": 1535,
+  "alt": "계단식 논 위를 지나는 사파 케이블카",
+  "caption": "계단식 논 위를 지나는 사파 케이블카"
  }
 }
