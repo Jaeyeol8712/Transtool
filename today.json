@@ -1,30 +1,30 @@
 {
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "reports": [
   {
    "type": "daily",
-   "file": "reports/daily-2026-12-05.html",
-   "title": "일간 보고서 · 2026-12-05(토)",
+   "file": "reports/daily-2026-12-06.html",
+   "title": "일간 보고서 · 2026-12-06(일)",
    "kpi": {
+    "views": 13,
+    "viewers": 12,
+    "clicks": 1,
+    "clickers": 1
+   },
+   "prev": {
     "views": 10,
     "viewers": 8,
     "clicks": 4,
     "clickers": 2
    },
-   "prev": {
-    "views": 5,
-    "viewers": 5,
-    "clicks": 1,
-    "clickers": 1
-   },
    "ai": {
-    "sessions": 4,
-    "users": 4,
+    "sessions": 5,
+    "users": 5,
     "sources": [
      {
       "name": "chatgpt.com",
-      "sessions": 3,
-      "users": 3
+      "sessions": 4,
+      "users": 4
      },
      {
       "name": "gemini.google.com",
@@ -34,11 +34,6 @@
     ]
    },
    "site": {
-    "20261129": {
-     "views": 76,
-     "users": 55,
-     "sessions": 61
-    },
     "20261130": {
      "views": 78,
      "users": 48,
@@ -68,18 +63,14 @@
      "views": 100,
      "users": 36,
      "sessions": 42
+    },
+    "20261206": {
+     "views": 79,
+     "users": 60,
+     "sessions": 64
     }
    },
    "days7": [
-    {
-     "key": "20261129",
-     "label": "11.29(일)",
-     "views": 8,
-     "viewers": 6,
-     "clicks": 1,
-     "clickers": 1,
-     "site": 76
-    },
     {
      "key": "20261130",
      "label": "11.30(월)",
@@ -133,6 +124,15 @@
      "clicks": 4,
      "clickers": 2,
      "site": 100
+    },
+    {
+     "key": "20261206",
+     "label": "12.6(일)",
+     "views": 13,
+     "viewers": 12,
+     "clicks": 1,
+     "clickers": 1,
+     "site": 79
     }
    ],
    "weeks8": [
@@ -208,13 +208,13 @@
     },
     {
      "key": "202649",
-     "label": "11.30~(진행 중)",
-     "done": false,
-     "views": 38,
-     "viewers": 27,
-     "clicks": 9,
-     "clickers": 7,
-     "site": 525
+     "label": "11.30~12.6",
+     "done": true,
+     "views": 51,
+     "viewers": 39,
+     "clicks": 10,
+     "clickers": 8,
+     "site": 604
     }
    ],
    "clickSrc7": [
@@ -242,7 +242,7 @@
    "topPosts": [
     {
      "post": "경동나비엔 온수매트 추천 가격 고르는 법",
-     "views": 5,
+     "views": 6,
      "clicks": 3
     },
     {
@@ -251,7 +251,7 @@
      "clicks": 2
     },
     {
-     "post": "대학생 노트북 추천 인강용 사무용 가격",
+     "post": "약산성 클렌징폼 녹두 추천 가격 비교",
      "views": 4,
      "clicks": 1
     }
@@ -259,8 +259,8 @@
    "sources": [
     {
      "name": "m.search.naver.com / referral",
-     "sessions": 26,
-     "users": 24
+     "sessions": 28,
+     "users": 26
     },
     {
      "name": "(direct) / (none)",
@@ -268,19 +268,19 @@
      "users": 3
     },
     {
-     "name": "naver / organic",
+     "name": "daum / organic",
      "sessions": 3,
      "users": 3
     },
     {
-     "name": "daum / organic",
-     "sessions": 1,
-     "users": 1
+     "name": "naver / organic",
+     "sessions": 2,
+     "users": 2
     },
     {
-     "name": "gemini.google.com / ai-assistant",
-     "sessions": 1,
-     "users": 1
+     "name": "naver_cafe / organic",
+     "sessions": 2,
+     "users": 2
     }
    ],
    "keywords": [
@@ -288,13 +288,13 @@
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "east-europe-3countries",
-     "sessions": 6
+     "sessions": 8
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "navien-water-mat",
-     "sessions": 4
+     "sessions": 5
     },
     {
      "engine": "네이버",
@@ -311,25 +311,25 @@
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "calf-foot-air-massager",
-     "sessions": 2
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
-     "post": "food-waste-disposer",
+     "post": "mung-bean-cleanser",
      "sessions": 2
     },
     {
      "engine": "다음",
-     "query": "목 늘리는견인기구",
-     "post": "neck-traction",
+     "query": "동유럽 3개국",
+     "post": "east-europe-3countries",
      "sessions": 1
     },
     {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
-     "post": "aa-battery-10pack",
+     "engine": "다음",
+     "query": "아이폰 17프로",
+     "post": "iphone-17-pro-256",
+     "sessions": 1
+    },
+    {
+     "engine": "다음",
+     "query": "풀리오 목",
+     "post": "pulio-neck-shoulder-tapping",
      "sessions": 1
     }
    ],
