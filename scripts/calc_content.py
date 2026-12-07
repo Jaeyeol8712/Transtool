@@ -946,11 +946,36 @@ add("character_counter",
     body="""<h2>자주 쓰는 분량 기준</h2>
 <div class="at-table"><table><thead><tr><th>용도</th><th>흔한 기준</th></tr></thead><tbody>
 <tr><th>자기소개서 문항</th><td>500자·700자·1,000자 (공백 포함이 일반적)</td></tr>
-<tr><th>문자 메시지</th><td>단문 90바이트, 장문 2,000바이트 (EUC-KR 기준)</td></tr>
-<tr><th>검색 결과 제목</th><td>약 30자 안팎에서 잘림</td></tr>
-<tr><th>검색 결과 설명</th><td>약 80~120자 안팎</td></tr>
+<tr><th>문자 메시지</th><td>국내 단문 90바이트·장문 2,000바이트 안팎 (EUC-KR 기준, 통신사·발송 서비스마다 달라 확인 필요). 국제 SMS 표준에서는 한글이 들어가면 70자</td></tr>
+<tr><th>검색 결과 제목</th><td>글자 수 제한은 없고, 기기 화면 폭에 맞춰 잘립니다 (구글 공식)</td></tr>
+<tr><th>검색 결과 설명</th><td>길이 제한은 없고, 화면 폭에 맞춰 잘립니다 (구글 공식)</td></tr>
 </tbody></table></div>
-<p>채용 시스템마다 줄바꿈을 1자 또는 2자로 세거나, 바이트로 제한하는 경우가 있습니다. 제한에 딱 맞추기보다 10~20자 여유를 두는 것이 안전합니다.</p>""",
+<p>채용 시스템마다 줄바꿈을 1자 또는 2자로 세거나, 바이트로 제한하는 경우가 있습니다. 제한에 딱 맞추기보다 10~20자 여유를 두는 것이 안전합니다.</p>
+<h2>같은 문장을 기준별로 세면</h2>
+<p>아래 문장을 이 계산기에 넣은 값입니다. 공백 포함·제외와 바이트가 얼마나 다른지 보세요.</p>
+<p><b>“안녕하세요, 어라운드툴입니다. 오늘도 좋은 하루 보내세요!”</b></p>
+<div class="at-table"><table><thead><tr><th>기준</th><th>결과</th></tr></thead><tbody>
+<tr><th>공백 포함 글자수</th><td class="r">32자</td></tr>
+<tr><th>공백 제외 글자수</th><td class="r">27자</td></tr>
+<tr><th>UTF-8 바이트</th><td class="r">80바이트</td></tr>
+<tr><th>EUC-KR(완성형) 바이트</th><td class="r">56바이트</td></tr>
+</tbody></table></div>
+<p>같은 32자라도 UTF-8로 세면 80바이트, EUC-KR로 세면 56바이트입니다. 바이트로 제한하는 입력란은 어느 인코딩인지부터 확인해야 합니다.</p>
+<!--PHOTO1-->
+<h2>문자 종류별 바이트</h2>
+<div class="at-table"><table><thead><tr><th>문자</th><th>UTF-8</th><th>EUC-KR(완성형)</th></tr></thead><tbody>
+<tr><th>한글 1자 (가, 힣)</th><td class="r">3바이트</td><td class="r">2바이트</td></tr>
+<tr><th>영문·숫자·기호 1자</th><td class="r">1바이트</td><td class="r">1바이트</td></tr>
+<tr><th>공백 1칸</th><td class="r">1바이트</td><td class="r">1바이트</td></tr>
+<tr><th>줄바꿈 (LF)</th><td class="r">1바이트</td><td class="r">1바이트</td></tr>
+<tr><th>줄바꿈 (CRLF)</th><td class="r">2바이트</td><td class="r">2바이트</td></tr>
+</tbody></table></div>
+<p>줄바꿈은 시스템에 따라 LF 한 글자 또는 CRLF 두 글자로 저장됩니다. 두 줄짜리 “2026년 12월 7일 월요일⏎글자수 확인”을 세면 공백·줄바꿈 포함 23자, 공백 제외 18자, UTF-8 45바이트입니다. 줄바꿈을 두 글자로 세는 곳에서는 24자가 됩니다.</p>
+<h2>글 쓸 때 이렇게 확인하세요</h2>
+<ul><li>제출 사이트가 <b>공백 포함인지 제외인지</b>부터 공고문에서 찾습니다.</li><li>한글 문서 프로그램과 입력란의 숫자가 다르면 줄바꿈·특수문자 처리 차이를 의심합니다.</li><li>제한에 딱 맞추지 말고 10~20자 여유를 둡니다.</li><li>맞춤법은 <a href="/spell_checker.html">맞춤법 검사기</a>, 띄어쓰기는 <a href="/spacing_checker.html">띄어쓰기 검사기</a>로 같이 확인하세요.</li></ul>
+<!--PHOTO2-->
+<h2>근거 자료 (2026년 12월 7일 확인)</h2>
+<ul><li><a href="https://developers.google.com/search/docs/appearance/title-link" rel="nofollow noopener" target="_blank">구글 검색 센터: 검색결과 제목 링크 (제목 길이 제한 없음, 화면 폭에 맞춰 잘림)</a></li><li><a href="https://developers.google.com/search/docs/appearance/snippet" rel="nofollow noopener" target="_blank">구글 검색 센터: 스니펫과 메타 설명 (길이 제한 없음, 화면 폭에 맞춰 잘림)</a></li><li><a href="https://datatracker.ietf.org/doc/html/rfc3629" rel="nofollow noopener" target="_blank">IETF RFC 3629: UTF-8 (영문 1바이트, U+0800~U+FFFF 3바이트)</a></li><li><a href="https://docs.aws.amazon.com/ko_kr/sms-voice/latest/userguide/sms-limitations-character.html" rel="nofollow noopener" target="_blank">AWS 문서: SMS 문자 수 한도 (한글 등 비GSM 문자는 단일 메시지 70자)</a></li></ul>""",
     faq=[("입력한 글이 저장되거나 전송되나요?",
           "아니요. 모든 계산은 브라우저 안에서 이뤄지며 서버로 보내지 않습니다. 창을 닫으면 사라집니다."),
          ("단어 수는 어떻게 세나요?",
