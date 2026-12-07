@@ -1,0 +1,122 @@
+// 회원 여행 이야기 1단계 (2026-12-07 대표 지시: 카카오 로그인 → 글쓰기 → 목록·글 보기, 바로 공개)
+// 표: public.stories, 사진: Storage 버킷 'stories'(공개 읽기). 쓰기는 모두 이 Worker가 비밀 키로 한다.
+// 로그인 확인: 사용자의 Supabase access token을 /auth/v1/user 로 확인한다.
+
+const POST_DAY_LIMIT = 5, PHOTO_DAY_LIMIT = 30, MAX_PHOTO = 1048576;
+const LIST_COLS = 'id,title,region,author,author_pic,photos,views,created_at';
+
+const base = env => env.SUPABASE_URL.replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
+const hdr = (env, extra = {}) => ({ apikey: env.SUPABASE_SECRET_KEY, Authorization: 'Bearer ' + env.SUPABASE_SECRET_KEY, ...extra });
+
+async function me(req, env) {
+  const a = req.headers.get('Authorization') || '';
+  if (!/^Bearer [\w.-]{20,}$/.test(a)) return null;
+  const r = await fetch(base(env) + '/auth/v1/user', { headers: { apikey: env.SUPABASE_SECRET_KEY, Authorization: a } });
+  if (!r.ok) return null;
+  const u = await r.json();
+  if (!u || !u.id) return null;
+  const m = u.user_metadata || {};
+  const name = String(m.name || m.full_name || m.nickname || m.preferred_username || '여행자').slice(0, 30);
+  const p0 = String(m.avatar_url || m.picture || '').replace(/^http:\/\//, 'https://');
+  const pic = /^https:\/\/[^\s"'<>]+$/.test(p0) ? p0.slice(0, 300) : null;
+  return { id: u.id, name, pic };
+}
+
+const clean = (v, n) => (typeof v === 'string' ? v.replace(/\r\n/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, n) : '');
+
+async function countSince(env, path) {
+  const r = await fetch(base(env) + '/rest/v1/' + path, { method: 'HEAD', headers: hdr(env, { Prefer: 'count=exact' }) });
+  return +((r.headers.get('content-range') || '*/0').split('/')[1] || 0);
+}
+
+export async function stories(req, env, url, p, { json, sb, newId }) {
+  // 카카오 로그인 시작: 돌아올 곳은 우리 도메인만
+  if (p === '/auth/kakao' && req.method === 'GET') {
+    const to = url.searchParams.get('to') || 'https://www.aroundtool.com/story/';
+    if (!/^https:\/\/www\.aroundtool\.com\//.test(to)) return json(req, { error: 'bad_to' }, 400);
+    return Response.redirect(base(env) + '/auth/v1/authorize?provider=kakao&redirect_to=' + encodeURIComponent(to), 302);
+  }
+  // 로그인 유지: refresh token → 새 access token
+  if (p === '/auth/refresh' && req.method === 'POST') {
+    let b; try { b = await req.json(); } catch (e) { return json(req, { error: 'bad_json' }, 400); }
+    if (typeof b.refresh_token !== 'string' || b.refresh_token.length > 200) return json(req, { error: 'bad_token' }, 400);
+    const r = await fetch(base(env) + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: { apikey: env.SUPABASE_SECRET_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: b.refresh_token }) });
+    if (!r.ok) return json(req, { error: 'expired' }, 401);
+    const t = await r.json();
+    return json(req, { access_token: t.access_token, refresh_token: t.refresh_token, expires_at: t.expires_at });
+  }
+  if (p === '/me' && req.method === 'GET') {
+    const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
+    return json(req, { user: u });
+  }
+
+  // 목록: 최신순, 지역 필터, before(created_at)로 다음 쪽
+  if (p === '/stories' && req.method === 'GET') {
+    const q = [`select=${LIST_COLS}`, 'status=eq.public', 'order=created_at.desc', 'limit=20'];
+    const region = url.searchParams.get('region'); if (region && /^[a-z0-9-]{2,30}$/.test(region)) q.push('region=eq.' + region);
+    const before = url.searchParams.get('before'); if (before && !isNaN(Date.parse(before))) q.push('created_at=lt.' + encodeURIComponent(new Date(before).toISOString()));
+    if (url.searchParams.get('mine')) {
+      const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
+      q[1] = 'user_id=eq.' + u.id; q.push('status=neq.deleted');
+    }
+    const r = await sb(env, 'stories?' + q.join('&'));
+    if (!r.ok) return json(req, { error: 'db', status: r.status }, 502);
+    return json(req, { data: await r.json() }, 200, { 'Cache-Control': 'no-store' });
+  }
+
+  // 사진 올리기 (이미 브라우저에서 줄인 JPEG/WebP)
+  if (p === '/stories/photo' && req.method === 'POST') {
+    const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
+    const ct = (req.headers.get('Content-Type') || '').split(';')[0];
+    if (!['image/jpeg', 'image/webp'].includes(ct)) return json(req, { error: 'type' }, 415);
+    const buf = await req.arrayBuffer();
+    if (!buf.byteLength || buf.byteLength > MAX_PHOTO) return json(req, { error: 'too_large' }, 413);
+    const day = new Date().toISOString().slice(0, 10);
+    const lr = await fetch(base(env) + '/storage/v1/object/list/stories', { method: 'POST', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefix: `${u.id}/${day}`, limit: PHOTO_DAY_LIMIT + 1 }) });
+    if (lr.ok && (await lr.json()).length >= PHOTO_DAY_LIMIT) return json(req, { error: 'rate_limited' }, 429);
+    const path = `${u.id}/${day}/${newId()}.${ct === 'image/webp' ? 'webp' : 'jpg'}`;
+    const r = await fetch(base(env) + '/storage/v1/object/stories/' + path, { method: 'POST', headers: hdr(env, { 'Content-Type': ct, 'Cache-Control': 'max-age=31536000' }), body: buf });
+    if (!r.ok) return json(req, { error: 'storage', status: r.status }, 502);
+    return json(req, { url: base(env) + '/storage/v1/object/public/stories/' + path }, 201);
+  }
+
+  // 글쓰기 (바로 공개)
+  if (p === '/stories' && req.method === 'POST') {
+    const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
+    const raw = await req.text(); if (raw.length > 30000) return json(req, { error: 'too_large' }, 413);
+    let b; try { b = JSON.parse(raw); } catch (e) { return json(req, { error: 'bad_json' }, 400); }
+    const title = clean(b.title, 60), body = clean(b.body, 8000), region = /^[a-z0-9-]{2,30}$/.test(b.region || '') ? b.region : null;
+    if (title.length < 2 || body.length < 20) return json(req, { error: 'short' }, 400);
+    const pre = base(env) + '/storage/v1/object/public/stories/' + u.id + '/';
+    const photos = Array.isArray(b.photos) ? b.photos.filter(x => typeof x === 'string' && x.startsWith(pre) && x.length < 300).slice(0, 5) : [];
+    const since = new Date(Date.now() - 864e5).toISOString();
+    if (await countSince(env, `stories?select=id&user_id=eq.${u.id}&created_at=gte.${encodeURIComponent(since)}`) >= POST_DAY_LIMIT) return json(req, { error: 'rate_limited' }, 429);
+    for (let i = 0; i < 4; i++) {
+      const id = newId();
+      const r = await sb(env, 'stories', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ id, user_id: u.id, author: u.name, author_pic: u.pic, title, region, body, photos }) });
+      if (r.ok) return json(req, { id }, 201);
+      if (r.status !== 409) return json(req, { error: 'db', status: r.status }, 502);
+    }
+    return json(req, { error: 'id_collision' }, 503);
+  }
+
+  const m = /^\/stories\/([A-Za-z0-9]{8})$/.exec(p);
+  if (m && req.method === 'GET') {
+    const r = await sb(env, `stories?select=${LIST_COLS},body,user_id&id=eq.${m[1]}&status=eq.public`);
+    if (!r.ok) return json(req, { error: 'db', status: r.status }, 502);
+    const d = (await r.json())[0];
+    if (!d) return json(req, { error: 'not_found' }, 404);
+    if (url.searchParams.get('view') === '1') { await sb(env, 'rpc/story_view', { method: 'POST', body: JSON.stringify({ p_id: m[1] }) }); d.views += 1; }
+    const u = req.headers.get('Authorization') ? await me(req, env) : null;
+    d.mine = !!(u && u.id === d.user_id); delete d.user_id;
+    return json(req, { data: d }, 200, { 'Cache-Control': 'no-store' });
+  }
+  // 내 글 지우기(숨김 처리: status=deleted, 데이터는 남김)
+  if (m && req.method === 'DELETE') {
+    const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
+    const r = await sb(env, `stories?id=eq.${m[1]}&user_id=eq.${u.id}`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ status: 'deleted', updated_at: new Date().toISOString() }) });
+    if (!r.ok) return json(req, { error: 'db', status: r.status }, 502);
+    return (await r.json()).length ? json(req, { ok: true }) : json(req, { error: 'not_found' }, 404);
+  }
+  return null;
+}

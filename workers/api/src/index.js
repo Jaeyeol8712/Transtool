@@ -1,6 +1,7 @@
 // 어라운드툴 API — K링크 일정 저장·공유 (2026-12-04)
 // POST /trips  {일정 JSON} → {id}     GET /trips/:id → {data}     GET /health
 // 비밀값(SUPABASE_URL, SUPABASE_SECRET_KEY)은 GitHub Secrets → 배포 때 Workers secret으로만 들어간다.
+import { stories } from './stories.js';
 const ORIGINS = ['https://www.aroundtool.com', 'https://aroundtool.com'];
 const MAX_BYTES = 18000, DAY_LIMIT = 50;
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
@@ -8,7 +9,7 @@ const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
 function cors(req) {
   const o = req.headers.get('Origin') || '';
   const ok = ORIGINS.includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
-  return { 'Access-Control-Allow-Origin': ok ? o : ORIGINS[0], 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400', Vary: 'Origin' };
+  return { 'Access-Control-Allow-Origin': ok ? o : ORIGINS[0], 'Access-Control-Allow-Methods': 'GET,POST,DELETE,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Authorization', 'Access-Control-Max-Age': '86400', Vary: 'Origin' };
 }
 const json = (req, body, status = 200, extra = {}) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...cors(req), ...extra } });
 function newId() { const b = crypto.getRandomValues(new Uint8Array(8)); return [...b].map(x => ABC[x % ABC.length]).join(''); }
@@ -30,13 +31,6 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
     if (p === '' || p === '/health') return json(req, { ok: true, service: 'aroundtool-api' });
 
-    // 카카오 로그인 시작 (2026-12-07 시험): Supabase Auth의 카카오 로그인으로 보낸다. 돌아올 곳은 우리 도메인만.
-    if (p === '/auth/kakao' && req.method === 'GET') {
-      const to = url.searchParams.get('to') || 'https://www.aroundtool.com/lab/kakao-test.html';
-      if (!/^https:\/\/www\.aroundtool\.com\//.test(to)) return json(req, { error: 'bad_to' }, 400);
-      const base = env.SUPABASE_URL.replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
-      return Response.redirect(base + '/auth/v1/authorize?provider=kakao&redirect_to=' + encodeURIComponent(to), 302);
-    }
 
     if (p === '/trips' && req.method === 'POST') {
       const o = req.headers.get('Origin') || '';
@@ -85,6 +79,10 @@ export default {
       if (!data) return json(req, { error: 'not_found' }, 404);
       return json(req, { data }, 200, { 'Cache-Control': 'no-store' });
     }
+    // 회원 여행 이야기 (stories.js). 쓰기 요청은 우리 사이트에서만.
+    if (req.method !== 'GET') { const o = req.headers.get('Origin') || ''; if (o && !ORIGINS.includes(o) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return json(req, { error: 'origin' }, 403); }
+    const st = await stories(req, env, url, p, { json, sb, newId });
+    if (st) return st;
     return json(req, { error: 'not_found' }, 404);
   }
 };
