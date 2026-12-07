@@ -24,6 +24,7 @@ const MapGL = (() => {
     map.on('error', e => { if (!inst.ready && e && e.error && /style|Failed to fetch|NetworkError/i.test(String(e.error.message || e.error))) glFail(); });
     map.on('click', e => { const t = e.originalEvent && e.originalEvent.target; if (t && t.closest && t.closest('.gm')) return; if (I === inst && ctx.onBg) ctx.onBg(); });
     map.on('zoom', () => { if (I === inst) labelVis(); });
+    map.on('moveend', () => { if (I === inst && mode === 'region') clusterPins(inst); });
     map.on('click', 'dist-fill', e => { if (I !== inst || mode !== 'region' || !ctx.onDistrict) return; const t = e.originalEvent && e.originalEvent.target; if (t && t.closest && t.closest('.gm')) return;
       const f = e.features && e.features[0]; if (f && f.properties.id !== ctx.district && map.getZoom() < 13) ctx.onDistrict(f.properties.id); });
     insts.set(el, inst);
@@ -89,7 +90,7 @@ const MapGL = (() => {
     requestAnimationFrame(() => { if (I && I.el === el) I.map.resize(); });
   }
   const run = f => { const inst = I; if (inst.ready) { setLabels(inst); f(inst); } else inst.queue = () => { setLabels(inst); f(inst); }; };
-  function clear(inst) { inst.markers.forEach(mk => mk.remove()); inst.markers = []; inst.map.getSource('dist').setData(EMPTY); inst.map.getSource('route').setData(EMPTY); }
+  function clear(inst) { inst.markers.forEach(mk => mk.remove()); inst.markers = []; (inst.cl || []).forEach(m => m.remove()); inst.cl = []; inst.map.getSource('dist').setData(EMPTY); inst.map.getSource('route').setData(EMPTY); }
   function marker(inst, lng, lat, el, anchor = 'center', offset) {
     const mk = new maplibregl.Marker({ element: el, anchor, offset }).setLngLat([lng, lat]).addTo(inst.map); inst.markers.push(mk); return mk;
   }
@@ -150,7 +151,7 @@ const MapGL = (() => {
       const el = ph && ph.src ? mkEl('button', 'g-pin g-ph' + (sel ? ' on' : '') + (sv ? ' saved' : ''), `<span class="d" style="--c:${CATS[p.c].col}"><img src="${esc(ph.src)}" alt="" loading="lazy" decoding="async">${sv ? '<em>♥</em>' : ''}</span><span class="lb">${esc(pn(p.id))}</span>`, () => ctx.onPlace && ctx.onPlace(p.id))
         : mkEl('button', 'g-pin' + (sel ? ' on' : '') + (sv ? ' saved' : ''), `<span class="d" style="--c:${CATS[p.c].col}">${catIcon(p.c)}${sv ? '<em>♥</em>' : ''}</span><span class="lb">${esc(pn(p.id))}</span>`, () => ctx.onPlace && ctx.onPlace(p.id));
       el.setAttribute('aria-label', pn(p.id));
-      const mk = marker(inst, p.lng, p.lat, el, 'top', [0, ph && ph.src ? -24 : -15]); mk.getElement().setAttribute('aria-label', pn(p.id)); if (sel) mk.getElement().style.zIndex = 5; else if (sv) mk.getElement().style.zIndex = 3;
+      const mk = marker(inst, p.lng, p.lat, el, 'top', [0, ph && ph.src ? -24 : -15]); mk._p = p; mk._fix = sel || sv; mk.getElement().setAttribute('aria-label', pn(p.id)); if (sel) mk.getElement().style.zIndex = 5; else if (sv) mk.getElement().style.zIndex = 3;
     }
     if (refit) {
       const focus = ctx.district && reg.districts.find(d => d.id === ctx.district);
@@ -158,7 +159,25 @@ const MapGL = (() => {
       else { let rp = PLACES.filter(p => p.r === r && !p.far); if (!rp.length) rp = PLACES.filter(p => p.r === r); fit(rp.map(p => [p.lng, p.lat]), 14); }
       if (ctx.sel && PBY[ctx.sel]) { const want = ctx.sel, wr = r; clearTimeout(focusT); focusT = setTimeout(() => { if (mode === 'region' && ctx.r === wr && ctx.sel === want) focusOn(PBY[want].lat, PBY[want].lng); }, 650); }
     }
-    labelVis();
+    labelVis(); clusterPins(inst);
+  }
+  /* 2026-12-07 묶음 핀: 화면에서 46px 안에 겹치는 핀은 하나로 묶고 개수를 보여 준다. 누르면 그 묶음으로 확대. 고른 곳·저장한 곳은 묶지 않는다 */
+  function clusterPins(inst) {
+    (inst.cl || []).forEach(m => m.remove()); inst.cl = [];
+    const ms = inst.markers.filter(m => m._p); ms.forEach(m => { m.getElement().style.display = ''; });
+    if (mode !== 'region' || inst.map.getZoom() >= 15.5) return;
+    const R = 46, pts = ms.filter(m => !m._fix).map(m => ({ m, q: inst.map.project([m._p.lng, m._p.lat]) })), used = new Set();
+    for (const a of pts) {
+      if (used.has(a)) continue;
+      const g = pts.filter(b => !used.has(b) && Math.hypot(a.q.x - b.q.x, a.q.y - b.q.y) < R);
+      if (g.length < 2) continue;
+      g.forEach(b => { used.add(b); b.m.getElement().style.display = 'none'; });
+      const lng = g.reduce((s, b) => s + b.m._p.lng, 0) / g.length, lat = g.reduce((s, b) => s + b.m._p.lat, 0) / g.length;
+      const ph = g.map(b => ((typeof spotOf === 'function' ? (spotOf(b.m._p.id) || {}).s : null) || {}).photo).find(x => x && x.src);
+      const el = mkEl('button', 'g-cl', `${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy">` : ''}<b>${g.length}</b>`, () => { fit(g.map(b => [b.m._p.lng, b.m._p.lat]), 16.5); });
+      el.setAttribute('aria-label', g.map(b => pn(b.m._p.id)).slice(0, 3).join(', ') + (g.length > 3 ? ` +${g.length - 3}` : ''));
+      const mk = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([lng, lat]).addTo(inst.map); inst.cl.push(mk);
+    }
   }
   function refresh(opts) { Object.assign(ctx, opts || {}); if (mode === 'region' && I) run(inst => draw(inst, ctx.r, false)); }
 
