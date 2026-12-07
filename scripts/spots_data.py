@@ -6956,3 +6956,10 @@ from daily_1207.namwon import SPOTS as _NW_SPOTS  # noqa: E402
 SPOTS.update(_NW_SPOTS)
 for _i, _n in {'nw_gwanghanlu': 'k-nw-gwanghanlu', 'nw_chueo': 'k-nw-chueo', 'nw_manin': 'k-nw-manin', 'nw_silsang': 'k-nw-silsang', 'nw_themepark': 'k-nw-themepark'}.items():
     SPOTS[_i]["photo"] = _n
+
+
+# 2026-12-08 새 지역 시모노세키 명소 안내 (scripts/daily_1208, 꿀팁 포함)
+from daily_1208.shimonoseki import SPOTS as _SMN_SPOTS  # noqa: E402
+SPOTS.update(_SMN_SPOTS)
+for _i, _n in {"smn_karato": "karato", "smn_akama": "akama", "smn_kaikyokan": "kaikyo", "smn_yumetower": "tower", "smn_tunnel": "tunnel", "smn_chofu": "chofu", "smn_hinoyama": "hinoyama", "smn_ganryu": "ganryu"}.items():
+    SPOTS[_i]["photo"] = "k-smn-" + _n

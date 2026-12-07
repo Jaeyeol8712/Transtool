@@ -238,7 +238,9 @@
   "t-car-8"
  ],
  "character_counter.html": [
-  "t-writing-2", "tablet-stylus", "s-laptop-6"
+  "t-writing-2",
+  "tablet-stylus",
+  "s-laptop-6"
  ],
  "compound_calculator.html": [
   "t-coins-1"
@@ -644,5 +646,19 @@
   "b-1207-bp-chinoike",
   "b-1207-bp-umisign",
   "b-1207-bp-kannawa"
+ ],
+ "travel-takayama-old-town.html": [
+  "b-1208-tky-miyagawa",
+  "b-1208-tky-jinya",
+  "b-1208-tky-sanmachi",
+  "b-1208-tky-sato",
+  "b-1208-tky-hida"
+ ],
+ "season-asan-food.html": [
+  "b-1208-as-station",
+  "b-1208-as-kalguksu",
+  "b-1208-as-oeam",
+  "b-1208-as-sinjeong",
+  "b-1208-as-cheonggukjang"
  ]
 }

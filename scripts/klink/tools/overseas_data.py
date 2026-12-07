@@ -886,4 +886,21 @@ P mz_udo palace 31.6504 131.4665 1.25 o=D | 우도 신궁|鹈户神宫|Udo Jingu
 P mz_obi palace 31.6290 131.3510 2.5 o=D | 오비 성하마을|饫肥城下町|Obi Castle Town|飫肥城下町 | 이토 가문 성 아랫마을의 옛 거리 | Old streets of the Ito clan castle town
 Z mz_z4 | 다카치호 | Takachiho
 P mz_takachiho nature 32.7022 131.3010 2 am o=D | 다카치호 협곡|高千穗峡|Takachiho Gorge|高千穂峡 | 주상절리 절벽과 마나이 폭포 | Columnar basalt cliffs and Manai Falls
+
+C shimonoseki jp 33.9567 130.9415 0 85 | 시모노세키|下关|Shimonoseki|下関 | 부산에서 배로 닿는 간몬 해협의 항구 도시 | Kanmon Strait port city linked to Busan by ferry
+A KKJ 33.8459 131.0350 50 | 기타큐슈공항|北九州机场|Kitakyushu (KKJ)|北九州空港
+S smn_stay_station 33.9507 130.9222 | 시모노세키역 주변|下关站周边|Shimonoseki Station|下関駅周辺 | 국제터미널까지 걸어서 약 7분 | About 7 minutes on foot to the ferry terminal
+S smn_stay_karato 33.9570 130.9420 | 가라토 주변|唐户周边|Karato|唐戸周辺 | 시장·부두·수족관이 가까운 해협 쪽 권역 | Waterfront area near the market, pier and aquarium
+Z smn_z1 | 가라토·해협 | Karato waterfront
+P smn_karato food 33.9567 130.9459 1.5 am lunch o=M | 시모노세키 가라토시장|唐户市场|Shimonoseki Karato Market|唐戸市場 | 복어와 초밥으로 알려진 해협 옆 어시장 | Strait-side fish market known for fugu and sushi
+P smn_kaikyokan fun 33.9546 130.9441 2.5 o=D | 시모노세키 수족관 가이쿄칸|下关水族馆海响馆|Kaikyokan Aquarium|海響館 | 복어 전시와 펭귄 마을이 있는 시립 수족관 | City aquarium with pufferfish and a penguin village
+P smn_ganryu nature 33.9308 130.9312 1.5 o=D | 간류지마|岩流岛|Ganryujima Island|巌流島 | 무사시와 고지로의 결투로 알려진 작은 섬 | Small island of the Musashi-Kojiro duel
+Z smn_z2 | 아카마·단노우라 | Akama & Dan-no-ura
+P smn_akama palace 33.9595 130.9487 0.75 am o=D | 아카마 신궁|赤间神宫|Akama Shrine|赤間神宮 | 안토쿠 천황을 모시는 붉은 문의 신사 | Red-gated shrine to Emperor Antoku
+P smn_tunnel fun 33.9650 130.9575 1 o=A | 간몬 해저터널 인도|关门隧道人行道|Kanmon Undersea Footpath|関門トンネル人道 | 바다 밑을 걸어 규슈로 건너는 780m 보도 | 780 m walkway under the sea to Kyushu
+P smn_hinoyama nature 33.9686 130.9565 1 eve o=A | 히노야마 공원|火之山公园|Hinoyama Park|火の山公園 | 간몬 해협과 대교를 내려다보는 산 위 공원 | Hilltop park overlooking the strait and bridge
+Z smn_z3 | 시모노세키역 | Around Shimonoseki Station
+P smn_yumetower night 33.9500 130.9292 1 eve o=S | 가이쿄 유메타워|海峡梦塔|Kaikyo Yume Tower|海峡ゆめタワー | 143m 유리 전망실이 있는 해협 타워 | Strait tower with a glass deck at 143 m
+Z smn_z4 | 조후 | Chofu
+P smn_chofu palace 33.9955 130.9835 3 o=D | 조후 성하마을|长府城下町|Chofu Castle Town|城下町長府 | 흙담 골목과 절·정원이 남은 옛 번의 마을 | Old domain town of earthen walls, temples and gardens
 """

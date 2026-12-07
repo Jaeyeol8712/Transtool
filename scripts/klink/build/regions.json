@@ -406,6 +406,13 @@
 "ov": true
 },
 {
+"id": "shimonoseki",
+"name": "시모노세키",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
 "id": "taipei",
 "name": "타이베이",
 "cc": "tw",
