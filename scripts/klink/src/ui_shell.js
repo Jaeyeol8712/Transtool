@@ -57,7 +57,7 @@ function afterSaveChange(id) {
   else renderPanel();
   if (isDesk() && S.ui.tab !== 'map') renderStage();
 }
-const TABS = [['map', 'map'], ['saved', 'heart'], ['plan', 'cal'], ['prep', 'ticket']];
+const TABS = [['home', 'home'], ['map', 'map'], ['plan', 'plan'], ['mine', 'mine']];   // 2026-12-07 리디자인: 홈·지도·일정·내 여행
 function renderChrome() {
   $('#brandt').textContent = T.brand;
   const ds = tripDates();
@@ -68,11 +68,11 @@ function renderChrome() {
   $('#langs').innerHTML = LANGS.map(([k, , s]) => `<button role="radio" aria-checked="${k === S.lang}" class="${k === S.lang ? 'on' : ''}" data-lang="${k}" lang="${HTML_LANG[k]}">${s}</button>`).join('');
   $$('#langs [data-lang]').forEach(b => b.onclick = () => { if (b.dataset.lang !== S.lang) { setLang(b.dataset.lang); renderAll(true); } });
   const badge = n => n ? `<span class="badge">${n}</span>` : '';
-  const items = TABS.map(([k, ic]) => ({ k, ic, label: T['tab_' + k], b: k === 'saved' ? badge(S.saved.length) : '' }));
-  $('#tabbar').innerHTML = items.map(t => `<button class="${S.ui.tab === t.k ? 'on' : ''}" data-tab="${t.k}">${ICONS[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
-  $('#tabtop').innerHTML = items.map(t => `<button class="${S.ui.tab === t.k ? 'on' : ''}" data-tab="${t.k}">${ICONS[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
+  const items = TABS.map(([k, ic]) => ({ k, ic, label: T['tab_' + k], b: k === 'mine' ? badge(S.saved.length) : '' }));
+  $('#tabbar').innerHTML = items.map(t => `<button class="${S.ui.tab === t.k ? 'on' : ''}" data-tab="${t.k}" aria-current="${S.ui.tab === t.k ? 'page' : 'false'}">${V2_IC[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
+  $('#tabtop').innerHTML = items.map(t => `<button class="${S.ui.tab === t.k ? 'on' : ''}" data-tab="${t.k}" aria-current="${S.ui.tab === t.k ? 'page' : 'false'}">${V2_IC[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
   $$('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
-  app.classList.toggle('t-map', S.ui.tab === 'map'); ['saved', 'plan', 'prep'].forEach(t => app.classList.toggle('t-' + t, S.ui.tab === t));
+  app.classList.toggle('t-map', S.ui.tab === 'map'); ['home', 'mine', 'plan', 'saved', 'prep'].forEach(t => app.classList.toggle('t-' + t, S.ui.tab === t || (t === 'saved' && S.ui.tab === 'mine' && S.ui.mineSeg !== 'prep') || (t === 'prep' && S.ui.tab === 'mine' && S.ui.mineSeg === 'prep')));
 }
 function go(tab) {
   if (S.ui.tab === tab && tab === 'map' && S.ui.sel) { S.ui.sel = null; }
@@ -81,10 +81,10 @@ function go(tab) {
 }
 function renderAll(keepStage) { renderChrome(); renderPanel(); renderStage(!keepStage ? false : true); }
 function renderPanel() {
-  const fn = { map: panelMap, saved: panelSaved, plan: panelPlan, prep: panelPrep }[S.ui.tab];
+  const fn = ({ home: panelHome, mine: panelMine, map: panelMap, saved: panelSaved, plan: panelPlan, prep: panelPrep }[S.ui.tab] || panelHome);
   pin.innerHTML = fn(); bindPanel();
   const rs = spotRegions();
-  if (rs.some(r => r && !SPOT_DONE[r] && (window.__SPOTREG__ || []).includes(r))) loadSpots(rs).then(ch => { if (ch) { const y = pin.scrollTop; pin.innerHTML = { map: panelMap, saved: panelSaved, plan: panelPlan, prep: panelPrep }[S.ui.tab](); bindPanel(); pin.scrollTop = y; } });
+  if (rs.some(r => r && !SPOT_DONE[r] && (window.__SPOTREG__ || []).includes(r))) loadSpots(rs).then(ch => { if (ch) { const y = pin.scrollTop; pin.innerHTML = ({ home: panelHome, mine: panelMine, map: panelMap, saved: panelSaved, plan: panelPlan, prep: panelPrep }[S.ui.tab] || panelHome)(); bindPanel(); pin.scrollTop = y; } });
 }
 function bindPanel() {
   $$('[data-act]', pin).forEach(el => { el.onclick = ev => { ev.stopPropagation(); ACT[el.dataset.act] && ACT[el.dataset.act](el.dataset.v, el, ev); }; });
@@ -152,8 +152,8 @@ function renderStage(force) {
     ovl.innerHTML = '';
     if (!isDesk()) { stageKey = ''; return; }
     Map2D.mount(mapbox);
-    if ((S.ui.tab === 'plan' || S.ui.tab === 'prep') && S.plan) { const i = clamp(S.ui.day, 0, S.plan.days.length - 1); Map2D.showRoute(S.plan, i, { top: 30 }); stageKey = 'route' + i; }
-    else if (S.ui.tab === 'saved' && S.saved.length) { const r = tripOrder()[0]; Map2D.showRegion(r, { onPlace: id => selectPlace(id), onDistrict: openDistrict, onBg() {} }); stageKey = 'saved'; }
+    if ((S.ui.tab === 'plan' || (S.ui.tab === 'mine' && S.ui.mineSeg === 'prep')) && S.plan) { const i = clamp(S.ui.day, 0, S.plan.days.length - 1); Map2D.showRoute(S.plan, i, { top: 30 }); stageKey = 'route' + i; }
+    else if (S.ui.tab === 'mine' && S.saved.length) { const r = tripOrder()[0]; Map2D.showRegion(r, { onPlace: id => selectPlace(id), onDistrict: openDistrict, onBg() {} }); stageKey = 'saved'; }
     else if (tripAir().ov || S.ui.scope === 'ov') { Map2D.showWorld({ onRegion: r => { go('map'); openRegion(r); } }); stageKey = 'world'; }
     else { Map2D.showKorea({ onRegion: r => { go('map'); openRegion(r); } }); stageKey = 'korea'; }
     return;
