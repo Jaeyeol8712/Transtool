@@ -1,0 +1,84 @@
+/* 추천(제품·여행) 글 잡지형 시안 — HTML·글은 그대로, 스타일만 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800;900&display=swap');
+html body.b:has(.vx-hero){--m-ink:#111318;--m-gr:#4A4F5C;--m-rule:rgba(17,19,24,.14);--m-ac:#2443E8;--m-serif:"Noto Serif KR","Noto Serif CJK KR","Noto Serif CJK JP","Nanum Myeongjo",serif;background:#fff}
+html body.b:has(.vx-hero) main{max-width:none}
+html body.b:has(.vx-hero) .at-page-head{max-width:760px;margin:0 auto;padding:36px 20px 18px;border:0;text-align:left}
+html body.b:has(.vx-hero) .at-page-head h1{font-family:var(--m-serif)!important;font-weight:900!important;font-size:clamp(34px,8.6vw,62px)!important;line-height:1.18;letter-spacing:-.02em;color:var(--m-ink);margin:10px 0 0;word-break:keep-all}
+html body.b:has(.vx-hero) .at-page-head .meta{font-size:13px;color:var(--m-gr);letter-spacing:.02em;margin:0;order:-1}
+html body.b:has(.vx-hero) .at-page-head .meta::before{content:"AROUND SELECT";display:block;font-weight:800;letter-spacing:.18em;font-size:11px;color:var(--m-ac);margin-bottom:6px}
+html body.b:has(.vx-hero) .at-page-head{display:flex;flex-direction:column}
+html body.b:has(.vx-hero) .at-disclose{max-width:760px;margin:0 auto 18px;border:0;border-top:1px solid var(--m-ink);border-bottom:1px solid var(--m-rule);border-radius:0;background:none;padding:10px 0;font-size:12.5px;color:var(--m-gr)}
+html body.b:has(.vx-hero) .vx-cta-top{max-width:1100px;margin:0 auto;border-radius:0}
+html body.b:has(.vx-hero) .vx-cta-top img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:0}
+html body.b:has(.vx-hero) .vx-cta-top figcaption{max-width:760px;margin:8px auto 0;padding:0 20px;text-align:left;font-size:12px;color:var(--m-gr)}
+html body.b:has(.vx-hero) .at-page{max-width:760px;margin:0 auto;padding:0 20px}
+html body.b:has(.vx-hero) .at-page>.at-cta,html body.b:has(.vx-hero) main>.at-cta{border-radius:4px}
+html body.b:has(.vx-hero) .at-prose{font-size:17px;line-height:1.85;color:#22252D}
+html body.b:has(.vx-hero) .b-card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:44px 0!important;border-radius:0!important}
+/* 편집자 노트 */
+html body.b:has(.vx-hero) main .vx-hero.b-sum{background:none!important;border:0!important;border-radius:0!important;padding:28px 0 8px!important;text-align:left;box-shadow:none}
+html body.b:has(.vx-hero) .vx-hero-emoji{display:none}
+html body.b:has(.vx-hero) .vx-hero-h{font-family:var(--m-serif);font-weight:800;font-size:clamp(24px,5vw,34px);line-height:1.35;color:var(--m-ink);border-left:4px solid var(--m-ac);padding-left:18px;margin:0}
+html body.b:has(.vx-hero) .vx-hero-s{margin:14px 0 0 22px;color:var(--m-gr);font-size:15px}
+html body.b:has(.vx-hero) .vx-chips{justify-content:flex-start;margin:16px 0 0 22px;gap:6px}
+html body.b:has(.vx-hero) .vx-chip{background:none!important;border:1px solid var(--m-ink);border-radius:0;color:var(--m-ink)!important;font-size:12.5px;font-weight:700;padding:4px 10px}
+html body.b:has(.vx-hero) .vx-hero+.b-card>p:first-child::first-letter{font-family:var(--m-serif);font-weight:900;float:left;font-size:3.4em;line-height:.9;margin:6px 10px 0 0;color:var(--m-ac)}
+/* 섹션 제목 */
+html body.b:has(.vx-hero) .vx-title,html body.b:has(.vx-hero) .at-prose h2{font-family:var(--m-serif);font-weight:800;font-size:clamp(23px,4.6vw,30px);line-height:1.3;color:var(--m-ink);border-top:2px solid var(--m-ink);padding-top:14px;margin:0 0 20px;text-align:left}
+/* 핵심 포인트: 큰 숫자 목록 */
+html body.b:has(.vx-hero) .vx-sec{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+html body.b:has(.vx-hero) .vx-cards{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:720px){html body.b:has(.vx-hero) .vx-cards{grid-template-columns:1fr 1fr;column-gap:36px}}
+html body.b:has(.vx-hero) .vx-card{background:none!important;border:0!important;border-bottom:1px solid var(--m-rule)!important;border-radius:0!important;box-shadow:none!important;padding:18px 0!important;display:grid;grid-template-columns:54px 1fr;column-gap:8px;text-align:left}
+html body.b:has(.vx-hero) .vx-card-n{grid-row:span 3;font-family:var(--m-serif);font-weight:900;font-size:40px;line-height:1;color:var(--m-ac);background:none!important;width:auto;height:auto;border-radius:0}
+html body.b:has(.vx-hero) .vx-card-e{display:none}
+html body.b:has(.vx-hero) .vx-card-t{font-size:17px;font-weight:800;color:var(--m-ink);margin:2px 0 4px}
+html body.b:has(.vx-hero) .vx-card-d{font-size:15px;color:var(--m-gr);line-height:1.65;margin:0}
+/* 인용 */
+html body.b:has(.vx-hero) .vx-callout{background:none!important;border:0!important;border-top:1px solid var(--m-ink)!important;border-bottom:1px solid var(--m-ink)!important;border-radius:0!important;padding:22px 4px!important;margin:36px 0!important;font-family:var(--m-serif);font-weight:600;font-size:20px;line-height:1.6;color:var(--m-ink);text-align:center}
+html body.b:has(.vx-hero) .vx-callout::before{content:"“";display:block;font-size:54px;line-height:.6;color:var(--m-ac);margin-bottom:8px}
+html body.b:has(.vx-hero) .vx-hl{background:linear-gradient(transparent 62%,#DCE3FF 62%);color:inherit;padding:0}
+/* 비교: 두 단 펼침 */
+html body.b:has(.vx-hero) .vx-vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--m-ink)}
+html body.b:has(.vx-hero) .vx-vs-col{background:none!important;border:0!important;border-radius:0!important;padding:16px 14px 6px!important;box-shadow:none!important}
+html body.b:has(.vx-hero) .vx-vs-col+.vx-vs-col{border-left:1px solid var(--m-rule)!important}
+html body.b:has(.vx-hero) .vx-vs-name{font-family:var(--m-serif);font-weight:800;font-size:19px;color:var(--m-ink)!important;background:none!important;padding:0;margin:0 0 10px}
+html body.b:has(.vx-hero) .vx-vs-col li{font-size:14.5px;color:var(--m-gr);border-bottom:1px dotted var(--m-rule);padding:8px 0}
+html body.b:has(.vx-hero) .vx-vs-x{display:none}
+/* 체크리스트 */
+html body.b:has(.vx-hero) .vx-check ul{border-top:1px solid var(--m-rule)}
+html body.b:has(.vx-hero) .vx-check li{background:none!important;border:0!important;border-bottom:1px solid var(--m-rule)!important;border-radius:0!important;padding:14px 0 14px 36px!important;position:relative}
+html body.b:has(.vx-hero) .vx-check li::before{content:"";position:absolute;left:2px;top:18px;width:18px;height:18px;border:2px solid var(--m-ink);background:none}
+/* 잘 맞는 분 / 다시 생각해 볼 분 */
+html body.b:has(.vx-hero) .vx-tags{background:none!important;border:0!important;padding:0!important}
+html body.b:has(.vx-hero) .vx-tags-h{font-family:var(--m-serif);font-weight:800;font-size:17px;color:var(--m-ink)!important;border-bottom:1px solid var(--m-ink);padding-bottom:6px}
+html body.b:has(.vx-hero) .vx-tag{background:none!important;border:1px solid var(--m-rule)!important;border-radius:0!important;color:var(--m-ink)!important}
+/* 사진 */
+html body.b:has(.vx-hero) .at-fig{margin:40px -20px!important}
+html body.b:has(.vx-hero) .at-fig img{border-radius:0!important;width:100%}
+html body.b:has(.vx-hero) .at-fig figcaption{padding:8px 20px 0;text-align:left;font-size:12px;color:var(--m-gr)}
+@media(min-width:800px){html body.b:has(.vx-hero) .at-fig{margin:48px 0!important}}
+/* 표·FAQ */
+html body.b:has(.vx-hero) .at-table table{border-collapse:collapse;border-top:2px solid var(--m-ink)}
+html body.b:has(.vx-hero) .at-table th,html body.b:has(.vx-hero) .at-table td{background:none!important;border:0;border-bottom:1px solid var(--m-rule);padding:12px 8px;font-size:14.5px}
+html body.b:has(.vx-hero) .at-table thead th{font-weight:800;color:var(--m-ink)}
+html body.b:has(.vx-hero) .at-faq details{border:0;border-bottom:1px solid var(--m-rule);border-radius:0;background:none}
+html body.b:has(.vx-hero) .at-faq summary{font-family:var(--m-serif);font-weight:800;font-size:17px;padding:16px 0}
+/* 버튼: 깜빡임·색은 그대로, 모양만 각지게 */
+html body.b:has(.vx-hero) .at-cta{border-radius:4px!important;letter-spacing:.01em}
+
+html body.b:has(.vx-hero) .vx-title{display:block!important}
+html body.b:has(.vx-hero) .vx-title::before{display:none!important}
+html body.b:has(.vx-hero) .vx-title,html body.b:has(.vx-hero) .at-prose h2{border-top:2px solid var(--m-ink)!important;padding-top:14px!important;font-family:var(--m-serif)!important;font-size:clamp(23px,5.6vw,30px)!important}
+html body.b:has(.vx-hero) .vx-title .b-num{display:block!important;background:none!important;width:auto!important;height:auto!important;border-radius:0!important;color:var(--m-ac)!important;font-family:var(--m-serif);font-weight:900;font-size:13px!important;letter-spacing:.12em;margin:0 0 6px!important;padding:0!important}
+html body.b:has(.vx-hero) .vx-title .b-num::before{content:"No. "}
+html body.b:has(.vx-hero) .vx-card-n{font-size:40px!important;font-family:var(--m-serif)!important;font-weight:900!important;color:var(--m-ac)!important;background:none!important;width:auto!important;height:auto!important;line-height:1!important}
+html body.b:has(.vx-hero) .vx-hero-h{font-family:var(--m-serif)!important;font-size:clamp(24px,6.2vw,34px)!important}
+html body.b:has(.vx-hero) .vx-callout{font-family:var(--m-serif)!important}
+html body.b:has(.vx-hero) .vx-cta-top{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;max-width:100vw!important;width:100vw!important;padding:0!important}
+@media(min-width:800px){html body.b:has(.vx-hero) .vx-cta-top{width:auto!important;max-width:760px!important;margin:8px auto 0!important}html body.b:has(.vx-hero) .vx-cta-top img{aspect-ratio:16/10}html body.b:has(.vx-hero) .vx-cta-top figcaption{padding:0}}
+html body.b:has(.vx-hero) .vx-callout>span[aria-hidden]{display:none}
+html body.b:has(.vx-hero) .vx-callout p{margin:0}
+html body.b:has(.vx-hero) main .vx-cta-mid{background:none!important;border:0!important;border-top:1px solid var(--m-rule)!important;border-bottom:1px solid var(--m-rule)!important;border-radius:0!important;padding:22px 0!important;box-shadow:none!important}
+html body.b:has(.vx-hero) .vx-cta-mid p{font-family:var(--m-serif);font-weight:800;color:var(--m-ink)!important;font-size:18px}
+html body.b:has(.vx-hero) .vx-cta-mid img{display:none}
