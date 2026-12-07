@@ -397,6 +397,11 @@ def write(p, s):
         if p == "travel.html":
             s = trip_hub_list(s)
         s = b_layout.tidy_spacing(s)
+        # 2026-12-07 추천 글 잡지형: "mag": True 인 글만 body.mag + 명조 글꼴
+        if (PAGES.get(p, {}).get("post") or {}).get("mag"):
+            s = s.replace('<body class="b"', '<body class="b mag"', 1)
+            if "family=Noto+Serif+KR" not in s:
+                s = s.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800;900&display=swap">\n</head>', 1)
     with open(p, "w", encoding="utf-8") as f:
         f.write(s)
 
