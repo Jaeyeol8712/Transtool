@@ -1,9 +1,12 @@
-// 회원 여행 이야기 1단계 (2026-12-07 대표 지시: 카카오 로그인 → 글쓰기 → 목록·글 보기, 바로 공개, 카카오 회원만 이용)
+// 회원 여행 이야기 (2026-12-07 시작, 2026-12-09 변경: 보기는 누구나, 쓰기는 카카오 회원, 대표 1차 검수 후 공개)
+// 상태: pending(검수 중) → public(공개) | rejected(반려) | deleted(지움). 고치면 다시 pending.
+// 검수자: auth.users.raw_app_meta_data.story_admin = true (Supabase에서만 바꿀 수 있음)
 // 표: public.stories, 사진: Storage 버킷 'stories'(공개 읽기). 쓰기는 모두 이 Worker가 비밀 키로 한다.
 // 로그인 확인: 사용자의 Supabase access token을 /auth/v1/user 로 확인한다.
 
 const POST_DAY_LIMIT = 5, PHOTO_DAY_LIMIT = 30, MAX_PHOTO = 1048576;
-const LIST_COLS = 'id,title,region,author,author_pic,photos,views,created_at';
+const LIST_COLS = 'id,title,region,author,author_pic,photos,views,created_at,status';
+const noPic = (rows, viewer) => { if (!viewer) rows.forEach(r => { r.author_pic = null; }); return rows; };   // 비회원에게는 닉네임만
 
 const base = env => env.SUPABASE_URL.replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
 const hdr = (env, extra = {}) => ({ apikey: env.SUPABASE_SECRET_KEY, Authorization: 'Bearer ' + env.SUPABASE_SECRET_KEY, ...extra });
@@ -19,7 +22,8 @@ async function me(req, env) {
   const name = String(m.name || m.full_name || m.nickname || m.preferred_username || '여행자').slice(0, 30);
   const p0 = String(m.avatar_url || m.picture || '').replace(/^http:\/\//, 'https://');
   const pic = /^https:\/\/[^\s"'<>]+$/.test(p0) ? p0.slice(0, 300) : null;
-  return { id: u.id, name, pic, joined: u.created_at || null, provider: (u.app_metadata || {}).provider || 'kakao', email: !!u.email };
+  const am = u.app_metadata || {};
+  return { id: u.id, name, pic, joined: u.created_at || null, provider: am.provider || 'kakao', email: !!u.email, admin: am.story_admin === true };
 }
 
 const clean = (v, n) => (typeof v === 'string' ? v.replace(/\r\n/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, n) : '');
@@ -52,17 +56,20 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
 
   // 목록: 최신순, 지역 필터, before(created_at)로 다음 쪽
   if (p === '/stories' && req.method === 'GET') {
-    const viewer = await me(req, env); if (!viewer) return json(req, { error: 'login' }, 401);   // 대표 지시(12-07): 카카오 회원만 이용
+    const viewer = await me(req, env);   // 12-09: 보기는 누구나
     const q = [`select=${LIST_COLS}`, 'status=eq.public', 'order=created_at.desc', 'limit=20'];
     const region = url.searchParams.get('region'); if (region && /^[a-z0-9-]{2,30}$/.test(region)) q.push('region=eq.' + region);
     const before = url.searchParams.get('before'); if (before && !isNaN(Date.parse(before))) q.push('created_at=lt.' + encodeURIComponent(new Date(before).toISOString()));
     if (url.searchParams.get('mine')) {
-      const u = viewer;
-      q[1] = 'user_id=eq.' + u.id; q.push('status=neq.deleted');
+      if (!viewer) return json(req, { error: 'login' }, 401);
+      q[1] = 'user_id=eq.' + viewer.id; q.push('status=neq.deleted');
+    } else if (url.searchParams.get('pending')) {
+      if (!viewer || !viewer.admin) return json(req, { error: 'forbidden' }, 403);
+      q[1] = 'status=eq.pending'; q[2] = 'order=created_at.asc'; q[3] = 'limit=50';
     }
     const r = await sb(env, 'stories?' + q.join('&'));
     if (!r.ok) return json(req, { error: 'db', status: r.status }, 502);
-    return json(req, { data: await r.json() }, 200, { 'Cache-Control': 'no-store' });
+    return json(req, { data: noPic(await r.json(), viewer) }, 200, { 'Cache-Control': 'no-store' });
   }
 
   // 사진 올리기 (이미 브라우저에서 줄인 JPEG/WebP)
@@ -81,7 +88,7 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
     return json(req, { url: base(env) + '/storage/v1/object/public/stories/' + path }, 201);
   }
 
-  // 글쓰기 (바로 공개)
+  // 글쓰기 (검수 대기로 저장 → 대표가 공개)
   if (p === '/stories' && req.method === 'POST') {
     const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
     const raw = await req.text(); if (raw.length > 30000) return json(req, { error: 'too_large' }, 413);
@@ -94,8 +101,8 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
     if (await countSince(env, `stories?select=id&user_id=eq.${u.id}&created_at=gte.${encodeURIComponent(since)}`) >= POST_DAY_LIMIT) return json(req, { error: 'rate_limited' }, 429);
     for (let i = 0; i < 4; i++) {
       const id = newId();
-      const r = await sb(env, 'stories', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ id, user_id: u.id, author: u.name, author_pic: u.pic, title, region, body, photos }) });
-      if (r.ok) return json(req, { id }, 201);
+      const r = await sb(env, 'stories', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ id, user_id: u.id, author: u.name, author_pic: u.pic, title, region, body, photos, status: u.admin ? 'public' : 'pending' }) });
+      if (r.ok) return json(req, { id, status: u.admin ? 'public' : 'pending' }, 201);
       if (r.status !== 409) return json(req, { error: 'db', status: r.status }, 502);
     }
     return json(req, { error: 'id_collision' }, 503);
@@ -103,13 +110,14 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
 
   const m = /^\/stories\/([A-Za-z0-9]{8})$/.exec(p);
   if (m && req.method === 'GET') {
-    const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);   // 회원만
-    const r = await sb(env, `stories?select=${LIST_COLS},body,user_id&id=eq.${m[1]}&status=eq.public`);
+    const u = await me(req, env);   // 공개 글은 누구나, 검수 중·반려 글은 글쓴이와 검수자만
+    const r = await sb(env, `stories?select=${LIST_COLS},body,user_id&id=eq.${m[1]}&status=neq.deleted`);
     if (!r.ok) return json(req, { error: 'db', status: r.status }, 502);
     const d = (await r.json())[0];
-    if (!d) return json(req, { error: 'not_found' }, 404);
-    if (url.searchParams.get('view') === '1') { await sb(env, 'rpc/story_view', { method: 'POST', body: JSON.stringify({ p_id: m[1] }) }); d.views += 1; }
-    d.mine = u.id === d.user_id; delete d.user_id;
+    const mine = !!(d && u && u.id === d.user_id);
+    if (!d || (d.status !== 'public' && !mine && !(u && u.admin))) return json(req, { error: 'not_found' }, 404);
+    if (d.status === 'public' && url.searchParams.get('view') === '1') { await sb(env, 'rpc/story_view', { method: 'POST', body: JSON.stringify({ p_id: m[1] }) }); d.views += 1; }
+    d.mine = mine; d.can_review = !!(u && u.admin); delete d.user_id; noPic([d], u);
     return json(req, { data: d }, 200, { 'Cache-Control': 'no-store' });
   }
   // 내 글 지우기(숨김 처리: status=deleted, 데이터는 남김)
@@ -128,9 +136,20 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
     if (title.length < 2 || body.length < 20) return json(req, { error: 'short' }, 400);
     const pre = base(env) + '/storage/v1/object/public/stories/' + u.id + '/';
     const photos = Array.isArray(b.photos) ? b.photos.filter(x => typeof x === 'string' && x.startsWith(pre) && x.length < 300).slice(0, 5) : [];
-    const r = await sb(env, `stories?id=eq.${m[1]}&user_id=eq.${u.id}&status=eq.public`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ title, region, body, photos, author: u.name, author_pic: u.pic, updated_at: new Date().toISOString() }) });
+    const r = await sb(env, `stories?id=eq.${m[1]}&user_id=eq.${u.id}&status=neq.deleted`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ title, region, body, photos, author: u.name, author_pic: u.pic, status: u.admin ? 'public' : 'pending', updated_at: new Date().toISOString() }) });
     if (!r.ok) return json(req, { error: 'db', status: r.status }, 502);
-    return (await r.json()).length ? json(req, { ok: true, id: m[1] }) : json(req, { error: 'not_found' }, 404);
+    return (await r.json()).length ? json(req, { ok: true, id: m[1], status: u.admin ? 'public' : 'pending' }) : json(req, { error: 'not_found' }, 404);
+  }
+  // 검수: 대표만 공개·반려
+  const rv = /^\/stories\/([A-Za-z0-9]{8})\/review$/.exec(p);
+  if (rv && req.method === 'POST') {
+    const u = await me(req, env); if (!u || !u.admin) return json(req, { error: 'forbidden' }, 403);
+    let b = {}; try { b = await req.json(); } catch (e) {}
+    const st = b.action === 'approve' ? 'public' : b.action === 'reject' ? 'rejected' : null;
+    if (!st) return json(req, { error: 'bad_action' }, 400);
+    const r = await sb(env, `stories?id=eq.${rv[1]}&status=neq.deleted`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ status: st, updated_at: new Date().toISOString() }) });
+    if (!r.ok) return json(req, { error: 'db', status: r.status }, 502);
+    return (await r.json()).length ? json(req, { ok: true, status: st }) : json(req, { error: 'not_found' }, 404);
   }
   // 탈퇴: 내 글·사진을 지우고 계정을 지운다 (되돌릴 수 없음)
   if (p === '/me' && req.method === 'DELETE') {
