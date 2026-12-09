@@ -1,30 +1,30 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "reports": [
   {
    "type": "daily",
-   "file": "reports/daily-2026-12-07.html",
-   "title": "일간 보고서 · 2026-12-07(월)",
+   "file": "reports/daily-2026-12-08.html",
+   "title": "일간 보고서 · 2026-12-08(화)",
    "kpi": {
+    "views": 8,
+    "viewers": 7,
+    "clicks": 1,
+    "clickers": 1
+   },
+   "prev": {
     "views": 8,
     "viewers": 6,
     "clicks": 2,
     "clickers": 2
    },
-   "prev": {
-    "views": 13,
-    "viewers": 12,
-    "clicks": 1,
-    "clickers": 1
-   },
    "ai": {
-    "sessions": 7,
-    "users": 7,
+    "sessions": 6,
+    "users": 6,
     "sources": [
      {
       "name": "chatgpt.com",
-      "sessions": 5,
-      "users": 5
+      "sessions": 4,
+      "users": 4
      },
      {
       "name": "gemini.google.com",
@@ -39,11 +39,6 @@
     ]
    },
    "site": {
-    "20261201": {
-     "views": 58,
-     "users": 40,
-     "sessions": 44
-    },
     "20261202": {
      "views": 80,
      "users": 47,
@@ -73,18 +68,14 @@
      "views": 198,
      "users": 73,
      "sessions": 86
+    },
+    "20261208": {
+     "views": 119,
+     "users": 73,
+     "sessions": 76
     }
    },
    "days7": [
-    {
-     "key": "20261201",
-     "label": "12.1(화)",
-     "views": 1,
-     "viewers": 1,
-     "clicks": 0,
-     "clickers": 0,
-     "site": 58
-    },
     {
      "key": "20261202",
      "label": "12.2(수)",
@@ -138,6 +129,15 @@
      "clicks": 2,
      "clickers": 2,
      "site": 198
+    },
+    {
+     "key": "20261208",
+     "label": "12.8(화)",
+     "views": 8,
+     "viewers": 7,
+     "clicks": 1,
+     "clickers": 1,
+     "site": 119
     }
    ],
    "weeks8": [
@@ -215,18 +215,18 @@
      "key": "202650",
      "label": "12.7~(진행 중)",
      "done": false,
-     "views": 8,
-     "viewers": 6,
-     "clicks": 2,
-     "clickers": 2,
-     "site": 198
+     "views": 16,
+     "viewers": 13,
+     "clicks": 3,
+     "clickers": 3,
+     "site": 317
     }
    ],
    "clickSrc7": [
     {
      "channel": "Organic Search",
      "keyword": "(검색어 미전달)",
-     "clicks": 9
+     "clicks": 10
     },
     {
      "channel": "AI Assistant",
@@ -252,8 +252,8 @@
     },
     {
      "post": "마장동 투풀 한우 선물 세트 고르는 법",
-     "views": 3,
-     "clicks": 2
+     "views": 4,
+     "clicks": 3
     },
     {
      "post": "약산성 클렌징폼 녹두 추천 가격 비교",
@@ -264,21 +264,21 @@
    "sources": [
     {
      "name": "m.search.naver.com / referral",
-     "sessions": 29,
-     "users": 27
+     "sessions": 31,
+     "users": 29
     },
     {
      "name": "daum / organic",
-     "sessions": 4,
-     "users": 4
-    },
-    {
-     "name": "(direct) / (none)",
-     "sessions": 3,
-     "users": 3
+     "sessions": 5,
+     "users": 5
     },
     {
      "name": "naver / organic",
+     "sessions": 5,
+     "users": 5
+    },
+    {
+     "name": "(direct) / (none)",
      "sessions": 3,
      "users": 3
     },
@@ -293,7 +293,7 @@
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "east-europe-3countries",
-     "sessions": 8
+     "sessions": 9
     },
     {
      "engine": "네이버",
@@ -304,13 +304,13 @@
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "student-office-laptop",
-     "sessions": 3
+     "post": "majangdong-hanwoo-gift",
+     "sessions": 4
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "majangdong-hanwoo-gift",
+     "post": "student-office-laptop",
      "sessions": 3
     },
     {
@@ -332,9 +332,122 @@
      "sessions": 2
     },
     {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "calf-foot-air-massager",
+     "sessions": 2
+    }
+   ],
+   "google": []
+  },
+  {
+   "type": "weekly",
+   "file": "reports/weekly-2026-11-30.html",
+   "title": "주간 보고서 · 11.30(월) ~ 12.6(일)",
+   "kpi": {
+    "views": 51,
+    "viewers": 39,
+    "clicks": 10,
+    "clickers": 8
+   },
+   "prev": {
+    "views": 33,
+    "viewers": 26,
+    "clicks": 8,
+    "clickers": 7
+   },
+   "site": null,
+   "topPosts": [
+    {
+     "post": "경동나비엔 온수매트 추천 가격 고르는 법",
+     "views": 6,
+     "clicks": 3
+    },
+    {
+     "post": "마장동 투풀 한우 선물 세트 고르는 법",
+     "views": 3,
+     "clicks": 2
+    },
+    {
+     "post": "약산성 클렌징폼 녹두 추천 가격 비교",
+     "views": 4,
+     "clicks": 1
+    }
+   ],
+   "sources": [
+    {
+     "name": "m.search.naver.com / referral",
+     "sessions": 28,
+     "users": 26
+    },
+    {
+     "name": "(direct) / (none)",
+     "sessions": 3,
+     "users": 3
+    },
+    {
+     "name": "daum / organic",
+     "sessions": 3,
+     "users": 3
+    },
+    {
+     "name": "naver / organic",
+     "sessions": 2,
+     "users": 2
+    },
+    {
+     "name": "naver_cafe / organic",
+     "sessions": 2,
+     "users": 2
+    }
+   ],
+   "keywords": [
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "east-europe-3countries",
+     "sessions": 8
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "navien-water-mat",
+     "sessions": 5
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "student-office-laptop",
+     "sessions": 3
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "majangdong-hanwoo-gift",
+     "sessions": 3
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "mung-bean-cleanser",
+     "sessions": 2
+    },
+    {
      "engine": "다음",
      "query": "동유럽 3개국",
      "post": "east-europe-3countries",
+     "sessions": 1
+    },
+    {
+     "engine": "다음",
+     "query": "아이폰 17프로",
+     "post": "iphone-17-pro-256",
+     "sessions": 1
+    },
+    {
+     "engine": "다음",
+     "query": "풀리오 목",
+     "post": "pulio-neck-shoulder-tapping",
      "sessions": 1
     }
    ],
