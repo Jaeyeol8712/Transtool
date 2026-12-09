@@ -596,6 +596,9 @@ PAGES["pyeong_calculator.html"]["updated"] = "2026-12-06"
 # 2026-12-07: 간판 글 보강 3일차
 for _f in ("character_counter.html", "yeonsu-hambak.html"):
     PAGES[_f]["updated"] = "2026-12-07"
+# 2026-12-09 간판 글 보강: 기초대사량·띄어쓰기·영덕 대게
+for _f in ("bmr_calculator.html", "spacing_checker.html", "season-yeongdeok-daege.html"):
+    PAGES[_f]["updated"] = "2026-12-09"
 
 
 def register_gu_hubs():

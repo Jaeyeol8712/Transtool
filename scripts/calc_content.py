@@ -801,11 +801,51 @@ add("bmr_calculator",
 </tbody></table></div>
 <p>이 계산기는 결과에 보통 활동(1.55)을 적용합니다. 다른 활동 수준이나 다이어트 목표 열량은 권장 칼로리 계산기에서 바로 계산할 수 있습니다.</p>
 <h3>기초대사량을 높이려면</h3>
-<p>기초대사량에서 가장 큰 변수는 근육량입니다. 주 2회 이상 근력 운동과 체중 1kg당 1.2~1.6g 수준의 단백질 섭취가 근육 유지에 도움이 됩니다. 지나친 절식은 오히려 기초대사량을 떨어뜨립니다.</p>""",
+<p>기초대사량에서 가장 큰 변수는 근육량입니다. 주 2회 이상 근력 운동과 체중 1kg당 1.2~1.6g 수준의 단백질 섭취가 근육 유지에 도움이 됩니다. 지나친 절식은 오히려 기초대사량을 떨어뜨립니다.</p>
+<h2>활동대사량 계산: 활동 수준 5단계</h2>
+<p>‘활동대사량’은 두 가지 뜻으로 쓰입니다. 계산기 사이트에서는 보통 <b>하루 총소비 열량(기초대사량 × 활동 계수)</b>을 말하고, 위 계산기 결과도 이 뜻입니다. <b>움직여서 쓴 열량만</b> 가리킬 때는 총소비 열량에서 기초대사량을 뺍니다.</p>
+<div class="at-table"><table><thead><tr><th>활동 수준(계수)</th><th>남성 35세·175cm·70kg</th><th>여성 30세·162cm·55kg</th></tr></thead><tbody>
+<tr><th>기초대사량</th><td class="r">약 1,624kcal</td><td class="r">약 1,252kcal</td></tr>
+<tr><th>거의 앉아서(1.2)</th><td class="r">약 1,949kcal</td><td class="r">약 1,502kcal</td></tr>
+<tr><th>주 1~3회(1.375)</th><td class="r">약 2,233kcal</td><td class="r">약 1,721kcal</td></tr>
+<tr><th>주 3~5회(1.55)</th><td class="r">약 2,517kcal</td><td class="r">약 1,940kcal</td></tr>
+<tr><th>주 6~7회(1.725)</th><td class="r">약 2,801kcal</td><td class="r">약 2,159kcal</td></tr>
+<tr><th>육체 노동+매일 운동(1.9)</th><td class="r">약 3,085kcal</td><td class="r">약 2,378kcal</td></tr>
+</tbody></table></div>
+<p>계수는 어림값입니다. 같은 칸을 골라도 걸음 수, 직업, 근육량에 따라 실제 소비량은 달라집니다.</p>
+<!--PHOTO1-->
+<h2>내 숫자로 계산해 보기</h2>
+<h3>예시 1. 앉아서 일하는 35세 남성</h3>
+<p>175cm·70kg이면 10×70 + 6.25×175 − 5×35 + 5 = 1,623.75, 약 1,624kcal입니다. 운동을 거의 안 하면 ×1.2로 약 1,949kcal입니다. 위 계산기가 보여 주는 2,517kcal(×1.55)보다 약 570kcal 적으니, 운동을 안 하는 분은 계산기의 활동대사량을 그대로 쓰지 마세요.</p>
+<h3>예시 2. 주 2회 운동하는 30세 여성</h3>
+<p>162cm·55kg이면 550 + 1,012.5 − 150 − 161 = 1,251.5, 화면에는 1,252kcal로 나옵니다. ×1.375를 하면 약 1,721kcal이고, 이 중 움직여서 쓰는 몫은 약 469kcal입니다.</p>
+<h3>예시 3. 50세 남성, 활동 수준만 바뀐 경우</h3>
+<p>170cm·75kg이면 기초대사량은 약 1,568kcal입니다. 거의 앉아서 지내면 약 1,881kcal, 주 3~5회 운동하면 약 2,430kcal로 같은 사람도 약 550kcal 차이가 납니다.</p>
+<h2>공식 섭취기준과 비교하기</h2>
+<p>‘2025 한국인 영양소 섭취기준’의 에너지필요추정량입니다. 개인 계산값이 아니라 연령별 대표 체격과 <b>저활동</b> 수준을 놓고 정한 값이라, 위 계산 결과와 다를 수 있습니다.</p>
+<div class="at-table"><table><thead><tr><th>나이</th><th>남성(kcal/일)</th><th>여성(kcal/일)</th></tr></thead><tbody>
+<tr><th>19~29세</th><td class="r">2,600</td><td class="r">2,000</td></tr>
+<tr><th>30~49세</th><td class="r">2,500</td><td class="r">1,900</td></tr>
+<tr><th>50~64세</th><td class="r">2,200</td><td class="r">1,700</td></tr>
+<tr><th>65~74세</th><td class="r">2,000</td><td class="r">1,600</td></tr>
+<tr><th>75세 이상</th><td class="r">1,900</td><td class="r">1,500</td></tr>
+</tbody></table></div>
+<h2>이 계산은 얼마나 맞을까</h2>
+<p>Mifflin-St Jeor 공식은 19~78세 건강한 성인 498명의 측정값으로 1990년에 만들었습니다. 2013년 성인 337명을 잰 연구에서는 82%가 실측값의 ±10% 안에 들었고, 비만인 경우(75%)가 아닌 경우(87%)보다 덜 맞았습니다. 열 명 중 두 명 가까이는 그보다 크게 벗어났다는 뜻입니다. 임신·수유 중이거나 질환·약 복용이 있거나 식사량을 크게 바꾸려 한다면 의사·임상영양사와 상담하세요.</p>
+<!--PHOTO2-->
+<h2>더 알아보기</h2>
+<ul><li><a href="/calorie_calculator.html">하루 권장 칼로리 계산기</a>: 활동 수준과 감량·증량 목표를 골라 계산합니다.</li>
+<li><a href="/exercise_met_calorie_calculator.html">운동 칼로리 계산기</a>: 운동 종류별 소비 열량을 봅니다.</li>
+<li><a href="/step_distance_calorie_calculator.html">걸음 수 칼로리 계산기</a>: 걸음 수를 거리·열량으로 바꿉니다.</li></ul>
+<h2>근거 자료 (2026년 12월 9일 확인)</h2>
+<ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" rel="nofollow noopener" target="_blank">Mifflin 외 1990: 안정 시 에너지 소비량 예측식 (PubMed)</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/23631843/" rel="nofollow noopener" target="_blank">2013년 비만·비비만 성인의 예측식 정확도 연구 (PubMed)</a></li>
+<li><a href="https://pure.psu.edu/en/publications/comparison-of-predictive-equations-for-resting-metabolic-rate-in-/" rel="nofollow noopener" target="_blank">Frankenfield 외: 안정 시 대사율 예측식 비교 문헌고찰 (펜실베이니아주립대 연구 목록)</a></li>
+<li><a href="https://health.seoulmc.or.kr/uploadFiles/2025_%ED%95%9C%EA%B5%AD%EC%9D%B8%EC%98%81%EC%96%91%EC%86%8C%EC%84%AD%EC%B7%A8%EA%B8%B0%EC%A4%80_%ED%99%9C%EC%9A%A9.pdf" rel="nofollow noopener" target="_blank">2025 한국인 영양소 섭취기준 활용 자료 (PDF, 서울의료원 게시)</a></li></ul>""",
     faq=[("인바디의 기초대사량과 왜 다른가요?",
           "인바디는 측정한 제지방량으로 계산하고, 이 공식은 키·몸무게·나이만 씁니다. 근육량이 평균보다 많으면 인바디 값이 더 높게 나옵니다."),
          ("해리스-베네딕트 공식보다 정확한가요?",
-          "여러 연구에서 Mifflin-St Jeor 공식이 현대인의 실제 측정값과 더 가깝다고 보고되어 미국 영양사협회 등에서 권장합니다."),
+          "2005년 체계적 문헌고찰에서는 비교한 공식 가운데 Mifflin-St Jeor가 실측값의 ±10% 안에 들 가능성이 가장 높았습니다. 다만 개인에게는 큰 오차가 날 수 있습니다."),
          ("기초대사량보다 적게 먹으면 안 되나요?",
           "장기간 기초대사량 아래로 먹으면 근손실과 대사 저하가 생기기 쉽습니다. 감량 시에도 하루 소비 열량에서 300~500kcal 정도만 줄이는 것을 권합니다.")],
     related=["calorie_calculator", "bmi_calculator", "age_calculator", "due_date_calculator"],
@@ -1111,7 +1151,36 @@ add("spacing_checker",
 <tr><th>단위명사는 띄어 씀</th><td>한 개, 세 명, 두 번</td><td>한개, 세명</td></tr>
 <tr><th>아라비아 숫자 뒤 단위는 붙여도 됨</th><td>3개, 10명</td><td>—</td></tr>
 <tr><th>‘만큼·대로·뿐’ 앞이 체언이면 붙임</th><td>너만큼, 법대로, 너뿐</td><td>너 만큼</td></tr>
-</tbody></table></div>""",
+</tbody></table></div>
+<h2>자기소개서에서 자주 틀리는 띄어쓰기</h2>
+<div class="at-table"><table><thead><tr><th>이렇게 쓰기 쉬움</th><th>바른 표기</th><th>이유</th></tr></thead><tbody>
+<tr><th>할수 있습니다</th><td>할 수 있습니다</td><td>‘수’는 의존명사(제42항)</td></tr>
+<tr><th>노력한만큼</th><td>노력한 만큼</td><td>‘-ㄴ’ 뒤 ‘만큼’은 의존명사</td></tr>
+<tr><th>입사한지 1년</th><td>입사한 지 1년</td><td>지난 시간을 뜻하는 ‘지’는 의존명사</td></tr>
+<tr><th>배운대로</th><td>배운 대로</td><td>‘-ㄴ’ 뒤 ‘대로’는 의존명사</td></tr>
+<tr><th>자신있게</th><td>자신 있게</td><td>‘자신(이) 있다’는 두 단어</td></tr>
+<tr><th>입사후</th><td>입사 후</td><td>‘후’는 따로 쓰는 명사</td></tr>
+<tr><th>3년동안</th><td>3년 동안</td><td>‘동안’은 따로 쓰는 명사</td></tr>
+<tr><th>첫번째</th><td>첫 번째</td><td>‘첫’과 ‘번째’는 각각의 말</td></tr>
+<tr><th>되고싶어</th><td>되고 싶어</td><td>‘-고 싶다’는 띄어 씀</td></tr>
+<tr><th>그 동안</th><td>그동안</td><td>한 단어라 붙임</td></tr>
+</tbody></table></div>
+<p>‘성장해 왔습니다’와 ‘성장해왔습니다’처럼 ‘-아/-어’ 뒤 보조 용언은 띄어 쓰는 것이 원칙이고 붙여 써도 됩니다(제47항). 한 글 안에서는 한 가지로 맞추세요.</p>
+<!--PHOTO1-->
+<h2>고치기 전후 예시</h2>
+<p>아래 세 문장을 위 검사기에 넣었을 때의 실제 결과입니다. 검사기가 놓친 곳은 따로 적었습니다.</p>
+<h3>예시 1. 지원 동기</h3>
+<p>전: 고객의 불편을 해결할수있는 상담원이 되고싶어 지원했습니다.<br>후: 고객의 불편을 <b>해결할 수 있는</b> 상담원이 <b>되고 싶어</b> 지원했습니다.<br>검사기는 ‘할 수 있는’ 2곳을 고치고, ‘되고 싶어’는 고치지 못합니다.</p>
+<h3>예시 2. 경험</h3>
+<p>전: 동아리 회장을 하면서 의견이 다를때 먼저 듣는것이 중요하다는것을 배웠습니다.<br>후: 동아리 회장을 하면서 의견이 <b>다를 때</b> 먼저 <b>듣는 것</b>이 <b>중요하다는 것</b>을 배웠습니다.<br>3곳 모두 검사기가 고칩니다.</p>
+<h3>예시 3. 입사 후 포부</h3>
+<p>전: 입사한지 1년 안에 맡은 업무를 자신있게 처리할수 있도록 노력하겠습니다.<br>후: <b>입사한 지</b> 1년 안에 맡은 업무를 <b>자신 있게</b> <b>처리할 수</b> 있도록 노력하겠습니다.<br>검사기는 2곳을 고치고, ‘자신 있게’는 고치지 못합니다.</p>
+<h2>자소서 제출 전 확인 순서</h2>
+<ul><li>이 페이지에서 띄어쓰기를 고칩니다.</li><li><a href="/spell_checker.html">맞춤법 검사기</a>로 ‘되/돼’, ‘안/않’ 같은 표기를 봅니다.</li><li><a href="/character_counter.html">글자 수 세기</a>로 제한 글자를 확인합니다. 띄어 쓰면 ‘공백 포함’ 글자 수가 늘어납니다. 예시 3은 고친 뒤 3자가 늘어납니다.</li><li>회사 이름, 직무 이름 같은 고유한 말은 공고문 표기를 따릅니다.</li></ul>
+<!--PHOTO2-->
+<h2>근거 자료 (2026년 12월 9일 확인)</h2>
+<ul><li><a href="https://korean.go.kr/kornorms/regltn/regltnView.do" rel="nofollow noopener" target="_blank">국립국어원 한국어 어문 규범: 한글 맞춤법 제5장 띄어쓰기(제41~47항)</a></li>
+<li><a href="https://korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=322296&pageIndex=1&searchCondition=&searchKeyword=" rel="nofollow noopener" target="_blank">국립국어원 온라인가나다: ‘할 거야’ 띄어쓰기 답변</a></li></ul>""",
     faq=[("입력한 글이 외부로 전송되나요?",
           "아니요. 브라우저 안에서 규칙으로만 처리합니다."),
          ("‘한번’은 붙여 쓰나요, 띄어 쓰나요?",

@@ -223,7 +223,9 @@
   "t-salad-4"
  ],
  "bmr_calculator.html": [
-  "t-salad-1"
+  "t-salad-1",
+  "b-1209s-gym-rack",
+  "b-1209s-scale-digital"
  ],
  "brokerage_fee_calculator.html": [
   "t-apartment-6"
@@ -337,7 +339,9 @@
   "t-calendar-7"
  ],
  "spacing_checker.html": [
-  "t-writing-6"
+  "t-writing-6",
+  "b-1209s-manuscript-grid",
+  "b-1209s-hunmin-book"
  ],
  "spell_checker.html": [
   "t-book-5"
@@ -664,5 +668,10 @@
   "b-1208-as-oeam",
   "b-1208-as-sinjeong",
   "b-1208-as-cheonggukjang"
+ ],
+ "season-yeongdeok-daege.html": [
+  "b-1209s-snowcrab-sea",
+  "b-1209s-snowcrab-female",
+  "b-1209s-snowcrab-tank"
  ]
 }
