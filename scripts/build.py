@@ -328,6 +328,8 @@ from food_1118 import PAGES_1118 as _FOOD_1118  # noqa: E402  (2026-11-18 대표
 PAGE_DATES.update({x["file"]: "2026-11-18" for x in _FOOD_1118})
 from food_1119 import PAGES_1119 as _FOOD_1119  # noqa: E402  (2026-11-19 대표 지시 시장 먹거리 10곳)
 PAGE_DATES.update({x["file"]: "2026-11-19" for x in _FOOD_1119})
+from food_1209 import PAGES_1209 as _FOOD_1209  # noqa: E402  (2026-12-09 얇은 글 정리 3차: 겨울 제철 모음 1편)
+PAGE_DATES.update({x["file"]: "2026-12-09" for x in _FOOD_1209})
 GUIDE_PAGES = [("guide_2026_wage", "2026 최저임금·노동법 변경"), ("guide_2026_tax", "2026 연말정산·종소세 가이드")]
 Q_GUIDES = [("guide-" + g["slug"], g["name"]) for g in GUIDES]
 INFO_PAGES = [("about", "사이트 소개"), ("editorial", "편집 방침"), ("contact", "문의하기"),
@@ -3023,7 +3025,7 @@ def build_gu_hub(p):
 <p>전국 다른 지역은 <a href="/food.html">전국 맛집 기록</a>에서 볼 수 있습니다.</p>
 </div></div>"""
     if p["prefix"] == "season":  # 제철·시장 안내 묶음: 가게 목록이 아니므로 '맛집 N곳' 문구와 Restaurant 구조화 데이터를 쓰지 않음
-        n = len(pages)
+        n = len([q for q in pages if q["file"] != "season-winter-food-guide.html"])  # 2026-12-09: 모음 글은 가짓수에서 빼서 허브 제목 유지
         p["title"] = f"제철 음식·시장 안내 {n}가지 — 제철 시기·먹는 법"
         p["desc"] = "방어·꼬막·대게·과메기·굴·감귤·딸기·전복 등 전국 제철 음식과 시장을 제철 시기·장소·먹는 법 중심으로 정리했습니다. 가게 추천은 하지 않습니다."
         content = content.replace(f"<h1>{esc(area)} 맛집 {total}곳</h1>", f"<h1>제철 음식·시장 {n}가지</h1>")

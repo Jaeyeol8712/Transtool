@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- aroundtool.com · scripts/build.py 가 생성 · 2026-10-24 · 782 URL -->
+<!-- aroundtool.com · scripts/build.py 가 생성 · 2026-10-24 · 769 URL -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.aroundtool.com/</loc>
@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/food.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/tools.html</loc>
@@ -1480,10 +1480,6 @@
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/season-buan-gomso-jeotgal.html</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
     <loc>https://www.aroundtool.com/season-bupyeong-kkangtong-night-market.html</loc>
     <lastmod>2026-11-27</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/m-bupyeong-kkangtong.jpg</image:loc></image:image>
@@ -1505,10 +1501,6 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1206-by-makguksu.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/season-cheonbuk-gul.html</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
     <loc>https://www.aroundtool.com/season-cheongju-food.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
@@ -1524,10 +1516,6 @@
   <url>
     <loc>https://www.aroundtool.com/season-chuncheon-food.html</loc>
     <lastmod>2026-11-25</lastmod>
-  </url>
-  <url>
-    <loc>https://www.aroundtool.com/season-daebudo-bajirak-kalguksu.html</loc>
-    <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/season-daegu-food.html</loc>
@@ -1644,10 +1632,6 @@
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/season-haenam-winter-baechu.html</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
     <loc>https://www.aroundtool.com/season-haeundae-market-food.html</loc>
     <lastmod>2026-11-19</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/m-haeundae-market.jpg</image:loc></image:image>
@@ -1680,10 +1664,6 @@
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/season-jangheung-pyogo.html</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
     <loc>https://www.aroundtool.com/season-jecheon-food.html</loc>
     <lastmod>2026-12-03</lastmod>
   </url>
@@ -1691,10 +1671,6 @@
     <loc>https://www.aroundtool.com/season-jeju-dongmun-night-market.html</loc>
     <lastmod>2026-11-27</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/c-dongmun-night.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://www.aroundtool.com/season-jeju-gamgyul.html</loc>
-    <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/season-jeju-hallabong.html</loc>
@@ -1743,16 +1719,8 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/m-mangwon.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/season-masan-agujjim.html</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
     <loc>https://www.aroundtool.com/season-mokpo-9mi.html</loc>
     <lastmod>2026-11-20</lastmod>
-  </url>
-  <url>
-    <loc>https://www.aroundtool.com/season-mokpo-hongeo-nakji.html</loc>
-    <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/season-moseulpo-bangeo.html</loc>
@@ -1780,10 +1748,6 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1207-nw-gwanghanlu2.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/season-nonsan-ttalgi.html</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
     <loc>https://www.aroundtool.com/season-noryangjin-winter-hoe.html</loc>
     <lastmod>2026-11-19</lastmod>
   </url>
@@ -1806,10 +1770,6 @@
   <url>
     <loc>https://www.aroundtool.com/season-pohang-mulhoe.html</loc>
     <lastmod>2026-11-21</lastmod>
-  </url>
-  <url>
-    <loc>https://www.aroundtool.com/season-samcheok-gomchiguk.html</loc>
-    <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/season-sangju-gotgam.html</loc>
@@ -1840,10 +1800,6 @@
     <loc>https://www.aroundtool.com/season-sokcho-tourist-fish-market.html</loc>
     <lastmod>2026-11-27</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/m-sokcho-market.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://www.aroundtool.com/season-sorae-jeotgal.html</loc>
-    <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/season-suncheon-food.html</loc>
@@ -1877,16 +1833,12 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/m-tongyeong-jungang.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/season-tongyeong-mulmegi.html</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
     <loc>https://www.aroundtool.com/season-ulsan-food.html</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://www.aroundtool.com/season-wando-jeonbok.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <loc>https://www.aroundtool.com/season-winter-food-guide.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/season-wonju-food.html</loc>
@@ -1898,10 +1850,6 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1209s-snowcrab-sea.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1209s-snowcrab-female.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1209s-snowcrab-tank.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://www.aroundtool.com/season-yeonggwang-gulbi.html</loc>
-    <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/season-yeosu-dolsan-gat.html</loc>
@@ -2389,7 +2337,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/sitemap.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/sleep_calculator.html</loc>
