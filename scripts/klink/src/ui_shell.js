@@ -92,7 +92,7 @@ function bindPanel() {
 
 /* ---------- bottom sheet (mobile, map tab) ---------- */
 function sheetPx(state) { const h = $('.main').getBoundingClientRect().height || window.innerHeight * .8;
-  return state === 'peek' ? 148 : state === 'full' ? Math.round(h - 64) : Math.round(h * .42); }
+  return state === 'peek' ? 148 : state === 'full' ? Math.round(h - 64) : Math.round(h * .48); }
 function setSheet(state, quiet) {
   S.ui.sheet = state; app.classList.toggle('sheet-full', state === 'full'); const px = isDesk() ? 0 : sheetPx(state);
   app.style.setProperty('--sheet-h', px + 'px'); app.style.setProperty('--sheet-px', px);

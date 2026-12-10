@@ -1244,6 +1244,8 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 .ov-ctrl{gap:6px}
 #ovl .ov-ctrl .iconbtn{width:38px;height:38px;font-size:13px}
 #ovl .ov-ctrl .iconbtn svg{width:18px;height:18px}
+/* 2026-12-10 대표: 지도 버튼은 분류 칩 바로 아래 오른쪽 위로 (시트와 겹치지 않게) */
+@media (max-width:979px){.app.t-map .ov-ctrl{top:calc(var(--safe-t) + 112px);bottom:auto}}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -3104,7 +3106,7 @@ function bindPanel() {
 
 /* ---------- bottom sheet (mobile, map tab) ---------- */
 function sheetPx(state) { const h = $('.main').getBoundingClientRect().height || window.innerHeight * .8;
-  return state === 'peek' ? 148 : state === 'full' ? Math.round(h - 64) : Math.round(h * .42); }
+  return state === 'peek' ? 148 : state === 'full' ? Math.round(h - 64) : Math.round(h * .48); }
 function setSheet(state, quiet) {
   S.ui.sheet = state; app.classList.toggle('sheet-full', state === 'full'); const px = isDesk() ? 0 : sheetPx(state);
   app.style.setProperty('--sheet-h', px + 'px'); app.style.setProperty('--sheet-px', px);
