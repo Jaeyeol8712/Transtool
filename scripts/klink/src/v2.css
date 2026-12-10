@@ -11,7 +11,7 @@
   --sh1:0 1px 2px rgba(18,21,31,.05);
   --sh2:0 6px 18px rgba(18,21,31,.08);
   --sh3:0 -8px 30px rgba(18,21,31,.12);
-  --tabbar:64px;
+  --tabbar:52px;
 }
 html[lang="ja"]{--sans:"Pretendard JP Variable","Pretendard JP","Pretendard Variable",Pretendard,"Hiragino Sans","Yu Gothic",sans-serif;--serif:var(--sans)}
 html[lang="zh-CN"]{--sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;--serif:var(--sans)}
@@ -163,7 +163,7 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 .prow .cicon{border-radius:12px}
 .g-reg i{background:var(--cobalt);box-shadow:0 0 0 4px rgba(36,67,232,.18)}
 .g-reg span{border-radius:12px;box-shadow:0 2px 8px rgba(18,21,31,.12)}
-@media (max-width:979px){#ovl .legend{display:flex!important;margin-top:8px}#ovl .search{max-width:none!important;height:48px!important}}
+@media (max-width:979px){#ovl .legend{display:flex!important;margin-top:0}#ovl .search{max-width:none!important;height:48px!important}}
 /* 내 여행 안에서는 '저장한 곳' 큰 제목과 여행 목록 버튼을 겹쳐 보이지 않게 */
 .v2-mine-in .k-h1row,.v2-mine-in>.h1:first-of-type,.v2-mine-in>.k-h1row+.h1{display:none}
 .v2-mine-in>.lead:first-of-type{margin-top:12px}
@@ -209,3 +209,24 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 /* 2026-12-10 대표: 지도 탭 'n곳으로 일정 만들기' — 사진 위에 떠 있지 않게 탭바 바로 위 흰 띠로 고정 */
 .stickycta.k-mapcta{bottom:-40px;margin:16px -18px -40px;padding:8px 18px;background:var(--white);border-top:1px solid var(--line);box-shadow:0 -6px 16px rgba(18,21,31,.06)}
 .stickycta.k-mapcta .btn{min-height:42px;padding-top:8px;padding-bottom:8px;font-size:15px;border-radius:12px}.stickycta.k-mapcta .btn svg{width:18px;height:18px}
+/* 2026-12-10 대표: 지도 탭 군살 빼기 — 시트 머리·탭바·분류 칩·지도 버튼 작게, 겹치는 위치 줄 숨김 */
+.app.t-map .grab{height:14px}
+.app.t-map .panel-in{padding-top:2px}
+@media (max-width:979px){.k-crumb{padding:0 12px 4px 4px;margin-bottom:6px}}
+.k-crumb .k-crumb-up{width:36px;height:36px}
+.k-crumb .k-crumb-p{font-size:13px}
+.k-crumb .k-crumb-p button{height:28px;padding:0 10px;font-size:13px}
+.k-crumb~.eyebrow{display:none}
+@media (max-width:979px){
+  .tabbar button{gap:1px!important;font-size:11px!important}
+  .tabbar button svg{width:21px!important;height:21px!important}
+  .tabbar .badge{top:2px!important}
+}
+#ovl .ov-top{gap:6px}
+#ovl .legend{gap:6px;padding:0 2px 4px}
+#ovl .legend button{height:30px;padding:0 10px 0 4px;font-size:12px;gap:5px}
+#ovl .legend button i{width:22px;height:22px}
+#ovl .legend button i svg{width:11px;height:11px}
+.ov-ctrl{gap:6px}
+#ovl .ov-ctrl .iconbtn{width:38px;height:38px;font-size:13px}
+#ovl .ov-ctrl .iconbtn svg{width:18px;height:18px}
