@@ -30,6 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from calc_content import CALCS  # noqa: E402
+from gu_extra import GU_EXTRA  # noqa: E402
 from calc_extra import LEGACY_STEPS, LEGACY_NOTE  # noqa: E402
 import b_layout  # noqa: E402
 from shop_extra import SHOP_EXTRA, TRUST_NOTE, TRUST_NOTE_TRAVEL, SHOP_UPDATED  # noqa: E402
@@ -612,6 +613,9 @@ def register_gu_hubs():
 
 
 register_gu_hubs()
+# 2026-12-10 간판 글 보강: 연수구 허브·싱가포르 여행·학점 계산기
+for _f in ("yeonsu.html", "travel-singapore.html", "gpa_calculator.html"):
+    PAGES[_f]["updated"] = "2026-12-10"
 
 FOOD = [p for p in PAGES.values() if p["section"] == "food"]
 FOOD_OK = [p for p in FOOD if not p["research"]]
@@ -3011,6 +3015,9 @@ def build_gu_hub(p):
     if any(RETIRE.get(q["file"], {}).get("batch") == 2 for q in pages):
         lede_tail = "가게별 선정 근거와 단점, 가격과 영업시간 확인 여부를 함께 적었습니다."
     photo_blk, photo_ld = page_photo_block(p["file"])
+    extra_blk = GU_EXTRA.get(p["prefix"], "")  # 2026-12-10 간판 글 보강: 구 허브 덧붙임 본문
+    for k, name in enumerate(PHOTO_MAP.get(p["file"], [])[1:], 1):
+        extra_blk = extra_blk.replace(f"<!--PHOTO{k}-->", photo_html(name))
     content = f"""<header class="at-page-head">
   <h1>{esc(area)} 맛집 {total}곳</h1>
   <p class="lede">{esc(p['gu'])}에서 광고·협찬을 빼고 고른 가게를 카테고리별로 모았습니다. {lede_tail}</p>
@@ -3019,7 +3026,7 @@ def build_gu_hub(p):
 <div class="at-page"><div class="at-prose" style="max-width:none">
 <div class="at-answer"><p>{answer}</p></div>
 {photo_blk}
-{"".join(blocks)}
+{extra_blk}{"".join(blocks)}
 <h2>함께 보기</h2>
 {travel}{other_html}{season_html}
 <p>전국 다른 지역은 <a href="/food.html">전국 맛집 기록</a>에서 볼 수 있습니다.</p>

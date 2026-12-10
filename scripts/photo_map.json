@@ -407,7 +407,9 @@
   "g-sokcho-1"
  ],
  "yeonsu.html": [
-  "g-yeonsu-2"
+  "g-yeonsu-2",
+  "b-1210s-yeonsustn-sign",
+  "b-1210s-bajirak-bowl"
  ],
  "yongsan.html": [
   "g-yongsan-3"
@@ -673,5 +675,15 @@
   "b-1209s-snowcrab-sea",
   "b-1209s-snowcrab-female",
   "b-1209s-snowcrab-tank"
+ ],
+ "travel-singapore.html": [
+  "b-1210s-merlion-day",
+  "b-1210s-sentosaex-purple",
+  "b-1210s-hawker-maxwell"
+ ],
+ "gpa_calculator.html": [
+  "b-1210s-campus-hufs",
+  "b-1210s-campus-erica",
+  "t-book-5"
  ]
 }
