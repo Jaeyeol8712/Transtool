@@ -242,3 +242,12 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
   .p2-dock{bottom:-40px;padding:8px 18px;background:var(--white);border-top:1px solid var(--line);box-shadow:0 -6px 16px rgba(18,21,31,.06)}
   .p2-dock .btn{height:42px;min-height:42px;font-size:14px;border-radius:12px}
 }
+/* 2026-12-10 대표: 아래 띠(저장·길찾기, 일정 만들기)는 탭바보다 작게 — 버튼 32, 글자 13 */
+@media (max-width:979px){
+  .p2-dock{padding:5px 16px;gap:6px}
+  .p2-dock .btn{height:32px;min-height:32px;font-size:13px;border-radius:9px;padding:0 10px;gap:5px}
+  .p2-dock .btn svg{width:15px;height:15px}
+  .stickycta.k-mapcta{padding:5px 16px}
+  .stickycta.k-mapcta .btn{min-height:32px;padding:0 10px;font-size:13px;border-radius:9px;gap:5px}
+  .stickycta.k-mapcta .btn svg{width:15px;height:15px}
+}
