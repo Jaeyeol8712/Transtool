@@ -616,6 +616,9 @@ register_gu_hubs()
 # 2026-12-10 간판 글 보강: 연수구 허브·싱가포르 여행·학점 계산기
 for _f in ("yeonsu.html", "travel-singapore.html", "gpa_calculator.html"):
     PAGES[_f]["updated"] = "2026-12-10"
+# 2026-12-11 간판 글 보강: 근속연수·통영 굴·칼로리
+for _f in ("service_years_calculator.html", "season-tongyeong-gul.html", "calorie_calculator.html"):
+    PAGES[_f]["updated"] = "2026-12-11"
 
 FOOD = [p for p in PAGES.values() if p["section"] == "food"]
 FOOD_OK = [p for p in FOOD if not p["research"]]

@@ -231,7 +231,9 @@
   "t-apartment-6"
  ],
  "calorie_calculator.html": [
-  "t-salad-1"
+  "t-salad-1",
+  "b-1211s-protein-chicken",
+  "f-hanjeongsik-3"
  ],
  "camping_gear_calculator.html": [
   "t-tent-1"
@@ -685,5 +687,14 @@
   "b-1210s-campus-hufs",
   "b-1210s-campus-erica",
   "t-book-5"
+ ],
+ "service_years_calculator.html": [
+  "t-calendar-7",
+  "t-calculator-3"
+ ],
+ "season-tongyeong-gul.html": [
+  "b-1211s-oystershucked-half",
+  "b-1211s-oystershucked-bossam",
+  "b-1211s-gulgukbap-bowl"
  ]
 }
