@@ -1,35 +1,30 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "reports": [
   {
    "type": "daily",
-   "file": "reports/daily-2026-12-09.html",
-   "title": "일간 보고서 · 2026-12-09(수)",
+   "file": "reports/daily-2026-12-10.html",
+   "title": "일간 보고서 · 2026-12-10(목)",
    "kpi": {
+    "views": 6,
+    "viewers": 5,
+    "clicks": 1,
+    "clickers": 1
+   },
+   "prev": {
     "views": 10,
     "viewers": 9,
     "clicks": 2,
     "clickers": 2
    },
-   "prev": {
-    "views": 8,
-    "viewers": 7,
-    "clicks": 1,
-    "clickers": 1
-   },
    "ai": {
-    "sessions": 9,
+    "sessions": 10,
     "users": 9,
     "sources": [
      {
       "name": "chatgpt.com",
-      "sessions": 7,
-      "users": 7
-     },
-     {
-      "name": "gemini.google.com",
-      "sessions": 1,
-      "users": 1
+      "sessions": 9,
+      "users": 8
      },
      {
       "name": "perplexity",
@@ -39,11 +34,6 @@
     ]
    },
    "site": {
-    "20261203": {
-     "views": 117,
-     "users": 70,
-     "sessions": 81
-    },
     "20261204": {
      "views": 92,
      "users": 48,
@@ -73,18 +63,14 @@
      "views": 85,
      "users": 56,
      "sessions": 62
+    },
+    "20261210": {
+     "views": 141,
+     "users": 89,
+     "sessions": 95
     }
    },
    "days7": [
-    {
-     "key": "20261203",
-     "label": "12.3(목)",
-     "views": 13,
-     "viewers": 8,
-     "clicks": 3,
-     "clickers": 3,
-     "site": 117
-    },
     {
      "key": "20261204",
      "label": "12.4(금)",
@@ -138,6 +124,15 @@
      "clicks": 2,
      "clickers": 2,
      "site": 85
+    },
+    {
+     "key": "20261210",
+     "label": "12.10(목)",
+     "views": 6,
+     "viewers": 5,
+     "clicks": 1,
+     "clickers": 1,
+     "site": 141
     }
    ],
    "weeks8": [
@@ -215,23 +210,18 @@
      "key": "202650",
      "label": "12.7~(진행 중)",
      "done": false,
-     "views": 26,
-     "viewers": 22,
-     "clicks": 5,
-     "clickers": 5,
-     "site": 402
+     "views": 32,
+     "viewers": 27,
+     "clicks": 6,
+     "clickers": 6,
+     "site": 543
     }
    ],
    "clickSrc7": [
     {
      "channel": "Organic Search",
      "keyword": "(검색어 미전달)",
-     "clicks": 11
-    },
-    {
-     "channel": "AI Assistant",
-     "keyword": "(검색어 미전달)",
-     "clicks": 1
+     "clicks": 10
     },
     {
      "channel": "Direct",
@@ -239,33 +229,33 @@
      "clicks": 1
     },
     {
-     "channel": "Organic Search",
-     "keyword": "(직접·내부)",
+     "channel": "Unassigned",
+     "keyword": "(검색어 미전달)",
      "clicks": 1
     }
    ],
    "topPosts": [
     {
      "post": "경동나비엔 온수매트 추천 가격 고르는 법",
-     "views": 5,
-     "clicks": 3
-    },
-    {
-     "post": "마장동 투풀 한우 선물 세트 고르는 법",
      "views": 4,
      "clicks": 3
     },
     {
-     "post": "거북목 교정기 목견인기 추천 가격 비교",
-     "views": 5,
+     "post": "동유럽 3개국 여행 코스 추천 정리",
+     "views": 10,
+     "clicks": 2
+    },
+    {
+     "post": "마장동 투풀 한우 선물 세트 고르는 법",
+     "views": 3,
      "clicks": 2
     }
    ],
    "sources": [
     {
      "name": "m.search.naver.com / referral",
-     "sessions": 32,
-     "users": 30
+     "sessions": 28,
+     "users": 26
     },
     {
      "name": "naver / organic",
@@ -298,32 +288,26 @@
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "navien-water-mat",
-     "sessions": 4
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
-     "post": "majangdong-hanwoo-gift",
-     "sessions": 4
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
      "post": "queens-collagen-rg3",
      "sessions": 4
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "neck-traction",
+     "post": "food-waste-disposer",
      "sessions": 3
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "food-waste-disposer",
-     "sessions": 2
+     "post": "majangdong-hanwoo-gift",
+     "sessions": 3
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "navien-water-mat",
+     "sessions": 3
     },
     {
      "engine": "네이버",
@@ -335,6 +319,12 @@
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "calf-foot-air-massager",
+     "sessions": 2
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "neck-traction",
      "sessions": 2
     }
    ],
