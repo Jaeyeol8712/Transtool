@@ -12,7 +12,10 @@ tickets.alhambra-patronato.es/en(원본 신분증·여권, 나스르 궁전 지�
 2026-12-10 보강 근거(스위스·이탈리아): colosseo.it/en/visit/opening-times-and-tickets(실명 입장권·신분증),
 museivaticani.va Useful advice(복장·휴대품 보관·시스티나 촬영 금지), myswitzerland.com 전기 안내(230V, C·J형).
 2026-12-10 보강 근거(무선청소기): samsung.com/sec VS90F40CS 상품 페이지 각주(IEC 62885-4, 흡입력 W=airwatt, 모드별 사용 시간),
-lge.co.kr 코드제로 A9S 필터 관리(월 1회 이상 물세척, 24시간 이상 건조)."""
+lge.co.kr 코드제로 A9S 필터 관리(월 1회 이상 물세척, 24시간 이상 건조).
+2026-12-11 보강 근거(호주·뉴질랜드): australia.com/ko-kr 비자 FAQ·key facts(ETA 1년·3개월, 220~240V 타입 I),
+mfat.govt.nz 주한 대사관 NZeTA(2년·72시간), mpi.govt.nz items-to-declare, agriculture.gov.au/travelling/to-australia,
+newzealand.com/kr 콘센트 안내."""
 from visual_blocks import hero, cards, check, versus, tags, callout, hl  # noqa: E402
 
 D = "2026-11-26"
@@ -111,7 +114,7 @@ mk("swiss-italy-9days", "travel", "스위스 이탈리아 2국 9일 여행", "�
 mk("australia-newzealand-10days", "travel", "호주 뉴질랜드 남북섬 10일 여행", "호주 뉴질랜드 10일", None,
  "https://naver.me/5p0KcDtc", BCC + "1021392515461632",
  "🏔️ 호주 도시와 뉴질랜드 남섬 설산, 10일 동선은?",
- ("뉴질랜드 남섬 설산과 빙하 호수를 바라보는 두 여행자", "뉴질랜드 남섬"),
+ ("호주 여행 뉴질랜드 10일: 남섬 설산과 빙하 호수를 바라보는 두 여행자", "뉴질랜드 남섬"),
  "호주 여행", ["호주 뉴질랜드 여행", "호주 뉴질랜드 패키지", "뉴질랜드 여행", "호주 패키지여행"],
  "호주 여행 뉴질랜드 남북섬 10일 정리",
  "호주 여행을 뉴질랜드 남북섬까지 10일로 묶을 때 도시와 자연 일정 나누기, 출발 전 꼭 받아야 하는 호주 ETA와 뉴질랜드 NZeTA·IVL 비용, 계절이 반대인 남반구 날씨, 패키지 결제 전 확인할 점을 정리했습니다.",
@@ -119,7 +122,7 @@ mk("australia-newzealand-10days", "travel", "호주 뉴질랜드 남북섬 10일
   "출발 전 받아야 하는 전자여행허가 비교: 호주 ETA 앱 신청, 뉴질랜드 NZeTA 앱 NZD 17·웹 NZD 23과 IVL NZD 100",
   "호주 뉴질랜드 여행 결제 전 확인 4가지: 포함 내역, 국내선 항공, 호텔 이름, 출발 전 전자여행허가"],
  [hero("🦘", "오페라하우스의 도시에서<br>남섬의 빙하 호수까지", "호주 여행, 뉴질랜드 남북섬까지 10일로.", ["호주 도시", "북섬", "남섬", "ETA·NZeTA"]),
-  "<b>호주 여행</b>과 뉴질랜드를 한 번에 가면 도시와 대자연을 함께 볼 수 있어요. 대신 나라 사이·섬 사이 이동에 비행기를 여러 번 타는 일정이 많아, 이동이 얼마나 들어가는지부터 보세요.",
+  "<b>호주 여행</b>을 뉴질랜드까지 10일로 묶으면 출발 전에 호주 ETA(1년 유효, 한 번에 최대 3개월)와 뉴질랜드 NZeTA(2년 유효)를 각각 받아야 해요. 두 나라를 한 번에 가면 도시와 대자연을 함께 볼 수 있어요. 대신 나라 사이·섬 사이 이동에 비행기를 여러 번 타는 일정이 많아, 이동이 얼마나 들어가는지부터 보세요.",
   "{img1}",
   cards("호주 뉴질랜드 10일에 자주 들어가는 것", [
       ("🏙️", "호주 도시", "항구 도시 관광과 근교 자연 일정이 함께 들어가요."),
@@ -129,13 +132,14 @@ mk("australia-newzealand-10days", "travel", "호주 뉴질랜드 남북섬 10일
   ]),
   callout("📱", "호주는 " + hl("호주 ETA 앱으로만") + " 전자여행허가(ETA)를 신청해요. 뉴질랜드는 NZeTA(앱 NZD 17·웹 NZD 23)와 관광세 IVL NZD 100을 함께 내야 해요. 둘 다 출발 전에 받아 두세요.", "blue"),
   "{cta}",
+  "<h2>호주 뉴질랜드 10일 출발 전 정리표</h2><p>두 나라 정부·관광청 안내를 옮긴 내용이에요(2026년 12월 11일 확인).</p><div class='at-table'><table><thead><tr><th>항목</th><th>확인할 것</th></tr></thead><tbody><tr><td>호주 ETA</td><td>호주 ETA 앱으로 신청, 1년 동안 여러 번 입국, 한 번에 최대 3개월 체류</td></tr><tr><td>뉴질랜드 NZeTA</td><td>2년 동안 여러 번 입국, 승인까지 최대 72시간</td></tr><tr><td>호주 입국 신고</td><td>음식물·식물(나무 제품 포함)·동물성 제품은 입국 카드에 신고</td></tr><tr><td>뉴질랜드 입국 신고</td><td>모든 여행자가 입국 신고서(NZTD) 작성, 음식물과 쓰던 등산화·야외 장비 신고</td></tr><tr><td>호주·뉴질랜드 콘센트</td><td>220~240V, 비스듬한 핀의 플러그라 어댑터 준비</td></tr></tbody></table></div><h2>짐 쌀 때 걸리기 쉬운 것</h2><p>김·라면·견과류 같은 식품을 챙겼다면 조금이라도, 포장된 것이라도 뉴질랜드에서는 신고해야 해요. 산이나 캠핑장에서 신던 신발도 신고 대상이라 흙을 털어 깨끗하게 가져가세요. 뉴질랜드는 실수로 신고를 빠뜨려도 그 자리에서 벌금이 부과될 수 있어, 애매하면 신고하는 편이 안전해요. 공식 안내는 <a href='https://www.mpi.govt.nz/travel-recreation/arriving-in-new-zealand/items-to-declare/' rel='noopener' target='_blank'>뉴질랜드 1차산업부</a>와 <a href='https://www.agriculture.gov.au/travelling/to-australia' rel='noopener' target='_blank'>호주 농업부</a>에서 볼 수 있어요.</p>",
   "{img2}",
   versus("호주 vs 뉴질랜드", ("호주", "teal", ["도시·해변 중심", "ETA 앱 신청", "호주 달러"]),
          ("뉴질랜드", "coral", ["설산·호수 등 자연 중심", "NZeTA + IVL", "뉴질랜드 달러"])),
   "{img3}",
   check("호주 뉴질랜드 패키지 결제 전 체크리스트", [
       ("포함 내역", "국내선 항공·입장료·식사 포함 여부"), ("전자여행허가", "호주 ETA·뉴질랜드 NZeTA 대행 포함 여부"),
-      ("호텔 등급", "'1급·특급'은 여행사 표기라 실제 호텔 이름을 확인"), ("계절", "남반구는 한국과 계절이 반대")], "amber"),
+      ("호텔 등급", "'1급·특급'은 여행사 표기라 실제 호텔 이름을 확인"), ("계절", "남반구는 한국과 계절이 반대"), ("식품·신발", "가져갈 식품과 등산화는 입국 신고 대상인지 확인")], "amber"),
   tags("한눈에 보는 추천 대상", ["자연 풍경을 좋아하는 분", "한국 겨울에 여름 여행을 원하는 분", "신혼·가족 장거리 여행"],
        ["짧은 휴가로 빠듯한 분", "비행기 이동이 잦은 일정이 부담스러운 분"]),
   "호주 여행 패키지는 국내선 항공과 전자여행허가 대행 포함 여부에 따라 실제 비용 차이가 커요. " + hl("포함·불포함 내역") + "을 같이 비교하고, 두 나라 달러 경비는 <a href='/exchange_rate_calculator.html'>환율 계산기</a>로 미리 잡아 두세요."],
@@ -262,6 +266,9 @@ for _p in POSTS_1126:
     # 2026-12-10 5호(스위스·이탈리아)·6호(무선청소기)
     if _p["slug"] in ("swiss-italy-9days", "cordless-vacuum-guide"):
         _p.update({"updated": "2026-12-10", "mag": True})
+    # 2026-12-11 7호(호주·뉴질랜드)
+    if _p["slug"] == "australia-newzealand-10days":
+        _p.update({"updated": "2026-12-11", "mag": True})
 
 EXTRA_1126 = {
 "spain-portugal-9days": {
