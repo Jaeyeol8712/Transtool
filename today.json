@@ -1,30 +1,35 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "reports": [
   {
    "type": "daily",
-   "file": "reports/daily-2026-12-10.html",
-   "title": "일간 보고서 · 2026-12-10(목)",
+   "file": "reports/daily-2026-12-11.html",
+   "title": "일간 보고서 · 2026-12-11(금)",
    "kpi": {
+    "views": 6,
+    "viewers": 4,
+    "clicks": 0,
+    "clickers": 0
+   },
+   "prev": {
     "views": 6,
     "viewers": 5,
     "clicks": 1,
     "clickers": 1
    },
-   "prev": {
-    "views": 10,
-    "viewers": 9,
-    "clicks": 2,
-    "clickers": 2
-   },
    "ai": {
-    "sessions": 10,
-    "users": 9,
+    "sessions": 14,
+    "users": 12,
     "sources": [
      {
       "name": "chatgpt.com",
-      "sessions": 9,
-      "users": 8
+      "sessions": 11,
+      "users": 10
+     },
+     {
+      "name": "l.meta.ai",
+      "sessions": 2,
+      "users": 1
      },
      {
       "name": "perplexity",
@@ -34,11 +39,6 @@
     ]
    },
    "site": {
-    "20261204": {
-     "views": 92,
-     "users": 48,
-     "sessions": 57
-    },
     "20261205": {
      "views": 100,
      "users": 36,
@@ -68,18 +68,14 @@
      "views": 141,
      "users": 89,
      "sessions": 95
+    },
+    "20261211": {
+     "views": 87,
+     "users": 66,
+     "sessions": 74
     }
    },
    "days7": [
-    {
-     "key": "20261204",
-     "label": "12.4(금)",
-     "views": 5,
-     "viewers": 5,
-     "clicks": 1,
-     "clickers": 1,
-     "site": 92
-    },
     {
      "key": "20261205",
      "label": "12.5(토)",
@@ -133,6 +129,15 @@
      "clicks": 1,
      "clickers": 1,
      "site": 141
+    },
+    {
+     "key": "20261211",
+     "label": "12.11(금)",
+     "views": 6,
+     "viewers": 4,
+     "clicks": 0,
+     "clickers": 0,
+     "site": 87
     }
    ],
    "weeks8": [
@@ -210,18 +215,18 @@
      "key": "202650",
      "label": "12.7~(진행 중)",
      "done": false,
-     "views": 32,
-     "viewers": 27,
+     "views": 38,
+     "viewers": 31,
      "clicks": 6,
      "clickers": 6,
-     "site": 543
+     "site": 630
     }
    ],
    "clickSrc7": [
     {
      "channel": "Organic Search",
      "keyword": "(검색어 미전달)",
-     "clicks": 10
+     "clicks": 9
     },
     {
      "channel": "Direct",
@@ -237,7 +242,7 @@
    "topPosts": [
     {
      "post": "경동나비엔 온수매트 추천 가격 고르는 법",
-     "views": 4,
+     "views": 3,
      "clicks": 3
     },
     {
@@ -246,21 +251,21 @@
      "clicks": 2
     },
     {
-     "post": "마장동 투풀 한우 선물 세트 고르는 법",
-     "views": 3,
+     "post": "거북목 교정기 목견인기 추천 가격 비교",
+     "views": 2,
      "clicks": 2
     }
    ],
    "sources": [
     {
      "name": "m.search.naver.com / referral",
-     "sessions": 28,
+     "sessions": 27,
      "users": 26
     },
     {
      "name": "naver / organic",
-     "sessions": 8,
-     "users": 8
+     "sessions": 10,
+     "users": 10
     },
     {
      "name": "daum / organic",
@@ -268,14 +273,14 @@
      "users": 5
     },
     {
-     "name": "(direct) / (none)",
-     "sessions": 3,
-     "users": 3
-    },
-    {
      "name": "naver_cafe / organic",
      "sessions": 2,
      "users": 2
+    },
+    {
+     "name": "(direct) / (none)",
+     "sessions": 1,
+     "users": 1
     }
    ],
    "keywords": [
@@ -301,13 +306,7 @@
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "majangdong-hanwoo-gift",
-     "sessions": 3
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
-     "post": "navien-water-mat",
-     "sessions": 3
+     "sessions": 2
     },
     {
      "engine": "네이버",
@@ -318,13 +317,19 @@
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "calf-foot-air-massager",
+     "post": "navien-water-mat",
      "sessions": 2
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "neck-traction",
+     "post": "aa-battery-10pack",
+     "sessions": 2
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "calf-foot-air-massager",
      "sessions": 2
     }
    ],
