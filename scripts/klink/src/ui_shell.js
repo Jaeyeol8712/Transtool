@@ -172,7 +172,7 @@ function overlayHtml() {
   if (lvl === 'district') crumbs.push(`<button data-o="region">${esc(rn(S.ui.r))}</button>`, `<span>${esc(dn(S.ui.d))}</span>`);
   else if (lvl === 'region') crumbs.push(`<span>${esc(rn(S.ui.r))}</span>`);
   const ctrl = `<button class="iconbtn" data-o="zin" aria-label="+">${ICONS.plus}</button><button class="iconbtn" data-o="zout" aria-label="−">${ICONS.minus}</button>`
-    + (lvl !== 'korea' && Map2D.gl ? `<button class="iconbtn t3d ${in3d ? 'on' : ''}" data-o="mode" aria-label="${in3d ? T.view2d : T.view3d}" aria-pressed="${in3d}"><span>3D</span></button>` : '');
+    + '';   // 2026-12-12 대표: 지도에서 3D 버튼 뺌
   return `<div class="ov-top"><label class="search">${ICONS.search}<input id="q" placeholder="${esc(T.searchPh)}" autocomplete="off" value="${esc(S.ui.q || '')}"><button class="clr" data-o="clr" aria-label="${T.close}" ${S.ui.q ? '' : 'hidden'}>${ICONS.x}</button></label>
     <div class="searchres" id="sres" hidden></div>${crumbs.length ? `<div class="crumbs">${crumbs.join('')}</div>` : ''}${legendHtml()}</div>
     <div class="ov-ctrl">${ctrl}</div>`;

@@ -367,6 +367,7 @@ try {
     }
   }
 } catch (e) { S = DEFAULT(); }
+S.ui.mode3d = false;   // 2026-12-12 3D 버튼 뺌 — 켜 둔 기기도 2D로
 S.saved = S.saved.filter(id => PBY[id]); S.order = (S.order || []).filter(r => REGIONS[r]);
 let saveT = null;
 function persist() {

@@ -62,7 +62,8 @@ function nextStop() {
   const nx = rows.find(o => (o.end || o.start) > h); return { day: tt.during, o: nx || null };
 }
 function navUrl(p) { const nm = (p.n && (p.n.ko || p.n.en)) || '', ll = `${p.lat},${p.lng}`; return isOv(p.r) ? `https://www.google.com/maps/dir/?api=1&destination=${ll}` : `https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`; }
-{
+/* 2026-12-12 대표: 일정 탭 아래 '다음 장소·길찾기' 카드는 불필요 → 끔 (장소 상세의 길찾기는 유지) */
+if (false) {
   const _pp = panelPlan;
   panelPlan = function () { const h = _pp.apply(this, arguments); let ns; try { ns = nextStop(); } catch (e) { ns = null; } if (!ns) return h;
     const t = NEXT_T[S.lang] || NEXT_T.en;
