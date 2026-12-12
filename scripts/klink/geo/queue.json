@@ -1,300 +1,108 @@
 [
 {
 "id": "gunsan_hirotsu",
-"q": "히로쓰 가옥",
+"q": "히로쓰가옥",
 "alt": [
-"군산 히로쓰 가옥",
-"Hirotsu House, South Korea"
+"신흥동 일본식 가옥"
 ],
 "lat": 35.9875,
 "lng": 126.709
 },
 {
-"id": "gunsan_customs",
-"q": "옛 군산세관",
-"alt": [
-"군산 옛 군산세관",
-"Old Gunsan Customs House, South Korea"
-],
-"lat": 35.9893,
-"lng": 126.7139
-},
-{
-"id": "gunsan_wolmyeong",
-"q": "월명공원",
-"alt": [
-"군산 월명공원",
-"Wolmyeong Park, South Korea"
-],
-"lat": 35.9935,
-"lng": 126.711
-},
-{
-"id": "mokpo_samhakdo",
-"q": "삼학도",
-"alt": [
-"목포 삼학도",
-"Samhakdo, South Korea"
-],
-"lat": 34.782,
-"lng": 126.396
-},
-{
 "id": "mokpo_sihwa",
-"q": "서산동 시화골목",
+"q": "시화골목",
 "alt": [
-"목포 서산동 시화골목",
-"Seosan-dong Poetry Alley, South Korea"
+"서산동"
 ],
 "lat": 34.781,
 "lng": 126.377
 },
 {
 "id": "mokpo_nojeok",
-"q": "노적봉",
+"q": "노적봉 유달산",
 "alt": [
-"목포 노적봉",
-"Nojeokbong Peak, South Korea"
+"유달산 노적봉"
 ],
 "lat": 34.788,
 "lng": 126.38
 },
 {
-"id": "danyang_gudambong",
-"q": "구담봉",
-"alt": [
-"단양 구담봉",
-"Gudambong Peak, South Korea"
-],
-"lat": 36.938,
-"lng": 128.272
-},
-{
 "id": "danyang_paragliding",
-"q": "양방산 패러글라이딩",
+"q": "양방산",
 "alt": [
-"단양 양방산 패러글라이딩",
-"Yangbangsan Paragliding, South Korea"
+"양방산전망대"
 ],
 "lat": 36.989,
 "lng": 128.353
 },
 {
-"id": "danyang_seokmun",
-"q": "석문",
-"alt": [
-"단양 석문",
-"Seokmun Stone Gate, South Korea"
-],
-"lat": 36.988,
-"lng": 128.383
-},
-{
-"id": "pohang_bogyeongsa",
-"q": "보경사",
-"alt": [
-"포항 보경사",
-"Bogyeongsa Temple, South Korea"
-],
-"lat": 36.2457,
-"lng": 129.3237
-},
-{
 "id": "pohang_yeono",
-"q": "연오랑세오녀 테마공원",
+"q": "연오랑세오녀",
 "alt": [
-"포항 연오랑세오녀 테마공원",
-"Yeonorang Seonyeo Theme Park, South Korea"
+"연오랑세오녀 테마공원"
 ],
 "lat": 36.0453,
 "lng": 129.4895
 },
 {
-"id": "pohang_songdo",
-"q": "송도해수욕장",
-"alt": [
-"포항 송도해수욕장",
-"Songdo Beach (Pohang), South Korea"
-],
-"lat": 36.034,
-"lng": 129.378
-},
-{
-"id": "sokcho_cheongcho",
-"q": "청초호",
-"alt": [
-"속초 청초호",
-"Cheongchoho Lake, South Korea"
-],
-"lat": 38.195,
-"lng": 128.585
-},
-{
 "id": "sokcho_oeongchi",
-"q": "외옹치 바다향기로",
+"q": "외옹치",
 "alt": [
-"속초 외옹치 바다향기로",
-"Oeongchi Seaside Trail, South Korea"
+"외옹치항"
 ],
 "lat": 38.172,
 "lng": 128.605
 },
 {
-"id": "sokcho_sinheungsa",
-"q": "신흥사",
-"alt": [
-"속초 신흥사",
-"Sinheungsa Temple, South Korea"
-],
-"lat": 38.1695,
-"lng": 128.49
-},
-{
-"id": "chuncheon_legoland",
-"q": "레고랜드 코리아",
-"alt": [
-"춘천 레고랜드 코리아",
-"Legoland Korea, South Korea"
-],
-"lat": 37.889,
-"lng": 127.702
-},
-{
-"id": "chuncheon_cheongpyeongsa",
-"q": "청평사",
-"alt": [
-"춘천 청평사",
-"Cheongpyeongsa Temple, South Korea"
-],
-"lat": 37.985,
-"lng": 127.81
-},
-{
 "id": "chuncheon_gubongsan",
-"q": "구봉산 카페거리",
+"q": "구봉산",
 "alt": [
-"춘천 구봉산 카페거리",
-"Gubongsan Café Street, South Korea"
+"구봉산전망대"
 ],
 "lat": 37.8945,
 "lng": 127.7713
 },
 {
-"id": "damyang_myeongokheon",
-"q": "명옥헌원림",
-"alt": [
-"담양 명옥헌원림",
-"Myeongokheon Garden, South Korea"
-],
-"lat": 35.2273,
-"lng": 127.0405
-},
-{
 "id": "damyang_sigyeongjeong",
 "q": "식영정",
 "alt": [
-"담양 식영정",
-"Sigyeongjeong Pavilion, South Korea"
+"성산별곡"
 ],
 "lat": 35.183,
 "lng": 127.011
 },
 {
 "id": "damyang_gamagol",
-"q": "가마골 생태공원",
+"q": "가마골",
 "alt": [
-"담양 가마골 생태공원",
-"Gamagol Eco Park, South Korea"
+"용소"
 ],
 "lat": 35.4167,
 "lng": 127.0
 },
 {
-"id": "gapyeong_homyeong",
-"q": "호명호수",
-"alt": [
-"가평 호명호수",
-"Homyeong Lake, South Korea"
-],
-"lat": 37.7417,
-"lng": 127.4378
-},
-{
-"id": "gapyeong_yongchu",
-"q": "용추계곡",
-"alt": [
-"가평 용추계곡",
-"Yongchu Valley, South Korea"
-],
-"lat": 37.86,
-"lng": 127.51
-},
-{
-"id": "gapyeong_cheongpyeong",
-"q": "청평호",
-"alt": [
-"가평 청평호",
-"Cheongpyeong Lake, South Korea"
-],
-"lat": 37.727,
-"lng": 127.44
-},
-{
-"id": "wonju_parkkyongni",
-"q": "박경리문학공원",
-"alt": [
-"원주 박경리문학공원",
-"Park Kyong-ni Literature Park, South Korea"
-],
-"lat": 37.327,
-"lng": 127.933
-},
-{
 "id": "wonju_yongsomak",
-"q": "용소막성당",
+"q": "용소막",
 "alt": [
-"원주 용소막성당",
-"Yongsomak Catholic Church, South Korea"
+"용소막성당"
 ],
 "lat": 37.327,
 "lng": 128.12
 },
 {
 "id": "wonju_railbike",
-"q": "원주 레일바이크",
+"q": "원주레일바이크",
 "alt": [
-"원주 원주 레일바이크",
-"Wonju Rail Bike, South Korea"
+"판대역"
 ],
 "lat": 37.324,
 "lng": 127.855
 },
 {
-"id": "paju_byeokchoji",
-"q": "벽초지수목원",
-"alt": [
-"파주 벽초지수목원",
-"Byeokchoji Arboretum, South Korea"
-],
-"lat": 37.786,
-"lng": 126.911
-},
-{
-"id": "paju_provence",
-"q": "프로방스마을",
-"alt": [
-"파주 프로방스마을",
-"Provence Village, South Korea"
-],
-"lat": 37.727,
-"lng": 126.718
-},
-{
 "id": "paju_odusan",
-"q": "오두산 통일전망대",
+"q": "오두산",
 "alt": [
-"파주 오두산 통일전망대",
-"Odusan Unification Observatory, South Korea"
+"통일전망대"
 ],
 "lat": 37.774,
 "lng": 126.677
@@ -303,248 +111,70 @@
 "id": "suwon_banghwa",
 "q": "방화수류정",
 "alt": [
-"수원 방화수류정",
-"Banghwasuryujeong Pavilion, South Korea"
+"동북각루"
 ],
 "lat": 37.288,
 "lng": 127.019
 },
 {
-"id": "suwon_janganmun",
-"q": "장안문",
-"alt": [
-"수원 장안문",
-"Janganmun Gate, South Korea"
-],
-"lat": 37.2895,
-"lng": 127.014
-},
-{
-"id": "suwon_gwanggyo",
-"q": "광교호수공원",
-"alt": [
-"수원 광교호수공원",
-"Gwanggyo Lake Park, South Korea"
-],
-"lat": 37.284,
-"lng": 127.065
-},
-{
-"id": "jecheon_bakdaljae",
-"q": "박달재",
-"alt": [
-"제천 박달재",
-"Bakdaljae Pass, South Korea"
-],
-"lat": 37.0817,
-"lng": 128.048
-},
-{
-"id": "jecheon_monorail",
-"q": "청풍호 관광모노레일",
-"alt": [
-"제천 청풍호 관광모노레일",
-"Cheongpungho Monorail, South Korea"
-],
-"lat": 36.996,
-"lng": 128.165
-},
-{
-"id": "jecheon_jeongbangsa",
-"q": "정방사",
-"alt": [
-"제천 정방사",
-"Jeongbangsa Temple, South Korea"
-],
-"lat": 36.992,
-"lng": 128.121
-},
-{
 "id": "buyeo_nakhwaam",
-"q": "낙화암·고란사",
+"q": "낙화암",
 "alt": [
-"부여 낙화암·고란사",
-"Nakhwaam Rock & Goransa, South Korea"
+"고란사"
 ],
 "lat": 36.286,
 "lng": 126.912
 },
 {
 "id": "buyeo_gudeurae",
-"q": "구드래나루터",
+"q": "구드래",
 "alt": [
-"부여 구드래나루터",
-"Gudeurae Ferry Pier, South Korea"
+"구드래나루"
 ],
 "lat": 36.285,
 "lng": 126.907
 },
 {
 "id": "buyeo_seongheung",
-"q": "성흥산성 사랑나무",
+"q": "성흥산성",
 "alt": [
-"부여 성흥산성 사랑나무",
-"Seongheungsanseong Love Tree, South Korea"
+"가림성"
 ],
 "lat": 36.2214,
 "lng": 126.8669
 },
 {
 "id": "namwon_baemsagol",
-"q": "지리산 뱀사골",
+"q": "뱀사골",
 "alt": [
-"남원 지리산 뱀사골",
-"Baemsagol Valley, Jirisan, South Korea"
+"반선"
 ],
 "lat": 35.398,
 "lng": 127.576
 },
 {
 "id": "namwon_baraebong",
-"q": "지리산 바래봉",
+"q": "바래봉",
 "alt": [
-"남원 지리산 바래봉",
-"Baraebong Peak, Jirisan, South Korea"
+"운봉"
 ],
 "lat": 35.4334,
 "lng": 127.5378
 },
 {
-"id": "namwon_gyoryong",
-"q": "교룡산성",
-"alt": [
-"남원 교룡산성",
-"Gyoryongsanseong Fortress, South Korea"
-],
-"lat": 35.428,
-"lng": 127.372
-},
-{
-"id": "gyeongju_yangdong",
-"q": "양동마을",
-"alt": [
-"경주 양동마을",
-"Yangdong Village, South Korea"
-],
-"lat": 36.001,
-"lng": 129.256
-},
-{
-"id": "gyeongju_woljeonggyo",
-"q": "월정교",
-"alt": [
-"경주 월정교",
-"Woljeonggyo Bridge, South Korea"
-],
-"lat": 35.829,
-"lng": 129.216
-},
-{
-"id": "daegu_donghwasa",
-"q": "동화사",
-"alt": [
-"대구 동화사",
-"Donghwasa Temple, South Korea"
-],
-"lat": 35.995,
-"lng": 128.693
-},
-{
-"id": "daegu_arboretum",
-"q": "대구수목원",
-"alt": [
-"대구 대구수목원",
-"Daegu Arboretum, South Korea"
-],
-"lat": 35.8,
-"lng": 128.524
-},
-{
-"id": "tongyeong_parkkyongni",
-"q": "박경리기념관",
-"alt": [
-"통영 박경리기념관",
-"Park Kyong-ni Memorial Hall, South Korea"
-],
-"lat": 34.79,
-"lng": 128.388
-},
-{
-"id": "tongyeong_ganguan",
-"q": "강구안",
-"alt": [
-"통영 강구안",
-"Gangguan Harbour, South Korea"
-],
-"lat": 34.844,
-"lng": 128.425
-},
-{
 "id": "ulsan_bangucheon",
-"q": "반구천 암각화",
+"q": "반구대 암각화",
 "alt": [
-"울산 반구천 암각화",
-"Bangucheon Petroglyphs, South Korea"
+"반구대"
 ],
 "lat": 35.61,
 "lng": 129.174
 },
 {
-"id": "ulsan_seuldo",
-"q": "슬도",
-"alt": [
-"울산 슬도",
-"Seuldo Island, South Korea"
-],
-"lat": 35.497,
-"lng": 129.437
-},
-{
-"id": "incheon_wolmi",
-"q": "월미공원",
-"alt": [
-"인천 월미공원",
-"Wolmi Park, South Korea"
-],
-"lat": 37.474,
-"lng": 126.605
-},
-{
-"id": "incheon_grandpark",
-"q": "인천대공원",
-"alt": [
-"인천 인천대공원",
-"Incheon Grand Park, South Korea"
-],
-"lat": 37.458,
-"lng": 126.752
-},
-{
-"id": "andong_buyongdae",
-"q": "부용대",
-"alt": [
-"안동 부용대",
-"Buyongdae Cliff, South Korea"
-],
-"lat": 36.542,
-"lng": 128.517
-},
-{
-"id": "andong_imcheonggak",
-"q": "임청각",
-"alt": [
-"안동 임청각",
-"Imcheonggak House, South Korea"
-],
-"lat": 36.577,
-"lng": 128.74
-},
-{
 "id": "namhae_mijo",
 "q": "미조항",
 "alt": [
-"남해 미조항",
-"Mijo Port, South Korea"
+"미조"
 ],
 "lat": 34.714,
 "lng": 128.045
@@ -553,48 +183,16 @@
 "id": "namhae_songjeong",
 "q": "송정솔바람해변",
 "alt": [
-"남해 송정솔바람해변",
-"Songjeong Solbaram Beach, South Korea"
+"송정해수욕장"
 ],
 "lat": 34.745,
 "lng": 128.005
 },
 {
-"id": "daejeon_daedong",
-"q": "대동하늘공원",
-"alt": [
-"대전 대동하늘공원",
-"Daedong Sky Park, South Korea"
-],
-"lat": 36.333,
-"lng": 127.45
-},
-{
-"id": "daejeon_oworld",
-"q": "대전 오월드",
-"alt": [
-"대전 대전 오월드",
-"Daejeon O-World, South Korea"
-],
-"lat": 36.286,
-"lng": 127.398
-},
-{
-"id": "cheongju_goinswae",
-"q": "청주고인쇄박물관",
-"alt": [
-"청주 청주고인쇄박물관",
-"Cheongju Early Printing Museum, South Korea"
-],
-"lat": 36.643,
-"lng": 127.472
-},
-{
 "id": "cheongju_jeongbuk",
-"q": "정북동 토성",
+"q": "정북동토성",
 "alt": [
-"청주 정북동 토성",
-"Jeongbuk-dong Earthen Fortress, South Korea"
+"정북동 토성"
 ],
 "lat": 36.677,
 "lng": 127.456
@@ -603,40 +201,18 @@
 "id": "pocheon_hwajeokyeon",
 "q": "화적연",
 "alt": [
-"포천 화적연",
-"Hwajeokyeon Pool, South Korea"
+"영평8경"
 ],
 "lat": 38.076,
 "lng": 127.252
 },
 {
-"id": "pocheon_baegun",
-"q": "백운계곡",
+"id": "jecheon_bakdaljae",
+"q": "천등산 박달재",
 "alt": [
-"포천 백운계곡",
-"Baegun Valley, South Korea"
+"박달재휴게소"
 ],
-"lat": 38.067,
-"lng": 127.41
-},
-{
-"id": "asan_jijunghae",
-"q": "지중해마을",
-"alt": [
-"아산 지중해마을",
-"Jijunghae Village, South Korea"
-],
-"lat": 36.79,
-"lng": 127.075
-},
-{
-"id": "asan_pinnacle",
-"q": "피나클랜드",
-"alt": [
-"아산 피나클랜드",
-"Pinnacle Land, South Korea"
-],
-"lat": 36.901,
-"lng": 126.933
+"lat": 37.0817,
+"lng": 128.048
 }
 ]
