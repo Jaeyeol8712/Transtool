@@ -619,6 +619,9 @@ for _f in ("yeonsu.html", "travel-singapore.html", "gpa_calculator.html"):
 # 2026-12-11 간판 글 보강: 근속연수·통영 굴·칼로리
 for _f in ("service_years_calculator.html", "season-tongyeong-gul.html", "calorie_calculator.html"):
     PAGES[_f]["updated"] = "2026-12-11"
+# 2026-12-12 간판 글 보강: 등유 난방비·도시가스·여수 여행
+for _f in ("kerosene_heating_cost_calculator.html", "gas_bill_calculator.html", "travel-yeosu.html"):
+    PAGES[_f]["updated"] = "2026-12-12"
 
 FOOD = [p for p in PAGES.values() if p["section"] == "food"]
 FOOD_OK = [p for p in FOOD if not p["research"]]

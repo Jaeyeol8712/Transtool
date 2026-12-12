@@ -476,10 +476,10 @@ SPOTS = {
         see=[("크리스탈 캐빈", "강화유리 바닥으로 발아래 바다가 보입니다."),
              ("돌산대교 야경", "밤에 다리 조명이 켜집니다."),
              ("오동도 걷기", "자산공원 쪽에서 오동도로 걸어 이어집니다.")],
-        facts=dict(hours="09:30~21:30 (매표 마감 21:00)", fee="일반 캐빈 왕복 대인 17,000원 · 크리스탈 캐빈 왕복 대인 24,000원", stay="약 1시간", when="해 질 무렵~밤", access="돌산공원·자산공원 탑승장"),
+        facts=dict(hours="09:30~21:30 · 2026.12.6~2027.3.31 동절기 09:30~21:00", fee="일반 캐빈 왕복 대인 17,000원 · 크리스탈 캐빈 왕복 대인 24,000원", stay="약 1시간", when="해 질 무렵~밤", access="돌산공원·자산공원 탑승장"),
         tips=["주차: 돌산공원·오동도입구 공영주차장 1시간 무료, 이후 10분 200원."],
-        src=[("K-TRIP TIPS — 여수 해상케이블카", "https://www.ktriptips.com/kor/tourspot/1997202")],
-        checked="2026-11-13", photo="k-ys-cable"),
+        src=[("여수시 — 여수해상케이블카", "https://www.yeosu.go.kr/tour/travel/culture_scenic_spot?mode=view&idx=879"), ("K-TRIP TIPS — 여수 해상케이블카", "https://www.ktriptips.com/kor/tourspot/1997202")],
+        checked="2026-12-12", photo="k-ys-cable"),
     "ys_night": dict(
         one="여수 바닷가를 따라 포장마차가 늘어서는 거리입니다. 밤바다와 돌산대교 야경을 보며 해산물 안주를 먹는 여수 밤 일정입니다.",
         see=[("포장마차 거리", "바닷가 천막 가게들이 밤에 문을 엽니다."),

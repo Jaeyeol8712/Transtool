@@ -279,7 +279,9 @@
   "b-coldwave-2"
  ],
  "gas_bill_calculator.html": [
-  "t-gas-3"
+  "t-gas-3",
+  "b-1212s-gasmeter-1",
+  "b-1212s-thermostat-1"
  ],
  "holiday_pay_calculator.html": [
   "t-won-1"
@@ -696,5 +698,9 @@
   "b-1211s-oystershucked-half",
   "b-1211s-oystershucked-bossam",
   "b-1211s-gulgukbap-bowl"
+ ],
+ "kerosene_heating_cost_calculator.html": [
+  "b-1212s-oiltank-1",
+  "b-1212s-oiltank-2"
  ]
 }

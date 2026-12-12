@@ -26,7 +26,7 @@
 <option value="res">주택용 (취사/난방)</option>
 </select>
 <button onclick="calcGas()">예상 요금 계산</button>
-<div style="margin-top:16px; font-size:0.85rem; color:#6b7280; line-height:1.6; background:#f9fafb; padding:12px; border-radius:8px;">* 서울시 기준 기본요금(1250원) 및 평균 발열량을 가정한 대략적 요금입니다. 지역/공급사별 차이가 존재합니다.</div>
+<div style="margin-top:16px; font-size:0.85rem; color:#6b7280; line-height:1.6; background:#f9fafb; padding:12px; border-radius:8px;">* 서울 주택용 단가 22.5268원/MJ·기본요금 1,250원(2026년 12월 기준), 평균열량 42.8MJ/㎥·보정계수 1을 가정한 추정치입니다. 부가세 10%를 포함하며 지역·공급사별로 다릅니다.</div>
 <div class="result" id="result">
 <div class="result-row"><span class="result-label">사용량</span><span class="result-value" id="gasUsage" style="font-size:1.1rem; color:var(--text);">-</span></div>
 <div class="result-row"><span class="result-label">예상 청구 금액</span><span class="result-value" id="gasTotal">-</span></div>
@@ -39,8 +39,8 @@
  if(oldV > newV) return alert('당월 지침이 전월보다 커야 합니다.');
  const usage = newV - oldV;
  const mj = usage * 1.0 * 42.8; 
- const cost = mj * 20; 
- const total = 1250 + cost + (cost * 0.1); 
+ const cost = mj * 22.5268; // 서울 주택용 2026-11-01 적용 단가(부가세 별도)
+ const total = (1250 + cost) * 1.1;
  document.getElementById('gasUsage').textContent = usage.toFixed(1) + ' m³';
  document.getElementById('gasTotal').textContent = '약 ' + Math.round(total).toLocaleString() + '원';
  document.getElementById('result').classList.add('show');
