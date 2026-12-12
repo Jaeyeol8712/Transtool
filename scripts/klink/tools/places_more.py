@@ -78,6 +78,27 @@ cheongju_jeongbuk nature cheongju 36.6885 127.4554 0.75 eve | 정북동 토성|�
 pocheon_baegun nature pocheon 38.0708 127.4062 1.5 day | 백운계곡|白云溪谷|Baegun Valley|白雲渓谷 | 여름 물놀이 계곡 · 이동갈비마을 근처 | Summer swimming valley near Idong galbi village | 포천시 이동면 도평리
 asan_jijunghae shop asan 36.7966 127.0617 1 eve | 지중해마을|地中海村|Jijunghae Village|地中海村 | 흰 벽 건물의 카페·상점 거리 | White-walled café and shop street | 아산시 탕정면 탕정면로8번길
 asan_pinnacle nature asan 36.8738 126.9275 1.5 day | 피나클랜드|皮纳克乐园|Pinnacle Land|ピナクルランド | 옛 채석장을 꾸민 정원 | Gardens built on a former quarry | 아산시 영인면 월선길 20-42
+busan_kkangtong food busan 35.1016 129.0263 1 night | 부평깡통시장 야시장|富平罐头市场夜市|Bupyeong Kkangtong Night Market|富平カントン市場夜市 | 저녁에 열리는 길거리 음식 야시장 | Evening street-food night market | 부산시 중구 부평1길 48
+busan_haeundaemarket food busan 35.1623 129.1632 1 eve | 해운대시장|海云台市场|Haeundae Market|海雲台市場 | 해수욕장 가까운 먹자 시장 · 떡볶이·회 | Food market near the beach: tteokbokki and raw fish | 부산시 해운대구 구남로41번길
+busan_millak food busan 35.1530 129.1330 1.5 dinner | 민락 회센터|民乐生鱼片中心|Millak Raw Fish Center|民楽刺身センター | 광안대교가 보이는 회·해산물 시장 | Raw-fish market facing Gwangan Bridge | 부산시 수영구 민락수변로
+busan_gijang food busan 35.2435 129.2152 1 day | 기장시장|机张市场|Gijang Market|機張市場 | 대게·해산물 시장 | Market for snow crab and seafood | 부산시 기장군 기장읍 읍내로104번길
+busan_daebyeon food busan 35.2270 129.2290 1 day | 대변항|大边港|Daebyeon Port|大辺港 | 멸치 항구 · 멸치회·멸치쌈밥 | Anchovy port known for anchovy dishes | 부산시 기장군 기장읍 대변리
+busan_gupo food busan 35.2096 129.0029 1 day | 구포시장|龟浦市场|Gupo Market|亀浦市場 | 부산 북쪽의 큰 전통시장 · 국수 | Big traditional market in north Busan | 부산시 북구 구포시장1길
+busan_seomyeonug shop busan 35.1570 129.0590 1.5 eve | 서면 지하상가|西面地下商街|Seomyeon Underground Shopping Center|西面地下街 | 서면역에 이어진 지하 쇼핑가 | Underground shopping arcade linked to Seomyeon Station | 부산시 부산진구 중앙대로 지하
+busan_gwangbok shop busan 35.0990 129.0313 1.5 day | 광복로 패션거리|光复路时尚街|Gwangbok-ro Fashion Street|光復路ファッション通り | 남포동 쇼핑 거리 · 국제시장 옆 | Nampo-dong shopping street next to Gukje Market | 부산시 중구 광복로
+busan_outlet shop busan 35.1923 129.2126 2 day | 롯데프리미엄아울렛 동부산점|乐天名品奥特莱斯东釜山店|Lotte Premium Outlets Dongbusan|ロッテプレミアムアウトレット東釜山 | 기장 바닷가의 대형 아울렛 | Large outlet mall near the Gijang coast | 부산시 기장군 기장읍 기장해안로 147
+jeju_olle food jeju 33.2502 126.5636 1 day | 서귀포매일올레시장|西归浦每日偶来市场|Seogwipo Maeil Olle Market|西帰浦毎日オルレ市場 | 서귀포 시내 상설시장 · 회·간식 | Seogwipo's daily market for seafood and snacks | 제주 서귀포시 중앙로62번길 18
+jeju_noodle food jeju 33.5070 126.5290 1 lunch | 국수문화거리|面条文化街|Noodle Culture Street|麺文化通り | 고기국수 가게가 모인 거리 | Street of pork-noodle-soup restaurants | 제주시 삼성로 일대
+jeju_minsok food jeju 33.4932 126.4753 1 am | 제주민속오일시장|济州民俗五日市场|Jeju Folk Five-day Market|済州民俗五日市場 | 끝자리 2·7일에 열리는 큰 5일장 | Big five-day market on dates ending 2 and 7 | 제주시 오일장서길 26
+jeju_hallim food jeju 33.4120 126.2640 1 am | 한림민속오일시장|翰林民俗五日市场|Hallim Five-day Market|翰林五日市場 | 서쪽 해안 마을의 5일장 · 끝자리 4·9일 | West-coast five-day market on dates ending 4 and 9 | 제주시 한림읍 한림상로 4
+jeju_moseulpo food jeju 33.2164 126.2503 1 day | 모슬포항|摹瑟浦港|Moseulpo Port|摹瑟浦港 | 겨울 방어로 알려진 항구 | Port known for winter yellowtail | 서귀포시 대정읍 하모리
+jeju_chilseong shop jeju 33.5130 126.5260 1 eve | 칠성로 쇼핑거리|七星路购物街|Chilseong-ro Shopping Street|七星路ショッピング通り | 제주 구도심 쇼핑 거리 | Shopping street in Jeju's old town | 제주시 칠성로길
+jeju_nuwe shop jeju 33.4889 126.4909 1 eve | 누웨마루거리|努维玛鲁街|Nuwemaru Street|ヌウェマル通り | 신제주의 식당·상점 거리 | Street of shops and restaurants in New Jeju | 제주시 연동 일대
+jeju_underground shop jeju 33.5110 126.5240 1 day | 중앙로 지하상가|中央路地下商街|Jungang-ro Underground Shopping Center|中央路地下街 | 구도심 지하 쇼핑가 | Underground shopping arcade in the old town | 제주시 중앙로 지하
+jeju_ijungseop shop jeju 33.2470 126.5640 1 day | 이중섭거리|李仲燮街|Lee Jung-seop Street|李仲燮通り | 화가 이중섭 거처 · 공방·소품 가게 거리 | Street of craft shops by painter Lee Jung-seop's home | 서귀포시 이중섭로
+seoul_tongin food seoul 37.5808 126.9700 1 lunch | 통인시장|通仁市场|Tongin Market|通仁市場 | 엽전 도시락으로 반찬을 골라 먹는 시장 | Market where you buy side dishes with brass coins | 서울시 종로구 자하문로15길 18
+seoul_sindang food seoul 37.5640 127.0170 1 dinner | 신당동 떡볶이 타운|新堂洞炒年糕街|Sindang-dong Tteokbokki Town|新堂洞トッポッキタウン | 즉석 떡볶이 가게가 모인 골목 | Alley of tteokbokki restaurants | 서울시 중구 마장로35길
+seoul_nogari food seoul 37.5660 126.9910 1 night | 을지로 노가리 골목|乙支路明太鱼干胡同|Euljiro Nogari Alley|乙支路ノガリ横丁 | 노가리와 맥주를 파는 노천 골목 | Open-air alley of dried pollack and beer | 서울시 중구 을지로13길
 """
 OV = r"""
 cb_z2 | P cb_magellan palace 10.2936 123.9020 0.3 | 마젤란 십자가||Magellan's Cross| | 산토니뇨 성당 옆 십자가 정자 | Cross kiosk beside the Basilica del Santo Niño | Magellan's Cross Cebu
@@ -106,5 +127,95 @@ sn_z3 | P sn_lastcmd palace 15.2808 145.8057 0.5 | 라스트 커맨드 포스트
 sn_z3 | P sn_tapochau nature 15.1820 145.7430 1 am | 타포차우산||Mount Tapochau| | 섬 가장 높은 곳 · 섬 전체 전망 · 차 | Island's highest point with a full view, by car | Mount Tapochau
 sn_z4 | P sn_ladder nature 15.1050 145.7140 1 | 래더 비치||Ladder Beach| | 절벽 아래 작은 해변 · 공항 가까움 | Small cove beach under cliffs near the airport | Ladder Beach Saipan
 sn_z4 | P sn_obyan nature 15.1080 145.7350 1.5 am | 오비안 비치||Obyan Beach| | 남부의 맑은 해변 · 스노클링 | Clear southern beach for snorkelling | Obyan Beach Saipan
+tk_z6 | P tk_tsukiji food 35.6654 139.7705 1.5 am lunch | 츠키지 장외시장||Tsukiji Outer Market|築地場外市場 | 해산물·초밥·계란말이 가게가 모인 시장 | Market streets of seafood, sushi and tamagoyaki | Tsukiji Outer Market
+tk_z6 | P tk_ramenst food 35.6802 139.7679 1 lunch | 도쿄역 라멘 스트리트||Tokyo Ramen Street|東京ラーメンストリート | 도쿄역 지하의 라멘 가게 모음 | Row of ramen shops under Tokyo Station | Tokyo Ramen Street
+tk_z6 | P tk_monja food 35.6643 139.7825 1.5 dinner | 쓰키시마 몬자 거리||Tsukishima Monja Street|月島もんじゃストリート | 몬자야키 가게가 늘어선 거리 | Street lined with monjayaki restaurants | Tsukishima Monja Street
+tk_z1 | P tk_ameyoko food 35.7100 139.7745 1 | 아메요코 시장||Ameyoko Market|アメ横 | 우에노역 옆 시장 골목 · 간식·건어물 | Market street by Ueno Station for snacks and dried goods | Ameyoko
+tk_z3 | P tk_harmonica food 35.7038 139.5793 1 eve dinner | 기치조지 하모니카 요코초||Kichijoji Harmonica Yokocho|吉祥寺ハモニカ横丁 | 좁은 골목의 작은 식당·술집 | Narrow alleys of tiny eateries and bars | Harmonica Yokocho
+tk_z2 | P tk_ebisu food 35.6482 139.7107 1.5 eve dinner | 에비스 요코초||Ebisu Yokocho|恵比寿横丁 | 작은 이자카야가 모인 골목 | Covered alley of small izakaya | Ebisu Yokocho
+tk_z4 | P tk_toyosu food 35.6450 139.7846 1.5 am | 도요스 시장||Toyosu Market|豊洲市場 | 수산 도매시장 · 견학과 초밥 | Wholesale fish market with sushi and viewing decks | Toyosu Market
+tk_z6 | P tk_ginza shop 35.6721 139.7639 2 | 긴자||Ginza|銀座 | 백화점과 명품 거리 | Department stores and luxury streets | Ginza
+tk_z1 | P tk_akiba shop 35.6984 139.7730 1.5 | 아키하바라||Akihabara|秋葉原 | 전자제품·애니메이션 상점가 | Electronics and anime shopping district | Akihabara
+tk_z2 | P tk_omotesando shop 35.6652 139.7124 1.5 | 오모테산도||Omotesando|表参道 | 가로수길 브랜드 매장 거리 | Tree-lined avenue of brand stores | Omotesando
+tk_z1 | P tk_skytree shop 35.7102 139.8111 2 | 도쿄 스카이트리 타운·솔라마치||Tokyo Skytree Town & Solamachi|東京スカイツリータウン・ソラマチ | 전망대 아래 쇼핑몰 | Shopping mall below the Skytree observation tower | Tokyo Solamachi
+tk_z1 | P tk_kappabashi shop 35.7143 139.7889 1 | 갓파바시 도구 거리||Kappabashi Kitchen Town|かっぱ橋道具街 | 주방용품·음식 모형 가게 거리 | Street of kitchenware and food-model shops | Kappabashi
+os_z1 | P os_uranamba food 34.6640 135.5030 1.5 eve dinner | 우라난바||Ura-Namba|裏なんば | 난바 뒷골목의 작은 술집·식당 | Back alleys of small bars and eateries in Namba | Ura Namba
+os_z1 | P os_hozenji food 34.6680 135.5033 0.75 eve | 호젠지 요코초||Hozenji Yokocho|法善寺横丁 | 돌길 골목의 오래된 식당가 | Stone-paved alley of old restaurants | Hozenji Yokocho
+os_z2 | P os_tenma food 34.7049 135.5123 1.5 eve dinner | 덴마 이자카야 거리||Tenma|天満 | 저렴한 이자카야가 모인 동네 | Neighbourhood packed with cheap izakaya | Tenma Osaka
+os_z2 | P os_ohatsu food 34.7010 135.5010 1 eve | 오하쓰텐진 우라산도||Ohatsu Tenjin Urasando|お初天神裏参道 | 우메다의 작은 식당 골목 | Alley of small eateries in Umeda | Ohatsu Tenjin Urasando
+os_z1 | P os_kizu food 34.6573 135.5000 1 am lunch | 기즈 시장||Kizu Market|木津市場 | 아침 도매시장 · 해산물 식당 | Morning wholesale market with seafood eateries | Kizu Market
+os_z1 | P os_tsuruhashi food 34.6650 135.5310 1 lunch | 쓰루하시 시장||Tsuruhashi Market|鶴橋市場 | 야키니쿠와 시장 골목 | Market alleys famous for yakiniku | Tsuruhashi Market
+os_z2 | P os_tenjinbashi shop 34.6990 135.5120 1.5 | 덴진바시스지 상점가||Tenjinbashisuji Shopping Street|天神橋筋商店街 | 일본에서 가장 긴 아케이드 상점가 | Japan's longest covered shopping street | Tenjinbashisuji
+os_z2 | P os_umeda shop 34.7034 135.4976 2 | 우메다 쇼핑가||Umeda|梅田 | 백화점과 대형 쇼핑몰이 모인 오사카역 주변 | Department stores and malls around Osaka Station | Umeda
+os_z1 | P os_parks shop 34.6617 135.5021 1.5 | 난바 파크스||Namba Parks|なんばパークス | 옥상 정원이 있는 쇼핑몰 | Shopping mall with a rooftop garden | Namba Parks
+os_z1 | P os_amemura shop 34.6721 135.4979 1 | 아메리카무라||Amerikamura|アメリカ村 | 젊은 패션·잡화 거리 | Youth fashion and vintage shopping area | Amerikamura
+os_z1 | P os_denden shop 34.6592 135.5058 1 | 덴덴타운||Den Den Town|でんでんタウン | 전자제품·애니메이션 거리 | Electronics and anime street | Den Den Town
+ky_z5 | P ky_nishiki food 35.0050 135.7656 1 lunch | 니시키 시장||Nishiki Market|錦市場 | 교토의 부엌으로 불리는 시장 골목 | Covered market street called Kyoto's kitchen | Nishiki Market
+ky_z5 | P ky_pontocho food 35.0060 135.7711 1 eve dinner | 폰토초||Pontocho|先斗町 | 강변 좁은 골목의 식당가 | Narrow riverside alley of restaurants | Pontocho
+ky_z5 | P ky_kiyamachi food 35.0100 135.7705 1 eve | 기야마치 거리||Kiyamachi|木屋町 | 운하를 따라 늘어선 식당·술집 | Restaurants and bars along a small canal | Kiyamachi
+ky_z5 | P ky_ramenkoji food 34.9850 135.7590 1 lunch | 교토 라멘 고지||Kyoto Ramen Koji|京都拉麺小路 | 교토역 빌딩 10층 라멘 가게 모음 | Ramen shops on the 10th floor of Kyoto Station | Kyoto Ramen Koji
+ky_z2 | P ky_sake food 34.9289 135.7616 1.5 | 후시미 사케 양조 거리||Fushimi Sake District|伏見酒蔵 | 사케 양조장과 시음 · 운하 | Sake breweries and tastings by the canal | Gekkeikan Okura Sake Museum
+ky_z3 | P ky_arashiyamast food 35.0103 135.6816 1 | 아라시야마 상점가||Arashiyama Main Street|嵐山商店街 | 간식·기념품 가게 거리 | Street of snacks and souvenir shops | Arashiyama
+ky_z4 | P ky_demachi food 35.0303 135.7692 1 | 데마치 마스가타 상점가||Demachi Masugata Shopping Street|出町桝形商店街 | 동네 시장 분위기의 아케이드 | Local covered market street | Demachi Masugata Shotengai
+ky_z4 | P ky_ichijoji food 35.0442 135.7874 1 lunch dinner | 이치조지 라멘 거리||Ichijoji Ramen Street|一乗寺ラーメン街道 | 라멘 가게가 모인 거리 | Street known for many ramen shops | Ichijoji
+ky_z1 | P ky_sannenzaka shop 34.9960 135.7810 1 | 산넨자카·니넨자카||Sannenzaka & Ninenzaka|三年坂・二年坂 | 기요미즈데라로 오르는 기념품 돌길 | Stone-paved slopes of shops leading to Kiyomizu-dera | Sannenzaka
+ky_z5 | P ky_kawaramachi shop 35.0037 135.7682 1.5 | 시조 가와라마치||Shijo Kawaramachi|四条河原町 | 백화점이 모인 교토 번화가 | Kyoto's main shopping crossroads | Shijo Kawaramachi
+ky_z5 | P ky_teramachi shop 35.0050 135.7677 1 | 데라마치·신쿄고쿠 상점가||Teramachi & Shinkyogoku|寺町・新京極 | 지붕 덮인 상점가 | Covered shopping arcades | Shinkyogoku
+ky_z5 | P ky_station shop 34.9867 135.7585 1.5 | 교토역 빌딩||Kyoto Station Building|京都駅ビル | 역과 백화점·식당가가 한 건물 | Station building with department store and restaurants | Kyoto Station
+ky_z4 | P ky_handicraft shop 35.0176 135.7803 1 | 교토 핸디크래프트 센터||Kyoto Handicraft Center|京都ハンディクラフトセンター | 전통 공예품 상점 | Store for traditional crafts | Kyoto Handicraft Center
+fk_z2 | P fk_yanagibashi food 33.5850 130.4040 1 am lunch | 야나기바시 연합시장||Yanagibashi Rengo Market|柳橋連合市場 | 해산물 가게와 식당이 있는 시장 | Market of seafood stalls and eateries | Yanagibashi Rengo Market
+fk_z2 | P fk_nagahama food 33.5946 130.3896 1 lunch dinner | 나가하마 라멘 거리||Nagahama|長浜 | 하카타 라멘으로 알려진 시장 동네 | Fish-market area known for Hakata ramen | Nagahama Fish Market
+fk_z2 | P fk_tenjinyatai food 33.5903 130.3998 1.5 night dinner | 텐진 야타이||Tenjin yatai|天神屋台 | 텐진 거리의 포장마차 | Open-air food stalls in Tenjin | Tenjin Fukuoka
+fk_z1 | P fk_menkaido food 33.5900 130.4200 1 lunch | 하카타 멘카이도||Hakata Menkaido|博多めん街道 | 하카타역 라멘 가게 모음 | Row of ramen shops in Hakata Station | Hakata Menkaido
+fk_z3 | P fk_dazaifust food 33.5200 130.5320 1 | 다자이후 오모테산도||Dazaifu Omotesando|太宰府表参道 | 우메가에모치 가게가 늘어선 참배길 | Approach lined with umegae-mochi shops | Dazaifu Tenmangu Omotesando
+fk_z2 | P fk_nishijin food 33.5830 130.3600 1 | 니시진 상점가||Nishijin Shopping Street|西新商店街 | 동네 시장과 리어카 노점 | Local shopping street with cart stalls | Nishijin Shotengai
+fk_z1 | P fk_hakata1 food 33.5900 130.4210 1 | 하카타 1번가||Hakata 1st Street|博多1番街 | 하카타역 지하 식당가 | Restaurant arcade under Hakata Station | Hakata 1bangai
+fk_z2 | P fk_daimyo shop 33.5893 130.3932 1.5 | 다이묘 거리||Daimyo|大名 | 편집숍·카페가 모인 동네 | Area of select shops and cafés | Daimyo Fukuoka
+fk_z1 | P fk_kawabata shop 33.5940 130.4060 1 | 가와바타 상점가||Kawabata Shopping Arcade|川端通商店街 | 하카타의 오래된 아케이드 | Old covered shopping arcade in Hakata | Kawabata Shotengai
+tp_z1 | P tp_raohe food 25.0507 121.5760 1.5 night dinner | 라오허제 야시장||Raohe Night Market|饒河街夜市 | 후추빵으로 알려진 야시장 | Night market known for pepper buns | Raohe Night Market
+tp_z3 | P tp_ningxia food 25.0562 121.5152 1.5 night dinner | 닝샤 야시장||Ningxia Night Market|寧夏夜市 | 대만 길거리 음식이 모인 야시장 | Night market packed with Taiwanese street food | Ningxia Night Market
+tp_z1 | P tp_yongkang food 25.0325 121.5297 1.5 lunch | 융캉제||Yongkang Street|永康街 | 우육면·소룡포 식당이 모인 거리 | Street of beef-noodle and soup-dumpling restaurants | Yongkang Street
+tp_z1 | P tp_linjiang food 25.0298 121.5557 1 night dinner | 린장제(통화) 야시장||Linjiang Street Night Market|臨江街夜市 | 101 근처 동네 야시장 | Neighbourhood night market near Taipei 101 | Linjiang Street Night Market
+tp_z3 | P tp_dihua food 25.0560 121.5100 1 | 디화제||Dihua Street|迪化街 | 건어물·차·한약재 옛 거리 | Old street of dried goods, tea and herbs | Dihua Street
+tp_z1 | P tp_gongguan food 25.0133 121.5347 1 night | 공관 야시장||Gongguan Night Market|公館夜市 | 대학가 야시장 · 버블티 | University-area night market, bubble tea | Gongguan Night Market
+tp_z1 | P tp_dongmen food 25.0340 121.5290 1 am | 동먼 시장||Dongmen Market|東門市場 | 아침 시장과 간식 | Morning market with snacks | Dongmen Market
+tp_z1 | P tp_xinyi shop 25.0360 121.5669 2 | 신이 쇼핑구||Xinyi Shopping District|信義商圈 | 101 주변 백화점 거리 | Department stores around Taipei 101 | Xinyi Shopping District
+tp_z1 | P tp_eastdistrict shop 25.0416 121.5493 1.5 | 둥취(중샤오둔화)||East District|東區 | 브랜드 매장과 골목 상점 | Brand stores and side-street shops | Zhongxiao Dunhua
+tp_z3 | P tp_huashan shop 25.0440 121.5290 1 | 화산1914 문창원구||Huashan 1914 Creative Park|華山1914文化創意產業園區 | 옛 양조장을 바꾼 디자인 상점·전시 공간 | Former winery turned design shops and galleries | Huashan 1914
+tp_z1 | P tp_songshan shop 25.0450 121.5595 1 | 송산 문창원구||Songshan Cultural and Creative Park|松山文創園區 | 옛 담배공장을 바꾼 디자인 공간 | Former tobacco factory turned design space | Songshan Cultural and Creative Park
+hk_z3 | P hk_temple food 22.3064 114.1700 1.5 night dinner | 템플 스트리트 야시장||Temple Street Night Market|廟街夜市 | 노점과 해산물 대排档이 있는 야시장 | Night market with stalls and open-air seafood | Temple Street Night Market
+hk_z2 | P hk_graham food 22.2832 114.1538 0.75 am | 그레이엄 스트리트 시장||Graham Street Market|嘉咸街街市 | 센트럴의 오래된 노천 시장 | Old open-air market in Central | Graham Street Market
+hk_z1 | P hk_knutsford food 22.3010 114.1731 1 eve dinner | 너츠포드 테라스||Knutsford Terrace|諾士佛臺 | 침사추이 식당·바 골목 | Tsim Sha Tsui terrace of restaurants and bars | Knutsford Terrace
+hk_z2 | P hk_soho food 22.2823 114.1529 1.5 eve dinner | 소호·할리우드 로드||SoHo & Hollywood Road|蘇豪 | 언덕 골목의 식당가 | Hillside lanes of restaurants | SoHo Hong Kong
+hk_z3 | P hk_leiyuemun food 22.2850 114.2385 1.5 dinner | 레이유문 해산물 거리||Lei Yue Mun Seafood Bazaar|鯉魚門 | 직접 고른 해산물을 요리해 주는 어촌 | Fishing village where seafood is cooked to order | Lei Yue Mun
+hk_z3 | P hk_mkfood food 22.3191 114.1712 1 eve | 몽콕 길거리 음식 거리||Mong Kok street food|旺角小食 | 어묵·와플 등 노점 간식 | Stalls of fish balls, egg waffles and snacks | Fa Yuen Street
+hk_z2 | P hk_dried shop 22.2879 114.1477 1 | 성완 건어물 거리||Sheung Wan Dried Seafood Street|上環海味街 | 건어물·약재 가게 거리 | Street of dried seafood and herbal shops | Des Voeux Road West
+hk_z4 | P hk_taio food 22.2542 113.8636 2 | 타이오 어촌||Tai O Fishing Village|大澳 | 수상가옥과 건어물 어촌 | Stilt-house fishing village with dried seafood | Tai O
+hk_z1 | P hk_harbourcity shop 22.2970 114.1684 2 | 하버시티||Harbour City|海港城 | 침사추이 바닷가 대형 쇼핑몰 | Huge harbourfront mall in Tsim Sha Tsui | Harbour City
+hk_z2 | P hk_causeway shop 22.2794 114.1829 2 | 코즈웨이베이||Causeway Bay|銅鑼灣 | 백화점과 쇼핑몰이 모인 번화가 | Busy district of department stores and malls | Causeway Bay
+hk_z4 | P hk_citygate shop 22.2895 113.9415 2 | 시티게이트 아울렛||Citygate Outlets|東薈城名店倉 | 공항 가까운 퉁청 아울렛 | Outlet mall in Tung Chung near the airport | Citygate Outlets
+bk_z1 | P bk_yaowarat food 13.7412 100.5083 1.5 night dinner | 야왈랏(차이나타운)||Yaowarat|เยาวราช | 저녁 길거리 음식 거리 | Chinatown street of evening street food | Yaowarat Road
+bk_z4 | P bk_otk food 13.7971 100.5476 1 lunch | 오또꼬 시장||Or Tor Kor Market|ตลาด อ.ต.ก. | 과일과 반찬이 좋은 실내 시장 | Covered market of fruit and prepared food | Or Tor Kor Market
+bk_z3 | P bk_jodd food 13.7570 100.5660 1.5 night dinner | 쩟페어 야시장||Jodd Fairs|จ๊อดแฟร์ | 길거리 음식 야시장 | Street-food night market | Jodd Fairs
+bk_z1 | P bk_thatien food 13.7465 100.4906 0.75 am | 타 티안 시장||Tha Tien Market|ท่าเตียน | 왓 포 옆 강변 시장 | Riverside market next to Wat Pho | Tha Tien
+bk_z2 | P bk_banglamphu food 13.7629 100.4969 1 | 방람푸 시장||Bang Lamphu Market|ตลาดบางลำพู | 카오산 옆 시장 · 간식 | Market by Khao San for snacks | Bang Lamphu
+bk_z3 | P bk_sooksiam food 13.7268 100.5103 1.5 lunch dinner | 쑥시암(아이콘시암)||SookSiam (ICONSIAM)| | 태국 각 지방 음식을 모은 실내 수상시장 | Indoor floating-market food hall in ICONSIAM | ICONSIAM
+bk_z5 | P bk_damnoen food 13.5198 99.9594 3 am | 담넌 사두악 수상시장||Damnoen Saduak Floating Market|ตลาดน้ำดำเนินสะดวก | 배 위 시장 · 차 약 2시간 | Boat market, about 2 h by car | Damnoen Saduak Floating Market
+bk_z5 | P bk_maeklong food 13.4077 100.0009 1.5 | 매끌롱 기찻길 시장||Maeklong Railway Market|ตลาดร่มหุบ | 기차가 지나가는 시장 · 차 약 1시간 30분 | Market on the railway tracks, about 1.5 h by car | Maeklong Railway Market
+bk_z3 | P bk_iconsiam shop 13.7268 100.5103 2 | 아이콘시암||ICONSIAM| | 짜오프라야 강변 대형 쇼핑몰 | Huge riverside shopping mall | ICONSIAM
+bk_z3 | P bk_emporium shop 13.7309 100.5692 2 | 엠포리움·엠쿼티어||EmQuartier & Emporium| | 프롬퐁역 쇼핑몰 | Shopping malls at Phrom Phong | EmQuartier
+bk_z3 | P bk_centralworld shop 13.7466 100.5391 2 | 센트럴월드||CentralWorld| | 시암 근처 대형 쇼핑몰 | Huge mall near Siam | CentralWorld
+bk_z3 | P bk_asiatique night 13.7040 100.5030 1.5 night | 아시아티크||Asiatique The Riverfront| | 강변 야시장 쇼핑몰 · 대관람차 | Riverside night-market mall with a Ferris wheel | Asiatique
+sg_z1 | P sg_laupasat food 1.2806 103.8505 1 lunch dinner | 라우파삿||Lau Pa Sat| | 금융가 호커센터 · 밤엔 사테 거리 | Hawker centre in the CBD, satay street at night | Lau Pa Sat
+sg_z2 | P sg_maxwell food 1.2794 103.8467 1 lunch | 맥스웰 푸드센터||Maxwell Food Centre| | 치킨라이스로 알려진 호커센터 | Hawker centre known for chicken rice | Maxwell Food Centre
+sg_z3 | P sg_newton food 1.3121 103.8393 1 dinner | 뉴턴 푸드센터||Newton Food Centre| | 해산물·사테 호커센터 | Hawker centre for seafood and satay | Newton Food Centre
+sg_z2 | P sg_tiongbahru food 1.2852 103.8323 1 am | 티옹바루 시장||Tiong Bahru Market| | 동네 시장과 호커센터 | Neighbourhood market and hawker centre | Tiong Bahru Market
+sg_z2 | P sg_tekka food 1.3062 103.8506 1 lunch | 테카 센터||Tekka Centre| | 리틀인디아의 시장·호커센터 | Market and hawker centre in Little India | Tekka Centre
+sg_z1 | P sg_gluttons food 1.2895 103.8569 1 dinner | 글루턴스 베이||Makansutra Gluttons Bay| | 마리나 바닷가 노천 호커 | Open-air hawker stalls by Marina Bay | Gluttons Bay
+sg_z2 | P sg_chinatownfood food 1.2830 103.8440 1 dinner | 차이나타운 푸드 스트리트||Chinatown Food Street| | 스미스 스트리트 노천 식당가 | Open-air food street on Smith Street | Chinatown Food Street
+sg_z1 | P sg_mbsshops shop 1.2840 103.8589 2 | 마리나베이샌즈 숍스||The Shoppes at Marina Bay Sands| | 명품 쇼핑몰 · 실내 운하 | Luxury mall with an indoor canal | The Shoppes at Marina Bay Sands
+sg_z2 | P sg_bugis shop 1.3006 103.8549 1.5 | 부기스 스트리트||Bugis Street| | 저렴한 잡화·기념품 시장 | Market for cheap goods and souvenirs | Bugis Street
+sg_z2 | P sg_haji shop 1.3012 103.8587 1 | 하지 레인·캄퐁글람||Haji Lane & Kampong Glam| | 벽화 골목의 편집숍·카페 | Mural lane of boutiques and cafés | Haji Lane
+sg_z4 | P sg_vivo shop 1.2644 103.8230 2 | 비보시티||VivoCity| | 센토사 가는 길의 대형 쇼핑몰 | Large mall on the way to Sentosa | VivoCity
 """
-NEW_ZONES = {"sn_z4": ("sn_z3", "남부 | South")}   # 새 구역: 이 구역 뒤에 만든다
+NEW_ZONES = {"sn_z4": ("sn_z3", "남부 | South"), "tk_z6": ("tk_z5", "긴자·도쿄역 | Ginza & Tokyo Stn"), "ky_z5": ("ky_z4", "교토역·가와라마치 | Kyoto Stn & Kawaramachi")}   # 새 구역: 이 구역 뒤에 만든다

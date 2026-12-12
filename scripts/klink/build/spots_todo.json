@@ -1,6 +1,6 @@
 {
  "done": 643,
- "todo": 96,
+ "todo": 206,
  "regions": {
   "jeonju": [
    {
@@ -97,144 +97,6 @@
    {
     "id": "gn_gyeongpoho",
     "name": "경포호",
-    "guide": true
-   }
-  ],
-  "shizuoka": [
-   {
-    "id": "sz_toro",
-    "name": "도로 유적",
-    "guide": false
-   },
-   {
-    "id": "sz_tea",
-    "name": "후지노쿠니 차의 도시 뮤지엄",
-    "guide": false
-   },
-   {
-    "id": "sz_sengen",
-    "name": "후지산 혼구 센겐타이샤",
-    "guide": true
-   },
-   {
-    "id": "sz_kunozan",
-    "name": "구노잔 도쇼구",
-    "guide": true
-   },
-   {
-    "id": "sz_dream",
-    "name": "에스펄스 드림플라자",
-    "guide": false
-   },
-   {
-    "id": "sz_satta",
-    "name": "사쓰타토게 고개",
-    "guide": false
-   }
-  ],
-  "cebu": [
-   {
-    "id": "cb_magellan",
-    "name": "마젤란 십자가",
-    "guide": false
-   },
-   {
-    "id": "cb_sanpedro",
-    "name": "산 페드로 요새",
-    "guide": false
-   },
-   {
-    "id": "cb_taoist",
-    "name": "세부 도교 사원",
-    "guide": true
-   },
-   {
-    "id": "cb_tops",
-    "name": "탑스 전망대",
-    "guide": false
-   },
-   {
-    "id": "cb_ayala",
-    "name": "아얄라 센터 세부",
-    "guide": true
-   },
-   {
-    "id": "cb_sm",
-    "name": "SM 시티 세부",
-    "guide": true
-   },
-   {
-    "id": "cb_kawasan",
-    "name": "카와산 폭포",
-    "guide": false
-   }
-  ],
-  "clark": [
-   {
-    "id": "cl_smclark",
-    "name": "SM 시티 클락",
-    "guide": true
-   },
-   {
-    "id": "cl_rosary",
-    "name": "앙헬레스 홀리 로사리 성당",
-    "guide": true
-   },
-   {
-    "id": "cl_museum",
-    "name": "클락 박물관",
-    "guide": true
-   },
-   {
-    "id": "cl_parade",
-    "name": "클락 퍼레이드 그라운드",
-    "guide": true
-   },
-   {
-    "id": "cl_museoangeles",
-    "name": "앙헬레스 시 박물관",
-    "guide": true
-   },
-   {
-    "id": "cl_aqua",
-    "name": "아쿠아 플래닛",
-    "guide": false
-   },
-   {
-    "id": "cl_dino",
-    "name": "다이노서 아일랜드",
-    "guide": false
-   }
-  ],
-  "saipan": [
-   {
-    "id": "sn_memorial",
-    "name": "아메리칸 메모리얼 파크",
-    "guide": false
-   },
-   {
-    "id": "sn_sugar",
-    "name": "슈가킹 공원",
-    "guide": false
-   },
-   {
-    "id": "sn_lastcmd",
-    "name": "라스트 커맨드 포스트",
-    "guide": false
-   },
-   {
-    "id": "sn_tapochau",
-    "name": "타포차우산",
-    "guide": false
-   },
-   {
-    "id": "sn_ladder",
-    "name": "래더 비치",
-    "guide": true
-   },
-   {
-    "id": "sn_obyan",
-    "name": "오비안 비치",
     "guide": true
    }
   ],
@@ -546,6 +408,716 @@
     "id": "asan_pinnacle",
     "name": "피나클랜드",
     "guide": false
+   }
+  ],
+  "busan": [
+   {
+    "id": "busan_kkangtong",
+    "name": "부평깡통시장 야시장",
+    "guide": false
+   },
+   {
+    "id": "busan_haeundaemarket",
+    "name": "해운대시장",
+    "guide": false
+   },
+   {
+    "id": "busan_millak",
+    "name": "민락 회센터",
+    "guide": true
+   },
+   {
+    "id": "busan_gijang",
+    "name": "기장시장",
+    "guide": false
+   },
+   {
+    "id": "busan_daebyeon",
+    "name": "대변항",
+    "guide": false
+   },
+   {
+    "id": "busan_gupo",
+    "name": "구포시장",
+    "guide": false
+   },
+   {
+    "id": "busan_seomyeonug",
+    "name": "서면 지하상가",
+    "guide": true
+   },
+   {
+    "id": "busan_gwangbok",
+    "name": "광복로 패션거리",
+    "guide": false
+   },
+   {
+    "id": "busan_outlet",
+    "name": "롯데프리미엄아울렛 동부산점",
+    "guide": false
+   }
+  ],
+  "jeju": [
+   {
+    "id": "jeju_olle",
+    "name": "서귀포매일올레시장",
+    "guide": false
+   },
+   {
+    "id": "jeju_noodle",
+    "name": "국수문화거리",
+    "guide": false
+   },
+   {
+    "id": "jeju_minsok",
+    "name": "제주민속오일시장",
+    "guide": false
+   },
+   {
+    "id": "jeju_hallim",
+    "name": "한림민속오일시장",
+    "guide": false
+   },
+   {
+    "id": "jeju_moseulpo",
+    "name": "모슬포항",
+    "guide": false
+   },
+   {
+    "id": "jeju_chilseong",
+    "name": "칠성로 쇼핑거리",
+    "guide": false
+   },
+   {
+    "id": "jeju_nuwe",
+    "name": "누웨마루거리",
+    "guide": false
+   },
+   {
+    "id": "jeju_underground",
+    "name": "중앙로 지하상가",
+    "guide": false
+   },
+   {
+    "id": "jeju_ijungseop",
+    "name": "이중섭거리",
+    "guide": false
+   }
+  ],
+  "seoul": [
+   {
+    "id": "seoul_tongin",
+    "name": "통인시장",
+    "guide": false
+   },
+   {
+    "id": "seoul_sindang",
+    "name": "신당동 떡볶이 타운",
+    "guide": false
+   },
+   {
+    "id": "seoul_nogari",
+    "name": "을지로 노가리 골목",
+    "guide": false
+   }
+  ],
+  "tokyo": [
+   {
+    "id": "tk_ameyoko",
+    "name": "아메요코 시장",
+    "guide": false
+   },
+   {
+    "id": "tk_akiba",
+    "name": "아키하바라",
+    "guide": true
+   },
+   {
+    "id": "tk_skytree",
+    "name": "도쿄 스카이트리 타운·솔라마치",
+    "guide": true
+   },
+   {
+    "id": "tk_kappabashi",
+    "name": "갓파바시 도구 거리",
+    "guide": false
+   },
+   {
+    "id": "tk_ebisu",
+    "name": "에비스 요코초",
+    "guide": true
+   },
+   {
+    "id": "tk_omotesando",
+    "name": "오모테산도",
+    "guide": false
+   },
+   {
+    "id": "tk_harmonica",
+    "name": "기치조지 하모니카 요코초",
+    "guide": true
+   },
+   {
+    "id": "tk_toyosu",
+    "name": "도요스 시장",
+    "guide": false
+   },
+   {
+    "id": "tk_tsukiji",
+    "name": "츠키지 장외시장",
+    "guide": false
+   },
+   {
+    "id": "tk_ramenst",
+    "name": "도쿄역 라멘 스트리트",
+    "guide": false
+   },
+   {
+    "id": "tk_monja",
+    "name": "쓰키시마 몬자 거리",
+    "guide": false
+   },
+   {
+    "id": "tk_ginza",
+    "name": "긴자",
+    "guide": false
+   }
+  ],
+  "osaka": [
+   {
+    "id": "os_uranamba",
+    "name": "우라난바",
+    "guide": false
+   },
+   {
+    "id": "os_hozenji",
+    "name": "호젠지 요코초",
+    "guide": false
+   },
+   {
+    "id": "os_kizu",
+    "name": "기즈 시장",
+    "guide": false
+   },
+   {
+    "id": "os_tsuruhashi",
+    "name": "쓰루하시 시장",
+    "guide": false
+   },
+   {
+    "id": "os_parks",
+    "name": "난바 파크스",
+    "guide": true
+   },
+   {
+    "id": "os_amemura",
+    "name": "아메리카무라",
+    "guide": false
+   },
+   {
+    "id": "os_denden",
+    "name": "덴덴타운",
+    "guide": true
+   },
+   {
+    "id": "os_tenma",
+    "name": "덴마 이자카야 거리",
+    "guide": false
+   },
+   {
+    "id": "os_ohatsu",
+    "name": "오하쓰텐진 우라산도",
+    "guide": false
+   },
+   {
+    "id": "os_tenjinbashi",
+    "name": "덴진바시스지 상점가",
+    "guide": false
+   }
+  ],
+  "kyoto": [
+   {
+    "id": "ky_sannenzaka",
+    "name": "산넨자카·니넨자카",
+    "guide": false
+   },
+   {
+    "id": "ky_sake",
+    "name": "후시미 사케 양조 거리",
+    "guide": true
+   },
+   {
+    "id": "ky_arashiyamast",
+    "name": "아라시야마 상점가",
+    "guide": true
+   },
+   {
+    "id": "ky_demachi",
+    "name": "데마치 마스가타 상점가",
+    "guide": false
+   },
+   {
+    "id": "ky_ichijoji",
+    "name": "이치조지 라멘 거리",
+    "guide": false
+   },
+   {
+    "id": "ky_handicraft",
+    "name": "교토 핸디크래프트 센터",
+    "guide": true
+   },
+   {
+    "id": "ky_nishiki",
+    "name": "니시키 시장",
+    "guide": false
+   },
+   {
+    "id": "ky_pontocho",
+    "name": "폰토초",
+    "guide": false
+   },
+   {
+    "id": "ky_kiyamachi",
+    "name": "기야마치 거리",
+    "guide": false
+   },
+   {
+    "id": "ky_ramenkoji",
+    "name": "교토 라멘 고지",
+    "guide": true
+   },
+   {
+    "id": "ky_kawaramachi",
+    "name": "시조 가와라마치",
+    "guide": false
+   },
+   {
+    "id": "ky_teramachi",
+    "name": "데라마치·신쿄고쿠 상점가",
+    "guide": false
+   },
+   {
+    "id": "ky_station",
+    "name": "교토역 빌딩",
+    "guide": true
+   }
+  ],
+  "fukuoka": [
+   {
+    "id": "fk_menkaido",
+    "name": "하카타 멘카이도",
+    "guide": true
+   },
+   {
+    "id": "fk_hakata1",
+    "name": "하카타 1번가",
+    "guide": true
+   },
+   {
+    "id": "fk_kawabata",
+    "name": "가와바타 상점가",
+    "guide": false
+   },
+   {
+    "id": "fk_yanagibashi",
+    "name": "야나기바시 연합시장",
+    "guide": false
+   },
+   {
+    "id": "fk_nagahama",
+    "name": "나가하마 라멘 거리",
+    "guide": false
+   },
+   {
+    "id": "fk_tenjinyatai",
+    "name": "텐진 야타이",
+    "guide": true
+   },
+   {
+    "id": "fk_nishijin",
+    "name": "니시진 상점가",
+    "guide": false
+   },
+   {
+    "id": "fk_daimyo",
+    "name": "다이묘 거리",
+    "guide": false
+   },
+   {
+    "id": "fk_dazaifust",
+    "name": "다자이후 오모테산도",
+    "guide": true
+   }
+  ],
+  "shizuoka": [
+   {
+    "id": "sz_toro",
+    "name": "도로 유적",
+    "guide": false
+   },
+   {
+    "id": "sz_tea",
+    "name": "후지노쿠니 차의 도시 뮤지엄",
+    "guide": false
+   },
+   {
+    "id": "sz_sengen",
+    "name": "후지산 혼구 센겐타이샤",
+    "guide": true
+   },
+   {
+    "id": "sz_kunozan",
+    "name": "구노잔 도쇼구",
+    "guide": true
+   },
+   {
+    "id": "sz_dream",
+    "name": "에스펄스 드림플라자",
+    "guide": false
+   },
+   {
+    "id": "sz_satta",
+    "name": "사쓰타토게 고개",
+    "guide": false
+   }
+  ],
+  "taipei": [
+   {
+    "id": "tp_raohe",
+    "name": "라오허제 야시장",
+    "guide": false
+   },
+   {
+    "id": "tp_yongkang",
+    "name": "융캉제",
+    "guide": false
+   },
+   {
+    "id": "tp_linjiang",
+    "name": "린장제(통화) 야시장",
+    "guide": true
+   },
+   {
+    "id": "tp_gongguan",
+    "name": "공관 야시장",
+    "guide": false
+   },
+   {
+    "id": "tp_dongmen",
+    "name": "동먼 시장",
+    "guide": false
+   },
+   {
+    "id": "tp_xinyi",
+    "name": "신이 쇼핑구",
+    "guide": true
+   },
+   {
+    "id": "tp_eastdistrict",
+    "name": "둥취(중샤오둔화)",
+    "guide": false
+   },
+   {
+    "id": "tp_songshan",
+    "name": "송산 문창원구",
+    "guide": false
+   },
+   {
+    "id": "tp_ningxia",
+    "name": "닝샤 야시장",
+    "guide": false
+   },
+   {
+    "id": "tp_dihua",
+    "name": "디화제",
+    "guide": false
+   },
+   {
+    "id": "tp_huashan",
+    "name": "화산1914 문창원구",
+    "guide": false
+   }
+  ],
+  "hongkong": [
+   {
+    "id": "hk_knutsford",
+    "name": "너츠포드 테라스",
+    "guide": false
+   },
+   {
+    "id": "hk_harbourcity",
+    "name": "하버시티",
+    "guide": false
+   },
+   {
+    "id": "hk_graham",
+    "name": "그레이엄 스트리트 시장",
+    "guide": false
+   },
+   {
+    "id": "hk_soho",
+    "name": "소호·할리우드 로드",
+    "guide": false
+   },
+   {
+    "id": "hk_dried",
+    "name": "성완 건어물 거리",
+    "guide": false
+   },
+   {
+    "id": "hk_causeway",
+    "name": "코즈웨이베이",
+    "guide": false
+   },
+   {
+    "id": "hk_temple",
+    "name": "템플 스트리트 야시장",
+    "guide": false
+   },
+   {
+    "id": "hk_leiyuemun",
+    "name": "레이유문 해산물 거리",
+    "guide": false
+   },
+   {
+    "id": "hk_mkfood",
+    "name": "몽콕 길거리 음식 거리",
+    "guide": true
+   },
+   {
+    "id": "hk_taio",
+    "name": "타이오 어촌",
+    "guide": false
+   },
+   {
+    "id": "hk_citygate",
+    "name": "시티게이트 아울렛",
+    "guide": false
+   }
+  ],
+  "bangkok": [
+   {
+    "id": "bk_yaowarat",
+    "name": "야왈랏(차이나타운)",
+    "guide": false
+   },
+   {
+    "id": "bk_thatien",
+    "name": "타 티안 시장",
+    "guide": false
+   },
+   {
+    "id": "bk_banglamphu",
+    "name": "방람푸 시장",
+    "guide": false
+   },
+   {
+    "id": "bk_jodd",
+    "name": "쩟페어 야시장",
+    "guide": false
+   },
+   {
+    "id": "bk_sooksiam",
+    "name": "쑥시암(아이콘시암)",
+    "guide": false
+   },
+   {
+    "id": "bk_iconsiam",
+    "name": "아이콘시암",
+    "guide": false
+   },
+   {
+    "id": "bk_emporium",
+    "name": "엠포리움·엠쿼티어",
+    "guide": false
+   },
+   {
+    "id": "bk_centralworld",
+    "name": "센트럴월드",
+    "guide": false
+   },
+   {
+    "id": "bk_asiatique",
+    "name": "아시아티크",
+    "guide": false
+   },
+   {
+    "id": "bk_otk",
+    "name": "오또꼬 시장",
+    "guide": false
+   },
+   {
+    "id": "bk_damnoen",
+    "name": "담넌 사두악 수상시장",
+    "guide": true
+   },
+   {
+    "id": "bk_maeklong",
+    "name": "매끌롱 기찻길 시장",
+    "guide": false
+   }
+  ],
+  "cebu": [
+   {
+    "id": "cb_magellan",
+    "name": "마젤란 십자가",
+    "guide": false
+   },
+   {
+    "id": "cb_sanpedro",
+    "name": "산 페드로 요새",
+    "guide": false
+   },
+   {
+    "id": "cb_taoist",
+    "name": "세부 도교 사원",
+    "guide": true
+   },
+   {
+    "id": "cb_tops",
+    "name": "탑스 전망대",
+    "guide": false
+   },
+   {
+    "id": "cb_ayala",
+    "name": "아얄라 센터 세부",
+    "guide": true
+   },
+   {
+    "id": "cb_sm",
+    "name": "SM 시티 세부",
+    "guide": true
+   },
+   {
+    "id": "cb_kawasan",
+    "name": "카와산 폭포",
+    "guide": false
+   }
+  ],
+  "clark": [
+   {
+    "id": "cl_smclark",
+    "name": "SM 시티 클락",
+    "guide": true
+   },
+   {
+    "id": "cl_rosary",
+    "name": "앙헬레스 홀리 로사리 성당",
+    "guide": true
+   },
+   {
+    "id": "cl_museum",
+    "name": "클락 박물관",
+    "guide": true
+   },
+   {
+    "id": "cl_parade",
+    "name": "클락 퍼레이드 그라운드",
+    "guide": true
+   },
+   {
+    "id": "cl_museoangeles",
+    "name": "앙헬레스 시 박물관",
+    "guide": true
+   },
+   {
+    "id": "cl_aqua",
+    "name": "아쿠아 플래닛",
+    "guide": false
+   },
+   {
+    "id": "cl_dino",
+    "name": "다이노서 아일랜드",
+    "guide": false
+   }
+  ],
+  "singapore": [
+   {
+    "id": "sg_laupasat",
+    "name": "라우파삿",
+    "guide": false
+   },
+   {
+    "id": "sg_gluttons",
+    "name": "글루턴스 베이",
+    "guide": true
+   },
+   {
+    "id": "sg_mbsshops",
+    "name": "마리나베이샌즈 숍스",
+    "guide": true
+   },
+   {
+    "id": "sg_maxwell",
+    "name": "맥스웰 푸드센터",
+    "guide": false
+   },
+   {
+    "id": "sg_tiongbahru",
+    "name": "티옹바루 시장",
+    "guide": false
+   },
+   {
+    "id": "sg_tekka",
+    "name": "테카 센터",
+    "guide": false
+   },
+   {
+    "id": "sg_chinatownfood",
+    "name": "차이나타운 푸드 스트리트",
+    "guide": true
+   },
+   {
+    "id": "sg_bugis",
+    "name": "부기스 스트리트",
+    "guide": false
+   },
+   {
+    "id": "sg_haji",
+    "name": "하지 레인·캄퐁글람",
+    "guide": false
+   },
+   {
+    "id": "sg_newton",
+    "name": "뉴턴 푸드센터",
+    "guide": false
+   },
+   {
+    "id": "sg_vivo",
+    "name": "비보시티",
+    "guide": false
+   }
+  ],
+  "saipan": [
+   {
+    "id": "sn_memorial",
+    "name": "아메리칸 메모리얼 파크",
+    "guide": false
+   },
+   {
+    "id": "sn_sugar",
+    "name": "슈가킹 공원",
+    "guide": false
+   },
+   {
+    "id": "sn_lastcmd",
+    "name": "라스트 커맨드 포스트",
+    "guide": false
+   },
+   {
+    "id": "sn_tapochau",
+    "name": "타포차우산",
+    "guide": false
+   },
+   {
+    "id": "sn_ladder",
+    "name": "래더 비치",
+    "guide": true
+   },
+   {
+    "id": "sn_obyan",
+    "name": "오비안 비치",
+    "guide": true
    }
   ]
  }

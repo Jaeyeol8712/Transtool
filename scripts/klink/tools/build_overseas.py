@@ -169,7 +169,8 @@ def build_geo(cities, land_path):
         for (x0, y0, x1, y1), poly in polys:
             if x1 < b[0] or x0 > b[2] or y1 < b[1] or y0 > b[3]: continue
             if skip and skip((x0, y0, x1, y1)): continue
-            c = shapely.clip_by_rect(poly, *b)
+            try: c = shapely.clip_by_rect(poly, *b)
+            except Exception: c = poly.buffer(0).intersection(box(*b))   # 잘게 쪼개진 섬 경계에서 clip 오류 시
             if c is not None and not c.is_empty: parts.append(c.buffer(0))
         return unary_union(parts) if parts else None
     def rings_of(geom, nd):

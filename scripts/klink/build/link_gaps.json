@@ -1,8 +1,8 @@
 {
  "date": "2026-12-12",
- "places": 739,
- "linked": 527,
- "gaps": 212,
+ "places": 849,
+ "linked": 559,
+ "gaps": 290,
  "note": "글이 연결되지 않은 장소. 이 장소 이름(keys 중 하나)이 본문에 나오는 맛집·제철 글이나 다른 여행 글(3번 이상 또는 제목)을 쓰면 다음 빌드에서 자동 연결",
  "regions": {
   "seoul": [
@@ -265,7 +265,373 @@
     ]
    }
   ],
+  "gunsan": [
+   {
+    "id": "gunsan_customs",
+    "name": "옛 군산세관",
+    "keys": [
+     "옛 군산세관",
+     "군산세관"
+    ]
+   },
+   {
+    "id": "gunsan_wolmyeong",
+    "name": "월명공원",
+    "keys": [
+     "월명공원"
+    ]
+   }
+  ],
+  "mokpo": [
+   {
+    "id": "mokpo_samhakdo",
+    "name": "삼학도",
+    "keys": [
+     "삼학도"
+    ]
+   }
+  ],
+  "danyang": [
+   {
+    "id": "danyang_gudambong",
+    "name": "구담봉",
+    "keys": [
+     "구담봉"
+    ]
+   },
+   {
+    "id": "danyang_paragliding",
+    "name": "양방산 패러글라이딩",
+    "keys": [
+     "양방산 패러글라이딩",
+     "양방산",
+     "패러글라이딩"
+    ]
+   },
+   {
+    "id": "danyang_seokmun",
+    "name": "석문",
+    "keys": []
+   }
+  ],
+  "pohang": [
+   {
+    "id": "pohang_songdo",
+    "name": "송도해수욕장",
+    "keys": [
+     "송도해수욕장"
+    ]
+   }
+  ],
+  "sokcho": [
+   {
+    "id": "sokcho_oeongchi",
+    "name": "외옹치 바다향기로",
+    "keys": [
+     "외옹치 바다향기로",
+     "외옹치",
+     "바다향기로"
+    ]
+   },
+   {
+    "id": "sokcho_sinheungsa",
+    "name": "신흥사",
+    "keys": [
+     "신흥사"
+    ]
+   }
+  ],
+  "chuncheon": [
+   {
+    "id": "chuncheon_legoland",
+    "name": "레고랜드 코리아",
+    "keys": [
+     "레고랜드 코리아",
+     "레고랜드",
+     "코리아"
+    ]
+   },
+   {
+    "id": "chuncheon_cheongpyeongsa",
+    "name": "청평사",
+    "keys": [
+     "청평사"
+    ]
+   }
+  ],
+  "damyang": [
+   {
+    "id": "damyang_myeongokheon",
+    "name": "명옥헌원림",
+    "keys": [
+     "명옥헌원림"
+    ]
+   }
+  ],
+  "gapyeong": [
+   {
+    "id": "gapyeong_homyeong",
+    "name": "호명호수",
+    "keys": [
+     "호명호수"
+    ]
+   },
+   {
+    "id": "gapyeong_yongchu",
+    "name": "용추계곡",
+    "keys": [
+     "용추계곡"
+    ]
+   },
+   {
+    "id": "gapyeong_cheongpyeong",
+    "name": "청평호",
+    "keys": [
+     "청평호"
+    ]
+   }
+  ],
+  "wonju": [
+   {
+    "id": "wonju_parkkyongni",
+    "name": "박경리문학공원",
+    "keys": [
+     "박경리문학공원"
+    ]
+   }
+  ],
+  "paju": [
+   {
+    "id": "paju_byeokchoji",
+    "name": "벽초지수목원",
+    "keys": [
+     "벽초지수목원"
+    ]
+   },
+   {
+    "id": "paju_provence",
+    "name": "프로방스마을",
+    "keys": [
+     "프로방스마을"
+    ]
+   },
+   {
+    "id": "paju_odusan",
+    "name": "오두산 통일전망대",
+    "keys": [
+     "오두산 통일전망대",
+     "오두산",
+     "통일전망대"
+    ]
+   }
+  ],
+  "jecheon": [
+   {
+    "id": "jecheon_bakdaljae",
+    "name": "박달재",
+    "keys": [
+     "박달재"
+    ]
+   },
+   {
+    "id": "jecheon_jeongbangsa",
+    "name": "정방사",
+    "keys": [
+     "정방사"
+    ]
+   }
+  ],
+  "gyeongju": [
+   {
+    "id": "gyeongju_yangdong",
+    "name": "양동마을",
+    "keys": [
+     "양동마을"
+    ]
+   }
+  ],
+  "daegu": [
+   {
+    "id": "daegu_donghwasa",
+    "name": "동화사",
+    "keys": [
+     "동화사"
+    ]
+   },
+   {
+    "id": "daegu_arboretum",
+    "name": "대구수목원",
+    "keys": [
+     "대구수목원"
+    ]
+   }
+  ],
+  "tongyeong": [
+   {
+    "id": "tongyeong_parkkyongni",
+    "name": "박경리기념관",
+    "keys": [
+     "박경리기념관"
+    ]
+   }
+  ],
+  "ulsan": [
+   {
+    "id": "ulsan_seuldo",
+    "name": "슬도",
+    "keys": []
+   }
+  ],
+  "incheon": [
+   {
+    "id": "incheon_wolmi",
+    "name": "월미공원",
+    "keys": [
+     "월미공원"
+    ]
+   },
+   {
+    "id": "incheon_grandpark",
+    "name": "인천대공원",
+    "keys": [
+     "인천대공원"
+    ]
+   }
+  ],
+  "andong": [
+   {
+    "id": "andong_imcheonggak",
+    "name": "임청각",
+    "keys": [
+     "임청각"
+    ]
+   }
+  ],
+  "namhae": [
+   {
+    "id": "namhae_mijo",
+    "name": "미조항",
+    "keys": [
+     "미조항"
+    ]
+   }
+  ],
+  "daejeon": [
+   {
+    "id": "daejeon_daedong",
+    "name": "대동하늘공원",
+    "keys": [
+     "대동하늘공원"
+    ]
+   },
+   {
+    "id": "daejeon_oworld",
+    "name": "대전 오월드",
+    "keys": [
+     "대전 오월드",
+     "오월드"
+    ]
+   }
+  ],
+  "cheongju": [
+   {
+    "id": "cheongju_jeongbuk",
+    "name": "정북동 토성",
+    "keys": [
+     "정북동 토성",
+     "정북동"
+    ]
+   }
+  ],
+  "busan": [
+   {
+    "id": "busan_gupo",
+    "name": "구포시장",
+    "keys": [
+     "구포시장"
+    ]
+   },
+   {
+    "id": "busan_seomyeonug",
+    "name": "서면 지하상가",
+    "keys": [
+     "서면 지하상가",
+     "지하상가"
+    ]
+   },
+   {
+    "id": "busan_gwangbok",
+    "name": "광복로 패션거리",
+    "keys": [
+     "광복로 패션거리",
+     "광복로",
+     "패션거리"
+    ]
+   },
+   {
+    "id": "busan_outlet",
+    "name": "롯데프리미엄아울렛 동부산점",
+    "keys": [
+     "롯데프리미엄아울렛 동부산점",
+     "롯데프리미엄아울렛",
+     "동부산점"
+    ]
+   }
+  ],
+  "jeju": [
+   {
+    "id": "jeju_noodle",
+    "name": "국수문화거리",
+    "keys": [
+     "국수문화거리"
+    ]
+   },
+   {
+    "id": "jeju_minsok",
+    "name": "제주민속오일시장",
+    "keys": [
+     "제주민속오일시장"
+    ]
+   },
+   {
+    "id": "jeju_hallim",
+    "name": "한림민속오일시장",
+    "keys": [
+     "한림민속오일시장"
+    ]
+   },
+   {
+    "id": "jeju_nuwe",
+    "name": "누웨마루거리",
+    "keys": [
+     "누웨마루거리"
+    ]
+   }
+  ],
   "tokyo": [
+   {
+    "id": "tk_ameyoko",
+    "name": "아메요코 시장",
+    "keys": [
+     "아메요코 시장",
+     "아메요코"
+    ]
+   },
+   {
+    "id": "tk_akiba",
+    "name": "아키하바라",
+    "keys": [
+     "아키하바라"
+    ]
+   },
+   {
+    "id": "tk_kappabashi",
+    "name": "갓파바시 도구 거리",
+    "keys": [
+     "갓파바시 도구 거리",
+     "갓파바시"
+    ]
+   },
    {
     "id": "tk_shibuya",
     "name": "시부야 스크램블 교차로",
@@ -291,6 +657,22 @@
     ]
    },
    {
+    "id": "tk_ebisu",
+    "name": "에비스 요코초",
+    "keys": [
+     "에비스 요코초",
+     "에비스",
+     "요코초"
+    ]
+   },
+   {
+    "id": "tk_omotesando",
+    "name": "오모테산도",
+    "keys": [
+     "오모테산도"
+    ]
+   },
+   {
     "id": "tk_tocho",
     "name": "도쿄도청 전망실",
     "keys": [
@@ -308,6 +690,16 @@
     ]
    },
    {
+    "id": "tk_harmonica",
+    "name": "기치조지 하모니카 요코초",
+    "keys": [
+     "기치조지 하모니카 요코초",
+     "기치조지",
+     "하모니카",
+     "요코초"
+    ]
+   },
+   {
     "id": "tk_odaiba",
     "name": "오다이바 해변공원",
     "keys": [
@@ -317,8 +709,38 @@
     ]
    },
    {
+    "id": "tk_toyosu",
+    "name": "도요스 시장",
+    "keys": [
+     "도요스 시장",
+     "도요스"
+    ]
+   },
+   {
     "id": "tk_hakone",
     "name": "하코네",
+    "keys": []
+   },
+   {
+    "id": "tk_tsukiji",
+    "name": "츠키지 장외시장",
+    "keys": [
+     "츠키지 장외시장",
+     "츠키지",
+     "장외시장"
+    ]
+   },
+   {
+    "id": "tk_monja",
+    "name": "쓰키시마 몬자 거리",
+    "keys": [
+     "쓰키시마 몬자 거리",
+     "쓰키시마"
+    ]
+   },
+   {
+    "id": "tk_ginza",
+    "name": "긴자",
     "keys": []
    }
   ],
@@ -328,6 +750,75 @@
     "name": "신사이바시",
     "keys": [
      "신사이바시"
+    ]
+   },
+   {
+    "id": "os_uranamba",
+    "name": "우라난바",
+    "keys": [
+     "우라난바"
+    ]
+   },
+   {
+    "id": "os_kizu",
+    "name": "기즈 시장",
+    "keys": [
+     "기즈 시장"
+    ]
+   },
+   {
+    "id": "os_tsuruhashi",
+    "name": "쓰루하시 시장",
+    "keys": [
+     "쓰루하시 시장",
+     "쓰루하시"
+    ]
+   },
+   {
+    "id": "os_parks",
+    "name": "난바 파크스",
+    "keys": [
+     "난바 파크스",
+     "파크스"
+    ]
+   },
+   {
+    "id": "os_amemura",
+    "name": "아메리카무라",
+    "keys": [
+     "아메리카무라"
+    ]
+   },
+   {
+    "id": "os_denden",
+    "name": "덴덴타운",
+    "keys": [
+     "덴덴타운"
+    ]
+   },
+   {
+    "id": "os_tenma",
+    "name": "덴마 이자카야 거리",
+    "keys": [
+     "덴마 이자카야 거리",
+     "이자카야"
+    ]
+   },
+   {
+    "id": "os_ohatsu",
+    "name": "오하쓰텐진 우라산도",
+    "keys": [
+     "오하쓰텐진 우라산도",
+     "오하쓰텐진",
+     "우라산도"
+    ]
+   },
+   {
+    "id": "os_tenjinbashi",
+    "name": "덴진바시스지 상점가",
+    "keys": [
+     "덴진바시스지 상점가",
+     "덴진바시스지"
     ]
    },
    {
@@ -362,9 +853,131 @@
     "id": "ky_gion",
     "name": "기온",
     "keys": []
+   },
+   {
+    "id": "ky_sannenzaka",
+    "name": "산넨자카·니넨자카",
+    "keys": [
+     "산넨자카·니넨자카",
+     "산넨자카",
+     "니넨자카"
+    ]
+   },
+   {
+    "id": "ky_demachi",
+    "name": "데마치 마스가타 상점가",
+    "keys": [
+     "데마치 마스가타 상점가",
+     "데마치",
+     "마스가타"
+    ]
+   },
+   {
+    "id": "ky_ichijoji",
+    "name": "이치조지 라멘 거리",
+    "keys": [
+     "이치조지 라멘 거리",
+     "이치조지"
+    ]
+   },
+   {
+    "id": "ky_handicraft",
+    "name": "교토 핸디크래프트 센터",
+    "keys": [
+     "교토 핸디크래프트 센터",
+     "핸디크래프트"
+    ]
+   },
+   {
+    "id": "ky_nishiki",
+    "name": "니시키 시장",
+    "keys": [
+     "니시키 시장",
+     "니시키"
+    ]
+   },
+   {
+    "id": "ky_pontocho",
+    "name": "폰토초",
+    "keys": [
+     "폰토초"
+    ]
+   },
+   {
+    "id": "ky_kiyamachi",
+    "name": "기야마치 거리",
+    "keys": [
+     "기야마치 거리",
+     "기야마치"
+    ]
+   },
+   {
+    "id": "ky_ramenkoji",
+    "name": "교토 라멘 고지",
+    "keys": [
+     "교토 라멘 고지"
+    ]
+   },
+   {
+    "id": "ky_kawaramachi",
+    "name": "시조 가와라마치",
+    "keys": [
+     "시조 가와라마치",
+     "가와라마치"
+    ]
+   },
+   {
+    "id": "ky_teramachi",
+    "name": "데라마치·신쿄고쿠 상점가",
+    "keys": [
+     "데라마치·신쿄고쿠 상점가",
+     "데라마치",
+     "신쿄고쿠"
+    ]
    }
   ],
   "fukuoka": [
+   {
+    "id": "fk_kawabata",
+    "name": "가와바타 상점가",
+    "keys": [
+     "가와바타 상점가",
+     "가와바타"
+    ]
+   },
+   {
+    "id": "fk_yanagibashi",
+    "name": "야나기바시 연합시장",
+    "keys": [
+     "야나기바시 연합시장",
+     "야나기바시",
+     "연합시장"
+    ]
+   },
+   {
+    "id": "fk_nagahama",
+    "name": "나가하마 라멘 거리",
+    "keys": [
+     "나가하마 라멘 거리",
+     "나가하마"
+    ]
+   },
+   {
+    "id": "fk_nishijin",
+    "name": "니시진 상점가",
+    "keys": [
+     "니시진 상점가",
+     "니시진"
+    ]
+   },
+   {
+    "id": "fk_daimyo",
+    "name": "다이묘 거리",
+    "keys": [
+     "다이묘 거리",
+     "다이묘"
+    ]
+   },
    {
     "id": "fk_yufuin",
     "name": "유후인 긴린코",
@@ -597,6 +1210,67 @@
     ]
    },
    {
+    "id": "tp_raohe",
+    "name": "라오허제 야시장",
+    "keys": [
+     "라오허제 야시장",
+     "라오허제"
+    ]
+   },
+   {
+    "id": "tp_yongkang",
+    "name": "융캉제",
+    "keys": [
+     "융캉제"
+    ]
+   },
+   {
+    "id": "tp_linjiang",
+    "name": "린장제(통화) 야시장",
+    "keys": [
+     "린장제(통화) 야시장",
+     "린장제"
+    ]
+   },
+   {
+    "id": "tp_gongguan",
+    "name": "공관 야시장",
+    "keys": [
+     "공관 야시장"
+    ]
+   },
+   {
+    "id": "tp_dongmen",
+    "name": "동먼 시장",
+    "keys": [
+     "동먼 시장"
+    ]
+   },
+   {
+    "id": "tp_xinyi",
+    "name": "신이 쇼핑구",
+    "keys": [
+     "신이 쇼핑구",
+     "쇼핑구"
+    ]
+   },
+   {
+    "id": "tp_eastdistrict",
+    "name": "둥취(중샤오둔화)",
+    "keys": [
+     "둥취(중샤오둔화)",
+     "중샤오둔화"
+    ]
+   },
+   {
+    "id": "tp_songshan",
+    "name": "송산 문창원구",
+    "keys": [
+     "송산 문창원구",
+     "문창원구"
+    ]
+   },
+   {
     "id": "tp_palace",
     "name": "국립고궁박물원",
     "keys": [
@@ -608,6 +1282,29 @@
     "name": "시먼딩",
     "keys": [
      "시먼딩"
+    ]
+   },
+   {
+    "id": "tp_ningxia",
+    "name": "닝샤 야시장",
+    "keys": [
+     "닝샤 야시장"
+    ]
+   },
+   {
+    "id": "tp_dihua",
+    "name": "디화제",
+    "keys": [
+     "디화제"
+    ]
+   },
+   {
+    "id": "tp_huashan",
+    "name": "화산1914 문창원구",
+    "keys": [
+     "화산1914 문창원구",
+     "화산1914",
+     "문창원구"
     ]
    },
    {
@@ -708,11 +1405,58 @@
     ]
    },
    {
+    "id": "hk_harbourcity",
+    "name": "하버시티",
+    "keys": [
+     "하버시티"
+    ]
+   },
+   {
+    "id": "hk_soho",
+    "name": "소호·할리우드 로드",
+    "keys": [
+     "소호·할리우드 로드",
+     "할리우드"
+    ]
+   },
+   {
+    "id": "hk_causeway",
+    "name": "코즈웨이베이",
+    "keys": [
+     "코즈웨이베이"
+    ]
+   },
+   {
+    "id": "hk_leiyuemun",
+    "name": "레이유문 해산물 거리",
+    "keys": [
+     "레이유문 해산물 거리",
+     "레이유문"
+    ]
+   },
+   {
     "id": "hk_ngongping",
     "name": "옹핑 케이블카·빅부다",
     "keys": [
      "옹핑 케이블카·빅부다",
      "빅부다"
+    ]
+   },
+   {
+    "id": "hk_taio",
+    "name": "타이오 어촌",
+    "keys": [
+     "타이오 어촌",
+     "타이오"
+    ]
+   },
+   {
+    "id": "hk_citygate",
+    "name": "시티게이트 아울렛",
+    "keys": [
+     "시티게이트 아울렛",
+     "시티게이트",
+     "아울렛"
     ]
    }
   ],
@@ -782,6 +1526,29 @@
   ],
   "bangkok": [
    {
+    "id": "bk_yaowarat",
+    "name": "야왈랏(차이나타운)",
+    "keys": [
+     "야왈랏(차이나타운)",
+     "야왈랏"
+    ]
+   },
+   {
+    "id": "bk_thatien",
+    "name": "타 티안 시장",
+    "keys": [
+     "타 티안 시장"
+    ]
+   },
+   {
+    "id": "bk_banglamphu",
+    "name": "방람푸 시장",
+    "keys": [
+     "방람푸 시장",
+     "방람푸"
+    ]
+   },
+   {
     "id": "bk_siam",
     "name": "시암 쇼핑몰",
     "keys": [
@@ -790,11 +1557,76 @@
     ]
    },
    {
+    "id": "bk_jodd",
+    "name": "쩟페어 야시장",
+    "keys": [
+     "쩟페어 야시장",
+     "쩟페어"
+    ]
+   },
+   {
+    "id": "bk_sooksiam",
+    "name": "쑥시암(아이콘시암)",
+    "keys": [
+     "쑥시암(아이콘시암)",
+     "쑥시암",
+     "아이콘시암"
+    ]
+   },
+   {
+    "id": "bk_iconsiam",
+    "name": "아이콘시암",
+    "keys": [
+     "아이콘시암"
+    ]
+   },
+   {
+    "id": "bk_emporium",
+    "name": "엠포리움·엠쿼티어",
+    "keys": [
+     "엠포리움·엠쿼티어",
+     "엠포리움",
+     "엠쿼티어"
+    ]
+   },
+   {
+    "id": "bk_centralworld",
+    "name": "센트럴월드",
+    "keys": [
+     "센트럴월드"
+    ]
+   },
+   {
+    "id": "bk_asiatique",
+    "name": "아시아티크",
+    "keys": [
+     "아시아티크"
+    ]
+   },
+   {
     "id": "bk_ayutthaya",
     "name": "아유타야 유적",
     "keys": [
      "아유타야 유적",
      "아유타야"
+    ]
+   },
+   {
+    "id": "bk_damnoen",
+    "name": "담넌 사두악 수상시장",
+    "keys": [
+     "담넌 사두악 수상시장",
+     "사두악",
+     "수상시장"
+    ]
+   },
+   {
+    "id": "bk_maeklong",
+    "name": "매끌롱 기찻길 시장",
+    "keys": [
+     "매끌롱 기찻길 시장",
+     "매끌롱",
+     "기찻길"
     ]
    }
   ],
@@ -932,6 +1764,21 @@
   ],
   "singapore": [
    {
+    "id": "sg_laupasat",
+    "name": "라우파삿",
+    "keys": [
+     "라우파삿"
+    ]
+   },
+   {
+    "id": "sg_gluttons",
+    "name": "글루턴스 베이",
+    "keys": [
+     "글루턴스 베이",
+     "글루턴스"
+    ]
+   },
+   {
     "id": "sg_chinatown",
     "name": "차이나타운",
     "keys": []
@@ -944,6 +1791,38 @@
     ]
    },
    {
+    "id": "sg_maxwell",
+    "name": "맥스웰 푸드센터",
+    "keys": [
+     "맥스웰 푸드센터",
+     "맥스웰",
+     "푸드센터"
+    ]
+   },
+   {
+    "id": "sg_tiongbahru",
+    "name": "티옹바루 시장",
+    "keys": [
+     "티옹바루 시장",
+     "티옹바루"
+    ]
+   },
+   {
+    "id": "sg_tekka",
+    "name": "테카 센터",
+    "keys": [
+     "테카 센터"
+    ]
+   },
+   {
+    "id": "sg_haji",
+    "name": "하지 레인·캄퐁글람",
+    "keys": [
+     "하지 레인·캄퐁글람",
+     "캄퐁글람"
+    ]
+   },
+   {
     "id": "sg_orchard",
     "name": "오차드 로드",
     "keys": [
@@ -951,10 +1830,25 @@
     ]
    },
    {
+    "id": "sg_newton",
+    "name": "뉴턴 푸드센터",
+    "keys": [
+     "뉴턴 푸드센터",
+     "푸드센터"
+    ]
+   },
+   {
     "id": "sg_sentosa",
     "name": "센토사",
     "keys": [
      "센토사"
+    ]
+   },
+   {
+    "id": "sg_vivo",
+    "name": "비보시티",
+    "keys": [
+     "비보시티"
     ]
    }
   ],
@@ -1477,284 +2371,6 @@
     "keys": [
      "조후 성하마을",
      "성하마을"
-    ]
-   }
-  ],
-  "gunsan": [
-   {
-    "id": "gunsan_customs",
-    "name": "옛 군산세관",
-    "keys": [
-     "옛 군산세관",
-     "군산세관"
-    ]
-   },
-   {
-    "id": "gunsan_wolmyeong",
-    "name": "월명공원",
-    "keys": [
-     "월명공원"
-    ]
-   }
-  ],
-  "mokpo": [
-   {
-    "id": "mokpo_samhakdo",
-    "name": "삼학도",
-    "keys": [
-     "삼학도"
-    ]
-   }
-  ],
-  "danyang": [
-   {
-    "id": "danyang_gudambong",
-    "name": "구담봉",
-    "keys": [
-     "구담봉"
-    ]
-   },
-   {
-    "id": "danyang_paragliding",
-    "name": "양방산 패러글라이딩",
-    "keys": [
-     "양방산 패러글라이딩",
-     "양방산",
-     "패러글라이딩"
-    ]
-   },
-   {
-    "id": "danyang_seokmun",
-    "name": "석문",
-    "keys": []
-   }
-  ],
-  "pohang": [
-   {
-    "id": "pohang_songdo",
-    "name": "송도해수욕장",
-    "keys": [
-     "송도해수욕장"
-    ]
-   }
-  ],
-  "sokcho": [
-   {
-    "id": "sokcho_oeongchi",
-    "name": "외옹치 바다향기로",
-    "keys": [
-     "외옹치 바다향기로",
-     "외옹치",
-     "바다향기로"
-    ]
-   },
-   {
-    "id": "sokcho_sinheungsa",
-    "name": "신흥사",
-    "keys": [
-     "신흥사"
-    ]
-   }
-  ],
-  "chuncheon": [
-   {
-    "id": "chuncheon_legoland",
-    "name": "레고랜드 코리아",
-    "keys": [
-     "레고랜드 코리아",
-     "레고랜드",
-     "코리아"
-    ]
-   },
-   {
-    "id": "chuncheon_cheongpyeongsa",
-    "name": "청평사",
-    "keys": [
-     "청평사"
-    ]
-   }
-  ],
-  "damyang": [
-   {
-    "id": "damyang_myeongokheon",
-    "name": "명옥헌원림",
-    "keys": [
-     "명옥헌원림"
-    ]
-   }
-  ],
-  "gapyeong": [
-   {
-    "id": "gapyeong_homyeong",
-    "name": "호명호수",
-    "keys": [
-     "호명호수"
-    ]
-   },
-   {
-    "id": "gapyeong_yongchu",
-    "name": "용추계곡",
-    "keys": [
-     "용추계곡"
-    ]
-   },
-   {
-    "id": "gapyeong_cheongpyeong",
-    "name": "청평호",
-    "keys": [
-     "청평호"
-    ]
-   }
-  ],
-  "wonju": [
-   {
-    "id": "wonju_parkkyongni",
-    "name": "박경리문학공원",
-    "keys": [
-     "박경리문학공원"
-    ]
-   }
-  ],
-  "paju": [
-   {
-    "id": "paju_byeokchoji",
-    "name": "벽초지수목원",
-    "keys": [
-     "벽초지수목원"
-    ]
-   },
-   {
-    "id": "paju_provence",
-    "name": "프로방스마을",
-    "keys": [
-     "프로방스마을"
-    ]
-   },
-   {
-    "id": "paju_odusan",
-    "name": "오두산 통일전망대",
-    "keys": [
-     "오두산 통일전망대",
-     "오두산",
-     "통일전망대"
-    ]
-   }
-  ],
-  "jecheon": [
-   {
-    "id": "jecheon_bakdaljae",
-    "name": "박달재",
-    "keys": [
-     "박달재"
-    ]
-   },
-   {
-    "id": "jecheon_jeongbangsa",
-    "name": "정방사",
-    "keys": [
-     "정방사"
-    ]
-   }
-  ],
-  "gyeongju": [
-   {
-    "id": "gyeongju_yangdong",
-    "name": "양동마을",
-    "keys": [
-     "양동마을"
-    ]
-   }
-  ],
-  "daegu": [
-   {
-    "id": "daegu_donghwasa",
-    "name": "동화사",
-    "keys": [
-     "동화사"
-    ]
-   },
-   {
-    "id": "daegu_arboretum",
-    "name": "대구수목원",
-    "keys": [
-     "대구수목원"
-    ]
-   }
-  ],
-  "tongyeong": [
-   {
-    "id": "tongyeong_parkkyongni",
-    "name": "박경리기념관",
-    "keys": [
-     "박경리기념관"
-    ]
-   }
-  ],
-  "ulsan": [
-   {
-    "id": "ulsan_seuldo",
-    "name": "슬도",
-    "keys": []
-   }
-  ],
-  "incheon": [
-   {
-    "id": "incheon_wolmi",
-    "name": "월미공원",
-    "keys": [
-     "월미공원"
-    ]
-   },
-   {
-    "id": "incheon_grandpark",
-    "name": "인천대공원",
-    "keys": [
-     "인천대공원"
-    ]
-   }
-  ],
-  "andong": [
-   {
-    "id": "andong_imcheonggak",
-    "name": "임청각",
-    "keys": [
-     "임청각"
-    ]
-   }
-  ],
-  "namhae": [
-   {
-    "id": "namhae_mijo",
-    "name": "미조항",
-    "keys": [
-     "미조항"
-    ]
-   }
-  ],
-  "daejeon": [
-   {
-    "id": "daejeon_daedong",
-    "name": "대동하늘공원",
-    "keys": [
-     "대동하늘공원"
-    ]
-   },
-   {
-    "id": "daejeon_oworld",
-    "name": "대전 오월드",
-    "keys": [
-     "대전 오월드",
-     "오월드"
-    ]
-   }
-  ],
-  "cheongju": [
-   {
-    "id": "cheongju_jeongbuk",
-    "name": "정북동 토성",
-    "keys": [
-     "정북동 토성",
-     "정북동"
     ]
    }
   ]
