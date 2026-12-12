@@ -208,6 +208,18 @@ footer a:hover{color:var(--ink)}
 .case{border:1px solid var(--line);border-radius:12px;padding:1.25rem 1.35rem}
 .case h3{font-size:1rem;margin:.3rem 0 .6rem}
 .case p{font-size:.875rem;color:var(--grey);margin:0 0 .45rem;line-height:1.7}
+.tools-h{font-size:1.05rem;margin:1.6rem 0 .3rem}
+.tools-p{font-size:.875rem;color:var(--grey);margin:0 0 .9rem}
+.tools{display:grid;grid-template-columns:1fr;gap:.85rem;margin-bottom:1.8rem}
+@media(min-width:760px){.tools{grid-template-columns:repeat(3,1fr)}}
+.tool{border:1px solid var(--line);border-radius:12px;padding:1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem}
+.tool .no{font-family:var(--mono);font-size:.625rem;letter-spacing:.15em;font-weight:600;color:var(--blue);margin:0}
+.tool h3{font-size:.98rem;margin:0}
+.tool .roles li{font-size:.8125rem;margin-bottom:.3rem;color:var(--grey)}
+.tool p{font-size:.8125rem;color:var(--grey);margin:0;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:auto;padding-top:.3rem}
+.chips span{font-size:.6875rem;border:1px solid var(--line);background:var(--grey-l);border-radius:99px;padding:.12rem .55rem;color:var(--ink)}
+.cases-h{font-size:1.05rem;margin:0 0 .9rem}
 </style>
 </head>
 <body id="top">
@@ -218,7 +230,7 @@ footer a:hover{color:var(--ink)}
     <ul>
       <li><a href="#what">하는 일</a></li>
       <li><a href="#career">경력</a></li>
-      <li><a href="#side">직접 운영한 사이트</a></li>
+      <li><a href="#side">개인 프로젝트</a></li>
     </ul>
     <a class="cta" href="#contact">연락하기 ↗</a>
   </div>
@@ -235,7 +247,7 @@ footer a:hover{color:var(--ink)}
       <div class="btns">
         <a class="btn btn--solid" href="#what">하는 일 한눈에 보기 ↓</a>
         <a class="btn" href="/portfolio_assets/lee_jaeyeol_resume.pdf">이력서 ↓</a>
-        <a class="btn" href="/">직접 운영하는 사이트 ↗</a>
+        <a class="btn" href="/">aroundtool.com ↗</a>
       </div>
     </div>
     <img class="photo" src="/profile.jpg" alt="이재열 프로필 사진">
@@ -245,7 +257,7 @@ footer a:hover{color:var(--ink)}
       <div class="stat"><b>10년</b><span>검색 · 바이럴 · 전환 실무</span></div>
       <div class="stat"><b>−61%</b><span>검색광고 문의 1건당 비용 18만 → 7만원</span></div>
       <div class="stat"><b>8,000만원</b><span>아파트·교회 커뮤니티 제휴 연 매출</span></div>
-      <div class="stat"><b>770개</b><span>혼자 만들어 운영 중인 사이트 페이지</span></div>
+      <div class="stat"><b>770개</b><span>개인 운영 사이트 페이지 (기획·개발·SEO 단독)</span></div>
     </div>
   </div>
 </header>
@@ -355,58 +367,123 @@ footer a:hover{color:var(--ink)}
 <section id="side">
   <div class="wrap">
     <div class="sec-h">
-      <p class="sec-n">03 · 직접 운영한 사이트</p>
-      <h2>aroundtool.com: 회사 밖에서 직접 실험한 기록</h2>
-      <p>생활 계산기와 여행·생활 정보를 모은 사이트를 혼자 만들어 운영하고 있습니다.
-      검색과 AI 노출이 실제로 어떻게 움직이는지 직접 부딪혀 보려고 시작했습니다.
-      방문자 숫자는 아직 작지만, 문제를 찾고 고친 과정은 그대로 회사 일에 옮겨 쓸 수 있습니다.</p>
+      <p class="sec-n">03 · 개인 프로젝트</p>
+      <h2>aroundtool.com · 기획 · 개발 · SEO 단독 운영</h2>
+      <p>생활 계산기·여행·생활 정보 사이트. 기술 SEO, 색인 자동화, 구조화 데이터, GEO, 데이터 보고를 직접 구현해 운영 중입니다.</p>
     </div>
     <div class="kpis flat">
-      <div class="kpi"><p class="l">규모</p><p class="n">770개</p><p class="s">페이지 · 계산기 170여 종 포함</p></div>
-      <div class="kpi"><p class="l">자동화</p><p class="n">14개</p><p class="s">검색 등록·보고서 자동 실행</p></div>
-      <div class="kpi"><p class="l">정리한 글</p><p class="n">60개</p><p class="s">3개월간 검색 노출 0인 글</p></div>
-      <div class="kpi"><p class="l">혼자 한 일</p><p class="n">100%</p><p class="s">기획 · 제작 · 운영 · 분석</p></div>
+      <div class="kpi"><p class="l">페이지</p><p class="n">770개</p><p class="s">계산기 170여 종 포함</p></div>
+      <div class="kpi"><p class="l">자동화 워크플로</p><p class="n">14개</p><p class="s">GitHub Actions</p></div>
+      <div class="kpi"><p class="l">구조화 데이터</p><p class="n">10여 종</p><p class="s">FAQPage · HowTo 등</p></div>
+      <div class="kpi"><p class="l">noindex 정리</p><p class="n">60개</p><p class="s">3개월 노출 0 기준</p></div>
     </div>
 
-    <div class="cases">
-      <div class="case">
-        <p class="no">CASE 1 · 검색 등록</p>
-        <h3>새 글을 올려도 검색에 늦게 잡혔습니다</h3>
-        <p><b>원인</b> 검색엔진마다 새 글을 알리는 방법이 달랐습니다. 구글이 제공하는 빠른 등록 기능은 채용공고·생방송 전용이라 일반 글에 쓰면 정책 위반이었습니다.</p>
-        <p><b>해결</b> 네이버·빙은 새 글을 자동으로 알리게 하고, 구글은 정식 방법(사이트 페이지 목록과 글 사이 링크)만 쓰도록 정리했습니다.</p>
+    <h3 class="tools-h">사용 도구와 구현 내용</h3>
+    <div class="tools">
+      <div class="tool">
+        <p class="no">01</p>
+        <h3>사이트 구축 · 배포</h3>
+        <ul class="roles">
+          <li>Python 빌드 스크립트로 템플릿 기반 정적 페이지 770개 생성</li>
+          <li>GitHub 저장소 관리, GitHub Pages 배포</li>
+          <li>Cloudflare DNS · 도메인 리다이렉트 설정</li>
+          <li>생성형 AI(Claude)로 코드 작성 후 직접 검수</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>GitHub</span><span>GitHub Pages</span><span>Cloudflare</span><span>Claude</span></div>
       </div>
-      <div class="case">
-        <p class="no">CASE 2 · 날짜 오류</p>
-        <h3>메뉴만 고쳐도 모든 글이 '수정됨'으로 바뀌었습니다</h3>
-        <p><b>원인</b> 사이트 맨 위 메뉴를 바꾸면 전체 글의 수정일이 함께 바뀌었습니다. 날짜가 부정확하면 구글은 그 정보를 믿지 않습니다.</p>
-        <p><b>해결</b> 메뉴·하단을 뺀 본문이 실제로 바뀐 날만 수정일로 기록하게 바꿨습니다.</p>
+      <div class="tool">
+        <p class="no">02</p>
+        <h3>색인 자동화</h3>
+        <ul class="roles">
+          <li>배포 시 sitemap lastmod 자동 갱신(본문 변경 기준)</li>
+          <li>네이버 · 빙 IndexNow 자동 전송, 네이버 RSS 제출</li>
+          <li>구글 · 빙 사이트맵 API 제출, 매주 재제출</li>
+        </ul>
+        <div class="chips"><span>GitHub Actions</span><span>IndexNow</span><span>Search Console API</span><span>Bing Webmaster API</span></div>
       </div>
-      <div class="case">
-        <p class="no">CASE 3 · 제목</p>
-        <h3>내가 쓰는 말과 고객이 검색하는 말이 달랐습니다</h3>
-        <p><b>확인</b> 예를 들어 '푸껫'은 한 달 검색이 200번, '푸켓'은 8,480번이었습니다.</p>
-        <p><b>해결</b> 네이버 검색량을 자동으로 조회해 제목을 고객이 실제 쓰는 말로 바꿨습니다. 구글에서 8~20위에 걸린 글은 매주 골라 제목·설명을 다듬습니다.</p>
+      <div class="tool">
+        <p class="no">03</p>
+        <h3>구조화 데이터 · GEO</h3>
+        <ul class="roles">
+          <li>JSON-LD: FAQPage, HowTo, WebApplication, Restaurant, BreadcrumbList, ImageObject</li>
+          <li>이미지 사이트맵, canonical, OG 메타 일괄 관리</li>
+          <li>llms.txt 작성, robots.txt에 AI 크롤러(GPTBot · ClaudeBot · PerplexityBot 등) 허용</li>
+        </ul>
+        <div class="chips"><span>JSON-LD</span><span>Schema.org</span><span>llms.txt</span><span>robots.txt</span></div>
       </div>
-      <div class="case">
-        <p class="no">CASE 4 · 실수 방지</p>
-        <h3>자동 작업이 글 제목을 망가뜨렸습니다</h3>
-        <p><b>원인</b> 여러 글을 한 번에 만드는 과정에서 제목 앞에 '제철 제철'처럼 같은 말이 두 번 붙었습니다.</p>
-        <p><b>해결</b> 바로 고친 뒤, 제목이 바뀌거나 겹치면 미리 경고하는 점검을 만들었습니다. 검색으로 사람이 들어오는 글은 제목·주소를 함부로 바꾸지 않는다는 원칙도 세웠습니다.</p>
+      <div class="tool">
+        <p class="no">04</p>
+        <h3>데이터 분석 · 보고 자동화</h3>
+        <ul class="roles">
+          <li>서치콘솔 주간 보고서: 8~20위 기회 검색어 추출</li>
+          <li>GA4 매체별 유입 보고(네이버 · 구글 · 빙 · AI · 직접)</li>
+          <li>네이버 검색광고 API로 키워드 월간 검색수 조회</li>
+          <li>Workload Identity로 비밀키 없이 구글 API 연동</li>
+        </ul>
+        <div class="chips"><span>GA4 Data API</span><span>Search Console API</span><span>네이버 검색광고 API</span><span>Google Cloud</span></div>
       </div>
-      <div class="case">
-        <p class="no">CASE 5 · 글 정리</p>
-        <h3>글 수만 늘리니 사이트 평가가 흐려졌습니다</h3>
-        <p><b>원인</b> 짧은 글, 가게가 1~2곳뿐인 목록, 같은 틀의 글이 쌓였습니다.</p>
-        <p><b>해결</b> 3개월간 검색 노출이 0인 글 60개를 지우지 않고 검색에서만 빼고, 비슷한 글은 하나로 합쳤습니다. 대신 잘 읽히는 대표 글은 표·실제 예시·자주 묻는 질문으로 보강했습니다.</p>
+      <div class="tool">
+        <p class="no">05</p>
+        <h3>기술 SEO 점검</h3>
+        <ul class="roles">
+          <li>제목 · 설명 중복, canonical · alt 누락 자동 집계</li>
+          <li>기존 글 제목 · URL 변경 시 경고</li>
+          <li>구글봇 기준 리다이렉트 · robots.txt 응답 점검</li>
+          <li>웹 접근성 점수 100점</li>
+        </ul>
+        <div class="chips"><span>Python 점검 스크립트</span><span>curl</span><span>접근성 점검</span></div>
       </div>
-      <div class="case">
-        <p class="no">CASE 6 · AI 검색</p>
-        <h3>AI가 사이트를 읽고 인용할 수 있게 했습니다</h3>
-        <p><b>원인</b> AI가 답변 출처로 쓰려면 먼저 사이트에 들어올 수 있어야 하고, 짧게 인용할 내용이 있어야 합니다.</p>
-        <p><b>해결</b> ChatGPT·Claude·Perplexity 등의 수집을 허용하고, AI용 사이트 안내 파일(llms.txt)을 만들었습니다. 글마다 핵심 요약과 자주 묻는 질문을 넣고, AI에서 들어온 방문을 따로 집계합니다.</p>
+      <div class="tool">
+        <p class="no">06</p>
+        <h3>백엔드 · 회원 기능</h3>
+        <ul class="roles">
+          <li>카카오 로그인, 여행 일정 저장 · 공유 API</li>
+          <li>회원 게시판(글 · 사진 업로드)</li>
+          <li>주 1회 데이터 정리 · 백업 자동화</li>
+        </ul>
+        <div class="chips"><span>Cloudflare Workers</span><span>Supabase</span><span>Kakao Login</span></div>
       </div>
     </div>
-    <p class="note">회사 홈페이지의 제품 정보·사례·FAQ도 같은 방식으로 정리할 수 있습니다.</p>
+
+    <h3 class="cases-h">문제 해결 사례</h3>
+    <div class="cases">
+      <div class="case">
+        <p class="no">01 · 색인</p>
+        <h3>구글 색인 요청 방식 정리</h3>
+        <p><b>문제</b> 새 글마다 서치콘솔 · 서치어드바이저에 수동 색인 요청. 구글 Indexing API는 채용공고 · 라이브 전용으로 일반 페이지 사용 불가.</p>
+        <p><b>해결</b> 네이버 · 빙은 IndexNow 자동화, 구글은 정확한 sitemap lastmod + 내부 링크로 정리. 빙 사이트맵 핑 중단 후 Webmaster API로 전환.</p>
+      </div>
+      <div class="case">
+        <p class="no">02 · sitemap</p>
+        <h3>lastmod 일괄 변경 오류 수정</h3>
+        <p><b>문제</b> 공통 메뉴 · 푸터만 수정해도 전체 페이지 lastmod가 갱신되어 신뢰도 하락.</p>
+        <p><b>해결</b> 공통 영역을 제외한 본문 해시를 저장, 본문이 바뀐 페이지만 lastmod 갱신.</p>
+      </div>
+      <div class="case">
+        <p class="no">03 · 키워드</p>
+        <h3>검색수 기반 제목 최적화</h3>
+        <p><b>문제</b> 제목 표기와 실제 검색어 불일치 (예: '푸껫' 월 200회, '푸켓' 월 8,480회).</p>
+        <p><b>해결</b> 검색광고 API로 제목 후보 검색수 자동 조회 후 교체. 서치콘솔 8~20위 검색어 기준으로 제목 · 설명 주간 조정.</p>
+      </div>
+      <div class="case">
+        <p class="no">04 · 빌드</p>
+        <h3>자동 생성 제목 오류 재발 방지</h3>
+        <p><b>문제</b> 일괄 빌드 중 제목에 중복 접두어('제철 제철') 삽입.</p>
+        <p><b>해결</b> 즉시 수정 후 제목 · URL 변경 경고와 중복 · 누락 집계를 빌드에 추가. 유입 있는 글은 제목 · URL 유지 원칙.</p>
+      </div>
+      <div class="case">
+        <p class="no">05 · 저품질 페이지</p>
+        <h3>얇은 콘텐츠 단계적 정리</h3>
+        <p><b>문제</b> 짧은 글, 가게 0~2곳 목록, 같은 틀의 반복 글 증가.</p>
+        <p><b>해결</b> 3개월 노출 0 페이지 60개 noindex · 사이트맵 제외(삭제 전 단계), 유사 글 통합. 노출 상위 글은 표 · 예시 · FAQ · 출처 보강.</p>
+      </div>
+      <div class="case">
+        <p class="no">06 · GEO</p>
+        <h3>AI 크롤러 접근 · 인용 대응</h3>
+        <p><b>문제</b> AI 답변 출처가 되려면 크롤러 접근과 인용 가능한 요약 필요. Cloudflare 봇 설정이 robots.txt에 관여.</p>
+        <p><b>해결</b> Cloudflare 봇 설정 동기화 해제 후 robots.txt 검증, llms.txt · 핵심 요약 · FAQ 구조화 데이터 적용, GA4에서 AI 유입 별도 집계.</p>
+      </div>
+    </div>
   </div>
 </section>
 
