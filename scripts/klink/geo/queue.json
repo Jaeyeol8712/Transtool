@@ -1,0 +1,314 @@
+[
+{
+"id": "jn_omokdae",
+"q": "오목대 전주",
+"alt": [
+"Omokdae Pavilion, South Korea"
+],
+"lat": 35.8149,
+"lng": 127.1565
+},
+{
+"id": "jn_jaman",
+"q": "자만벽화마을 전주",
+"alt": [
+"Jaman Mural Village, South Korea"
+],
+"lat": 35.8168,
+"lng": 127.1592
+},
+{
+"id": "jn_hyanggyo",
+"q": "전주향교 전주",
+"alt": [
+"Jeonju Hyanggyo, South Korea"
+],
+"lat": 35.8117,
+"lng": 127.1567
+},
+{
+"id": "jn_pungnam",
+"q": "풍남문 전주",
+"alt": [
+"Pungnammun Gate, South Korea"
+],
+"lat": 35.8126,
+"lng": 127.1476
+},
+{
+"id": "jn_gaekri",
+"q": "객리단길 전주",
+"alt": [
+"Gaekridan-gil, South Korea"
+],
+"lat": 35.8187,
+"lng": 127.1436
+},
+{
+"id": "jn_deokjin",
+"q": "덕진공원 전주",
+"alt": [
+"Deokjin Park, South Korea"
+],
+"lat": 35.8476,
+"lng": 127.1219
+},
+{
+"id": "ys_yisunsin",
+"q": "이순신광장 여수",
+"alt": [
+"Yi Sun-sin Square, South Korea"
+],
+"lat": 34.7383,
+"lng": 127.7366
+},
+{
+"id": "ys_jinnamgwan",
+"q": "진남관 여수",
+"alt": [
+"Jinnamgwan Hall, South Korea"
+],
+"lat": 34.7397,
+"lng": 127.7369
+},
+{
+"id": "ys_market",
+"q": "여수 수산시장 여수",
+"alt": [
+"Yeosu Fish Market, South Korea"
+],
+"lat": 34.7373,
+"lng": 127.733
+},
+{
+"id": "ys_hamel",
+"q": "하멜등대 여수",
+"alt": [
+"Hamel Lighthouse, South Korea"
+],
+"lat": 34.7404,
+"lng": 127.7452
+},
+{
+"id": "ys_expo",
+"q": "여수세계박람회장 여수",
+"alt": [
+"Yeosu Expo Park, South Korea"
+],
+"lat": 34.7489,
+"lng": 127.748
+},
+{
+"id": "sc_yongsan",
+"q": "용산전망대 순천",
+"alt": [
+"Yongsan Observatory, South Korea"
+],
+"lat": 34.8638,
+"lng": 127.507
+},
+{
+"id": "sc_songgwang",
+"q": "송광사 순천",
+"alt": [
+"Songgwangsa Temple, South Korea"
+],
+"lat": 35.0026,
+"lng": 127.2747
+},
+{
+"id": "sc_hwapo",
+"q": "화포해변 순천",
+"alt": [
+"Hwapo Beach, South Korea"
+],
+"lat": 34.851,
+"lng": 127.5285
+},
+{
+"id": "sc_aret",
+"q": "순천 아랫장 순천",
+"alt": [
+"Suncheon Araetjang Market, South Korea"
+],
+"lat": 34.945,
+"lng": 127.494
+},
+{
+"id": "gn_seongyojang",
+"q": "선교장 강릉",
+"alt": [
+"Seongyojang House, South Korea"
+],
+"lat": 37.787,
+"lng": 128.8846
+},
+{
+"id": "gn_jeongdongjin",
+"q": "정동진 강릉",
+"alt": [
+"Jeongdongjin, South Korea"
+],
+"lat": 37.6906,
+"lng": 129.0336
+},
+{
+"id": "gn_gyeongpoho",
+"q": "경포호 강릉",
+"alt": [
+"Gyeongpo Lake, South Korea"
+],
+"lat": 37.7955,
+"lng": 128.9
+},
+{
+"id": "cb_magellan",
+"q": "Magellan's Cross Cebu",
+"lat": 10.2936,
+"lng": 123.902
+},
+{
+"id": "cb_sanpedro",
+"q": "Fort San Pedro Cebu",
+"lat": 10.2925,
+"lng": 123.906
+},
+{
+"id": "cb_taoist",
+"q": "Cebu Taoist Temple",
+"lat": 10.3437,
+"lng": 123.8907
+},
+{
+"id": "cb_tops",
+"q": "Tops Lookout Cebu",
+"lat": 10.3683,
+"lng": 123.871
+},
+{
+"id": "cb_ayala",
+"q": "Ayala Center Cebu",
+"lat": 10.318,
+"lng": 123.905
+},
+{
+"id": "cb_sm",
+"q": "SM City Cebu",
+"lat": 10.3115,
+"lng": 123.918
+},
+{
+"id": "cb_kawasan",
+"q": "Kawasan Falls Badian",
+"lat": 9.804,
+"lng": 123.374
+},
+{
+"id": "sz_toro",
+"q": "Toro Ruins Shizuoka",
+"lat": 34.958,
+"lng": 138.406
+},
+{
+"id": "sz_kunozan",
+"q": "Kunozan Toshogu",
+"lat": 34.9658,
+"lng": 138.4683
+},
+{
+"id": "sz_dream",
+"q": "S-Pulse Dream Plaza",
+"lat": 35.011,
+"lng": 138.489
+},
+{
+"id": "sz_satta",
+"q": "Satta Pass",
+"lat": 35.059,
+"lng": 138.53
+},
+{
+"id": "sz_tea",
+"q": "Fujinokuni Tea City Museum",
+"lat": 34.7779,
+"lng": 138.145
+},
+{
+"id": "sz_sengen",
+"q": "Fujisan Hongu Sengen Taisha",
+"lat": 35.2229,
+"lng": 138.6106
+},
+{
+"id": "cl_smclark",
+"q": "SM City Clark",
+"lat": 15.1676,
+"lng": 120.5806
+},
+{
+"id": "cl_rosary",
+"q": "Holy Rosary Parish Church Angeles City",
+"lat": 15.1385,
+"lng": 120.59
+},
+{
+"id": "cl_museum",
+"q": "Clark Museum",
+"lat": 15.186,
+"lng": 120.555
+},
+{
+"id": "cl_parade",
+"q": "Clark Parade Grounds",
+"lat": 15.1855,
+"lng": 120.56
+},
+{
+"id": "cl_nayong",
+"q": "Nayong Pilipino Clark",
+"lat": 15.184,
+"lng": 120.545
+},
+{
+"id": "cl_dino",
+"q": "Dinosaurs Island Clark",
+"lat": 15.177,
+"lng": 120.533
+},
+{
+"id": "sn_memorial",
+"q": "American Memorial Park Saipan",
+"lat": 15.2205,
+"lng": 145.7215
+},
+{
+"id": "sn_sugar",
+"q": "Sugar King Park Saipan",
+"lat": 15.146,
+"lng": 145.709
+},
+{
+"id": "sn_lastcmd",
+"q": "Last Command Post Saipan",
+"lat": 15.262,
+"lng": 145.817
+},
+{
+"id": "sn_tapochau",
+"q": "Mount Tapochau",
+"lat": 15.182,
+"lng": 145.743
+},
+{
+"id": "sn_ladder",
+"q": "Ladder Beach Saipan",
+"lat": 15.105,
+"lng": 145.714
+},
+{
+"id": "sn_obyan",
+"q": "Obyan Beach Saipan",
+"lat": 15.108,
+"lng": 145.735
+}
+]

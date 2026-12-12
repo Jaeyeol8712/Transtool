@@ -1,0 +1,27 @@
+name: K링크 새 장소 좌표 점검 (수동)
+
+# scripts/klink/geo/queue.json 의 장소를 OpenStreetMap(Nominatim)에서 찾아 좌표 차이를 klink-geo 브랜치에 남깁니다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node scripts/klink/tools/geo_check.mjs
+      - name: 저장
+        run: |
+          cp -r _geo /tmp/_geo
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan klink-geo
+          git rm -rq --cached . 2>/dev/null || true
+          rm -rf ./* && cp /tmp/_geo/* .
+          git add -f result.json && git commit -qm "좌표 점검 $(date +%F) [skip ci]" && git push -q -f origin klink-geo
