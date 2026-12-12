@@ -1,8 +1,8 @@
 {
  "date": "2026-12-12",
- "places": 687,
- "linked": 516,
- "gaps": 171,
+ "places": 739,
+ "linked": 527,
+ "gaps": 212,
  "note": "글이 연결되지 않은 장소. 이 장소 이름(keys 중 하나)이 본문에 나오는 맛집·제철 글이나 다른 여행 글(3번 이상 또는 제목)을 쓰면 다음 빌드에서 자동 연결",
  "regions": {
   "seoul": [
@@ -77,6 +77,27 @@
      "수원 화령전",
      "화령전"
     ]
+   },
+   {
+    "id": "suwon_banghwa",
+    "name": "방화수류정",
+    "keys": [
+     "방화수류정"
+    ]
+   },
+   {
+    "id": "suwon_janganmun",
+    "name": "장안문",
+    "keys": [
+     "장안문"
+    ]
+   },
+   {
+    "id": "suwon_gwanggyo",
+    "name": "광교호수공원",
+    "keys": [
+     "광교호수공원"
+    ]
    }
   ],
   "pocheon": [
@@ -104,6 +125,13 @@
      "한탄강",
      "하늘다리"
     ]
+   },
+   {
+    "id": "pocheon_baegun",
+    "name": "백운계곡",
+    "keys": [
+     "백운계곡"
+    ]
    }
   ],
   "buyeo": [
@@ -121,6 +149,22 @@
     "keys": [
      "백제기와문화관"
     ]
+   },
+   {
+    "id": "buyeo_nakhwaam",
+    "name": "낙화암·고란사",
+    "keys": [
+     "낙화암·고란사",
+     "낙화암",
+     "고란사"
+    ]
+   },
+   {
+    "id": "buyeo_gudeurae",
+    "name": "구드래나루터",
+    "keys": [
+     "구드래나루터"
+    ]
    }
   ],
   "asan": [
@@ -130,6 +174,13 @@
     "keys": [
      "아산 은행나무길",
      "은행나무길"
+    ]
+   },
+   {
+    "id": "asan_pinnacle",
+    "name": "피나클랜드",
+    "keys": [
+     "피나클랜드"
     ]
    }
   ],
@@ -156,6 +207,13 @@
     "keys": [
      "남원 혼불문학관",
      "혼불문학관"
+    ]
+   },
+   {
+    "id": "namwon_gyoryong",
+    "name": "교룡산성",
+    "keys": [
+     "교룡산성"
     ]
    }
   ],
@@ -1419,6 +1477,284 @@
     "keys": [
      "조후 성하마을",
      "성하마을"
+    ]
+   }
+  ],
+  "gunsan": [
+   {
+    "id": "gunsan_customs",
+    "name": "옛 군산세관",
+    "keys": [
+     "옛 군산세관",
+     "군산세관"
+    ]
+   },
+   {
+    "id": "gunsan_wolmyeong",
+    "name": "월명공원",
+    "keys": [
+     "월명공원"
+    ]
+   }
+  ],
+  "mokpo": [
+   {
+    "id": "mokpo_samhakdo",
+    "name": "삼학도",
+    "keys": [
+     "삼학도"
+    ]
+   }
+  ],
+  "danyang": [
+   {
+    "id": "danyang_gudambong",
+    "name": "구담봉",
+    "keys": [
+     "구담봉"
+    ]
+   },
+   {
+    "id": "danyang_paragliding",
+    "name": "양방산 패러글라이딩",
+    "keys": [
+     "양방산 패러글라이딩",
+     "양방산",
+     "패러글라이딩"
+    ]
+   },
+   {
+    "id": "danyang_seokmun",
+    "name": "석문",
+    "keys": []
+   }
+  ],
+  "pohang": [
+   {
+    "id": "pohang_songdo",
+    "name": "송도해수욕장",
+    "keys": [
+     "송도해수욕장"
+    ]
+   }
+  ],
+  "sokcho": [
+   {
+    "id": "sokcho_oeongchi",
+    "name": "외옹치 바다향기로",
+    "keys": [
+     "외옹치 바다향기로",
+     "외옹치",
+     "바다향기로"
+    ]
+   },
+   {
+    "id": "sokcho_sinheungsa",
+    "name": "신흥사",
+    "keys": [
+     "신흥사"
+    ]
+   }
+  ],
+  "chuncheon": [
+   {
+    "id": "chuncheon_legoland",
+    "name": "레고랜드 코리아",
+    "keys": [
+     "레고랜드 코리아",
+     "레고랜드",
+     "코리아"
+    ]
+   },
+   {
+    "id": "chuncheon_cheongpyeongsa",
+    "name": "청평사",
+    "keys": [
+     "청평사"
+    ]
+   }
+  ],
+  "damyang": [
+   {
+    "id": "damyang_myeongokheon",
+    "name": "명옥헌원림",
+    "keys": [
+     "명옥헌원림"
+    ]
+   }
+  ],
+  "gapyeong": [
+   {
+    "id": "gapyeong_homyeong",
+    "name": "호명호수",
+    "keys": [
+     "호명호수"
+    ]
+   },
+   {
+    "id": "gapyeong_yongchu",
+    "name": "용추계곡",
+    "keys": [
+     "용추계곡"
+    ]
+   },
+   {
+    "id": "gapyeong_cheongpyeong",
+    "name": "청평호",
+    "keys": [
+     "청평호"
+    ]
+   }
+  ],
+  "wonju": [
+   {
+    "id": "wonju_parkkyongni",
+    "name": "박경리문학공원",
+    "keys": [
+     "박경리문학공원"
+    ]
+   }
+  ],
+  "paju": [
+   {
+    "id": "paju_byeokchoji",
+    "name": "벽초지수목원",
+    "keys": [
+     "벽초지수목원"
+    ]
+   },
+   {
+    "id": "paju_provence",
+    "name": "프로방스마을",
+    "keys": [
+     "프로방스마을"
+    ]
+   },
+   {
+    "id": "paju_odusan",
+    "name": "오두산 통일전망대",
+    "keys": [
+     "오두산 통일전망대",
+     "오두산",
+     "통일전망대"
+    ]
+   }
+  ],
+  "jecheon": [
+   {
+    "id": "jecheon_bakdaljae",
+    "name": "박달재",
+    "keys": [
+     "박달재"
+    ]
+   },
+   {
+    "id": "jecheon_jeongbangsa",
+    "name": "정방사",
+    "keys": [
+     "정방사"
+    ]
+   }
+  ],
+  "gyeongju": [
+   {
+    "id": "gyeongju_yangdong",
+    "name": "양동마을",
+    "keys": [
+     "양동마을"
+    ]
+   }
+  ],
+  "daegu": [
+   {
+    "id": "daegu_donghwasa",
+    "name": "동화사",
+    "keys": [
+     "동화사"
+    ]
+   },
+   {
+    "id": "daegu_arboretum",
+    "name": "대구수목원",
+    "keys": [
+     "대구수목원"
+    ]
+   }
+  ],
+  "tongyeong": [
+   {
+    "id": "tongyeong_parkkyongni",
+    "name": "박경리기념관",
+    "keys": [
+     "박경리기념관"
+    ]
+   }
+  ],
+  "ulsan": [
+   {
+    "id": "ulsan_seuldo",
+    "name": "슬도",
+    "keys": []
+   }
+  ],
+  "incheon": [
+   {
+    "id": "incheon_wolmi",
+    "name": "월미공원",
+    "keys": [
+     "월미공원"
+    ]
+   },
+   {
+    "id": "incheon_grandpark",
+    "name": "인천대공원",
+    "keys": [
+     "인천대공원"
+    ]
+   }
+  ],
+  "andong": [
+   {
+    "id": "andong_imcheonggak",
+    "name": "임청각",
+    "keys": [
+     "임청각"
+    ]
+   }
+  ],
+  "namhae": [
+   {
+    "id": "namhae_mijo",
+    "name": "미조항",
+    "keys": [
+     "미조항"
+    ]
+   }
+  ],
+  "daejeon": [
+   {
+    "id": "daejeon_daedong",
+    "name": "대동하늘공원",
+    "keys": [
+     "대동하늘공원"
+    ]
+   },
+   {
+    "id": "daejeon_oworld",
+    "name": "대전 오월드",
+    "keys": [
+     "대전 오월드",
+     "오월드"
+    ]
+   }
+  ],
+  "cheongju": [
+   {
+    "id": "cheongju_jeongbuk",
+    "name": "정북동 토성",
+    "keys": [
+     "정북동 토성",
+     "정북동"
     ]
    }
   ]

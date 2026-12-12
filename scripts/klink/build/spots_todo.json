@@ -1,6 +1,6 @@
 {
  "done": 643,
- "todo": 44,
+ "todo": 96,
  "regions": {
   "jeonju": [
    {
@@ -236,6 +236,316 @@
     "id": "sn_obyan",
     "name": "오비안 비치",
     "guide": true
+   }
+  ],
+  "gunsan": [
+   {
+    "id": "gunsan_customs",
+    "name": "옛 군산세관",
+    "guide": false
+   },
+   {
+    "id": "gunsan_wolmyeong",
+    "name": "월명공원",
+    "guide": false
+   }
+  ],
+  "mokpo": [
+   {
+    "id": "mokpo_samhakdo",
+    "name": "삼학도",
+    "guide": false
+   }
+  ],
+  "danyang": [
+   {
+    "id": "danyang_gudambong",
+    "name": "구담봉",
+    "guide": false
+   },
+   {
+    "id": "danyang_paragliding",
+    "name": "양방산 패러글라이딩",
+    "guide": false
+   },
+   {
+    "id": "danyang_seokmun",
+    "name": "석문",
+    "guide": true
+   }
+  ],
+  "pohang": [
+   {
+    "id": "pohang_bogyeongsa",
+    "name": "보경사",
+    "guide": false
+   },
+   {
+    "id": "pohang_songdo",
+    "name": "송도해수욕장",
+    "guide": false
+   }
+  ],
+  "sokcho": [
+   {
+    "id": "sokcho_cheongcho",
+    "name": "청초호",
+    "guide": true
+   },
+   {
+    "id": "sokcho_oeongchi",
+    "name": "외옹치 바다향기로",
+    "guide": true
+   },
+   {
+    "id": "sokcho_sinheungsa",
+    "name": "신흥사",
+    "guide": true
+   }
+  ],
+  "chuncheon": [
+   {
+    "id": "chuncheon_legoland",
+    "name": "레고랜드 코리아",
+    "guide": false
+   },
+   {
+    "id": "chuncheon_cheongpyeongsa",
+    "name": "청평사",
+    "guide": false
+   }
+  ],
+  "damyang": [
+   {
+    "id": "damyang_myeongokheon",
+    "name": "명옥헌원림",
+    "guide": false
+   }
+  ],
+  "gapyeong": [
+   {
+    "id": "gapyeong_homyeong",
+    "name": "호명호수",
+    "guide": false
+   },
+   {
+    "id": "gapyeong_yongchu",
+    "name": "용추계곡",
+    "guide": false
+   },
+   {
+    "id": "gapyeong_cheongpyeong",
+    "name": "청평호",
+    "guide": false
+   }
+  ],
+  "wonju": [
+   {
+    "id": "wonju_parkkyongni",
+    "name": "박경리문학공원",
+    "guide": false
+   }
+  ],
+  "paju": [
+   {
+    "id": "paju_byeokchoji",
+    "name": "벽초지수목원",
+    "guide": false
+   },
+   {
+    "id": "paju_provence",
+    "name": "프로방스마을",
+    "guide": false
+   },
+   {
+    "id": "paju_odusan",
+    "name": "오두산 통일전망대",
+    "guide": false
+   }
+  ],
+  "suwon": [
+   {
+    "id": "suwon_banghwa",
+    "name": "방화수류정",
+    "guide": true
+   },
+   {
+    "id": "suwon_janganmun",
+    "name": "장안문",
+    "guide": true
+   },
+   {
+    "id": "suwon_gwanggyo",
+    "name": "광교호수공원",
+    "guide": true
+   }
+  ],
+  "jecheon": [
+   {
+    "id": "jecheon_bakdaljae",
+    "name": "박달재",
+    "guide": false
+   },
+   {
+    "id": "jecheon_monorail",
+    "name": "청풍호 관광모노레일",
+    "guide": true
+   },
+   {
+    "id": "jecheon_jeongbangsa",
+    "name": "정방사",
+    "guide": false
+   }
+  ],
+  "buyeo": [
+   {
+    "id": "buyeo_nakhwaam",
+    "name": "낙화암·고란사",
+    "guide": true
+   },
+   {
+    "id": "buyeo_gudeurae",
+    "name": "구드래나루터",
+    "guide": false
+   }
+  ],
+  "namwon": [
+   {
+    "id": "namwon_baemsagol",
+    "name": "지리산 뱀사골",
+    "guide": true
+   },
+   {
+    "id": "namwon_baraebong",
+    "name": "지리산 바래봉",
+    "guide": true
+   },
+   {
+    "id": "namwon_gyoryong",
+    "name": "교룡산성",
+    "guide": false
+   }
+  ],
+  "gyeongju": [
+   {
+    "id": "gyeongju_yangdong",
+    "name": "양동마을",
+    "guide": true
+   },
+   {
+    "id": "gyeongju_woljeonggyo",
+    "name": "월정교",
+    "guide": true
+   }
+  ],
+  "daegu": [
+   {
+    "id": "daegu_donghwasa",
+    "name": "동화사",
+    "guide": true
+   },
+   {
+    "id": "daegu_arboretum",
+    "name": "대구수목원",
+    "guide": false
+   }
+  ],
+  "tongyeong": [
+   {
+    "id": "tongyeong_parkkyongni",
+    "name": "박경리기념관",
+    "guide": false
+   },
+   {
+    "id": "tongyeong_ganguan",
+    "name": "강구안",
+    "guide": true
+   }
+  ],
+  "ulsan": [
+   {
+    "id": "ulsan_bangucheon",
+    "name": "반구천 암각화",
+    "guide": false
+   },
+   {
+    "id": "ulsan_seuldo",
+    "name": "슬도",
+    "guide": false
+   }
+  ],
+  "incheon": [
+   {
+    "id": "incheon_wolmi",
+    "name": "월미공원",
+    "guide": false
+   },
+   {
+    "id": "incheon_grandpark",
+    "name": "인천대공원",
+    "guide": false
+   }
+  ],
+  "andong": [
+   {
+    "id": "andong_buyongdae",
+    "name": "부용대",
+    "guide": true
+   },
+   {
+    "id": "andong_imcheonggak",
+    "name": "임청각",
+    "guide": false
+   }
+  ],
+  "namhae": [
+   {
+    "id": "namhae_mijo",
+    "name": "미조항",
+    "guide": false
+   }
+  ],
+  "daejeon": [
+   {
+    "id": "daejeon_daedong",
+    "name": "대동하늘공원",
+    "guide": false
+   },
+   {
+    "id": "daejeon_oworld",
+    "name": "대전 오월드",
+    "guide": true
+   }
+  ],
+  "cheongju": [
+   {
+    "id": "cheongju_goinswae",
+    "name": "청주고인쇄박물관",
+    "guide": false
+   },
+   {
+    "id": "cheongju_jeongbuk",
+    "name": "정북동 토성",
+    "guide": false
+   }
+  ],
+  "pocheon": [
+   {
+    "id": "pocheon_baegun",
+    "name": "백운계곡",
+    "guide": false
+   }
+  ],
+  "asan": [
+   {
+    "id": "asan_jijunghae",
+    "name": "지중해마을",
+    "guide": true
+   },
+   {
+    "id": "asan_pinnacle",
+    "name": "피나클랜드",
+    "guide": false
    }
   ]
  }
