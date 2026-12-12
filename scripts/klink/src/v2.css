@@ -251,3 +251,8 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
   .stickycta.k-mapcta .btn{min-height:32px;padding:0 10px;font-size:13px;border-radius:9px;gap:5px}
   .stickycta.k-mapcta .btn svg{width:15px;height:15px}
 }
+
+/* 2026-12-12 여행 기록 모두 지우기 */
+.v2-reset{margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.v2-reset .v2-link.danger{color:#C8102E;font-weight:700;font-size:14px;padding:6px 0;background:none;border:0;cursor:pointer}
+.v2-reset small{font-size:12px;color:var(--ink3,#6B7280);line-height:1.5}

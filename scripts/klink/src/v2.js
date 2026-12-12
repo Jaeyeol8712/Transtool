@@ -131,8 +131,24 @@ function panelMine() {
   return `<div class="v2-mine"><h1 class="v2-h1 sm">${esc(t.mine)}</h1>
     <section class="v2-sec" aria-label="${esc(t.plans)}"><div class="v2-sh"><h2>${esc(t.plans)}</h2>${others > 0 ? `<button class="v2-link" data-act="trips">${esc(t.others(others + 1))}</button>` : ''}</div>${card}</section>
     <div class="v2-seg wide" role="tablist">${t.seg.map((s, i) => `<button role="tab" aria-selected="${i === seg}" class="${i === seg ? 'on' : ''}" data-act="v2seg" data-v="${i ? 'prep' : 'saved'}">${esc(s)}${i === 0 && S.saved.length ? ` <span>${S.saved.length}</span>` : ''}</button>`).join('')}</div>
-    <div class="v2-mine-in">${inner}</div></div>`;
+    <div class="v2-mine-in">${inner}</div>
+    <div class="v2-reset"><button class="v2-link danger" data-act="v2reset">${esc((RESET_T[S.lang] || RESET_T.en).btn)}</button><small>${esc((RESET_T[S.lang] || RESET_T.en).sub)}</small></div></div>`;
 }
+/* 2026-12-12 대표: 여행 기록 모두 지우기 — 이 기기에 저장된 K링크 기록(저장한 곳·일정·여행 목록·준비물)을 지워 처음 상태로 */
+const RESET_T = {
+  ko: { btn: '여행 기록 모두 지우기', sub: '저장한 곳·일정·여행 목록·준비물 체크를 이 기기에서 지우고 처음 상태로 돌아가요.', q: '이 기기의 K링크 여행 기록을 모두 지울까요?\n저장한 곳, 일정, 여행 목록, 준비물 체크가 사라지고 되돌릴 수 없어요.', done: '기록을 지웠어요' },
+  en: { btn: 'Clear all trip data', sub: 'Removes saved places, plans, trip list and packing checks from this device.', q: 'Clear all K-Link trip data on this device?\nSaved places, plans, trip list and packing checks will be removed. This can’t be undone.', done: 'Trip data cleared' },
+  ja: { btn: '旅行の記録をすべて消す', sub: '保存した場所・日程・旅行リスト・持ち物チェックをこの端末から消して最初の状態に戻します。', q: 'この端末のKリンクの旅行記録をすべて消しますか?\n保存した場所、日程、旅行リスト、持ち物チェックが消え、元に戻せません。', done: '記録を消しました' },
+  zh: { btn: '清除全部旅行记录', sub: '从此设备删除已保存的地点、行程、旅行列表和行李清单，回到初始状态。', q: '要清除此设备上的全部K-Link旅行记录吗?\n已保存的地点、行程、旅行列表和行李清单将被删除，且无法恢复。', done: '记录已清除' }
+};
+ACT.v2reset = () => {
+  const t = RESET_T[S.lang] || RESET_T.en;
+  if (!confirm(t.q)) return;
+  track('klink_reset', {});
+  clearTimeout(saveT); saveT = null;
+  try { localStorage.removeItem(KEY3); localStorage.removeItem(KEY); localStorage.removeItem('klink-splash'); sessionStorage.setItem('klink-reset', '1'); } catch (e) {}
+  location.replace(location.pathname);
+};
 
 /* ---------- 동작 ---------- */
 Object.assign(ACT, {
@@ -221,3 +237,6 @@ function v2Head() {
         if (at >= 0 && ents[at]) ents[at].classList.add('v2-now'); } } } catch (e) {}
     return r; };
 }
+
+/* 지운 직후 한 번 알림 */
+setTimeout(() => { try { if (sessionStorage.getItem('klink-reset')) { sessionStorage.removeItem('klink-reset'); toast((RESET_T[S.lang] || RESET_T.en).done); } } catch (e) {} }, 2600);
