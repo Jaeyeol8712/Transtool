@@ -1,5 +1,242 @@
 {
  "done": 643,
- "todo": 0,
- "regions": {}
+ "todo": 44,
+ "regions": {
+  "jeonju": [
+   {
+    "id": "jn_omokdae",
+    "name": "오목대",
+    "guide": true
+   },
+   {
+    "id": "jn_jaman",
+    "name": "자만벽화마을",
+    "guide": false
+   },
+   {
+    "id": "jn_hyanggyo",
+    "name": "전주향교",
+    "guide": false
+   },
+   {
+    "id": "jn_pungnam",
+    "name": "풍남문",
+    "guide": false
+   },
+   {
+    "id": "jn_gaekri",
+    "name": "객리단길",
+    "guide": true
+   },
+   {
+    "id": "jn_deokjin",
+    "name": "덕진공원",
+    "guide": false
+   }
+  ],
+  "yeosu": [
+   {
+    "id": "ys_yisunsin",
+    "name": "이순신광장",
+    "guide": true
+   },
+   {
+    "id": "ys_jinnamgwan",
+    "name": "진남관",
+    "guide": false
+   },
+   {
+    "id": "ys_market",
+    "name": "여수 수산시장",
+    "guide": true
+   },
+   {
+    "id": "ys_hamel",
+    "name": "하멜등대",
+    "guide": false
+   },
+   {
+    "id": "ys_expo",
+    "name": "여수세계박람회장",
+    "guide": false
+   }
+  ],
+  "suncheon": [
+   {
+    "id": "sc_yongsan",
+    "name": "용산전망대",
+    "guide": true
+   },
+   {
+    "id": "sc_songgwang",
+    "name": "송광사",
+    "guide": false
+   },
+   {
+    "id": "sc_hwapo",
+    "name": "화포해변",
+    "guide": false
+   },
+   {
+    "id": "sc_aret",
+    "name": "순천 아랫장",
+    "guide": true
+   }
+  ],
+  "gangneung": [
+   {
+    "id": "gn_seongyojang",
+    "name": "선교장",
+    "guide": true
+   },
+   {
+    "id": "gn_jeongdongjin",
+    "name": "정동진",
+    "guide": true
+   },
+   {
+    "id": "gn_gyeongpoho",
+    "name": "경포호",
+    "guide": true
+   }
+  ],
+  "shizuoka": [
+   {
+    "id": "sz_toro",
+    "name": "도로 유적",
+    "guide": false
+   },
+   {
+    "id": "sz_tea",
+    "name": "후지노쿠니 차의 도시 뮤지엄",
+    "guide": false
+   },
+   {
+    "id": "sz_sengen",
+    "name": "후지산 혼구 센겐타이샤",
+    "guide": true
+   },
+   {
+    "id": "sz_kunozan",
+    "name": "구노잔 도쇼구",
+    "guide": true
+   },
+   {
+    "id": "sz_dream",
+    "name": "에스펄스 드림플라자",
+    "guide": false
+   },
+   {
+    "id": "sz_satta",
+    "name": "사쓰타토게 고개",
+    "guide": false
+   }
+  ],
+  "cebu": [
+   {
+    "id": "cb_magellan",
+    "name": "마젤란 십자가",
+    "guide": false
+   },
+   {
+    "id": "cb_sanpedro",
+    "name": "산 페드로 요새",
+    "guide": false
+   },
+   {
+    "id": "cb_taoist",
+    "name": "세부 도교 사원",
+    "guide": true
+   },
+   {
+    "id": "cb_tops",
+    "name": "탑스 전망대",
+    "guide": false
+   },
+   {
+    "id": "cb_ayala",
+    "name": "아얄라 센터 세부",
+    "guide": true
+   },
+   {
+    "id": "cb_sm",
+    "name": "SM 시티 세부",
+    "guide": true
+   },
+   {
+    "id": "cb_kawasan",
+    "name": "카와산 폭포",
+    "guide": false
+   }
+  ],
+  "clark": [
+   {
+    "id": "cl_smclark",
+    "name": "SM 시티 클락",
+    "guide": true
+   },
+   {
+    "id": "cl_rosary",
+    "name": "앙헬레스 홀리 로사리 성당",
+    "guide": true
+   },
+   {
+    "id": "cl_museum",
+    "name": "클락 박물관",
+    "guide": true
+   },
+   {
+    "id": "cl_parade",
+    "name": "클락 퍼레이드 그라운드",
+    "guide": true
+   },
+   {
+    "id": "cl_museoangeles",
+    "name": "앙헬레스 시 박물관",
+    "guide": true
+   },
+   {
+    "id": "cl_aqua",
+    "name": "아쿠아 플래닛",
+    "guide": false
+   },
+   {
+    "id": "cl_dino",
+    "name": "다이노서 아일랜드",
+    "guide": false
+   }
+  ],
+  "saipan": [
+   {
+    "id": "sn_memorial",
+    "name": "아메리칸 메모리얼 파크",
+    "guide": false
+   },
+   {
+    "id": "sn_sugar",
+    "name": "슈가킹 공원",
+    "guide": false
+   },
+   {
+    "id": "sn_lastcmd",
+    "name": "라스트 커맨드 포스트",
+    "guide": false
+   },
+   {
+    "id": "sn_tapochau",
+    "name": "타포차우산",
+    "guide": false
+   },
+   {
+    "id": "sn_ladder",
+    "name": "래더 비치",
+    "guide": true
+   },
+   {
+    "id": "sn_obyan",
+    "name": "오비안 비치",
+    "guide": true
+   }
+  ]
+ }
 }

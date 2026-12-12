@@ -199,11 +199,17 @@ A FSZ 34.7960 138.1894 50 | 시즈오카공항|静冈机场|Shizuoka (FSZ)|静�
 S sz_s1 34.9716 138.3890 | 시즈오카역|静冈站|Shizuoka Station|静岡駅 | 시즈오카역 · 신칸센 | Shizuoka Stn · Shinkansen
 Z sz_z1 | 시내 | City centre
 P sz_sunpu palace 34.9790 138.3830 1 | 시즈오카역 주변·슨푸성 공원||Sunpu Castle Park|駿府城公園 | 역에서 걸어가는 성터 공원 | Castle-ruins park within walking distance of the station
+P sz_toro palace 34.9580 138.4060 1 | 도로 유적||Toro Ruins|登呂遺跡 | 야요이 시대 논·집터 유적과 박물관 | Yayoi-period rice-field village site and museum
+P sz_tea fun 34.8144 138.1342 1.5 | 후지노쿠니 차의 도시 뮤지엄||Fujinokuni Tea City Museum|ふじのくに茶の都ミュージアム | 녹차밭 언덕의 차 박물관 · 차 약 1시간 | Tea museum among tea fields, about 1 h by car
+P sz_sengen palace 35.2229 138.6106 1 | 후지산 혼구 센겐타이샤||Fujisan Hongu Sengen Taisha|富士山本宮浅間大社 | 후지산 신앙의 중심 신사 · 차 약 1시간 | Head shrine of Mt. Fuji worship, about 1 h by car
 Z sz_z2 | 니혼다이라 | Nihondaira
 P sz_nihondaira nature 34.9735 138.4639 1.5 am | 니혼다이라||Nihondaira|日本平 | 후지산과 바다가 보이는 언덕 · 로프웨이 | Hilltop with Mt. Fuji and sea views, with a ropeway
+P sz_kunozan palace 34.9648 138.4676 1.5 am | 구노잔 도쇼구||Kunozan Toshogu Shrine|久能山東照宮 | 도쿠가와 이에야스를 모신 신사 · 니혼다이라에서 로프웨이 | Shrine to Tokugawa Ieyasu, by ropeway from Nihondaira
 Z sz_z3 | 시미즈 | Shimizu
 P sz_miho nature 34.9953 138.5247 1.25 am | 미호노마쓰바라||Miho no Matsubara|三保の松原 | 소나무 해변 너머로 보는 후지산 | Mt. Fuji seen across a pine-lined beach
 P sz_shimizu shop 35.0090 138.4950 1.5 | 시미즈 항||Shimizu Port|清水港 | 항구 주변 상점·식당가 | Shops and restaurants around the port
+P sz_dream shop 35.0110 138.4890 1.5 | 에스펄스 드림플라자||S-Pulse Dream Plaza|エスパルスドリームプラザ | 시미즈항 쇼핑몰 · 스시 거리 | Shimizu port mall with a sushi street
+P sz_satta nature 35.0720 138.5409 1 am | 사쓰타토게 고개||Satta Pass|薩埵峠 | 바다와 후지산이 함께 보이는 고개 · 차 약 30분 | Pass with views of the sea and Mt. Fuji, about 30 min by car
 
 C takamatsu jp 34.3401 134.0434 0 90 | 다카마쓰|高松|Takamatsu|高松 | 정원과 예술의 섬 | A grand garden and art islands
 A TAK 34.2142 134.0156 40 | 다카마쓰공항|高松机场|Takamatsu (TAK)|高松空港
@@ -414,8 +420,15 @@ Z cb_z1 | 막탄 | Mactan
 P cb_mactan nature 10.3090 124.0130 4 am | 막탄 호핑 투어||Mactan island hopping| | 배로 나가는 스노클링 투어 | Snorkelling trip by boat
 Z cb_z2 | 세부시티 | Cebu City
 P cb_santonino palace 10.2942 123.9021 0.75 | 산토니뇨 성당||Basilica del Santo Niño| | 세부에서 가장 오래된 성당 | Cebu's oldest church
+P cb_magellan palace 10.2936 123.9020 0.3 | 마젤란 십자가||Magellan's Cross| | 산토니뇨 성당 옆 십자가 정자 | Cross kiosk beside the Basilica del Santo Niño
+P cb_sanpedro palace 10.2925 123.9060 0.75 | 산 페드로 요새||Fort San Pedro| | 스페인 시대 삼각형 요새 | Spanish-era triangular fort
+P cb_taoist palace 10.3343 123.8880 0.75 | 세부 도교 사원||Cebu Taoist Temple| | 언덕 위 중국 사원 · 시내 전망 | Hillside Chinese temple with city views
+P cb_tops night 10.3683 123.8710 1 night | 탑스 전망대||Tops Lookout| | 세부 시내 야경 전망대 · 차 약 40분 | Night-view lookout over Cebu, about 40 min by car
+P cb_ayala shop 10.3180 123.9050 2 | 아얄라 센터 세부||Ayala Center Cebu| | 시내 대형 쇼핑몰 | Large downtown shopping mall
+P cb_sm shop 10.3115 123.9180 2 | SM 시티 세부||SM City Cebu| | 항구 근처 대형 쇼핑몰 | Large mall near the port
 Z cb_z3 | 모알보알 | Moalboal
 P cb_moalboal nature 9.9520 123.3680 5 | 모알보알||Moalboal| | 정어리 떼 스노클링 · 차 약 3시간 | Snorkelling with sardine shoals, about 3 h by car
+P cb_kawasan nature 9.8020 123.3739 3 am | 카와산 폭포||Kawasan Falls| | 계단식 폭포 · 캐녀닝 · 차 약 3시간 | Tiered falls and canyoneering, about 3 h by car
 
 C bohol ph 9.5500 123.7700 0 285 | 보홀|薄荷岛|Bohol|ボホール | 해변과 초콜릿 힐, 안경원숭이 | Beaches, Chocolate Hills and tarsiers
 A TAG 9.5731 123.7750 15 | 보홀팡라오공항|薄荷邦劳机场|Bohol–Panglao (TAG)|ボホール・パングラオ空港
@@ -435,6 +448,13 @@ S cl_s1 15.1830 120.5350 | 클락 프리포트|克拉克自由港|Clark Freeport
 Z cl_z1 | 클락·앙헬레스 | Clark & Angeles
 P cl_freeport nature 15.1830 120.5350 2 | 클락 프리포트||Clark Freeport Zone| | 리조트와 골프장이 모인 구역 | Zone of resorts and golf courses
 P cl_angeles food 15.1450 120.5880 1.5 dinner | 앙헬레스 시내||Angeles City| | 시내 식당가 · 차 약 15분 | Downtown restaurants, about 15 min by car
+P cl_smclark shop 15.1676 120.5806 2 | SM 시티 클락||SM City Clark| | 공항 근처 대형 쇼핑몰 | Large mall near the airport
+P cl_rosary palace 15.1385 120.5900 0.5 | 앙헬레스 홀리 로사리 성당||Holy Rosary Parish Church, Angeles| | 앙헬레스 시내의 옛 석조 성당 | Old stone church in Angeles
+P cl_museum palace 15.1822 120.5269 1 | 클락 박물관||Clark Museum| | 클락 지역 역사 전시관 | Museum of Clark's local history
+P cl_parade nature 15.1806 120.5233 1 eve | 클락 퍼레이드 그라운드||Clark Parade Grounds| | 넓은 잔디 광장 · 산책 | Broad lawn for an evening walk
+P cl_museoangeles palace 15.1347 120.5910 0.75 | 앙헬레스 시 박물관||Museum of Angeles City| | 앙헬레스 지역 역사 박물관 · 성당 근처 | Local history museum near the church
+P cl_aqua fun 15.1878 120.5000 3 | 아쿠아 플래닛||Aqua Planet| | 대형 워터파크 · 아이와 | Large water park for families
+P cl_dino fun 15.2075 120.5450 1.5 | 다이노서 아일랜드||Dinosaurs Island| | 공룡 모형 테마파크 · 아이와 | Dinosaur-model theme park for kids
 Z cl_z2 | 피나투보 | Pinatubo
 P cl_pinatubo nature 15.1430 120.3500 7 am | 피나투보 화산||Mt. Pinatubo| | 분화구 호수 트레킹 · 차·4x4 약 2시간 | Crater-lake trek, about 2 h by car and 4x4
 Z cl_z3 | 수빅 | Subic
@@ -503,10 +523,17 @@ S sn_s1 15.2130 145.7200 | 가라판|加拉班|Garapan|ガラパン | 시내 · 
 Z sn_z1 | 가라판 | Garapan
 P sn_micro nature 15.2190 145.7170 1.5 eve o=A | 마이크로 비치||Micro Beach| | 가라판 앞 얕은 해변 | Shallow beach in front of Garapan
 P sn_garapan shop 15.2125 145.7190 1 | 가라판 시내||Garapan| | 식당과 상점이 모인 시내 | Town centre of restaurants and shops
+P sn_memorial palace 15.2205 145.7215 1 | 아메리칸 메모리얼 파크||American Memorial Park| | 2차 대전 기념 공원 · 가라판 바로 옆 | WWII memorial park next to Garapan
+P sn_sugar palace 15.2016 145.7216 0.5 | 슈가킹 공원||Sugar King Park| | 옛 사탕수수 산업 기념 공원 | Park remembering the old sugar industry
 Z sn_z2 | 마나가하섬 | Managaha
 P sn_managaha nature 15.2410 145.7130 4 am | 마나가하섬||Managaha Island| | 배 약 15분 · 스노클링 해변 | Snorkelling beach, about 15 min by boat
 Z sn_z3 | 북부 | North
 P sn_north nature 15.2853 145.8156 2 | 북부(만세절벽·새섬·그로토)||North coast (Banzai Cliff, Bird Island, Grotto)| | 차로 도는 북부 해안 전망 · 약 30분 | Coastal lookouts on a northern drive, about 30 min away
+P sn_lastcmd palace 15.2808 145.8057 0.5 | 라스트 커맨드 포스트||Last Command Post| | 2차 대전 일본군 마지막 사령부 터 | Site of the last Japanese command post in WWII
+P sn_tapochau nature 15.1820 145.7430 1 am | 타포차우산||Mount Tapochau| | 섬 가장 높은 곳 · 섬 전체 전망 · 차 | Island's highest point with a full view, by car
+Z sn_z4 | 남부 | South
+P sn_ladder nature 15.1050 145.7140 1 | 래더 비치||Ladder Beach| | 절벽 아래 작은 해변 · 공항 가까움 | Small cove beach under cliffs near the airport
+P sn_obyan nature 15.1080 145.7350 1.5 am | 오비안 비치||Obyan Beach| | 남부의 맑은 해변 · 스노클링 | Clear southern beach for snorkelling
 C bali id -8.6500 115.2000 0 420 | 발리|巴厘岛|Bali|バリ島 | 우붓의 논과 사원, 남부 해변과 노을 | Ubud rice terraces, temples and southern beaches
 A DPS -8.7482 115.1675 40 | 응우라라이공항(덴파사르)|伍拉莱机场|Denpasar (DPS)|デンパサール空港
 S bl_s1 -8.5069 115.2625 | 우붓|乌布|Ubud|ウブド | 우붓 시장·몽키 포레스트 걸어서 | Walk to Ubud market & Monkey Forest
