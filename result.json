@@ -1,0 +1,1448 @@
+[
+ {
+  "id": "busan_kkangtong",
+  "ours": [
+   35.1016,
+   129.0263
+  ],
+  "osm": null
+ },
+ {
+  "id": "busan_haeundaemarket",
+  "ours": [
+   35.1622,
+   129.1626
+  ],
+  "osm": {
+   "q": "해운대시장",
+   "lat": 35.162326,
+   "lng": 129.1632084,
+   "name": "해운대시장, 중동1로, 중동, 중1동, 해운대구, 부산광역시, 48095, 대한민국",
+   "d": 0.06
+  }
+ },
+ {
+  "id": "busan_millak",
+  "ours": [
+   35.153,
+   129.133
+  ],
+  "osm": null
+ },
+ {
+  "id": "busan_gijang",
+  "ours": [
+   35.244,
+   129.214
+  ],
+  "osm": {
+   "q": "기장시장",
+   "lat": 35.2435334,
+   "lng": 129.2152334,
+   "name": "기장시장, 차성동로67번길, 기장읍, 기장군, 부산광역시, 46065, 대한민국",
+   "d": 0.12
+  }
+ },
+ {
+  "id": "busan_daebyeon",
+  "ours": [
+   35.227,
+   129.229
+  ],
+  "osm": null
+ },
+ {
+  "id": "busan_gupo",
+  "ours": [
+   35.21,
+   128.997
+  ],
+  "osm": {
+   "q": "구포시장",
+   "lat": 35.2095751,
+   "lng": 129.00288,
+   "name": "구포시장, 낙동대로, 구포1동, 북구, 부산광역시, 46595, 대한민국",
+   "d": 0.54
+  }
+ },
+ {
+  "id": "busan_seomyeonug",
+  "ours": [
+   35.157,
+   129.059
+  ],
+  "osm": null
+ },
+ {
+  "id": "busan_gwangbok",
+  "ours": [
+   35.099,
+   129.032
+  ],
+  "osm": {
+   "q": "광복로 패션거리",
+   "lat": 35.0990409,
+   "lng": 129.0313056,
+   "name": "광복로, 광복동 패션거리, 남포동2가, 남포동, 중구, 부산광역시, 48958, 대한민국",
+   "d": 0.06
+  }
+ },
+ {
+  "id": "busan_outlet",
+  "ours": [
+   35.192,
+   129.211
+  ],
+  "osm": {
+   "q": "롯데프리미엄아울렛 동부산점",
+   "lat": 35.192307,
+   "lng": 129.2125516,
+   "name": "롯데프리미엄아울렛 동부산점, 147, 기장해안로, 기장읍, 기장군, 부산광역시, 46084, 대한민국",
+   "d": 0.15
+  }
+ },
+ {
+  "id": "jeju_olle",
+  "ours": [
+   33.25,
+   126.565
+  ],
+  "osm": {
+   "q": "서귀포매일올레시장",
+   "lat": 33.2501766,
+   "lng": 126.5635697,
+   "name": "서귀포매일올레시장, 태평로431번길, 서귀동, 중앙동, 서귀포시, 제주특별자치도, 63595, 대한민국",
+   "d": 0.13
+  }
+ },
+ {
+  "id": "jeju_noodle",
+  "ours": [
+   33.507,
+   126.529
+  ],
+  "osm": null
+ },
+ {
+  "id": "jeju_minsok",
+  "ours": [
+   33.496,
+   126.475
+  ],
+  "osm": {
+   "q": "제주민속오일시장",
+   "lat": 33.493152,
+   "lng": 126.475312,
+   "name": "제주민속오일시장(시티투어), 월광로, 신제주, 노형동, 제주시, 제주특별자치도, 63094, 대한민국",
+   "d": 0.32
+  }
+ },
+ {
+  "id": "jeju_hallim",
+  "ours": [
+   33.412,
+   126.264
+  ],
+  "osm": null
+ },
+ {
+  "id": "jeju_moseulpo",
+  "ours": [
+   33.215,
+   126.251
+  ],
+  "osm": {
+   "q": "모슬포항",
+   "lat": 33.2164124,
+   "lng": 126.2503137,
+   "name": "모슬포항, 신영로, 하모리, 대정읍, 서귀포시, 제주특별자치도, 63506, 대한민국",
+   "d": 0.17
+  }
+ },
+ {
+  "id": "jeju_chilseong",
+  "ours": [
+   33.513,
+   126.526
+  ],
+  "osm": null
+ },
+ {
+  "id": "jeju_nuwe",
+  "ours": [
+   33.487,
+   126.488
+  ],
+  "osm": {
+   "q": "누웨마루거리",
+   "lat": 33.4889344,
+   "lng": 126.4908857,
+   "name": "누웨마루(누웨마루거리), 54, 신대로12길, 연동, 신제주, 제주시, 제주특별자치도, 63124, 대한민국",
+   "d": 0.34
+  }
+ },
+ {
+  "id": "jeju_underground",
+  "ours": [
+   33.511,
+   126.524
+  ],
+  "osm": null
+ },
+ {
+  "id": "jeju_ijungseop",
+  "ours": [
+   33.247,
+   126.564
+  ],
+  "osm": null
+ },
+ {
+  "id": "seoul_tongin",
+  "ours": [
+   37.581,
+   126.97
+  ],
+  "osm": {
+   "q": "통인시장",
+   "lat": 37.5807552,
+   "lng": 126.9699963,
+   "name": "통인시장, 18, 자하문로15길, 통인동, 청운효자동, 종로구, 서울특별시, 03036, 대한민국",
+   "d": 0.03
+  }
+ },
+ {
+  "id": "seoul_sindang",
+  "ours": [
+   37.564,
+   127.017
+  ],
+  "osm": null
+ },
+ {
+  "id": "seoul_nogari",
+  "ours": [
+   37.566,
+   126.991
+  ],
+  "osm": null
+ },
+ {
+  "id": "tk_tsukiji",
+  "ours": [
+   35.6654,
+   139.7707
+  ],
+  "osm": {
+   "q": "Tsukiji Outer Market",
+   "lat": 35.6653884,
+   "lng": 139.7704732,
+   "name": "Tsukiji Outer Market, Shin-ohashi-dori, 츠키지2초메, 츠키지, 주오구, 도쿄도, 104-0045, 일본",
+   "d": 0.02
+  }
+ },
+ {
+  "id": "tk_ramenst",
+  "ours": [
+   35.68,
+   139.768
+  ],
+  "osm": {
+   "q": "Tokyo Ramen Street",
+   "lat": 35.6802383,
+   "lng": 139.7679294,
+   "name": "Tokyo Ramen Street, 마루노우치1초메, 마루노우치, 지요다구, 도쿄도, 100-0005, 일본",
+   "d": 0.03
+  }
+ },
+ {
+  "id": "tk_monja",
+  "ours": [
+   35.663,
+   139.782
+  ],
+  "osm": {
+   "q": "Tsukishima Monja Street",
+   "lat": 35.6642849,
+   "lng": 139.782458,
+   "name": "Tsukishima Monja Street, 1, 츠키시마1초메, 츠키시마, 주오구, 도쿄도, 104-0052, 일본",
+   "d": 0.15
+  }
+ },
+ {
+  "id": "tk_ameyoko",
+  "ours": [
+   35.71,
+   139.774
+  ],
+  "osm": {
+   "q": "Ameyoko",
+   "lat": 35.7100241,
+   "lng": 139.7745414,
+   "name": "Ameya-Yokocho, 아메요코도리, Ueno 6, Ueno, 다이토구, 도쿄도, 110-0005, 일본",
+   "d": 0.05
+  }
+ },
+ {
+  "id": "tk_harmonica",
+  "ours": [
+   35.704,
+   139.58
+  ],
+  "osm": {
+   "q": "Harmonica Yokocho",
+   "lat": 35.7037538,
+   "lng": 139.5793227,
+   "name": "Harmonica Yokocho, Kichijoji Honcho, 무사시노시, 도쿄도, 180-0000, 일본",
+   "d": 0.07
+  }
+ },
+ {
+  "id": "tk_ebisu",
+  "ours": [
+   35.647,
+   139.711
+  ],
+  "osm": {
+   "q": "Ebisu Yokocho",
+   "lat": 35.648153,
+   "lng": 139.7107449,
+   "name": "Ebisu-yokochō, Ebisu-dori Street, 에비스1초메, 에비스, 시부야구, 도쿄도, 150-0013, 일본",
+   "d": 0.13
+  }
+ },
+ {
+  "id": "tk_toyosu",
+  "ours": [
+   35.645,
+   139.784
+  ],
+  "osm": {
+   "q": "Toyosu Market",
+   "lat": 35.6450476,
+   "lng": 139.7846072,
+   "name": "Toyosu Market, Kanni Street, Toyosu 6, Toyosu, 고토구, 도쿄도, 135-0061, 일본",
+   "d": 0.06
+  }
+ },
+ {
+  "id": "tk_ginza",
+  "ours": [
+   35.6717,
+   139.765
+  ],
+  "osm": {
+   "q": "Ginza",
+   "lat": 35.6720707,
+   "lng": 139.7638932,
+   "name": "긴자, Ginza, 긴자5초메, 긴자, 주오구, 도쿄도, 104-0061, 일본",
+   "d": 0.11
+  }
+ },
+ {
+  "id": "tk_akiba",
+  "ours": [
+   35.6984,
+   139.7731
+  ],
+  "osm": {
+   "q": "Akihabara",
+   "lat": 35.6983666,
+   "lng": 139.7730325,
+   "name": "아키하바라, 6, Soto-Kanda 1, Soto-Kanda, 지요다구, 도쿄도, 101-0021, 일본",
+   "d": 0.01
+  }
+ },
+ {
+  "id": "tk_omotesando",
+  "ours": [
+   35.6654,
+   139.712
+  ],
+  "osm": {
+   "q": "Omotesando",
+   "lat": 35.6651701,
+   "lng": 139.7124352,
+   "name": "Omotesando, Omotesandō, 키타아오야마3초메, 키타아오야마, 미나토구, 도쿄도, 107-0061, 일본",
+   "d": 0.05
+  }
+ },
+ {
+  "id": "tk_skytree",
+  "ours": [
+   35.7101,
+   139.8107
+  ],
+  "osm": {
+   "q": "Tokyo Solamachi",
+   "lat": 35.7102358,
+   "lng": 139.8110652,
+   "name": "도쿄 소라마치, 2, Oshiage 1, Oshiage, 스미다구, 도쿄도, 131-0045, 일본",
+   "d": 0.04
+  }
+ },
+ {
+  "id": "tk_kappabashi",
+  "ours": [
+   35.714,
+   139.788
+  ],
+  "osm": {
+   "q": "Kappabashi",
+   "lat": 35.7142714,
+   "lng": 139.788888,
+   "name": "합패다시 도구가이, Kikusui-dori, Nishi-Asakusa 1, Matsugaya, 다이토구, 도쿄도, 111-0035, 일본",
+   "d": 0.09
+  }
+ },
+ {
+  "id": "os_uranamba",
+  "ours": [
+   34.664,
+   135.503
+  ],
+  "osm": {
+   "q": "Ura Namba",
+   "lat": 34.6681961,
+   "lng": 135.4996774,
+   "name": "Y's Cabin Osaka Namba, Shibai Ura, Dōtonbori 2-chōme, Chūō Ward, 오사카시, 오사카부, 556-8510, 일본",
+   "d": 0.56
+  }
+ },
+ {
+  "id": "os_hozenji",
+  "ours": [
+   34.668,
+   135.502
+  ],
+  "osm": {
+   "q": "Hozenji Yokocho",
+   "lat": 34.6679653,
+   "lng": 135.5033179,
+   "name": "Hozenji yokocho (alley w traditional restaurants, shops, bars), 坂町通, Sennichimae 1-chōme, Chūō Ward, 오사카시, 오사카부, 542-007",
+   "d": 0.12
+  }
+ },
+ {
+  "id": "os_tenma",
+  "ours": [
+   34.705,
+   135.512
+  ],
+  "osm": {
+   "q": "Tenma Osaka",
+   "lat": 34.7049249,
+   "lng": 135.5123175,
+   "name": "덴마, 北辰橋筋, Nishikichō, 기타구, 오사카시, 오사카부, 530-0034, 일본",
+   "d": 0.03
+  }
+ },
+ {
+  "id": "os_ohatsu",
+  "ours": [
+   34.701,
+   135.501
+  ],
+  "osm": null
+ },
+ {
+  "id": "os_kizu",
+  "ours": [
+   34.652,
+   135.498
+  ],
+  "osm": {
+   "q": "Kizu Market",
+   "lat": 34.6572725,
+   "lng": 135.5000135,
+   "name": "Kizu Wholesale Market, 8, Shikitsu-higashi 2-chōme, 나니와구, 오사카시, 오사카부, 556-0012, 일본",
+   "d": 0.61
+  }
+ },
+ {
+  "id": "os_tsuruhashi",
+  "ours": [
+   34.665,
+   135.531
+  ],
+  "osm": null
+ },
+ {
+  "id": "os_tenjinbashi",
+  "ours": [
+   34.699,
+   135.512
+  ],
+  "osm": {
+   "q": "Tenjinbashisuji",
+   "lat": 34.7098099,
+   "lng": 135.5108581,
+   "name": "덴진바시스지6초메, Tenjinbashi Suji Street, Tenjinbashi 6-chōme, 기타구, 오사카시, 오사카부, 530-0022, 일본",
+   "d": 1.21
+  }
+ },
+ {
+  "id": "os_umeda",
+  "ours": [
+   34.704,
+   135.496
+  ],
+  "osm": {
+   "q": "Umeda",
+   "lat": 34.7034091,
+   "lng": 135.4975597,
+   "name": "우메다, National Highway Route 176, Kakudachō, 기타구, 오사카시, 오사카부, 530-0017, 일본",
+   "d": 0.16
+  }
+ },
+ {
+  "id": "os_parks",
+  "ours": [
+   34.661,
+   135.502
+  ],
+  "osm": {
+   "q": "Namba Parks",
+   "lat": 34.6616791,
+   "lng": 135.5020843,
+   "name": "난바 파크스, Namba Carnival Mall, Nanba-naka 2, 나니와구, 오사카시, 오사카부, 542-8503, 일본",
+   "d": 0.08
+  }
+ },
+ {
+  "id": "os_amemura",
+  "ours": [
+   34.672,
+   135.499
+  ],
+  "osm": {
+   "q": "Amerikamura",
+   "lat": 34.672085,
+   "lng": 135.4979465,
+   "name": "아메리카무라, Suomachi-dori, Nishi-Shinsaibashi 2, Chūō Ward, 오사카시, 오사카부, 542-0086, 일본",
+   "d": 0.1
+  }
+ },
+ {
+  "id": "os_denden",
+  "ours": [
+   34.66,
+   135.506
+  ],
+  "osm": {
+   "q": "Den Den Town",
+   "lat": 34.6592152,
+   "lng": 135.5058245,
+   "name": "덴덴타운, Nipponbashi 4, 나니와구, 오사카시, 오사카부, 556-0005, 일본",
+   "d": 0.09
+  }
+ },
+ {
+  "id": "ky_nishiki",
+  "ours": [
+   35.005,
+   135.765
+  ],
+  "osm": {
+   "q": "Nishiki Market",
+   "lat": 35.0050244,
+   "lng": 135.7655699,
+   "name": "Nishiki Market, Nishikikōji Street, Higashiuoyachō, 나카교구, 교토시, 교토부, 604-8125, 일본",
+   "d": 0.05
+  }
+ },
+ {
+  "id": "ky_pontocho",
+  "ours": [
+   35.006,
+   135.771
+  ],
+  "osm": {
+   "q": "Pontocho",
+   "lat": 35.0059797,
+   "lng": 135.7710884,
+   "name": "Pontochō Alley, Nabeyacho, 나카교구, 교토시, 교토부, 604-8023, 일본",
+   "d": 0.01
+  }
+ },
+ {
+  "id": "ky_kiyamachi",
+  "ours": [
+   35.007,
+   135.77
+  ],
+  "osm": {
+   "q": "Kiyamachi",
+   "lat": 35.0099629,
+   "lng": 135.7705403,
+   "name": "키야마치도리, Nakajimacho, 나카교구, 교토시, 교토부, 604-8004, 일본",
+   "d": 0.33
+  }
+ },
+ {
+  "id": "ky_ramenkoji",
+  "ours": [
+   34.985,
+   135.759
+  ],
+  "osm": {
+   "q": "Kyoto Ramen Koji",
+   "lat": 35.0001749,
+   "lng": 135.7789159,
+   "name": "Kyoto Ramen Zenkichi, Ishibei-koji, Kamibentencho, 辰巳町, 히가시야마구, 교토시, 교토부, 605-0827, 일본",
+   "d": 2.48
+  }
+ },
+ {
+  "id": "ky_sake",
+  "ours": [
+   34.931,
+   135.76
+  ],
+  "osm": {
+   "q": "Gekkeikan Okura Sake Museum",
+   "lat": 34.9288793,
+   "lng": 135.7616285,
+   "name": "Gekkeikan Okura Sake Museum, Minamihama street, Motozaimokucho, 후시미구, 교토시, 교토부, 612-8046, 일본",
+   "d": 0.28
+  }
+ },
+ {
+  "id": "ky_arashiyamast",
+  "ours": [
+   35.015,
+   135.678
+  ],
+  "osm": {
+   "q": "Arashiyama",
+   "lat": 35.0103099,
+   "lng": 135.6815809,
+   "name": "Arashiyama, Arashiyama-Nakaoshitacho, 니시쿄구, 교토시, 교토부, 615-0000, 일본",
+   "d": 0.62
+  }
+ },
+ {
+  "id": "ky_demachi",
+  "ours": [
+   35.029,
+   135.77
+  ],
+  "osm": {
+   "q": "Demachi Masugata Shopping Street",
+   "lat": 35.0302822,
+   "lng": 135.7691551,
+   "name": "Demachi Masugata Shopping Street, Nishincho, 가미교구, 교토시, 교토부, 602-0823, 일본",
+   "d": 0.16
+  }
+ },
+ {
+  "id": "ky_ichijoji",
+  "ours": [
+   35.045,
+   135.785
+  ],
+  "osm": {
+   "q": "Ichijoji",
+   "lat": 35.0442096,
+   "lng": 135.7874156,
+   "name": "이치조지, Manshu-in Street, Ichijoji-Miyanohigashicho, 出水, 사쿄구, 교토시, 교토부, 606-8106, 일본",
+   "d": 0.24
+  }
+ },
+ {
+  "id": "ky_sannenzaka",
+  "ours": [
+   34.996,
+   135.781
+  ],
+  "osm": {
+   "q": "Sannenzaka",
+   "lat": 34.22636,
+   "lng": 135.1767234,
+   "name": "Wakayama Nokami Line, Hirosetoricho 2-chome, Minami-Saikumachi, 와카야마시, 와카야마현, 640-8511, 일본",
+   "d": 101.89
+  }
+ },
+ {
+  "id": "ky_kawaramachi",
+  "ours": [
+   35.004,
+   135.769
+  ],
+  "osm": {
+   "q": "Shijo Kawaramachi",
+   "lat": 35.0037017,
+   "lng": 135.7681975,
+   "name": "시조카와라마치, 시죠도리, Otabimiyamotocho, 시모교구, 교토시, 교토부, 600-8001, 일본",
+   "d": 0.08
+  }
+ },
+ {
+  "id": "ky_teramachi",
+  "ours": [
+   35.006,
+   135.767
+  ],
+  "osm": {
+   "q": "Shinkyogoku",
+   "lat": 35.0050265,
+   "lng": 135.7677139,
+   "name": "Shinkyogoku, 나카교구, 교토시, 교토부, 일본",
+   "d": 0.13
+  }
+ },
+ {
+  "id": "ky_station",
+  "ours": [
+   34.985,
+   135.759
+  ],
+  "osm": {
+   "q": "Kyoto Station",
+   "lat": 34.9866978,
+   "lng": 135.75852,
+   "name": "교토에키마에, 南通り, Higashishiokojicho, 시모교구, 교토시, 교토부, 600-8216, 일본",
+   "d": 0.19
+  }
+ },
+ {
+  "id": "ky_handicraft",
+  "ours": [
+   35.018,
+   135.781
+  ],
+  "osm": {
+   "q": "Kyoto Handicraft Center",
+   "lat": 35.0175601,
+   "lng": 135.7802525,
+   "name": "Kyoto Handicraft Center, 17, Marutamachi Street, Shogoin-Sannocho, 吉田上大路町, 사쿄구, 교토시, 교토부, 606-8341, 일본",
+   "d": 0.08
+  }
+ },
+ {
+  "id": "fk_yanagibashi",
+  "ours": [
+   33.585,
+   130.404
+  ],
+  "osm": null
+ },
+ {
+  "id": "fk_nagahama",
+  "ours": [
+   33.597,
+   130.388
+  ],
+  "osm": {
+   "q": "Nagahama Fish Market",
+   "lat": 33.5946466,
+   "lng": 130.3895931,
+   "name": "Fukuoka City Central Wholesale Market, Fresh Fish Market, Market Hall, 大正通り, Maizuru 2-chome, Tenjin, Chūō Ward, 후쿠오카, 후",
+   "d": 0.3
+  }
+ },
+ {
+  "id": "fk_tenjinyatai",
+  "ours": [
+   33.59,
+   130.399
+  ],
+  "osm": {
+   "q": "Tenjin Fukuoka",
+   "lat": 33.5903225,
+   "lng": 130.3998391,
+   "name": "Tenjin, Chūō Ward, 후쿠오카, 후쿠오카현, 810-0001, 일본",
+   "d": 0.09
+  }
+ },
+ {
+  "id": "fk_menkaido",
+  "ours": [
+   33.59,
+   130.42
+  ],
+  "osm": null
+ },
+ {
+  "id": "fk_dazaifust",
+  "ours": [
+   33.52,
+   130.532
+  ],
+  "osm": null
+ },
+ {
+  "id": "fk_nishijin",
+  "ours": [
+   33.583,
+   130.36
+  ],
+  "osm": {
+   "q": "Nishijin Shopping Street",
+   "lat": 35.0242904,
+   "lng": 135.7423826,
+   "name": "Nishijin Senbon Shopping Street, Kameyacho, 가미교구, 교토시, 교토부, 602-8275, 일본",
+   "d": 519.64
+  }
+ },
+ {
+  "id": "fk_hakata1",
+  "ours": [
+   33.59,
+   130.421
+  ],
+  "osm": {
+   "q": "Hakata 1st Street",
+   "lat": 33.5908258,
+   "lng": 130.4142719,
+   "name": "하카타구, 후쿠오카, 후쿠오카현, 일본",
+   "d": 0.63
+  }
+ },
+ {
+  "id": "fk_daimyo",
+  "ours": [
+   33.588,
+   130.393
+  ],
+  "osm": {
+   "q": "Daimyo Fukuoka",
+   "lat": 33.5893057,
+   "lng": 130.3932431,
+   "name": "Daimyo 2-chome, Tenjin, Chūō Ward, 후쿠오카, 후쿠오카현, 810-0041, 일본",
+   "d": 0.15
+  }
+ },
+ {
+  "id": "fk_kawabata",
+  "ours": [
+   33.594,
+   130.406
+  ],
+  "osm": null
+ },
+ {
+  "id": "tp_raohe",
+  "ours": [
+   25.051,
+   121.577
+  ],
+  "osm": {
+   "q": "Raohe Night Market",
+   "lat": 25.0506792,
+   "lng": 121.5759774,
+   "name": "라오허제야시장, 成美左12, Ciyou Village, 쑹산구, Tanmei, 타이베이시, 10585, 대만",
+   "d": 0.11
+  }
+ },
+ {
+  "id": "tp_ningxia",
+  "ours": [
+   25.056,
+   121.515
+  ],
+  "osm": {
+   "q": "Ningxia Night Market",
+   "lat": 25.0561876,
+   "lng": 121.515222,
+   "name": "Ningxia Night Market, 平陽街, Xingming Village, 다퉁구, Tsiancheng, 타이베이시, 10356, 대만",
+   "d": 0.03
+  }
+ },
+ {
+  "id": "tp_yongkang",
+  "ours": [
+   25.033,
+   121.53
+  ],
+  "osm": {
+   "q": "Yongkang Street",
+   "lat": 25.0324642,
+   "lng": 121.5297302,
+   "name": "Yongkang Street, Fuzhu Village, 다안구, Guting, 타이베이시, 106007, 대만",
+   "d": 0.07
+  }
+ },
+ {
+  "id": "tp_linjiang",
+  "ours": [
+   25.03,
+   121.554
+  ],
+  "osm": {
+   "q": "Linjiang Street Night Market",
+   "lat": 25.0298349,
+   "lng": 121.5556739,
+   "name": "린장제 관광야시장, Lane 98, Tonghua Street, Linjiang Village, 다안구, Liuzhangli, 타이베이시, 106228, 대만",
+   "d": 0.17
+  }
+ },
+ {
+  "id": "tp_dihua",
+  "ours": [
+   25.056,
+   121.51
+  ],
+  "osm": {
+   "q": "Dihua Street",
+   "lat": 22.6806642,
+   "lng": 120.4816987,
+   "name": "Dihua Street, 崇仁新村 空翔區, Kongxiang Village, 핑둥시, 핑둥현, 900, 대만",
+   "d": 284.07
+  }
+ },
+ {
+  "id": "tp_gongguan",
+  "ours": [
+   25.015,
+   121.534
+  ],
+  "osm": {
+   "q": "Gongguan Night Market",
+   "lat": 25.0133097,
+   "lng": 121.5346519,
+   "name": "Gongguan Night Market, Section 4, Roosevelt Road, Xuefu Village, 다안구, 타이베이시, 學府次分區, 100046, 대만",
+   "d": 0.2
+  }
+ },
+ {
+  "id": "tp_dongmen",
+  "ours": [
+   25.034,
+   121.529
+  ],
+  "osm": null
+ },
+ {
+  "id": "tp_xinyi",
+  "ours": [
+   25.038,
+   121.567
+  ],
+  "osm": {
+   "q": "Xinyi Shopping District",
+   "lat": 25.0359742,
+   "lng": 121.5668989,
+   "name": "Xinyi Shopping District, 타이베이시, 110061, 대만",
+   "d": 0.23
+  }
+ },
+ {
+  "id": "tp_eastdistrict",
+  "ours": [
+   25.042,
+   121.544
+  ],
+  "osm": {
+   "q": "Zhongxiao Dunhua",
+   "lat": 25.0415782,
+   "lng": 121.5492988,
+   "name": "Zhongxiao Dunhua, 106, Section 1, Da'an Road, Guangwu Village, 다안구, Eastern District of Taipei, 타이베이시, 106, 대만",
+   "d": 0.54
+  }
+ },
+ {
+  "id": "tp_huashan",
+  "ours": [
+   25.044,
+   121.529
+  ],
+  "osm": {
+   "q": "Huashan 1914",
+   "lat": 25.0429198,
+   "lng": 121.5228289,
+   "name": "Chenggong High School(Linsen), Linsen South Road, 싱푸리, 중정구, Huashan, 타이베이시, 10051, 대만",
+   "d": 0.63
+  }
+ },
+ {
+  "id": "tp_songshan",
+  "ours": [
+   25.044,
+   121.561
+  ],
+  "osm": {
+   "q": "Songshan Cultural and Creative Park",
+   "lat": 25.04503,
+   "lng": 121.55951,
+   "name": "Songshan Cultural and Creative Park (Warehouses 1), Yanchang Road, Xinren Village, 신이구, Chezeng, 타이베이시, 110055, 대만",
+   "d": 0.19
+  }
+ },
+ {
+  "id": "hk_temple",
+  "ours": [
+   22.306,
+   114.17
+  ],
+  "osm": {
+   "q": "Temple Street Night Market",
+   "lat": 22.3063969,
+   "lng": 114.169965,
+   "name": "Temple Street Night Market, Temple Street, Kwun Chung, Yau Ma Tei, 야우짐웡구, 가우룽, 홍콩, 중국",
+   "d": 0.04
+  }
+ },
+ {
+  "id": "hk_graham",
+  "ours": [
+   22.283,
+   114.155
+  ],
+  "osm": {
+   "q": "Graham Street Market",
+   "lat": 22.2832354,
+   "lng": 114.1537527,
+   "name": "Graham Street Street Market, Graham Street, SoHo, 중완, 중시구, 홍콩섬, 홍콩, 중국",
+   "d": 0.13
+  }
+ },
+ {
+  "id": "hk_knutsford",
+  "ours": [
+   22.3,
+   114.172
+  ],
+  "osm": {
+   "q": "Knutsford Terrace",
+   "lat": 22.3010114,
+   "lng": 114.1730881,
+   "name": "Knutsford Terrace, 너츠포드 테라스, Gun Club Hill, Tsim Sha Tsui, 야우짐웡구, 가우룽, 홍콩, 중국",
+   "d": 0.16
+  }
+ },
+ {
+  "id": "hk_soho",
+  "ours": [
+   22.282,
+   114.153
+  ],
+  "osm": {
+   "q": "SoHo Hong Kong",
+   "lat": 22.2823002,
+   "lng": 114.1529148,
+   "name": "SoHo, 성완, 중시구, 홍콩섬, 홍콩, 중국",
+   "d": 0.03
+  }
+ },
+ {
+  "id": "hk_leiyuemun",
+  "ours": [
+   22.28,
+   114.238
+  ],
+  "osm": {
+   "q": "Lei Yue Mun",
+   "lat": 22.2850071,
+   "lng": 114.2384991,
+   "name": "Lei Yue Mun, 둥구, 홍콩섬, 홍콩, 중국",
+   "d": 0.56
+  }
+ },
+ {
+  "id": "hk_mkfood",
+  "ours": [
+   22.318,
+   114.17
+  ],
+  "osm": {
+   "q": "Fa Yuen Street",
+   "lat": 22.3191226,
+   "lng": 114.1711886,
+   "name": "Fa Yuen Street, 웡걱, 야우짐웡구, 가우룽, 홍콩, 중국",
+   "d": 0.17
+  }
+ },
+ {
+  "id": "hk_dried",
+  "ours": [
+   22.287,
+   114.15
+  ],
+  "osm": {
+   "q": "Des Voeux Road West",
+   "lat": 22.2879164,
+   "lng": 114.1477465,
+   "name": "Des Voeux Road West, Tai Ping Shan, 성완, 중시구, 홍콩섬, 홍콩, 중국",
+   "d": 0.25
+  }
+ },
+ {
+  "id": "hk_taio",
+  "ours": [
+   22.253,
+   113.862
+  ],
+  "osm": {
+   "q": "Tai O",
+   "lat": 22.2541524,
+   "lng": 113.8636197,
+   "name": "Tai O, 홍콩, 중국",
+   "d": 0.21
+  }
+ },
+ {
+  "id": "hk_harbourcity",
+  "ours": [
+   22.296,
+   114.168
+  ],
+  "osm": {
+   "q": "Harbour City",
+   "lat": 22.2970015,
+   "lng": 114.1684199,
+   "name": "하버 시티, 3--27, Kowloon Park Drive, Tsim Sha Tsui, 야우짐웡구, 가우룽, 홍콩, 중국",
+   "d": 0.12
+  }
+ },
+ {
+  "id": "hk_causeway",
+  "ours": [
+   22.28,
+   114.184
+  ],
+  "osm": {
+   "q": "Causeway Bay",
+   "lat": 22.2793921,
+   "lng": 114.1829259,
+   "name": "Causeway Bay, 555, Russell Street, Lee Gardens Hill, 통루오완, 완자이구, 홍콩섬, 홍콩, 중국",
+   "d": 0.13
+  }
+ },
+ {
+  "id": "hk_citygate",
+  "ours": [
+   22.289,
+   113.941
+  ],
+  "osm": {
+   "q": "Citygate Outlets",
+   "lat": 22.2895009,
+   "lng": 113.9415262,
+   "name": "Citygate Outlets, Tat Tung Road, Citygate, Lantau, 레이도구, 신계, 홍콩, 중국",
+   "d": 0.08
+  }
+ },
+ {
+  "id": "bk_yaowarat",
+  "ours": [
+   13.74,
+   100.51
+  ],
+  "osm": {
+   "q": "Yaowarat Road",
+   "lat": 13.7411515,
+   "lng": 100.5083113,
+   "name": "Yaowarat Road, Yaowarat, Samphanthawong Subdistrict, Samphanthawong District, 방콕, 10100, 태국",
+   "d": 0.22
+  }
+ },
+ {
+  "id": "bk_otk",
+  "ours": [
+   13.8,
+   100.548
+  ],
+  "osm": {
+   "q": "Or Tor Kor Market",
+   "lat": 13.7971301,
+   "lng": 100.5475746,
+   "name": "Or Tor Kor Market, 101, Phahon Yothin Road, Chatuchak Subdistrict, Chatuchak District, 방콕, 10900, 태국",
+   "d": 0.32
+  }
+ },
+ {
+  "id": "bk_jodd",
+  "ours": [
+   13.757,
+   100.566
+  ],
+  "osm": {
+   "q": "Jodd Fairs",
+   "lat": 13.7681679,
+   "lng": 100.5709179,
+   "name": "Jodd Fairs Ratchada, Ratchadaphisek Road, Din Daeng Subdistrict, Din Daeng District, 방콕, 10400, 태국",
+   "d": 1.35
+  }
+ },
+ {
+  "id": "bk_thatien",
+  "ours": [
+   13.746,
+   100.492
+  ],
+  "osm": {
+   "q": "Tha Tien",
+   "lat": 13.7464813,
+   "lng": 100.4905569,
+   "name": "Tha Tian, Phra Borom Maha Ratchawang Subdistrict, Phra Nakhon District, 방콕, 10200, 태국",
+   "d": 0.16
+  }
+ },
+ {
+  "id": "bk_banglamphu",
+  "ours": [
+   13.761,
+   100.498
+  ],
+  "osm": {
+   "q": "Bang Lamphu",
+   "lat": 13.7628507,
+   "lng": 100.4968794,
+   "name": "Bang Lamphu, Chana Songkhram Subdistrict, Phra Nakhon District, 방콕, 10200, 태국",
+   "d": 0.24
+  }
+ },
+ {
+  "id": "bk_sooksiam",
+  "ours": [
+   13.727,
+   100.51
+  ],
+  "osm": {
+   "q": "ICONSIAM",
+   "lat": 13.7268227,
+   "lng": 100.510294,
+   "name": "아이콘싸얌, 168;259;289;299, Charoen Nakhon Road, Khlong Ton Sai Subdistrict, Khlong San District, 방콕, 10600, 태국",
+   "d": 0.04
+  }
+ },
+ {
+  "id": "bk_damnoen",
+  "ours": [
+   13.519,
+   99.959
+  ],
+  "osm": {
+   "q": "Damnoen Saduak Floating Market",
+   "lat": 13.5197624,
+   "lng": 99.9593553,
+   "name": "Damnoen Saduak Floating Market, สส.5006, Damnoen Saduak, Damnoen Saduak Subdistrict Municipality, Damnoen Saduak Distric",
+   "d": 0.09
+  }
+ },
+ {
+  "id": "bk_maeklong",
+  "ours": [
+   13.407,
+   100
+  ],
+  "osm": {
+   "q": "Maeklong Railway Market",
+   "lat": 13.4077308,
+   "lng": 100.0009031,
+   "name": "Maeklong Railway Market, Kasem Sukhum Road, Chumsai, Samut Songkhram, Mueang Samut Songkhram District, 사뭇송크람주, 75000, 태국",
+   "d": 0.13
+  }
+ },
+ {
+  "id": "bk_iconsiam",
+  "ours": [
+   13.727,
+   100.51
+  ],
+  "osm": {
+   "q": "ICONSIAM",
+   "lat": 13.7268227,
+   "lng": 100.510294,
+   "name": "아이콘싸얌, 168;259;289;299, Charoen Nakhon Road, Khlong Ton Sai Subdistrict, Khlong San District, 방콕, 10600, 태국",
+   "d": 0.04
+  }
+ },
+ {
+  "id": "bk_emporium",
+  "ours": [
+   13.73,
+   100.569
+  ],
+  "osm": {
+   "q": "EmQuartier",
+   "lat": 13.7308831,
+   "lng": 100.5692378,
+   "name": "EmQuartier, 수쿰빗 거리, The Em District, 클린턴, Khlong Toei District, 방콕, 10110, 태국",
+   "d": 0.1
+  }
+ },
+ {
+  "id": "bk_centralworld",
+  "ours": [
+   13.7466,
+   100.5393
+  ],
+  "osm": {
+   "q": "CentralWorld",
+   "lat": 13.7466415,
+   "lng": 100.5390822,
+   "name": "centralwOrld, Pathum Wan Subdistrict, Pathum Wan District, 방콕, 10330, 태국",
+   "d": 0.02
+  }
+ },
+ {
+  "id": "bk_asiatique",
+  "ours": [
+   13.704,
+   100.503
+  ],
+  "osm": {
+   "q": "Asiatique",
+   "lat": 35.7080946,
+   "lng": 139.7341505,
+   "name": "Asiatique, 目白通り, Sekiguchi 1, Sekiguchi, 분쿄구, 도쿄도, 112-0014, 일본",
+   "d": 4610.87
+  }
+ },
+ {
+  "id": "sg_laupasat",
+  "ours": [
+   1.2806,
+   103.8504
+  ],
+  "osm": {
+   "q": "Lau Pa Sat",
+   "lat": 1.2806167,
+   "lng": 103.8504802,
+   "name": "라우 파 삿 페스티벌 마켓, 18, Raffles Quay, Cecil, Civic District, Downtown Core, Central Region, 싱가포르, 048582, 싱가포르",
+   "d": 0.01
+  }
+ },
+ {
+  "id": "sg_maxwell",
+  "ours": [
+   1.2803,
+   103.8447
+  ],
+  "osm": {
+   "q": "Maxwell Food Centre",
+   "lat": 1.2793519,
+   "lng": 103.8466661,
+   "name": "Amoy Street Food Centre, 7, Maxwell Road, Tanjong Pagar, Civic District, Downtown Core, Central Region, 싱가포르, 069111, 싱가",
+   "d": 0.24
+  }
+ },
+ {
+  "id": "sg_newton",
+  "ours": [
+   1.312,
+   103.839
+  ],
+  "osm": {
+   "q": "Newton Food Centre",
+   "lat": 1.312079,
+   "lng": 103.8392877,
+   "name": "Newton Food Centre, 500, Clemenceau Avenue North, Newton Circus, Newton, Central Region, 싱가포르, 229495, 싱가포르",
+   "d": 0.03
+  }
+ },
+ {
+  "id": "sg_tiongbahru",
+  "ours": [
+   1.285,
+   103.832
+  ],
+  "osm": {
+   "q": "Tiong Bahru Market",
+   "lat": 1.2852317,
+   "lng": 103.8323396,
+   "name": "Tiong Bahru Market, Lim Liak Street, Tiong Bahru, Telok Blangah, Bukit Merah, Central Region, 싱가포르, 160033, 싱가포르",
+   "d": 0.05
+  }
+ },
+ {
+  "id": "sg_tekka",
+  "ours": [
+   1.306,
+   103.85
+  ],
+  "osm": {
+   "q": "Tekka Centre",
+   "lat": 1.3061912,
+   "lng": 103.8506146,
+   "name": "Tekka Centre, 665, Buffalo Road, Farrer Park, Little India, Rochor, Central Region, 싱가포르, 210665, 싱가포르",
+   "d": 0.07
+  }
+ },
+ {
+  "id": "sg_gluttons",
+  "ours": [
+   1.29,
+   103.856
+  ],
+  "osm": {
+   "q": "Gluttons Bay",
+   "lat": 1.2894532,
+   "lng": 103.8568734,
+   "name": "Makansutra Gluttons Bay, 8, Raffles Avenue, Marina Centre, Civic District, Downtown Core, Central Region, 싱가포르, 039802, ",
+   "d": 0.11
+  }
+ },
+ {
+  "id": "sg_chinatownfood",
+  "ours": [
+   1.283,
+   103.844
+  ],
+  "osm": {
+   "q": "Chinatown Food Street",
+   "lat": -35.3415172,
+   "lng": 149.051638,
+   "name": "Chinatown, Trenerry Street, Cooleman Court, Weston, District of Weston Creek, Australian Capital Territory, 2611, 오스트레일리",
+   "d": 6208.32
+  }
+ },
+ {
+  "id": "sg_mbsshops",
+  "ours": [
+   1.2836,
+   103.859
+  ],
+  "osm": {
+   "q": "The Shoppes at Marina Bay Sands",
+   "lat": 1.2840209,
+   "lng": 103.8588683,
+   "name": "The Shoppes at Marina Bay Sands, 10, Bayfront Avenue, Bayfront Subzone, Civic District, Downtown Core, Central Region, 싱",
+   "d": 0.05
+  }
+ },
+ {
+  "id": "sg_bugis",
+  "ours": [
+   1.3006,
+   103.855
+  ],
+  "osm": {
+   "q": "Bugis Street",
+   "lat": 1.3005746,
+   "lng": 103.8549244,
+   "name": "Bugis Street, Queen Street, Victoria, Little India, Rochor, Central Region, 싱가포르, 180270, 싱가포르",
+   "d": 0.01
+  }
+ },
+ {
+  "id": "sg_haji",
+  "ours": [
+   1.301,
+   103.859
+  ],
+  "osm": {
+   "q": "Haji Lane",
+   "lat": 1.3012268,
+   "lng": 103.8587337,
+   "name": "Haji Lane, Kampong Glam, Little India, Rochor, Central Region, 싱가포르, 189248, 싱가포르",
+   "d": 0.04
+  }
+ },
+ {
+  "id": "sg_vivo",
+  "ours": [
+   1.2643,
+   103.8222
+  ],
+  "osm": {
+   "q": "VivoCity",
+   "lat": 1.2643707,
+   "lng": 103.8229537,
+   "name": "비보시티, 1, Harbourfront Avenue, Maritime Square, HarbourFront, Bukit Merah, Central Region, 싱가포르, 098585, 싱가포르",
+   "d": 0.08
+  }
+ }
+]
