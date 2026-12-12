@@ -3253,5 +3253,36 @@
  "b-1211s-protein": [
   "boiled eggs chicken breast salad meal",
   "grilled chicken breast plate"
+ ],
+ "b-1212s-oiltank": [
+  "heating oil tank house",
+  "home heating oil tank",
+  "fuel oil delivery truck house"
+ ],
+ "b-1212s-oilboiler": [
+  "oil boiler burner",
+  "oil fired central heating boiler",
+  "boiler oil burner flame"
+ ],
+ "b-1212s-gasmeter": [
+  "residential gas meter",
+  "gas meter wall",
+  "gas meter dial"
+ ],
+ "b-1212s-thermostat": [
+  "ondol boiler thermostat",
+  "room thermostat wall heating",
+  "wall mounted gas boiler"
+ ],
+ "b-1212s-camellia": [
+  "Camellia japonica Odongdo",
+  "Yeosu camellia",
+  "Camellia japonica flower winter"
+ ],
+ "b-1212s-yeosu": [
+  "Hyangiram Yeosu",
+  "Odongdo lighthouse",
+  "Hyangiram sunrise",
+  "Yeosu Dolsan bridge"
  ]
 }
