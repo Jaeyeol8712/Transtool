@@ -1,6 +1,6 @@
 {
  "done": 643,
- "todo": 206,
+ "todo": 262,
  "regions": {
   "jeonju": [
    {
@@ -32,6 +32,26 @@
     "id": "jn_deokjin",
     "name": "덕진공원",
     "guide": false
+   },
+   {
+    "id": "jeonju_nambu",
+    "name": "남부시장 야시장",
+    "guide": true
+   },
+   {
+    "id": "jeonju_makgeolli",
+    "name": "삼천동 막걸리골목",
+    "guide": false
+   },
+   {
+    "id": "jeonju_taejoro",
+    "name": "한옥마을 태조로 먹거리",
+    "guide": true
+   },
+   {
+    "id": "jeonju_jungang",
+    "name": "전주 중앙시장",
+    "guide": true
    }
   ],
   "yeosu": [
@@ -59,6 +79,21 @@
     "id": "ys_expo",
     "name": "여수세계박람회장",
     "guide": false
+   },
+   {
+    "id": "yeosu_pocha",
+    "name": "여수 낭만포차 거리",
+    "guide": true
+   },
+   {
+    "id": "yeosu_seosi",
+    "name": "여수 서시장",
+    "guide": true
+   },
+   {
+    "id": "yeosu_gejang",
+    "name": "봉산동 게장골목",
+    "guide": false
    }
   ],
   "suncheon": [
@@ -81,6 +116,11 @@
     "id": "sc_aret",
     "name": "순천 아랫장",
     "guide": true
+   },
+   {
+    "id": "suncheon_gukbap",
+    "name": "웃장 국밥 거리",
+    "guide": true
    }
   ],
   "gangneung": [
@@ -98,6 +138,16 @@
     "id": "gn_gyeongpoho",
     "name": "경포호",
     "guide": true
+   },
+   {
+    "id": "gangneung_sacheon",
+    "name": "사천진항 물회 거리",
+    "guide": true
+   },
+   {
+    "id": "gangneung_gangmun",
+    "name": "강문해변 카페거리",
+    "guide": false
    }
   ],
   "gunsan": [
@@ -110,6 +160,16 @@
     "id": "gunsan_wolmyeong",
     "name": "월명공원",
     "guide": false
+   },
+   {
+    "id": "gunsan_susan",
+    "name": "군산 수산물종합센터",
+    "guide": true
+   },
+   {
+    "id": "gunsan_sinyeong",
+    "name": "군산 신영시장",
+    "guide": true
    }
   ],
   "mokpo": [
@@ -117,6 +177,11 @@
     "id": "mokpo_samhakdo",
     "name": "삼학도",
     "guide": false
+   },
+   {
+    "id": "mokpo_jungang",
+    "name": "목포 동부시장",
+    "guide": true
    }
   ],
   "danyang": [
@@ -134,6 +199,16 @@
     "id": "danyang_seokmun",
     "name": "석문",
     "guide": true
+   },
+   {
+    "id": "danyang_maneul",
+    "name": "단양 마늘 음식 거리",
+    "guide": true
+   },
+   {
+    "id": "danyang_ssogari",
+    "name": "단양 쏘가리 매운탕 거리",
+    "guide": true
    }
   ],
   "pohang": [
@@ -146,6 +221,16 @@
     "id": "pohang_songdo",
     "name": "송도해수욕장",
     "guide": false
+   },
+   {
+    "id": "pohang_guryongpo",
+    "name": "구룡포항 과메기 거리",
+    "guide": true
+   },
+   {
+    "id": "pohang_yeongildae",
+    "name": "영일대 해변 카페거리",
+    "guide": true
    }
   ],
   "sokcho": [
@@ -163,6 +248,16 @@
     "id": "sokcho_sinheungsa",
     "name": "신흥사",
     "guide": true
+   },
+   {
+    "id": "sokcho_abai",
+    "name": "아바이마을 순대 거리",
+    "guide": true
+   },
+   {
+    "id": "sokcho_dongmyeong",
+    "name": "동명항",
+    "guide": false
    }
   ],
   "chuncheon": [
@@ -175,6 +270,16 @@
     "id": "chuncheon_cheongpyeongsa",
     "name": "청평사",
     "guide": false
+   },
+   {
+    "id": "chuncheon_makguksu",
+    "name": "샘밭 막국수 거리",
+    "guide": false
+   },
+   {
+    "id": "chuncheon_jungang",
+    "name": "춘천 중앙시장",
+    "guide": true
    }
   ],
   "damyang": [
@@ -182,6 +287,11 @@
     "id": "damyang_myeongokheon",
     "name": "명옥헌원림",
     "guide": false
+   },
+   {
+    "id": "damyang_market",
+    "name": "담양 죽물시장(전통시장)",
+    "guide": true
    }
   ],
   "gapyeong": [
@@ -206,6 +316,11 @@
     "id": "wonju_parkkyongni",
     "name": "박경리문학공원",
     "guide": false
+   },
+   {
+    "id": "wonju_mandu",
+    "name": "원주 만두골목",
+    "guide": true
    }
   ],
   "paju": [
@@ -223,6 +338,16 @@
     "id": "paju_odusan",
     "name": "오두산 통일전망대",
     "guide": false
+   },
+   {
+    "id": "paju_imjingak",
+    "name": "임진각 장어 거리",
+    "guide": true
+   },
+   {
+    "id": "paju_cafe",
+    "name": "출판도시 카페",
+    "guide": true
    }
   ],
   "suwon": [
@@ -239,6 +364,16 @@
    {
     "id": "suwon_gwanggyo",
     "name": "광교호수공원",
+    "guide": true
+   },
+   {
+    "id": "suwon_galbi",
+    "name": "수원 왕갈비 거리",
+    "guide": true
+   },
+   {
+    "id": "suwon_haenggung",
+    "name": "행리단길 카페",
     "guide": true
    }
   ],
@@ -257,6 +392,11 @@
     "id": "jecheon_jeongbangsa",
     "name": "정방사",
     "guide": false
+   },
+   {
+    "id": "jecheon_market",
+    "name": "제천 빨간오뎅·중앙시장 먹거리",
+    "guide": true
    }
   ],
   "buyeo": [
@@ -269,6 +409,16 @@
     "id": "buyeo_gudeurae",
     "name": "구드래나루터",
     "guide": false
+   },
+   {
+    "id": "buyeo_market",
+    "name": "부여 중앙시장",
+    "guide": true
+   },
+   {
+    "id": "buyeo_cafe",
+    "name": "규암 자온길 카페",
+    "guide": true
    }
   ],
   "namwon": [
@@ -286,6 +436,11 @@
     "id": "namwon_gyoryong",
     "name": "교룡산성",
     "guide": false
+   },
+   {
+    "id": "namwon_market",
+    "name": "남원 공설시장",
+    "guide": true
    }
   ],
   "gyeongju": [
@@ -298,6 +453,21 @@
     "id": "gyeongju_woljeonggyo",
     "name": "월정교",
     "guide": true
+   },
+   {
+    "id": "gyeongju_jungang",
+    "name": "경주 중앙시장 야시장",
+    "guide": true
+   },
+   {
+    "id": "gyeongju_seongdong",
+    "name": "경주 성동시장",
+    "guide": true
+   },
+   {
+    "id": "gyeongju_gampo",
+    "name": "감포항",
+    "guide": false
    }
   ],
   "daegu": [
@@ -309,6 +479,31 @@
    {
     "id": "daegu_arboretum",
     "name": "대구수목원",
+    "guide": false
+   },
+   {
+    "id": "daegu_makchang",
+    "name": "대구 막창 골목(안지랑)",
+    "guide": true
+   },
+   {
+    "id": "daegu_ttangttang",
+    "name": "평화시장 닭똥집 골목",
+    "guide": false
+   },
+   {
+    "id": "daegu_seomun",
+    "name": "서문시장 야시장",
+    "guide": true
+   },
+   {
+    "id": "daegu_bongridan",
+    "name": "봉리단길",
+    "guide": false
+   },
+   {
+    "id": "daegu_samdeok",
+    "name": "삼덕동 카페 골목",
     "guide": false
    }
   ],
@@ -322,6 +517,21 @@
     "id": "tongyeong_ganguan",
     "name": "강구안",
     "guide": true
+   },
+   {
+    "id": "tongyeong_seoho",
+    "name": "서호시장",
+    "guide": false
+   },
+   {
+    "id": "tongyeong_jungangdocks",
+    "name": "통영 다찌 거리",
+    "guide": true
+   },
+   {
+    "id": "tongyeong_dongpirang",
+    "name": "동피랑 카페",
+    "guide": true
    }
   ],
   "ulsan": [
@@ -334,6 +544,16 @@
     "id": "ulsan_seuldo",
     "name": "슬도",
     "guide": false
+   },
+   {
+    "id": "ulsan_jangsaengpo",
+    "name": "장생포 고래고기 거리",
+    "guide": true
+   },
+   {
+    "id": "ulsan_seongnam",
+    "name": "울산 중앙시장 큰애기야시장",
+    "guide": true
    }
   ],
   "incheon": [
@@ -345,6 +565,16 @@
    {
     "id": "incheon_grandpark",
     "name": "인천대공원",
+    "guide": false
+   },
+   {
+    "id": "incheon_yeonan",
+    "name": "연안부두 어시장",
+    "guide": true
+   },
+   {
+    "id": "incheon_dongincheon",
+    "name": "개항로 카페 거리",
     "guide": false
    }
   ],
@@ -358,6 +588,16 @@
     "id": "andong_imcheonggak",
     "name": "임청각",
     "guide": false
+   },
+   {
+    "id": "andong_gangod",
+    "name": "안동 간고등어·헛제삿밥 거리",
+    "guide": true
+   },
+   {
+    "id": "andong_singsi",
+    "name": "안동 신시장",
+    "guide": true
    }
   ],
   "namhae": [
@@ -365,6 +605,16 @@
     "id": "namhae_mijo",
     "name": "미조항",
     "guide": false
+   },
+   {
+    "id": "namhae_myeolchi",
+    "name": "미조 멸치쌈밥 거리",
+    "guide": true
+   },
+   {
+    "id": "namhae_german",
+    "name": "독일마을 카페",
+    "guide": true
    }
   ],
   "daejeon": [
@@ -377,6 +627,21 @@
     "id": "daejeon_oworld",
     "name": "대전 오월드",
     "guide": true
+   },
+   {
+    "id": "daejeon_bread",
+    "name": "대전 은행동 으능정이 거리",
+    "guide": true
+   },
+   {
+    "id": "daejeon_soje",
+    "name": "소제동 카페 거리",
+    "guide": false
+   },
+   {
+    "id": "daejeon_dunsan",
+    "name": "둔산동 먹자골목",
+    "guide": false
    }
   ],
   "cheongju": [
@@ -389,6 +654,16 @@
     "id": "cheongju_jeongbuk",
     "name": "정북동 토성",
     "guide": false
+   },
+   {
+    "id": "cheongju_suamgol",
+    "name": "수암골 카페 거리",
+    "guide": true
+   },
+   {
+    "id": "cheongju_yukgeori",
+    "name": "육거리 시장 먹자골목",
+    "guide": true
    }
   ],
   "pocheon": [
@@ -396,6 +671,11 @@
     "id": "pocheon_baegun",
     "name": "백운계곡",
     "guide": false
+   },
+   {
+    "id": "pocheon_sanjeong",
+    "name": "산정호수 먹거리촌",
+    "guide": true
    }
   ],
   "asan": [

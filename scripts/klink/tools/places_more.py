@@ -99,6 +99,62 @@ jeju_ijungseop shop jeju 33.2470 126.5640 1 day | 이중섭거리|李仲燮街|L
 seoul_tongin food seoul 37.5808 126.9700 1 lunch | 통인시장|通仁市场|Tongin Market|通仁市場 | 엽전 도시락으로 반찬을 골라 먹는 시장 | Market where you buy side dishes with brass coins | 서울시 종로구 자하문로15길 18
 seoul_sindang food seoul 37.5640 127.0170 1 dinner | 신당동 떡볶이 타운|新堂洞炒年糕街|Sindang-dong Tteokbokki Town|新堂洞トッポッキタウン | 즉석 떡볶이 가게가 모인 골목 | Alley of tteokbokki restaurants | 서울시 중구 마장로35길
 seoul_nogari food seoul 37.5660 126.9910 1 night | 을지로 노가리 골목|乙支路明太鱼干胡同|Euljiro Nogari Alley|乙支路ノガリ横丁 | 노가리와 맥주를 파는 노천 골목 | Open-air alley of dried pollack and beer | 서울시 중구 을지로13길
+gyeongju_jungang food gyeongju 35.8426 129.2085 1 night dinner | 경주 중앙시장 야시장|庆州中央市场夜市|Gyeongju Jungang Night Market|慶州中央市場夜市 | 저녁에 열리는 시장 먹거리 야시장 | Evening food stalls in the central market | 경주시 금성로 295
+gyeongju_seongdong food gyeongju 35.8441 129.2195 1 day lunch | 경주 성동시장|庆州城东市场|Gyeongju Seongdong Market|慶州城東市場 | 경주역 앞 시장 · 한식 뷔페 골목 | Market by old Gyeongju Station with buffet stalls | 경주시 원화로 281
+gyeongju_gampo food gyeongju 35.8060 129.5040 1 day | 감포항|甘浦港|Gampo Port|甘浦港 | 동해안 항구 · 회·해산물 | East-coast port for raw fish and seafood | 경주시 감포읍 감포로
+gangneung_sacheon food gangneung 37.8430 128.8733 1 day lunch | 사천진항 물회 거리|沙川津港水拌生鱼片街|Sacheonjin Port Mulhoe Street|沙川津港ムルフェ通り | 물회 식당이 모인 바닷가 | Seaside street of cold raw-fish soup restaurants | 강릉시 사천면 사천진리
+gangneung_gangmun cafe gangneung 37.7958 128.9183 1 day | 강문해변 카페거리|江门海边咖啡街|Gangmun Beach Café Street|江門海辺カフェ通り | 바다 앞 카페가 늘어선 해변 | Beach lined with seaside cafés | 강릉시 창해로 일대
+jeonju_nambu food jeonju 35.8136 127.1460 1.5 night dinner | 남부시장 야시장|南部市场夜市|Nambu Night Market|南部市場夜市 | 금·토 저녁 길거리 음식 야시장 · 콩나물국밥 | Friday–Saturday night market; bean-sprout soup by day | 전주시 완산구 풍남문1길 19-3
+jeonju_makgeolli food jeonju 35.8030 127.1180 1.5 day dinner | 삼천동 막걸리골목|三川洞米酒胡同|Samcheon-dong Makgeolli Alley|三川洞マッコリ横丁 | 막걸리 주전자에 안주가 깔리는 골목 | Alley where makgeolli kettles come with many side dishes | 전주시 완산구 삼천동
+jeonju_taejoro food jeonju 35.8150 127.1516 1 day | 한옥마을 태조로 먹거리|韩屋村太祖路小吃|Taejo-ro Street Food, Hanok Village|韓屋村太祖路の食べ歩き | 한옥마을 큰길의 간식·길거리 음식 | Snacks along the hanok village main street | 전주시 완산구 태조로
+jeonju_jungang food jeonju 35.8244 127.1415 1 day lunch | 전주 중앙시장|全州中央市场|Jeonju Jungang Market|全州中央市場 | 시내 전통시장 · 국밥·분식 | Downtown market for soups and snacks | 전주시 완산구 태평동
+yeosu_pocha food yeosu 34.7380 127.7400 1.5 night dinner | 여수 낭만포차 거리|丽水浪漫大排档街|Yeosu Romantic Pocha Street|麗水ロマン屋台通り | 바다 앞 포장마차 · 해물삼합 | Seaside tent bars known for seafood platters | 여수시 하멜로 일대
+yeosu_seosi food yeosu 34.7410 127.7310 1 am | 여수 서시장|丽水西市场|Yeosu Seo Market|麗水西市場 | 구도심 전통시장 · 갓김치·해산물 | Old-town market for mustard-leaf kimchi and seafood | 여수시 서교동
+yeosu_gejang food yeosu 34.7370 127.7260 1 day lunch | 봉산동 게장골목|凤山洞酱蟹胡同|Bongsan-dong Gejang Alley|鳳山洞ケジャン横丁 | 게장 백반 식당이 모인 골목 | Alley of soy-marinated crab set-meal restaurants | 여수시 봉산동
+gunsan_susan food gunsan 35.9941 126.7053 1 day lunch | 군산 수산물종합센터|群山水产品综合中心|Gunsan Seafood Center|群山水産物総合センター | 꽃게·회를 사고 먹는 수산시장 | Fish market for crab and raw fish | 군산시 금암동
+gunsan_sinyeong food gunsan 35.9870 126.7140 0.75 am | 군산 신영시장|群山新荣市场|Gunsan Sinyeong Market|群山新栄市場 | 근대거리 가까운 아침 시장 | Morning market near the modern-history streets | 군산시 중앙로
+mokpo_jungang food mokpo 34.8043 126.3929 1 am | 목포 동부시장|木浦东部市场|Mokpo Dongbu Market|木浦東部市場 | 구도심 상설시장 | Daily market in the old town | 목포시 산정동
+danyang_maneul food danyang 36.9840 128.3660 1 day lunch | 단양 마늘 음식 거리|丹阳大蒜美食街|Danyang Garlic Food Street|丹陽ニンニク料理通り | 마늘떡갈비·마늘순대 식당가 | Restaurants serving garlic galbi and garlic sundae | 단양군 단양읍 도전리
+danyang_ssogari food danyang 36.9806 128.3704 1 day dinner | 단양 쏘가리 매운탕 거리|丹阳鳜鱼辣汤街|Danyang Mandarin-fish Stew Street|丹陽ソガリ鍋通り | 남한강 민물매운탕 식당가 | Riverside restaurants for spicy freshwater-fish stew | 단양군 단양읍 수변로
+pohang_guryongpo food pohang 35.9872 129.5556 1 day lunch | 구룡포항 과메기 거리|九龙浦港鲱鱼干街|Guryongpo Gwamegi Street|九龍浦クァメギ通り | 겨울 과메기·대게 항구 | Port known for winter half-dried herring and snow crab | 포항시 남구 구룡포읍
+pohang_yeongildae cafe pohang 36.0560 129.3778 1 eve | 영일대 해변 카페거리|迎日台海边咖啡街|Yeongildae Beach Café Street|迎日台海辺カフェ通り | 바다 앞 카페·식당 거리 | Seafront strip of cafés and restaurants | 포항시 북구 두호동
+sokcho_abai food sokcho 38.2019 128.5935 1 day lunch | 아바이마을 순대 거리|阿爸伊村米肠街|Abai Village Sundae Street|アバイ村スンデ通り | 오징어순대·아바이순대 식당 | Restaurants for squid sundae and Abai sundae | 속초시 청호동
+sokcho_dongmyeong food sokcho 38.2110 128.6000 1 am | 동명항|东明港|Dongmyeong Port|東明港 | 활어·회센터가 있는 작은 항구 | Small port with a raw-fish market | 속초시 동명동
+daegu_makchang food daegu 35.8392 128.5738 1.5 day dinner | 대구 막창 골목(안지랑)|大邱烤猪大肠胡同|Anjirang Makchang Alley|大邱マクチャン横丁 | 막창구이 식당이 모인 골목 | Alley of grilled pork intestine restaurants | 대구시 남구 대명동 안지랑골목
+daegu_ttangttang food daegu 35.8835 128.6196 1 day dinner | 평화시장 닭똥집 골목|平和市场鸡胗胡同|Pyeonghwa Market Chicken Gizzard Alley|平和市場砂肝横丁 | 닭똥집 튀김 골목 | Alley of fried chicken gizzards | 대구시 동구 신암동
+daegu_seomun food daegu 35.8694 128.5807 1 night | 서문시장 야시장|西门市场夜市|Seomun Night Market|西門市場夜市 | 저녁 길거리 음식 야시장 | Evening street-food night market | 대구시 중구 큰장로26길
+daegu_bongridan cafe daegu 35.8632 128.5976 1 day | 봉리단길|凤里团街|Bongridan-gil|鳳里団キル | 카페·식당 골목 | Lanes of cafés and eateries | 대구시 중구 봉산동
+daegu_samdeok cafe daegu 35.8650 128.6044 1 day | 삼덕동 카페 골목|三德洞咖啡胡同|Samdeok-dong Café Lanes|三徳洞カフェ横丁 | 동성로 옆 주택가 카페 | Café lanes in old houses near Dongseong-ro | 대구시 중구 삼덕동
+chuncheon_makguksu food chuncheon 37.9150 127.7680 1 day lunch | 샘밭 막국수 거리|泉田荞麦冷面街|Saembat Makguksu Street|セムバッ・マックッス通り | 막국수 식당이 모인 동네 | Area known for buckwheat noodle restaurants | 춘천시 신북읍 천전리
+chuncheon_jungang food chuncheon 37.8800 127.7270 1 am | 춘천 중앙시장|春川中央市场|Chuncheon Jungang Market|春川中央市場 | 명동 옆 전통시장 | Traditional market next to Myeong-dong | 춘천시 중앙로
+tongyeong_seoho food tongyeong 34.8430 128.4200 1 am | 서호시장|西湖市场|Seoho Market|西湖市場 | 아침 시락국·충무김밥 시장 | Morning market for fish soup and Chungmu gimbap | 통영시 새터길
+tongyeong_jungangdocks food tongyeong 34.8440 128.4250 1 day dinner | 통영 다찌 거리|统营多吉酒馆街|Tongyeong Dachi Bars|統営ダチ酒場 | 술을 시키면 해산물 안주가 나오는 다찌집 동네 | Bars where seafood dishes come with each drink order | 통영시 항남동 일대
+tongyeong_dongpirang cafe tongyeong 34.8460 128.4270 1 day | 동피랑 카페|东皮朗咖啡|Dongpirang Cafés|東ピラン カフェ | 벽화마을 언덕의 작은 카페 | Small cafés on the mural village hill | 통영시 동피랑1길
+ulsan_jangsaengpo food ulsan 35.5022 129.3687 1 day dinner | 장생포 고래고기 거리|长生浦鲸鱼肉街|Jangsaengpo Whale Meat Street|長生浦鯨肉通り | 고래문화특구의 고래고기 식당 | Whale-meat restaurants in the whale culture district | 울산시 남구 장생포고래로
+ulsan_seongnam food ulsan 35.5547 129.3249 1 night | 울산 중앙시장 큰애기야시장|蔚山中央市场夜市|Ulsan Jungang Night Market|蔚山中央市場夜市 | 구도심 야시장 | Night market in the old town | 울산시 중구 성남동
+damyang_market food damyang 35.3226 126.9805 0.75 am | 담양 죽물시장(전통시장)|潭阳竹物市场|Damyang Market|潭陽市場 | 대나무 공예와 시장 | Traditional market with bamboo crafts | 담양군 담양읍 객사리
+incheon_yeonan food incheon 37.4630 126.6000 1 day lunch | 연안부두 어시장|沿岸码头鱼市|Yeonan Pier Fish Market|沿岸埠頭魚市場 | 회·해산물 시장 | Market for raw fish and seafood | 인천시 중구 연안부두로
+incheon_dongincheon cafe incheon 37.4720 126.6273 1 day | 개항로 카페 거리|开港路咖啡街|Gaehang-ro Cafés|開港路カフェ | 옛 건물을 고친 카페 거리 | Cafés in restored old buildings | 인천시 중구 개항로
+andong_gangod food andong 36.5766 128.7609 1 day dinner | 안동 간고등어·헛제삿밥 거리|安东腌青花鱼街|Andong Salted Mackerel Street|安東塩サバ通り | 간고등어·헛제삿밥 식당 | Restaurants for salted mackerel and heotjesatbap | 안동시 상아동 월영교 일대
+andong_singsi food andong 36.5641 128.7240 1 am | 안동 신시장|安东新市场|Andong Sin Market|安東新市場 | 시내 전통시장 | Downtown traditional market | 안동시 경동로
+namhae_myeolchi food namhae 34.7119 128.0463 1 day lunch | 미조 멸치쌈밥 거리|弥助凤尾鱼包饭街|Mijo Anchovy Ssambap Street|弥助イワシサムパプ通り | 멸치쌈밥·갈치 식당가 | Restaurants for anchovy wraps and hairtail | 남해군 미조면
+namhae_german cafe namhae 34.7992 128.0401 1 day | 독일마을 카페|德国村咖啡|German Village Cafés|ドイツ村カフェ | 바다 전망 카페·소시지 가게 | Sea-view cafés and sausage shops | 남해군 삼동면 독일로
+daejeon_bread shop daejeon 36.3285 127.4282 1 day | 대전 은행동 으능정이 거리|大田银杏洞街|Eunhaeng-dong Euneungjeongi Street|大田銀杏洞ストリート | 빵집·상점이 모인 원도심 거리 | Old-downtown street of bakeries and shops | 대전시 중구 은행동
+daejeon_soje cafe daejeon 36.3351 127.4387 1 day | 소제동 카페 거리|苏堤洞咖啡街|Soje-dong Café Street|蘇堤洞カフェ通り | 옛 철도관사촌을 고친 카페 | Cafés in old railway officials' houses | 대전시 동구 소제동
+daejeon_dunsan food daejeon 36.3543 127.3890 1 day dinner | 둔산동 먹자골목|屯山洞美食胡同|Dunsan-dong Food Alley|屯山洞グルメ横丁 | 신도심 식당·술집 거리 | Restaurant and bar streets in the new downtown | 대전시 서구 둔산동
+wonju_mandu food wonju 37.3501 127.9499 1 day lunch | 원주 만두골목|原州饺子胡同|Wonju Mandu Alley|原州マンドゥ横丁 | 중앙시장 옆 만두 가게 골목 | Dumpling alley next to the central market | 원주시 중앙시장 일대
+cheongju_suamgol cafe cheongju 36.6459 127.4955 1 day | 수암골 카페 거리|水岩谷咖啡街|Suamgol Café Street|水岩谷カフェ通り | 벽화마을 언덕의 전망 카페 | View cafés on a mural-village hill | 청주시 상당구 수동
+cheongju_yukgeori food cheongju 36.6276 127.4893 1 am | 육거리 시장 먹자골목|六岔路市场小吃|Yukgeori Market Food Alley|六叉路市場グルメ横丁 | 순대·전·국밥 먹거리 | Market alley for sundae, pancakes and soup | 청주시 상당구 남주동
+paju_imjingak food paju 37.8894 126.7435 1 day lunch | 임진각 장어 거리|临津阁鳗鱼街|Imjingak Eel Street|臨津閣ウナギ通り | 장어구이 식당이 모인 곳 | Grilled-eel restaurants near Imjingak | 파주시 문산읍 마정리
+paju_cafe cafe paju 37.6994 126.6840 1 day | 출판도시 카페|出版城咖啡|Paju Book City Cafés|出版都市カフェ | 책방·카페가 있는 출판도시 | Book-filled cafés in Paju Book City | 파주시 회동길
+suncheon_gukbap food suncheon 34.9588 127.4852 1 day lunch | 웃장 국밥 거리|上场汤饭街|Utjang Gukbap Street|ウッチャン クッパ通り | 국밥집이 모인 웃장 | Gukbap restaurants around Utjang market | 순천시 북문길
+suwon_galbi food suwon 37.2700 127.0370 1.5 day dinner | 수원 왕갈비 거리|水原排骨街|Suwon Galbi Street|水原カルビ通り | 수원 왕갈비 식당가 | Restaurants for Suwon's big marinated ribs | 수원시 팔달구 인계동 일대
+suwon_haenggung cafe suwon 37.2840 127.0126 1 day | 행리단길 카페|行理团街咖啡|Haengridan-gil Cafés|行理団キル カフェ | 화성 성곽 안 카페 골목 | Café lanes inside the fortress walls | 수원시 팔달구 신풍동·장안동
+jecheon_market food jecheon 37.1367 128.2113 1 day dinner | 제천 빨간오뎅·중앙시장 먹거리|堤川红鱼糕|Jecheon Red Fishcake & Market Food|堤川赤おでん | 매운 빨간오뎅으로 알려진 시장 먹거리 | Market food known for spicy red fishcakes | 제천시 중앙로
+pocheon_sanjeong food pocheon 38.0710 127.3210 1 day lunch | 산정호수 먹거리촌|山井湖美食村|Sanjeong Lake Food Village|山井湖グルメ村 | 호수 입구 식당가 · 손두부 | Restaurant village at the lake entrance | 포천시 영북면 산정리
+buyeo_market food buyeo 36.2780 126.9100 0.75 am | 부여 중앙시장|扶余中央市场|Buyeo Jungang Market|扶余中央市場 | 읍내 전통시장 | Town traditional market | 부여군 부여읍 중앙로
+buyeo_cafe cafe buyeo 36.2745 126.8875 1 day | 규암 자온길 카페|窥岩紫温街咖啡|Gyuam Jaon-gil Cafés|窺岩チャオンキル カフェ | 옛 마을을 고친 책방·카페 | Bookshop and cafés in a restored village | 부여군 규암면 규암리
+namwon_market food namwon 35.4100 127.3880 1 am | 남원 공설시장|南原公设市场|Namwon Market|南原公設市場 | 시내 5일장(끝자리 4·9일) | Town five-day market (dates ending 4 and 9) | 남원시 용성로
 """
 OV = r"""
 cb_z2 | P cb_magellan palace 10.2936 123.9020 0.3 | 마젤란 십자가||Magellan's Cross| | 산토니뇨 성당 옆 십자가 정자 | Cross kiosk beside the Basilica del Santo Niño | Magellan's Cross Cebu
