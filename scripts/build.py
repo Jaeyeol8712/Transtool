@@ -622,6 +622,9 @@ for _f in ("service_years_calculator.html", "season-tongyeong-gul.html", "calori
 # 2026-12-12 간판 글 보강: 등유 난방비·도시가스·여수 여행
 for _f in ("kerosene_heating_cost_calculator.html", "gas_bill_calculator.html", "travel-yeosu.html"):
     PAGES[_f]["updated"] = "2026-12-12"
+# 2026-12-13 간판 글 보강: 도쿄 여행·평수별 인테리어 비용·체감온도
+for _f in ("travel-tokyo.html", "guide-interior-cost-by-pyeong.html", "wind_chill_calculator.html"):
+    PAGES[_f]["updated"] = "2026-12-13"
 
 FOOD = [p for p in PAGES.values() if p["section"] == "food"]
 FOOD_OK = [p for p in FOOD if not p["research"]]
@@ -2638,10 +2641,12 @@ def build_qguide(p):
     src = "".join(f'<li><a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(n)}</a></li>' for n, u in g.get("sources", []))
     pool = sorted((x for x in GUIDES if x is not g), key=lambda x: (len(set(x.get("tools", [])) & set(g.get("tools", []))), x.get("date", "")), reverse=True)[:6]
     others = "".join(f'<li><a href="/guide-{x["slug"]}.html">{esc(x["title"])}</a></li>' for x in pool)
+    # 2026-12-13: 보강한 가이드는 화면에도 최종 수정일을 보여 줍니다.
+    upd = f'<span>최종 수정 <time datetime="{p["updated"]}">{p["updated"].replace("-", ".")}</time></span>' if p.get("updated") else ""
     content = f"""<article>
 <header class="at-page-head">
   <h1>{esc(g['title'])}</h1>
-  <p class="meta"><span>생활 가이드</span><span>작성 <time datetime="{p['date']}">{p['date'].replace('-', '.')}</time></span><span><a href="/editorial.html">편집 방침</a></span></p>
+  <p class="meta"><span>생활 가이드</span><span>작성 <time datetime="{p['date']}">{p['date'].replace('-', '.')}</time></span>{upd}<span><a href="/editorial.html">편집 방침</a></span></p>
 </header>
 <div class="at-page"><div class="at-prose at-blog">
 <div class="at-answer"><p>{g['answer']}</p></div>
@@ -2654,7 +2659,7 @@ def build_qguide(p):
 </div></div>
 </article>"""
     art = {"@type": "Article", "headline": g["title"], "description": g["desc"], "inLanguage": "ko-KR",
-           "datePublished": p["date"], "dateModified": g.get("updated", p["date"]), "author": {"@id": SITE + "/#org"},
+           "datePublished": p["date"], "dateModified": p.get("updated", g.get("updated", p["date"])), "author": {"@id": SITE + "/#org"},
            "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": url_of(p["file"]),
            "image": image_ld("/assets/og/og-default.png", g["title"])}
     extra = [art] + ([faq_ld(g["faq"][:5])] if g.get("faq") else []) + [image_ld(f"/assets/photos/{n}.jpg", PHOTOS[n]["alt"], PHOTOS[n]) for n in ph]

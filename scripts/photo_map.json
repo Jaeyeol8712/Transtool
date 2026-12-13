@@ -702,5 +702,13 @@
  "kerosene_heating_cost_calculator.html": [
   "b-1212s-oiltank-1",
   "b-1212s-oiltank-2"
+ ],
+ "travel-tokyo.html": [
+  "b-1213s-skyliner",
+  "b-1213s-metro"
+ ],
+ "wind_chill_calculator.html": [
+  "b-1213s-blizzard",
+  "b-coldwave-1"
  ]
 }
