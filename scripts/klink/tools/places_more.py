@@ -155,6 +155,77 @@ pocheon_sanjeong food pocheon 38.0710 127.3210 1 day lunch | 산정호수 먹거
 buyeo_market food buyeo 36.2780 126.9100 0.75 am | 부여 중앙시장|扶余中央市场|Buyeo Jungang Market|扶余中央市場 | 읍내 전통시장 | Town traditional market | 부여군 부여읍 중앙로
 buyeo_cafe cafe buyeo 36.2745 126.8875 1 day | 규암 자온길 카페|窥岩紫温街咖啡|Gyuam Jaon-gil Cafés|窺岩チャオンキル カフェ | 옛 마을을 고친 책방·카페 | Bookshop and cafés in a restored village | 부여군 규암면 규암리
 namwon_market food namwon 35.4100 127.3880 1 am | 남원 공설시장|南原公设市场|Namwon Market|南原公設市場 | 시내 5일장(끝자리 4·9일) | Town five-day market (dates ending 4 and 9) | 남원시 용성로
+geoje_windhill nature geoje 34.7433 128.6633 1 day | 바람의 언덕|风之丘|Windy Hill|風の丘 | 풍차가 선 바닷가 언덕 · 도장포 | Seaside hill with a windmill at Dojangpo | 거제시 남부면 갈곶리
+geoje_oedo nature geoje 34.7693 128.7119 3 day | 외도 보타니아|外岛植物园|Oedo Botania|外島ボタニア | 배로 가는 섬 정원 · 유람선 | Island garden reached by cruise boat | 거제시 일운면 외도길 17
+geoje_hakdong nature geoje 34.7750 128.6390 1 day | 학동흑진주몽돌해변|鹤洞黑珍珠卵石海滩|Hakdong Black Pearl Pebble Beach|鶴洞黒真珠モンドル海辺 | 검은 몽돌이 깔린 해변 | Beach of smooth black pebbles | 거제시 동부면 학동리
+geoje_sinseondae nature geoje 34.7360 128.6650 0.5 eve | 신선대|神仙台|Sinseondae|神仙台 | 바다 위 바위 전망대 · 바람의 언덕 옆 | Seaside rock lookout next to Windy Hill | 거제시 남부면 갈곶리
+geoje_haegeumgang nature geoje 34.7327 128.6840 1 day | 해금강|海金刚|Haegeumgang|海金剛 | 바다 위 바위섬 절경 · 유람선 | Sea-rock islets seen from boats | 거제시 남부면 갈곶리
+geoje_pow palace geoje 34.8810 128.6250 1.5 day | 거제도 포로수용소 유적공원|巨济岛战俘营遗址公园|Geoje POW Camp Historic Park|巨済島捕虜収容所遺跡公園 | 6·25 전쟁 포로수용소를 재현한 공원 | Park recreating the Korean War prisoner camp | 거제시 계룡로 61
+geoje_maemi palace geoje 34.9682 128.7051 0.75 day | 매미성|蝉城|Maemi Castle|メミ城 | 한 사람이 쌓은 바닷가 돌성 | Seaside stone wall built by one man | 거제시 장목면 복항길
+geoje_gohyeon food geoje 34.8864 128.6226 1 am | 고현시장|古县市场|Gohyeon Market|古県市場 | 거제 시내 큰 전통시장 | Main traditional market in Geoje | 거제시 고현동
+geoje_jangseungpo food geoje 34.8680 128.7290 1 lunch | 장승포항|长承浦港|Jangseungpo Port|長承浦港 | 해산물 식당이 모인 항구 | Port with seafood restaurants | 거제시 장승포동
+geoje_oepo food geoje 34.9440 128.7230 1 lunch | 외포항|外浦港|Oepo Port|外浦港 | 겨울 대구로 알려진 항구 | Port known for winter cod | 거제시 장목면 외포리
+yangyang_naksansa palace yangyang 38.1245 128.6291 1.5 am | 낙산사|洛山寺|Naksansa Temple|洛山寺 | 바닷가 절벽 위 절 · 홍련암 | Clifftop seaside temple with Hongnyeonam | 양양군 강현면 낙산사로 100
+yangyang_naksanbeach nature yangyang 38.1156 128.6360 1 day | 낙산해수욕장|洛山海水浴场|Naksan Beach|洛山海水浴場 | 넓은 모래 해변 | Wide sandy beach | 양양군 강현면 주청리
+yangyang_hajodae nature yangyang 38.0231 128.7252 0.75 day | 하조대|河赵台|Hajodae|河趙台 | 바다 위 바위 절벽과 정자 | Rocky sea cliff with a pavilion | 양양군 현북면 하광정리
+yangyang_surfy fun yangyang 38.0300 128.7140 2 day | 서피비치|冲浪海滩|Surfyy Beach|サーフィービーチ | 서핑 강습과 해변 바 | Surf lessons and beach bars | 양양군 현북면 하광정리
+yangyang_jukdo nature yangyang 37.9756 128.7596 1 day | 죽도해변|竹岛海边|Jukdo Beach|竹島海辺 | 서핑 해변 · 죽도정 | Surf beach with Jukdo pavilion | 양양군 현남면 시변리
+yangyang_hyuhyuam palace yangyang 37.9629 128.7653 0.75 am | 휴휴암|休休庵|Hyuhyuam Hermitage|休休庵 | 바닷가 바위 위 작은 절 | Small temple on seaside rocks | 양양군 현남면 광진리
+yangyang_market food yangyang 38.0750 128.6190 1 am | 양양전통시장|襄阳传统市场|Yangyang Market|襄陽伝統市場 | 5일장(끝자리 4·9일) | Five-day market (dates ending 4 and 9) | 양양군 양양읍 남문리
+yangyang_naksanport food yangyang 38.1230 128.6330 1 lunch | 낙산항|洛山港|Naksan Port|洛山港 | 회·해산물 항구 | Port for raw fish and seafood | 양양군 강현면 전진리
+yangyang_mulchi food yangyang 38.1450 128.6150 1 lunch | 물치항|勿淄港|Mulchi Port|勿淄港 | 회센터가 있는 작은 항구 | Small port with a fish market | 양양군 강현면 물치리
+yangyang_yangridan cafe yangyang 37.9700 128.7610 1.5 eve | 양리단길(인구해변)|襄理团街|Yangridan-gil (Ingu Beach)|ヤンリダンキル | 서핑 해변 앞 카페·식당 거리 | Café and restaurant street by the surf beach | 양양군 현남면 인구리
+pyeongchang_woljeongsa palace pyeongchang 37.7319 128.5920 1.5 am | 월정사|月精寺|Woljeongsa Temple|月精寺 | 전나무 숲길이 있는 오대산 절 | Odaesan temple with a fir-tree forest path | 평창군 진부면 오대산로 374-8
+pyeongchang_sangwonsa palace pyeongchang 37.7864 128.5640 1 am | 상원사|上院寺|Sangwonsa Temple|上院寺 | 오대산 깊은 곳의 절 | Temple deep in Odaesan | 평창군 진부면 오대산로 1211-14
+pyeongchang_sheep nature pyeongchang 37.6895 128.7533 1.5 day | 대관령 양떼목장|大关岭羊群牧场|Daegwallyeong Sheep Farm|大関嶺羊牧場 | 언덕 초원과 양 | Hillside pasture with sheep | 평창군 대관령면 대관령마루길 483-32
+pyeongchang_samyang nature pyeongchang 37.6890 128.7140 2 day | 대관령 삼양목장|大关岭三养牧场|Daegwallyeong Samyang Ranch|大関嶺三養牧場 | 풍차가 선 넓은 초원 목장 | Vast hilltop ranch with wind turbines | 평창군 대관령면 꽃밭양지길 708-9
+pyeongchang_hyoseok palace pyeongchang 37.6170 128.3660 1 day | 이효석문화마을|李孝石文化村|Lee Hyo-seok Culture Village|李孝石文化村 | '메밀꽃 필 무렵'의 봉평 · 가을 메밀꽃 | Bongpyeong, setting of a famous story; buckwheat flowers in autumn | 평창군 봉평면 효석문학길
+pyeongchang_balwang fun pyeongchang 37.6450 128.6810 2 day | 발왕산 케이블카|发旺山缆车|Balwangsan Cable Car|発旺山ケーブルカー | 정상 스카이워크까지 가는 케이블카 | Cable car to a summit skywalk | 평창군 대관령면 올림픽로 715
+pyeongchang_bongmarket food pyeongchang 37.6200 128.3610 1 lunch | 봉평전통시장|蓬坪传统市场|Bongpyeong Market|蓬坪伝統市場 | 메밀 음식 5일장(끝자리 2·7일) | Five-day market of buckwheat food (dates ending 2 and 7) | 평창군 봉평면 동이장터길
+pyeongchang_jinbumarket food pyeongchang 37.6382 128.5580 1 lunch | 진부전통시장|珍富传统市场|Jinbu Market|珍富伝統市場 | 산채·감자 먹거리 5일장 | Five-day market with mountain greens and potato snacks | 평창군 진부면 진부리
+jeongseon_arirang food jeongseon 37.3803 128.6647 1.5 lunch | 정선아리랑시장|旌善阿里郎市场|Jeongseon Arirang Market|旌善アリラン市場 | 곤드레밥·메밀전 5일장(끝자리 2·7일) | Five-day market for gondre rice and buckwheat pancakes | 정선군 정선읍 5일장길 37
+jeongseon_byeongbangchi nature jeongseon 37.3830 128.6320 1 day | 병방치 스카이워크|丙放峙天空步道|Byeongbangchi Skywalk|丙放峙スカイウォーク | 한반도 지형이 보이는 유리 전망대 | Glass lookout over a Korea-shaped river bend | 정선군 정선읍 병방치길 225
+jeongseon_auraji nature jeongseon 37.4729 128.7221 1 day | 아우라지|阿乌拉吉|Auraji|アウラジ | 두 물줄기가 만나는 나루 · 정선아리랑 발상지 | River confluence, home of Jeongseon Arirang | 정선군 여량면 여량리
+jeongseon_railbike fun jeongseon 37.4885 128.7376 1.5 day | 정선레일바이크(구절리)|旌善铁路自行车|Jeongseon Rail Bike|旌善レールバイク | 옛 철길을 달리는 레일바이크 | Rail bikes on an old railway line | 정선군 여량면 노추산로 745
+jeongseon_hwaam nature jeongseon 37.3491 128.7942 1.5 day | 화암동굴|画岩洞窟|Hwaam Cave|画岩洞窟 | 옛 금광과 석회 동굴 | Old gold mine and limestone cave | 정선군 화암면 화암동굴길 12
+jeongseon_mindungsan nature jeongseon 37.2453 128.7730 3 day | 민둥산|民屯山|Mindungsan|民屯山 | 가을 억새로 알려진 산 | Mountain famous for autumn silver grass | 정선군 남면 무릉리
+jeongseon_high1 fun jeongseon 37.2117 128.8213 3 day | 하이원리조트|High1度假村|High1 Resort|ハイワンリゾート | 스키장·곤돌라·리조트 | Ski resort with a gondola | 정선군 고한읍 하이원길 424
+jeongseon_samtan fun jeongseon 37.1854 128.8819 1.5 day | 삼탄아트마인|三炭艺术矿山|Samtan Art Mine|三炭アートマイン | 옛 탄광을 바꾼 예술 공간 | Former coal mine turned art space | 정선군 고한읍 함백산로 1445-44
+taean_kkotji nature taean 36.5022 126.3361 1 eve | 꽃지해수욕장|花地海水浴场|Kkotji Beach|コッチ海水浴場 | 할미·할아비 바위 노을 | Sunset over the Halmi and Halabi rocks | 태안군 안면읍 승언리
+taean_anmyeonam palace taean 36.5595 126.3744 0.75 day | 안면암|安眠庵|Anmyeonam Temple|安眠庵 | 바다 위 부교와 부상탑 | Temple with a floating bridge and pagoda | 태안군 안면읍 정당리
+taean_sinduri nature taean 36.8330 126.1950 1 day | 신두리 해안사구|新斗里海岸沙丘|Sinduri Coastal Dunes|新斗里海岸砂丘 | 국내 최대 해안 모래언덕 | Korea's largest coastal sand dunes | 태안군 원북면 신두리
+taean_mallipo nature taean 36.7879 126.1440 1 eve | 만리포해수욕장|万里浦海水浴场|Mallipo Beach|万里浦海水浴場 | 넓은 해변 · 서핑 | Wide beach for surfing | 태안군 소원면 모항리
+taean_chollipo nature taean 36.7989 126.1495 1.5 day | 천리포수목원|千里浦树木园|Chollipo Arboretum|千里浦樹木園 | 바닷가 수목원 | Seaside arboretum | 태안군 소원면 천리포1길 187
+taean_baeksajang food taean 36.5870 126.3200 1 lunch | 백사장항|白沙场港|Baeksajang Port|白沙場港 | 가을 대하·꽃게 항구 | Port for autumn prawns and crab | 태안군 안면읍 창기리
+taean_moha food taean 36.7740 126.1360 1 lunch | 모항항|茅项港|Mohang Port|茅項港 | 회·해산물 작은 항구 | Small port for raw fish and seafood | 태안군 소원면 모항리
+taean_seobu food taean 36.7550 126.2950 1 am | 태안 서부시장|泰安西部市场|Taean Seobu Market|泰安西部市場 | 읍내 수산·전통시장 | Town seafood and traditional market | 태안군 태안읍 동문리
+taean_sinjin food taean 36.6770 126.1320 1 lunch | 신진도항|新津岛港|Sinjindo Port|新津島港 | 우럭·꽃게 항구 · 안흥 | Port for rockfish and crab at Anheung | 태안군 근흥면 신진도리
+boryeong_daecheon nature boryeong 36.3113 126.5127 1.5 eve | 대천해수욕장|大川海水浴场|Daecheon Beach|大川海水浴場 | 머드축제의 넓은 해변 | Wide beach of the Mud Festival | 보령시 신흑동
+boryeong_skybike fun boryeong 36.3060 126.5150 1 day | 대천 스카이바이크|大川空中自行车|Daecheon Sky Bike|大川スカイバイク | 해변 위 레일바이크 | Rail bikes above the beach | 보령시 신흑동
+boryeong_muchangpo nature boryeong 36.2448 126.5361 1 day | 무창포해수욕장|务昌浦海水浴场|Muchangpo Beach|務昌浦海水浴場 | 바닷길이 열리는 해변 | Beach where a sea path appears at low tide | 보령시 웅천읍 열린바다1길
+boryeong_sanghwawon nature boryeong 36.2650 126.5280 1.5 day | 죽도 상화원|竹岛尚和园|Sanghwawon Garden, Jukdo|竹島尚和園 | 섬 전체 회랑 정원 · 주말 개방 | Island garden with a covered walkway, open weekends | 보령시 남포면 남포방조제로 408-52
+boryeong_seongjusa palace boryeong 36.3540 126.6550 0.75 day | 성주사지|圣住寺址|Seongjusa Temple Site|聖住寺址 | 신라 큰 절터와 석탑 | Silla temple ruins with stone pagodas | 보령시 성주면 성주리
+boryeong_coal palace boryeong 36.3261 126.6527 1 day | 보령석탄박물관|保宁煤炭博物馆|Boryeong Coal Museum|保寧石炭博物館 | 옛 탄광 이야기 박물관 | Museum of the old coal mines | 보령시 성주면 성주리
+boryeong_port food boryeong 36.3290 126.5080 1 lunch | 대천항 수산시장|大川港水产市场|Daecheon Port Fish Market|大川港水産市場 | 회·조개구이 수산시장 | Fish market for raw fish and grilled shellfish | 보령시 신흑동
+boryeong_jungang food boryeong 36.3509 126.5930 1 am | 보령 중앙시장|保宁中央市场|Boryeong Jungang Market|保寧中央市場 | 대천 시내 전통시장 | Traditional market in Daecheon town | 보령시 대천동
+gongju_gongsanseong palace gongju 36.4627 127.1272 1.5 day | 공산성|公山城|Gongsanseong Fortress|公山城 | 금강 옆 백제 산성 · 유네스코 세계유산 | Baekje fortress by the Geumgang, UNESCO site | 공주시 웅진로 280
+gongju_royaltombs palace gongju 36.4610 127.1120 1 day | 무령왕릉과 왕릉원|武宁王陵与王陵园|Royal Tombs of King Muryeong|武寧王陵と王陵園 | 백제 왕릉 · 유네스코 세계유산 | Baekje royal tombs, UNESCO site | 공주시 왕릉로 37
+gongju_museum palace gongju 36.4655 127.1123 1.5 day | 국립공주박물관|国立公州博物馆|Gongju National Museum|国立公州博物館 | 무령왕릉 출토 유물 전시 | Treasures from King Muryeong's tomb | 공주시 관광단지길 34
+gongju_magoksa palace gongju 36.5471 127.0154 1.5 day | 마곡사|麻谷寺|Magoksa Temple|麻谷寺 | 계곡 속 산사 · 유네스코 세계유산 | Valley mountain temple, UNESCO site | 공주시 사곡면 마곡사로 966
+gongju_gapsa palace gongju 36.3654 127.1877 1.5 day | 갑사|甲寺|Gapsa Temple|甲寺 | 계룡산 서쪽 절 · 가을 단풍 | Temple on Gyeryongsan known for autumn leaves | 공주시 계룡면 갑사로 567-3
+gongju_seokjangni palace gongju 36.4476 127.1895 1 day | 석장리박물관|石壮里博物馆|Seokjang-ri Museum|石壮里博物館 | 구석기 유적 박물관 | Paleolithic site museum | 공주시 금벽로 990
+gongju_sanseong food gongju 36.4577 127.1233 1 lunch | 공주 산성시장|公州山城市场|Gongju Sanseong Market|公州山城市場 | 국밥·알밤 먹거리 시장 | Market for gukbap and chestnut snacks | 공주시 산성동
+gongju_jeminchon cafe gongju 36.4540 127.1220 1 day | 제민천 카페 거리|济民川咖啡街|Jeminchon Café Street|済民川カフェ通り | 원도심 개천 옆 카페·책방 | Cafés and bookshops along a downtown stream | 공주시 반죽동·봉황동
+ganghwa_dolmen palace ganghwa 37.7739 126.4372 0.75 day | 강화 고인돌 유적|江华支石墓遗址|Ganghwa Dolmen Site|江華支石墓遺跡 | 큰 탁자식 고인돌 · 유네스코 세계유산 | Large table dolmen, UNESCO site | 인천시 강화군 하점면 부근리
+ganghwa_jeondeungsa palace ganghwa 37.6630 126.5370 1.5 day | 전등사|传灯寺|Jeondeungsa Temple|伝灯寺 | 삼랑성 안의 오래된 절 | Old temple inside Samnangseong fortress | 인천시 강화군 길상면 전등사로 37-41
+ganghwa_manisan nature ganghwa 37.6155 126.4297 3 am | 마니산|摩尼山|Manisan|摩尼山 | 참성단이 있는 산 · 바다 전망 | Mountain with the Chamseongdan altar and sea views | 인천시 강화군 화도면 마니산로
+ganghwa_bomunsa palace ganghwa 37.7110 126.3070 1.5 day | 석모도 보문사|席毛岛普门寺|Bomunsa Temple, Seongmodo|席毛島普門寺 | 바다가 보이는 마애불 절 | Temple with a rock-carved Buddha facing the sea | 인천시 강화군 삼산면 삼산남로 828번길 44
+ganghwa_dongmak nature ganghwa 37.5921 126.4590 1 eve | 동막해변|东幕海边|Dongmak Beach|東幕海辺 | 갯벌과 노을 해변 | Mudflat beach for sunsets | 인천시 강화군 화도면 동막리
+ganghwa_gwangseongbo palace ganghwa 37.6639 126.5278 0.75 day | 광성보|广城堡|Gwangseongbo Fortress|広城堡 | 바닷가 옛 요새 | Old seaside fortification | 인천시 강화군 불은면 덕성리
+ganghwa_joyang cafe ganghwa 37.7480 126.4840 1.5 day | 조양방직|朝阳纺织|Joyang Bangjik|朝陽紡織 | 옛 방직공장을 고친 카페 | Café in a converted old textile mill | 인천시 강화군 강화읍 향나무길5번길 12
+ganghwa_pungmul food ganghwa 37.7414 126.4928 1 lunch | 강화풍물시장|江华风物市场|Ganghwa Pungmul Market|江華風物市場 | 순무김치·밴댕이 먹거리 시장 | Market for turnip kimchi and small herring dishes | 인천시 강화군 강화읍 중앙로 17-9
+ganghwa_oepo food ganghwa 37.7000 126.3720 1 lunch | 외포리 젓갈시장|外浦里鱼酱市场|Oepo-ri Salted Seafood Market|外浦里塩辛市場 | 젓갈과 해산물 항구 시장 | Port market for salted seafood | 인천시 강화군 내가면 외포리
+ganghwa_peace palace ganghwa 37.8264 126.4329 1 day | 강화 평화전망대|江华和平展望台|Ganghwa Peace Observatory|江華平和展望台 | 바다 건너 북한이 보이는 전망대 | Observatory looking across the water to North Korea | 인천시 강화군 양사면 전망대로 797
 """
 OV = r"""
 cb_z2 | P cb_magellan palace 10.2936 123.9020 0.3 | 마젤란 십자가||Magellan's Cross| | 산토니뇨 성당 옆 십자가 정자 | Cross kiosk beside the Basilica del Santo Niño | Magellan's Cross Cebu

@@ -49,7 +49,15 @@ const REGIONS = {
   pocheon:   { lat: 37.9500, lng: 127.2400, sub: false, air: 'ICN', fromSeoul: 80, t: ['포천', '抱川', 'Pocheon', '抱川'] },
   buyeo:     { lat: 36.278, lng: 126.913, sub: false, air: 'ICN', fromSeoul: 120, t: ['부여', '扶余', 'Buyeo', '扶余'] },
   asan:      { lat: 36.781, lng: 127.003, sub: false, air: 'ICN', fromSeoul: 120, t: ['아산', '牙山', 'Asan', '牙山'] },
-  namwon:    { lat: 35.41, lng: 127.382, sub: false, air: 'ICN', fromSeoul: 120, t: ['남원', '南原', 'Namwon', '南原'] }
+  namwon:    { lat: 35.41, lng: 127.382, sub: false, air: 'ICN', fromSeoul: 120, t: ['남원', '南原', 'Namwon', '南原'] },
+  geoje: { lat: 34.88, lng: 128.62, sub: false, air: 'ICN', fromSeoul: 270, t: ["거제", "巨济", "Geoje", "巨済"] },
+  yangyang: { lat: 38.075, lng: 128.62, sub: false, air: 'ICN', fromSeoul: 150, t: ["양양", "襄阳", "Yangyang", "襄陽"] },
+  pyeongchang: { lat: 37.64, lng: 128.56, sub: false, air: 'ICN', fromSeoul: 100, t: ["평창", "平昌", "Pyeongchang", "平昌"] },
+  jeongseon: { lat: 37.38, lng: 128.66, sub: false, air: 'ICN', fromSeoul: 180, t: ["정선", "旌善", "Jeongseon", "旌善"] },
+  taean: { lat: 36.75, lng: 126.3, sub: false, air: 'ICN', fromSeoul: 150, t: ["태안", "泰安", "Taean", "泰安"] },
+  boryeong: { lat: 36.335, lng: 126.6, sub: false, air: 'ICN', fromSeoul: 150, t: ["보령", "保宁", "Boryeong", "保寧"] },
+  gongju: { lat: 36.46, lng: 127.12, sub: false, air: 'ICN', fromSeoul: 100, t: ["공주", "公州", "Gongju", "公州"] },
+  ganghwa: { lat: 37.747, lng: 126.488, sub: false, air: 'ICN', fromSeoul: 90, t: ["강화", "江华", "Ganghwa", "江華"] }
 };
 const KR_IDS = Object.keys(REGIONS);
 for (const r of KR_IDS) REGIONS[r].cc = 'kr';
@@ -172,10 +180,34 @@ const STAYS = [
   ["jc_stay_station", "jecheon", 37.1285, 128.2045, ["제천역 주변", "堤川站周边", "Jecheon Station area", "堤川駅周辺"], ["KTX로 오가기 편하고 시내 시장·의림지로 움직이기 좋아요", "乘KTX往返方便，便于前往市区市场和义林池", "Handy for KTX arrivals, the downtown market and Uirimji", "KTXで行き来しやすく、市内の市場や義林池へも便利"]],
   ["jc_stay_cheongpung", "jecheon", 37.001, 128.168, ["청풍호 주변 (청풍면)", "清风湖周边（清风面）", "Cheongpung Lake area", "清風湖周辺（清風面）"], ["케이블카와 문화유산단지를 아침부터 보기 좋은 거점 (차가 편해요)", "便于清早游览缆车和文化遗产园区（建议自驾）", "A base for early visits to the cable car and heritage complex; a car helps", "ケーブルカーと文化遺産団地を朝から回る拠点（車が便利）"]],
   ["pc_stay_sanjeong", "pocheon", 38.069, 127.317, ["산정호수 주변 (영북면)", "山井湖周边（永北面）", "Sanjeong Lake area (Yeongbuk-myeon)", "山井湖周辺（永北面）"], ["호수를 아침에 걷고 하늘다리 쪽으로 이어 가기 좋은 거점", "清晨环湖散步后前往天空桥方向的合适据点", "A base for morning lake walks and the Hantan River sights", "朝の湖散歩とハヌル橋方面に便利な拠点"]],
-  ["pc_stay_town", "pocheon", 37.8945, 127.2, ["포천 시내 (신읍동)", "抱川市区（新邑洞）", "Central Pocheon (Sineup-dong)", "抱川市内（新邑洞）"], ["버스로 도착해 아트밸리·허브아일랜드 쪽으로 움직이기 좋은 중심가", "乘巴士抵达后前往艺术谷、香草岛较方便的市中心", "Town centre handy for bus arrivals, Art Valley and Herb Island", "バス到着後、アートバレーやハーブアイランドへ向かいやすい中心街"]]
+  ["pc_stay_town", "pocheon", 37.8945, 127.2, ["포천 시내 (신읍동)", "抱川市区（新邑洞）", "Central Pocheon (Sineup-dong)", "抱川市内（新邑洞）"], ["버스로 도착해 아트밸리·허브아일랜드 쪽으로 움직이기 좋은 중심가", "乘巴士抵达后前往艺术谷、香草岛较方便的市中心", "Town centre handy for bus arrivals, Art Valley and Herb Island", "バス到着後、アートバレーやハーブアイランドへ向かいやすい中心街"]],
+  ["geoje_stay_gohyeon", "geoje", 34.885, 128.622, ["고현 시내·거제터미널 주변", "古县市区·巨济客运站周边", "Gohyeon downtown & Geoje bus terminal", "古県市内・巨済ターミナル周辺"], ["버스 도착과 시장·포로수용소 유적공원에 가까워요", "靠近客运站、市场和战俘营遗址公园", "Close to the bus terminal, market and POW camp park", "バス到着や市場・捕虜収容所跡に近い"]],
+  ["geoje_stay_jisepo", "geoje", 34.83, 128.705, ["지세포·장승포 해안", "知世浦·长承浦海岸", "Jisepo & Jangseungpo coast", "知世浦・長承浦の海岸"], ["외도 유람선과 남쪽 해안 드라이브에 편해요", "方便乘外岛游船和南部海岸自驾", "Handy for Oedo cruises and the southern coast drive", "外島の遊覧船や南の海岸ドライブに便利"]],
+  ["yangyang_stay_naksan", "yangyang", 38.12, 128.628, ["낙산해변 주변", "洛山海边周边", "Naksan Beach area", "洛山海辺周辺"], ["낙산사 일출과 항구 회센터를 걸어서 다녀요", "步行可到洛山寺日出和港口海鲜", "Walk to Naksansa sunrise and the port fish market", "洛山寺の日の出や港の刺身センターへ歩いて行ける"]],
+  ["yangyang_stay_ingu", "yangyang", 37.971, 128.76, ["죽도·인구해변 주변", "竹岛·人邱海边周边", "Jukdo & Ingu beaches", "竹島・人邱海辺周辺"], ["서핑 강습과 양리단길 카페·식당이 가까워요", "靠近冲浪课程和襄理团街咖啡餐厅", "Close to surf schools and Yangridan-gil cafés", "サーフィン教室やヤンリダンキルのカフェに近い"]],
+  ["pyeongchang_stay_jinbu", "pyeongchang", 37.639, 128.562, ["진부역(오대산역) 주변", "珍富站（五台山站）周边", "Jinbu (Odaesan) Station area", "珍富（五台山）駅周辺"], ["KTX로 도착해 월정사·상원사로 가기 편해요", "乘KTX抵达，去月精寺、上院寺方便", "Arrive by KTX and head to Woljeongsa and Sangwonsa", "KTXで着いて月精寺・上院寺へ行きやすい"]],
+  ["pyeongchang_stay_daegwallyeong", "pyeongchang", 37.68, 128.715, ["대관령면 횡계 시내", "大关岭面横溪市区", "Hoenggye town, Daegwallyeong", "大関嶺面横渓の市街"], ["양떼목장·삼양목장·발왕산에 가까워요", "靠近羊群牧场、三养牧场和发旺山", "Close to the sheep farm, Samyang Ranch and Balwangsan", "羊牧場・三養牧場・発旺山に近い"]],
+  ["jeongseon_stay_town", "jeongseon", 37.38, 128.66, ["정선읍 시내 (아리랑시장 주변)", "旌善邑市区（阿里郎市场周边）", "Jeongseon town (near Arirang Market)", "旌善邑市内（アリラン市場周辺）"], ["5일장과 병방치 스카이워크로 가기 편해요", "去五日集市和丙放峙天空步道方便", "Handy for the five-day market and Byeongbangchi Skywalk", "五日市や丙放峙スカイウォークに行きやすい"]],
+  ["jeongseon_stay_gohan", "jeongseon", 37.205, 128.84, ["고한·하이원 주변", "古汗·High1周边", "Gohan & High1 area", "古汗・ハイワン周辺"], ["하이원리조트·삼탄아트마인·민둥산에 가까워요", "靠近High1度假村、三炭艺术矿山和民屯山", "Close to High1 Resort, Samtan Art Mine and Mindungsan", "ハイワンリゾート・三炭アートマイン・民屯山に近い"]],
+  ["taean_stay_anmyeon", "taean", 36.497, 126.34, ["안면도 꽃지해변 주변", "安眠岛花地海边周边", "Kkotji Beach, Anmyeondo", "安眠島コッチ海辺周辺"], ["꽃지 노을과 백사장항·안면암에 가까워요", "靠近花地日落、白沙场港和安眠庵", "Close to Kkotji sunsets, Baeksajang Port and Anmyeonam", "コッチの夕日や白沙場港・安眠庵に近い"]],
+  ["taean_stay_mallipo", "taean", 36.786, 126.143, ["만리포해변 주변", "万里浦海边周边", "Mallipo Beach area", "万里浦海辺周辺"], ["천리포수목원·신두리 사구로 가기 편해요", "去千里浦树木园和新斗里沙丘方便", "Handy for Chollipo Arboretum and the Sinduri dunes", "千里浦樹木園や新斗里砂丘へ行きやすい"]],
+  ["boryeong_stay_beach", "boryeong", 36.315, 126.513, ["대천해수욕장 주변", "大川海水浴场周边", "Daecheon Beach area", "大川海水浴場周辺"], ["해변·스카이바이크·대천항을 걸어서 다녀요", "步行可到海滩、空中自行车和大川港", "Walk to the beach, sky bike and Daecheon Port", "海辺・スカイバイク・大川港へ歩いて行ける"]],
+  ["boryeong_stay_station", "boryeong", 36.344, 126.597, ["대천역·보령 시내 주변", "大川站·保宁市区周边", "Daecheon Station & downtown", "大川駅・保寧市内周辺"], ["열차로 도착해 시장과 성주산 쪽으로 가기 편해요", "乘火车抵达，去市场和圣住山方向方便", "Arrive by train; handy for the market and Seongjusan side", "列車で着いて市場や聖住山方面へ行きやすい"]],
+  ["gongju_stay_old", "gongju", 36.457, 127.123, ["공주 원도심 (공산성·제민천 주변)", "公州老城区（公山城·济民川周边）", "Old Gongju (Gongsanseong & Jeminchon)", "公州旧市街（公山城・済民川周辺）"], ["공산성·왕릉원·산성시장을 걸어서 다녀요", "步行可到公山城、王陵园和山城市场", "Walk to Gongsanseong, the royal tombs and Sanseong Market", "公山城・王陵園・山城市場へ歩いて行ける"]],
+  ["gongju_stay_terminal", "gongju", 36.47, 127.14, ["공주종합버스터미널 주변 (신관동)", "公州综合客运站周边（新官洞）", "Gongju bus terminal area (Singwan-dong)", "公州総合バスターミナル周辺（新官洞）"], ["버스로 도착해 금강을 건너 원도심으로 가기 편해요", "乘巴士抵达，过锦江去老城区方便", "Arrive by bus and cross the Geumgang to the old town", "バスで着いて錦江を渡り旧市街へ行きやすい"]],
+  ["ganghwa_stay_town", "ganghwa", 37.747, 126.488, ["강화읍 시내 (터미널·풍물시장 주변)", "江华邑市区（客运站·风物市场周边）", "Ganghwa town (terminal & Pungmul Market)", "江華邑市内（ターミナル・風物市場周辺）"], ["고인돌·조양방직·시장을 가까이 다녀요", "靠近支石墓、朝阳纺织和市场", "Close to the dolmen, Joyang Bangjik and the market", "支石墓・朝陽紡織・市場に近い"]],
+  ["ganghwa_stay_south", "ganghwa", 37.62, 126.46, ["화도면 (마니산·동막해변 주변)", "华道面（摩尼山·东幕海边周边）", "Hwado-myeon (Manisan & Dongmak Beach)", "華道面（摩尼山・東幕海辺周辺）"], ["마니산 등산과 갯벌 노을에 가까워요", "靠近摩尼山登山和滩涂日落", "Close to Manisan hikes and mudflat sunsets", "摩尼山登山や干潟の夕日に近い"]],
 ].concat(OVD.stays).map(([id, r, lat, lng, t, st]) => ({ id, r, lat, lng, t, st }));
 const STAY_BY = Object.fromEntries(STAYS.map(s => [s.id, s]));
 const REGION_TAG = {
+  geoje: ["바람의 언덕과 외도, 몽돌해변이 있는 남해안 섬", "有风之丘、外岛和卵石海滩的南海岸岛屿", "A south-coast island of Windy Hill, Oedo and pebble beaches", "風の丘と外島、玉石の浜がある南海岸の島"],
+  yangyang: ["낙산사와 서핑 해변의 동해안", "有洛山寺和冲浪海滩的东海岸", "East coast of Naksansa and surf beaches", "洛山寺とサーフビーチの東海岸"],
+  pyeongchang: ["오대산 절과 대관령 목장, 봉평 메밀의 고원", "五台山古寺、大关岭牧场和蓬坪荞麦的高原", "Highlands of Odaesan temples, Daegwallyeong ranches and Bongpyeong buckwheat", "五台山の寺と大関嶺の牧場、蓬坪のそばの高原"],
+  jeongseon: ["아리랑시장과 레일바이크, 스카이워크의 강원 산골", "有阿里郎市场、铁路自行车和天空步道的江原山乡", "Gangwon mountains with Arirang Market, rail bikes and a skywalk", "アリラン市場とレールバイク、スカイウォークの江原の山里"],
+  taean: ["꽃지 노을과 해안사구, 항구 해산물의 서해안", "花地日落、海岸沙丘与港口海鲜的西海岸", "West coast of Kkotji sunsets, sand dunes and port seafood", "コッチの夕日と海岸砂丘、港の海鮮の西海岸"],
+  boryeong: ["대천해수욕장과 대천항, 열차로 가는 서해안", "大川海水浴场和大川港，可乘火车抵达的西海岸", "West coast of Daecheon Beach and port, reachable by train", "大川海水浴場と大川港、列車で行ける西海岸"],
+  gongju: ["공산성과 무령왕릉, 백제 유적의 도시", "公山城与武宁王陵，百济遗迹之城", "City of Gongsanseong, King Muryeong and Baekje heritage", "公山城と武寧王陵、百済遺跡の街"],
+  ganghwa: ["고인돌과 전등사, 갯벌 노을이 있는 서울 가까운 섬", "有支石墓、传灯寺和滩涂日落、离首尔近的岛", "Island near Seoul with dolmens, Jeondeungsa and mudflat sunsets", "支石墓と伝灯寺、干潟の夕日があるソウル近郊の島"],
   seoul: ['궁궐과 쇼핑, K-뷰티의 중심', '宫殿、购物与韩式美容中心', 'Palaces, shopping and K-beauty', '宮殿とショッピング、Kビューティーの中心'],
   busan: ['바다와 시장, 야경의 도시', '大海、市场与夜景之城', 'Beaches, markets and night views', '海と市場、夜景の街'],
   jeju: ['화산섬 자연과 바다 카페', '火山岛自然与海边咖啡馆', 'Volcanic nature and seaside cafés', '火山島の自然と海辺カフェ'],

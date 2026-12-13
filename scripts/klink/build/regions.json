@@ -224,6 +224,62 @@
 "ov": false
 },
 {
+"id": "geoje",
+"name": "거제",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yangyang",
+"name": "양양",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "pyeongchang",
+"name": "평창",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "jeongseon",
+"name": "정선",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "taean",
+"name": "태안",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "boryeong",
+"name": "보령",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gongju",
+"name": "공주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "ganghwa",
+"name": "강화",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
 "id": "tokyo",
 "name": "도쿄",
 "cc": "jp",

@@ -1,7 +1,9 @@
 import json, sys, os
 root = sys.argv[1]; out = sys.argv[2]
 src = lambda f: open(os.path.join(root, 'src', f), encoding='utf-8').read()
-places = open(os.path.join(root, 'build', 'places.json'), encoding='utf-8').read()
+import json as _jm
+# 2026-12-13 대표 '사이트가 무거워지지 않게': 데이터는 빈칸 없이 압축해 싣는다
+places = _jm.dumps(_jm.load(open(os.path.join(root, 'build', 'places.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':'))
 _g = json.loads(open(os.path.join(root, 'build', 'geo.json'), encoding='utf-8').read()); _g.pop('diorama', None)   # 3D 거리 모형은 더 쓰지 않는다
 # 2026-12-05 속도 개선 2단계: 지역 경계선(munis·neigh·water·구역 g)은 klink/geo/<지역>.json 으로 나누고, 목록 카드용 작은 윤곽(thumbs)만 미리 만들어 넣는다
 import math, hashlib
@@ -44,7 +46,7 @@ if os.path.exists(_pj):
 _g['covers'] = _covers
 geo = json.dumps(_g, ensure_ascii=False, separators=(',', ':'))
 ovp = os.path.join(root, 'build', 'overseas.json')
-ov = open(ovp, encoding='utf-8').read() if os.path.exists(ovp) else 'null'
+ov = _jm.dumps(_jm.load(open(ovp, encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) if os.path.exists(ovp) else 'null'
 ap = sys.argv[3] if len(sys.argv) > 3 else ''
 around = open(ap, encoding='utf-8').read() if ap and os.path.exists(ap) else 'null'
 # 2026-12-05 속도 개선: 명소 안내(spots, 약 1.1MB)는 지역별 파일(klink/spots/<지역>.json)로 나누고, 페이지에는 첫 화면 사진만 남긴다

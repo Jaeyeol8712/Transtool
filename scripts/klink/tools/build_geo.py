@@ -91,6 +91,50 @@ GU_T = {
  '완산구':['完山区','Wansan-gu','完山区'],'군산시':['群山市','Gunsan-si','群山市'],'목포시':['木浦市','Mokpo-si','木浦市'],'단양군':['丹阳郡','Danyang-gun','丹陽郡'],'포항시남구':['浦项市南区','Nam-gu, Pohang','浦項市南区'],'포항시북구':['浦项市北区','Buk-gu, Pohang','浦項市北区'],'속초시':['束草市','Sokcho-si','束草市'],'춘천시':['春川市','Chuncheon-si','春川市'],'통영시':['统营市','Tongyeong-si','統営市'],'울주군':['蔚州郡','Ulju-gun','蔚州郡'],'담양군':['潭阳郡','Damyang-gun','潭陽郡'],'가평군':['加平郡','Gapyeong-gun','加平郡'],'연수구':['延寿区','Yeonsu-gu','延寿区'],'남동구':['南洞区','Namdong-gu','南洞区'],'남구':['南区','Nam-gu','南区'],'부평구':['富平区','Bupyeong-gu','富平区'],'계양구':['桂阳区','Gyeyang-gu','桂陽区'],'수성구':['寿城区','Suseong-gu','寿城区'],'달서구':['达西区','Dalseo-gu','達西区'],'덕진구':['德津区','Deokjin-gu','徳津区'],
 }
 ZONES = {
+ 'geoje': [
+           ('geoje_z_south', ['geoje_windhill', 'geoje_sinseondae', 'geoje_haegeumgang', 'geoje_hakdong', 'geoje_oedo'], ['남부 해안 (바람의 언덕·해금강·학동)', '南部海岸（风之丘·海金刚·鹤洞）', 'South coast (Windy Hill, Haegeumgang, Hakdong)', '南部海岸（風の丘・海金剛・鶴洞）']),
+           ('geoje_z_city', ['geoje_pow', 'geoje_gohyeon'], ['고현 시내 (포로수용소·시장)', '古县市区（战俘营·市场）', 'Gohyeon (POW camp, market)', '古県市内（捕虜収容所・市場）']),
+           ('geoje_z_east', ['geoje_jangseungpo', 'geoje_oepo', 'geoje_maemi'], ['동부 항구 (장승포·외포·매미성)', '东部港口（长承浦·外浦·蝉城）', 'East ports (Jangseungpo, Oepo, Maemi Castle)', '東部の港（長承浦・外浦・メミ城）']),
+],
+ 'yangyang': [
+           ('yangyang_z_naksan', ['yangyang_naksansa', 'yangyang_naksanbeach', 'yangyang_naksanport', 'yangyang_mulchi'], ['낙산 (낙산사·해변·항구)', '洛山（洛山寺·海滩·港口）', 'Naksan (temple, beach, ports)', '洛山（洛山寺・海辺・港）']),
+           ('yangyang_z_town', ['yangyang_market'], ['양양읍 (전통시장)', '襄阳邑（传统市场）', 'Yangyang town (market)', '襄陽邑（伝統市場）']),
+           ('yangyang_z_south', ['yangyang_hajodae', 'yangyang_surfy', 'yangyang_jukdo', 'yangyang_hyuhyuam', 'yangyang_yangridan'], ['남쪽 해변 (하조대·서핑 해변·휴휴암)', '南部海滩（河赵台·冲浪海滩·休休庵）', 'South beaches (Hajodae, surf beaches, Hyuhyuam)', '南の海辺（河趙台・サーフビーチ・休休庵）']),
+],
+ 'pyeongchang': [
+           ('pyeongchang_z_odae', ['pyeongchang_woljeongsa', 'pyeongchang_sangwonsa'], ['오대산 (월정사·상원사)', '五台山（月精寺·上院寺）', 'Odaesan (Woljeongsa, Sangwonsa)', '五台山（月精寺・上院寺）']),
+           ('pyeongchang_z_daegwallyeong', ['pyeongchang_sheep', 'pyeongchang_samyang', 'pyeongchang_balwang'], ['대관령 (목장·발왕산)', '大关岭（牧场·发旺山）', 'Daegwallyeong (ranches, Balwangsan)', '大関嶺（牧場・発旺山）']),
+           ('pyeongchang_z_bongpyeong', ['pyeongchang_hyoseok', 'pyeongchang_bongmarket'], ['봉평 (이효석문화마을·시장)', '蓬坪（李孝石文化村·市场）', 'Bongpyeong (culture village, market)', '蓬坪（李孝石文化村・市場）']),
+           ('pyeongchang_z_jinbu', ['pyeongchang_jinbumarket'], ['진부 (전통시장)', '珍富（传统市场）', 'Jinbu (market)', '珍富（伝統市場）']),
+],
+ 'jeongseon': [
+           ('jeongseon_z_town', ['jeongseon_arirang', 'jeongseon_byeongbangchi'], ['정선읍 (아리랑시장·병방치)', '旌善邑（阿里郎市场·丙放峙）', 'Jeongseon town (market, skywalk)', '旌善邑（アリラン市場・丙放峙）']),
+           ('jeongseon_z_north', ['jeongseon_auraji', 'jeongseon_railbike'], ['북부 (아우라지·레일바이크)', '北部（阿乌拉吉·铁路自行车）', 'North (Auraji, rail bike)', '北部（アウラジ・レールバイク）']),
+           ('jeongseon_z_hwaam', ['jeongseon_hwaam'], ['화암면 (화암동굴)', '画岩面（画岩洞窟）', 'Hwaam (cave)', '画岩面（画岩洞窟）']),
+           ('jeongseon_z_south', ['jeongseon_mindungsan', 'jeongseon_high1', 'jeongseon_samtan'], ['남부 (민둥산·하이원·삼탄)', '南部（民屯山·High1·三炭）', 'South (Mindungsan, High1, Samtan)', '南部（民屯山・ハイワン・三炭）']),
+],
+ 'taean': [
+           ('taean_z_anmyeon', ['taean_kkotji', 'taean_anmyeonam', 'taean_baeksajang'], ['안면도 (꽃지·안면암·백사장항)', '安眠岛（花地·安眠庵·白沙场港）', 'Anmyeondo (Kkotji, Anmyeonam, Baeksajang)', '安眠島（コッチ・安眠庵・白沙場港）']),
+           ('taean_z_mallipo', ['taean_mallipo', 'taean_chollipo', 'taean_moha'], ['만리포 (해변·수목원·모항항)', '万里浦（海滩·树木园·茅项港）', 'Mallipo (beach, arboretum, Mohang)', '万里浦（海辺・樹木園・茅項港）']),
+           ('taean_z_north', ['taean_sinduri'], ['원북면 (신두리 사구)', '原北面（新斗里沙丘）', 'Wonbuk (Sinduri dunes)', '原北面（新斗里砂丘）']),
+           ('taean_z_town', ['taean_seobu', 'taean_sinjin'], ['태안읍·근흥 (시장·신진도항)', '泰安邑·近兴（市场·新津岛港）', 'Taean town & Geunheung (market, Sinjindo)', '泰安邑・近興（市場・新津島港）']),
+],
+ 'boryeong': [
+           ('boryeong_z_beach', ['boryeong_daecheon', 'boryeong_skybike', 'boryeong_port'], ['대천해수욕장·대천항', '大川海水浴场·大川港', 'Daecheon Beach & Port', '大川海水浴場・大川港']),
+           ('boryeong_z_south', ['boryeong_muchangpo', 'boryeong_sanghwawon'], ['남쪽 해안 (무창포·상화원)', '南部海岸（务昌浦·尚和园）', 'South coast (Muchangpo, Sanghwawon)', '南の海岸（務昌浦・尚和園）']),
+           ('boryeong_z_inland', ['boryeong_seongjusa', 'boryeong_coal', 'boryeong_jungang'], ['시내·성주산 (시장·성주사지·석탄박물관)', '市区·圣住山（市场·圣住寺址·煤炭博物馆）', 'Downtown & Seongjusan', '市内・聖住山']),
+],
+ 'gongju': [
+           ('gongju_z_city', ['gongju_gongsanseong', 'gongju_royaltombs', 'gongju_museum', 'gongju_sanseong', 'gongju_jeminchon'], ['원도심 (공산성·왕릉원·시장)', '老城区（公山城·王陵园·市场）', 'Old town (fortress, royal tombs, market)', '旧市街（公山城・王陵園・市場）']),
+           ('gongju_z_magok', ['gongju_magoksa'], ['사곡면 (마곡사)', '寺谷面（麻谷寺）', 'Sagok (Magoksa)', '寺谷面（麻谷寺）']),
+           ('gongju_z_gyeryong', ['gongju_gapsa'], ['계룡면 (갑사)', '鸡龙面（甲寺）', 'Gyeryong (Gapsa)', '鶏龍面（甲寺）']),
+           ('gongju_z_seokjang', ['gongju_seokjangni'], ['석장리 (박물관)', '石壮里（博物馆）', 'Seokjang-ri (museum)', '石壮里（博物館）']),
+],
+ 'ganghwa': [
+           ('ganghwa_z_town', ['ganghwa_dolmen', 'ganghwa_pungmul', 'ganghwa_joyang', 'ganghwa_peace'], ['강화읍·북부 (고인돌·시장·조양방직)', '江华邑·北部（支石墓·市场·朝阳纺织）', 'Ganghwa town & north', '江華邑・北部']),
+           ('ganghwa_z_south', ['ganghwa_jeondeungsa', 'ganghwa_manisan', 'ganghwa_dongmak', 'ganghwa_gwangseongbo'], ['남부 (전등사·마니산·동막해변)', '南部（传灯寺·摩尼山·东幕海边）', 'South (Jeondeungsa, Manisan, Dongmak)', '南部（伝灯寺・摩尼山・東幕海辺）']),
+           ('ganghwa_z_seokmo', ['ganghwa_bomunsa', 'ganghwa_oepo'], ['석모도·외포리', '席毛岛·外浦里', 'Seongmodo & Oepo-ri', '席毛島・外浦里']),
+],
  'jecheon': [
            ('jc_zone_city', ['jc_uirimji', 'jc_museum', 'jc_jungang'], ['시내 (의림지·박물관·중앙시장)', '市区（义林池·博物馆·中央市场）', 'Downtown (Uirimji, Museum, Jungang Market)', '市内（義林池・博物館・中央市場）']),
            ('jc_zone_lake', ['jc_cablecar', 'jc_cheongpung', 'jc_oksunbong'], ['청풍호 (케이블카·문화유산단지·출렁다리)', '清风湖（缆车·文化遗产园区·吊桥）', 'Cheongpung Lake (Cable Car, Heritage, Bridge)', '清風湖（ケーブルカー・文化遺産・つり橋）']),

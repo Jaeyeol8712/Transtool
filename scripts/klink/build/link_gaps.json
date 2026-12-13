@@ -1,8 +1,8 @@
 {
  "date": "2026-12-13",
- "places": 905,
- "linked": 593,
- "gaps": 312,
+ "places": 976,
+ "linked": 598,
+ "gaps": 378,
  "note": "글이 연결되지 않은 장소. 이 장소 이름(keys 중 하나)이 본문에 나오는 맛집·제철 글이나 다른 여행 글(3번 이상 또는 제목)을 쓰면 다음 빌드에서 자동 연결",
  "regions": {
   "seoul": [
@@ -774,6 +774,502 @@
     "name": "누웨마루거리",
     "keys": [
      "누웨마루거리"
+    ]
+   }
+  ],
+  "geoje": [
+   {
+    "id": "geoje_oedo",
+    "name": "외도 보타니아",
+    "keys": [
+     "외도 보타니아",
+     "보타니아"
+    ]
+   },
+   {
+    "id": "geoje_hakdong",
+    "name": "학동흑진주몽돌해변",
+    "keys": [
+     "학동흑진주몽돌해변"
+    ]
+   },
+   {
+    "id": "geoje_sinseondae",
+    "name": "신선대",
+    "keys": [
+     "신선대"
+    ]
+   },
+   {
+    "id": "geoje_haegeumgang",
+    "name": "해금강",
+    "keys": [
+     "해금강"
+    ]
+   },
+   {
+    "id": "geoje_pow",
+    "name": "거제도 포로수용소 유적공원",
+    "keys": [
+     "거제도 포로수용소 유적공원",
+     "거제도",
+     "포로수용소",
+     "유적공원"
+    ]
+   },
+   {
+    "id": "geoje_maemi",
+    "name": "매미성",
+    "keys": [
+     "매미성"
+    ]
+   },
+   {
+    "id": "geoje_gohyeon",
+    "name": "고현시장",
+    "keys": [
+     "고현시장"
+    ]
+   },
+   {
+    "id": "geoje_jangseungpo",
+    "name": "장승포항",
+    "keys": [
+     "장승포항"
+    ]
+   }
+  ],
+  "yangyang": [
+   {
+    "id": "yangyang_naksansa",
+    "name": "낙산사",
+    "keys": [
+     "낙산사"
+    ]
+   },
+   {
+    "id": "yangyang_naksanbeach",
+    "name": "낙산해수욕장",
+    "keys": [
+     "낙산해수욕장"
+    ]
+   },
+   {
+    "id": "yangyang_hajodae",
+    "name": "하조대",
+    "keys": [
+     "하조대"
+    ]
+   },
+   {
+    "id": "yangyang_surfy",
+    "name": "서피비치",
+    "keys": [
+     "서피비치"
+    ]
+   },
+   {
+    "id": "yangyang_jukdo",
+    "name": "죽도해변",
+    "keys": [
+     "죽도해변"
+    ]
+   },
+   {
+    "id": "yangyang_hyuhyuam",
+    "name": "휴휴암",
+    "keys": [
+     "휴휴암"
+    ]
+   },
+   {
+    "id": "yangyang_market",
+    "name": "양양전통시장",
+    "keys": [
+     "양양전통시장"
+    ]
+   },
+   {
+    "id": "yangyang_naksanport",
+    "name": "낙산항",
+    "keys": [
+     "낙산항"
+    ]
+   },
+   {
+    "id": "yangyang_mulchi",
+    "name": "물치항",
+    "keys": [
+     "물치항"
+    ]
+   },
+   {
+    "id": "yangyang_yangridan",
+    "name": "양리단길(인구해변)",
+    "keys": [
+     "양리단길(인구해변)",
+     "양리단길",
+     "인구해변"
+    ]
+   }
+  ],
+  "pyeongchang": [
+   {
+    "id": "pyeongchang_woljeongsa",
+    "name": "월정사",
+    "keys": [
+     "월정사"
+    ]
+   },
+   {
+    "id": "pyeongchang_sangwonsa",
+    "name": "상원사",
+    "keys": [
+     "상원사"
+    ]
+   },
+   {
+    "id": "pyeongchang_sheep",
+    "name": "대관령 양떼목장",
+    "keys": [
+     "대관령 양떼목장",
+     "대관령",
+     "양떼목장"
+    ]
+   },
+   {
+    "id": "pyeongchang_samyang",
+    "name": "대관령 삼양목장",
+    "keys": [
+     "대관령 삼양목장",
+     "대관령",
+     "삼양목장"
+    ]
+   },
+   {
+    "id": "pyeongchang_hyoseok",
+    "name": "이효석문화마을",
+    "keys": [
+     "이효석문화마을"
+    ]
+   },
+   {
+    "id": "pyeongchang_balwang",
+    "name": "발왕산 케이블카",
+    "keys": [
+     "발왕산 케이블카",
+     "발왕산"
+    ]
+   },
+   {
+    "id": "pyeongchang_bongmarket",
+    "name": "봉평전통시장",
+    "keys": [
+     "봉평전통시장"
+    ]
+   },
+   {
+    "id": "pyeongchang_jinbumarket",
+    "name": "진부전통시장",
+    "keys": [
+     "진부전통시장"
+    ]
+   }
+  ],
+  "jeongseon": [
+   {
+    "id": "jeongseon_auraji",
+    "name": "아우라지",
+    "keys": [
+     "아우라지"
+    ]
+   },
+   {
+    "id": "jeongseon_railbike",
+    "name": "정선레일바이크(구절리)",
+    "keys": [
+     "정선레일바이크(구절리)",
+     "정선레일바이크",
+     "구절리"
+    ]
+   },
+   {
+    "id": "jeongseon_mindungsan",
+    "name": "민둥산",
+    "keys": [
+     "민둥산"
+    ]
+   },
+   {
+    "id": "jeongseon_high1",
+    "name": "하이원리조트",
+    "keys": [
+     "하이원리조트"
+    ]
+   },
+   {
+    "id": "jeongseon_samtan",
+    "name": "삼탄아트마인",
+    "keys": [
+     "삼탄아트마인"
+    ]
+   }
+  ],
+  "taean": [
+   {
+    "id": "taean_kkotji",
+    "name": "꽃지해수욕장",
+    "keys": [
+     "꽃지해수욕장"
+    ]
+   },
+   {
+    "id": "taean_anmyeonam",
+    "name": "안면암",
+    "keys": [
+     "안면암"
+    ]
+   },
+   {
+    "id": "taean_sinduri",
+    "name": "신두리 해안사구",
+    "keys": [
+     "신두리 해안사구",
+     "신두리",
+     "해안사구"
+    ]
+   },
+   {
+    "id": "taean_mallipo",
+    "name": "만리포해수욕장",
+    "keys": [
+     "만리포해수욕장"
+    ]
+   },
+   {
+    "id": "taean_chollipo",
+    "name": "천리포수목원",
+    "keys": [
+     "천리포수목원"
+    ]
+   },
+   {
+    "id": "taean_baeksajang",
+    "name": "백사장항",
+    "keys": [
+     "백사장항"
+    ]
+   },
+   {
+    "id": "taean_moha",
+    "name": "모항항",
+    "keys": [
+     "모항항"
+    ]
+   },
+   {
+    "id": "taean_seobu",
+    "name": "태안 서부시장",
+    "keys": [
+     "태안 서부시장",
+     "서부시장"
+    ]
+   },
+   {
+    "id": "taean_sinjin",
+    "name": "신진도항",
+    "keys": [
+     "신진도항"
+    ]
+   }
+  ],
+  "boryeong": [
+   {
+    "id": "boryeong_daecheon",
+    "name": "대천해수욕장",
+    "keys": [
+     "대천해수욕장"
+    ]
+   },
+   {
+    "id": "boryeong_skybike",
+    "name": "대천 스카이바이크",
+    "keys": [
+     "대천 스카이바이크",
+     "스카이바이크"
+    ]
+   },
+   {
+    "id": "boryeong_muchangpo",
+    "name": "무창포해수욕장",
+    "keys": [
+     "무창포해수욕장"
+    ]
+   },
+   {
+    "id": "boryeong_sanghwawon",
+    "name": "죽도 상화원",
+    "keys": [
+     "죽도 상화원",
+     "상화원"
+    ]
+   },
+   {
+    "id": "boryeong_seongjusa",
+    "name": "성주사지",
+    "keys": [
+     "성주사지"
+    ]
+   },
+   {
+    "id": "boryeong_coal",
+    "name": "보령석탄박물관",
+    "keys": [
+     "보령석탄박물관"
+    ]
+   },
+   {
+    "id": "boryeong_port",
+    "name": "대천항 수산시장",
+    "keys": [
+     "대천항 수산시장",
+     "대천항"
+    ]
+   },
+   {
+    "id": "boryeong_jungang",
+    "name": "보령 중앙시장",
+    "keys": [
+     "보령 중앙시장"
+    ]
+   }
+  ],
+  "gongju": [
+   {
+    "id": "gongju_gongsanseong",
+    "name": "공산성",
+    "keys": [
+     "공산성"
+    ]
+   },
+   {
+    "id": "gongju_royaltombs",
+    "name": "무령왕릉과 왕릉원",
+    "keys": [
+     "무령왕릉과 왕릉원",
+     "무령왕릉과",
+     "왕릉원"
+    ]
+   },
+   {
+    "id": "gongju_museum",
+    "name": "국립공주박물관",
+    "keys": [
+     "국립공주박물관"
+    ]
+   },
+   {
+    "id": "gongju_magoksa",
+    "name": "마곡사",
+    "keys": [
+     "마곡사"
+    ]
+   },
+   {
+    "id": "gongju_gapsa",
+    "name": "갑사",
+    "keys": []
+   },
+   {
+    "id": "gongju_seokjangni",
+    "name": "석장리박물관",
+    "keys": [
+     "석장리박물관"
+    ]
+   },
+   {
+    "id": "gongju_sanseong",
+    "name": "공주 산성시장",
+    "keys": [
+     "공주 산성시장",
+     "산성시장"
+    ]
+   },
+   {
+    "id": "gongju_jeminchon",
+    "name": "제민천 카페 거리",
+    "keys": [
+     "제민천 카페 거리",
+     "제민천"
+    ]
+   }
+  ],
+  "ganghwa": [
+   {
+    "id": "ganghwa_dolmen",
+    "name": "강화 고인돌 유적",
+    "keys": [
+     "강화 고인돌 유적",
+     "고인돌"
+    ]
+   },
+   {
+    "id": "ganghwa_jeondeungsa",
+    "name": "전등사",
+    "keys": [
+     "전등사"
+    ]
+   },
+   {
+    "id": "ganghwa_manisan",
+    "name": "마니산",
+    "keys": [
+     "마니산"
+    ]
+   },
+   {
+    "id": "ganghwa_bomunsa",
+    "name": "석모도 보문사",
+    "keys": [
+     "석모도 보문사",
+     "석모도",
+     "보문사"
+    ]
+   },
+   {
+    "id": "ganghwa_dongmak",
+    "name": "동막해변",
+    "keys": [
+     "동막해변"
+    ]
+   },
+   {
+    "id": "ganghwa_gwangseongbo",
+    "name": "광성보",
+    "keys": [
+     "광성보"
+    ]
+   },
+   {
+    "id": "ganghwa_joyang",
+    "name": "조양방직",
+    "keys": [
+     "조양방직"
+    ]
+   },
+   {
+    "id": "ganghwa_pungmul",
+    "name": "강화풍물시장",
+    "keys": [
+     "강화풍물시장"
+    ]
+   },
+   {
+    "id": "ganghwa_peace",
+    "name": "강화 평화전망대",
+    "keys": [
+     "강화 평화전망대",
+     "평화전망대"
     ]
    }
   ],
@@ -2524,6 +3020,14 @@
     "name": "간류지마",
     "keys": [
      "간류지마"
+    ]
+   },
+   {
+    "id": "smn_tunnel",
+    "name": "간몬 해저터널 인도",
+    "keys": [
+     "간몬 해저터널 인도",
+     "해저터널"
     ]
    },
    {
