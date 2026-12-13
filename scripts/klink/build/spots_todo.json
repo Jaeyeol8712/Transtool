@@ -1,6 +1,6 @@
 {
  "done": 643,
- "todo": 1557,
+ "todo": 1728,
  "regions": {
   "jeonju": [
    {
@@ -4148,6 +4148,21 @@
     "guide": false
    },
    {
+    "id": "tk_kiyosumi",
+    "name": "기요스미 정원",
+    "guide": false
+   },
+   {
+    "id": "tk_ryogoku",
+    "name": "료고쿠 국기관·에도도쿄박물관",
+    "guide": false
+   },
+   {
+    "id": "tk_ikebukuro",
+    "name": "이케부쿠로 선샤인시티",
+    "guide": false
+   },
+   {
     "id": "tk_ebisu",
     "name": "에비스 요코초",
     "guide": true
@@ -4188,6 +4203,16 @@
     "guide": false
    },
    {
+    "id": "tk_daikanyama",
+    "name": "다이칸야마 쓰타야·거리",
+    "guide": false
+   },
+   {
+    "id": "tk_harajuku_crepe",
+    "name": "하라주쿠 크레페",
+    "guide": true
+   },
+   {
     "id": "tk_harmonica",
     "name": "기치조지 하모니카 요코초",
     "guide": true
@@ -4208,9 +4233,29 @@
     "guide": false
    },
    {
+    "id": "tk_nakano",
+    "name": "나카노 브로드웨이",
+    "guide": false
+   },
+   {
     "id": "tk_toyosu",
     "name": "도요스 시장",
     "guide": false
+   },
+   {
+    "id": "tk_gundam",
+    "name": "오다이바 실물 크기 건담",
+    "guide": true
+   },
+   {
+    "id": "tk_rainbow",
+    "name": "레인보우 브리지 산책로",
+    "guide": false
+   },
+   {
+    "id": "tk_disney",
+    "name": "도쿄 디즈니리조트",
+    "guide": true
    },
    {
     "id": "tk_enoshima",
@@ -4270,6 +4315,16 @@
    {
     "id": "tk_hamarikyu",
     "name": "하마리큐 정원",
+    "guide": false
+   },
+   {
+    "id": "tk_marunouchi",
+    "name": "마루노우치 KITTE 옥상정원",
+    "guide": false
+   },
+   {
+    "id": "tk_nihonbashi",
+    "name": "니혼바시",
     "guide": false
    }
   ],
@@ -4335,6 +4390,16 @@
     "guide": true
    },
    {
+    "id": "os_okonomi",
+    "name": "오코노미야키 (오사카식)",
+    "guide": false
+   },
+   {
+    "id": "os_nipponbashi",
+    "name": "구시카쓰 (신세카이)",
+    "guide": true
+   },
+   {
     "id": "os_tenma",
     "name": "덴마 이자카야 거리",
     "guide": false
@@ -4390,6 +4455,21 @@
     "guide": false
    },
    {
+    "id": "os_hep",
+    "name": "헵 파이브 관람차",
+    "guide": true
+   },
+   {
+    "id": "os_keitaku",
+    "name": "덴노지 공원·게이타쿠엔",
+    "guide": false
+   },
+   {
+    "id": "os_sakuranomiya",
+    "name": "오카와 강변 (사쿠라노미야)",
+    "guide": false
+   },
+   {
     "id": "os_tempozan",
     "name": "덴포잔 대관람차",
     "guide": false
@@ -4398,6 +4478,16 @@
     "id": "os_cupnoodle",
     "name": "컵누들 뮤지엄 오사카 이케다",
     "guide": true
+   },
+   {
+    "id": "os_ussgate",
+    "name": "유니버설 시티워크",
+    "guide": true
+   },
+   {
+    "id": "os_santamaria",
+    "name": "산타마리아 유람선",
+    "guide": false
    },
    {
     "id": "os_himeji",
@@ -4452,6 +4542,16 @@
     "guide": false
    },
    {
+    "id": "ky_matcha",
+    "name": "말차 디저트 (기온)",
+    "guide": true
+   },
+   {
+    "id": "ky_hanamikoji",
+    "name": "하나미코지",
+    "guide": false
+   },
+   {
     "id": "ky_sake",
     "name": "후시미 사케 양조 거리",
     "guide": true
@@ -4464,6 +4564,11 @@
    {
     "id": "ky_tofukuji",
     "name": "도후쿠지",
+    "guide": false
+   },
+   {
+    "id": "ky_fushimi_boat",
+    "name": "짓코쿠부네 뱃놀이",
     "guide": false
    },
    {
@@ -4489,6 +4594,11 @@
    {
     "id": "ky_hozugawa",
     "name": "호즈강 뱃놀이",
+    "guide": false
+   },
+   {
+    "id": "ky_okochi",
+    "name": "오코치 산소",
     "guide": false
    },
    {
@@ -4520,6 +4630,16 @@
     "id": "ky_daitokuji",
     "name": "다이토쿠지",
     "guide": false
+   },
+   {
+    "id": "ky_kitano",
+    "name": "기타노 텐만구",
+    "guide": false
+   },
+   {
+    "id": "ky_shimogamo",
+    "name": "시모가모 신사",
+    "guide": true
    },
    {
     "id": "ky_nishiki",
@@ -4574,6 +4694,16 @@
    {
     "id": "ky_aquarium",
     "name": "교토 수족관",
+    "guide": true
+   },
+   {
+    "id": "ky_tower",
+    "name": "교토 타워",
+    "guide": true
+   },
+   {
+    "id": "ky_railway",
+    "name": "교토 철도박물관",
     "guide": true
    }
   ],
@@ -4634,6 +4764,16 @@
     "guide": false
    },
    {
+    "id": "fk_hakata_machiya",
+    "name": "하카타 마치야 향토관",
+    "guide": true
+   },
+   {
+    "id": "fk_rakusuien",
+    "name": "라쿠스이엔",
+    "guide": false
+   },
+   {
     "id": "fk_yanagibashi",
     "name": "야나기바시 연합시장",
     "guide": false
@@ -4686,6 +4826,16 @@
    {
     "id": "fk_shofukuji",
     "name": "쇼후쿠지",
+    "guide": false
+   },
+   {
+    "id": "fk_akasaka",
+    "name": "케고 신사·텐진 중앙공원",
+    "guide": true
+   },
+   {
+    "id": "fk_mentaiko",
+    "name": "멘타이코 (명란)",
     "guide": false
    },
    {
@@ -4766,6 +4916,16 @@
     "guide": false
    },
    {
+    "id": "sp_mitsui",
+    "name": "삿포로역 쇼핑 (JR 타워·스텔라)",
+    "guide": true
+   },
+   {
+    "id": "sp_snowfest",
+    "name": "삿포로 눈 축제 (2월)",
+    "guide": true
+   },
+   {
     "id": "sp_sakaimachi",
     "name": "오타루 사카이마치 거리",
     "guide": true
@@ -4773,6 +4933,11 @@
    {
     "id": "sp_tenguyama",
     "name": "덴구야마 로프웨이",
+    "guide": true
+   },
+   {
+    "id": "sp_otaru_sushi",
+    "name": "오타루 스시 거리",
     "guide": true
    }
   ],
@@ -4808,6 +4973,16 @@
     "guide": false
    },
    {
+    "id": "ok_kokusai_food",
+    "name": "블루씰 아이스크림·사타안다기",
+    "guide": false
+   },
+   {
+    "id": "ok_dfs",
+    "name": "T 갤러리아 오키나와 면세점",
+    "guide": true
+   },
+   {
     "id": "ok_ashibinaa",
     "name": "아시비나 아울렛",
     "guide": false
@@ -4828,6 +5003,11 @@
     "guide": true
    },
    {
+    "id": "ok_kaichu",
+    "name": "가이추 도로",
+    "guide": false
+   },
+   {
     "id": "ok_bise",
     "name": "비세 후쿠기 가로수길",
     "guide": false
@@ -4845,6 +5025,16 @@
    {
     "id": "ok_kourijima",
     "name": "고우리섬 하트록",
+    "guide": false
+   },
+   {
+    "id": "ok_cape",
+    "name": "헤도 곶",
+    "guide": false
+   },
+   {
+    "id": "ok_emerald",
+    "name": "에메랄드 비치",
     "guide": false
    }
   ],
@@ -4880,6 +5070,11 @@
     "guide": false
    },
    {
+    "id": "ng_science",
+    "name": "나고야시 과학관",
+    "guide": false
+   },
+   {
     "id": "ng_osu_food",
     "name": "오스 상점가 먹거리",
     "guide": true
@@ -4910,6 +5105,16 @@
     "guide": true
    },
    {
+    "id": "ng_osu_kannon",
+    "name": "오스 관음",
+    "guide": true
+   },
+   {
+    "id": "ng_misokatsu",
+    "name": "미소카쓰",
+    "guide": false
+   },
+   {
     "id": "ng_atsuta",
     "name": "아쓰타 신궁",
     "guide": false
@@ -4917,6 +5122,11 @@
    {
     "id": "ng_shirotori",
     "name": "시라토리 정원",
+    "guide": false
+   },
+   {
+    "id": "ng_nagashima",
+    "name": "나가시마 스파랜드",
     "guide": false
    }
   ],
@@ -4954,6 +5164,11 @@
    {
     "id": "hd_kaisendon",
     "name": "하코다테 해산물 덮밥",
+    "guide": true
+   },
+   {
+    "id": "hd_motomachi_park",
+    "name": "모토마치 공원",
     "guide": true
    },
    {
@@ -4999,6 +5214,11 @@
     "guide": false
    },
    {
+    "id": "bp_hyotan",
+    "name": "효탄 온천",
+    "guide": false
+   },
+   {
     "id": "bp_ropeway",
     "name": "벳푸 로프웨이",
     "guide": true
@@ -5022,6 +5242,11 @@
     "id": "bp_suginoi",
     "name": "스기노이 호텔 아쿠아가든",
     "guide": false
+   },
+   {
+    "id": "bp_beppu_tower",
+    "name": "벳푸 타워",
+    "guide": true
    }
   ],
   "matsuyama": [
@@ -5043,6 +5268,11 @@
    {
     "id": "my_asuka",
     "name": "도고온천 별관 아스카노유",
+    "guide": true
+   },
+   {
+    "id": "my_bocchan_train",
+    "name": "봇짱 열차",
     "guide": true
    },
    {
@@ -5069,6 +5299,11 @@
     "id": "my_iyo",
     "name": "에히메 귤 주스 가게",
     "guide": false
+   },
+   {
+    "id": "my_dogo_park",
+    "name": "도고 공원",
+    "guide": true
    },
    {
     "id": "my_uchiko",
@@ -5113,6 +5348,11 @@
     "guide": true
    },
    {
+    "id": "kg_terukuni",
+    "name": "데루쿠니 신사",
+    "guide": false
+   },
+   {
     "id": "kg_chiran",
     "name": "지란 무가 저택",
     "guide": false
@@ -5131,6 +5371,11 @@
     "id": "kg_ferry",
     "name": "사쿠라지마 페리",
     "guide": true
+   },
+   {
+    "id": "kg_kurokami",
+    "name": "구로카미 매몰 도리이",
+    "guide": false
    },
    {
     "id": "kg_kaimondake",
@@ -5187,6 +5432,16 @@
    {
     "id": "sz_hamanako",
     "name": "하마나호",
+    "guide": false
+   },
+   {
+    "id": "sz_hamamatsu_castle",
+    "name": "하마마쓰성",
+    "guide": false
+   },
+   {
+    "id": "sz_atami",
+    "name": "아타미 온천",
     "guide": false
    },
    {
@@ -5262,6 +5517,11 @@
     "guide": true
    },
    {
+    "id": "tm_ritsurin_boat",
+    "name": "리쓰린 공원 뱃놀이",
+    "guide": true
+   },
+   {
     "id": "tm_chichu",
     "name": "지추 미술관",
     "guide": true
@@ -5275,6 +5535,11 @@
     "id": "tm_benesse",
     "name": "베네세 하우스 뮤지엄",
     "guide": false
+   },
+   {
+    "id": "tm_teshima",
+    "name": "데시마 미술관",
+    "guide": true
    },
    {
     "id": "tm_iya",
@@ -5374,6 +5639,21 @@
     "guide": false
    },
    {
+    "id": "tp_shida",
+    "name": "스다 야시장",
+    "guide": false
+   },
+   {
+    "id": "tp_rainbow",
+    "name": "시먼딩 무지개 횡단보도",
+    "guide": true
+   },
+   {
+    "id": "tp_dinghao",
+    "name": "중샤오푸싱 백화점 거리",
+    "guide": false
+   },
+   {
     "id": "tp_maokong",
     "name": "마오쿵 곤돌라",
     "guide": false
@@ -5386,6 +5666,16 @@
    {
     "id": "tp_yangmingshan",
     "name": "양명산 국가공원",
+    "guide": false
+   },
+   {
+    "id": "tp_zoo",
+    "name": "타이베이 동물원",
+    "guide": true
+   },
+   {
+    "id": "tp_guandu",
+    "name": "관두궁",
     "guide": false
    },
    {
@@ -5406,6 +5696,11 @@
    {
     "id": "tp_ximen_redhouse",
     "name": "시먼홍러우",
+    "guide": false
+   },
+   {
+    "id": "tp_bopiliao",
+    "name": "보피랴오 옛 거리",
     "guide": false
    },
    {
@@ -5436,6 +5731,11 @@
    {
     "id": "tp_keelung",
     "name": "지룽 먀오커우 야시장",
+    "guide": false
+   },
+   {
+    "id": "tp_jinguashi",
+    "name": "진과스 황금박물관",
     "guide": false
    }
   ],
@@ -5471,6 +5771,11 @@
     "guide": false
    },
    {
+    "id": "kh_papaya",
+    "name": "파파야 우유·가오슝 간식",
+    "guide": true
+   },
+   {
     "id": "kh_dream",
     "name": "드림몰",
     "guide": false
@@ -5484,6 +5789,11 @@
     "id": "kh_music",
     "name": "가오슝 뮤직센터",
     "guide": true
+   },
+   {
+    "id": "kh_sizihwan",
+    "name": "시쯔완 노을",
+    "guide": false
    },
    {
     "id": "kh_seafood",
@@ -5543,6 +5853,16 @@
     "guide": true
    },
    {
+    "id": "tc_artstreet",
+    "name": "근명 예술 거리 (진밍이제)",
+    "guide": false
+   },
+   {
+    "id": "tc_dongfeng",
+    "name": "둥펑 자전거길",
+    "guide": false
+   },
+   {
     "id": "tc_lavender",
     "name": "신사 꽃바다",
     "guide": false
@@ -5588,6 +5908,11 @@
     "id": "hk_kowloonpark",
     "name": "구룡 공원",
     "guide": true
+   },
+   {
+    "id": "hk_nathan",
+    "name": "네이선 로드",
+    "guide": false
    },
    {
     "id": "hk_graham",
@@ -5655,6 +5980,21 @@
     "guide": true
    },
    {
+    "id": "hk_pmq",
+    "name": "PMQ (원창)",
+    "guide": false
+   },
+   {
+    "id": "hk_dragonback",
+    "name": "드래곤스 백 트레일",
+    "guide": false
+   },
+   {
+    "id": "hk_lankwaifong",
+    "name": "란콰이퐁",
+    "guide": false
+   },
+   {
     "id": "hk_temple",
     "name": "템플 스트리트 야시장",
     "guide": false
@@ -5690,6 +6030,11 @@
     "guide": false
    },
    {
+    "id": "hk_sneaker",
+    "name": "스니커즈 거리 (파윤가)",
+    "guide": false
+   },
+   {
     "id": "hk_taio",
     "name": "타이오 어촌",
     "guide": false
@@ -5707,6 +6052,11 @@
    {
     "id": "hk_bigbuddha",
     "name": "천단대불",
+    "guide": false
+   },
+   {
+    "id": "hk_cheungchau",
+    "name": "청차우섬",
     "guide": false
    }
   ],
@@ -5747,6 +6097,11 @@
     "guide": false
    },
    {
+    "id": "mc_almonds",
+    "name": "아몬드 쿠키·육포 맛보기",
+    "guide": false
+   },
+   {
     "id": "mc_lordstow",
     "name": "콜로안 빌리지 에그타르트",
     "guide": true
@@ -5767,6 +6122,11 @@
     "guide": true
    },
    {
+    "id": "mc_gallaxy",
+    "name": "갤럭시 마카오",
+    "guide": true
+   },
+   {
     "id": "mc_ama",
     "name": "아마 사원",
     "guide": false
@@ -5775,6 +6135,11 @@
     "id": "mc_hacsa",
     "name": "학사 해변",
     "guide": false
+   },
+   {
+    "id": "mc_bungee",
+    "name": "마카오 타워 번지점프",
+    "guide": true
    }
   ],
   "shanghai": [
@@ -5819,6 +6184,16 @@
     "guide": true
    },
    {
+    "id": "sh_peoplespark",
+    "name": "인민광장·인민공원",
+    "guide": false
+   },
+   {
+    "id": "sh_fuxing",
+    "name": "푸싱 공원",
+    "guide": false
+   },
+   {
     "id": "sh_tower",
     "name": "상하이 타워 전망대",
     "guide": true
@@ -5827,6 +6202,11 @@
     "id": "sh_aquarium",
     "name": "상하이 해양수족관",
     "guide": true
+   },
+   {
+    "id": "sh_jinmao",
+    "name": "진마오 타워",
+    "guide": false
    },
    {
     "id": "sh_xiaolongbao",
@@ -5839,8 +6219,18 @@
     "guide": false
    },
    {
+    "id": "sh_shikumen",
+    "name": "석고문 옛집 (우리샹 박물관)",
+    "guide": false
+   },
+   {
     "id": "sh_qibao",
     "name": "치바오 고진",
+    "guide": false
+   },
+   {
+    "id": "sh_xujiahui",
+    "name": "쉬자후이 성당",
     "guide": false
    }
   ],
@@ -5881,9 +6271,24 @@
     "guide": false
    },
    {
+    "id": "dn_banhxeo",
+    "name": "반쎄오·넴루이",
+    "guide": false
+   },
+   {
+    "id": "dn_helio",
+    "name": "헬리오 야시장",
+    "guide": false
+   },
+   {
     "id": "dn_nonnuoc",
     "name": "논느억 돌 조각 마을",
     "guide": false
+   },
+   {
+    "id": "dn_fantasy",
+    "name": "바나힐 판타지 파크",
+    "guide": true
    },
    {
     "id": "dn_anbang",
@@ -5908,6 +6313,16 @@
    {
     "id": "dn_japanbridge",
     "name": "내원교 (일본교)",
+    "guide": false
+   },
+   {
+    "id": "dn_tra_que",
+    "name": "짜께 채소 마을",
+    "guide": false
+   },
+   {
+    "id": "dn_cuadai",
+    "name": "끄어다이 해변",
     "guide": false
    }
   ],
@@ -5953,9 +6368,24 @@
     "guide": false
    },
    {
+    "id": "nt_coffee",
+    "name": "베트남 커피 (카페 쓰어다)",
+    "guide": false
+   },
+   {
+    "id": "nt_xomoi",
+    "name": "쏨모이 시장",
+    "guide": false
+   },
+   {
     "id": "nt_banhcan",
     "name": "반깐·반쎄오 먹거리",
     "guide": false
+   },
+   {
+    "id": "nt_iresort",
+    "name": "아이리조트 머드 온천",
+    "guide": true
    },
    {
     "id": "nt_yangbay",
@@ -6010,6 +6440,16 @@
     "guide": false
    },
    {
+    "id": "hn_ngocson",
+    "name": "응옥썬 사원·더후크 다리",
+    "guide": false
+   },
+   {
+    "id": "hn_weekend",
+    "name": "호안끼엠 주말 보행자 거리",
+    "guide": true
+   },
+   {
     "id": "hn_westlake",
     "name": "서호·쩐꾸옥 사원",
     "guide": false
@@ -6023,6 +6463,16 @@
     "id": "hn_ethnology",
     "name": "베트남 민족학 박물관",
     "guide": true
+   },
+   {
+    "id": "hn_lotte",
+    "name": "롯데센터 하노이 전망대",
+    "guide": true
+   },
+   {
+    "id": "hn_onepillar",
+    "name": "한기둥 사원",
+    "guide": false
    },
    {
     "id": "hn_tamcoc",
@@ -6092,6 +6542,26 @@
     "guide": false
    },
    {
+    "id": "hc_saigonsquare",
+    "name": "사이공 스퀘어",
+    "guide": false
+   },
+   {
+    "id": "hc_pink",
+    "name": "떤딘 성당 (분홍 성당)",
+    "guide": false
+   },
+   {
+    "id": "hc_fineart",
+    "name": "호찌민 미술관",
+    "guide": false
+   },
+   {
+    "id": "hc_apartment",
+    "name": "응우옌후에 42번지 카페 아파트",
+    "guide": false
+   },
+   {
     "id": "hc_cantho",
     "name": "까이랑 수상시장",
     "guide": false
@@ -6131,6 +6601,11 @@
    {
     "id": "pq_pepper",
     "name": "후추 농장",
+    "guide": false
+   },
+   {
+    "id": "pq_chua_ho",
+    "name": "호국사",
     "guide": false
    },
    {
@@ -6183,6 +6658,11 @@
    {
     "id": "bk_rattanakosin",
     "name": "라따나꼬신 전시관",
+    "guide": false
+   },
+   {
+    "id": "bk_chaophraya",
+    "name": "짜오프라야 수상버스",
     "guide": false
    },
    {
@@ -6266,6 +6746,31 @@
     "guide": false
    },
    {
+    "id": "bk_talad_rotfai",
+    "name": "쩟페어 야시장 2호 (랏차다)",
+    "guide": false
+   },
+   {
+    "id": "bk_platinum",
+    "name": "플래티넘 패션몰",
+    "guide": false
+   },
+   {
+    "id": "bk_mango",
+    "name": "망고 찰밥 (카오니아오 마무앙)",
+    "guide": false
+   },
+   {
+    "id": "bk_terminal21",
+    "name": "터미널 21 아속",
+    "guide": true
+   },
+   {
+    "id": "bk_muay",
+    "name": "라차담넌 무에타이 경기장",
+    "guide": false
+   },
+   {
     "id": "bk_otk",
     "name": "오또꼬 시장",
     "guide": false
@@ -6289,6 +6794,11 @@
     "id": "bk_erawanmuseum",
     "name": "에라완 박물관",
     "guide": false
+   },
+   {
+    "id": "bk_amphawa",
+    "name": "암파와 수상시장",
+    "guide": true
    }
   ],
   "chiangmai": [
@@ -6338,6 +6848,16 @@
     "guide": false
    },
    {
+    "id": "cm_wat_chiang_man",
+    "name": "왓 치앙만",
+    "guide": false
+   },
+   {
+    "id": "cm_cooking",
+    "name": "태국 요리 교실",
+    "guide": true
+   },
+   {
     "id": "cm_onenimman",
     "name": "원 님만",
     "guide": true
@@ -6346,6 +6866,11 @@
     "id": "cm_maya",
     "name": "마야 쇼핑센터",
     "guide": false
+   },
+   {
+    "id": "cm_artmuseum",
+    "name": "치앙마이 시티 아트 & 컬처 센터",
+    "guide": true
    },
    {
     "id": "cm_bhubing",
@@ -6361,6 +6886,11 @@
     "id": "cm_mon_jam",
     "name": "몬쨈",
     "guide": false
+   },
+   {
+    "id": "cm_grandcanyon",
+    "name": "치앙마이 그랜드캐니언",
+    "guide": true
    }
   ],
   "cebu": [
@@ -6373,6 +6903,11 @@
     "id": "cb_mactan_food",
     "name": "막탄 해산물 식당가",
     "guide": true
+   },
+   {
+    "id": "cb_nalusuan",
+    "name": "날루수안 섬",
+    "guide": false
    },
    {
     "id": "cb_magellan",
@@ -6440,6 +6975,21 @@
     "guide": false
    },
    {
+    "id": "cb_sky",
+    "name": "크라운 리젠시 스카이 익스피리언스",
+    "guide": false
+   },
+   {
+    "id": "cb_fuente",
+    "name": "푸엔테 오스메냐 서클",
+    "guide": false
+   },
+   {
+    "id": "cb_heritage",
+    "name": "세부 헤리티지 기념비",
+    "guide": true
+   },
+   {
     "id": "cb_kawasan",
     "name": "카와산 폭포",
     "guide": false
@@ -6464,6 +7014,11 @@
    {
     "id": "bh_hinagdanan",
     "name": "히나그다난 동굴",
+    "guide": false
+   },
+   {
+    "id": "bh_dumaluan",
+    "name": "두말루안 해변",
     "guide": false
    },
    {
@@ -6596,6 +7151,11 @@
     "guide": false
    },
    {
+    "id": "sg_spectra",
+    "name": "스펙트라 레이저 쇼",
+    "guide": false
+   },
+   {
     "id": "sg_maxwell",
     "name": "맥스웰 푸드센터",
     "guide": false
@@ -6651,6 +7211,21 @@
     "guide": false
    },
    {
+    "id": "sg_peranakan",
+    "name": "페라나칸 박물관",
+    "guide": false
+   },
+   {
+    "id": "sg_joochiat",
+    "name": "주치앗·카통 숍하우스",
+    "guide": false
+   },
+   {
+    "id": "sg_haw_par",
+    "name": "하우파빌라",
+    "guide": false
+   },
+   {
     "id": "sg_newton",
     "name": "뉴턴 푸드센터",
     "guide": false
@@ -6664,6 +7239,16 @@
     "id": "sg_zoo",
     "name": "싱가포르 동물원·나이트 사파리",
     "guide": true
+   },
+   {
+    "id": "sg_dempsey",
+    "name": "뎀시 힐",
+    "guide": false
+   },
+   {
+    "id": "sg_macritchie",
+    "name": "맥리치 저수지 트리톱 워크",
+    "guide": false
    },
    {
     "id": "sg_vivo",
@@ -6684,6 +7269,11 @@
     "id": "sg_siloso",
     "name": "실로소 비치",
     "guide": false
+   },
+   {
+    "id": "sg_skyline",
+    "name": "스카이라인 루지 센토사",
+    "guide": true
    }
   ],
   "kualalumpur": [
@@ -6708,6 +7298,11 @@
     "guide": true
    },
    {
+    "id": "kl_saloma",
+    "name": "살로마 다리",
+    "guide": false
+   },
+   {
     "id": "kl_pavilion",
     "name": "파빌리온 KL",
     "guide": true
@@ -6721,6 +7316,11 @@
     "id": "kl_nasilemak",
     "name": "나시르막·로티차나이",
     "guide": false
+   },
+   {
+    "id": "kl_changkat",
+    "name": "창캇 부킷빈탕",
+    "guide": true
    },
    {
     "id": "kl_central",
@@ -6743,6 +7343,11 @@
     "guide": false
    },
    {
+    "id": "kl_railstation",
+    "name": "옛 쿠알라룸푸르 역",
+    "guide": true
+   },
+   {
     "id": "kl_putrajaya",
     "name": "푸트라자야 핑크 모스크",
     "guide": false
@@ -6756,6 +7361,11 @@
     "id": "kl_thean",
     "name": "천후궁",
     "guide": false
+   },
+   {
+    "id": "kl_fireflies",
+    "name": "쿠알라 셀랑고르 반딧불",
+    "guide": true
    }
   ],
   "kotakinabalu": [
@@ -6792,6 +7402,16 @@
    {
     "id": "kk_jesselton",
     "name": "제셀턴 포인트",
+    "guide": true
+   },
+   {
+    "id": "kk_handicraft",
+    "name": "수공예 시장",
+    "guide": false
+   },
+   {
+    "id": "kk_aru_food",
+    "name": "탄중아루 노을 먹거리",
     "guide": true
    },
    {
@@ -6834,6 +7454,16 @@
    {
     "id": "gm_tumon_food",
     "name": "괌 바비큐 (레드라이스)",
+    "guide": false
+   },
+   {
+    "id": "gm_tumon_night",
+    "name": "투몬 밤거리 (플레저 아일랜드)",
+    "guide": true
+   },
+   {
+    "id": "gm_sandcastle",
+    "name": "괌 디너쇼",
     "guide": false
    },
    {
@@ -6909,6 +7539,11 @@
     "guide": true
    },
    {
+    "id": "sn_bonzai",
+    "name": "반자이 절벽",
+    "guide": true
+   },
+   {
     "id": "sn_ladder",
     "name": "래더 비치",
     "guide": true
@@ -6956,6 +7591,21 @@
     "guide": false
    },
    {
+    "id": "bl_ubud_art",
+    "name": "우붓 미술관 (아궁 라이)",
+    "guide": true
+   },
+   {
+    "id": "bl_ubud_food",
+    "name": "나시짬뿌르·커피 루왁",
+    "guide": false
+   },
+   {
+    "id": "bl_swing",
+    "name": "발리 스윙 (정글 그네)",
+    "guide": true
+   },
+   {
     "id": "bl_tanahlot",
     "name": "따나롯 사원",
     "guide": true
@@ -6973,6 +7623,11 @@
    {
     "id": "bl_gwk",
     "name": "GWK 문화공원",
+    "guide": false
+   },
+   {
+    "id": "bl_padang",
+    "name": "빠당빠당 해변",
     "guide": false
    },
    {
@@ -7013,6 +7668,16 @@
     "guide": false
    },
    {
+    "id": "qd_dumpling",
+    "name": "칭다오 해산물 만두",
+    "guide": true
+   },
+   {
+    "id": "qd_coffee",
+    "name": "다쉐루 옛 거리 카페",
+    "guide": false
+   },
+   {
     "id": "qd_beerstreet",
     "name": "칭다오 맥주 거리",
     "guide": true
@@ -7036,6 +7701,11 @@
     "id": "qd_shilaoren",
     "name": "스라오런 해수욕장",
     "guide": false
+   },
+   {
+    "id": "qd_aquarium",
+    "name": "칭다오 해저세계",
+    "guide": true
    },
    {
     "id": "qd_jimo",
@@ -7090,6 +7760,21 @@
     "guide": true
    },
    {
+    "id": "pk_trickeye",
+    "name": "푸켓 트릭아이 뮤지엄",
+    "guide": true
+   },
+   {
+    "id": "pk_rang",
+    "name": "랑 힐 전망대",
+    "guide": false
+   },
+   {
+    "id": "pk_simon",
+    "name": "사이먼 카바레",
+    "guide": false
+   },
+   {
     "id": "pk_karon_view",
     "name": "카론 뷰포인트",
     "guide": false
@@ -7103,6 +7788,11 @@
     "id": "pk_jamesbond",
     "name": "제임스 본드 섬",
     "guide": true
+   },
+   {
+    "id": "pk_khai",
+    "name": "카이섬",
+    "guide": false
    }
   ],
   "nagasaki": [
@@ -7115,6 +7805,11 @@
     "id": "nk_huis",
     "name": "하우스텐보스",
     "guide": false
+   },
+   {
+    "id": "nk_tram",
+    "name": "나가사키 노면전차",
+    "guide": true
    },
    {
     "id": "nk_champon",
@@ -7142,8 +7837,18 @@
     "guide": false
    },
    {
+    "id": "nk_chinatown_lantern",
+    "name": "나가사키 랜턴 페스티벌 (음력설)",
+    "guide": true
+   },
+   {
     "id": "nk_ropeway",
     "name": "나가사키 로프웨이",
+    "guide": true
+   },
+   {
+    "id": "nk_nightview",
+    "name": "나가사키 1,000만 불 야경",
     "guide": true
    },
    {
@@ -7199,6 +7904,11 @@
     "guide": true
    },
    {
+    "id": "hs_mazda",
+    "name": "마쓰다 뮤지엄",
+    "guide": false
+   },
+   {
     "id": "hs_omotesando",
     "name": "미야지마 오모테산도 상점가",
     "guide": true
@@ -7212,6 +7922,11 @@
     "id": "hs_momiji",
     "name": "모미지다니 공원",
     "guide": false
+   },
+   {
+    "id": "hs_oyster",
+    "name": "미야지마 굴구이",
+    "guide": true
    }
   ],
   "kobe": [
@@ -7236,6 +7951,16 @@
     "guide": false
    },
    {
+    "id": "kb_chinatown_food",
+    "name": "난킨마치 돼지만두",
+    "guide": true
+   },
+   {
+    "id": "kb_sannomiya_shop",
+    "name": "산노미야 센터가",
+    "guide": true
+   },
+   {
     "id": "kb_nunobiki",
     "name": "누노비키 허브원·로프웨이",
     "guide": false
@@ -7258,6 +7983,11 @@
    {
     "id": "kb_akashi",
     "name": "아카시 해협 대교",
+    "guide": false
+   },
+   {
+    "id": "kb_mosaic",
+    "name": "우미에 모자이크",
     "guide": false
    },
    {
@@ -7295,6 +8025,11 @@
    {
     "id": "br_bulalo",
     "name": "보라카이 망고 셰이크·해산물",
+    "guide": true
+   },
+   {
+    "id": "br_massage",
+    "name": "보라카이 비치 마사지",
     "guide": true
    },
    {
@@ -7338,6 +8073,11 @@
     "id": "pt_mimosa",
     "name": "미모사 파타야",
     "guide": true
+   },
+   {
+    "id": "pt_alcazar",
+    "name": "알카자 쇼",
+    "guide": false
    },
    {
     "id": "pt_khaokheow",
@@ -7402,6 +8142,11 @@
     "guide": false
    },
    {
+    "id": "dl_xqmarket",
+    "name": "달랏 밤 꼬치·라우 (전골)",
+    "guide": true
+   },
+   {
     "id": "dl_cable",
     "name": "달랏 케이블카",
     "guide": true
@@ -7410,6 +8155,11 @@
     "id": "dl_elephantfalls",
     "name": "코끼리 폭포",
     "guide": true
+   },
+   {
+    "id": "dl_linhphuoc",
+    "name": "린프억 사원 (유리 조각 사원)",
+    "guide": false
    },
    {
     "id": "dl_valley",
@@ -7446,6 +8196,11 @@
    {
     "id": "ha_pola",
     "name": "폴라 미술관",
+    "guide": true
+   },
+   {
+    "id": "ha_gora",
+    "name": "고라 공원",
     "guide": true
    },
    {
@@ -7496,6 +8251,11 @@
     "guide": true
    },
    {
+    "id": "nr_sarusawa",
+    "name": "사루사와 연못",
+    "guide": false
+   },
+   {
     "id": "nr_nigatsudo",
     "name": "니가쓰도",
     "guide": true
@@ -7538,6 +8298,11 @@
     "guide": true
    },
    {
+    "id": "kz_station_gate",
+    "name": "쓰즈미몬 (가나자와역)",
+    "guide": true
+   },
+   {
     "id": "kz_myoryuji",
     "name": "묘류지 (닌자데라)",
     "guide": false
@@ -7556,6 +8321,11 @@
     "id": "kz_samurai",
     "name": "노무라 가문 무사 저택",
     "guide": false
+   },
+   {
+    "id": "kz_ishikawa",
+    "name": "이시카와 현립 미술관",
+    "guide": true
    },
    {
     "id": "kz_kazue",
@@ -7595,8 +8365,18 @@
     "guide": false
    },
    {
+    "id": "km_ikinari",
+    "name": "이키나리 당고",
+    "guide": false
+   },
+   {
     "id": "km_amakusa",
     "name": "아마쿠사",
+    "guide": false
+   },
+   {
+    "id": "km_ezuko",
+    "name": "에즈코 공원",
     "guide": false
    },
    {
@@ -7637,6 +8417,11 @@
     "guide": false
    },
    {
+    "id": "yk_queens",
+    "name": "퀸즈 스퀘어·마크이즈",
+    "guide": false
+   },
+   {
     "id": "yk_chinatown_food",
     "name": "차이나타운 먹거리",
     "guide": false
@@ -7662,6 +8447,11 @@
     "guide": false
    },
    {
+    "id": "yk_kanteibyo",
+    "name": "관제묘",
+    "guide": false
+   },
+   {
     "id": "yk_hakkeijima",
     "name": "요코하마 핫케이지마 시파라다이스",
     "guide": false
@@ -7676,6 +8466,11 @@
    {
     "id": "mk_nakanoshima",
     "name": "나카노시마 해변 (시모지)",
+    "guide": false
+   },
+   {
+    "id": "mk_nagamahama",
+    "name": "나가마하마 해변",
     "guide": false
    },
    {
@@ -7739,6 +8534,11 @@
     "id": "zj_avatar",
     "name": "아바타 할렐루야산 (건곤주)",
     "guide": false
+   },
+   {
+    "id": "zj_bailong",
+    "name": "백룡 엘리베이터",
+    "guide": false
    }
   ],
   "sendai": [
@@ -7765,6 +8565,16 @@
    {
     "id": "sd_zundamochi",
     "name": "즌다모치",
+    "guide": false
+   },
+   {
+    "id": "sd_jozenji_light",
+    "name": "센다이 빛의 페이전트 (12월)",
+    "guide": false
+   },
+   {
+    "id": "sd_aoba",
+    "name": "아오바산 공원 (다테 마사무네 동상)",
     "guide": false
    },
    {
@@ -7797,6 +8607,11 @@
    {
     "id": "ml_jeepney",
     "name": "지프니·칼레사 투어",
+    "guide": false
+   },
+   {
+    "id": "ml_manila_cathedral",
+    "name": "마닐라 대성당",
     "guide": false
    },
    {
@@ -7838,6 +8653,11 @@
     "id": "ml_tagaytay",
     "name": "타가이타이 (따알 화산 전망)",
     "guide": false
+   },
+   {
+    "id": "ml_poblacion",
+    "name": "포블라시온 (마카티 밤거리)",
+    "guide": false
    }
   ],
   "yufuin": [
@@ -7870,6 +8690,11 @@
     "id": "yf_toyo",
     "name": "유후인 소바·디저트 거리",
     "guide": false
+   },
+   {
+    "id": "yf_snoopy",
+    "name": "유후인 캐릭터 숍 거리",
+    "guide": false
    }
   ],
   "samui": [
@@ -7896,6 +8721,11 @@
    {
     "id": "sm_bophut",
     "name": "보풋 해변 식당가",
+    "guide": false
+   },
+   {
+    "id": "sm_chaweng_night",
+    "name": "차웽 밤거리",
     "guide": false
    },
    {
@@ -7956,6 +8786,16 @@
     "guide": false
    },
    {
+    "id": "bj_qianmen",
+    "name": "첸먼 거리",
+    "guide": false
+   },
+   {
+    "id": "bj_houhai",
+    "name": "허우하이 호숫가 바",
+    "guide": false
+   },
+   {
     "id": "bj_oldsummer",
     "name": "원명원",
     "guide": false
@@ -7990,6 +8830,11 @@
    {
     "id": "sa_thangco",
     "name": "탕꼬 (말고기 전골)",
+    "guide": false
+   },
+   {
+    "id": "sa_sunplaza",
+    "name": "선플라자 사파",
     "guide": false
    },
    {
@@ -8040,6 +8885,11 @@
     "guide": false
    },
    {
+    "id": "tky_yatai",
+    "name": "사쿠라야마 하치만구",
+    "guide": false
+   },
+   {
     "id": "tky_shiroyama",
     "name": "시라카와고 전망대",
     "guide": false
@@ -8084,6 +8934,11 @@
    {
     "id": "mz_kushima",
     "name": "도이 곶 야생마",
+    "guide": false
+   },
+   {
+    "id": "mz_obi_food",
+    "name": "오비 덴 (어묵) 먹기 걷기",
     "guide": false
    },
    {

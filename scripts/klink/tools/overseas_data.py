@@ -47,6 +47,9 @@ P tk_skytree_town shop 35.7102 139.8111 1.5 | 도쿄 소라마치|东京晴空�
 P tk_kanda palace 35.7019 139.7677 0.5 | 간다 묘진|神田明神|Kanda Myojin|神田明神 | 아키하바라 옆 신사 | Shrine next to Akihabara
 P tk_nezu palace 35.7200 139.7607 0.75 | 네즈 신사|根津神社|Nezu Shrine|根津神社 | 붉은 도리이 터널 · 봄 철쭉 | Torii tunnel and spring azaleas
 P tk_rikugien nature 35.7318 139.7432 1 | 리쿠기엔|六义园|Rikugien Garden|六義園 | 에도 시대 회유식 정원 | Edo-period stroll garden
+P tk_kiyosumi nature 35.6800 139.7978 1 | 기요스미 정원|清澄庭园|Kiyosumi Gardens|清澄庭園 | 돌다리 연못 정원 | Pond garden with stepping stones
+P tk_ryogoku palace 35.6969 139.7935 1.5 | 료고쿠 국기관·에도도쿄박물관|两国国技馆|Ryogoku Kokugikan|両国国技館 | 스모 경기장 · 일정 확인 | Sumo arena; check tournament dates
+P tk_ikebukuro shop 35.7290 139.7190 2 | 이케부쿠로 선샤인시티|池袋阳光城|Ikebukuro Sunshine City|サンシャインシティ | 수족관·쇼핑 단지 | Aquarium and shopping complex
 Z tk_z2 | 시부야·하라주쿠 | Shibuya & Harajuku
 P tk_shibuya shop 35.6595 139.7005 1 eve | 시부야 스크램블 교차로||Shibuya Scramble Crossing|渋谷スクランブル交差点 | 한 번에 수많은 사람이 건너는 교차로 · 쇼핑 거리 | The famous all-way crossing and shopping streets
 P tk_meiji palace 35.6764 139.6993 1.25 am o=A | 메이지 신궁||Meiji Shrine|明治神宮 | 숲길 끝에 있는 신사 · 하라주쿠역 옆 | Shrine at the end of a forest path by Harajuku Stn
@@ -59,6 +62,8 @@ P tk_shimokita shop 35.6616 139.6671 1.5 | 시모키타자와|下北泽|Shimokit
 P tk_nakameguro nature 35.6441 139.6990 1 | 나카메구로 강변|中目黑|Nakameguro Canal|中目黒 | 벚꽃 강변과 카페 | Cherry-lined canal and cafés
 P tk_roppongi nature 35.6604 139.7291 1 | 롯폰기 힐스 전망대|六本木新城展望台|Roppongi Hills Tokyo City View|東京シティビュー | 도시 전망대·미술관 | City view and art museum
 P tk_gotokuji palace 35.6485 139.6473 0.5 | 고토쿠지 (마네키네코 절)|豪德寺|Gotokuji Temple|豪徳寺 | 복고양이 인형 절 | Temple of beckoning cats
+P tk_daikanyama shop 35.6498 139.7001 1 | 다이칸야마 쓰타야·거리|代官山|Daikanyama|代官山 | 서점과 편집숍 거리 | Bookstore and boutique streets
+P tk_harajuku_crepe food 35.6712 139.7050 0.5 | 하라주쿠 크레페|原宿可丽饼|Harajuku Crepes|原宿クレープ | 길거리 크레페 | Street crepes
 Z tk_z3 | 신주쿠 | Shinjuku
 P tk_tocho night 35.6896 139.6917 1 night | 도쿄도청 전망실||Tokyo Metropolitan Govt. Observatory|東京都庁展望室 | 도청 건물 전망실에서 보는 시내 야경 | City night view from the government building's deck
 P tk_omoide food 35.6929 139.6995 1.25 dinner | 오모이데 요코초||Omoide Yokocho|思い出横丁 | 신주쿠역 옆 작은 술집·꼬치 골목 | Alley of tiny bars and skewer shops by Shinjuku Stn
@@ -66,9 +71,13 @@ P tk_harmonica food 35.7038 139.5793 1 eve dinner | 기치조지 하모니카 �
 P tk_gyoen nature 35.6851 139.7095 1.5 | 신주쿠 교엔|新宿御苑|Shinjuku Gyoen|新宿御苑 | 큰 정원 · 봄 벚꽃 | Large garden, cherry blossoms in spring
 P tk_kabukicho night 35.6940 139.7030 1 | 가부키초·골든가이|歌舞伎町黄金街|Kabukicho & Golden Gai|歌舞伎町・ゴールデン街 | 작은 바 골목 밤거리 | Night lanes of tiny bars
 P tk_ghibli palace 35.6963 139.5705 2 | 지브리 미술관|吉卜力美术馆|Ghibli Museum|三鷹の森ジブリ美術館 | 예약제 애니메이션 미술관 | Animation museum, tickets in advance
+P tk_nakano shop 35.7092 139.6657 1 | 나카노 브로드웨이|中野百老汇|Nakano Broadway|中野ブロードウェイ | 애니·피규어 상가 | Anime and figure arcade
 Z tk_z4 | 오다이바 | Odaiba
 P tk_odaiba nature 35.6300 139.7750 1.5 eve | 오다이바 해변공원||Odaiba Seaside Park|お台場海浜公園 | 레인보우 브리지가 보이는 도쿄만 해변 · 쇼핑몰 | Bay-side beach facing Rainbow Bridge, with malls nearby
 P tk_toyosu food 35.6450 139.7846 1.5 am | 도요스 시장||Toyosu Market|豊洲市場 | 수산 도매시장 · 견학과 초밥 | Wholesale fish market with sushi and viewing decks
+P tk_gundam fun 35.6244 139.7755 0.5 | 오다이바 실물 크기 건담|台场高达|Unicorn Gundam Statue|ユニコーンガンダム立像 | 실물 크기 로봇 상 | Life-size robot statue
+P tk_rainbow nature 35.6370 139.7630 0.5 | 레인보우 브리지 산책로|彩虹桥|Rainbow Bridge Walk|レインボーブリッジ遊歩道 | 다리 위 바다 산책 | Walk across the bay bridge
+P tk_disney fun 35.6327 139.8814 8 | 도쿄 디즈니리조트|东京迪士尼度假区|Tokyo Disney Resort|東京ディズニーリゾート | 테마파크 | Theme parks
 Z tk_z5 | 근교 | Day trips
 P tk_kamakura palace 35.3167 139.5357 3.5 | 가마쿠라 대불||Kamakura Great Buddha|鎌倉大仏 | 가마쿠라 당일치기의 대표 볼거리 | The highlight of a Kamakura day trip
 P tk_hakone nature 35.2324 139.1069 5 | 하코네||Hakone|箱根 | 온천과 호수를 도는 당일치기 | Hot springs and lake on a day trip
@@ -85,6 +94,8 @@ P tk_imperial palace 35.6867 139.7574 1 | 고쿄 히가시교엔|皇居东御苑
 P tk_teamlab fun 35.6494 139.7897 2 | 팀랩 플래닛 도쿄|teamLab Planets|teamLab Planets Tokyo|チームラボプラネッツ | 물속을 걷는 디지털 아트 · 예약 | Walk-through digital art; booking needed
 P tk_tokyotower nature 35.6584 139.7455 1 | 도쿄 타워|东京塔|Tokyo Tower|東京タワー | 붉은 전망 타워 | Red observation tower
 P tk_hamarikyu nature 35.6642 139.7640 1 | 하마리큐 정원|滨离宫恩赐庭园|Hama-rikyu Gardens|浜離宮恩賜庭園 | 바닷물 연못 정원·찻집 | Tidal-pond garden with teahouse
+P tk_marunouchi nature 35.6799 139.7648 0.5 | 마루노우치 KITTE 옥상정원|丸之内KITTE屋顶|KITTE Garden, Marunouchi|KITTEガーデン | 도쿄역 전망 옥상 | Rooftop view of Tokyo Station
+P tk_nihonbashi palace 35.6841 139.7745 0.5 | 니혼바시|日本桥|Nihonbashi Bridge|日本橋 | 도로 원표 다리 | Zero-mile bridge of Japan
 
 C osaka jp 34.6937 135.5023 1 110 | 오사카|大阪|Osaka|大阪 | 먹거리 골목과 오사카성, 테마파크 | Food alleys, Osaka Castle and a theme park
 A KIX 34.4320 135.2304 50 | 간사이공항|关西机场|Kansai (KIX)|関西空港
@@ -107,6 +118,8 @@ P os_shitennoji palace 34.6545 135.5150 1 | 시텐노지|四天王寺|Shitennoji
 P os_sumiyoshi palace 34.6130 135.4931 1 | 스미요시 타이샤|住吉大社|Sumiyoshi Taisha|住吉大社 | 붉은 아치 다리 신사 | Shrine with an arched red bridge
 P os_namba_yasaka palace 34.6615 135.4967 0.25 | 난바 야사카 신사|难波八阪神社|Namba Yasaka Shrine|難波八阪神社 | 사자 머리 무대 신사 | Shrine with a giant lion head
 P os_takoyaki food 34.6690 135.5016 0.5 | 도톤보리 다코야키·구시카쓰|道顿堀章鱼烧|Dotonbori Takoyaki & Kushikatsu|たこ焼き・串カツ | 오사카 명물 길거리 음식 | Osaka street food classics
+P os_okonomi food 34.6687 135.4982 0.75 | 오코노미야키 (오사카식)|大阪烧|Osaka Okonomiyaki|お好み焼き | 철판 부침 명물 | Savory griddle pancake
+P os_nipponbashi food 34.6521 135.5062 0.5 | 구시카쓰 (신세카이)|新世界炸串|Kushikatsu in Shinsekai|串カツ | 튀김 꼬치 | Fried skewers
 Z os_z2 | 오사카성·우메다 | Osaka Castle & Umeda
 P os_castle palace 34.6873 135.5262 1.5 | 오사카성||Osaka Castle|大阪城 | 천수각과 넓은 성곽 공원 | Castle keep and wide moat-side park
 P os_umeda night 34.7053 135.4903 1 night | 우메다 공중정원||Umeda Sky Building|梅田スカイビル | 두 빌딩을 잇는 옥상 전망대 | Rooftop observatory linking two towers
@@ -121,11 +134,16 @@ P os_expo nature 34.8120 135.5302 2 | 엑스포 기념공원·태양의 탑|万�
 P os_mintmuseum nature 34.6952 135.5210 0.5 | 조폐국 벚꽃길|造币局樱花通道|Japan Mint Cherry Path|造幣局桜の通り抜け | 봄 한정 벚꽃길 | Cherry path open only in spring
 P os_castle_park nature 34.6865 135.5272 1 | 오사카성 공원 매화숲|大阪城公园梅林|Osaka Castle Park Plum Grove|大阪城梅林 | 2~3월 매화 | Plum blossoms in Feb–Mar
 P os_nakazakicho shop 34.7072 135.5056 1 | 나카자키초|中崎町|Nakazakicho|中崎町 | 옛 골목 카페·잡화 | Old lanes of cafés and shops
+P os_hep nature 34.7041 135.5004 0.5 | 헵 파이브 관람차|HEP FIVE摩天轮|HEP FIVE Ferris Wheel|HEP FIVE観覧車 | 빌딩 위 빨간 관람차 | Red Ferris wheel on a mall
+P os_keitaku nature 34.6497 135.5114 0.75 | 덴노지 공원·게이타쿠엔|天王寺公园庆泽园|Tennoji Park & Keitakuen|天王寺公園・慶沢園 | 정원과 동물원 | Garden and zoo
+P os_sakuranomiya nature 34.7177 135.5208 1 | 오카와 강변 (사쿠라노미야)|樱之宫公园|Sakuranomiya Park|桜之宮公園 | 강변 벚꽃길 | Riverside cherry path
 Z os_z3 | 베이 에어리어 | Bay area
 P os_usj fun 34.6654 135.4323 7 o=T | 유니버설 스튜디오 재팬||Universal Studios Japan|ユニバーサル・スタジオ・ジャパン | 하루를 통째로 쓰는 테마파크 | Theme park that takes a full day
 P os_kaiyukan fun 34.6545 135.4290 2 o=T | 가이유칸(카이유칸)||Osaka Aquarium Kaiyukan|海遊館 | 덴포잔의 대형 수족관 | Large aquarium at Tempozan
 P os_tempozan nature 34.6562 135.4310 0.5 | 덴포잔 대관람차|天保山摩天轮|Tempozan Ferris Wheel|天保山大観覧車 | 항구 관람차 | Harbour Ferris wheel
 P os_cupnoodle palace 34.8181 135.4267 1 | 컵누들 뮤지엄 오사카 이케다|方便面博物馆大阪|Cupnoodles Museum Osaka Ikeda|カップヌードルミュージアム大阪池田 | 라면 만들기 체험 | Make your own noodles
+P os_ussgate shop 34.6683 135.4376 1.5 | 유니버설 시티워크|环球城市大道|Universal CityWalk Osaka|ユニバーサル・シティウォーク | 테마파크 앞 식당가 | Dining street by the park
+P os_santamaria fun 34.6550 135.4290 1 | 산타마리아 유람선|圣玛利亚号|Santa Maria Cruise|サンタマリア | 오사카항 유람선 | Osaka Bay cruise
 Z os_z4 | 근교 | Day trips
 P os_nara palace 34.6851 135.8430 4 | 나라 공원·도다이지||Nara Park & Todai-ji|奈良公園・東大寺 | 사슴 공원과 큰 불상의 절 · 전철 당일치기 | Deer park and great-Buddha temple by train
 P os_himeji palace 34.8393 134.6940 3 | 히메지성|姬路城|Himeji Castle|姫路城 | 흰 백로성 · 세계유산 | White Heron Castle, World Heritage
@@ -146,11 +164,14 @@ P ky_ginkakuji palace 35.0269 135.7984 1 | 은각사|银阁寺|Ginkaku-ji|銀閣
 P ky_nanzenji palace 35.0111 135.7921 1 | 난젠지|南禅寺|Nanzen-ji|南禅寺 | 붉은 벽돌 수로각 절 | Temple with a brick aqueduct
 P ky_kenninji palace 35.0003 135.7737 0.75 | 겐닌지|建仁寺|Kennin-ji|建仁寺 | 풍신뇌신도·쌍룡 천장 | Wind and thunder gods screen
 P ky_heian palace 35.0161 135.7829 0.75 | 헤이안 신궁|平安神宫|Heian Shrine|平安神宮 | 큰 붉은 도리이 | Giant red torii gate
+P ky_matcha food 35.0047 135.7784 0.5 | 말차 디저트 (기온)|抹茶甜品|Matcha Sweets in Gion|抹茶スイーツ | 말차 파르페 | Matcha parfaits
+P ky_hanamikoji palace 35.0030 135.7750 0.5 | 하나미코지|花见小路|Hanamikoji Street|花見小路 | 기온 찻집 거리 | Gion teahouse street
 Z ky_z2 | 후시미 | Fushimi
 P ky_fushimi palace 34.9671 135.7727 2 am o=A | 후시미 이나리 신사||Fushimi Inari Shrine|伏見稲荷大社 | 붉은 도리이가 이어지는 산길 | Mountain path through rows of red torii gates
 P ky_sake food 34.9289 135.7616 1.5 | 후시미 사케 양조 거리||Fushimi Sake District|伏見酒蔵 | 사케 양조장과 시음 · 운하 | Sake breweries and tastings by the canal
 P ky_uji palace 34.8885 135.8079 3 | 우지 뵤도인|宇治平等院|Byodoin, Uji|平等院 | 10엔 동전의 봉황당 · 녹차 | Phoenix Hall on the 10-yen coin
 P ky_tofukuji palace 34.9811 135.7722 1 | 도후쿠지|东福寺|Tofuku-ji|東福寺 | 단풍 다리 절 | Temple with a maple bridge
+P ky_fushimi_boat fun 34.9310 135.7600 0.75 | 짓코쿠부네 뱃놀이|十石舟|Jukkokubune Boat Ride|十石舟 | 사케 양조장 수로 배 | Canal boat past sake breweries
 Z ky_z3 | 아라시야마 | Arashiyama
 P ky_bamboo nature 35.0170 135.6713 1.25 am | 아라시야마 대나무숲||Arashiyama Bamboo Grove|嵐山竹林 | 대나무 사이로 난 산책길 | Walking path through tall bamboo
 P ky_togetsu nature 35.0094 135.6778 0.5 | 도게츠교||Togetsukyo Bridge|渡月橋 | 아라시야마 강 위의 다리 | Bridge over the river at Arashiyama
@@ -159,6 +180,7 @@ P ky_tenryuji palace 35.0158 135.6736 1 | 덴류지|天龙寺|Tenryu-ji|天龍�
 P ky_monkeypark nature 35.0114 135.6767 1 | 아라시야마 몽키파크|岚山猴子公园|Arashiyama Monkey Park|嵐山モンキーパーク | 원숭이와 시내 전망 | Monkeys and city views
 P ky_sagano fun 35.0185 135.6808 1 | 사가노 토롯코 열차|嵯峨野观光小火车|Sagano Romantic Train|嵯峨野トロッコ列車 | 계곡 따라 관광열차 | Scenic train along the gorge
 P ky_hozugawa fun 35.0150 135.6750 2 | 호즈강 뱃놀이|保津川漂流|Hozugawa River Boat Ride|保津川下り | 계곡 나룻배 | Traditional boat down the gorge
+P ky_okochi palace 35.0166 135.6696 1 | 오코치 산소|大河内山庄|Okochi Sanso Villa|大河内山荘 | 산책 정원 별장 | Villa with stroll garden
 Z ky_z4 | 기타(북쪽) | North Kyoto
 P ky_kinkaku palace 35.0394 135.7292 1 | 금각사||Kinkaku-ji|金閣寺 | 연못에 비치는 금빛 누각 | Golden pavilion reflected in a pond
 P ky_ryoan palace 35.0345 135.7183 0.75 | 료안지||Ryoan-ji|龍安寺 | 돌 정원으로 알려진 절 | Temple known for its rock garden
@@ -168,6 +190,8 @@ P ky_handicraft shop 35.0176 135.7803 1 | 교토 핸디크래프트 센터||Kyot
 P ky_kamigamo palace 35.0605 135.7523 0.75 | 가미가모 신사|上贺茂神社|Kamigamo Shrine|上賀茂神社 | 교토에서 가장 오래된 신사 중 하나 | One of Kyoto's oldest shrines
 P ky_kurama nature 35.1180 135.7710 3 | 구라마·기부네|鞍马贵船|Kurama & Kibune|鞍馬・貴船 | 산속 절과 계곡 신사 | Mountain temple and valley shrine
 P ky_daitokuji palace 35.0422 135.7442 1 | 다이토쿠지|大德寺|Daitoku-ji|大徳寺 | 선종 탑두 사원 정원 | Zen sub-temple gardens
+P ky_kitano palace 35.0282 135.7360 0.75 | 기타노 텐만구|北野天满宫|Kitano Tenmangu|北野天満宮 | 매화 신사 | Plum blossom shrine
+P ky_shimogamo palace 35.0370 135.7725 0.75 | 시모가모 신사|下鸭神社|Shimogamo Shrine|下鴨神社 | 다다스 숲 신사 | Shrine in Tadasu Forest
 Z ky_z5 | 교토역·가와라마치 | Kyoto Stn & Kawaramachi
 P ky_nishiki food 35.0050 135.7656 1 lunch | 니시키 시장||Nishiki Market|錦市場 | 교토의 부엌으로 불리는 시장 골목 | Covered market street called Kyoto's kitchen
 P ky_pontocho food 35.0060 135.7711 1 eve dinner | 폰토초||Pontocho|先斗町 | 강변 좁은 골목의 식당가 | Narrow riverside alley of restaurants
@@ -180,6 +204,8 @@ P ky_nijo palace 35.0140 135.7485 1.5 | 니조성|二条城|Nijo Castle|二条�
 P ky_sanjusangendo palace 34.9891 135.7717 0.75 | 산주산겐도|三十三间堂|Sanjusangen-do|三十三間堂 | 천 개의 관음상 | Hall of 1,001 Kannon statues
 P ky_toji palace 34.9819 135.7498 0.75 | 도지|东寺|To-ji Temple|東寺 | 일본 최고 목조 오층탑 | Japan's tallest wooden pagoda
 P ky_aquarium fun 34.9876 135.7479 1.5 | 교토 수족관|京都水族馆|Kyoto Aquarium|京都水族館 | 장수도롱뇽 수족관 | Aquarium with giant salamanders
+P ky_tower nature 34.9876 135.7593 0.5 | 교토 타워|京都塔|Kyoto Tower|京都タワー | 역 앞 전망 타워 | Observation tower by the station
+P ky_railway palace 34.9865 135.7427 2 | 교토 철도박물관|京都铁道博物馆|Kyoto Railway Museum|京都鉄道博物館 | 증기기관차 전시 | Steam locomotives
 
 C fukuoka jp 33.5902 130.4017 1 80 | 후쿠오카|福冈|Fukuoka|福岡 | 공항이 가까운 쇼핑·포장마차 도시 | Compact city of shopping and food stalls
 A FUK 33.5859 130.4507 10 | 후쿠오카공항|福冈机场|Fukuoka (FUK)|福岡空港
@@ -199,6 +225,8 @@ P fk_itoshima nature 33.6402 130.1967 3 | 이토시마 해안|糸岛|Itoshima Co
 P fk_hakata_ramen food 33.5900 130.4199 0.75 | 하카타 돈코쓰 라멘|博多豚骨拉面|Hakata Tonkotsu Ramen|博多豚骨ラーメン | 진한 돼지뼈 라멘 | Rich pork-bone ramen
 P fk_umi palace 33.6330 130.4740 1 | 하코자키구|筥崎宫|Hakozaki Shrine|筥崎宮 | 큰 하치만 신사 | Major Hachiman shrine
 P fk_uminonakamichi nature 33.6626 130.3557 3 | 우미노나카미치 해변공원|海之中道海滨公园|Uminonakamichi Seaside Park|海の中道海浜公園 | 꽃밭·동물 해변공원 | Seaside park with flowers and animals
+P fk_hakata_machiya palace 33.5937 130.4115 0.75 | 하카타 마치야 향토관|博多町家故乡馆|Hakata Machiya Folk Museum|博多町家ふるさと館 | 하카타 옛 생활 전시 | Old Hakata life exhibits
+P fk_rakusuien nature 33.5866 130.4133 0.5 | 라쿠스이엔|乐水园|Rakusuien Garden|楽水園 | 찻집 있는 작은 정원 | Small garden with teahouse
 Z fk_z2 | 텐진·나카스 | Tenjin & Nakasu
 P fk_tenjin shop 33.5914 130.3990 1 | 텐진 지하상가||Tenjin Underground Mall|天神地下街 | 길게 이어진 지하 쇼핑 거리 | Long underground shopping street
 P fk_yatai food 33.5925 130.4055 1.25 eve dinner o=N | 나카스 야타이||Nakasu Yatai Stalls|中洲屋台 | 강변에 늘어서는 저녁 포장마차 | Evening food stalls along the river
@@ -213,6 +241,8 @@ P fk_momochi nature 33.5949 130.3508 1 | 모모치 해변|百道海滨|Momochi S
 P fk_maizuru palace 33.5858 130.3842 0.75 | 후쿠오카성터 (마이즈루 공원)|舞鹤公园|Fukuoka Castle Ruins|福岡城跡 | 성터 공원 · 벚꽃 | Castle ruins park
 P fk_motsunabe food 33.5903 130.3998 1 | 모쓰나베·미즈타키|内脏火锅|Motsunabe & Mizutaki|もつ鍋・水炊き | 후쿠오카 전골 요리 | Fukuoka hot pots
 P fk_shofukuji palace 33.5960 130.4120 0.5 | 쇼후쿠지|圣福寺|Shofukuji Temple|聖福寺 | 일본 최초 선종 사원 | Japan's first Zen temple
+P fk_akasaka nature 33.5876 130.3996 0.5 | 케고 신사·텐진 중앙공원|警固神社|Kego Shrine & Tenjin Central Park|警固神社 | 도심 신사 공원 | Downtown shrine and park
+P fk_mentaiko food 33.5903 130.3998 0.5 | 멘타이코 (명란)|明太子|Mentaiko|明太子 | 후쿠오카 명란 | Fukuoka spicy cod roe
 Z fk_z3 | 다자이후 | Dazaifu
 P fk_dazaifu palace 33.5215 130.5349 2 | 다자이후 텐만구||Dazaifu Tenmangu|太宰府天満宮 | 학문의 신을 모신 신사 · 전철 약 40분 | Shrine of learning, about 40 min by train
 P fk_dazaifust food 33.5200 130.5320 1 | 다자이후 오모테산도||Dazaifu Omotesando|太宰府表参道 | 우메가에모치 가게가 늘어선 참배길 | Approach lined with umegae-mochi shops
@@ -242,6 +272,8 @@ P sp_soupcurry food 43.0581 141.3551 0.75 | 삿포로 수프카레|札幌汤咖�
 P sp_jingisukan food 43.0560 141.3530 1 | 징기스칸 (양고기 구이)|成吉思汗烤羊肉|Jingisukan Lamb BBQ|ジンギスカン | 홋카이도 양고기 구이 | Hokkaido grilled lamb
 P sp_okurayama nature 43.0508 141.2859 1 | 오쿠라야마 전망대|大仓山展望台|Okurayama Ski Jump Stadium|大倉山ジャンプ競技場 | 스키점프대 위 전망 | View from the ski jump
 P sp_hitsujigaoka nature 43.0036 141.4109 1 | 히쓰지가오카 전망대|羊之丘展望台|Hitsujigaoka Observation Hill|羊ヶ丘展望台 | 클라크 박사 동상 | Statue of Dr Clark
+P sp_mitsui shop 43.0682 141.3526 1 | 삿포로역 쇼핑 (JR 타워·스텔라)|札幌站购物|Sapporo Station Shopping|札幌駅ショッピング | 역 직결 쇼핑몰 | Malls connected to the station
+P sp_snowfest fun 43.0599 141.3475 1 | 삿포로 눈 축제 (2월)|札幌冰雪节|Sapporo Snow Festival (Feb)|さっぽろ雪まつり | 2월 눈 조각 축제 · 날짜 확인 | February snow sculptures; check dates
 Z sp_z2 | 모이와산 | Mt. Moiwa
 P sp_moiwa night 43.0335 141.3296 1.5 night | 모이와산 로프웨이||Mt. Moiwa Ropeway|藻岩山ロープウェイ | 로프웨이로 올라 보는 삿포로 야경 | Ropeway up to a night view of Sapporo
 Z sp_z3 | 오타루 | Otaru
@@ -249,6 +281,7 @@ P sp_otaru nature 43.1994 141.0020 2 eve | 오타루 운하||Otaru Canal|小樽�
 P sp_orgel shop 43.1907 141.0079 1 | 오타루 오르골당||Otaru Music Box Museum|小樽オルゴール堂 | 오르골 전시·판매 건물 | Hall selling and showing music boxes
 P sp_sakaimachi shop 43.1911 141.0068 1 | 오타루 사카이마치 거리|小樽堺町通|Sakaimachi Street, Otaru|堺町通り | 유리 공방·디저트 거리 | Street of glass shops and sweets
 P sp_tenguyama nature 43.1890 140.9790 1 | 덴구야마 로프웨이|天狗山缆车|Mt Tengu Ropeway|天狗山ロープウェイ | 오타루 야경 | Otaru night view
+P sp_otaru_sushi food 43.1990 140.9940 1 | 오타루 스시 거리|小樽寿司街|Otaru Sushi Street|小樽寿司屋通り | 초밥 식당 거리 | Street of sushi restaurants
 
 C okinawa jp 26.2124 127.6792 0 140 | 오키나와|冲绳|Okinawa|沖縄 | 바다 드라이브와 수족관 | Coastal drives and the big aquarium
 A OKA 26.2064 127.6465 15 | 나하공항|那霸机场|Naha (OKA)|那覇空港
@@ -263,6 +296,8 @@ P ok_naminoue nature 26.2213 127.6722 0.5 | 나미노우에 해변|波上海滩|
 P ok_shikinaen nature 26.2054 127.7148 1 | 시키나엔|识名园|Shikinaen Garden|識名園 | 류큐 왕가 정원 | Ryukyu royal garden
 P ok_shuri_soba food 26.2127 127.6900 0.75 | 오키나와 소바|冲绳荞麦面|Okinawa Soba|沖縄そば | 돼지고기 얹은 국수 | Noodles topped with pork
 P ok_tamaudun palace 26.2181 127.7147 0.5 | 다마우둔|玉陵|Tamaudun|玉陵 | 류큐 왕릉 | Ryukyu royal tomb
+P ok_kokusai_food food 26.2150 127.6850 0.5 | 블루씰 아이스크림·사타안다기|冲绳甜点|Okinawan Ice Cream & Sata Andagi|ブルーシール・サーターアンダギー | 오키나와 간식 | Okinawan snacks
+P ok_dfs shop 26.2190 127.6970 1.5 | T 갤러리아 오키나와 면세점|T广场冲绳|T Galleria Okinawa|Tギャラリア沖縄 | 시내 면세점 | Downtown duty free
 Z ok_z2 | 중부 | Central
 P ok_american shop 26.3165 127.7575 2 eve | 아메리칸 빌리지||American Village|アメリカンビレッジ | 바닷가 쇼핑·식당 단지 | Seaside complex of shops and restaurants
 P ok_manzamo nature 26.5050 127.8503 0.75 | 만좌모||Cape Manzamo|万座毛 | 코끼리 코 모양 절벽 전망 | Cliff view shaped like an elephant's trunk
@@ -270,6 +305,7 @@ P ok_ashibinaa shop 26.1589 127.6571 1.5 | 아시비나 아울렛|芦比那奥�
 P ok_zakimi palace 26.4085 127.7416 0.75 | 자키미 성터|座喜味城迹|Zakimi Castle Ruins|座喜味城跡 | 곡선 성벽 세계유산 | Curved-walled World Heritage castle
 P ok_sefa palace 26.1734 127.8274 1 | 세화우타키|斋场御岳|Sefa-utaki|斎場御嶽 | 류큐 성지 · 세계유산 | Sacred Ryukyu site, World Heritage
 P ok_okinawaworld fun 26.1398 127.7490 2 | 오키나와 월드 (교쿠센도)|冲绳世界玉泉洞|Okinawa World Gyokusendo Cave|おきなわワールド | 종유굴과 민속 마을 | Limestone cave and folk village
+P ok_kaichu nature 26.3317 127.9209 1 | 가이추 도로|海中道路|Kaichu Road|海中道路 | 바다 위 드라이브 길 | Drive across the sea
 Z ok_z3 | 북부 | North
 P ok_churaumi fun 26.6943 127.8779 3 o=T | 츄라우미 수족관||Churaumi Aquarium|美ら海水族館 | 큰 수조로 알려진 수족관 · 차 약 2시간 | Aquarium known for its huge tank, about 2 h by car
 P ok_kouri nature 26.6936 128.0190 1 | 고우리 대교||Kouri Bridge|古宇利大橋 | 바다 위로 뻗은 다리 드라이브 | Drive across a bridge over clear sea
@@ -277,6 +313,8 @@ P ok_bise nature 26.7090 127.8800 1 | 비세 후쿠기 가로수길|备濑福木
 P ok_nago food 26.6166 127.9709 0.75 | 나고 파인애플 파크|名护菠萝园|Nago Pineapple Park|ナゴパイナップルパーク | 파인애플 농원과 시식 | Pineapple farm with tastings
 P ok_nakijin palace 26.6909 127.9297 1 | 나키진 성터|今归仁城迹|Nakijin Castle Ruins|今帰仁城跡 | 바다 보이는 성벽 | Castle walls with sea views
 P ok_kourijima nature 26.7000 128.0230 1 | 고우리섬 하트록|古宇利岛心形石|Kouri Island Heart Rock|ハートロック | 하트 모양 바위 해변 | Heart-shaped rock beach
+P ok_cape nature 26.8720 128.2656 1 | 헤도 곶|边户岬|Cape Hedo|辺戸岬 | 섬 북쪽 끝 절벽 | Northern-tip cliffs
+P ok_emerald nature 26.6995 127.8784 0.5 | 에메랄드 비치|翡翠海滩|Emerald Beach|エメラルドビーチ | 수족관 옆 해변 | Beach next to the aquarium
 
 C nagoya jp 35.1709 136.8815 1 110 | 나고야|名古屋|Nagoya|名古屋 | 성과 상점가, 겨울 조명 | Castle, shopping arcades and winter lights
 A NGO 34.8584 136.8054 30 | 주부공항|中部机场|Chubu Centrair (NGO)|中部国際空港
@@ -290,6 +328,7 @@ P ng_legoland fun 35.0506 136.8437 3 | 레고랜드 재팬|日本乐高乐园|Le
 P ng_inuyama palace 35.3883 136.9393 2 | 이누야마성|犬山城|Inuyama Castle|犬山城 | 국보 천수각 · 옛 거리 | National-treasure keep and old town
 P ng_ghibli fun 35.1751 137.0888 3 | 지브리 파크|吉卜力公园|Ghibli Park|ジブリパーク | 예약제 지브리 테마 공원 | Ghibli park, tickets in advance
 P ng_meijimura palace 35.3441 136.9905 3 | 메이지무라|明治村|Meiji Mura|博物館明治村 | 메이지 건축 야외 박물관 | Open-air museum of Meiji buildings
+P ng_science palace 35.1650 136.8990 1.5 | 나고야시 과학관|名古屋市科学馆|Nagoya City Science Museum|名古屋市科学館 | 대형 플라네타리움 | Giant planetarium
 Z ng_z2 | 사카에·오스 | Sakae & Osu
 P ng_sakae shop 35.1709 136.9098 1.5 | 사카에||Sakae|栄 | 백화점과 상점이 모인 번화가 | Downtown of department stores and shops
 P ng_osu shop 35.1596 136.9020 1.5 | 오스 상점가||Osu Shopping Street|大須商店街 | 아케이드 상점가와 절 | Covered shopping arcades around a temple
@@ -299,12 +338,15 @@ P ng_tokugawa palace 35.1837 136.9331 1.5 | 도쿠가와 미술관|德川美术�
 P ng_hitsumabushi food 35.1694 136.9086 1 | 히쓰마부시·미소니코미|鳗鱼饭三吃|Hitsumabushi & Miso Nikomi|ひつまぶし | 나고야 장어덮밥 | Nagoya's eel rice
 P ng_tower nature 35.1723 136.9083 0.5 | 추부전력 미라이 타워|中部电力MIRAI塔|Chubu Electric Power Mirai Tower|中部電力MIRAI TOWER | 사카에 전망 타워 | Sakae observation tower
 P ng_tebasaki food 35.1694 136.9086 0.75 | 데바사키 (나고야 닭날개)|名古屋鸡翅|Tebasaki Chicken Wings|手羽先 | 나고야 명물 닭날개 | Nagoya chicken wings
+P ng_osu_kannon palace 35.1597 136.8993 0.5 | 오스 관음|大须观音|Osu Kannon|大須観音 | 상점가 옆 절 | Temple by the shopping streets
+P ng_misokatsu food 35.1680 136.9070 0.5 | 미소카쓰|味噌猪排|Miso Katsu|味噌カツ | 된장 소스 돈가스 | Pork cutlet in miso sauce
 Z ng_z3 | 나고야성 | Nagoya Castle
 P ng_castle palace 35.1856 136.8991 1.5 | 나고야성||Nagoya Castle|名古屋城 | 성과 혼마루 궁전 | Castle with the Honmaru Palace
 P ng_atsuta palace 35.1254 136.9090 1 | 아쓰타 신궁|热田神宫|Atsuta Shrine|熱田神宮 | 숲속 큰 신사 | Large forest shrine
 P ng_shirotori nature 35.1330 136.9010 0.5 | 시라토리 정원|白鸟庭园|Shirotori Garden|白鳥庭園 | 일본식 회유 정원 | Japanese stroll garden
 Z ng_z4 | 근교 | Day trips
 P ng_nabana night 35.0919 136.6989 2 night | 나바나노사토||Nabana no Sato|なばなの里 | 겨울 조명으로 알려진 꽃 공원 · 버스 | Flower park known for winter illuminations, by bus
+P ng_nagashima fun 35.0307 136.7333 5 | 나가시마 스파랜드|长岛温泉乐园|Nagashima Spa Land|ナガシマスパーランド | 놀이공원·아울렛 | Amusement park and outlets
 
 C hakodate jp 41.7737 140.7265 1 160 | 하코다테|函馆|Hakodate|函館 | 야경과 아침시장의 항구 도시 | Port city of night views and a morning market
 A CTS 42.7752 141.6923 235 | 신치토세공항|新千岁机场|New Chitose (CTS)|新千歳空港
@@ -322,6 +364,7 @@ P hd_ramen food 41.7743 140.7262 0.75 | 하코다테 시오라멘|函馆盐味�
 P hd_luckypierrot food 41.7670 140.7199 0.5 | 하코다테 햄버거 명물 (지역 체인)|函馆汉堡|Hakodate Local Burger|函館バーガー | 지역 명물 버거 | Local burger specialty
 P hd_church palace 41.7628 140.7122 0.5 | 하리스토스 정교회|函馆东正教堂|Hakodate Orthodox Church|ハリストス正教会 | 흰 러시아 정교회 | White Russian Orthodox church
 P hd_kaisendon food 41.7722 140.7248 0.75 | 하코다테 해산물 덮밥|函馆海鲜盖饭|Hakodate Seafood Bowls|函館海鮮丼 | 성게·연어알 덮밥 | Sea urchin and salmon roe bowls
+P hd_motomachi_park nature 41.7656 140.7095 0.5 | 모토마치 공원|元町公园|Motomachi Park|元町公園 | 항구 보이는 언덕 공원 | Hill park over the harbour
 Z hd_z2 | 고료카쿠·유노카와 | Goryokaku & Yunokawa
 P hd_goryokaku palace 41.7969 140.7570 1.5 | 고료카쿠 공원·타워||Goryokaku Park & Tower|五稜郭公園・タワー | 별 모양 요새와 전망 타워 | Star-shaped fort with a viewing tower
 P hd_yunokawa fun 41.7790 140.7870 1.5 eve | 유노카와 온천||Yunokawa Onsen|湯の川温泉 | 공항 가까운 온천 마을 | Hot-spring town near the airport
@@ -341,6 +384,7 @@ P bp_umijigoku nature 33.3168 131.4687 0.5 | 우미지고쿠|海地狱|Umi Jigok
 P bp_chinoike nature 33.3275 131.4784 0.5 | 지노이케 지고쿠|血池地狱|Chinoike Jigoku|血の池地獄 | 붉은 온천 연못 | Red hot spring pond
 P bp_kannawa_steam nature 33.3157 131.4741 0.5 | 간나와 김 오르는 거리|铁轮蒸汽街|Kannawa Steam Streets|鉄輪の湯けむり | 온천 증기 골목 | Steam-filled lanes
 P bp_tatsumaki nature 33.3270 131.4794 0.25 | 다쓰마키 지고쿠|龙卷地狱|Tatsumaki Jigoku|龍巻地獄 | 간헐천 | Geyser
+P bp_hyotan fun 33.3180 131.4760 1.5 | 효탄 온천|瓢箪温泉|Hyotan Onsen|ひょうたん温泉 | 폭포탕·모래탕 | Waterfall and sand baths
 Z bp_z2 | 벳푸역 | Beppu Station
 P bp_takegawara fun 33.2766 131.5046 1 | 벳푸역 앞 온천·상점가||Baths & arcades near Beppu Stn|別府駅前 | 역 주변 온천과 상점가 | Bathhouses and arcades around the station
 P bp_ropeway nature 33.2840 131.4350 1.5 | 벳푸 로프웨이|别府缆车|Beppu Ropeway|別府ロープウェイ | 쓰루미다케 정상 전망 | Cable car up Mt Tsurumi
@@ -348,6 +392,7 @@ P bp_marine fun 33.2599 131.5341 1.5 | 우미타마고 수족관|海卵水族馆
 P bp_takasaki nature 33.2583 131.5328 1.5 | 다카사키야마 자연동물원|高崎山自然动物园|Takasakiyama Monkey Park|高崎山自然動物園 | 야생 원숭이 공원 | Wild monkey park
 P bp_toriten food 33.2796 131.5003 0.75 | 벳푸 도리텐·냉면|别府鸡肉天妇罗|Beppu Toriten & Reimen|とり天 | 닭튀김·냉면 명물 | Chicken tempura and cold noodles
 P bp_suginoi fun 33.2830 131.4800 2 | 스기노이 호텔 아쿠아가든|杉乃井|Suginoi Aqua Garden|杉乃井ホテル | 분수 쇼 온천 | Hot spring with fountain show
+P bp_beppu_tower nature 33.2817 131.5059 0.5 | 벳푸 타워|别府塔|Beppu Tower|別府タワー | 레트로 전망 타워 | Retro observation tower
 Z bp_z3 | 유후인 | Yufuin
 P bp_kinrin nature 33.2659 131.3690 1.5 am | 긴린코 호수||Lake Kinrin|金鱗湖 | 유후인의 작은 호수 · 버스 약 1시간 | Small lake in Yufuin, about 1 h by bus
 P bp_yunotsubo shop 33.2653 131.3620 1.5 | 유노쓰보 거리||Yunotsubo Street|湯の坪街道 | 유후인 역에서 호수로 이어지는 상점 거리 | Shop-lined street from Yufuin Stn to the lake
@@ -363,6 +408,7 @@ P my_botchan fun 33.8500 132.7860 0.25 | 봇짱 시계탑|少爷机关钟|Botcha
 P my_ishiteji palace 33.8480 132.7964 0.75 | 이시테지|石手寺|Ishite-ji Temple|石手寺 | 시코쿠 순례 51번 절 | Temple 51 of the Shikoku pilgrimage
 P my_tart food 33.8504 132.7851 0.5 | 도고 상점가 먹거리|道后美食|Dogo Street Food|道後食べ歩き | 미캉 주스·도미밥 | Mikan juice and sea-bream rice
 P my_asuka fun 33.8523 132.7847 1 | 도고온천 별관 아스카노유|道后温泉别馆飞鸟乃汤|Dogo Onsen Asuka-no-Yu|飛鳥乃湯泉 | 아스카 양식 별관 온천 | Asuka-style annex bath
+P my_bocchan_train fun 33.8450 132.7700 0.5 | 봇짱 열차|少爷列车|Botchan Train|坊っちゃん列車 | 증기기관차 모양 노면전차 | Steam-style tram
 Z my_z2 | 시내 | City centre
 P my_castle palace 33.8456 132.7655 1.5 | 마쓰야마성||Matsuyama Castle|松山城 | 로프웨이로 오르는 언덕 위 성 | Hilltop castle reached by ropeway
 P my_okaido shop 33.8400 132.7700 1 | 오카이도||Okaido Arcade|大街道 | 시내 중심 아케이드 상점가 | Covered shopping arcade downtown
@@ -371,6 +417,7 @@ P my_bansuiso palace 33.8425 132.7682 0.5 | 반스이소|万翠庄|Bansuiso|萬�
 P my_taimeshi food 33.8412 132.7699 0.75 | 마쓰야마 도미밥|松山鲷鱼饭|Matsuyama Taimeshi|鯛めし | 도미 날밥·솥밥 | Sea-bream rice
 P my_shiki palace 33.8497 132.7870 0.5 | 시키 기념 박물관|子规纪念博物馆|Shiki Memorial Museum|子規記念博物館 | 하이쿠 시인 박물관 | Haiku poet museum
 P my_iyo food 33.8398 132.7508 0.5 | 에히메 귤 주스 가게|爱媛橘子汁|Ehime Mikan Juice|愛媛みかんジュース | 귤 주스 수도꼭지 | Mikan juice taps
+P my_dogo_park nature 33.8483 132.7849 0.5 | 도고 공원|道后公园|Dogo Park|道後公園 | 성터 공원 | Castle-ruin park
 Z my_z3 | 이요시 | Iyo
 P my_shimonada nature 33.6617 132.5896 1 eve | 시모나다역||Shimonada Station|下灘駅 | 바다 바로 앞 작은 역 · 차 약 40분 | Tiny station right by the sea, about 40 min by car
 P my_uchiko palace 33.5496 132.6500 1.5 | 우치코 옛 거리|内子|Uchiko Old Town|内子町 | 목랍 상인 옛 거리 | Old wax-merchant town
@@ -389,6 +436,7 @@ P kg_shiroyama_food food 31.5847 130.5435 1 | 가고시마 중앙역 주변 먹�
 P kg_reimeikan palace 31.5986 130.5545 1 | 레이메이칸 (가고시마 역사박물관)|黎明馆|Reimeikan Museum|黎明館 | 성터 역사 박물관 | History museum on castle grounds
 P kg_kurobuta food 31.5901 130.5546 1 | 가고시마 흑돼지 샤브샤브|黑猪涮锅|Kagoshima Kurobuta Shabu|黒豚しゃぶしゃぶ | 흑돼지 전골 | Black pork hot pot
 P kg_tenmonkan_arcade shop 31.5900 130.5550 1 | 덴몬칸 아케이드|天文馆商店街|Tenmonkan Arcade|天文館アーケード | 지붕 상점가 | Covered shopping arcade
+P kg_terukuni palace 31.5945 130.5506 0.5 | 데루쿠니 신사|照国神社|Terukuni Shrine|照国神社 | 시내 큰 신사 | Downtown shrine
 Z kg_z2 | 이소 | Iso
 P kg_sengan palace 31.6177 130.5773 1.5 | 센간엔||Sengan-en Garden|仙巌園 | 사쿠라지마를 바라보는 옛 영주 정원 | Feudal lord's garden facing Sakurajima
 P kg_chiran palace 31.3780 130.4470 1.5 | 지란 무가 저택|知览武家屋敷|Chiran Samurai Residences|知覧武家屋敷 | 옛 무사 저택 정원 거리 | Samurai house gardens
@@ -397,6 +445,7 @@ Z kg_z3 | 사쿠라지마 | Sakurajima
 P kg_sakurajima nature 31.5925 130.6397 3 | 사쿠라지마||Sakurajima|桜島 | 페리 약 15분으로 건너는 활화산 섬 | Active volcano island, about 15 min by ferry
 P kg_yunohira nature 31.5950 130.6260 0.5 | 유노히라 전망소|汤之平展望所|Yunohira Observatory|湯之平展望所 | 사쿠라지마 분화구 가까운 전망 | Lookout closest to Sakurajima's crater
 P kg_ferry fun 31.5965 130.5628 0.5 | 사쿠라지마 페리|樱岛渡轮|Sakurajima Ferry|桜島フェリー | 24시간 15분 페리 · 우동 | 15-min ferry with famous udon
+P kg_kurokami palace 31.5850 130.7000 0.5 | 구로카미 매몰 도리이|黑神埋没鸟居|Buried Torii at Kurokami|黒神埋没鳥居 | 화산재에 묻힌 도리이 | Torii buried by volcanic ash
 Z kg_z4 | 이부스키 | Ibusuki
 P kg_ibusuki fun 31.2278 130.6515 2.5 | 이부스키 모래찜질 온천||Ibusuki Sand Bath|指宿 砂むし温泉 | 따뜻한 모래에 몸을 묻는 온천 · 열차 약 1시간 | Hot-sand bathing, about 1 h by train
 P kg_kaimondake nature 31.1800 130.5284 2 | 가이몬다케|开闻岳|Mt Kaimon|開聞岳 | 사쓰마 후지 | The Satsuma Fuji
@@ -416,6 +465,8 @@ P sz_gotemba shop 35.3078 138.9651 2 | 고텐바 프리미엄 아울렛|御殿�
 P sz_hamamatsu food 34.7036 137.7349 1 | 하마마쓰 장어·교자|滨松鳗鱼饺子|Hamamatsu Unagi & Gyoza|浜松うなぎ・餃子 | 장어덮밥과 교자 | Eel rice and gyoza
 P sz_mishima nature 35.1501 138.9827 1 | 미시마 스카이워크|三岛天空步道|Mishima Skywalk|三島スカイウォーク | 후지산 보이는 현수교 | Suspension bridge with Fuji views
 P sz_hamanako nature 34.7391 137.5661 2 | 하마나호|滨名湖|Lake Hamana|浜名湖 | 장어 양식 호수 | Lake famous for eel
+P sz_hamamatsu_castle palace 34.7116 137.7257 0.75 | 하마마쓰성|滨松城|Hamamatsu Castle|浜松城 | 이에야스의 성 | Ieyasu's castle
+P sz_atami fun 35.0965 139.0718 3 | 아타미 온천|热海温泉|Atami Onsen|熱海温泉 | 바닷가 온천 마을 | Seaside hot spring town
 Z sz_z2 | 니혼다이라 | Nihondaira
 P sz_nihondaira nature 34.9735 138.4639 1.5 am | 니혼다이라||Nihondaira|日本平 | 후지산과 바다가 보이는 언덕 · 로프웨이 | Hilltop with Mt. Fuji and sea views, with a ropeway
 P sz_kunozan palace 34.9648 138.4676 1.5 am | 구노잔 도쇼구||Kunozan Toshogu Shrine|久能山東照宮 | 도쿠가와 이에야스를 모신 신사 · 니혼다이라에서 로프웨이 | Shrine to Tokugawa Ieyasu, by ropeway from Nihondaira
@@ -442,11 +493,13 @@ P tm_kitahama shop 34.3512 134.0569 0.75 | 기타하마 앨리|北滨巷|Kitaham
 P tm_marugame palace 34.2860 133.8001 1 | 마루가메성|丸龟城|Marugame Castle|丸亀城 | 높은 돌담 성 | Castle on tall stone walls
 P tm_shikoku_mura palace 34.3451 134.1096 1.5 | 시코쿠무라|四国村|Shikoku Mura|四国村 | 옛 민가 야외 박물관 | Open-air museum of old houses
 P tm_bukkake food 34.3426 134.0465 0.5 | 붓카케 우동|拌乌冬|Bukkake Udon|ぶっかけうどん | 차가운 국물 우동 | Udon with cold broth
+P tm_ritsurin_boat fun 34.3295 134.0439 0.5 | 리쓰린 공원 뱃놀이|栗林公园游船|Ritsurin Garden Boat|栗林公園和船 | 정원 연못 나룻배 | Boat ride in the garden pond
 Z tm_z2 | 나오시마 | Naoshima
 P tm_naoshima fun 34.4586 133.9753 5 | 나오시마||Naoshima|直島 | 미술관과 야외 작품의 섬 · 페리 약 50분~1시간 | Island of museums and outdoor art, 50–60 min by ferry
 P tm_chichu palace 34.4499 133.9859 1.5 | 지추 미술관|地中美术馆|Chichu Art Museum|地中美術館 | 땅속에 지은 미술관 · 예약 | Underground art museum; booking needed
 P tm_pumpkin nature 34.4540 133.9960 0.5 | 노란 호박 (나오시마)|黄色南瓜|Yellow Pumpkin, Naoshima|黄色いかぼちゃ | 바닷가 쿠사마 작품 | Kusama artwork by the sea
 P tm_benesse palace 34.4452 133.9907 1.5 | 베네세 하우스 뮤지엄|倍乐生之家|Benesse House Museum|ベネッセハウス | 바다 위 미술관 | Seaside art museum
+P tm_teshima palace 34.4900 134.0913 2 | 데시마 미술관|丰岛美术馆|Teshima Art Museum|豊島美術館 | 물방울 같은 미술관 | Droplet-shaped art museum
 Z tm_z3 | 고토히라 | Kotohira
 P tm_kotohira palace 34.1839 133.8095 3 am | 고토히라궁||Kotohira-gu Shrine|金刀比羅宮 | 긴 돌계단을 오르는 신사 · 전철 약 1시간 | Shrine up a long stone stairway, about 1 h by train
 P tm_iya nature 33.8800 133.8300 4 | 이야 계곡 덩굴다리|祖谷葛藤桥|Iya Valley Vine Bridge|祖谷のかずら橋 | 덩굴로 만든 다리 | Bridge made of vines
@@ -478,18 +531,24 @@ P tp_huashan_nightview night 25.0338 121.5645 0.5 | 신이 101 야경|101夜景|
 P tp_jianguo food 25.0360 121.5370 0.75 | 젠궈 주말 꽃·옥 시장|建国假日花市|Jianguo Holiday Flower & Jade Market|建国假日花市 | 주말 고가 아래 시장 | Weekend market under the overpass
 P tp_beef food 25.0300 121.5300 0.75 | 우육면 (타이베이 명물)|牛肉面|Taiwanese Beef Noodles|牛肉麺 | 대만 대표 국수 | Taiwan's signature noodle soup
 P tp_xiaolongbao food 25.0325 121.5297 0.75 | 융캉제 소룡포·망고빙수|永康街小笼包|Yongkang Street Dumplings & Mango Ice|永康街小籠包 | 소룡포와 망고빙수 | Soup dumplings and mango shaved ice
+P tp_shida food 25.0242 121.5291 1 | 스다 야시장|师大夜市|Shida Night Market|師大夜市 | 학생가 야시장 | Student-area night market
+P tp_rainbow nature 25.0425 121.5075 0.25 | 시먼딩 무지개 횡단보도|西门町彩虹|Ximending Rainbow Crossing|西門町レインボー | 포토 스폿 | Photo spot
+P tp_dinghao shop 25.0417 121.5437 1 | 중샤오푸싱 백화점 거리|忠孝复兴|Zhongxiao Fuxing Shopping|忠孝復興 | 백화점·골목 숍 | Department stores and lanes
 Z tp_z2 | 스린 | Shilin
 P tp_shilin food 25.0880 121.5241 1.5 night dinner o=N | 스린 야시장|士林夜市|Shilin Night Market| | 타이베이에서 손꼽히는 큰 야시장 | One of Taipei's biggest night markets
 P tp_palace palace 25.1024 121.5485 2.5 | 국립고궁박물원|故宫博物院|National Palace Museum| | 중국 황실 유물을 모은 박물관 | Museum of Chinese imperial collections
 P tp_maokong nature 24.9686 121.5880 2 | 마오쿵 곤돌라|猫空缆车|Maokong Gondola|猫空ゴンドラ | 차밭 언덕 곤돌라 | Gondola up to tea hills
 P tp_beitou fun 25.1366 121.5072 2 | 베이터우 온천|北投温泉|Beitou Hot Springs|北投温泉 | 도심 온천 마을 | Hot spring district in the city
 P tp_yangmingshan nature 25.1806 121.5527 3 | 양명산 국가공원|阳明山|Yangmingshan National Park|陽明山 | 화산 지형 산 공원 | Volcanic mountain park
+P tp_zoo fun 24.9975 121.5786 3 | 타이베이 동물원|台北市立动物园|Taipei Zoo|台北市立動物園 | 판다가 있는 동물원 | Zoo with pandas
+P tp_guandu palace 25.1179 121.4651 0.5 | 관두궁|关渡宫|Guandu Temple|関渡宮 | 강가 큰 사원 | Large riverside temple
 Z tp_z3 | 시먼딩 | Ximending
 P tp_ximen shop 25.0421 121.5081 1.5 eve | 시먼딩|西门町|Ximending| | 젊은 층이 모이는 쇼핑 거리 | Youthful shopping district
 P tp_ningxia food 25.0562 121.5152 1.5 night dinner | 닝샤 야시장||Ningxia Night Market|寧夏夜市 | 대만 길거리 음식이 모인 야시장 | Night market packed with Taiwanese street food
 P tp_dihua food 25.0560 121.5100 1 | 디화제||Dihua Street|迪化街 | 건어물·차·한약재 옛 거리 | Old street of dried goods, tea and herbs
 P tp_huashan shop 25.0440 121.5290 1 | 화산1914 문창원구||Huashan 1914 Creative Park|華山1914文化創意產業園區 | 옛 양조장을 바꾼 디자인 상점·전시 공간 | Former winery turned design shops and galleries
 P tp_ximen_redhouse palace 25.0421 121.5063 0.5 | 시먼홍러우|西门红楼|Red House Ximending|西門紅楼 | 붉은 벽돌 문화 공간 | Red-brick culture house
+P tp_bopiliao palace 25.0369 121.5016 0.5 | 보피랴오 옛 거리|剥皮寮|Bopiliao Historic Block|剝皮寮 | 청나라 시대 거리 | Qing-era street
 Z tp_z4 | 단수이 | Tamsui
 P tp_tamsui nature 25.1689 121.4400 2 eve o=A | 단수이|淡水|Tamsui| | 강변 일몰로 알려진 MRT 종점 | River-mouth sunsets at the end of the MRT
 P tp_fishermans nature 25.1836 121.4083 1 | 단수이 위런마터우 (어인부두)|渔人码头|Tamsui Fisherman's Wharf|淡水漁人碼頭 | 연인교 노을 | Lover's Bridge at sunset
@@ -502,6 +561,7 @@ P tp_shifen_falls nature 25.0490 121.7873 1 | 스펀 폭포|十分瀑布|Shifen 
 P tp_houtong nature 25.0868 121.8269 1 | 허우통 고양이 마을|猴硐猫村|Houtong Cat Village|猴硐猫村 | 고양이가 많은 옛 탄광 마을 | Old mining village full of cats
 P tp_pingxi fun 25.0258 121.7386 1 | 핑시 천등 날리기|平溪天灯|Pingxi Sky Lanterns|平渓ランタン | 소원 천등 | Wish lanterns
 P tp_keelung food 25.1290 121.7440 1.5 | 지룽 먀오커우 야시장|基隆庙口夜市|Keelung Miaokou Night Market|基隆廟口夜市 | 항구 해산물 야시장 | Harbour seafood night market
+P tp_jinguashi palace 25.1074 121.8577 1.5 | 진과스 황금박물관|金瓜石黄金博物馆|Jinguashi Gold Museum|金瓜石黄金博物館 | 금광 마을 박물관 | Gold-mining town museum
 
 C kaohsiung tw 22.6273 120.3014 1 180 | 가오슝|高雄|Kaohsiung|高雄 | 항구 예술 거리와 야시장 | Harbour art district and night markets
 A KHH 22.5771 120.3500 20 | 가오슝공항|高雄机场|Kaohsiung (KHH)|高雄空港
@@ -515,12 +575,14 @@ P kh_shinkuchan shop 22.6228 120.3026 1 | 신굴강 상권|新堀江商圈|Shink
 P kh_pier2_art palace 22.6203 120.2783 1 | 보얼예술특구 창고 거리|驳二艺术特区|Pier-2 Art Center|駁二芸術特区 | 창고 예술 거리 | Warehouse art district
 P kh_cultural palace 22.6567 120.2881 1 | 가오슝 시립미술관|高雄市立美术馆|Kaohsiung Museum of Fine Arts|高雄市立美術館 | 호숫가 미술관 공원 | Lakeside art museum
 P kh_shoushan nature 22.6420 120.2780 1 | 서우산 원숭이 산|寿山|Shoushan|寿山 | 원숭이와 항구 전망 | Monkeys and harbour views
+P kh_papaya food 22.6323 120.2998 0.5 | 파파야 우유·가오슝 간식|木瓜牛奶|Papaya Milk|パパイヤミルク | 가오슝 명물 음료 | Kaohsiung's signature drink
 Z kh_z2 | 항구 | Harbour
 P kh_pier2 shop 22.6200 120.2817 1.5 | 보얼예술특구|驳二艺术特区|Pier-2 Art Center| | 창고를 고친 예술 거리 | Art district in converted warehouses
 P kh_love night 22.6260 120.2880 1 eve o=A | 아이허(러브 리버)|爱河|Love River| | 저녁 산책하기 좋은 강변 | Riverside for an evening stroll
 P kh_dream shop 22.5950 120.3070 1.5 | 드림몰|梦时代|Dream Mall|夢時代 | 관람차가 있는 대형 쇼핑몰 | Large mall with a Ferris wheel
 P kh_british palace 22.6185 120.2660 0.75 | 옛 영국 영사관|打狗英国领事馆|Former British Consulate at Takow|打狗英国領事館 | 바다 보이는 붉은 벽돌 건물 | Red-brick consulate with sea views
 P kh_music palace 22.6184 120.2921 0.5 | 가오슝 뮤직센터|高雄流行音乐中心|Kaohsiung Music Center|高雄流行音楽センター | 항구 공연장 건축 | Harbour music venue
+P kh_sizihwan nature 22.6276 120.2618 1 | 시쯔완 노을|西子湾|Sizihwan Sunset|西子湾 | 바다 노을 명소 | Sunset by the sea
 Z kh_z3 | 치진섬 | Cijin
 P kh_cijin nature 22.6130 120.2670 2.5 | 치진섬|旗津|Cijin Island| | 페리 약 10분 · 해변과 해산물 거리 | 10 min by ferry to a beach and seafood street
 P kh_seafood food 22.6140 120.2690 1 | 치진 해산물 거리|旗津海产街|Cijin Seafood Street|旗津海産街 | 섬 해산물 식당가 | Island seafood street
@@ -543,6 +605,8 @@ P tc_fengchia_food food 24.1750 120.6460 1 | 펑자 야시장 길거리 음식|�
 P tc_park nature 24.1441 120.6841 0.5 | 타이중 공원|台中公园|Taichung Park|台中公園 | 호숫가 정자 공원 | Lake pavilion park
 P tc_bubbletea food 24.1498 120.6643 0.5 | 버블티 원조 도시|珍珠奶茶发源地|Birthplace of Bubble Tea|タピオカミルクティー発祥 | 버블티 발상지 찻집 | Original bubble tea houses
 P tc_cultural palace 24.1380 120.6650 1 | 타이중 문화창의산업원구|台中文创园区|Taichung Cultural & Creative Park|台中文創園区 | 옛 양조장 문화 공간 | Old brewery arts park
+P tc_artstreet shop 24.1448 120.6648 1 | 근명 예술 거리 (진밍이제)|勤美诚品绿园道|Calligraphy Greenway|草悟道 | 녹지 길 쇼핑 | Greenway shopping
+P tc_dongfeng nature 24.2500 120.7200 2 | 둥펑 자전거길|东丰自行车道|Dongfeng Bikeway|東豊自転車道 | 옛 철길 자전거길 | Old railway bike path
 Z tc_z2 | 펑자 | Fengjia
 P tc_fengjia food 24.1790 120.6465 1.5 night dinner o=N | 펑자 야시장|逢甲夜市|Fengjia Night Market| | 타이중의 대표 야시장 | Taichung's best-known night market
 Z tc_z3 | 남둔 | Nantun
@@ -567,6 +631,7 @@ P hk_symphony night 22.2934 114.1751 0.5 | 심포니 오브 라이트|幻彩咏�
 P hk_m_plus palace 22.3020 114.1600 1.5 | M+ 박물관|M+博物馆|M+ Museum|M+ | 시각 문화 박물관 | Museum of visual culture
 P hk_skyline nature 22.3033 114.1604 1 | 스카이 100 전망대|天际100|Sky100 Observation Deck|スカイ100 | ICC 100층 전망대 | 100th-floor observatory
 P hk_kowloonpark nature 22.3005 114.1701 0.75 | 구룡 공원|九龙公园|Kowloon Park|九龍公園 | 도심 공원 | City park
+P hk_nathan shop 22.2966 114.1723 1 | 네이선 로드|弥敦道|Nathan Road|ネイザン・ロード | 간판 가득한 쇼핑 거리 | Neon shopping road
 Z hk_z2 | 센트럴 | Central
 P hk_peak night 22.2713 114.1500 2 eve | 피크트램·빅토리아 피크|山顶缆车·太平山顶|Peak Tram & Victoria Peak| | 트램으로 올라 보는 홍콩 전경 | Tram ride up to the classic Hong Kong view
 P hk_central shop 22.2836 114.1548 1.25 | 센트럴|中环|Central| | 홍콩섬 중심가 · 언덕 골목 | Hong Kong Island's core with hillside lanes
@@ -583,6 +648,9 @@ P hk_oceanpark fun 22.2348 114.1708 5 | 오션파크|海洋公园|Ocean Park|オ
 P hk_dimsum food 22.2847 114.1580 1 | 홍콩 딤섬 (얌차)|港式饮茶|Hong Kong Dim Sum|飲茶 | 아침 딤섬 문화 | Morning dim sum culture
 P hk_eggwaffle food 22.2794 114.1829 0.5 | 에그와플·밀크티|鸡蛋仔奶茶|Egg Waffles & Milk Tea|鶏蛋仔とミルクティー | 홍콩 길거리 간식 | Street snacks
 P hk_tram fun 22.2845 114.1558 1 | 홍콩 트램 (딩딩)|叮叮电车|Hong Kong Tramways|香港トラム | 2층 전차 | Double-decker trams
+P hk_pmq shop 22.2833 114.1518 1 | PMQ (원창)|元创方|PMQ|PMQ | 옛 경찰 숙소 디자인 숍 | Design shops in former police quarters
+P hk_dragonback nature 22.2393 114.2420 3 | 드래곤스 백 트레일|龙脊|Dragon's Back Trail|ドラゴンズバック | 바다 능선 하이킹 | Ridge hike above the sea
+P hk_lankwaifong night 22.2807 114.1556 1 | 란콰이퐁|兰桂坊|Lan Kwai Fong|蘭桂坊 | 바 거리 | Bar district
 Z hk_z3 | 몽콕 | Mong Kok
 P hk_mongkok shop 22.3193 114.1708 1.5 night o=N | 몽콕 야시장|旺角夜市|Mong Kok Night Markets| | 거리 음식과 노점이 모인 야시장 | Night markets with stalls and street food
 P hk_temple food 22.3064 114.1700 1.5 night dinner | 템플 스트리트 야시장||Temple Street Night Market|廟街夜市 | 노점과 해산물 대排档이 있는 야시장 | Night market with stalls and open-air seafood
@@ -592,12 +660,14 @@ P hk_wongtaisin palace 22.3428 114.1936 0.75 | 웡타이신 사원|黄大仙祠|
 P hk_chilin palace 22.3401 114.2043 1 | 치린 수도원·난리안 가든|志莲净苑南莲园池|Chi Lin Nunnery & Nan Lian Garden|志蓮浄苑 | 목조 사원과 정원 | Wooden temple and garden
 P hk_ladies shop 22.3177 114.1709 1 | 레이디스 마켓|女人街|Ladies' Market|女人街 | 몽콕 노점 거리 | Street market in Mong Kok
 P hk_flower nature 22.3250 114.1714 0.5 | 꽃시장·새 공원|花墟雀鸟花园|Flower Market & Bird Garden|フラワーマーケット | 꽃 거리와 새 정원 | Flower street and bird garden
+P hk_sneaker shop 22.3191 114.1712 1 | 스니커즈 거리 (파윤가)|波鞋街|Sneakers Street|スニーカー・ストリート | 운동화 가게 거리 | Street of sneaker shops
 Z hk_z4 | 란타우 | Lantau
 P hk_ngongping palace 22.2540 113.9050 3.5 | 옹핑 케이블카·빅부다|昂坪360·天坛大佛|Ngong Ping 360 & Big Buddha| | 케이블카로 가는 큰 불상 · 공항 가까움 | Cable car to the giant Buddha, near the airport
 P hk_taio food 22.2542 113.8636 2 | 타이오 어촌||Tai O Fishing Village|大澳 | 수상가옥과 건어물 어촌 | Stilt-house fishing village with dried seafood
 P hk_citygate shop 22.2895 113.9415 2 | 시티게이트 아울렛||Citygate Outlets|東薈城名店倉 | 공항 가까운 퉁청 아울렛 | Outlet mall in Tung Chung near the airport
 P hk_disney fun 22.3131 114.0410 6 | 홍콩 디즈니랜드|香港迪士尼乐园|Hong Kong Disneyland|香港ディズニーランド | 테마파크 | Theme park
 P hk_bigbuddha palace 22.2540 113.9050 1 | 천단대불|天坛大佛|Tian Tan Buddha|天壇大仏 | 거대 청동 좌불 | Giant bronze Buddha
+P hk_cheungchau nature 22.2096 114.0296 4 | 청차우섬|长洲|Cheung Chau|長洲島 | 배로 가는 어촌 섬 | Fishing island by ferry
 
 C macau mo 22.1937 113.5439 0 210 | 마카오|澳门|Macau|マカオ | 옛 광장과 리조트 거리 | Old squares and resort boulevards
 A MFM 22.1496 113.5916 15 | 마카오공항|澳门机场|Macau (MFM)|マカオ空港
@@ -613,6 +683,7 @@ P mc_lou palace 22.1942 113.5412 0.5 | 노가옥|卢家大屋|Lou Kau Mansion|�
 P mc_guia palace 22.1965 113.5497 0.75 | 기아 요새·등대|东望洋炮台|Guia Fortress & Lighthouse|ギア要塞 | 언덕 위 등대 | Hilltop lighthouse
 P mc_porkchop food 22.1550 113.5560 0.5 | 쭈빠빠오 (포크촙 번)|猪扒包|Pork Chop Bun|ポークチョップバーガー | 마카오 명물 빵 | Macau pork chop bun
 P mc_stdominic palace 22.1948 113.5404 0.5 | 성 도미니크 성당|玫瑰堂|St Dominic's Church|聖ドミニコ教会 | 노란 바로크 성당 | Yellow baroque church
+P mc_almonds food 22.1938 113.5400 0.5 | 아몬드 쿠키·육포 맛보기|杏仁饼|Almond Cookies & Jerky Tasting|アーモンドクッキー | 기념품 시식 | Souvenir tasting
 Z mc_z2 | 타이파 | Taipa
 P mc_taipa food 22.1530 113.5570 1.25 | 타이파 빌리지|氹仔旧城区|Taipa Village| | 에그타르트와 식당이 있는 옛 골목 | Old lanes with egg tarts and eateries
 P mc_lordstow food 22.1164 113.5513 0.5 | 콜로안 빌리지 에그타르트|路环蛋挞|Coloane Village Egg Tarts|コロアン・エッグタルト | 원조 포르투갈식 에그타르트 | Original Portuguese egg tarts
@@ -621,10 +692,12 @@ Z mc_z3 | 코타이 | Cotai
 P mc_cotai fun 22.1470 113.5590 2 night o=A | 코타이 리조트|路氹金光大道|Cotai Strip| | 대형 리조트와 공연이 모인 거리 | Boulevard of large resorts and shows
 P mc_cotai_show night 22.1481 113.5714 1 | 코타이 분수·조명 쇼|路氹灯光秀|Cotai Light & Fountain Shows|コタイ・ショー | 리조트 분수 쇼 | Resort fountain shows
 P mc_venetian shop 22.1467 113.5602 2 | 베네시안 마카오 쇼핑몰|威尼斯人购物中心|The Venetian Macao Shoppes|ベネチアン・マカオ | 운하 곤돌라 쇼핑몰 | Mall with canal gondolas
+P mc_gallaxy fun 22.1474 113.5546 2 | 갤럭시 마카오|银河澳门|Galaxy Macau|ギャラクシー・マカオ | 리조트·파도 수영장 | Resort with wave pool
 Z mc_z4 | 남쪽 | South
 P mc_tower night 22.1797 113.5367 1.25 eve | 마카오 타워|澳门旅游塔|Macau Tower| | 전망대가 있는 타워 | Tower with an observation deck
 P mc_ama palace 22.1861 113.5313 0.5 | 아마 사원|妈阁庙|A-Ma Temple|媽閣廟 | 마카오 이름의 유래가 된 사원 | Temple that gave Macau its name
 P mc_hacsa nature 22.1183 113.5693 1 | 학사 해변|黑沙海滩|Hac Sa Beach|黒沙海灘 | 검은 모래 해변 | Black-sand beach
+P mc_bungee fun 22.1798 113.5368 0.5 | 마카오 타워 번지점프|澳门塔笨猪跳|Macau Tower Bungee|マカオタワー・バンジー | 233m 번지점프 | 233m bungee jump
 
 C shanghai cn 31.2304 121.4737 1 120 | 상하이|上海|Shanghai|上海 | 와이탄 야경과 옛 정원 | The Bund at night and a classical garden
 A PVG 31.1443 121.8083 50 | 푸둥공항|浦东机场|Pudong (PVG)|浦東空港
@@ -640,17 +713,22 @@ P sh_nanjing_food food 31.2350 121.4780 1 | 난징루 길거리 음식|南京路
 P sh_jingan palace 31.2253 121.4422 0.5 | 징안사|静安寺|Jing'an Temple|静安寺 | 도심 속 황금 사원 | Golden temple downtown
 P sh_bundnight night 31.2353 121.4876 1 | 와이탄 야경 (푸둥 쪽 전망)|外滩夜景|The Bund Night View|外灘夜景 | 강 건너 마천루 야경 | Skyline across the river at night
 P sh_disney fun 31.1463 121.6563 6 | 상하이 디즈니랜드|上海迪士尼乐园|Shanghai Disneyland|上海ディズニーランド | 테마파크 | Theme park
+P sh_peoplespark nature 31.2339 121.4710 0.75 | 인민광장·인민공원|人民广场|People's Square|人民広場 | 도심 광장 공원 | Central square and park
+P sh_fuxing nature 31.2187 121.4646 0.5 | 푸싱 공원|复兴公园|Fuxing Park|復興公園 | 아침 태극권 공원 | Morning tai chi park
 Z sh_z2 | 루자쭈이 | Lujiazui
 P sh_pearl night 31.2397 121.4998 1.5 eve | 동방명주|东方明珠|Oriental Pearl Tower| | 강 건너편의 전망 타워 | Observation tower across the river
 P sh_tower nature 31.2356 121.5013 1 | 상하이 타워 전망대|上海中心大厦观光厅|Shanghai Tower Observation Deck|上海タワー | 중국 최고층 전망대 | China's tallest observation deck
 P sh_aquarium fun 31.2426 121.4973 1.5 | 상하이 해양수족관|上海海洋水族馆|Shanghai Ocean Aquarium|上海海洋水族館 | 해저 터널 수족관 | Aquarium with underwater tunnel
+P sh_jinmao nature 31.2373 121.5014 1 | 진마오 타워|金茂大厦|Jin Mao Tower|金茂タワー | 탑 모양 마천루 전망 | Pagoda-style skyscraper
 Z sh_z3 | 구시가지 | Old city
 P sh_yuyuan palace 31.2270 121.4920 1.5 | 예원·위위안 상가|豫园|Yu Garden & Bazaar| | 옛 정원과 전통 상가 | Classical garden with a traditional bazaar
 P sh_xiaolongbao food 31.2270 121.4920 0.75 | 위위안 소룡포 거리|豫园小笼包|Yuyuan Xiaolongbao|豫園の小籠包 | 소룡포 먹거리 | Soup dumplings near Yu Garden
 P sh_citygod palace 31.2279 121.4882 0.5 | 성황묘|城隍庙|City God Temple|城隍廟 | 위위안 옆 사원 | Temple next to Yu Garden
+P sh_shikumen palace 31.2200 121.4730 0.75 | 석고문 옛집 (우리샹 박물관)|石库门屋里厢|Shikumen Open House Museum|石庫門博物館 | 옛 상하이 주택 | Old Shanghai house
 Z sh_z4 | 근교 | Day trips
 P sh_zhujiajiao palace 31.1110 121.0530 3.5 | 주자자오 수향|朱家角|Zhujiajiao Water Town| | 운하가 흐르는 옛 마을 · 차 약 1시간 | Old canal town about 1 h away by car
 P sh_qibao palace 31.1562 121.3533 1.5 | 치바오 고진|七宝古镇|Qibao Ancient Town|七宝古鎮 | 지하철로 가는 수향 마을 | Canal town by metro
+P sh_xujiahui palace 31.1930 121.4315 0.5 | 쉬자후이 성당|徐家汇天主堂|Xujiahui Cathedral|徐家匯天主堂 | 고딕 쌍탑 성당 | Twin-spired Gothic cathedral
 
 C danang vn 16.0544 108.2022 0 270 | 다낭|岘港|Da Nang|ダナン | 해변 리조트와 호이안, 바나힐 | Beach resorts, Hoi An and Ba Na Hills
 A DAD 16.0439 108.1994 15 | 다낭공항|岘港机场|Da Nang (DAD)|ダナン空港
@@ -667,11 +745,14 @@ P dn_nightmarket night 16.0607 108.2315 1 | 선짜 야시장|山茶夜市|Son Tr
 P dn_museum palace 16.0601 108.2231 1 | 참 조각 박물관|占婆雕刻博物馆|Museum of Cham Sculpture|チャム彫刻博物館 | 참파 왕국 조각 | Champa kingdom sculptures
 P dn_miquang food 16.0716 108.2093 0.5 | 미꽝 (다낭 국수)|广南面|Mi Quang Noodles|ミークアン | 중부 비빔 국수 | Central Vietnam noodles
 P dn_asia fun 16.0412 108.2264 2 | 아시아 파크 (선월드)|亚洲公园|Asia Park (Sun World Danang Wonders)|アジアパーク | 관람차 놀이공원 | Ferris wheel amusement park
+P dn_banhxeo food 16.0685 108.2240 0.5 | 반쎄오·넴루이|越南煎饼|Banh Xeo & Nem Lui|バインセオ | 중부 명물 | Central Vietnam specialties
+P dn_helio food 16.0362 108.2247 1 | 헬리오 야시장|Helio夜市|Helio Night Market|ヘリオ夜市 | 먹거리 야시장 | Food night market
 Z dn_z2 | 오행산 | Marble Mountains
 P dn_marble nature 16.0040 108.2630 1.5 am | 오행산||Marble Mountains| | 대리석 산과 동굴 사원 | Marble hills with cave temples
 P dn_nonnuoc shop 16.0030 108.2620 0.5 | 논느억 돌 조각 마을|五行山石雕村|Non Nuoc Stone Village|ノンヌオック石彫村 | 대리석 공예 | Marble carving village
 Z dn_z3 | 바나힐 | Ba Na Hills
 P dn_bana fun 15.9950 107.9960 6 o=T | 바나힐·골든브리지||Ba Na Hills & Golden Bridge| | 케이블카로 오르는 산 위 테마파크 · 차 약 40분 | Mountain-top park by cable car, about 40 min by car
+P dn_fantasy fun 15.9950 107.9960 3 | 바나힐 판타지 파크|巴拿山梦幻乐园|Ba Na Hills Fantasy Park|バーナーヒルズ・ファンタジーパーク | 실내 놀이공원 | Indoor amusement park
 Z dn_z4 | 호이안 | Hoi An
 P dn_hoian palace 15.8770 108.3280 3.5 eve o=A | 호이안 구시가지||Hoi An Ancient Town| | 등불이 켜지는 옛 거리 · 차 약 40분 | Old streets lit by lanterns, about 40 min by car
 P dn_anbang nature 15.9130 108.3420 1 | 안방 해변|安邦海滩|An Bang Beach|アンバンビーチ | 호이안 근처 조용한 해변 | Quiet beach near Hoi An
@@ -679,6 +760,8 @@ P dn_hoianmarket food 15.8768 108.3313 0.75 | 호이안 시장|会安市场|Hoi 
 P dn_coconut fun 15.8990 108.3620 1 | 바구니배 코코넛 마을|椰子林竹篮船|Bay Mau Coconut Forest|ココナッツ村 | 둥근 바구니배 체험 | Round basket boat ride
 P dn_lantern night 15.8758 108.3259 1 | 호이안 등불 강변|会安灯笼|Hoi An Lanterns by the River|ホイアンのランタン | 강 위 소원 등 | Wish lanterns on the river
 P dn_japanbridge palace 15.8770 108.3260 0.25 | 내원교 (일본교)|来远桥|Japanese Covered Bridge|来遠橋 | 호이안 상징 다리 | Hoi An's symbol bridge
+P dn_tra_que nature 15.9000 108.3400 1 | 짜께 채소 마을|茶桂菜村|Tra Que Vegetable Village|チャークエ村 | 허브 농장 체험 | Herb farm village
+P dn_cuadai nature 15.8981 108.3662 1 | 끄어다이 해변|岱港海滩|Cua Dai Beach|クアダイビーチ | 호이안 해변 | Hoi An beach
 
 C nhatrang vn 12.2388 109.1967 0 300 | 나트랑|芽庄|Nha Trang|ニャチャン | 긴 해변과 섬 투어, 머드 온천 | Long beach, island tours and mud baths
 A CXR 11.9982 109.2194 40 | 깜라인공항|金兰机场|Cam Ranh (CXR)|カムラン空港
@@ -695,9 +778,12 @@ P nt_hon_chong nature 12.2728 109.2066 0.5 | 혼쫑곶|鸿冲岬|Hon Chong Promo
 P nt_beachclub nature 12.2390 109.1960 0.5 | 나트랑 해변 공원|芽庄海滨公园|Nha Trang Beach Park|ニャチャン海辺公園 | 해변 산책로 | Beach promenade
 P nt_tower palace 12.2406 109.1969 0.5 | 나트랑 탑 땀 (침향탑)|沉香塔|Tram Huong Tower|沈香タワー | 해변 연꽃 모양 탑 | Lotus-shaped beach tower
 P nt_oceanography palace 12.2070 109.2150 1 | 국립 해양학 박물관|海洋博物馆|National Oceanographic Museum|国立海洋学博物館 | 바다 생물 표본 | Marine specimens
+P nt_coffee food 12.2485 109.1843 0.5 | 베트남 커피 (카페 쓰어다)|越南滴漏咖啡|Vietnamese Iced Coffee|ベトナムコーヒー | 연유 아이스커피 | Iced coffee with condensed milk
+P nt_xomoi food 12.2560 109.1880 0.5 | 쏨모이 시장|Xom Moi市场|Xom Moi Market|ソムモイ市場 | 현지 시장 | Local market
 Z nt_z2 | 머드 온천 | Mud baths
 P nt_mud fun 12.2697 109.1766 2.5 | 머드 온천(탑바)||Thap Ba Mud Baths| | 진흙 온천과 온수 풀 · 차 약 15~20분 | Mud baths and warm pools, 15–20 min by car
 P nt_banhcan food 12.2485 109.1843 0.5 | 반깐·반쎄오 먹거리|越南小煎饼|Banh Can & Banh Xeo|バインカン | 작은 쌀부침 명물 | Mini rice pancakes
+P nt_iresort fun 12.2718 109.1748 2 | 아이리조트 머드 온천|I-Resort泥浴|I-Resort Mud Bath|アイリゾート | 머드·온천 리조트 | Mud and hot spring resort
 Z nt_z3 | 섬 | Islands
 P nt_vin fun 12.2190 109.2430 6 o=T | 빈원더스(혼째섬)||VinWonders (Hon Tre)| | 케이블카·배로 가는 섬 놀이공원 | Island theme park by cable car or boat
 P nt_hopping nature 12.1680 109.3050 5 am | 호핑투어(혼문섬)||Island hopping (Hon Mun)| | 배로 도는 스노클링 투어 | Snorkelling tour by boat
@@ -718,12 +804,16 @@ P hn_hoalo palace 21.0254 105.8465 0.75 | 호아로 수용소|火炉监狱|Hoa L
 P hn_egg food 21.0340 105.8520 0.5 | 하노이 에그커피|河内鸡蛋咖啡|Hanoi Egg Coffee|エッグコーヒー | 달걀 크림 커피 | Coffee topped with egg cream
 P hn_bunbo food 21.0300 105.8490 0.5 | 분짜 (하노이 명물)|烤肉米线|Bun Cha|ブンチャー | 숯불 고기 쌀국수 | Grilled pork with noodles
 P hn_longbien nature 21.0432 105.8584 0.5 | 롱비엔 다리|龙编桥|Long Bien Bridge|ロンビエン橋 | 프랑스 시대 철교 | French-era iron bridge
+P hn_ngocson palace 21.0307 105.8524 0.5 | 응옥썬 사원·더후크 다리|玉山祠|Ngoc Son Temple|玉山祠 | 붉은 다리 호수 사원 | Lake temple with red bridge
+P hn_weekend night 21.0320 105.8520 1 | 호안끼엠 주말 보행자 거리|还剑湖步行街|Hoan Kiem Weekend Walking Street|ホアンキエム歩行者天国 | 주말 밤 보행자 거리 | Weekend night pedestrian zone
 Z hn_z2 | 시내 | City
 P hn_temple palace 21.0294 105.8355 1 | 문묘||Temple of Literature| | 베트남 최초의 대학 터 | Site of Vietnam's first university
 P hn_hcm palace 21.0369 105.8346 1 am | 호찌민 묘소||Ho Chi Minh Mausoleum| | 바딘 광장의 묘소 | Mausoleum on Ba Dinh Square
 P hn_westlake nature 21.0479 105.8368 1 | 서호·쩐꾸옥 사원|西湖镇国寺|West Lake & Tran Quoc Pagoda|西湖・鎮国寺 | 호수 위 오래된 탑 | Old pagoda on the lake
 P hn_opera palace 21.0242 105.8578 0.75 | 하노이 오페라하우스|河内歌剧院|Hanoi Opera House|ハノイ大劇場 | 프랑스풍 극장 | French-style opera house
 P hn_ethnology palace 21.0401 105.7988 1.5 | 베트남 민족학 박물관|越南民族学博物馆|Vietnam Museum of Ethnology|ベトナム民族学博物館 | 소수민족 가옥 전시 | Ethnic minority houses
+P hn_lotte nature 21.0323 105.8126 1 | 롯데센터 하노이 전망대|乐天中心观景台|Lotte Center Observation Deck|ロッテセンター展望台 | 고층 전망대 | High-rise observatory
+P hn_onepillar palace 21.0359 105.8336 0.25 | 한기둥 사원|独柱寺|One Pillar Pagoda|一柱寺 | 연못 위 한 기둥 사원 | Pagoda on a single pillar
 Z hn_z3 | 닌빈 | Ninh Binh
 P hn_trangan nature 20.2527 105.9150 5 | 닌빈 짱안||Trang An, Ninh Binh| | 나룻배로 도는 석회암 절경 · 차 약 2시간 | Boat ride through karst scenery, about 2 h by car
 P hn_tamcoc nature 20.2151 105.9350 4 | 땀꼭|三谷|Tam Coc|タムコック | 논 사이 동굴 뱃놀이 | Boat ride through caves and rice fields
@@ -750,6 +840,10 @@ P hc_saigonsky nature 10.7719 106.7045 1 | 비텍스코 사이공 스카이덱|�
 P hc_operahouse palace 10.7767 106.7032 0.5 | 사이공 오페라하우스|西贡歌剧院|Saigon Opera House|サイゴン市民劇場 | 프랑스풍 극장 | French-era theatre
 P hc_comtam food 10.7720 106.6980 0.5 | 껌땀 (쌀밥 정식)|碎米饭|Com Tam|コムタム | 부서진 쌀 돼지갈비 밥 | Broken rice with grilled pork
 P hc_tao_dan nature 10.7745 106.6928 0.5 | 따오단 공원|苏丹公园|Tao Dan Park|タオダン公園 | 아침 새 시장 공원 | Park with a morning bird market
+P hc_saigonsquare shop 10.7728 106.7002 1 | 사이공 스퀘어|西贡广场|Saigon Square|サイゴンスクエア | 의류 잡화 시장 | Clothes and goods market
+P hc_pink palace 10.7884 106.6906 0.25 | 떤딘 성당 (분홍 성당)|新定教堂|Tan Dinh Church|タンディン教会 | 분홍 성당 | Pink church
+P hc_fineart palace 10.7696 106.6993 1 | 호찌민 미술관|胡志明美术馆|Ho Chi Minh City Fine Arts Museum|ホーチミン美術館 | 콜로니얼 저택 미술관 | Colonial mansion art museum
+P hc_apartment shop 10.7741 106.7041 0.5 | 응우옌후에 42번지 카페 아파트|咖啡公寓|The Cafe Apartments|カフェ・アパートメント | 층마다 카페 | Cafés on every floor
 Z hc_z2 | 구찌 | Cu Chi
 P hc_cuchi palace 11.1410 106.4620 3 | 구찌 터널||Cu Chi Tunnels| | 전쟁 때 쓰인 땅굴 유적 · 차 약 1시간 30분 | Wartime tunnel network, about 1.5 h by car
 Z hc_z3 | 메콩델타 | Mekong Delta
@@ -772,6 +866,7 @@ P pq_fish food 10.0448 104.0169 0.5 | 피시소스 공장|鱼露厂|Phu Quoc Fis
 P pq_prison palace 10.0432 104.0190 1 | 푸꾸옥 감옥|富国监狱|Phu Quoc Prison|フーコック刑務所 | 옛 수용소 박물관 | Former prison museum
 P pq_kissbridge night 10.0283 104.0042 0.75 | 키스 브리지 (선셋타운)|亲吻桥|Kiss Bridge|キスブリッジ | 노을 명소 다리 | Sunset bridge
 P pq_pepper food 10.2494 104.0202 0.5 | 후추 농장|胡椒园|Pepper Farm|胡椒農園 | 푸꾸옥 후추 | Phu Quoc pepper
+P pq_chua_ho palace 10.1300 104.0300 0.75 | 호국사|护国寺|Ho Quoc Pagoda|護国寺 | 바다 보이는 사원 | Seaside pagoda
 Z pq_z3 | 동쪽 | East
 P pq_sao nature 10.0540 104.0370 2.5 o=A | 사오 해변||Sao Beach| | 흰 모래 해변 | White-sand beach
 Z pq_z4 | 북부 | North
@@ -795,6 +890,7 @@ P bk_flowermarket food 13.7417 100.4963 0.5 | 빡크롱 꽃시장|帕空花市|P
 P bk_chinatown_night night 13.7412 100.5083 1 | 야왈랏 밤 노점|唐人街夜市|Yaowarat Night Stalls|ヤワラート夜市 | 밤 해산물 노점 | Night seafood stalls
 P bk_suthat palace 13.7502 100.5003 0.75 | 왓 수탓·대형 그네|苏泰寺大秋千|Wat Suthat & Giant Swing|ワット・スタット | 붉은 대형 그네 | Giant red swing
 P bk_rattanakosin palace 13.7561 100.5038 1 | 라따나꼬신 전시관|拉达那哥欣展览馆|Rattanakosin Exhibition Hall|ラタナコーシン展示館 | 방콕 역사 전시 | Bangkok history exhibits
+P bk_chaophraya fun 13.7184 100.5126 1 | 짜오프라야 수상버스|湄南河游船|Chao Phraya Express Boat|チャオプラヤー・エクスプレス | 강 따라 사원 이동 | River boat to temples
 Z bk_z2 | 카오산 | Khao San
 P bk_khaosan night 13.7589 100.4974 1.25 night o=A | 카오산 로드||Khao San Road| | 여행자가 모이는 밤 거리 | Travellers' street that comes alive at night
 P bk_banglamphu food 13.7629 100.4969 1 | 방람푸 시장||Bang Lamphu Market|ตลาดบางลำพู | 카오산 옆 시장 · 간식 | Market by Khao San for snacks
@@ -815,6 +911,11 @@ P bk_benjakitti nature 13.7291 100.5548 1 | 벤자키띠 숲 공원|班哲希利
 P bk_icon_river food 13.7263 100.5100 1 | 쑥시암 실내 수상시장|室内水上市场|SookSiam Indoor Floating Market|スックサイアム | 실내 지방 음식 시장 | Indoor regional food market
 P bk_padthai food 13.7507 100.5041 0.5 | 팟타이·똠얌꿍 (태국 명물)|泰式炒河粉|Pad Thai & Tom Yum|パッタイ | 태국 대표 음식 | Thai classics
 P bk_sky night 13.7215 100.5169 0.75 | 시로코 루프탑 (르부아)|天空酒吧|Sky Bar at Lebua|スカイバー | 고층 루프탑 야경 | High-rise rooftop night view
+P bk_talad_rotfai night 13.7650 100.5690 1.5 | 쩟페어 야시장 2호 (랏차다)|拉差达火车夜市|Talad Rot Fai Ratchada|ラチャダー鉄道市場 | 컬러 텐트 야시장 | Colourful tent night market
+P bk_platinum shop 13.7500 100.5394 1.5 | 플래티넘 패션몰|水门批发中心|Platinum Fashion Mall|プラチナム・ファッションモール | 도매 의류 상가 | Wholesale clothing mall
+P bk_mango food 13.7450 100.5320 0.5 | 망고 찰밥 (카오니아오 마무앙)|芒果糯米饭|Mango Sticky Rice|マンゴー・スティッキーライス | 태국 디저트 | Thai dessert
+P bk_terminal21 shop 13.7379 100.5593 1.5 | 터미널 21 아속|Terminal 21阿索克|Terminal 21 Asok|ターミナル21アソーク | 공항 테마 쇼핑몰 | Airport-themed mall
+P bk_muay fun 13.7610 100.5088 2 | 라차담넌 무에타이 경기장|拉差达慕泰拳场|Rajadamnern Muay Thai Stadium|ラジャダムナン・スタジアム | 무에타이 경기 · 일정 확인 | Muay Thai fights; check schedule
 Z bk_z4 | 짜뚜짝 | Chatuchak
 P bk_chatuchak shop 13.7999 100.5500 2 am x=1,2,3,4,5 | 짜뚜짝 주말시장||Chatuchak Weekend Market| | 주말에 여는 큰 시장 | Huge market open on weekends
 P bk_otk food 13.7971 100.5476 1 lunch | 오또꼬 시장||Or Tor Kor Market|ตลาด อ.ต.ก. | 과일과 반찬이 좋은 실내 시장 | Covered market of fruit and prepared food
@@ -824,6 +925,7 @@ P bk_damnoen food 13.5198 99.9594 3 am | 담넌 사두악 수상시장||Damnoen 
 P bk_maeklong food 13.4077 100.0009 1.5 | 매끌롱 기찻길 시장||Maeklong Railway Market|ตลาดร่มหุบ | 기차가 지나가는 시장 · 차 약 1시간 30분 | Market on the railway tracks, about 1.5 h by car
 P bk_ancient palace 13.5405 100.6240 3 | 무앙 보란 (고대 도시)|暹罗古城|Ancient City (Muang Boran)|ムアンボーラン | 태국 축소 유적 공원 | Park of Thai landmark replicas
 P bk_erawanmuseum palace 13.6285 100.5895 1.5 | 에라완 박물관|三头象神博物馆|Erawan Museum|エラワン博物館 | 머리 셋 코끼리 조형 | Three-headed elephant museum
+P bk_amphawa food 13.4249 99.9555 3 | 암파와 수상시장|安帕瓦水上市场|Amphawa Floating Market|アムパワー水上マーケット | 주말 저녁 수상시장 · 반딧불 배 | Weekend evening market with firefly boats
 
 C chiangmai th 18.7883 98.9853 0 360 | 치앙마이|清迈|Chiang Mai|チェンマイ | 사원과 카페, 일요 야시장 | Temples, cafés and the Sunday market
 A CNX 18.7668 98.9626 15 | 치앙마이공항|清迈机场|Chiang Mai (CNX)|チェンマイ空港
@@ -842,15 +944,19 @@ P cm_saturday night 18.7809 98.9879 1.5 | 토요 워킹스트리트 (우알라�
 P cm_jingjai shop 18.8081 98.9949 1 | 찡짜이 마켓|真心市场|Jing Jai Market|ジンジャイ・マーケット | 주말 수공예 시장 | Weekend craft market
 P cm_watumong palace 18.7831 98.9526 1 | 왓 우몽 (동굴 사원)|乌蒙寺|Wat Umong|ワット・ウモーン | 숲속 터널 사원 | Forest tunnel temple
 P cm_baansan shop 18.7767 98.9483 1 | 반캉왓 예술 마을|班康瓦艺术村|Baan Kang Wat|バーン・カーン・ワット | 공방 마을 | Artisan village
+P cm_wat_chiang_man palace 18.7936 98.9894 0.5 | 왓 치앙만|清曼寺|Wat Chiang Man|ワット・チェンマン | 가장 오래된 사원 | Oldest temple in town
+P cm_cooking fun 18.7841 98.9949 4 | 태국 요리 교실|泰式料理课|Thai Cooking Class|タイ料理教室 | 시장 투어와 요리 | Market tour and cooking
 Z cm_z2 | 님만해민 | Nimman
 P cm_nimman cafe 18.7997 98.9680 1.5 | 님만해민||Nimmanhaemin| | 카페와 가게가 모인 동네 | Neighbourhood of cafés and shops
 P cm_onenimman shop 18.8001 98.9681 1 | 원 님만|One Nimman|One Nimman|ワンニマン | 쇼핑·식당 단지 | Shopping and dining complex
 P cm_maya shop 18.8024 98.9673 1.5 | 마야 쇼핑센터|MAYA购物中心|Maya Lifestyle Shopping Center|マヤ・ショッピングセンター | 님만 쇼핑몰 | Nimman mall
+P cm_artmuseum palace 18.7880 98.9870 1 | 치앙마이 시티 아트 & 컬처 센터|清迈艺术文化中心|Chiang Mai City Arts & Cultural Centre|チェンマイ芸術文化センター | 도시 역사 전시 | City history exhibits
 Z cm_z3 | 도이수텝 | Doi Suthep
 P cm_doisuthep palace 18.8049 98.9216 2 am | 왓 프라탓 도이수텝||Wat Phra That Doi Suthep| | 산 위 황금 탑 사원 · 차 약 30분 | Golden hilltop temple, about 30 min by car
 P cm_bhubing palace 18.8051 98.9011 1 | 푸핑 궁전|普平宫|Bhubing Palace|プーピン宮殿 | 왕실 여름 궁전 정원 | Royal winter palace gardens
 P cm_doi_inthanon nature 18.5885 98.4875 6 | 도이 인타논|茵他侬山|Doi Inthanon|ドイ・インタノン | 태국 최고봉 국립공원 | Thailand's highest peak
 P cm_mon_jam nature 18.9358 98.8227 3 | 몬쨈|蒙占|Mon Cham|モンチャム | 산 위 꽃밭 전망 | Mountain flower fields
+P cm_grandcanyon fun 18.6974 98.8919 2 | 치앙마이 그랜드캐니언|清迈大峡谷|Grand Canyon Chiang Mai|グランドキャニオン・チェンマイ | 채석장 호수 워터파크 | Quarry lake water park
 
 C cebu ph 10.3000 123.9300 0 270 | 세부|宿务|Cebu|セブ | 리조트와 호핑, 성당 | Resorts, island hopping and an old basilica
 A CEB 10.3075 123.9794 20 | 막탄세부공항|麦克坦宿务机场|Mactan–Cebu (CEB)|マクタン・セブ空港
@@ -860,6 +966,7 @@ Z cb_z1 | 막탄 | Mactan
 P cb_mactan nature 10.3090 124.0130 4 am | 막탄 호핑 투어||Mactan island hopping| | 배로 나가는 스노클링 투어 | Snorkelling trip by boat
 P cb_shrine palace 10.3110 124.0151 0.5 | 막탄 라푸라푸 기념비|拉普拉普纪念碑|Mactan Shrine (Lapu-Lapu)|マクタン・シュライン | 라푸라푸 동상 공원 | Lapu-Lapu monument park
 P cb_mactan_food food 10.3100 124.0100 1 | 막탄 해산물 식당가|麦克坦海鲜|Mactan Seafood|マクタン・シーフード | 골라 먹는 해산물 | Pick-and-cook seafood
+P cb_nalusuan nature 10.1878 124.0015 3 | 날루수안 섬|纳卢苏安岛|Nalusuan Island|ナルスアン島 | 해양 보호구역 스노클링 | Marine sanctuary snorkelling
 Z cb_z2 | 세부시티 | Cebu City
 P cb_santonino palace 10.2942 123.9021 0.75 | 산토니뇨 성당||Basilica del Santo Niño| | 세부에서 가장 오래된 성당 | Cebu's oldest church
 P cb_magellan palace 10.2936 123.9020 0.3 | 마젤란 십자가||Magellan's Cross| | 산토니뇨 성당 옆 십자가 정자 | Cross kiosk beside the Basilica del Santo Niño
@@ -875,6 +982,9 @@ P cb_temple_leah palace 10.3689 123.8733 1 | 템플 오브 리아|莉亚神殿|T
 P cb_sirao nature 10.4070 123.8850 1 | 시라오 꽃농장|西奥花园|Sirao Flower Garden|シラオ花畑 | 언덕 꽃밭 | Hillside flower farm
 P cb_colon shop 10.2964 123.8985 0.5 | 콜론 스트리트|科隆街|Colon Street|コロン通り | 필리핀에서 가장 오래된 거리 | Oldest street in the Philippines
 P cb_casa palace 10.2998 123.9050 0.5 | 카사 고로르도 박물관|戈罗多之家|Casa Gorordo Museum|カーサ・ゴロルド博物館 | 스페인 시대 저택 | Spanish-era house
+P cb_sky fun 10.3078 123.8941 1 | 크라운 리젠시 스카이 익스피리언스|皇冠摄政天空体验|Sky Experience Adventure|スカイ・エクスペリエンス | 고층 엣지 코스터 | High-rise edge coaster
+P cb_fuente palace 10.3103 123.8937 0.25 | 푸엔테 오스메냐 서클|奥斯梅尼亚环岛|Fuente Osmeña Circle|フエンテ・オスメニャ | 시내 분수 광장 | Fountain rotary
+P cb_heritage palace 10.2989 123.9036 0.5 | 세부 헤리티지 기념비|宿务遗产纪念碑|Heritage of Cebu Monument|セブ遺産記念碑 | 역사 조각상 | Historic sculpture
 Z cb_z3 | 모알보알 | Moalboal
 P cb_moalboal nature 9.9520 123.3680 5 | 모알보알||Moalboal| | 정어리 떼 스노클링 · 차 약 3시간 | Snorkelling with sardine shoals, about 3 h by car
 P cb_kawasan nature 9.8020 123.3739 3 am | 카와산 폭포||Kawasan Falls| | 계단식 폭포 · 캐녀닝 · 차 약 3시간 | Tiered falls and canyoneering, about 3 h by car
@@ -889,6 +999,7 @@ P bh_balicasag nature 9.5170 123.6830 5 am | 발리카삭 호핑||Balicasag isla
 P bh_virgin nature 9.5583 123.7225 2 | 버진 아일랜드 (모래톱)|处女岛|Virgin Island sandbar|バージンアイランド | 썰물 모래톱 · 호핑 코스 | Sandbar on hopping tours
 P bh_alona_food food 9.5484 123.7734 1 | 알로나 해변 식당가|阿罗纳海滩餐厅|Alona Beach Restaurants|アロナビーチ | 해변 해산물·바 | Beachfront seafood and bars
 P bh_hinagdanan nature 9.6255 123.8009 0.5 | 히나그다난 동굴|希纳格达南洞|Hinagdanan Cave|ヒナグダナン洞窟 | 지하 호수 동굴 | Cave with an underground lagoon
+P bh_dumaluan nature 9.5594 123.8077 1 | 두말루안 해변|杜马鲁安海滩|Dumaluan Beach|ドゥマルアンビーチ | 넓은 흰 모래 해변 | Wide white-sand beach
 Z bh_z2 | 로복 | Loboc
 P bh_loboc fun 9.6360 124.0310 1.5 lunch | 로복강||Loboc River| | 강을 따라 가는 배 투어 | Boat tour along the river
 P bh_tarsier nature 9.6650 124.0170 1 | 안경원숭이 보호구역||Tarsier sanctuary| | 작은 안경원숭이를 보는 보호구역 | Sanctuary for tiny tarsiers
@@ -939,6 +1050,7 @@ P sg_jewel shop 1.3602 103.9897 1.5 | 주얼 창이|星耀樟宜|Jewel Changi Ai
 P sg_fortcanning nature 1.2940 103.8460 1 | 포트 캐닝 공원|福康宁公园|Fort Canning Park|フォート・カニング公園 | 언덕 역사 공원 · 나선 계단 | Hilltop history park
 P sg_southern nature 1.2761 103.8154 2 | 서던 리지스·헨더슨 웨이브|亨德森波浪桥|Southern Ridges & Henderson Waves|ヘンダーソン・ウェーブ | 나무 물결 다리 산책 | Wavy wooden bridge trail
 P sg_satay food 1.2803 103.8500 1 | 사테 스트리트 (라우파삿 밤)|沙爹街|Satay Street|サテー・ストリート | 밤 사테 노점 | Night satay stalls
+P sg_spectra night 1.2830 103.8590 0.5 | 스펙트라 레이저 쇼|光影水舞秀|Spectra Light & Water Show|スペクトラ | 매일 밤 무료 쇼 | Free nightly show
 Z sg_z2 | 차이나타운·리틀인디아 | Chinatown & Little India
 P sg_chinatown food 1.2836 103.8443 1.5 lunch | 차이나타운|牛车水|Chinatown| | 사원과 호커센터가 있는 거리 | Temples and hawker centres
 P sg_india palace 1.3066 103.8518 1 | 리틀인디아|小印度|Little India| | 인도 문화 거리 | Indian cultural quarter
@@ -953,17 +1065,23 @@ P sg_sriveeramakali palace 1.3075 103.8524 0.5 | 스리 비라마칼리아만 �
 P sg_sultan palace 1.3022 103.8590 0.5 | 술탄 모스크|苏丹回教堂|Sultan Mosque|サルタン・モスク | 황금 돔 모스크 | Golden-domed mosque
 P sg_kampong nature 1.3023 103.8597 0.5 | 캄퐁 글람|甘榜格南|Kampong Glam|カンポン・グラム | 아랍 거리 벽화 골목 | Arab Street murals
 P sg_chili food 1.2800 103.8437 1 | 칠리크랩·치킨라이스|辣椒螃蟹鸡饭|Chilli Crab & Chicken Rice|チリクラブ | 싱가포르 대표 음식 | Singapore classics
+P sg_peranakan palace 1.2943 103.8491 1 | 페라나칸 박물관|土生华人博物馆|Peranakan Museum|プラナカン博物館 | 페라나칸 문화 | Peranakan culture
+P sg_joochiat palace 1.3107 103.9031 1 | 주치앗·카통 숍하우스|如切加东|Joo Chiat & Katong Shophouses|ジョーチアット | 파스텔 숍하우스 | Pastel shophouses
+P sg_haw_par palace 1.2825 103.7818 1 | 하우파빌라|虎豹别墅|Haw Par Villa|ハウ・パー・ヴィラ | 중국 신화 조각 공원 | Chinese mythology sculpture park
 Z sg_z3 | 오차드 | Orchard
 P sg_orchard shop 1.3040 103.8320 1.5 | 오차드 로드|乌节路|Orchard Road| | 쇼핑몰이 이어진 거리 | Avenue of shopping malls
 P sg_newton food 1.3121 103.8393 1 dinner | 뉴턴 푸드센터||Newton Food Centre| | 해산물·사테 호커센터 | Hawker centre for seafood and satay
 P sg_botanic nature 1.3146 103.8156 2 | 싱가포르 보타닉 가든|新加坡植物园|Singapore Botanic Gardens|シンガポール植物園 | 유네스코 정원 · 난 정원 | UNESCO garden with orchids
 P sg_zoo fun 1.4037 103.7940 4 | 싱가포르 동물원·나이트 사파리|新加坡动物园|Singapore Zoo & Night Safari|シンガポール動物園 | 열대 동물원과 밤 사파리 | Rainforest zoo and night safari
+P sg_dempsey food 1.3045 103.8101 1 | 뎀시 힐|登布西山|Dempsey Hill|デンプシーヒル | 숲속 식당·카페 | Restaurants in the greenery
+P sg_macritchie nature 1.3440 103.8330 3 | 맥리치 저수지 트리톱 워크|麦里芝蓄水池|MacRitchie TreeTop Walk|マクリッチ貯水池 | 열대숲 현수교 | Rainforest suspension bridge
 Z sg_z4 | 센토사 | Sentosa
 P sg_sentosa fun 1.2494 103.8303 6 o=T | 센토사|圣淘沙|Sentosa| | 해변과 테마파크가 있는 섬 | Island of beaches and theme parks
 P sg_vivo shop 1.2644 103.8230 2 | 비보시티||VivoCity| | 센토사 가는 길의 대형 쇼핑몰 | Large mall on the way to Sentosa
 P sg_uss fun 1.2542 103.8227 6 | 유니버설 스튜디오 싱가포르|新加坡环球影城|Universal Studios Singapore|ユニバーサル・スタジオ・シンガポール | 센토사 테마파크 | Sentosa theme park
 P sg_sea fun 1.2582 103.8204 2 | S.E.A. 아쿠아리움|SEA海洋馆|S.E.A. Aquarium|S.E.A.アクアリウム | 대형 수족관 | Large aquarium
 P sg_siloso nature 1.2544 103.8133 1 | 실로소 비치|西乐索海滩|Siloso Beach|シロソビーチ | 센토사 해변 | Sentosa beach
+P sg_skyline fun 1.2550 103.8173 1 | 스카이라인 루지 센토사|斜坡滑车|Skyline Luge Sentosa|スカイライン・リュージュ | 언덕 루지 | Hillside luge
 
 C kualalumpur my 3.1516 101.7110 1 390 | 쿠알라룸푸르|吉隆坡|Kuala Lumpur|クアラルンプール | 트윈타워와 야시장, 바투동굴 | Twin Towers, a food street and Batu Caves
 A KUL 2.7456 101.7099 30 | 쿠알라룸푸르공항|吉隆坡机场|Kuala Lumpur (KUL)|クアラルンプール空港
@@ -975,12 +1093,14 @@ P kl_klccpark nature 3.1556 101.7148 0.75 | KLCC 공원|KLCC公园|KLCC Park|KLC
 P kl_suria shop 3.1574 101.7124 1.5 | 수리아 KLCC|阳光广场|Suria KLCC|スリアKLCC | 트윈타워 아래 쇼핑몰 | Mall beneath the towers
 P kl_kltower nature 3.1529 101.7038 1 | KL 타워|吉隆坡塔|KL Tower|KLタワー | 도시 전망 타워 | City observation tower
 P kl_aquaria fun 3.1533 101.7131 1.5 | 아쿠아리아 KLCC|吉隆坡水族馆|Aquaria KLCC|アクアリアKLCC | 도심 수족관 | City aquarium
+P kl_saloma nature 3.1609 101.7090 0.25 | 살로마 다리|萨洛马桥|Saloma Link|サロマ・リンク | 빛나는 보행교 | Glowing footbridge
 Z kl_z2 | 부킷빈탕 | Bukit Bintang
 P kl_bintang shop 3.1466 101.7113 1.5 | 부킷빈탕|武吉免登|Bukit Bintang| | 쇼핑몰이 모인 번화가 | Downtown of shopping malls
 P kl_alor food 3.1458 101.7085 1.25 night dinner o=N | 잘란알로 야시장|亚罗街|Jalan Alor| | 저녁에 열리는 먹거리 거리 | Street-food strip that opens in the evening
 P kl_pavilion shop 3.1492 101.7130 1.5 | 파빌리온 KL|柏威年|Pavilion Kuala Lumpur|パビリオンKL | 대형 쇼핑몰 | Large shopping mall
 P kl_jalanalor_food food 3.1457 101.7086 1 | 잘란 알로 사테·해산물|亚罗街美食|Jalan Alor Satay|アロー通りグルメ | 사테·볶음면 노점 | Satay and noodle stalls
 P kl_nasilemak food 3.1461 101.7115 0.5 | 나시르막·로티차나이|椰浆饭|Nasi Lemak & Roti Canai|ナシレマ | 말레이시아 대표 아침 | Malaysian breakfast classics
+P kl_changkat night 3.1467 101.7094 1 | 창캇 부킷빈탕|章卡武吉免登|Changkat Bukit Bintang|チャンカット | 바·식당 거리 | Bar and dining street
 Z kl_z3 | 올드타운 | Old town
 P kl_merdeka palace 3.1478 101.6935 0.75 o=A | 메르데카 광장|独立广场|Merdeka Square| | 독립 광장과 옛 건물 | Independence Square and colonial buildings
 P kl_chinatown shop 3.1440 101.6975 1 | 차이나타운|茨厂街|Chinatown (Petaling Street)| | 노점이 늘어선 시장 거리 | Market street lined with stalls
@@ -988,11 +1108,13 @@ P kl_central shop 3.1446 101.6955 1 | 센트럴 마켓|中央艺术坊|Central M
 P kl_mosque palace 3.1494 101.6965 0.75 | 마스지드 자멕|占美清真寺|Masjid Jamek|マスジッド・ジャメ | 두 강이 만나는 모스크 | Mosque at the river confluence
 P kl_petaling night 3.1435 101.6977 1 | 페탈링 스트리트 야시장|茨厂街|Petaling Street|プタリン通り | 차이나타운 밤 시장 | Chinatown night market
 P kl_islamic palace 3.1415 101.6899 1.5 | 이슬람 미술관|伊斯兰艺术馆|Islamic Arts Museum|イスラム美術館 | 이슬람 공예 박물관 | Islamic arts museum
+P kl_railstation palace 3.1390 101.6940 0.5 | 옛 쿠알라룸푸르 역|吉隆坡旧火车站|Old Kuala Lumpur Railway Station|旧クアラルンプール駅 | 무어 양식 역사 | Moorish-style station
 Z kl_z4 | 근교 | Day trips
 P kl_batu palace 3.2379 101.6840 1.5 am | 바투동굴|黑风洞|Batu Caves| | 큰 계단과 동굴 사원 · 차 약 30분 | Cave temple up a long stairway, about 30 min by car
 P kl_putrajaya palace 2.9361 101.6887 2 | 푸트라자야 핑크 모스크|布城粉红清真寺|Putra Mosque, Putrajaya|プトラモスク | 호숫가 분홍 모스크 | Pink mosque by the lake
 P kl_genting fun 3.4237 101.7934 4 | 겐팅 하일랜드|云顶高原|Genting Highlands|ゲンティン・ハイランド | 고원 리조트·케이블카 | Hill resort with cable car
 P kl_thean palace 3.1218 101.6876 0.75 | 천후궁|天后宫|Thean Hou Temple|天后宮 | 언덕 위 중국 사원 | Hilltop Chinese temple
+P kl_fireflies nature 3.3513 101.2493 3 | 쿠알라 셀랑고르 반딧불|瓜拉雪兰莪萤火虫|Kuala Selangor Fireflies|クアラセランゴールの蛍 | 밤 배 반딧불 투어 | Night boat firefly tour
 
 C kotakinabalu my 5.9804 116.0735 0 300 | 코타키나발루|亚庇|Kota Kinabalu|コタキナバル | 노을 해변과 섬, 키나발루 | Sunset beach, islands and Mt. Kinabalu
 A BKI 5.9372 116.0512 15 | 코타키나발루공항|亚庇机场|Kota Kinabalu (BKI)|コタキナバル空港
@@ -1006,8 +1128,10 @@ P kk_imago shop 5.9709 116.0664 1.5 | 이마고 쇼핑몰|IMAGO购物中心|Imag
 P kk_seafood food 5.9810 116.0730 1 | 필리피노 마켓 해산물|菲律宾市场海鲜|Filipino Market Seafood|フィリピーノマーケット | 해변 해산물 바비큐 | Seaside seafood barbecue
 P kk_nightmarket food 5.9816 116.0720 1 | 코타키나발루 야시장|亚庇夜市|Kota Kinabalu Night Market|コタキナバル夜市 | 해변 야시장 | Seaside night market
 P kk_jesselton palace 5.9899 116.0792 0.5 | 제셀턴 포인트|杰斯顿码头|Jesselton Point|ジェッセルトン・ポイント | 섬 배 터미널 | Island ferry terminal
+P kk_handicraft shop 5.9820 116.0740 1 | 수공예 시장|手工艺市场|Handicraft Market|ハンディクラフト・マーケット | 진주·기념품 시장 | Pearls and souvenirs
 Z kk_z2 | 탄중아루 | Tanjung Aru
 P kk_aru nature 5.9460 116.0460 1.5 eve o=A | 탄중아루 해변||Tanjung Aru Beach| | 노을로 알려진 해변 · 차 약 15분 | Beach known for sunsets, about 15 min by car
+P kk_aru_food food 5.9357 116.0467 1 | 탄중아루 노을 먹거리|丹绒亚路|Tanjung Aru Sunset Food|タンジュンアル | 해변 노점 | Beach food stalls
 Z kk_z3 | 해양공원 | Marine park
 P kk_sapi nature 6.0090 116.0040 3 am | 사피섬||Sapi Island| | 배 약 15~20분 · 스노클링 | Snorkelling, 15–20 min by boat
 P kk_manukan nature 5.9730 116.0020 3 am | 마누칸섬||Manukan Island| | 해양공원의 해변 섬 | Beach island in the marine park
@@ -1028,6 +1152,8 @@ P gm_micronesia shop 13.5204 144.8175 1.5 | 마이크로네시아 몰|密克罗�
 P gm_ypao nature 13.5042 144.7893 1 | 이파오 비치 공원|伊帕奥海滩|Ypao Beach Park|イパオビーチ | 스노클링 해변 공원 | Snorkelling beach park
 P gm_fishmarket fun 13.4691 144.7050 0.75 | 괌 피시 아이 해양공원|鱼眼海洋公园|Fish Eye Marine Park|フィッシュアイ | 바다 속 전망대 | Underwater observatory
 P gm_tumon_food food 13.5149 144.8044 1 | 괌 바비큐 (레드라이스)|关岛烧烤|Guam BBQ & Red Rice|グアムBBQ | 차모로식 바비큐 | Chamorro-style barbecue
+P gm_tumon_night night 13.5130 144.8060 1 | 투몬 밤거리 (플레저 아일랜드)|杜梦夜生活|Pleasure Island, Tumon|プレジャーアイランド | 쇼·식당 거리 | Shows and restaurants
+P gm_sandcastle fun 13.5149 144.8044 1.5 | 괌 디너쇼|关岛晚餐秀|Guam Dinner Shows|ディナーショー | 폴리네시안 디너쇼 | Polynesian dinner show
 Z gm_z2 | 북부 | North
 P gm_lovers nature 13.5350 144.8020 0.75 eve | 사랑의 절벽||Two Lovers Point| | 바다를 내려다보는 절벽 전망대 | Clifftop lookout over the sea
 P gm_ritidian nature 13.6505 144.8623 2 | 리티디안 포인트|里蒂迪安角|Ritidian Point|リティディアン・ポイント | 북쪽 끝 야생 해변 | Wild beach at the northern tip
@@ -1059,6 +1185,7 @@ P sn_north nature 15.2853 145.8156 2 | 북부(만세절벽·새섬·그로토)||
 P sn_lastcmd palace 15.2808 145.8057 0.5 | 라스트 커맨드 포스트||Last Command Post| | 2차 대전 일본군 마지막 사령부 터 | Site of the last Japanese command post in WWII
 P sn_tapochau nature 15.1820 145.7430 1 am | 타포차우산||Mount Tapochau| | 섬 가장 높은 곳 · 섬 전체 전망 · 차 | Island's highest point with a full view, by car
 P sn_grotto nature 15.2604 145.8237 1.5 | 그로토|蓝洞|The Grotto|グロット | 다이빙 명소 바다 동굴 | Sea cave famous for diving
+P sn_bonzai nature 15.2773 145.7991 0.5 | 반자이 절벽|万岁崖|Banzai Cliff|バンザイクリフ | 북쪽 끝 바다 절벽 | Northern sea cliff
 Z sn_z4 | 남부 | South
 P sn_ladder nature 15.1050 145.7140 1 | 래더 비치||Ladder Beach| | 절벽 아래 작은 해변 · 공항 가까움 | Small cove beach under cliffs near the airport
 P sn_obyan nature 15.1080 145.7350 1.5 am | 오비안 비치||Obyan Beach| | 남부의 맑은 해변 · 스노클링 | Clear southern beach for snorkelling
@@ -1078,6 +1205,9 @@ P bl_tirta palace -8.4144 115.3160 1 | 띠르따 엠풀 사원|圣泉寺|Tirta E
 P bl_saraswati palace -8.5059 115.2615 0.5 | 사라스와티 사원|萨拉斯瓦蒂神庙|Saraswati Temple|サラスワティ寺院 | 연꽃 연못 사원 | Lotus pond temple
 P bl_goagajah palace -8.5234 115.2870 0.75 | 고아 가자|象窟|Goa Gajah|ゴア・ガジャ | 코끼리 동굴 유적 | Elephant Cave ruins
 P bl_babiguling food -8.5070 115.2620 0.75 | 바비굴링 (돼지 통구이)|烤乳猪|Babi Guling|バビグリン | 발리 명물 | Bali specialty
+P bl_ubud_art palace -8.5229 115.2648 1 | 우붓 미술관 (아궁 라이)|阿贡莱艺术博物馆|ARMA Museum|ARMA美術館 | 발리 회화 미술관 | Balinese painting museum
+P bl_ubud_food food -8.5100 115.2630 0.75 | 나시짬뿌르·커피 루왁|印尼杂饭|Nasi Campur & Bali Coffee|ナシチャンプル | 발리 가정식 | Balinese mixed rice
+P bl_swing fun -8.4905 115.2401 1 | 발리 스윙 (정글 그네)|巴厘岛秋千|Bali Swing|バリ・スウィング | 계곡 위 그네 | Jungle swing over a valley
 Z bl_z2 | 남부 해안 | South coast
 P bl_uluwatu palace -8.8291 115.0849 2 eve o=A | 울루와투 사원||Uluwatu Temple|ウルワツ寺院 | 절벽 위 사원 · 해 질 무렵 케착 댄스 | Cliff-top temple with a sunset Kecak dance
 P bl_jimbaran nature -8.7766 115.1665 1.5 eve | 짐바란 해변||Jimbaran Beach|ジンバランビーチ | 노을과 해산물 저녁으로 알려진 해변 | Sunset beach known for seafood dinners
@@ -1085,6 +1215,7 @@ P bl_tanahlot palace -8.6212 115.0869 1 | 따나롯 사원|海神庙|Tanah Lot T
 P bl_jimbaran_food food -8.7834 115.1594 1.5 | 짐바란 해산물 바비큐|金巴兰海鲜|Jimbaran Seafood|ジンバラン・シーフード | 해변 노을 해산물 | Beach seafood at sunset
 P bl_kecak night -8.8290 115.0850 1 | 울루와투 께짝 댄스|情人崖火舞|Uluwatu Kecak Dance|ケチャックダンス | 절벽 노을 공연 | Clifftop sunset dance
 P bl_gwk palace -8.8089 115.1647 1.5 | GWK 문화공원|GWK文化公园|Garuda Wisnu Kencana Park|GWK文化公園 | 거대 가루다 동상 | Giant Garuda statue
+P bl_padang nature -8.8112 115.1036 1 | 빠당빠당 해변|帕当帕当海滩|Padang Padang Beach|パダンパダン・ビーチ | 바위 사이 작은 해변 | Cove beach between rocks
 Z bl_z3 | 스미냑 | Seminyak
 P bl_seminyak nature -8.6913 115.1586 1.5 eve | 스미냑 해변||Seminyak Beach|スミニャックビーチ | 해변 카페와 노을 | Beach cafés and sunsets
 P bl_kuta nature -8.7182 115.1688 1 | 꾸따 해변|库塔海滩|Kuta Beach|クタビーチ | 서핑 해변 | Surf beach
@@ -1105,6 +1236,8 @@ P qd_taidong food 36.0870 120.3570 1 | 타이둥 보행가 야시장|台东步�
 P qd_xinhaoshan nature 36.0663 120.3264 0.75 | 신호산 공원|信号山公园|Signal Hill Park|信号山公園 | 붉은 지붕 옛 시가 전망 | Views over red-roofed old town
 P qd_badaguan2 palace 36.0620 120.3500 0.5 | 독일 총독부 구관|德国总督楼|Former German Governor's Residence|ドイツ総督楼 | 독일식 옛 관저 | German-era residence
 P qd_church2 palace 36.0670 120.3200 0.5 | 기독교당|基督教堂|Qingdao Protestant Church|基督教堂 | 독일식 시계탑 교회 | German-style church with clock tower
+P qd_dumpling food 36.0663 120.3778 0.75 | 칭다오 해산물 만두|海鲜饺子|Qingdao Seafood Dumplings|海鮮餃子 | 바지락·새우 만두 | Clam and shrimp dumplings
+P qd_coffee shop 36.0604 120.3255 0.5 | 다쉐루 옛 거리 카페|大学路|Daxue Road Cafés|大学路 | 붉은 담 카페 거리 | Red-wall café street
 Z qd_z2 | 맥주 거리 | Beer street
 P qd_beer fun 36.0852 120.3530 1.75 o=D | 칭다오 맥주 박물관|青岛啤酒博物馆|Tsingtao Beer Museum|青島ビール博物館 | 옛 양조장 전시와 원장 맥주 시음 | Old brewery exhibits with a fresh-beer tasting
 P qd_beerstreet food 36.0787 120.3424 1 | 칭다오 맥주 거리|青岛啤酒街|Qingdao Beer Street|青島ビール街 | 생맥주 식당가 | Draught beer restaurants
@@ -1115,6 +1248,7 @@ P qd_54 night 36.0623 120.3846 1 night | 5·4광장|五四广场|May Fourth Squa
 P qd_olympic nature 36.0571 120.3938 0.75 | 칭다오 올림픽 요트센터|奥帆中心|Olympic Sailing Center|オリンピックセーリングセンター | 요트 항구 야경 | Yacht harbour at night
 P qd_seafood food 36.0640 120.3800 1 | 칭다오 해산물 시장|青岛海鲜市场|Qingdao Seafood Market|青島海鮮市場 | 조개·꼬치 먹거리 | Clams and skewers
 P qd_shilaoren nature 36.0930 120.4599 1 | 스라오런 해수욕장|石老人海水浴场|Shilaoren Beach|石老人海水浴場 | 바다 바위 해변 | Beach with a sea stack
+P qd_aquarium fun 36.0569 120.3308 1.5 | 칭다오 해저세계|青岛海底世界|Qingdao Underwater World|青島海底世界 | 해저 터널 수족관 | Underwater tunnel aquarium
 Z qd_z4 | 근교 | Day trips
 P qd_laoshan nature 36.1630 120.6200 5 | 라오산|崂山|Mount Laoshan|嶗山 | 바다를 낀 도교 명산 · 차 약 1시간 | Taoist mountain by the sea, about an hour by car
 P qd_jimo fun 36.3900 120.4600 1.5 | 지모 고성|即墨古城|Jimo Ancient Town|即墨古城 | 복원 옛 성읍 | Restored old walled town
@@ -1137,6 +1271,9 @@ P pk_sunday food 7.8840 98.3870 1 | 푸켓 올드타운 일요 야시장|普吉�
 P pk_chalong palace 7.8463 98.3375 0.75 | 왓 찰롱|查龙寺|Wat Chalong|ワット・チャロン | 푸켓 대표 사원 | Phuket's main temple
 P pk_chillva night 7.9073 98.3735 1 | 칠바 마켓|Chillva夜市|Chillva Market|チルバマーケット | 컨테이너 야시장 | Container night market
 P pk_mookhaimarket food 7.8848 98.3892 1 | 푸켓 올드타운 먹거리|普吉老城美食|Phuket Old Town Food|プーケット旧市街グルメ | 미 홋켄·딤섬 아침 | Hokkien noodles and dim sum
+P pk_trickeye fun 7.8834 98.3926 1 | 푸켓 트릭아이 뮤지엄|普吉3D博物馆|Phuket Trickeye Museum|プーケット・トリックアイ | 착시 미술관 | Illusion art museum
+P pk_rang nature 7.8924 98.3802 0.5 | 랑 힐 전망대|朗山观景台|Rang Hill Viewpoint|ラン・ヒル | 올드타운 전망 | View over Old Town
+P pk_simon fun 7.8789 98.2921 1.5 | 사이먼 카바레|西蒙人妖秀|Simon Cabaret|サイモン・キャバレー | 카바레 공연 | Cabaret show
 Z pk_z3 | 남부 언덕·곶 | South hills & cape
 P pk_bigbuddha palace 7.8277 98.3128 1 am o=D | 빅 부다|普吉大佛|Big Buddha|ビッグブッダ | 언덕 위 대형 불상과 전망 | Hilltop Buddha statue with views
 P pk_promthep nature 7.7620 98.3055 1 eve o=A | 프롬텝 곶|神仙半岛|Promthep Cape|プロムテープ岬 | 섬 남쪽 끝 노을 전망 | Sunset viewpoint at the island's southern tip
@@ -1146,6 +1283,7 @@ Z pk_z4 | 섬 투어 | Island trips
 P pk_phiphi nature 7.7407 98.7784 8 | 피피섬|皮皮岛|Phi Phi Islands|ピピ島 | 라사다 항 등에서 배로 가는 국립공원 섬 · 마야 베이 | National park islands by boat, including Maya Bay
 P pk_phangnga nature 8.2750 98.5010 8 | 팡아만|攀牙湾|Phang Nga Bay|パンガー湾 | 석회암 섬 사이 카누·보트 투어 | Boat and canoe trips among limestone islets
 P pk_jamesbond nature 8.2754 98.5006 5 | 제임스 본드 섬|詹姆斯邦德岛|James Bond Island|ジェームズボンド島 | 팡아만 바위섬 | Limestone islet in Phang Nga Bay
+P pk_khai nature 7.8913 98.5152 4 | 카이섬|开岛|Khai Islands|カイ島 | 가까운 섬 스노클링 | Nearby snorkelling islands
 
 C nagasaki jp 32.7503 129.8779 1 80 | 나가사키|长崎|Nagasaki|長崎 | 항구 언덕의 양관과 짬뽕, 야경 | Harbour-side hills, Western houses, champon and night views
 A NGS 32.9169 129.9136 45 | 나가사키공항|长崎机场|Nagasaki (NGS)|長崎空港
@@ -1156,6 +1294,7 @@ P nk_glover palace 32.7339 129.8686 1.5 o=D | 글로버 가든|哥拉巴园|Glov
 P nk_oura palace 32.7343 129.8701 0.75 am o=D | 오우라 천주당|大浦天主堂|Oura Cathedral|大浦天主堂 | 국보로 지정된 성당 · 글로버 가든 아래 | National Treasure church below Glover Garden
 P nk_oranda palace 32.7383 129.8732 0.5 | 오란다자카|荷兰坂|Dutch Slope|オランダ坂 | 서양식 집이 있는 돌길 | Stone slope with Western houses
 P nk_huis fun 33.0862 129.7883 5 | 하우스텐보스|豪斯登堡|Huis Ten Bosch|ハウステンボス | 네덜란드 테마파크 | Dutch theme park
+P nk_tram fun 32.7507 129.8781 0.5 | 나가사키 노면전차|长崎路面电车|Nagasaki Streetcar|長崎電気軌道 | 시내 노면전차 | City tram
 Z nk_z2 | 데지마·중화가 | Dejima & Chinatown
 P nk_dejima palace 32.7435 129.8732 1.5 o=D | 데지마|出岛|Dejima|出島 | 복원된 네덜란드 상관 터 | Restored Dutch trading post
 P nk_chinatown food 32.7414 129.8757 1 eve dinner o=F | 나가사키 신치 중화가|长崎新地中华街|Nagasaki Shinchi Chinatown|長崎新地中華街 | 짬뽕·사라우동을 먹는 중화가 | Chinatown for champon and sara udon
@@ -1164,9 +1303,11 @@ P nk_meganebashi palace 32.7471 129.8785 0.25 | 메가네바시|眼镜桥|Megane
 P nk_dejima_wharf food 32.7436 129.8706 1 | 데지마 워프|出岛码头|Dejima Wharf|出島ワーフ | 항구 식당가 | Harbourside dining
 P nk_kasutera food 32.7450 129.8780 0.5 | 나가사키 카스텔라|长崎蛋糕|Nagasaki Castella|長崎カステラ | 카스텔라 노포 거리 | Castella bakeries
 P nk_sofukuji palace 32.7430 129.8840 0.5 | 소후쿠지|崇福寺|Sofukuji Temple|崇福寺 | 중국풍 붉은 절 | Chinese-style red temple
+P nk_chinatown_lantern night 32.7415 129.8753 1 | 나가사키 랜턴 페스티벌 (음력설)|长崎灯会|Nagasaki Lantern Festival|長崎ランタンフェスティバル | 음력설 등불 축제 · 날짜 확인 | Lunar New Year lanterns; check dates
 Z nk_z3 | 이나사야마 | Mt. Inasa
 P nk_inasa night 32.7550 129.8510 1.5 night | 이나사야마 전망대|稻佐山观景台|Mt. Inasa Observatory|稲佐山展望台 | 로프웨이로 오르는 야경 전망대 | Night-view deck reached by ropeway
 P nk_ropeway fun 32.7587 129.8597 0.5 | 나가사키 로프웨이|长崎缆车|Nagasaki Ropeway|長崎ロープウェイ | 야경 전망대로 | Ropeway to the night view
+P nk_nightview night 32.7570 129.8560 1 | 나가사키 1,000만 불 야경|长崎千万夜景|Nagasaki Night View|長崎夜景 | 세계 신3대 야경 | One of the 'new' top night views
 Z nk_z4 | 평화공원 | Peace Park
 P nk_peace palace 32.7760 129.8636 2 am o=D | 평화공원·원폭자료관|和平公园·原爆资料馆|Peace Park & Atomic Bomb Museum|平和公園・原爆資料館 | 평화기념상과 원폭 자료 전시 | Peace Statue and atomic bomb records
 P nk_museum palace 32.7728 129.8644 1 | 나가사키 원폭자료관|长崎原爆资料馆|Nagasaki Atomic Bomb Museum|長崎原爆資料館 | 원폭 피해 기록 | Atomic bomb records
@@ -1192,12 +1333,14 @@ P hs_hondori shop 34.3930 132.4594 1 | 혼도리 상점가|本通商店街|Hondo
 P hs_orizuru nature 34.3957 132.4547 0.5 | 오리즈루 타워|折鹤塔|Orizuru Tower|おりづるタワー | 원폭 돔 옆 전망대 | Lookout next to the Dome
 P hs_kure palace 34.2412 132.5559 2 | 구레 야마토 박물관|吴市大和博物馆|Yamato Museum, Kure|大和ミュージアム | 전함 모형 박물관 | Battleship model museum
 P hs_tsukemen food 34.3972 132.4760 0.5 | 히로시마 쓰케멘·굴|广岛蘸面|Hiroshima Tsukemen & Oysters|広島つけ麺・牡蠣 | 매운 쓰케멘과 굴 | Spicy dipping noodles and oysters
+P hs_mazda palace 34.3608 132.4831 1.5 | 마쓰다 뮤지엄|马自达博物馆|Mazda Museum|マツダミュージアム | 자동차 공장 박물관 | Car factory museum
 Z hs_z3 | 미야지마 | Miyajima
 P hs_itsukushima palace 34.2959 132.3198 1.5 am | 이쓰쿠시마 신사|严岛神社|Itsukushima Shrine|厳島神社 | 바다 위 도리이의 세계유산 신사 | World Heritage shrine with the sea torii
 P hs_misen nature 34.2920 132.3270 2.5 o=D | 미센 로프웨이|弥山缆车|Miyajima Ropeway (Mt. Misen)|宮島ロープウエー | 미센산 중턱까지 오르는 로프웨이 | Ropeway up Mt. Misen
 P hs_omotesando food 34.2996 132.3220 1 | 미야지마 오모테산도 상점가|宫岛表参道|Miyajima Omotesando|宮島表参道商店街 | 굴구이·모미지만주 | Grilled oysters and maple cakes
 P hs_daishoin palace 34.2902 132.3193 1 | 다이쇼인|大圣院|Daisho-in Temple|大聖院 | 미센산 아래 절 | Temple below Mt Misen
 P hs_momiji nature 34.2938 132.3250 1 | 모미지다니 공원|红叶谷公园|Momijidani Park|紅葉谷公園 | 단풍 계곡 | Maple valley
+P hs_oyster food 34.2996 132.3220 0.5 | 미야지마 굴구이|宫岛烤牡蛎|Miyajima Grilled Oysters|宮島焼き牡蠣 | 굴구이 노점 | Grilled oyster stalls
 
 C kobe jp 34.6913 135.1830 1 110 | 고베|神户|Kobe|神戸 | 항구 야경과 이진칸 거리, 고베규·난킨마치 먹거리 | Harbour night views, old foreign houses, Kobe beef and Chinatown food
 A KIX 34.4320 135.2304 70 | 간사이공항|关西机场|Kansai (KIX)|関西空港
@@ -1210,6 +1353,8 @@ P kb_beef food 34.6939 135.1924 1 | 고베규 식당가 (산노미야)|神户牛
 P kb_ikuta palace 34.6946 135.1906 0.5 | 이쿠타 신사|生田神社|Ikuta Shrine|生田神社 | 도심 오래된 신사 | Ancient downtown shrine
 P kb_sake palace 34.7086 135.2679 1.5 | 나다 사케 양조장 (기쿠마사무네)|滩五乡酒藏|Nada Sake Breweries|灘五郷 | 사케 양조 박물관·시음 | Sake brewery museum and tasting
 P kb_sobameshi food 34.6900 135.1900 0.5 | 소바메시·아카시야키|炒面饭|Sobameshi & Akashiyaki|そばめし・明石焼き | 고베 명물 | Kobe local dishes
+P kb_chinatown_food food 34.6881 135.1884 0.5 | 난킨마치 돼지만두|南京町猪肉包|Nankinmachi Pork Buns|南京町豚まん | 차이나타운 만두 | Chinatown buns
+P kb_sannomiya_shop shop 34.6920 135.1949 1 | 산노미야 센터가|三宫中心街|Sannomiya Center Street|三宮センター街 | 지붕 상점가 | Covered shopping street
 Z kb_z2 | 기타노 | Kitano
 P kb_ijinkan palace 34.7012 135.1906 1.5 am o=D | 기타노 이진칸|北野异人馆|Kitano Ijinkan|北野異人館 | 언덕 위 서양식 옛 주택 거리 · 가자미도리노야카타 | Hillside street of old foreign residences
 P kb_nunobiki nature 34.7151 135.1923 1.5 | 누노비키 허브원·로프웨이|布引香草园|Nunobiki Herb Gardens|布引ハーブ園 | 로프웨이로 가는 허브 정원 | Herb gardens by ropeway
@@ -1220,6 +1365,7 @@ P kb_harborland shop 34.6795 135.1830 1.5 eve dinner o=S | 하버랜드|神户�
 P kb_tower nature 34.6826 135.1867 0.5 | 고베 포트 타워|神户港塔|Kobe Port Tower|神戸ポートタワー | 붉은 항구 타워 | Red harbour tower
 P kb_anpanman fun 34.6784 135.1849 1.5 | 고베 호빵맨 박물관|神户面包超人博物馆|Kobe Anpanman Museum|神戸アンパンマンこどもミュージアム | 어린이 캐릭터 박물관 | Kids' character museum
 P kb_akashi nature 34.6166 135.0209 1 | 아카시 해협 대교|明石海峡大桥|Akashi Kaikyo Bridge|明石海峡大橋 | 세계 최장급 현수교 | One of the world's longest suspension bridges
+P kb_mosaic shop 34.6796 135.1846 1 | 우미에 모자이크|umie MOSAIC|umie MOSAIC|umieモザイク | 항구 쇼핑몰 | Harbour mall
 Z kb_z4 | 롯코산·아리마 | Mt. Rokko & Arima
 P kb_rokko night 34.7700 135.2400 2 night | 롯코산|六甲山|Mt. Rokko|六甲山 | 케이블카로 오르는 산 위 야경 전망 | Mountain night views reached by cable car
 P kb_arima nature 34.7968 135.2478 3 o=D | 아리마 온천|有马温泉|Arima Onsen|有馬温泉 | 붉은 금탕·맑은 은탕 온천 마을 | Hot-spring town of golden and silver waters
@@ -1239,6 +1385,7 @@ P br_station1 nature 11.9653 121.9265 1 | 스테이션 1 해변|一号站|Statio
 P br_willys palace 11.9681 121.9186 0.25 | 윌리스 록|威利岩|Willy's Rock|ウィリーズロック | 바다 위 성모상 바위 | Sea rock with a Virgin Mary statue
 P br_sunset night 11.9679 121.9200 1 | 화이트 비치 노을 세일링|白沙滩日落帆船|White Beach Sunset Sailing|サンセットセーリング | 파라우 배 노을 투어 | Sunset sail on a paraw
 P br_bulalo food 11.9611 121.9252 1 | 보라카이 망고 셰이크·해산물|长滩芒果冰沙|Boracay Mango Shakes & Seafood|ボラカイ・マンゴーシェイク | 해변 간식 | Beach snacks
+P br_massage fun 11.9679 121.9200 1 | 보라카이 비치 마사지|长滩按摩|Boracay Beach Massage|ボラカイ・ビーチマッサージ | 해변 마사지 | Beach massage
 Z br_z2 | 섬 북쪽·동쪽 | North & East
 P br_puka nature 11.9937 121.9183 2 o=D | 푸카 셸 비치|普卡贝壳海滩|Puka Shell Beach|プカシェルビーチ | 섬 북쪽 끝의 조용한 해변 | Quieter beach at the island's northern tip
 P br_bulabog fun 11.962 121.931 1.5 o=A | 불라복 비치|布拉博海滩|Bulabog Beach|ブラボッグビーチ | 섬 동쪽 카이트서핑 해변 | East-coast kitesurfing beach
@@ -1263,6 +1410,7 @@ P pt_naklua food 12.9734 100.9064 1 | 나끄루아 해산물 시장|那库亚海
 P pt_artinparadise fun 12.9483 100.8898 1 | 아트 인 파라다이스|天堂艺术馆|Art in Paradise Pattaya|アート・イン・パラダイス | 착시 3D 미술관 | 3D illusion art museum
 P pt_central shop 12.9347 100.8835 1.5 | 센트럴 파타야|中央芭提雅|Central Pattaya|セントラル・パタヤ | 해변 쇼핑몰 | Beachfront mall
 P pt_mimosa fun 12.8398 100.9124 1 | 미모사 파타야|米莫萨|Mimosa Pattaya|ミモザ・パタヤ | 유럽풍 테마 거리 | European-style theme village
+P pt_alcazar fun 12.9430 100.8890 1.5 | 알카자 쇼|蒂芬妮人妖秀|Alcazar Cabaret Show|アルカサールショー | 카바레 공연 | Cabaret show
 Z pt_z2 | 나끄루아 (북쪽) | Naklua (North)
 P pt_sanctuary palace 12.9726 100.889 1.5 am o=D | 진리의 성전|真理寺|Sanctuary of Truth|サンクチュアリー・オブ・トゥルース | 나무로만 지은 거대한 바닷가 성전 | Seaside temple-museum carved entirely of wood
 P pt_khaokheow fun 13.2135 101.0612 4 | 카오키여우 오픈 주|绿山动物园|Khao Kheow Open Zoo|カオキアオ動物園 | 넓은 개방형 동물원 | Large open zoo
@@ -1292,12 +1440,14 @@ P dl_banhtrang food 11.9415 108.4373 0.5 | 반짱느엉 (달랏 피자)|越式�
 P dl_domaine palace 11.9497 108.4301 1 | 도멘 드 마리 성당|玛丽修道院|Domaine de Marie Church|ドメーヌ・ド・マリー | 분홍 수도원 성당 | Pink convent church
 P dl_clay fun 11.8829 108.4112 1 | 진흙 터널 (뚜옌럼)|泥巴隧道|Clay Tunnel|クレイトンネル | 진흙 조각 공원 | Clay sculpture park
 P dl_avocado food 11.9435 108.4372 0.5 | 아보카도 아이스크림·두유|牛油果冰淇淋|Avocado Ice Cream & Soy Milk|アボカドアイス | 달랏 야시장 간식 | Night market treats
+P dl_xqmarket food 11.9402 108.4376 0.5 | 달랏 밤 꼬치·라우 (전골)|大叻火锅|Da Lat Hot Pot & Skewers|ダラット鍋 | 서늘한 밤 전골 | Hot pot on cool nights
 Z dl_z2 | 남쪽 (뚜옌럼 호수 쪽) | South (Tuyen Lam Lake)
 P dl_datanla nature 11.9014 108.4491 2 o=D | 다딴라 폭포|达坦拉瀑布|Datanla Waterfall|ダタンラの滝 | 알파인 코스터로 내려가는 시내 근처 폭포 | Waterfall near town reached by alpine coaster
 P dl_truclam palace 11.9277 108.4316 3 am o=D | 죽림선원·로빈힐 케이블카|竹林禅院·罗宾山缆车|Truc Lam Monastery & Robin Hill Cable Car|竹林禅院・ロビンヒル・ケーブルカー | 케이블카로 건너가는 호숫가 언덕의 선원 | Zen monastery on a lakeside hill reached by cable car
 P dl_tuyenlam nature 11.8936 108.4256 2 o=A | 뚜옌럼 호수|宣林湖|Tuyen Lam Lake|トゥエンラム湖 | 소나무 숲에 둘러싸인 남쪽 큰 호수 | Large pine-ringed lake south of town
 P dl_cable fun 11.9230 108.4434 1 | 달랏 케이블카|大叻缆车|Da Lat Cable Car|ダラット・ケーブルカー | 소나무숲 위 케이블카 | Cable car over pine forest
 P dl_elephantfalls nature 11.8235 108.3349 1.5 | 코끼리 폭포|大象瀑布|Elephant Falls|エレファント滝 | 바위 사이 큰 폭포 | Powerful waterfall among rocks
+P dl_linhphuoc palace 11.9440 108.4980 1 | 린프억 사원 (유리 조각 사원)|灵福寺|Linh Phuoc Pagoda|リンフック寺 | 깨진 그릇 모자이크 사원 | Pagoda of broken-pottery mosaics
 Z dl_z3 | 북쪽 (랑비앙) | North (Lang Biang)
 P dl_langbiang nature 12.027 108.4396 4 am o=D | 랑비앙 산|朗边山|Lang Biang Mountain|ランビアン山 | 해발 2,167m, 지프나 걸어서 오르는 산 | 2,167 m peak climbed on foot or by jeep
 P dl_valley nature 11.9782 108.4499 1 | 사랑의 계곡|爱情谷|Valley of Love|愛の谷 | 호수 공원 | Lakeside park
@@ -1320,6 +1470,7 @@ P ha_owakudani nature 35.2440 139.0196 1.5 am o=D | 오와쿠다니|大涌谷|Ow
 P ha_openair palace 35.2443 139.0521 2 | 하코네 조각의 숲 미술관|雕刻之森美术馆|Hakone Open-Air Museum|彫刻の森美術館 | 야외 조각 공원 | Outdoor sculpture park
 P ha_kuroegg food 35.2434 139.0194 0.5 | 오와쿠다니 검은 달걀|黑蛋|Owakudani Black Eggs|黒たまご | 유황 온천에 삶은 달걀 | Eggs boiled in sulphur springs
 P ha_pola palace 35.2567 139.0212 1.5 | 폴라 미술관|宝丽来美术馆|Pola Museum of Art|ポーラ美術館 | 숲속 인상파 미술관 | Impressionist museum in the woods
+P ha_gora nature 35.2486 139.0452 1 | 고라 공원|强罗公园|Gora Park|強羅公園 | 프랑스식 정원 | French-style garden
 Z ha_z3 | 아시노코·모토하코네 | Lake Ashi & Moto-Hakone
 P ha_cruise fun 35.2027 139.0264 1 o=D | 아시노코 해적선|芦之湖海盗船|Lake Ashi Pirate Ship|芦ノ湖海賊船 | 도겐다이~모토하코네 호수 유람선 | Lake Ashi cruise from Togendai to Moto-Hakone
 P ha_shrine palace 35.2058 139.0246 1 am o=D | 하코네 신사|箱根神社|Hakone Shrine|箱根神社 | 호수 위 붉은 평화의 도리이 | Lakeside shrine with the red Peace Torii
@@ -1342,6 +1493,7 @@ P nr_yoshikien nature 34.6851 135.8372 0.5 | 요시키엔|吉城园|Yoshikien Ga
 P nr_mochi food 34.6819 135.8289 0.25 | 나카타니도 떡 (빠른 떡치기)|中谷堂|Nakatanidou Mochi|中谷堂 | 빠른 떡치기로 유명한 쑥떡 | Famous for high-speed mochi pounding
 P nr_kofukuji_food food 34.6820 135.8084 0.5 | 나라 명물 먹거리|奈良名物|Nara Local Treats|奈良名物 | 감잎초밥·나라즈케 | Persimmon-leaf sushi and pickles
 P nr_deer food 34.6829 135.8546 0.25 | 사슴 센베이|鹿仙贝|Deer Crackers|鹿せんべい | 사슴 먹이 과자 | Crackers for the deer
+P nr_sarusawa nature 34.6814 135.8309 0.25 | 사루사와 연못|猿泽池|Sarusawa Pond|猿沢池 | 고후쿠지 탑 반영 | Pond reflecting the pagoda
 Z nr_z2 | 도다이지·가스가타이샤 | Todai-ji & Kasuga Taisha
 P nr_todaiji palace 34.6890 135.8398 1.5 am o=D | 도다이지|东大寺|Todai-ji Temple|東大寺 | 대불전의 큰 불상과 니가쓰도 | Great Buddha Hall and Nigatsu-do
 P nr_kasuga palace 34.6812 135.8484 1.25 am o=D | 가스가타이샤|春日大社|Kasuga Taisha Shrine|春日大社 | 등롱 길이 이어지는 숲속 신사 | Forest shrine lined with stone lanterns
@@ -1364,6 +1516,7 @@ P kz_omicho food 36.5714 136.6563 1 lunch o=M | 가나자와 오미초 시장|�
 P kz_omicho_food food 36.5719 136.6558 1 | 오미초 해산물 덮밥|近江町海鲜盖饭|Omicho Kaisendon|近江町海鮮丼 | 노도구로·게 덮밥 | Blackthroat and crab bowls
 P kz_museum2 palace 36.5577 136.6614 1 | 스즈키 다이세쓰관|铃木大拙馆|D.T. Suzuki Museum|鈴木大拙館 | 물거울 명상 건축 | Water-mirror architecture
 P kz_curry food 36.5616 136.6569 0.5 | 가나자와 카레|金泽咖喱|Kanazawa Curry|金沢カレー | 진한 소스 카레 | Thick-sauce curry
+P kz_station_gate palace 36.5778 136.6491 0.25 | 쓰즈미몬 (가나자와역)|鼓门|Tsuzumi Gate|鼓門 | 북 모양 나무 문 | Drum-shaped wooden gate
 Z kz_z2 | 겐로쿠엔·고린보 | Kenrokuen & Korinbo
 P kz_kenrokuen nature 36.5621 136.6627 1.5 am o=D | 겐로쿠엔|兼六园|Kenrokuen Garden|兼六園 | 일본 3대 정원, 고토지 석등과 겨울 유키즈리 | One of Japan's three great gardens, with snow-rope pines
 P kz_castle palace 36.5650 136.6597 1 am o=D | 가나자와성 공원|金泽城公园|Kanazawa Castle Park|金沢城公園 | 겐로쿠엔과 다리로 이어진 무료 성터 공원 | Free castle park linked to Kenrokuen by a bridge
@@ -1373,6 +1526,7 @@ P kz_myoryuji palace 36.5554 136.6490 1 | 묘류지 (닌자데라)|妙立寺|Myo
 P kz_nishi palace 36.5580 136.6460 0.5 | 니시 차야가이|西茶屋街|Nishi Chaya District|にし茶屋街 | 조용한 찻집 거리 | Quiet teahouse street
 P kz_oyama palace 36.5660 136.6530 0.5 | 오야마 신사|尾山神社|Oyama Shrine|尾山神社 | 스테인드글라스 신문 | Shrine gate with stained glass
 P kz_samurai palace 36.5641 136.6500 0.5 | 노무라 가문 무사 저택|野村家|Nomura Samurai House|武家屋敷跡野村家 | 정원 있는 무사 집 | Samurai house with garden
+P kz_ishikawa palace 36.5601 136.6611 0.75 | 이시카와 현립 미술관|石川县立美术馆|Ishikawa Prefectural Museum of Art|石川県立美術館 | 공예 미술관 | Craft art museum
 Z kz_z3 | 히가시차야 | Higashi Chaya
 P kz_higashichaya shop 36.5724 136.6667 1 o=A | 히가시차야가이|东茶屋街|Higashi Chaya District|ひがし茶屋街 | 1820년 생긴 찻집 거리, 금박 공예 가게 | Teahouse street from 1820 with gold-leaf craft shops
 P kz_kazue palace 36.5723 136.6636 0.5 | 가즈에마치 차야가이|主计町茶屋街|Kazuemachi Chaya District|主計町茶屋街 | 강변 찻집 거리 | Riverside teahouse lane
@@ -1392,10 +1546,12 @@ P km_basashi food 32.8013 130.7084 1 | 구마모토 바사시·라멘|熊本马�
 P km_hosokawa palace 32.8070 130.7020 0.5 | 구 호소카와 형부 저택|旧细川刑部邸|Former Hosokawa Gyobu Residence|旧細川刑部邸 | 무가 저택과 정원 | Samurai residence and garden
 P km_museum2 palace 32.8040 130.7040 1 | 구마모토 성 혼마루 고텐|本丸御殿|Kumamoto Castle Honmaru Goten|本丸御殿 | 복원 궁전 | Restored palace hall
 P km_kamitori shop 32.8045 130.7109 1 | 가미토리 상점가|上通商店街|Kamitori Arcade|上通 | 지붕 상점가 | Covered arcade
+P km_ikinari food 32.8034 130.7083 0.25 | 이키나리 당고|突然团子|Ikinari Dango|いきなり団子 | 고구마 찹쌀 간식 | Sweet potato rice cake
 Z km_z2 | 구마모토역·스이젠지 | Kumamoto Stn & Suizenji
 P km_station shop 32.7899 130.6888 1 eve o=A | 구마모토역|熊本站|Kumamoto Station|熊本駅 | 신칸센이 서는 역, 아뮤플라자 구마모토의 숲 정원 | Shinkansen station with the Amu Plaza atrium garden
 P km_suizenji nature 32.7905 130.7340 1 am o=D | 스이젠지 조주엔|水前寺成趣园|Suizenji Jojuen Garden|水前寺成趣園 | 아소 용천수 연못을 도는 호소카와 가문 정원 | Hosokawa-clan stroll garden around Aso spring-water ponds
 P km_amakusa nature 32.4585 130.1930 4 | 아마쿠사|天草|Amakusa Islands|天草 | 섬과 성당 · 돌고래 | Islands, churches and dolphins
+P km_ezuko nature 32.7676 130.7569 1 | 에즈코 공원|江津湖|Ezuko Lake Park|江津湖公園 | 맑은 호수 공원 | Clear lake park
 Z km_z3 | 아소·구로카와 (당일) | Aso & Kurokawa (day trips)
 P km_kusasenri nature 32.8840 131.0600 5 am | 아소 쿠사센리|阿苏草千里|Aso Kusasenri-ga-hama|阿蘇草千里ヶ浜 | 연못 둘과 말이 풀을 뜯는 아소 화구 초원 | Aso crater meadow with two ponds and grazing horses
 P km_kurokawa nature 33.0826 131.1420 5 | 구로카와 온천|黑川温泉|Kurokawa Onsen|黒川温泉 | 입탕 데가타로 노천탕 셋을 도는 산골 온천 마을 | Mountain onsen village with a three-bath pass
@@ -1416,6 +1572,7 @@ P yk_cosmo fun 35.4557 139.6355 1 | 요코하마 코스모월드|横滨宇宙世
 P yk_ramen fun 35.5098 139.6145 1.5 | 신요코하마 라멘 박물관|新横滨拉面博物馆|Shin-Yokohama Ramen Museum|新横浜ラーメン博物館 | 지역 라멘 맛보기 | Taste regional ramen
 P yk_landmark nature 35.4546 139.6315 1 | 랜드마크 타워 스카이가든|地标塔空中花园|Landmark Tower Sky Garden|スカイガーデン | 69층 전망대 | 69th-floor observatory
 P yk_kishamichi nature 35.4529 139.6347 0.5 | 기샤미치 산책로|汽车道|Kishamichi Promenade|汽車道 | 옛 철길 산책로 | Old railway promenade
+P yk_queens shop 35.4560 139.6320 1 | 퀸즈 스퀘어·마크이즈|皇后广场|Queen's Square & MARK IS|クイーンズスクエア | 미나토미라이 쇼핑 | Minato Mirai shopping
 Z yk_z2 | 야마시타·차이나타운 | Yamashita & Chinatown
 P yk_osanbashi night 35.4512 139.6476 0.75 eve o=A | 오산바시 국제여객터미널|大栈桥国际客船码头|Osanbashi Pier|大さん橋国際客船ターミナル | 24시간 무료 옥상에서 보는 항구 야경 | Free 24-hour rooftop deck with harbor views
 P yk_yamashita nature 35.4458 139.6503 1 o=A | 야마시타 공원|山下公园|Yamashita Park|山下公園 | 바다를 따라 걷는 1930년 개원 공원 | Seaside park opened in 1930
@@ -1425,6 +1582,7 @@ P yk_motomachi shop 35.4384 139.6457 1 | 모토마치 쇼핑 스트리트|元町
 P yk_harbor nature 35.4402 139.6547 0.5 | 항구가 보이는 언덕 공원|港见丘公园|Harbor View Park|港の見える丘公園 | 항구 전망 정원 | Garden overlooking the port
 P yk_marine palace 35.4467 139.6513 0.5 | 히카와마루|冰川丸|Hikawa Maru|氷川丸 | 옛 여객선 박물관 | Historic ocean liner
 P yk_gaikoku palace 35.4379 139.6509 0.75 | 야마테 서양관|山手西洋馆|Yamate Western Houses|山手西洋館 | 언덕 위 서양 주택 | Western houses on the bluff
+P yk_kanteibyo palace 35.4425 139.6452 0.25 | 관제묘|关帝庙|Kanteibyo Temple|関帝廟 | 차이나타운 사원 | Chinatown temple
 Z yk_z3 | 혼모쿠 | Honmoku
 P yk_sankeien nature 35.4174 139.6629 2 am o=D | 산케이엔|三溪园|Sankeien Garden|三溪園 | 옛 건축 17동을 옮겨 놓은 일본 정원 | Japanese garden with 17 relocated historic buildings
 P yk_hakkeijima fun 35.3365 139.6458 4 | 요코하마 핫케이지마 시파라다이스|八景岛海岛乐园|Hakkeijima Sea Paradise|八景島シーパラダイス | 섬 수족관 놀이공원 | Island aquarium and rides
@@ -1440,6 +1598,7 @@ P mk_17end nature 24.8440 125.1480 1 eve o=A | 시모지시마 17END|下地岛17
 P mk_tooriike nature 24.8125 125.1380 0.75 o=A | 도오리이케|通池|Tooriike Ponds|通り池 | 바다와 동굴로 이어진 두 연못, 현 천연기념물 | Twin ponds linked to the sea by caves, prefectural natural monument
 P mk_watsu nature 24.7400 125.2600 1 | 와이와이 해변 (사와다)|佐和田海滨|Sawada Beach|佐和田の浜 | 바위가 흩어진 얕은 바다 | Shallow sea dotted with rocks
 P mk_nakanoshima nature 24.7900 125.1700 1 | 나카노시마 해변 (시모지)|中之岛海滩|Nakanoshima Beach|中の島ビーチ | 스노클링 명소 | Snorkelling spot
+P mk_nagamahama nature 24.8100 125.1600 1 | 나가마하마 해변|长间滨|Nagamahama Beach|長間浜 | 한적한 노을 해변 | Quiet sunset beach
 Z mk_z2 | 남부·동부 | South & East
 P mk_maehama nature 24.7330 125.2620 1.5 o=A | 요나하 마에하마 비치|与那霸前滨海滩|Yonaha Maehama Beach|与那覇前浜ビーチ | 약 7km 이어지는 흰 모래 해변 | White sand beach stretching about 7 km
 P mk_kurima nature 24.7290 125.2520 0.75 o=A | 구리마 대교|来间大桥|Kurima Bridge|来間大橋 | 마에하마 남쪽에서 구리마섬으로 가는 1,690m 다리 | 1,690 m bridge to Kurima Island south of Maehama
@@ -1472,6 +1631,7 @@ P zj_tianzi nature 29.3950 110.4500 3 o=D | 장가계 천자산|天子山|Tianzi
 P zj_shili nature 29.3700 110.4930 1.5 o=D | 장가계 십리화랑|十里画廊|Ten-Mile Gallery|十里画廊 | 소형 관광열차로 보는 봉우리 협곡 | Canyon of rock pillars seen from a small sightseeing train
 P zj_baofeng nature 29.3258 110.5469 1 | 보봉호|宝峰湖|Baofeng Lake|宝峰湖 | 산속 호수 유람선 | Mountain lake boat ride
 P zj_avatar nature 29.3452 110.4372 1 | 아바타 할렐루야산 (건곤주)|乾坤柱|Avatar Hallelujah Mountain|乾坤柱 | 영화 배경 바위 기둥 | Rock pillar of film fame
+P zj_bailong fun 29.3519 110.4626 0.5 | 백룡 엘리베이터|百龙天梯|Bailong Elevator|百龍エレベーター | 절벽 유리 엘리베이터 | Glass cliff elevator
 Z zj_z3 | 장가계 대협곡 | Zhangjiajie Grand Canyon
 P zj_canyon nature 29.3990 110.6970 3 am o=D | 장가계 대협곡 유리다리|张家界大峡谷玻璃桥|Grand Canyon Glass Bridge|張家界大峡谷ガラス橋 | 협곡 위 약 300m 높이에 걸린 길이 430m 유리다리 | 430 m glass bridge about 300 m above the canyon floor
 
@@ -1489,6 +1649,8 @@ P sd_morning food 38.2586 140.8785 0.75 | 센다이 아침시장|仙台朝市|Se
 P sd_osaki palace 38.2696 140.8454 0.5 | 오사키 하치만궁|大崎八幡宫|Osaki Hachimangu|大崎八幡宮 | 국보 검은 옻칠 신사 | National-treasure lacquered shrine
 P sd_mediatheque palace 38.2655 140.8655 0.5 | 센다이 미디어테크|仙台媒体中心|Sendai Mediatheque|せんだいメディアテーク | 이토 도요 건축 | Toyo Ito's landmark building
 P sd_zundamochi food 38.2604 140.8824 0.5 | 즌다모치|毛豆麻糬|Zunda Mochi|ずんだ餅 | 풋콩 떡 | Edamame paste mochi
+P sd_jozenji_light night 38.2645 140.8650 1 | 센다이 빛의 페이전트 (12월)|仙台光之盛宴|Sendai Pageant of Starlight (Dec)|光のページェント | 12월 조명 축제 · 날짜 확인 | December illuminations; check dates
+P sd_aoba nature 38.2536 140.8581 0.5 | 아오바산 공원 (다테 마사무네 동상)|青叶山|Aobayama Park|青葉山公園 | 기마상 전망 | Equestrian statue lookout
 Z sd_z2 | 마쓰시마 | Matsushima
 P sd_zuiganji palace 38.3712 141.0597 1.25 am o=D | 마쓰시마 즈이간지|松岛瑞严寺|Zuiganji Temple|瑞巌寺 | 마사무네가 1609년 다시 지은 국보 선종 사찰 | National Treasure Zen temple rebuilt by Masamune in 1609
 P sd_godaido palace 38.3697 141.0629 0.5 o=D | 마쓰시마 고다이도|松岛五大堂|Matsushima Godaido|松島五大堂 | 다리로 건너는 작은 섬 위 불당, 1604년 | Small 1604 hall on an islet reached by bridges
@@ -1510,6 +1672,7 @@ P ml_fortsantiago palace 14.5953 120.9707 1.5 am o=D | 산티아고 요새|圣�
 P ml_sanagustin palace 14.5889 120.9751 1 am o=D | 산 아구스틴 성당|圣奥古斯丁教堂|San Agustin Church|サン・オーガスチン教会 | 유네스코 세계유산 필리핀 바로크 성당, 박물관이 붙어 있어요 | UNESCO-listed baroque church with a museum
 P ml_casa palace 14.5897 120.9751 0.75 | 카사 마닐라|马尼拉之家|Casa Manila|カーサ・マニラ | 스페인 시대 저택 박물관 | Spanish-colonial house museum
 P ml_jeepney fun 14.5900 120.9750 0.5 | 지프니·칼레사 투어|吉普尼|Jeepney & Kalesa Ride|ジープニー | 인트라무로스 마차 | Horse-cart ride in Intramuros
+P ml_manila_cathedral palace 14.5915 120.9736 0.5 | 마닐라 대성당|马尼拉大教堂|Manila Cathedral|マニラ大聖堂 | 인트라무로스 성당 | Intramuros cathedral
 Z ml_z2 | 에르미타·말라테 | Ermita & Malate
 P ml_rizal nature 14.5826 120.9787 1 am o=A | 리살 공원|黎刹公园|Rizal Park (Luneta)|リサール公園 | 리살 기념비와 순교지가 있는 국가 대표 공원 | National park with the Rizal Monument and martyrdom site
 P ml_baywalk night 14.5700 120.9810 1 eve o=A | 마닐라 베이 산책로|马尼拉湾海滨步道|Manila Bay Baywalk|マニラ湾ベイウォーク | 록사스 대로를 따라 마닐라만 노을을 보는 길 | Roxas Boulevard walk for Manila Bay sunsets
@@ -1526,6 +1689,7 @@ P ml_bgc shop 14.5509 121.0509 2 eve o=S | BGC 하이 스트리트|BGC高街|Bon
 P ml_greenbelt shop 14.5530 121.0214 1.5 | 그린벨트 몰|绿带购物中心|Greenbelt Mall|グリーンベルト | 공원 속 쇼핑몰 | Mall around a garden
 P ml_bgc_food food 14.5511 121.0501 1 | BGC 먹거리 (하이 스트리트)|BGC美食|BGC Dining|BGCグルメ | 신도시 식당가 | New-town dining
 P ml_tagaytay nature 14.0993 120.9392 6 | 타가이타이 (따알 화산 전망)|大雅台|Tagaytay (Taal Volcano View)|タガイタイ | 화산 호수 전망 마을 | Ridge town overlooking Taal Volcano
+P ml_poblacion night 14.5662 121.0314 1 | 포블라시온 (마카티 밤거리)|波布拉西翁|Poblacion, Makati|ポブラシオン | 바·식당 거리 | Bar and dining district
 
 C yufuin jp 33.2647 131.3564 0 80 | 유후인|由布院|Yufuin|由布院 | 긴린코와 유노츠보 거리, 유후다케가 보이는 온천 마을 | Hot-spring town with Lake Kinrin, Yunotsubo Street and Mt. Yufu views
 A FUK 33.5859 130.4507 130 | 후쿠오카공항|福冈机场|Fukuoka (FUK)|福岡空港
@@ -1543,6 +1707,7 @@ P yf_museum palace 33.2620 131.3640 0.5 | 유후인 스테인드글라스 미술
 P yf_onsen fun 33.2660 131.3580 1 | 유후인 당일 온천|汤布院温泉|Yufuin Day Onsen|湯布院日帰り温泉 | 노천탕 당일 입욕 | Day-use open-air baths
 P yf_kinrin_mist nature 33.2672 131.3678 0.5 | 유후인 마을 산책 (긴린코 아침 안개)|金鳞湖晨雾|Kinrinko Morning Mist|金鱗湖の朝霧 | 겨울 아침 물안개 | Winter morning mist
 P yf_toyo fun 33.2629 131.3553 1 | 유후인 소바·디저트 거리|汤布院荞麦面|Yufuin Soba & Desserts|湯布院そば | 소바·푸딩 | Soba and puddings
+P yf_snoopy shop 33.2671 131.3639 0.5 | 유후인 캐릭터 숍 거리|汤布院角色商店|Yufuin Character Shops|湯布院キャラクターショップ | 캐릭터 잡화 | Character goods
 Z yf_z2 | 유후다케 | Mt. Yufu
 P yf_yufudake nature 33.2825 131.3890 5 am o=A | 유후다케|由布岳|Mt. Yufu|由布岳 | 해발 1,583m, 유후인 어디서나 보이는 산 | 1,583m mountain visible from all over Yufuin
 
@@ -1557,6 +1722,7 @@ P sm_chaweng nature 9.5300 100.0610 1 | 차웽 비치|查汶海滩|Chaweng Beach
 P sm_central shop 9.5302 100.0608 1 | 센트럴 사무이|中央购物中心|Central Samui|セントラル・サムイ | 차웽 쇼핑몰 | Chaweng shopping mall
 P sm_wat_plai palace 9.5711 100.0670 0.5 | 왓 플라이 램|普莱兰寺|Wat Plai Laem|ワット・プライレーム | 호수 위 18팔 관음상 | 18-armed Guanyin on a lake
 P sm_bophut night 9.5646 100.0213 1 | 보풋 해변 식당가|波普海滩|Bophut Beach Dining|ボプット | 해변 저녁 식당 | Beachfront dinners
+P sm_chaweng_night night 9.5275 100.0593 1 | 차웽 밤거리|查汶夜生活|Chaweng Nightlife|チャウエン・ナイトライフ | 바·쇼 거리 | Bars and shows
 Z sm_z2 | 남동쪽·섬 안 | South and interior
 P sm_hintahinyai nature 9.4577 100.0467 0.75 o=A | 힌타 힌야이|公公婆婆石|Hin Ta Hin Yai|ヒンタ・ヒンヤイ | 라마이 남쪽 바닷가의 두 바위 | Two rock formations on the coast south of Lamai
 P sm_khunaram palace 9.4630 100.0020 0.75 o=D | 왓 쿠나람|昆拿兰寺|Wat Khunaram|ワット・クナーラーム | 미라 승려를 모신 절 | Temple that houses a mummified monk
@@ -1586,6 +1752,8 @@ P bj_lama palace 39.9456 116.4110 1 | 옹화궁|雍和宫|Lama Temple|雍和宮 
 P bj_798 shop 39.9840 116.4950 1.5 | 798 예술구|798艺术区|798 Art District|798芸術区 | 공장 개조 갤러리 지구 | Factory-turned gallery district
 P bj_beihai nature 39.9264 116.3825 1.5 | 북해 공원|北海公园|Beihai Park|北海公園 | 흰 탑 호수 공원 | Lake park with White Dagoba
 P bj_jianbing food 39.9300 116.4000 0.5 | 젠빙·자장면 (베이징 명물)|煎饼炸酱面|Jianbing & Zhajiangmian|煎餅・炸醤麺 | 베이징 길거리 음식 | Beijing street food
+P bj_qianmen shop 39.8937 116.3919 1 | 첸먼 거리|前门大街|Qianmen Street|前門大街 | 옛 상점가 | Old shopping street
+P bj_houhai night 39.9410 116.3870 1 | 허우하이 호숫가 바|后海|Houhai Lake Bars|后海 | 호수 밤 산책 | Lakeside night walk
 Z bj_z2 | 남쪽 | South
 P bj_tiantan palace 39.8822 116.4066 2 am o=D | 천단공원|天坛公园|Temple of Heaven|天壇公園 | 기년전과 원구단이 있는 제단 공원 | Altar park with the Hall of Prayer for Good Harvests
 Z bj_z3 | 서북쪽 | Northwest
@@ -1607,6 +1775,7 @@ P sa_market food 22.3360 103.8410 1 | 사파 시장|沙坝市场|Sa Pa Market|�
 P sa_lake nature 22.3350 103.8430 0.5 | 사파 호수|沙坝湖|Sa Pa Lake|サパ湖 | 시내 호수 산책 | Town lake walk
 P sa_bbq food 22.3370 103.8420 0.75 | 사파 꼬치구이 거리|沙坝烧烤|Sa Pa Grilled Skewers|サパの串焼き | 저녁 숯불 꼬치 | Evening charcoal skewers
 P sa_thangco food 22.3334 103.8427 0.5 | 탕꼬 (말고기 전골)|马肉锅|Thang Co Hot Pot|タンコー鍋 | 소수민족 전골 | Ethnic hot pot
+P sa_sunplaza shop 22.3346 103.8405 1 | 선플라자 사파|太阳广场|Sun Plaza Sa Pa|サンプラザ・サパ | 역 겸 쇼핑센터 | Station and shopping centre
 Z sa_z2 | 판시판·깟깟 | Fansipan & Cat Cat
 P sa_fansipan nature 22.3220 103.8220 5 am o=D | 판시판|番西邦峰|Fansipan|ファンシーパン | 케이블카로 오르는 높이 3,143m 봉우리 | 3,143 m summit reached by cable car
 P sa_catcat nature 22.3290 103.8325 2.5 am o=D | 깟깟 마을|猫猫村|Cat Cat Village|カットカット村 | 시내에서 가까운 흐몽족 마을과 폭포 | Hmong village and waterfall close to town
@@ -1633,6 +1802,7 @@ P tky_festival palace 36.1484 137.2601 0.75 | 다카야마 마쓰리 야타이 �
 P tky_sake shop 36.1415 137.2599 0.5 | 산마치 사케 양조장|三町酒藏|Sanmachi Sake Breweries|酒蔵 | 사케 시음 양조장 | Sake tasting breweries
 P tky_kusakabe palace 36.1462 137.2583 0.5 | 구사카베 민예관|日下部民艺馆|Kusakabe Folk Museum|日下部民藝館 | 상인 저택 | Merchant house museum
 P tky_mitarashi food 36.1415 137.2596 0.25 | 미타라시 당고|酱油团子|Mitarashi Dango|みだらし団子 | 간장 경단 | Soy-glazed rice dumplings
+P tky_yatai palace 36.1460 137.2610 0.5 | 사쿠라야마 하치만구|樱山八幡宫|Sakurayama Hachimangu|桜山八幡宮 | 가을 축제 신사 | Autumn festival shrine
 Z tky_z2 | 다카야마 서쪽 | West Takayama
 P tky_hidanosato palace 36.1328 137.2352 2 o=D | 히다 민속촌|飞驒民俗村|Hida Folk Village|飛騨の里 | 옛 민가를 옮겨 모은 야외 박물관 | Open-air museum of old farmhouses
 Z tky_z3 | 시라카와고 | Shirakawa-go
@@ -1663,6 +1833,7 @@ P mz_sunmesse fun 31.6720 131.4630 1.5 o=D x=3 | 산멧세 니치난|日南太�
 P mz_udo palace 31.6504 131.4665 1.25 o=D | 우도 신궁|鹈户神宫|Udo Jingu|鵜戸神宮 | 바닷가 동굴 안에 본전이 있는 신궁 | Shrine whose main hall sits in a seaside cave
 P mz_obi palace 31.6290 131.3510 2.5 o=D | 오비 성하마을|饫肥城下町|Obi Castle Town|飫肥城下町 | 이토 가문 성 아랫마을의 옛 거리 | Old streets of the Ito clan castle town
 P mz_kushima nature 31.3670 131.3418 3 | 도이 곶 야생마|都井岬|Cape Toi Wild Horses|都井岬 | 야생 말 곶 | Cape with wild horses
+P mz_obi_food food 31.5900 131.3500 0.5 | 오비 덴 (어묵) 먹기 걷기|饫肥天|Obi-ten Fish Cakes|おび天 | 성하마을 어묵 | Fish cakes in the castle town
 Z mz_z4 | 다카치호 | Takachiho
 P mz_takachiho nature 32.7022 131.3010 2 am o=D | 다카치호 협곡|高千穗峡|Takachiho Gorge|高千穂峡 | 주상절리 절벽과 마나이 폭포 | Columnar basalt cliffs and Manai Falls
 P mz_takachiho_boat fun 32.7018 131.3009 1 | 다카치호 협곡 보트|高千穗峡游船|Takachiho Gorge Boat|高千穂峡ボート | 폭포 아래 보트 · 예약 | Rowboat under the falls; booking
