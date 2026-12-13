@@ -417,7 +417,7 @@ NEW = [
     ('ph_guryongpo', 'palace', 'pohang', 0, {}, '포항시 남구 구룡포읍 호미로 277',
      ['구룡포 일본인 가옥거리', '일본식 목조 가옥 47채 거리'], ['九龙浦日本人住宅街', '保留日式木屋的街道'], ['Guryongpo Japanese House Street', 'Street of old Japanese wooden houses'], ['九龍浦日本人家屋通り', '日本式木造家屋が残る通り']),
     ('ph_jukdo', 'food', 'pohang', 0, {}, '포항시 북구 죽도시장13길 13',
-     ['죽도시장', '동해안 최대 규모 전통시장'], ['竹岛市场', '东海岸最大的传统市场'], ['Jukdo Market', 'Largest traditional market on the east coast'], ['竹島市場', '東海岸最大級の伝統市場']),
+     ['죽도시장', '동해안 최대 규모 전통시장'], ['竹岛市场', '东海岸最大的传统市场'], ['Jukdo Market', 'Largest traditional market on the east coast'], ['チュクト市場', '東海岸最大級の伝統市場']),
     ('ph_igari', 'nature', 'pohang', 0, {}, '포항시 북구 청하면 이가리',
      ['이가리 닻 전망대', '닻 모양 해안 전망대'], ['二佳里锚形展望台', '锚形海边观景台'], ['Igari Anchor Observatory', 'Anchor-shaped seaside observatory'], ['イガリ錨展望台', '錨の形の海辺の展望台']),
     ('ph_canal', 'fun', 'pohang', 0, {}, '포항시 남구 희망대로 1040 (포항운하관)',

@@ -206,7 +206,7 @@ PLACES = {
    lat=36.0560, lng=129.3790, o=[0, 24], cost=0, closed=[], best="eve", meal=None, h=1, cat="nature", st="포항시 북구 두호동"),
  "ph_guryongpo": dict(ko=("구룡포 일본인 가옥거리", "일본식 목조 가옥 47채 거리"), en=("Guryongpo Japanese House Street", "Street of old Japanese wooden houses"), zh=("九龙浦日本人住宅街", "保留日式木屋的街道"), ja=("九龍浦日本人家屋通り", "日本式木造家屋が残る通り"),
    lat=35.9886, lng=129.5580, o=[0, 24], cost=0, closed=[], best="day", meal=None, h=1, cat="palace", st="포항시 남구 구룡포읍 호미로 277"),
- "ph_jukdo": dict(ko=("죽도시장", "동해안 최대 규모 전통시장"), en=("Jukdo Market", "Largest traditional market on the east coast"), zh=("竹岛市场", "东海岸最大的传统市场"), ja=("竹島市場", "東海岸最大級の伝統市場"),
+ "ph_jukdo": dict(ko=("죽도시장", "동해안 최대 규모 전통시장"), en=("Jukdo Market", "Largest traditional market on the east coast"), zh=("竹岛市场", "东海岸最大的传统市场"), ja=("チュクト市場", "東海岸最大級の伝統市場"),
    lat=36.0352, lng=129.3670, o=[8, 22], cost=0, closed=[], best="am", meal="any", h=1.5, cat="food", st="포항시 북구 죽도시장13길 13"),
  "ph_igari": dict(ko=("이가리 닻 전망대", "닻 모양 해안 전망대"), en=("Igari Anchor Observatory", "Anchor-shaped seaside observatory"), zh=("二佳里锚形展望台", "锚形海边观景台"), ja=("イガリ錨展望台", "錨の形の海辺の展望台"),
    lat=36.1960, lng=129.3870, o=[9, 18], cost=0, closed=[], best="day", meal=None, h=0.5, cat="nature", st="포항시 북구 청하면 이가리"),

@@ -169,7 +169,7 @@ yangyang_naksansa palace yangyang 38.1245 128.6291 1.5 am | 낙산사|洛山寺|
 yangyang_naksanbeach nature yangyang 38.1156 128.6360 1 day | 낙산해수욕장|洛山海水浴场|Naksan Beach|洛山海水浴場 | 넓은 모래 해변 | Wide sandy beach | 양양군 강현면 주청리
 yangyang_hajodae nature yangyang 38.0231 128.7252 0.75 day | 하조대|河赵台|Hajodae|河趙台 | 바다 위 바위 절벽과 정자 | Rocky sea cliff with a pavilion | 양양군 현북면 하광정리
 yangyang_surfy fun yangyang 38.0300 128.7140 2 day | 서피비치|冲浪海滩|Surfyy Beach|サーフィービーチ | 서핑 강습과 해변 바 | Surf lessons and beach bars | 양양군 현북면 하광정리
-yangyang_jukdo nature yangyang 37.9756 128.7596 1 day | 죽도해변|竹岛海边|Jukdo Beach|竹島海辺 | 서핑 해변 · 죽도정 | Surf beach with Jukdo pavilion | 양양군 현남면 시변리
+yangyang_jukdo nature yangyang 37.9756 128.7596 1 day | 죽도해변|竹岛海边|Jukdo Beach|チュクト海辺 | 서핑 해변 · 죽도정 | Surf beach with Jukdo pavilion | 양양군 현남면 시변리
 yangyang_hyuhyuam palace yangyang 37.9629 128.7653 0.75 am | 휴휴암|休休庵|Hyuhyuam Hermitage|休休庵 | 바닷가 바위 위 작은 절 | Small temple on seaside rocks | 양양군 현남면 광진리
 yangyang_market food yangyang 38.0750 128.6190 1 am | 양양전통시장|襄阳传统市场|Yangyang Market|襄陽伝統市場 | 5일장(끝자리 4·9일) | Five-day market (dates ending 4 and 9) | 양양군 양양읍 남문리
 yangyang_naksanport food yangyang 38.1230 128.6330 1 lunch | 낙산항|洛山港|Naksan Port|洛山港 | 회·해산물 항구 | Port for raw fish and seafood | 양양군 강현면 전진리
@@ -203,7 +203,7 @@ taean_sinjin food taean 36.6770 126.1320 1 lunch | 신진도항|新津岛港|Sin
 boryeong_daecheon nature boryeong 36.3113 126.5127 1.5 eve | 대천해수욕장|大川海水浴场|Daecheon Beach|大川海水浴場 | 머드축제의 넓은 해변 | Wide beach of the Mud Festival | 보령시 신흑동
 boryeong_skybike fun boryeong 36.3060 126.5150 1 day | 대천 스카이바이크|大川空中自行车|Daecheon Sky Bike|大川スカイバイク | 해변 위 레일바이크 | Rail bikes above the beach | 보령시 신흑동
 boryeong_muchangpo nature boryeong 36.2448 126.5361 1 day | 무창포해수욕장|务昌浦海水浴场|Muchangpo Beach|務昌浦海水浴場 | 바닷길이 열리는 해변 | Beach where a sea path appears at low tide | 보령시 웅천읍 열린바다1길
-boryeong_sanghwawon nature boryeong 36.2650 126.5280 1.5 day | 죽도 상화원|竹岛尚和园|Sanghwawon Garden, Jukdo|竹島尚和園 | 섬 전체 회랑 정원 · 주말 개방 | Island garden with a covered walkway, open weekends | 보령시 남포면 남포방조제로 408-52
+boryeong_sanghwawon nature boryeong 36.2650 126.5280 1.5 day | 죽도 상화원|竹岛尚和园|Sanghwawon Garden, Jukdo|チュクト尚和園 | 섬 전체 회랑 정원 · 주말 개방 | Island garden with a covered walkway, open weekends | 보령시 남포면 남포방조제로 408-52
 boryeong_seongjusa palace boryeong 36.3540 126.6550 0.75 day | 성주사지|圣住寺址|Seongjusa Temple Site|聖住寺址 | 신라 큰 절터와 석탑 | Silla temple ruins with stone pagodas | 보령시 성주면 성주리
 boryeong_coal palace boryeong 36.3261 126.6527 1 day | 보령석탄박물관|保宁煤炭博物馆|Boryeong Coal Museum|保寧石炭博物館 | 옛 탄광 이야기 박물관 | Museum of the old coal mines | 보령시 성주면 성주리
 boryeong_port food boryeong 36.3290 126.5080 1 lunch | 대천항 수산시장|大川港水产市场|Daecheon Port Fish Market|大川港水産市場 | 회·조개구이 수산시장 | Fish market for raw fish and grilled shellfish | 보령시 신흑동
