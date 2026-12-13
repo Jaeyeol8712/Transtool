@@ -22,8 +22,9 @@ COUNTRIES = {  # cc: [ko, zh, en, ja]
     "sg": ["싱가포르", "新加坡", "Singapore", "シンガポール"], "my": ["말레이시아", "马来西亚", "Malaysia", "マレーシア"],
     "id": ["인도네시아", "印度尼西亚", "Indonesia", "インドネシア"],
     "gu": ["괌", "关岛", "Guam", "グアム"], "mp": ["사이판", "塞班", "Saipan", "サイパン"],
+    "kh": ["캄보디아", "柬埔寨", "Cambodia", "カンボジア"], "la": ["라오스", "老挝", "Laos", "ラオス"],
 }
-COUNTRY_ORDER = ["jp", "tw", "hk", "mo", "cn", "vn", "th", "ph", "sg", "my", "id", "gu", "mp"]
+COUNTRY_ORDER = ["jp", "tw", "hk", "mo", "cn", "vn", "th", "kh", "la", "ph", "sg", "my", "id", "gu", "mp"]
 
 DATA = r"""
 C tokyo jp 35.6812 139.7671 1 150 | 도쿄|东京|Tokyo|東京 | 옛 절과 쇼핑 거리, 도쿄만 야경 | Old temples, shopping streets and bay views
@@ -2060,4 +2061,187 @@ P hz_hubin shop 30.2600 120.1660 1 | 후빈 보행가|湖滨步行街|Hubin Pede
 P hz_xixi nature 30.2673 120.0633 2 | 시시 습지|西溪湿地|Xixi Wetland|西渓湿地 | 습지 배 유람 | Wetland boat ride
 P hz_wuzhen palace 30.7408 120.4937 6 | 우전 수향|乌镇|Wuzhen Water Town|烏鎮 | 운하 마을 · 당일 | Canal town day trip
 P hz_songcheng fun 30.1750 120.1000 3 | 송성 천고정 쇼|宋城千古情|Songcheng Show|宋城千古情 | 송나라 테마파크 공연 | Song dynasty theme park show
+C siemreap kh 13.3633 103.8564 0 350 | 씨엠립|暹粒|Siem Reap|シェムリアップ | 앙코르와트 유적과 펍 스트리트 | Angkor temples and Pub Street
+A SAI 13.3700 104.2200 50 | 씨엠립 앙코르 국제공항|暹粒吴哥国际机场|Siem Reap-Angkor Intl (SAI)|シェムリアップ・アンコール国際空港
+S sr_stay_pub 13.3540 103.8550 | 펍 스트리트 주변|酒吧街周边|Around Pub Street|パブストリート周辺 | 식당·야시장 권역 | Dining and night market area
+S sr_stay_river 13.3600 103.8600 | 씨엠립강 주변|暹粒河周边|Siem Reap Riverside|シェムリアップ川沿い | 조용한 강변 숙소 | Quieter riverside stays
+Z sr_z1 | 앙코르 유적 | Angkor temples
+P sr_angkorwat palace 13.4125 103.8666 3 am | 앙코르와트|吴哥窟|Angkor Wat|アンコール・ワット | 일출 명소 사원 · 유적 패스 필요 | Sunrise temple; Angkor pass required
+P sr_bayon palace 13.4413 103.8603 1.5 | 바욘 사원 (앙코르톰)|巴戎寺|Bayon Temple|バイヨン寺院 | 웃는 얼굴 석탑 | Towers of smiling faces
+P sr_taprohm palace 13.4349 103.8896 1.5 | 따프롬|塔布茏寺|Ta Prohm|タ・プローム | 나무뿌리가 감싼 사원 | Temple wrapped in tree roots
+P sr_banteay palace 13.5992 103.9630 1.5 | 반테이 스레이|女王宫|Banteay Srei|バンテアイ・スレイ | 붉은 사암 조각 사원 | Pink sandstone carvings
+P sr_phnombakheng nature 13.4240 103.8560 1 eve | 프놈바켕 일몰|巴肯山|Phnom Bakheng Sunset|プノン・バケン | 언덕 위 일몰 사원 | Hilltop sunset temple
+P sr_terrace palace 13.4458 103.8589 0.5 | 코끼리 테라스|斗象台|Terrace of the Elephants|象のテラス | 코끼리 부조 테라스 | Elephant-carved terrace
+P sr_preahkhan palace 13.4619 103.8716 1 | 쁘레아칸|圣剑寺|Preah Khan|プリア・カン | 긴 회랑 사원 | Temple of long corridors
+P sr_beng palace 13.4759 104.2292 3 | 벵밀리아|崩密列|Beng Mealea|ベン・メリア | 정글 속 무너진 사원 | Collapsed jungle temple
+Z sr_z2 | 씨엠립 시내 | Siem Reap town
+P sr_pubstreet night 13.3544 103.8548 1.5 | 펍 스트리트|酒吧街|Pub Street|パブストリート | 밤 식당·바 거리 | Night dining and bar street
+P sr_nightmarket shop 13.3561 103.8520 1 | 앙코르 나이트 마켓|吴哥夜市|Angkor Night Market|アンコール・ナイトマーケット | 기념품 야시장 | Souvenir night market
+P sr_oldmarket food 13.3538 103.8552 1 | 올드 마켓 (프사 짜)|老市场|Old Market (Psar Chas)|オールドマーケット | 현지 시장·먹거리 | Local market and food
+P sr_amok food 13.3540 103.8550 0.75 | 아목·록락 (캄보디아 요리)|阿莫克鱼|Fish Amok & Lok Lak|アモック | 코코넛 생선찜 | Coconut fish curry
+P sr_phare fun 13.3539 103.8390 1.5 | 파레 서커스|法雷马戏团|Phare Circus|ファー・サーカス | 캄보디아 서커스 공연 | Cambodian circus show
+P sr_museum palace 13.3664 103.8595 1.5 | 앙코르 국립박물관|吴哥国家博物馆|Angkor National Museum|アンコール国立博物館 | 유적 이해 박물관 | Museum explaining the temples
+P sr_artisans shop 13.3526 103.8518 0.75 | 아티장 앙코르|吴哥工匠|Artisans Angkor|アーティザン・アンコール | 공예 공방 | Craft workshops
+Z sr_z3 | 톤레삽·근교 | Tonle Sap & beyond
+P sr_kampong nature 13.2300 103.9700 3 | 깜퐁플럭 수상마을|空邦普鲁水上村|Kampong Phluk Floating Village|コンポンプルック | 수상 가옥 보트 투어 | Stilt village boat tour
+P sr_chongkneas nature 13.2500 103.8250 2.5 | 똔레삽 호수 (총크니어스)|洞里萨湖|Tonle Sap Lake|トンレサップ湖 | 동남아 최대 호수 | Southeast Asia's largest lake
+P sr_kulen nature 13.6203 104.1166 6 | 프놈 꿀렌 폭포|荔枝山|Phnom Kulen|プノン・クーレン | 성스러운 산 폭포 | Sacred mountain waterfall
+C luangprabang la 19.8856 102.1347 0 330 | 루앙프라방|琅勃拉邦|Luang Prabang|ルアンパバーン | 탁발 행렬과 꽝시 폭포의 옛 왕도 | Old royal town of alms and waterfalls
+A LPQ 19.8973 102.1610 15 | 루앙프라방 공항|琅勃拉邦机场|Luang Prabang Airport (LPQ)|ルアンパバーン空港
+S lp_stay_peninsula 19.8900 102.1370 | 구시가지 반도|老城半岛|Old town peninsula|旧市街 | 사원·야시장 걷는 권역 | Walk to temples and night market
+S lp_stay_namkhan 19.8840 102.1430 | 남칸 강변|南康河边|Nam Khan riverside|ナムカーン川沿い | 조용한 강변 숙소 | Quiet riverside stays
+Z lp_z1 | 구시가지 | Old town
+P lp_alms palace 19.8890 102.1360 0.5 am | 새벽 탁발 행렬|布施|Morning Alms Giving|托鉢 | 새벽 승려 행렬 · 조용히 관람 | Dawn monk procession; watch quietly
+P lp_xiengthong palace 19.8975 102.1432 0.75 | 왓 시엥통|香通寺|Wat Xieng Thong|ワット・シェントーン | 대표 왕실 사원 | Signature royal temple
+P lp_phousi nature 19.8880 102.1360 1 eve | 푸시산 일몰|浦西山|Mount Phousi Sunset|プーシーの丘 | 시내 언덕 일몰 | Hilltop sunset
+P lp_nightmarket shop 19.8910 102.1345 1 | 루앙프라방 야시장|琅勃拉邦夜市|Luang Prabang Night Market|ナイトマーケット | 수공예 야시장 | Handicraft night market
+P lp_royal palace 19.8923 102.1356 1 | 왕궁 박물관|皇宫博物馆|Royal Palace Museum|王宮博物館 | 옛 왕궁 | Former royal palace
+P lp_morning food 19.8904 102.1340 0.75 | 아침 시장|早市|Morning Market|朝市 | 현지 식재료 시장 | Local produce market
+P lp_khaosoi food 19.8890 102.1360 0.5 | 라오 국수·카오소이|老挝米粉|Lao Noodles (Khao Piak & Khao Soi)|ラオスの麺 | 라오스식 국수 | Lao noodle soups
+P lp_bamboo nature 19.8930 102.1420 0.25 | 남칸 대나무 다리|竹桥|Nam Khan Bamboo Bridge|竹の橋 | 건기 한정 다리 | Dry-season bamboo bridge
+P lp_visoun palace 19.8870 102.1383 0.5 | 왓 위쑨|维苏那拉特寺|Wat Visoun|ワット・ビスン | 수박탑 사원 | Watermelon stupa temple
+P lp_utopia food 19.8850 102.1410 1 | 강변 카페 거리|湄公河边咖啡|Riverside Cafés|川沿いカフェ | 메콩강 카페 | Mekong-side cafés
+Z lp_z2 | 근교 | Around town
+P lp_kuangsi nature 19.7499 101.9922 3 | 꽝시 폭포|光西瀑布|Kuang Si Falls|クアンシーの滝 | 에메랄드 계단 폭포 | Turquoise tiered falls
+P lp_pakou palace 20.0491 102.2110 3 | 빡우 동굴|帕乌洞|Pak Ou Caves|パークウー洞窟 | 불상 동굴 · 보트 | Buddha caves by boat
+P lp_cruise fun 19.8930 102.1360 1.5 eve | 메콩강 선셋 크루즈|湄公河日落游船|Mekong Sunset Cruise|メコン川サンセットクルーズ | 노을 배 유람 | Sunset boat trip
+P lp_tadsae nature 19.8442 102.2192 2 | 탓새 폭포|塔赛瀑布|Tad Sae Waterfall|タートセー滝 | 우기 계단 폭포 | Rainy-season tiered falls
+P lp_bearpark nature 19.7510 101.9957 0.5 | 곰 구조센터 (꽝시)|熊救助中心|Bear Rescue Centre|クマ保護センター | 폭포 입구 곰 보호 | Bear sanctuary at the falls
+C chiangrai th 19.9071 99.8325 0 340 | 치앙라이|清莱|Chiang Rai|チェンライ | 백색 사원과 골든 트라이앵글 | White Temple and the Golden Triangle
+A CEI 19.9523 99.8829 20 | 치앙라이 공항|清莱机场|Chiang Rai Airport (CEI)|チェンライ空港
+A CNX 18.7669 98.9626 180 | 치앙마이 공항|清迈机场|Chiang Mai Airport (CNX)|チェンマイ空港
+S cr_stay_clock 19.9080 99.8320 | 시계탑·야시장 주변|钟塔夜市周边|Clock Tower & Night Bazaar|時計塔周辺 | 시내 중심 | Town centre
+S cr_stay_river 19.9200 99.8400 | 꼭강 강변|湄高河边|Kok River|コック川沿い | 리조트 권역 | Riverside resorts
+Z cr_z1 | 시내 | Town
+P cr_clocktower night 19.9072 99.8310 0.5 | 치앙라이 시계탑 조명 쇼|清莱钟楼|Chiang Rai Clock Tower|時計塔 | 저녁 조명 쇼 | Evening light show
+P cr_nightbazaar food 19.9047 99.8345 1.5 | 치앙라이 나이트 바자|清莱夜市|Chiang Rai Night Bazaar|ナイトバザール | 쑤끼 노점·공연 | Hot pot stalls and shows
+P cr_saturday night 19.9050 99.8290 1 | 토요 워킹 스트리트|周六步行街|Saturday Walking Street|土曜ウォーキングストリート | 토요일 밤 시장 | Saturday night market
+P cr_khaosoi food 19.9083 99.8266 0.5 | 카오소이 (치앙라이)|清莱咖喱面|Khao Soi|カオソーイ | 북부 카레 국수 | Northern curry noodles
+P cr_phrakaew palace 19.9117 99.8271 0.5 | 왓 프라깨우 (치앙라이)|玉佛寺|Wat Phra Kaew Chiang Rai|ワット・プラケオ | 에메랄드 불상 첫 발견지 | Where the Emerald Buddha was found
+P cr_ban_dam palace 19.9912 99.8611 1.5 | 반담 박물관 (블랙하우스)|黑屋博物馆|Baan Dam Museum (Black House)|バーンダム | 검은 목조 예술 공간 | Dark wooden art houses
+Z cr_z2 | 사원 | Temples
+P cr_white palace 19.8239 99.7629 1.5 | 왓 롱쿤 (백색 사원)|白庙|Wat Rong Khun (White Temple)|白い寺院 | 하얀 예술 사원 | All-white art temple
+P cr_blue palace 19.9234 99.8418 0.75 | 왓 롱수아텐 (블루 사원)|蓝庙|Wat Rong Suea Ten (Blue Temple)|青い寺院 | 파란 사원 | Vivid blue temple
+P cr_bigbuddha palace 19.9488 99.8063 0.75 | 왓 후아이쁠라강|大白佛|Wat Huay Pla Kang|ワット・フアイプラカン | 거대 백색 관음상 | Giant white Guanyin
+Z cr_z3 | 골든 트라이앵글·북부 | Golden Triangle & north
+P cr_golden nature 20.3536 100.0813 2 | 골든 트라이앵글|金三角|Golden Triangle|ゴールデン・トライアングル | 세 나라 국경 강 | Three-country river border
+P cr_opium palace 20.3629 100.0730 1.5 | 아편의 집 박물관|鸦片之厅|Hall of Opium|オピウム博物館 | 아편 역사 박물관 | Opium history museum
+P cr_doitung nature 20.3290 99.8150 3 | 도이뚱 왕실 정원|皇太后花园|Doi Tung Royal Villa & Garden|ドイトゥン | 산 위 왕실 정원 | Royal mountain garden
+P cr_singha nature 19.8602 99.7314 2 | 싱하 파크|胜狮公园|Singha Park|シンハーパーク | 차밭·호수 공원 | Tea fields and lake park
+P cr_choui nature 20.2002 99.8185 3 | 추이퐁 차밭|翠峰茶园|Choui Fong Tea Plantation|チュイフォン茶園 | 계단식 차밭 카페 | Terraced tea and café
+P cr_maesai shop 20.4300 99.8800 2 | 매사이 국경 시장|美塞边境市场|Mae Sai Border Market|メーサイ国境市場 | 미얀마 국경 시장 | Myanmar border market
+C quynhon vn 13.7765 109.2237 0 330 | 꾸이년|归仁|Quy Nhon|クイニョン | 조용한 해변과 참파 탑 | Quiet beaches and Cham towers
+A UIH 13.9550 109.0420 40 | 푸깟 공항|富吉机场|Phu Cat Airport (UIH)|フーカット空港
+S qn_stay_beach 13.7700 109.2300 | 꾸이년 해변 시내|归仁海滩|Quy Nhon city beach|クイニョン・ビーチ | 해변 산책로 권역 | Beachfront promenade
+S qn_stay_ghenh 13.7400 109.2200 | 남쪽 해안 리조트|南部海岸|South coast resorts|南海岸リゾート | 리조트 권역 | Resort area
+Z qn_z1 | 시내·해변 | City & beach
+P qn_beach nature 13.7587 109.2208 1 | 꾸이년 해변|归仁海滩|Quy Nhon Beach|クイニョン・ビーチ | 시내 긴 해변 | Long city beach
+P qn_twin palace 13.7863 109.2111 0.5 | 쌍탑 (짬 탑)|双塔|Twin Towers (Thap Doi)|ツインタワー | 참파 쌍둥이 탑 | Cham twin towers
+P qn_seafood food 13.7702 109.2309 1 | 꾸이년 해산물 거리|归仁海鲜|Quy Nhon Seafood|クイニョン海鮮 | 해변 해산물 | Beachfront seafood
+P qn_banhxeo food 13.7841 109.2232 0.5 | 반쎄오 똠 (새우 반쎄오)|虾煎饼|Banh Xeo Tom Nhay|バインセオ | 꾸이년식 반쎄오 | Local shrimp pancakes
+P qn_market food 13.7724 109.2246 0.75 | 꾸이년 시장|归仁市场|Quy Nhon Market|クイニョン市場 | 현지 시장 | Local market
+P qn_hanmac palace 13.7420 109.2140 0.75 | 한막뜨 시인 기념지|韩墨子纪念区|Han Mac Tu Memorial|ハンマクトゥ記念 | 바다 언덕 시인 묘역 | Poet's seaside memorial
+Z qn_z2 | 남쪽 해안 | South coast
+P qn_ghenhrang nature 13.7400 109.2200 1 | 게잉랑 (띠엔사)|仙沙|Ghenh Rang Tien Sa|ゲンラン | 바위 해안 산책 | Rocky coast walk
+P qn_ky_co nature 13.8501 109.2923 4 | 끼꼬 해변|奇谷海滩|Ky Co Beach|キーコー・ビーチ | 배로 가는 맑은 해변 | Clear beach by boat
+P qn_eogio nature 13.8849 109.2920 1 | 에오지오|风口|Eo Gio|エオヨー | 바람 고개 해안 절벽 | Windy coastal cliffs
+P qn_bai_xep nature 13.6850 109.2300 1 | 바이쎕 어촌 해변|白石海滩|Bai Xep Beach|バイセップ | 조용한 어촌 해변 | Quiet fishing-village beach
+P qn_flc nature 13.7000 109.2300 1 | 년리 반도 언덕길|仁理|Nhon Ly Peninsula|ニョンリー | 언덕 위 바다 전망 | Hilltop sea views
+Z qn_z3 | 근교 | Beyond
+P qn_banit palace 13.8684 109.1352 1 | 반잇 탑|银塔|Banh It Towers|バインイット塔 | 언덕 위 참파 탑 | Hilltop Cham towers
+P qn_quangtrung palace 13.9239 108.9209 1.5 | 꽝쭝 박물관|光中博物馆|Quang Trung Museum|クアンチュン博物館 | 떠이선 왕조 박물관 | Tay Son dynasty museum
+P qn_hamho nature 14.0500 108.9300 2 | 함호 계곡|含湖|Ham Ho|ハムホー | 바위 계곡 공원 | Rocky stream park
+C elnido ph 11.1950 119.4100 0 330 | 엘니도|爱妮岛|El Nido|エルニド | 석회암 섬과 라군 투어 | Limestone islands and lagoons
+A ENI 11.2020 119.4160 15 | 엘니도 릴로안 공항|爱妮岛机场|El Nido Airport (ENI)|エルニド空港
+A PPS 9.7420 118.7590 330 | 푸에르토프린세사 공항|公主港机场|Puerto Princesa (PPS)|プエルトプリンセサ空港
+S en_stay_town 11.1950 119.4030 | 엘니도 타운|爱妮岛镇|El Nido town|エルニド・タウン | 투어 출발 마을 | Base for island tours
+S en_stay_corong 11.1850 119.3970 | 코롱코롱 해변|科隆科隆|Corong-Corong|コロンコロン | 노을 해변 숙소 | Sunset beach stays
+Z en_z1 | 엘니도 타운 | El Nido town
+P en_town nature 11.1960 119.4020 0.75 | 엘니도 타운 해변|爱妮岛镇海滩|El Nido Town Beach|エルニド・タウン・ビーチ | 절벽 아래 마을 해변 | Beach below the cliffs
+P en_taraw nature 11.1980 119.4040 2 | 타라우 절벽 전망|塔拉乌山|Taraw Cliff|タラウ・クリフ | 가이드 동반 암벽 등반 | Guided cliff climb
+P en_corong nature 11.1675 119.3963 1 eve | 코롱코롱 노을|科隆科隆日落|Corong-Corong Sunset|コロンコロン夕日 | 노을 해변 | Sunset beach
+P en_seafood food 11.1950 119.4030 1 | 엘니도 해산물 바비큐|爱妮岛海鲜|El Nido Seafood BBQ|エルニド・シーフード | 저녁 해산물 | Evening seafood
+P en_nacpan nature 11.3221 119.4284 3 | 낙판 비치|纳克潘海滩|Nacpan Beach|ナクパン・ビーチ | 4km 모래 해변 | 4km sandy beach
+P en_lascabanas nature 11.1457 119.3958 1.5 | 라스 카바나스 해변 (집라인)|拉斯卡巴纳斯|Las Cabanas Beach|ラス・カバナス | 집라인·노을 | Zipline and sunset
+P en_marimegmeg nature 11.1469 119.3970 1 | 마리멕멕 해변|马里梅格梅格|Marimegmeg Beach|マリメグメグ | 노을 바 해변 | Sunset bar beach
+Z en_z2 | 바퀴트 만 투어 | Bacuit Bay tours
+P en_tourA nature 11.1500 119.3300 7 | 투어 A (빅·스몰 라군)|A线跳岛|Tour A (Big & Small Lagoons)|ツアーA | 카약 라군 투어 | Kayak lagoon tour
+P en_tourC nature 11.1300 119.3000 7 | 투어 C (시크릿 비치·히든 비치)|C线跳岛|Tour C (Secret & Hidden Beaches)|ツアーC | 숨은 해변 투어 | Hidden beach tour
+P en_helicopter nature 11.1963 119.3385 1 | 헬리콥터 섬|直升机岛|Helicopter Island|ヘリコプター島 | 하얀 모래 섬 | White-sand island
+P en_seven nature 11.1700 119.3600 1 | 세븐 코만도 비치|七突击队海滩|Seven Commando Beach|セブン・コマンド | 야자수 해변 | Palm-fringed beach
+P en_shimizu nature 11.1390 119.3184 1 | 시미즈 섬|清水岛|Shimizu Island|シミズ島 | 스노클링 섬 | Snorkelling island
+Z en_z3 | 팔라완 근교 | Palawan beyond
+P en_duli nature 11.3531 119.4650 2 | 둘리 비치|杜利海滩|Duli Beach|ドゥリ・ビーチ | 서핑 해변 | Surf beach
+P en_undergroundriver nature 10.1998 118.9263 8 | 푸에르토프린세사 지하강|普林塞萨港地下河|Puerto Princesa Underground River|地底河川 | 세계유산 동굴 강 · 예약 | World Heritage cave river; permit needed
+C yogyakarta id -7.7956 110.3695 0 420 | 족자카르타|日惹|Yogyakarta|ジョグジャカルタ | 보로부두르와 술탄 왕궁의 문화 도시 | Borobudur and the Sultan's palace
+A YIA -7.9000 110.0570 70 | 족자카르타 국제공항|日惹国际机场|Yogyakarta International (YIA)|ジョグジャカルタ国際空港
+S yg_stay_malioboro -7.7930 110.3660 | 말리오보로 거리|马里奥波罗街|Malioboro|マリオボロ | 쇼핑·먹거리 중심가 | Shopping and food street
+S yg_stay_prawirotaman -7.8180 110.3680 | 프라위로타만|普拉维罗塔曼|Prawirotaman|プラウィロタマン | 여행자 카페 거리 | Traveller café street
+Z yg_z1 | 시내 | City
+P yg_kraton palace -7.8088 110.3627 1.5 | 크라톤 (술탄 왕궁)|苏丹王宫|Kraton (Sultan's Palace)|クラトン | 자바 왕궁 | Javanese royal palace
+P yg_tamansari palace -7.8100 110.3592 1 | 타만사리 (물의 궁전)|水宫|Taman Sari Water Castle|タマンサリ | 왕실 목욕 정원 | Royal bathing garden
+P yg_malioboro shop -7.7930 110.3660 1.5 | 말리오보로 거리|马里奥波罗街|Malioboro Street|マリオボロ通り | 바틱·기념품 쇼핑 | Batik and souvenirs
+P yg_beringharjo food -7.7990 110.3660 1 | 베링하르조 시장|贝林哈尔乔市场|Beringharjo Market|ベリンハルジョ市場 | 바틱·전통 시장 | Batik and traditional market
+P yg_gudeg food -7.8045 110.3669 0.5 | 구덱 (잭프루트 요리)|菠萝蜜炖菜|Gudeg|グドゥッ | 족자 대표 음식 | Yogyakarta signature dish
+P yg_tugu palace -7.7829 110.3671 0.25 | 투구 기념탑|图古纪念碑|Tugu Monument|トゥグ記念碑 | 도시 상징 탑 | City landmark
+P yg_alunalun night -7.8118 110.3632 1 | 알룬알룬 남쪽 광장 밤 놀이|南广场|Alun-Alun Kidul|アルン・アルン・キドゥル | 반얀나무 사이 걷기 놀이 | Walk between banyan trees at night
+Z yg_z2 | 보로부두르 | Borobudur
+P yg_borobudur palace -7.6080 110.2043 3 am | 보로부두르 사원|婆罗浮屠|Borobudur Temple|ボロブドゥール | 세계 최대 불교 유적 · 상층 예약 | World's largest Buddhist monument; book upper levels
+P yg_setumbu nature -7.6108 110.1813 1.5 am | 세툼부 언덕 일출|塞顿布山日出|Punthuk Setumbu Sunrise|セトゥンブ丘 | 보로부두르 일출 전망 | Sunrise over Borobudur
+P yg_mendut palace -7.6048 110.2300 0.5 | 멘둣 사원|曼杜寺|Mendut Temple|ムンドゥッ寺院 | 작은 불교 사원 | Small Buddhist temple
+P yg_gerejaayam palace -7.6050 110.1800 0.75 | 닭 교회 (부킷 르마)|鸡教堂|Chicken Church (Bukit Rhema)|チキンチャーチ | 새 모양 기도원 | Bird-shaped prayer house
+Z yg_z3 | 프람바난·남부 | Prambanan & south
+P yg_sono fun -7.7520 110.4886 1.5 | 라마야나 발레 (프람바난)|罗摩衍那芭蕾|Ramayana Ballet|ラーマーヤナ・バレエ | 사원 배경 무용극 | Dance drama at the temple
+P yg_prambanan palace -7.7520 110.4915 2 eve | 프람바난 사원|普兰巴南|Prambanan Temple|プランバナン | 힌두 사원군 · 세계유산 | Hindu temple complex, World Heritage
+P yg_ratuboko palace -7.7700 110.4890 1.5 eve | 라투보코 궁터 일몰|拉图博科|Ratu Boko Sunset|ラトゥ・ボコ | 언덕 궁터 노을 | Hilltop palace ruins at sunset
+P yg_merapi nature -7.6100 110.4300 3 | 므라피 화산 지프 투어|默拉皮火山吉普|Merapi Volcano Jeep Tour|ムラピ山ジープツアー | 화산 지형 지프 | Volcano jeep tour
+P yg_jomblang nature -7.9300 110.6400 5 | 좀블랑 동굴|琼布朗洞|Jomblang Cave|ジョンブラン洞窟 | 빛 기둥 수직 동굴 · 예약 | Vertical cave with light beams; booking
+P yg_parangtritis nature -8.0273 110.3370 2 | 파랑트리티스 해변|帕朗特里蒂斯|Parangtritis Beach|パラントリティス | 모래 언덕 해변 | Beach with dunes
+C malacca my 2.1896 102.2501 0 420 | 말라카|马六甲|Malacca|マラッカ | 포르투갈·네덜란드 시대 옛 항구 | Historic Portuguese and Dutch port town
+A KUL 2.7456 101.7099 120 | 쿠알라룸푸르 공항|吉隆坡机场|Kuala Lumpur Intl (KUL)|クアラルンプール空港
+S ml2_stay_jonker 2.1950 102.2470 | 존커 거리 주변|鸡场街|Jonker Street|ジョンカー通り | 구시가지 중심 | Old-town centre
+S ml2_stay_river 2.2000 102.2480 | 말라카강 주변|马六甲河|Malacca River|マラッカ川沿い | 강변 숙소 | Riverside stays
+Z mlk_z1 | 구시가지 | Old town
+P mlk_redsquare palace 2.1942 102.2493 0.75 | 네덜란드 광장 (스타더이스)|荷兰红屋|Dutch Square (Stadthuys)|オランダ広場 | 붉은 네덜란드 건물 | Red Dutch buildings
+P mlk_christchurch palace 2.1945 102.2491 0.25 | 크라이스트 처치|基督教堂|Christ Church Melaka|キリスト教会 | 붉은 교회 | Red church
+P mlk_stpaul palace 2.1928 102.2497 0.5 | 세인트 폴 언덕|圣保罗山|St Paul's Hill|セントポールの丘 | 폐허 교회 언덕 | Ruined church on a hill
+P mlk_afamosa palace 2.1915 102.2505 0.25 | 아 파모사|葡萄牙城门|A Famosa|ア・ファモサ | 포르투갈 요새 문 | Portuguese fort gate
+P mlk_jonker night 2.1967 102.2465 1.5 | 존커 거리 야시장 (주말)|鸡场街夜市|Jonker Street Night Market|ジョンカー・ウォーク夜市 | 주말 밤 먹거리 | Weekend night food market
+P mlk_chickenrice food 2.1950 102.2470 0.5 | 치킨라이스볼|鸡饭粒|Chicken Rice Balls|チキンライスボール | 말라카 명물 | Malacca specialty
+P mlk_cendol food 2.1950 102.2480 0.25 | 첸돌·뇨냐 락사|珍多|Cendol & Nyonya Laksa|チェンドル | 뇨냐 디저트·국수 | Nyonya dessert and noodles
+P mlk_babanyonya palace 2.1960 102.2460 0.75 | 바바뇨냐 헤리티지 박물관|峇峇娘惹博物馆|Baba & Nyonya Heritage Museum|ババ・ニョニャ博物館 | 페라나칸 저택 | Peranakan townhouse
+P mlk_chenghoon palace 2.1977 102.2473 0.5 | 쳉훈텡 사원|青云亭|Cheng Hoon Teng Temple|青雲亭 | 오래된 중국 사원 | Oldest Chinese temple
+P mlk_kampungkling palace 2.1967 102.2475 0.25 | 캄풍 클링 모스크|甘榜吉灵清真寺|Kampung Kling Mosque|カンポン・クリン・モスク | 수마트라 양식 모스크 | Sumatran-style mosque
+Z mlk_z2 | 강변·해안 | River & coast
+P mlk_rivercruise fun 2.1926 102.2465 1 | 말라카 리버 크루즈|马六甲河游船|Melaka River Cruise|マラッカ・リバークルーズ | 벽화 강변 유람 | Mural-lined river boat
+P mlk_shoreview nature 2.1990 102.2500 0.5 | 쇼어 스카이타워|海岸天空塔|The Shore Sky Tower|ショア・スカイタワー | 강 전망대 | River observatory
+P mlk_straitsmosque palace 2.1850 102.2370 0.75 | 말라카 해협 모스크|马六甲海峡清真寺|Melaka Straits Mosque|マラッカ海峡モスク | 바다 위 모스크 일몰 | Mosque on the sea at sunset
+P mlk_portugese food 2.1830 102.2650 1 | 포르투갈 정착촌 해산물|葡萄牙村海鲜|Portuguese Settlement Seafood|ポルトガル村 | 해변 바비큐 해산물 | Beach barbecue seafood
+P mlk_taming nature 2.1910 102.2473 0.5 | 타밍 사리 회전 전망대|旋转塔|Menara Taming Sari|タミンサリ・タワー | 회전 전망 타워 | Revolving tower
+C chengdu cn 30.5728 104.0668 1 230 | 청두|成都|Chengdu|成都 | 판다 기지와 훠궈의 도시 | Pandas and hot pot
+A TFU 30.3197 104.4450 50 | 청두 톈푸 공항|成都天府机场|Chengdu Tianfu (TFU)|成都天府空港
+A CTU 30.5785 103.9471 30 | 청두 솽류 공항|成都双流机场|Chengdu Shuangliu (CTU)|成都双流空港
+S cd_stay_chunxi 30.6560 104.0800 | 춘시루·타이구리|春熙路太古里|Chunxi Road & Taikoo Li|春熙路 | 쇼핑 중심가 | Shopping hub
+S cd_stay_kuanzhai 30.6660 104.0560 | 콴자이샹즈 주변|宽窄巷子|Kuanzhai Alley|寛窄巷子周辺 | 옛 골목 권역 | Old-lane area
+Z cd_z1 | 시내 | City centre
+P cd_kuanzhai shop 30.6618 104.0488 1.5 | 콴자이샹즈|宽窄巷子|Kuanzhai Alley|寛窄巷子 | 청나라 골목 거리 | Qing-era lanes
+P cd_jinli food 30.6487 104.0474 1.5 | 진리 옛 거리|锦里古街|Jinli Ancient Street|錦里古街 | 간식·등불 거리 | Snacks and lanterns
+P cd_wuhou palace 30.6471 104.0471 1 | 무후사|武侯祠|Wuhou Shrine|武侯祠 | 제갈량 사당 | Shrine to Zhuge Liang
+P cd_chunxi shop 30.6560 104.0810 1.5 | 춘시루·타이구리|春熙路太古里|Chunxi Road & Taikoo Li|春熙路・太古里 | 쇼핑 거리 | Shopping streets
+P cd_ifs palace 30.6550 104.0820 0.25 | IFS 판다 조형물|IFS熊猫|IFS Climbing Panda|IFSのパンダ | 건물 오르는 판다 | Panda climbing the mall
+P cd_hotpot food 30.6560 104.0790 1.5 dinner | 쓰촨 훠궈|四川火锅|Sichuan Hot Pot|四川火鍋 | 매운 마라 전골 | Spicy mala hot pot
+P cd_mapo food 30.6600 104.0600 0.75 | 마파두부·단단면|麻婆豆腐担担面|Mapo Tofu & Dan Dan Noodles|麻婆豆腐 | 쓰촨 명물 | Sichuan classics
+P cd_wenshu palace 30.6779 104.0702 1 | 문수원|文殊院|Wenshu Monastery|文殊院 | 도심 선종 사원 | City Zen monastery
+P cd_peoplespark nature 30.6580 104.0580 1 | 인민공원 찻집|人民公园鹤鸣茶社|People's Park Teahouse|人民公園 | 대나무 의자 찻집 | Bamboo-chair teahouse
+P cd_opera fun 30.6640 104.0560 1.5 | 쓰촨 변검 공연|川剧变脸|Sichuan Opera Face-changing|川劇変面 | 얼굴 바꾸기 공연 | Face-changing show
+P cd_dufu palace 30.6629 104.0262 1 | 두보초당|杜甫草堂|Du Fu Thatched Cottage|杜甫草堂 | 시인 두보 정원 | Poet Du Fu's garden
+P cd_anshun night 30.6480 104.0890 0.75 | 안순랑교 야경|安顺廊桥|Anshun Bridge Night View|安順廊橋 | 강 위 누각 다리 | Covered bridge at night
+Z cd_z2 | 판다 기지 | Panda base
+P cd_panda nature 30.7432 104.1329 3 am | 청두 판다 번식 연구기지|大熊猫繁育研究基地|Chengdu Panda Base|パンダ基地 | 판다 관람 · 아침 추천 | See pandas; go early
+P cd_dongjiao palace 30.6711 104.1206 1 | 동교기억 (예술 공장)|东郊记忆|Eastern Suburb Memory|東郊記憶 | 공장 개조 예술구 | Factory-turned arts park
+Z cd_z3 | 근교 | Beyond
+P cd_leshan palace 29.5469 103.7693 6 | 낙산대불|乐山大佛|Leshan Giant Buddha|楽山大仏 | 절벽 거대 석불 · 당일 | Giant cliff Buddha day trip
+P cd_dujiangyan palace 31.0040 103.6080 4 | 도강언|都江堰|Dujiangyan Irrigation System|都江堰 | 고대 수리 시설 · 세계유산 | Ancient irrigation, World Heritage
+P cd_qingcheng nature 30.9074 103.5625 5 | 청성산|青城山|Mount Qingcheng|青城山 | 도교 성산 | Sacred Taoist mountain
+P cd_huanglongxi palace 30.3176 103.9690 3 | 황룡계 고진|黄龙溪古镇|Huanglongxi Ancient Town|黄龍渓古鎮 | 강변 옛 마을 | Riverside old town
 """

@@ -1,6 +1,6 @@
 {
  "done": 643,
- "todo": 1869,
+ "todo": 1995,
  "regions": {
   "jeonju": [
    {
@@ -9702,6 +9702,652 @@
    {
     "id": "hz_songcheng",
     "name": "송성 천고정 쇼",
+    "guide": false
+   }
+  ],
+  "siemreap": [
+   {
+    "id": "sr_angkorwat",
+    "name": "앙코르와트",
+    "guide": false
+   },
+   {
+    "id": "sr_bayon",
+    "name": "바욘 사원 (앙코르톰)",
+    "guide": false
+   },
+   {
+    "id": "sr_taprohm",
+    "name": "따프롬",
+    "guide": false
+   },
+   {
+    "id": "sr_banteay",
+    "name": "반테이 스레이",
+    "guide": false
+   },
+   {
+    "id": "sr_phnombakheng",
+    "name": "프놈바켕 일몰",
+    "guide": false
+   },
+   {
+    "id": "sr_terrace",
+    "name": "코끼리 테라스",
+    "guide": false
+   },
+   {
+    "id": "sr_preahkhan",
+    "name": "쁘레아칸",
+    "guide": false
+   },
+   {
+    "id": "sr_beng",
+    "name": "벵밀리아",
+    "guide": false
+   },
+   {
+    "id": "sr_pubstreet",
+    "name": "펍 스트리트",
+    "guide": false
+   },
+   {
+    "id": "sr_nightmarket",
+    "name": "앙코르 나이트 마켓",
+    "guide": false
+   },
+   {
+    "id": "sr_oldmarket",
+    "name": "올드 마켓 (프사 짜)",
+    "guide": false
+   },
+   {
+    "id": "sr_amok",
+    "name": "아목·록락 (캄보디아 요리)",
+    "guide": false
+   },
+   {
+    "id": "sr_phare",
+    "name": "파레 서커스",
+    "guide": false
+   },
+   {
+    "id": "sr_museum",
+    "name": "앙코르 국립박물관",
+    "guide": false
+   },
+   {
+    "id": "sr_artisans",
+    "name": "아티장 앙코르",
+    "guide": false
+   },
+   {
+    "id": "sr_kampong",
+    "name": "깜퐁플럭 수상마을",
+    "guide": false
+   },
+   {
+    "id": "sr_chongkneas",
+    "name": "똔레삽 호수 (총크니어스)",
+    "guide": false
+   },
+   {
+    "id": "sr_kulen",
+    "name": "프놈 꿀렌 폭포",
+    "guide": false
+   }
+  ],
+  "luangprabang": [
+   {
+    "id": "lp_alms",
+    "name": "새벽 탁발 행렬",
+    "guide": false
+   },
+   {
+    "id": "lp_xiengthong",
+    "name": "왓 시엥통",
+    "guide": false
+   },
+   {
+    "id": "lp_phousi",
+    "name": "푸시산 일몰",
+    "guide": false
+   },
+   {
+    "id": "lp_nightmarket",
+    "name": "루앙프라방 야시장",
+    "guide": false
+   },
+   {
+    "id": "lp_royal",
+    "name": "왕궁 박물관",
+    "guide": false
+   },
+   {
+    "id": "lp_morning",
+    "name": "아침 시장",
+    "guide": false
+   },
+   {
+    "id": "lp_khaosoi",
+    "name": "라오 국수·카오소이",
+    "guide": false
+   },
+   {
+    "id": "lp_bamboo",
+    "name": "남칸 대나무 다리",
+    "guide": false
+   },
+   {
+    "id": "lp_visoun",
+    "name": "왓 위쑨",
+    "guide": false
+   },
+   {
+    "id": "lp_utopia",
+    "name": "강변 카페 거리",
+    "guide": false
+   },
+   {
+    "id": "lp_kuangsi",
+    "name": "꽝시 폭포",
+    "guide": false
+   },
+   {
+    "id": "lp_pakou",
+    "name": "빡우 동굴",
+    "guide": false
+   },
+   {
+    "id": "lp_cruise",
+    "name": "메콩강 선셋 크루즈",
+    "guide": false
+   },
+   {
+    "id": "lp_tadsae",
+    "name": "탓새 폭포",
+    "guide": false
+   },
+   {
+    "id": "lp_bearpark",
+    "name": "곰 구조센터 (꽝시)",
+    "guide": false
+   }
+  ],
+  "chiangrai": [
+   {
+    "id": "cr_clocktower",
+    "name": "치앙라이 시계탑 조명 쇼",
+    "guide": false
+   },
+   {
+    "id": "cr_nightbazaar",
+    "name": "치앙라이 나이트 바자",
+    "guide": false
+   },
+   {
+    "id": "cr_saturday",
+    "name": "토요 워킹 스트리트",
+    "guide": false
+   },
+   {
+    "id": "cr_khaosoi",
+    "name": "카오소이 (치앙라이)",
+    "guide": false
+   },
+   {
+    "id": "cr_phrakaew",
+    "name": "왓 프라깨우 (치앙라이)",
+    "guide": false
+   },
+   {
+    "id": "cr_ban_dam",
+    "name": "반담 박물관 (블랙하우스)",
+    "guide": false
+   },
+   {
+    "id": "cr_white",
+    "name": "왓 롱쿤 (백색 사원)",
+    "guide": false
+   },
+   {
+    "id": "cr_blue",
+    "name": "왓 롱수아텐 (블루 사원)",
+    "guide": false
+   },
+   {
+    "id": "cr_bigbuddha",
+    "name": "왓 후아이쁠라강",
+    "guide": false
+   },
+   {
+    "id": "cr_golden",
+    "name": "골든 트라이앵글",
+    "guide": false
+   },
+   {
+    "id": "cr_opium",
+    "name": "아편의 집 박물관",
+    "guide": false
+   },
+   {
+    "id": "cr_doitung",
+    "name": "도이뚱 왕실 정원",
+    "guide": false
+   },
+   {
+    "id": "cr_singha",
+    "name": "싱하 파크",
+    "guide": false
+   },
+   {
+    "id": "cr_choui",
+    "name": "추이퐁 차밭",
+    "guide": false
+   },
+   {
+    "id": "cr_maesai",
+    "name": "매사이 국경 시장",
+    "guide": false
+   }
+  ],
+  "quynhon": [
+   {
+    "id": "qn_beach",
+    "name": "꾸이년 해변",
+    "guide": false
+   },
+   {
+    "id": "qn_twin",
+    "name": "쌍탑 (짬 탑)",
+    "guide": false
+   },
+   {
+    "id": "qn_seafood",
+    "name": "꾸이년 해산물 거리",
+    "guide": false
+   },
+   {
+    "id": "qn_banhxeo",
+    "name": "반쎄오 똠 (새우 반쎄오)",
+    "guide": false
+   },
+   {
+    "id": "qn_market",
+    "name": "꾸이년 시장",
+    "guide": false
+   },
+   {
+    "id": "qn_hanmac",
+    "name": "한막뜨 시인 기념지",
+    "guide": false
+   },
+   {
+    "id": "qn_ghenhrang",
+    "name": "게잉랑 (띠엔사)",
+    "guide": false
+   },
+   {
+    "id": "qn_ky_co",
+    "name": "끼꼬 해변",
+    "guide": false
+   },
+   {
+    "id": "qn_eogio",
+    "name": "에오지오",
+    "guide": false
+   },
+   {
+    "id": "qn_bai_xep",
+    "name": "바이쎕 어촌 해변",
+    "guide": false
+   },
+   {
+    "id": "qn_flc",
+    "name": "년리 반도 언덕길",
+    "guide": false
+   },
+   {
+    "id": "qn_banit",
+    "name": "반잇 탑",
+    "guide": false
+   },
+   {
+    "id": "qn_quangtrung",
+    "name": "꽝쭝 박물관",
+    "guide": false
+   },
+   {
+    "id": "qn_hamho",
+    "name": "함호 계곡",
+    "guide": false
+   }
+  ],
+  "elnido": [
+   {
+    "id": "en_town",
+    "name": "엘니도 타운 해변",
+    "guide": false
+   },
+   {
+    "id": "en_taraw",
+    "name": "타라우 절벽 전망",
+    "guide": false
+   },
+   {
+    "id": "en_corong",
+    "name": "코롱코롱 노을",
+    "guide": false
+   },
+   {
+    "id": "en_seafood",
+    "name": "엘니도 해산물 바비큐",
+    "guide": false
+   },
+   {
+    "id": "en_nacpan",
+    "name": "낙판 비치",
+    "guide": false
+   },
+   {
+    "id": "en_lascabanas",
+    "name": "라스 카바나스 해변 (집라인)",
+    "guide": false
+   },
+   {
+    "id": "en_marimegmeg",
+    "name": "마리멕멕 해변",
+    "guide": false
+   },
+   {
+    "id": "en_tourA",
+    "name": "투어 A (빅·스몰 라군)",
+    "guide": false
+   },
+   {
+    "id": "en_tourC",
+    "name": "투어 C (시크릿 비치·히든 비치)",
+    "guide": false
+   },
+   {
+    "id": "en_helicopter",
+    "name": "헬리콥터 섬",
+    "guide": false
+   },
+   {
+    "id": "en_seven",
+    "name": "세븐 코만도 비치",
+    "guide": false
+   },
+   {
+    "id": "en_shimizu",
+    "name": "시미즈 섬",
+    "guide": false
+   },
+   {
+    "id": "en_duli",
+    "name": "둘리 비치",
+    "guide": false
+   },
+   {
+    "id": "en_undergroundriver",
+    "name": "푸에르토프린세사 지하강",
+    "guide": false
+   }
+  ],
+  "yogyakarta": [
+   {
+    "id": "yg_kraton",
+    "name": "크라톤 (술탄 왕궁)",
+    "guide": false
+   },
+   {
+    "id": "yg_tamansari",
+    "name": "타만사리 (물의 궁전)",
+    "guide": false
+   },
+   {
+    "id": "yg_malioboro",
+    "name": "말리오보로 거리",
+    "guide": false
+   },
+   {
+    "id": "yg_beringharjo",
+    "name": "베링하르조 시장",
+    "guide": false
+   },
+   {
+    "id": "yg_gudeg",
+    "name": "구덱 (잭프루트 요리)",
+    "guide": false
+   },
+   {
+    "id": "yg_tugu",
+    "name": "투구 기념탑",
+    "guide": false
+   },
+   {
+    "id": "yg_alunalun",
+    "name": "알룬알룬 남쪽 광장 밤 놀이",
+    "guide": false
+   },
+   {
+    "id": "yg_borobudur",
+    "name": "보로부두르 사원",
+    "guide": false
+   },
+   {
+    "id": "yg_setumbu",
+    "name": "세툼부 언덕 일출",
+    "guide": false
+   },
+   {
+    "id": "yg_mendut",
+    "name": "멘둣 사원",
+    "guide": false
+   },
+   {
+    "id": "yg_gerejaayam",
+    "name": "닭 교회 (부킷 르마)",
+    "guide": false
+   },
+   {
+    "id": "yg_sono",
+    "name": "라마야나 발레 (프람바난)",
+    "guide": false
+   },
+   {
+    "id": "yg_prambanan",
+    "name": "프람바난 사원",
+    "guide": false
+   },
+   {
+    "id": "yg_ratuboko",
+    "name": "라투보코 궁터 일몰",
+    "guide": false
+   },
+   {
+    "id": "yg_merapi",
+    "name": "므라피 화산 지프 투어",
+    "guide": false
+   },
+   {
+    "id": "yg_jomblang",
+    "name": "좀블랑 동굴",
+    "guide": false
+   },
+   {
+    "id": "yg_parangtritis",
+    "name": "파랑트리티스 해변",
+    "guide": false
+   }
+  ],
+  "malacca": [
+   {
+    "id": "mlk_redsquare",
+    "name": "네덜란드 광장 (스타더이스)",
+    "guide": false
+   },
+   {
+    "id": "mlk_christchurch",
+    "name": "크라이스트 처치",
+    "guide": false
+   },
+   {
+    "id": "mlk_stpaul",
+    "name": "세인트 폴 언덕",
+    "guide": false
+   },
+   {
+    "id": "mlk_afamosa",
+    "name": "아 파모사",
+    "guide": false
+   },
+   {
+    "id": "mlk_jonker",
+    "name": "존커 거리 야시장 (주말)",
+    "guide": false
+   },
+   {
+    "id": "mlk_chickenrice",
+    "name": "치킨라이스볼",
+    "guide": false
+   },
+   {
+    "id": "mlk_cendol",
+    "name": "첸돌·뇨냐 락사",
+    "guide": false
+   },
+   {
+    "id": "mlk_babanyonya",
+    "name": "바바뇨냐 헤리티지 박물관",
+    "guide": false
+   },
+   {
+    "id": "mlk_chenghoon",
+    "name": "쳉훈텡 사원",
+    "guide": false
+   },
+   {
+    "id": "mlk_kampungkling",
+    "name": "캄풍 클링 모스크",
+    "guide": false
+   },
+   {
+    "id": "mlk_rivercruise",
+    "name": "말라카 리버 크루즈",
+    "guide": false
+   },
+   {
+    "id": "mlk_shoreview",
+    "name": "쇼어 스카이타워",
+    "guide": false
+   },
+   {
+    "id": "mlk_straitsmosque",
+    "name": "말라카 해협 모스크",
+    "guide": false
+   },
+   {
+    "id": "mlk_portugese",
+    "name": "포르투갈 정착촌 해산물",
+    "guide": false
+   },
+   {
+    "id": "mlk_taming",
+    "name": "타밍 사리 회전 전망대",
+    "guide": false
+   }
+  ],
+  "chengdu": [
+   {
+    "id": "cd_kuanzhai",
+    "name": "콴자이샹즈",
+    "guide": false
+   },
+   {
+    "id": "cd_jinli",
+    "name": "진리 옛 거리",
+    "guide": false
+   },
+   {
+    "id": "cd_wuhou",
+    "name": "무후사",
+    "guide": false
+   },
+   {
+    "id": "cd_chunxi",
+    "name": "춘시루·타이구리",
+    "guide": false
+   },
+   {
+    "id": "cd_ifs",
+    "name": "IFS 판다 조형물",
+    "guide": false
+   },
+   {
+    "id": "cd_hotpot",
+    "name": "쓰촨 훠궈",
+    "guide": false
+   },
+   {
+    "id": "cd_mapo",
+    "name": "마파두부·단단면",
+    "guide": false
+   },
+   {
+    "id": "cd_wenshu",
+    "name": "문수원",
+    "guide": false
+   },
+   {
+    "id": "cd_peoplespark",
+    "name": "인민공원 찻집",
+    "guide": false
+   },
+   {
+    "id": "cd_opera",
+    "name": "쓰촨 변검 공연",
+    "guide": false
+   },
+   {
+    "id": "cd_dufu",
+    "name": "두보초당",
+    "guide": false
+   },
+   {
+    "id": "cd_anshun",
+    "name": "안순랑교 야경",
+    "guide": false
+   },
+   {
+    "id": "cd_panda",
+    "name": "청두 판다 번식 연구기지",
+    "guide": false
+   },
+   {
+    "id": "cd_dongjiao",
+    "name": "동교기억 (예술 공장)",
+    "guide": false
+   },
+   {
+    "id": "cd_leshan",
+    "name": "낙산대불",
+    "guide": false
+   },
+   {
+    "id": "cd_dujiangyan",
+    "name": "도강언",
+    "guide": false
+   },
+   {
+    "id": "cd_qingcheng",
+    "name": "청성산",
+    "guide": false
+   },
+   {
+    "id": "cd_huanglongxi",
+    "name": "황룡계 고진",
     "guide": false
    }
   ]

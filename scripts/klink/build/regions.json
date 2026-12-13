@@ -1064,6 +1064,13 @@
 "ov": true
 },
 {
+"id": "chengdu",
+"name": "청두",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
 "id": "danang",
 "name": "다낭",
 "cc": "vn",
@@ -1120,6 +1127,13 @@
 "ov": true
 },
 {
+"id": "quynhon",
+"name": "꾸이년",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
 "id": "bangkok",
 "name": "방콕",
 "cc": "th",
@@ -1162,6 +1176,27 @@
 "ov": true
 },
 {
+"id": "chiangrai",
+"name": "치앙라이",
+"cc": "th",
+"country": "태국",
+"ov": true
+},
+{
+"id": "siemreap",
+"name": "씨엠립",
+"cc": "kh",
+"country": "캄보디아",
+"ov": true
+},
+{
+"id": "luangprabang",
+"name": "루앙프라방",
+"cc": "la",
+"country": "라오스",
+"ov": true
+},
+{
 "id": "cebu",
 "name": "세부",
 "cc": "ph",
@@ -1192,6 +1227,13 @@
 {
 "id": "manila",
 "name": "마닐라",
+"cc": "ph",
+"country": "필리핀",
+"ov": true
+},
+{
+"id": "elnido",
+"name": "엘니도",
 "cc": "ph",
 "country": "필리핀",
 "ov": true
@@ -1232,8 +1274,22 @@
 "ov": true
 },
 {
+"id": "malacca",
+"name": "말라카",
+"cc": "my",
+"country": "말레이시아",
+"ov": true
+},
+{
 "id": "bali",
 "name": "발리",
+"cc": "id",
+"country": "인도네시아",
+"ov": true
+},
+{
+"id": "yogyakarta",
+"name": "족자카르타",
 "cc": "id",
 "country": "인도네시아",
 "ov": true
