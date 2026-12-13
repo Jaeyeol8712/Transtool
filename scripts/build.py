@@ -1420,6 +1420,22 @@ KLINK_REGIONS = {  # K링크 지역 id → (지역 이름, 맛집 FOOD_AREAS 지
     "yangpyeong": ("양평", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
     "donghae": ("동해", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
     "gurye": ("구례", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "goseong": ("고성", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "inje": ("인제", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "hongcheon": ("홍천", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "gangjin": ("강진", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "haenam": ("해남", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "wando": ("완도", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "jindo": ("진도", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "gochang": ("고창", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "buan": ("부안", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "muju": ("무주", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "iksan": ("익산", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "yeongju": ("영주", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "mungyeong": ("문경", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "yeongdeok": ("영덕", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "uljin": ("울진", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "miryang": ("밀양", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
 }
 
 
@@ -1872,6 +1888,10 @@ def build_klink_data():
     os.makedirs("klink", exist_ok=True)
     with open("klink/around.json", "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
+    # 2026-12-13 K링크 가볍게: 페이지가 읽는 가벼운 사본(명소 안내는 지역별 spots 파일로, 여기엔 대표 사진만)
+    lite = dict(data, spots={k: {"s": {"photo": v["s"]["photo"]}} for k, v in data["spots"].items() if (v.get("s") or {}).get("photo")})
+    with open("klink/around-lite.json", "w", encoding="utf-8") as fh:
+        json.dump(lite, fh, ensure_ascii=False, separators=(",", ":"))
 
 
 KLINK_FILE_REGION = {  # 2026-11-28: 파일명으로 지역을 알 수 없는 가이드·제철 글의 K링크 지역 (다른 지역 동명 장소 오연결 막기)

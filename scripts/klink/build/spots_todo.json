@@ -1,6 +1,6 @@
 {
  "done": 643,
- "todo": 395,
+ "todo": 506,
  "regions": {
   "jeonju": [
    {
@@ -1495,6 +1495,593 @@
    {
     "id": "gurye_market",
     "name": "구례 5일장",
+    "guide": false
+   }
+  ],
+  "goseong": [
+   {
+    "id": "goseong_unification",
+    "name": "고성 통일전망대",
+    "guide": false
+   },
+   {
+    "id": "goseong_hwajinpo",
+    "name": "화진포",
+    "guide": false
+   },
+   {
+    "id": "goseong_castle",
+    "name": "화진포의 성",
+    "guide": false
+   },
+   {
+    "id": "goseong_geonbongsa",
+    "name": "건봉사",
+    "guide": false
+   },
+   {
+    "id": "goseong_wanggok",
+    "name": "왕곡마을",
+    "guide": false
+   },
+   {
+    "id": "goseong_cheonhakjeong",
+    "name": "천학정",
+    "guide": false
+   },
+   {
+    "id": "goseong_ayajin",
+    "name": "아야진해변",
+    "guide": false
+   },
+   {
+    "id": "goseong_geojin",
+    "name": "거진항",
+    "guide": false
+   }
+  ],
+  "inje": [
+   {
+    "id": "inje_birch",
+    "name": "원대리 자작나무숲",
+    "guide": true
+   },
+   {
+    "id": "inje_baekdamsa",
+    "name": "백담사",
+    "guide": true
+   },
+   {
+    "id": "inje_naerincheon",
+    "name": "내린천 래프팅",
+    "guide": true
+   },
+   {
+    "id": "inje_bangtae",
+    "name": "방태산자연휴양림",
+    "guide": false
+   },
+   {
+    "id": "inje_museum",
+    "name": "인제산촌민속박물관",
+    "guide": false
+   },
+   {
+    "id": "inje_yongdae",
+    "name": "용대리 황태마을",
+    "guide": true
+   },
+   {
+    "id": "inje_market",
+    "name": "인제전통시장",
+    "guide": false
+   }
+  ],
+  "hongcheon": [
+   {
+    "id": "hongcheon_sutasa",
+    "name": "수타사",
+    "guide": true
+   },
+   {
+    "id": "hongcheon_ginkgo",
+    "name": "홍천 은행나무숲",
+    "guide": true
+   },
+   {
+    "id": "hongcheon_vivaldi",
+    "name": "비발디파크",
+    "guide": true
+   },
+   {
+    "id": "hongcheon_alpaca",
+    "name": "알파카월드",
+    "guide": true
+   },
+   {
+    "id": "hongcheon_garisan",
+    "name": "가리산자연휴양림",
+    "guide": false
+   },
+   {
+    "id": "hongcheon_sambong",
+    "name": "삼봉자연휴양림",
+    "guide": false
+   },
+   {
+    "id": "hongcheon_market",
+    "name": "홍천중앙시장",
+    "guide": false
+   }
+  ],
+  "gangjin": [
+   {
+    "id": "gangjin_dasan",
+    "name": "다산초당",
+    "guide": false
+   },
+   {
+    "id": "gangjin_baengnyeonsa",
+    "name": "백련사",
+    "guide": false
+   },
+   {
+    "id": "gangjin_celadon",
+    "name": "고려청자박물관",
+    "guide": false
+   },
+   {
+    "id": "gangjin_muwisa",
+    "name": "무위사",
+    "guide": false
+   },
+   {
+    "id": "gangjin_gaudo",
+    "name": "가우도",
+    "guide": false
+   },
+   {
+    "id": "gangjin_yeongnang",
+    "name": "영랑생가",
+    "guide": false
+   },
+   {
+    "id": "gangjin_market",
+    "name": "강진읍시장",
+    "guide": false
+   }
+  ],
+  "haenam": [
+   {
+    "id": "haenam_ttangkkeut",
+    "name": "땅끝마을",
+    "guide": false
+   },
+   {
+    "id": "haenam_daeheungsa",
+    "name": "대흥사",
+    "guide": false
+   },
+   {
+    "id": "haenam_mihwangsa",
+    "name": "미황사",
+    "guide": false
+   },
+   {
+    "id": "haenam_cablecar",
+    "name": "두륜산 케이블카",
+    "guide": false
+   },
+   {
+    "id": "haenam_nogudang",
+    "name": "녹우당",
+    "guide": false
+   },
+   {
+    "id": "haenam_usuyeong",
+    "name": "우수영관광지",
+    "guide": false
+   },
+   {
+    "id": "haenam_market",
+    "name": "해남매일시장",
+    "guide": false
+   }
+  ],
+  "wando": [
+   {
+    "id": "wando_cheongsando",
+    "name": "청산도",
+    "guide": false
+   },
+   {
+    "id": "wando_jeongdori",
+    "name": "정도리 구계등",
+    "guide": false
+   },
+   {
+    "id": "wando_tower",
+    "name": "완도타워",
+    "guide": false
+   },
+   {
+    "id": "wando_cheonghaejin",
+    "name": "청해진 유적(장도)",
+    "guide": false
+   },
+   {
+    "id": "wando_myeongsa",
+    "name": "신지 명사십리해수욕장",
+    "guide": false
+   },
+   {
+    "id": "wando_arboretum",
+    "name": "완도수목원",
+    "guide": false
+   },
+   {
+    "id": "wando_port",
+    "name": "완도항",
+    "guide": false
+   }
+  ],
+  "jindo": [
+   {
+    "id": "jindo_sea",
+    "name": "진도 신비의 바닷길",
+    "guide": false
+   },
+   {
+    "id": "jindo_unrim",
+    "name": "운림산방",
+    "guide": false
+   },
+   {
+    "id": "jindo_uldolmok",
+    "name": "진도대교·울돌목",
+    "guide": false
+   },
+   {
+    "id": "jindo_sebang",
+    "name": "세방낙조",
+    "guide": false
+   },
+   {
+    "id": "jindo_dog",
+    "name": "진돗개테마파크",
+    "guide": false
+   },
+   {
+    "id": "jindo_yongjang",
+    "name": "용장산성",
+    "guide": false
+   },
+   {
+    "id": "jindo_market",
+    "name": "진도전통시장",
+    "guide": false
+   }
+  ],
+  "gochang": [
+   {
+    "id": "gochang_seonunsa",
+    "name": "선운사",
+    "guide": false
+   },
+   {
+    "id": "gochang_dolmen",
+    "name": "고창 고인돌 유적",
+    "guide": false
+   },
+   {
+    "id": "gochang_eupseong",
+    "name": "고창읍성",
+    "guide": false
+   },
+   {
+    "id": "gochang_barley",
+    "name": "학원농장 청보리밭",
+    "guide": false
+   },
+   {
+    "id": "gochang_gusipo",
+    "name": "구시포해수욕장",
+    "guide": false
+   },
+   {
+    "id": "gochang_eel",
+    "name": "선운사 풍천장어 거리",
+    "guide": false
+   },
+   {
+    "id": "gochang_market",
+    "name": "고창전통시장",
+    "guide": false
+   }
+  ],
+  "buan": [
+   {
+    "id": "buan_chaeseokgang",
+    "name": "채석강",
+    "guide": false
+   },
+   {
+    "id": "buan_naesosa",
+    "name": "내소사",
+    "guide": false
+   },
+   {
+    "id": "buan_jeokbyeok",
+    "name": "적벽강",
+    "guide": false
+   },
+   {
+    "id": "buan_byeonsan",
+    "name": "변산해수욕장",
+    "guide": false
+   },
+   {
+    "id": "buan_jikso",
+    "name": "직소폭포",
+    "guide": false
+   },
+   {
+    "id": "buan_gomso",
+    "name": "곰소항·젓갈단지",
+    "guide": false
+   },
+   {
+    "id": "buan_market",
+    "name": "부안상설시장",
+    "guide": false
+   }
+  ],
+  "muju": [
+   {
+    "id": "muju_deogyusan",
+    "name": "덕유산 곤돌라",
+    "guide": true
+   },
+   {
+    "id": "muju_gucheondong",
+    "name": "무주구천동 계곡",
+    "guide": false
+   },
+   {
+    "id": "muju_bandi",
+    "name": "반디랜드",
+    "guide": true
+   },
+   {
+    "id": "muju_wine",
+    "name": "머루와인동굴",
+    "guide": true
+   },
+   {
+    "id": "muju_taekwondo",
+    "name": "태권도원",
+    "guide": false
+   },
+   {
+    "id": "muju_jeoksang",
+    "name": "적상산 전망대",
+    "guide": false
+   },
+   {
+    "id": "muju_market",
+    "name": "무주반딧불장터",
+    "guide": false
+   }
+  ],
+  "iksan": [
+   {
+    "id": "iksan_mireuksa",
+    "name": "미륵사지",
+    "guide": false
+   },
+   {
+    "id": "iksan_wanggung",
+    "name": "왕궁리 유적",
+    "guide": false
+   },
+   {
+    "id": "iksan_jewel",
+    "name": "익산 보석박물관",
+    "guide": false
+   },
+   {
+    "id": "iksan_nabawi",
+    "name": "나바위성당",
+    "guide": false
+   },
+   {
+    "id": "iksan_seodong",
+    "name": "서동공원",
+    "guide": false
+   },
+   {
+    "id": "iksan_set",
+    "name": "익산 교도소세트장",
+    "guide": false
+   },
+   {
+    "id": "iksan_market",
+    "name": "익산 중앙시장",
+    "guide": false
+   }
+  ],
+  "yeongju": [
+   {
+    "id": "yeongju_buseoksa",
+    "name": "부석사",
+    "guide": true
+   },
+   {
+    "id": "yeongju_sosu",
+    "name": "소수서원",
+    "guide": true
+   },
+   {
+    "id": "yeongju_seonbi",
+    "name": "선비촌",
+    "guide": true
+   },
+   {
+    "id": "yeongju_museom",
+    "name": "무섬마을",
+    "guide": true
+   },
+   {
+    "id": "yeongju_huibang",
+    "name": "희방폭포",
+    "guide": false
+   },
+   {
+    "id": "yeongju_insam",
+    "name": "풍기인삼시장",
+    "guide": false
+   },
+   {
+    "id": "yeongju_modern",
+    "name": "영주 근대역사문화거리",
+    "guide": true
+   }
+  ],
+  "mungyeong": [
+   {
+    "id": "mungyeong_saejae",
+    "name": "문경새재",
+    "guide": false
+   },
+   {
+    "id": "mungyeong_set",
+    "name": "문경새재 오픈세트장",
+    "guide": false
+   },
+   {
+    "id": "mungyeong_railbike",
+    "name": "문경 철로자전거",
+    "guide": false
+   },
+   {
+    "id": "mungyeong_coal",
+    "name": "문경석탄박물관",
+    "guide": false
+   },
+   {
+    "id": "mungyeong_gomo",
+    "name": "고모산성·진남교반",
+    "guide": false
+   },
+   {
+    "id": "mungyeong_market",
+    "name": "점촌중앙시장",
+    "guide": false
+   }
+  ],
+  "yeongdeok": [
+   {
+    "id": "yeongdeok_ganggu",
+    "name": "강구항 대게거리",
+    "guide": false
+   },
+   {
+    "id": "yeongdeok_haemaji",
+    "name": "해맞이공원·창포말등대",
+    "guide": false
+   },
+   {
+    "id": "yeongdeok_windfarm",
+    "name": "영덕풍력발전단지",
+    "guide": false
+   },
+   {
+    "id": "yeongdeok_goraebul",
+    "name": "고래불해수욕장",
+    "guide": false
+   },
+   {
+    "id": "yeongdeok_goesi",
+    "name": "괴시리 전통마을",
+    "guide": false
+   },
+   {
+    "id": "yeongdeok_chayu",
+    "name": "차유마을(대게원조마을)",
+    "guide": false
+   }
+  ],
+  "uljin": [
+   {
+    "id": "uljin_bulyeongsa",
+    "name": "불영사",
+    "guide": false
+   },
+   {
+    "id": "uljin_seongnyugul",
+    "name": "성류굴",
+    "guide": false
+   },
+   {
+    "id": "uljin_deokgu",
+    "name": "덕구온천",
+    "guide": false
+   },
+   {
+    "id": "uljin_mangyang",
+    "name": "망양정",
+    "guide": false
+   },
+   {
+    "id": "uljin_hupo",
+    "name": "후포항",
+    "guide": false
+   },
+   {
+    "id": "uljin_skywalk",
+    "name": "후포 등기산 스카이워크",
+    "guide": false
+   },
+   {
+    "id": "uljin_jukbyeon",
+    "name": "죽변항",
+    "guide": false
+   }
+  ],
+  "miryang": [
+   {
+    "id": "miryang_yeongnamnu",
+    "name": "영남루",
+    "guide": false
+   },
+   {
+    "id": "miryang_eoreumgol",
+    "name": "얼음골",
+    "guide": false
+   },
+   {
+    "id": "miryang_cablecar",
+    "name": "밀양 얼음골케이블카",
+    "guide": false
+   },
+   {
+    "id": "miryang_pyochungsa",
+    "name": "표충사",
+    "guide": false
+   },
+   {
+    "id": "miryang_wiyangji",
+    "name": "위양지",
+    "guide": false
+   },
+   {
+    "id": "miryang_maneosa",
+    "name": "만어사",
+    "guide": false
+   },
+   {
+    "id": "miryang_market",
+    "name": "밀양아리랑시장",
     "guide": false
    }
   ],

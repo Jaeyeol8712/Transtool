@@ -336,6 +336,118 @@
 "ov": false
 },
 {
+"id": "goseong",
+"name": "고성",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "inje",
+"name": "인제",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "hongcheon",
+"name": "홍천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gangjin",
+"name": "강진",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "haenam",
+"name": "해남",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "wando",
+"name": "완도",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "jindo",
+"name": "진도",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gochang",
+"name": "고창",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "buan",
+"name": "부안",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "muju",
+"name": "무주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "iksan",
+"name": "익산",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeongju",
+"name": "영주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "mungyeong",
+"name": "문경",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeongdeok",
+"name": "영덕",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "uljin",
+"name": "울진",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "miryang",
+"name": "밀양",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
 "id": "tokyo",
 "name": "도쿄",
 "cc": "jp",

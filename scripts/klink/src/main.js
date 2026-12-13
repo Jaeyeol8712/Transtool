@@ -13,7 +13,7 @@ function init() {
   setLang(l); v2First(); setKindTimes(S.trip, tripKind()); buildShell();
   if (S._replan) { delete S._replan; if (S.saved.length) { try { S.plan = generatePlan(); } catch (e) { S.plan = null; } } persist(); }
   if (S.plan && S.plan.days && S.plan.days.some(d => d.stops.some(x => x.id && !PBY[x.id]))) S.plan = S.saved.length ? generatePlan() : null;
-  loadAround(() => { if (S.ui.tab !== 'saved') renderPanel(); });
+  loadAround(() => { if (S.ui.tab !== 'saved') renderPanel(); try { renderStage(true); } catch (e) {} });
   renderChrome(); renderPanel(); safeStage();
   if (course) { try { loadCourse(course); } catch (e) { console.error(e); } try { history.replaceState(null, '', '#' + h); } catch (e) {} }
   v2Splash();   // 2026-12-07 리디자인: 첫 안내 창 대신 시작 화면(하루 첫 실행)

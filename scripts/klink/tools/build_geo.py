@@ -91,6 +91,82 @@ GU_T = {
  '완산구':['完山区','Wansan-gu','完山区'],'군산시':['群山市','Gunsan-si','群山市'],'목포시':['木浦市','Mokpo-si','木浦市'],'단양군':['丹阳郡','Danyang-gun','丹陽郡'],'포항시남구':['浦项市南区','Nam-gu, Pohang','浦項市南区'],'포항시북구':['浦项市北区','Buk-gu, Pohang','浦項市北区'],'속초시':['束草市','Sokcho-si','束草市'],'춘천시':['春川市','Chuncheon-si','春川市'],'통영시':['统营市','Tongyeong-si','統営市'],'울주군':['蔚州郡','Ulju-gun','蔚州郡'],'담양군':['潭阳郡','Damyang-gun','潭陽郡'],'가평군':['加平郡','Gapyeong-gun','加平郡'],'연수구':['延寿区','Yeonsu-gu','延寿区'],'남동구':['南洞区','Namdong-gu','南洞区'],'남구':['南区','Nam-gu','南区'],'부평구':['富平区','Bupyeong-gu','富平区'],'계양구':['桂阳区','Gyeyang-gu','桂陽区'],'수성구':['寿城区','Suseong-gu','寿城区'],'달서구':['达西区','Dalseo-gu','達西区'],'덕진구':['德津区','Deokjin-gu','徳津区'],
 }
 ZONES = {
+ 'goseong': [
+           ('goseong_z_north', ['goseong_unification', 'goseong_hwajinpo', 'goseong_castle', 'goseong_geonbongsa', 'goseong_geojin'], ['북쪽 (전망대·화진포·거진)', '北部', 'North (observatory, Hwajinpo)', '北部']),
+           ('goseong_z_south', ['goseong_wanggok', 'goseong_cheonhakjeong', 'goseong_ayajin'], ['남쪽 해안 (왕곡마을·천학정)', '南部海岸', 'South coast', '南の海岸']),
+],
+ 'inje': [
+           ('inje_z_town', ['inje_birch', 'inje_museum', 'inje_market', 'inje_naerincheon', 'inje_bangtae'], ['인제읍·기린면', '麟蹄邑', 'Inje town & Girin', '麟蹄邑']),
+           ('inje_z_north', ['inje_baekdamsa', 'inje_yongdae'], ['북면 (백담사·용대리)', '北面', 'Buk-myeon (Baekdamsa)', '北面']),
+],
+ 'hongcheon': [
+           ('hongcheon_z_west', ['hongcheon_vivaldi', 'hongcheon_alpaca'], ['서쪽 (비발디파크·알파카월드)', '西部', 'West (Vivaldi, Alpaca World)', '西部']),
+           ('hongcheon_z_town', ['hongcheon_sutasa', 'hongcheon_market', 'hongcheon_garisan'], ['홍천읍·수타사', '洪川邑', 'Hongcheon town & Sutasa', '洪川邑']),
+           ('hongcheon_z_east', ['hongcheon_ginkgo', 'hongcheon_sambong'], ['내면 (은행나무숲·삼봉)', '内面', 'Nae-myeon (ginkgo forest)', '内面']),
+],
+ 'gangjin': [
+           ('gangjin_z_town', ['gangjin_yeongnang', 'gangjin_market', 'gangjin_muwisa'], ['강진읍·성전면', '康津邑', 'Gangjin town', '康津邑']),
+           ('gangjin_z_doam', ['gangjin_dasan', 'gangjin_baengnyeonsa', 'gangjin_gaudo', 'gangjin_celadon'], ['도암·대구면 (다산초당·청자)', '道岩·大口面', 'Doam & Daegu (Dasan, celadon)', '道岩・大口面']),
+],
+ 'haenam': [
+           ('haenam_z_town', ['haenam_nogudang', 'haenam_market', 'haenam_daeheungsa', 'haenam_cablecar'], ['해남읍·두륜산', '海南邑·头轮山', 'Haenam town & Duryunsan', '海南邑・頭輪山']),
+           ('haenam_z_south', ['haenam_ttangkkeut', 'haenam_mihwangsa'], ['송지면 (땅끝·미황사)', '松旨面', "Songji (Land's End)", '松旨面']),
+           ('haenam_z_west', ['haenam_usuyeong'], ['문내면 (우수영)', '门内面', 'Munnae (Usuyeong)', '門内面']),
+],
+ 'wando': [
+           ('wando_z_town', ['wando_tower', 'wando_port', 'wando_cheonghaejin', 'wando_myeongsa'], ['완도읍·신지 (항구·타워·해변)', '莞岛邑·新智', 'Wando town & Sinji', '莞島邑・新智']),
+           ('wando_z_west', ['wando_jeongdori', 'wando_arboretum'], ['서쪽 (구계등·수목원)', '西部', 'West (Gugyedeung, arboretum)', '西部']),
+           ('wando_z_cheongsan', ['wando_cheongsando'], ['청산도', '青山岛', 'Cheongsando', '青山島']),
+],
+ 'jindo': [
+           ('jindo_z_north', ['jindo_uldolmok', 'jindo_yongjang'], ['북쪽 (울돌목·용장산성)', '北部', 'North (Uldolmok)', '北部']),
+           ('jindo_z_town', ['jindo_dog', 'jindo_market', 'jindo_unrim'], ['진도읍·의신면', '珍岛邑', 'Jindo town', '珍島邑']),
+           ('jindo_z_coast', ['jindo_sea', 'jindo_sebang'], ['해안 (바닷길·세방낙조)', '海岸', 'Coast (sea road, sunset)', '海岸']),
+],
+ 'gochang': [
+           ('gochang_z_town', ['gochang_eupseong', 'gochang_market', 'gochang_dolmen'], ['고창읍 (읍성·고인돌)', '高敞邑', 'Gochang town', '高敞邑']),
+           ('gochang_z_seonun', ['gochang_seonunsa', 'gochang_eel'], ['아산면 (선운사)', '雅山面', 'Asan (Seonunsa)', '雅山面']),
+           ('gochang_z_west', ['gochang_barley', 'gochang_gusipo'], ['서쪽 (청보리밭·구시포)', '西部', 'West (barley, beach)', '西部']),
+],
+ 'buan': [
+           ('buan_z_west', ['buan_chaeseokgang', 'buan_jeokbyeok', 'buan_byeonsan'], ['변산 해안 (채석강·적벽강)', '边山海岸', 'Byeonsan coast', '辺山海岸']),
+           ('buan_z_south', ['buan_naesosa', 'buan_gomso', 'buan_jikso'], ['진서면·내변산 (내소사·곰소)', '镇西面', 'Jinseo & inner Byeonsan', '鎮西面']),
+           ('buan_z_town', ['buan_market'], ['부안읍', '扶安邑', 'Buan town', '扶安邑']),
+],
+ 'muju': [
+           ('muju_z_town', ['muju_bandi', 'muju_wine', 'muju_market', 'muju_jeoksang'], ['무주읍·적상면', '茂朱邑', 'Muju town & Jeoksang', '茂朱邑']),
+           ('muju_z_seolcheon', ['muju_deogyusan', 'muju_gucheondong', 'muju_taekwondo'], ['설천면 (덕유산·구천동·태권도원)', '雪川面', 'Seolcheon (Deogyusan)', '雪川面']),
+],
+ 'iksan': [
+           ('iksan_z_city', ['iksan_market'], ['익산역 시내', '益山站市区', 'Downtown by the station', '益山駅市内']),
+           ('iksan_z_baekje', ['iksan_mireuksa', 'iksan_wanggung', 'iksan_jewel', 'iksan_seodong'], ['금마·왕궁 (백제 유적)', '金马·王宫', 'Geumma & Wanggung (Baekje)', '金馬・王宮']),
+           ('iksan_z_north', ['iksan_nabawi', 'iksan_set'], ['북쪽 (나바위성당·세트장)', '北部', 'North (church, film set)', '北部']),
+],
+ 'yeongju': [
+           ('yeongju_z_city', ['yeongju_modern', 'yeongju_insam'], ['시내·풍기', '市区·丰基', 'Downtown & Punggi', '市内・豊基']),
+           ('yeongju_z_north', ['yeongju_sosu', 'yeongju_seonbi', 'yeongju_buseoksa', 'yeongju_huibang'], ['북쪽 (소수서원·부석사·소백산)', '北部', 'North (Sosu, Buseoksa)', '北部']),
+           ('yeongju_z_south', ['yeongju_museom'], ['문수면 (무섬마을)', '文殊面', 'Munsu (Museom)', '文殊面']),
+],
+ 'mungyeong': [
+           ('mungyeong_z_saejae', ['mungyeong_saejae', 'mungyeong_set'], ['문경읍 (새재·세트장)', '闻庆邑', 'Mungyeong-eup (Saejae)', '聞慶邑']),
+           ('mungyeong_z_center', ['mungyeong_railbike', 'mungyeong_gomo', 'mungyeong_coal'], ['마성·가은 (철로자전거·석탄박물관)', '麻城·加恩', 'Maseong & Gaeun', '麻城・加恩']),
+           ('mungyeong_z_city', ['mungyeong_market'], ['점촌 시내', '店村市区', 'Jeomchon', '店村']),
+],
+ 'yeongdeok': [
+           ('yeongdeok_z_south', ['yeongdeok_ganggu'], ['강구항', '江口港', 'Ganggu Port', '江口港']),
+           ('yeongdeok_z_mid', ['yeongdeok_haemaji', 'yeongdeok_windfarm', 'yeongdeok_chayu'], ['해맞이공원·축산', '迎日公园·丑山', 'Haemaji Park & Chuksan', '日の出公園・丑山']),
+           ('yeongdeok_z_north', ['yeongdeok_goesi', 'yeongdeok_goraebul'], ['영해·병곡 (괴시리·고래불)', '宁海·柄谷', 'Yeonghae & Byeonggok', '寧海・柄谷']),
+],
+ 'uljin': [
+           ('uljin_z_north', ['uljin_deokgu', 'uljin_jukbyeon'], ['북쪽 (덕구온천·죽변)', '北部', 'North (hot spring, Jukbyeon)', '北部']),
+           ('uljin_z_mid', ['uljin_bulyeongsa', 'uljin_seongnyugul', 'uljin_mangyang'], ['울진읍·근남 (불영사·성류굴)', '蔚珍邑·近南', 'Uljin town & Geunnam', '蔚珍邑・近南']),
+           ('uljin_z_south', ['uljin_hupo', 'uljin_skywalk'], ['후포', '厚浦', 'Hupo', '厚浦']),
+],
+ 'miryang': [
+           ('miryang_z_town', ['miryang_yeongnamnu', 'miryang_market', 'miryang_wiyangji'], ['시내·부북면 (영남루·위양지)', '市区', 'Downtown & Bubuk', '市内']),
+           ('miryang_z_east', ['miryang_eoreumgol', 'miryang_cablecar', 'miryang_pyochungsa'], ['산내·단장면 (얼음골·표충사)', '山内·丹场面', 'Sannae & Danjang', '山内・丹場面']),
+           ('miryang_z_south', ['miryang_maneosa'], ['삼랑진 (만어사)', '三浪津', 'Samnangjin', '三浪津']),
+],
  'jinju': [
            ('jinju_z_city', ['jinju_fortress', 'jinju_chokseoknu', 'jinju_museum', 'jinju_jungang', 'jinju_nongae', 'jinju_namgang'], ['진주성·시내', '晋州城·市区', 'Jinjuseong & downtown', '晋州城・市内']),
            ('jinju_z_lake', ['jinju_jinyangho'], ['진양호', '晋阳湖', 'Jinyangho', '晋陽湖']),

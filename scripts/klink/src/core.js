@@ -65,7 +65,23 @@ const REGIONS = {
   boseong: { lat: 34.77, lng: 127.08, sub: false, air: 'ICN', fromSeoul: 270, t: ["보성", "宝城", "Boseong", "宝城"] },
   yangpyeong: { lat: 37.49, lng: 127.49, sub: false, air: 'ICN', fromSeoul: 70, t: ["양평", "杨平", "Yangpyeong", "楊平"] },
   donghae: { lat: 37.52, lng: 129.11, sub: false, air: 'ICN', fromSeoul: 150, t: ["동해", "东海", "Donghae", "東海"] },
-  gurye: { lat: 35.2, lng: 127.46, sub: false, air: 'ICN', fromSeoul: 210, t: ["구례", "求礼", "Gurye", "求礼"] }
+  gurye: { lat: 35.2, lng: 127.46, sub: false, air: 'ICN', fromSeoul: 210, t: ["구례", "求礼", "Gurye", "求礼"] },
+  goseong: { lat: 38.38, lng: 128.47, sub: false, air: 'ICN', fromSeoul: 210, t: ["고성", "高城", "Goseong", "高城"] },
+  inje: { lat: 38.07, lng: 128.17, sub: false, air: 'ICN', fromSeoul: 120, t: ["인제", "麟蹄", "Inje", "麟蹄"] },
+  hongcheon: { lat: 37.7, lng: 127.89, sub: false, air: 'ICN', fromSeoul: 90, t: ["홍천", "洪川", "Hongcheon", "洪川"] },
+  gangjin: { lat: 34.64, lng: 126.77, sub: false, air: 'ICN', fromSeoul: 300, t: ["강진", "康津", "Gangjin", "康津"] },
+  haenam: { lat: 34.57, lng: 126.6, sub: false, air: 'ICN', fromSeoul: 300, t: ["해남", "海南", "Haenam", "海南"] },
+  wando: { lat: 34.31, lng: 126.75, sub: false, air: 'ICN', fromSeoul: 330, t: ["완도", "莞岛", "Wando", "莞島"] },
+  jindo: { lat: 34.49, lng: 126.26, sub: false, air: 'ICN', fromSeoul: 330, t: ["진도", "珍岛", "Jindo", "珍島"] },
+  gochang: { lat: 35.43, lng: 126.7, sub: false, air: 'ICN', fromSeoul: 210, t: ["고창", "高敞", "Gochang", "高敞"] },
+  buan: { lat: 35.68, lng: 126.6, sub: false, air: 'ICN', fromSeoul: 210, t: ["부안", "扶安", "Buan", "扶安"] },
+  muju: { lat: 35.97, lng: 127.7, sub: false, air: 'ICN', fromSeoul: 180, t: ["무주", "茂朱", "Muju", "茂朱"] },
+  iksan: { lat: 35.96, lng: 126.98, sub: false, air: 'ICN', fromSeoul: 90, t: ["익산", "益山", "Iksan", "益山"] },
+  yeongju: { lat: 36.82, lng: 128.62, sub: false, air: 'ICN', fromSeoul: 120, t: ["영주", "荣州", "Yeongju", "栄州"] },
+  mungyeong: { lat: 36.66, lng: 128.15, sub: false, air: 'ICN', fromSeoul: 150, t: ["문경", "闻庆", "Mungyeong", "聞慶"] },
+  yeongdeok: { lat: 36.42, lng: 129.37, sub: false, air: 'ICN', fromSeoul: 240, t: ["영덕", "盈德", "Yeongdeok", "盈徳"] },
+  uljin: { lat: 36.99, lng: 129.4, sub: false, air: 'ICN', fromSeoul: 240, t: ["울진", "蔚珍", "Uljin", "蔚珍"] },
+  miryang: { lat: 35.5, lng: 128.75, sub: false, air: 'ICN', fromSeoul: 150, t: ["밀양", "密阳", "Miryang", "密陽"] }
 };
 const KR_IDS = Object.keys(REGIONS);
 for (const r of KR_IDS) REGIONS[r].cc = 'kr';
@@ -221,9 +237,57 @@ const STAYS = [
   ["donghae_stay_station", "donghae", 37.495, 129.12, ["동해역·천곡동 주변", "东海站·天谷洞周边", "Donghae Station & Cheongok-dong", "東海駅・天谷洞周辺"], ["KTX로 도착해 추암·시내에 가까워요", "乘KTX抵达，靠近湫岩和市区", "Arrive by KTX; close to Chuam and downtown", "KTXで着いて湫岩・市内に近い"]],
   ["gurye_stay_town", "gurye", 35.206, 127.463, ["구례읍 시내", "求礼邑市区", "Gurye town", "求礼邑市内"], ["5일장과 사성암·화엄사로 가기 편해요", "去五日集市、四圣庵和华严寺方便", "Handy for the market, Saseongam and Hwaeomsa", "五日市や四聖庵・華厳寺に行きやすい"]],
   ["gurye_stay_hwaeom", "gurye", 35.252, 127.493, ["화엄사 입구", "华严寺入口", "Hwaeomsa entrance", "華厳寺入口"], ["아침 절 산책과 지리산 등산에 좋아요", "适合清晨游寺和登智异山", "Good for early temple walks and Jirisan hikes", "朝の寺散歩や智異山登山に向く"]],
+  ["goseong_stay_ganseong", "goseong", 38.378, 128.468, ["간성·거진 주변", "杆城·巨津周边", "Ganseong & Geojin", "杆城・巨津周辺"], ["통일전망대와 화진포에 가까워요", "Close to the observatory and Hwajinpo", "Close to the observatory and Hwajinpo", "Close to the observatory and Hwajinpo"]],
+  ["goseong_stay_south", "goseong", 38.29, 128.548, ["아야진·토성면 해변", "鹅也津海边", "Ayajin & Toseong coast", "アヤジン海辺"], ["속초와 가깝고 해변 산책이 편해요", "Near Sokcho with easy beach walks", "Near Sokcho with easy beach walks", "Near Sokcho with easy beach walks"]],
+  ["inje_stay_town", "inje", 38.068, 128.17, ["인제읍 시내", "麟蹄邑市区", "Inje town", "麟蹄邑市内"], ["자작나무숲과 래프팅에 가까워요", "Close to the birch forest and rafting", "Close to the birch forest and rafting", "Close to the birch forest and rafting"]],
+  ["inje_stay_yongdae", "inje", 38.2, 128.35, ["용대리·백담 입구", "龙垈里", "Yongdae-ri & Baekdam entrance", "龍垈里"], ["백담사와 설악산에 가까워요", "Close to Baekdamsa and Seoraksan", "Close to Baekdamsa and Seoraksan", "Close to Baekdamsa and Seoraksan"]],
+  ["hongcheon_stay_town", "hongcheon", 37.696, 127.887, ["홍천읍 시내", "洪川邑市区", "Hongcheon town", "洪川邑市内"], ["수타사·시장에 가까워요", "Close to Sutasa and the market", "Close to Sutasa and the market", "Close to Sutasa and the market"]],
+  ["hongcheon_stay_vivaldi", "hongcheon", 37.646, 127.683, ["비발디파크 주변", "维瓦尔第公园周边", "Vivaldi Park area", "ヴィヴァルディパーク周辺"], ["리조트와 알파카월드에 가까워요", "Close to the resort and Alpaca World", "Close to the resort and Alpaca World", "Close to the resort and Alpaca World"]],
+  ["gangjin_stay_town", "gangjin", 34.642, 126.768, ["강진읍 시내", "康津邑市区", "Gangjin town", "康津邑市内"], ["영랑생가·시장을 걸어서 다녀요", "Walk to the poet's house and market", "Walk to the poet's house and market", "Walk to the poet's house and market"]],
+  ["gangjin_stay_doam", "gangjin", 34.585, 126.765, ["도암면 (다산초당 주변)", "道岩面", "Doam (near Dasan Chodang)", "道岩面"], ["다산초당·백련사·가우도에 가까워요", "Close to Dasan Chodang, Baengnyeonsa and Gaudo", "Close to Dasan Chodang, Baengnyeonsa and Gaudo", "Close to Dasan Chodang, Baengnyeonsa and Gaudo"]],
+  ["haenam_stay_town", "haenam", 34.573, 126.598, ["해남읍 시내", "海南邑市区", "Haenam town", "海南邑市内"], ["대흥사·녹우당으로 가기 편해요", "Handy for Daeheungsa and Nogudang", "Handy for Daeheungsa and Nogudang", "Handy for Daeheungsa and Nogudang"]],
+  ["haenam_stay_ttangkkeut", "haenam", 34.3, 126.527, ["땅끝마을", "土末村", "Ttangkkeut Village", "地の果て村"], ["땅끝 해돋이와 미황사에 가까워요", "Close to Land's End sunrise and Mihwangsa", "Close to Land's End sunrise and Mihwangsa", "Close to Land's End sunrise and Mihwangsa"]],
+  ["wando_stay_port", "wando", 34.313, 126.757, ["완도항 주변", "莞岛港周边", "Wando Port area", "莞島港周辺"], ["청산도 배 타기와 완도타워에 가까워요", "Close to ferries and Wando Tower", "Close to ferries and Wando Tower", "Close to ferries and Wando Tower"]],
+  ["wando_stay_sinji", "wando", 34.322, 126.835, ["신지 명사십리", "新智明沙十里", "Sinji Myeongsasimni", "新智明沙十里"], ["해변 숙박에 좋아요", "Good for a beach stay", "Good for a beach stay", "Good for a beach stay"]],
+  ["jindo_stay_town", "jindo", 34.487, 126.263, ["진도읍 시내", "珍岛邑市区", "Jindo town", "珍島邑市内"], ["운림산방·진돗개테마파크에 가까워요", "Close to Unrim Sanbang and the dog park", "Close to Unrim Sanbang and the dog park", "Close to Unrim Sanbang and the dog park"]],
+  ["jindo_stay_bridge", "jindo", 34.565, 126.31, ["진도대교·녹진 주변", "珍岛大桥周边", "Jindo Bridge area", "珍島大橋周辺"], ["울돌목과 해남 오가기에 편해요", "Handy for Uldolmok and Haenam", "Handy for Uldolmok and Haenam", "Handy for Uldolmok and Haenam"]],
+  ["gochang_stay_town", "gochang", 35.434, 126.702, ["고창읍 시내", "高敞邑市区", "Gochang town", "高敞邑市内"], ["읍성·고인돌에 가까워요", "Close to the fortress and dolmens", "Close to the fortress and dolmens", "Close to the fortress and dolmens"]],
+  ["gochang_stay_seonun", "gochang", 35.505, 126.597, ["선운사 입구", "禅云寺入口", "Seonunsa entrance", "禅雲寺入口"], ["아침 절 산책과 장어 거리에 가까워요", "Close to the temple and eel street", "Close to the temple and eel street", "Close to the temple and eel street"]],
+  ["buan_stay_gyeokpo", "buan", 35.624, 126.472, ["격포항 주변", "格浦港周边", "Gyeokpo Port area", "格浦港周辺"], ["채석강 노을을 걸어서 봐요", "Walk to the Chaeseokgang sunset", "Walk to the Chaeseokgang sunset", "Walk to the Chaeseokgang sunset"]],
+  ["buan_stay_town", "buan", 35.73, 126.733, ["부안읍 시내", "扶安邑市区", "Buan town", "扶安邑市内"], ["버스로 도착해 쉬기 좋아요", "Easy rest after arriving by bus", "Easy rest after arriving by bus", "Easy rest after arriving by bus"]],
+  ["muju_stay_resort", "muju", 35.89, 127.739, ["덕유산리조트 주변", "德裕山度假村周边", "Deogyusan Resort area", "徳裕山リゾート周辺"], ["곤돌라와 구천동 계곡에 가까워요", "Close to the gondola and valley", "Close to the gondola and valley", "Close to the gondola and valley"]],
+  ["muju_stay_town", "muju", 36.007, 127.661, ["무주읍 시내", "茂朱邑市区", "Muju town", "茂朱邑市内"], ["반디랜드·시장·와인동굴에 가까워요", "Close to Bandi Land, the market and wine cave", "Close to Bandi Land, the market and wine cave", "Close to Bandi Land, the market and wine cave"]],
+  ["iksan_stay_station", "iksan", 35.941, 126.948, ["익산역 주변", "益山站周边", "Iksan Station area", "益山駅周辺"], ["KTX로 도착해 바로 쉬기 좋아요", "Rest right after arriving by KTX", "Rest right after arriving by KTX", "Rest right after arriving by KTX"]],
+  ["iksan_stay_geumma", "iksan", 36.005, 127.055, ["금마면 (서동공원 주변)", "金马面", "Geumma (near Seodong Park)", "金馬面"], ["미륵사지·왕궁리에 가까워요", "Close to Mireuksa and Wanggung-ri", "Close to Mireuksa and Wanggung-ri", "Close to Mireuksa and Wanggung-ri"]],
+  ["yeongju_stay_station", "yeongju", 36.811, 128.624, ["영주역·시내", "荣州站·市区", "Yeongju Station & downtown", "栄州駅・市内"], ["기차로 도착해 시내 골목을 걸어요", "Arrive by train and walk downtown", "Arrive by train and walk downtown", "Arrive by train and walk downtown"]],
+  ["yeongju_stay_sunheung", "yeongju", 36.93, 128.58, ["순흥면 (소수서원·선비촌)", "顺兴面", "Sunheung (Sosu Seowon)", "順興面"], ["선비촌 한옥 숙박 · 부석사에 가까워요", "Hanok stays near Buseoksa", "Hanok stays near Buseoksa", "Hanok stays near Buseoksa"]],
+  ["mungyeong_stay_saejae", "mungyeong", 36.755, 128.085, ["문경새재 입구", "闻庆鸟岭入口", "Saejae entrance", "聞慶セジェ入口"], ["아침 새재길 산책에 좋아요", "Good for an early Saejae walk", "Good for an early Saejae walk", "Good for an early Saejae walk"]],
+  ["mungyeong_stay_jeomchon", "mungyeong", 36.588, 128.193, ["점촌 시내", "店村市区", "Jeomchon downtown", "店村市内"], ["버스로 도착해 시장에 가까워요", "Close to the market after arriving by bus", "Close to the market after arriving by bus", "Close to the market after arriving by bus"]],
+  ["yeongdeok_stay_ganggu", "yeongdeok", 36.36, 129.387, ["강구항 주변", "江口港周边", "Ganggu Port area", "江口港周辺"], ["대게거리를 걸어서 다녀요", "Walk to snow-crab street", "Walk to snow-crab street", "Walk to snow-crab street"]],
+  ["yeongdeok_stay_coast", "yeongdeok", 36.43, 129.41, ["창포·해맞이공원 해안", "菖蒲海岸", "Changpo coast", "菖蒲海岸"], ["해돋이와 풍차 전망에 가까워요", "Close to sunrise and wind-farm views", "Close to sunrise and wind-farm views", "Close to sunrise and wind-farm views"]],
+  ["uljin_stay_town", "uljin", 36.993, 129.4, ["울진읍 시내", "蔚珍邑市区", "Uljin town", "蔚珍邑市内"], ["성류굴·망양정·죽변에 가까워요", "Close to the cave, pavilion and Jukbyeon", "Close to the cave, pavilion and Jukbyeon", "Close to the cave, pavilion and Jukbyeon"]],
+  ["uljin_stay_hupo", "uljin", 36.679, 129.452, ["후포항 주변", "厚浦港周边", "Hupo Port area", "厚浦港周辺"], ["스카이워크와 대게 식당에 가까워요", "Close to the skywalk and crab restaurants", "Close to the skywalk and crab restaurants", "Close to the skywalk and crab restaurants"]],
+  ["miryang_stay_town", "miryang", 35.49, 128.75, ["밀양 시내 (영남루 주변)", "密阳市区", "Downtown (near Yeongnamnu)", "密陽市内"], ["영남루 야경과 시장을 걸어요", "Walk to the pavilion night view and market", "Walk to the pavilion night view and market", "Walk to the pavilion night view and market"]],
+  ["miryang_stay_sannae", "miryang", 35.57, 128.975, ["산내면 (얼음골 주변)", "山内面", "Sannae (near Ice Valley)", "山内面"], ["케이블카·표충사에 가까워요", "Close to the cable car and Pyochungsa", "Close to the cable car and Pyochungsa", "Close to the cable car and Pyochungsa"]],
 ].concat(OVD.stays).map(([id, r, lat, lng, t, st]) => ({ id, r, lat, lng, t, st }));
 const STAY_BY = Object.fromEntries(STAYS.map(s => [s.id, s]));
 const REGION_TAG = {
+  goseong: ["통일전망대와 화진포, 최북단 동해안", "统一瞭望台与花津浦，最北端东海岸", "Northernmost east coast of the Unification Observatory and Hwajinpo", "統一展望台と花津浦、最北端の東海岸"],
+  inje: ["자작나무숲과 백담사, 내린천 래프팅의 산골", "白桦林、百潭寺和内麟川漂流的山乡", "Mountain county of birch forests, Baekdamsa and river rafting", "シラカバ林と百潭寺、内麟川ラフティングの山里"],
+  hongcheon: ["비발디파크와 은행나무숲, 숲 휴양림의 고을", "维瓦尔第公园、银杏林和森林休养林之乡", "County of Vivaldi Park, a ginkgo forest and recreation forests", "ヴィヴァルディパークとイチョウ林、森の休養林の町"],
+  gangjin: ["다산초당과 고려청자, 남도 답사 1번지", "茶山草堂与高丽青瓷，南道探访第一站", "Dasan Chodang and Goryeo celadon in the south", "茶山草堂と高麗青磁、南道探訪の一番地"],
+  haenam: ["땅끝마을과 대흥사, 울돌목의 남쪽 끝", "土末村、大兴寺和鸣梁海峡的最南端", "Southern tip with Land's End, Daeheungsa and Uldolmok", "地の果て村と大興寺、鳴梁海峡の南の果て"],
+  wando: ["청산도와 장보고 청해진, 전복의 섬", "青山岛、张保皋清海镇与鲍鱼之岛", "Island of Cheongsando, Jang Bogo's base and abalone", "青山島と張保皐の清海鎮、アワビの島"],
+  jindo: ["신비의 바닷길과 운림산방, 울돌목의 섬", "神秘海路、云林山房和鸣梁海峡之岛", "Island of the sea-parting road, Unrim Sanbang and Uldolmok", "神秘の海道と雲林山房、鳴梁海峡の島"],
+  gochang: ["선운사와 고인돌, 청보리밭의 서해안 고을", "禅云寺、支石墓和青麦田的西海岸小城", "West-coast county of Seonunsa, dolmens and barley fields", "禅雲寺と支石墓、青麦畑の西海岸の町"],
+  buan: ["채석강과 내소사, 변산반도의 바다", "采石江、来苏寺和边山半岛之海", "Byeonsan Peninsula of Chaeseokgang cliffs and Naesosa", "采石江と来蘇寺、辺山半島の海"],
+  muju: ["덕유산과 구천동, 반딧불이의 산골", "德裕山、九千洞和萤火虫的山乡", "Mountain county of Deogyusan, Gucheondong and fireflies", "徳裕山と九千洞、ホタルの山里"],
+  iksan: ["미륵사지와 왕궁리, 백제 세계유산의 도시", "弥勒寺址与王宫里，百济世界遗产之城", "City of Baekje World Heritage at Mireuksa and Wanggung-ri", "弥勒寺址と王宮里、百済の世界遺産の街"],
+  yeongju: ["부석사와 소수서원, 선비의 고을", "浮石寺与绍修书院，士人之乡", "Town of scholars with Buseoksa and Sosu Seowon", "浮石寺と紹修書院、ソンビの町"],
+  mungyeong: ["문경새재와 철로자전거, 옛길의 고을", "闻庆鸟岭与铁路自行车，古道之乡", "Town of old roads with Mungyeong Saejae and rail bikes", "聞慶セジェとレールバイク、古道の町"],
+  yeongdeok: ["대게와 해맞이공원, 블루로드의 동해안", "大蟹、迎日公园和蓝路的东海岸", "East coast of snow crab, sunrise park and the Blue Road", "ズワイガニと日の出公園、ブルーロードの東海岸"],
+  uljin: ["온천과 동굴, 대게 항구의 동해안", "温泉、洞窟和大蟹港口的东海岸", "East coast of hot springs, caves and crab ports", "温泉と洞窟、ズワイガニの港の東海岸"],
+  miryang: ["영남루와 얼음골, 케이블카의 영남 고을", "岭南楼、冰谷和缆车之乡", "Town of Yeongnamnu, Ice Valley and a mountain cable car", "嶺南楼と氷谷、ケーブルカーの町"],
   jinju: ["남강 위 진주성과 촉석루, 육회비빔밥의 도시", "南江畔的晋州城与矗石楼，生拌牛肉拌饭之城", "City of Jinjuseong and Chokseongnu on the Namgang", "南江の晋州城と矗石楼、ユッケビビンバの街"],
   samcheok: ["동굴과 해상케이블카, 장호항의 동해안", "洞窟、海上缆车和庄湖港的东海岸", "East coast of caves, a sea cable car and Jangho Port", "洞窟と海上ケーブルカー、荘湖港の東海岸"],
   yeongwol: ["단종 유적과 동강, 별 보는 천문대의 강원 고을", "端宗遗迹、东江与观星天文台的江原小城", "Gangwon town of King Danjong sites, the Donggang and a stargazing observatory", "端宗の遺跡と東江、星の天文台がある江原の町"],
@@ -283,7 +347,7 @@ for (const [r, reg] of Object.entries(GEO.regions)) for (const d of reg.district
 for (const p of PLACES) p.dist = GEO.pd[p.id];
 
 /* ---------- 어라운드툴 연결 데이터 ---------- */
-// build.py가 만드는 /klink/around.json. 빌드 때 넣어 둔 사본으로 먼저 그리고, 사이트에서는 최신본을 다시 읽는다.
+// build.py가 만드는 /klink/around-lite.json(2026-12-13: 페이지에 넣지 않고 따로 받아 첫 화면을 가볍게).
 let AROUND = window.__AROUND__ || null;
 const JEJU_SI = { jj_city: '제주시', jj_aewol: '제주시', jj_hallim: '제주시', jj_halla: '제주시', jj_andeok: '서귀포시', jj_jungmun: '서귀포시', jj_seogwipo: '서귀포시', jj_seongsan: '서귀포시' };
 const aroundRegion = r => (AROUND && AROUND.regions && AROUND.regions[r]) || null;
@@ -294,7 +358,7 @@ function aroundGu(did) {
 }
 function loadAround(done) {
   if (!/^https?:$/.test(location.protocol) || !/aroundtool\.com$|^localhost$/.test(location.hostname)) return;
-  fetch('around.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.regions) { AROUND = j; done && done(); } }).catch(() => {});
+  fetch('around-lite.json').then(r => r.ok ? r.json() : null).then(j => { if (j && j.regions) { AROUND = j; done && done(); } }).catch(() => {});
 }
 
 /* ---------- small helpers ---------- */
