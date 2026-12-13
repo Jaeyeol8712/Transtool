@@ -1,0 +1,157 @@
+C karuizawa jp 36.3485 138.6350 0 150 | 가루이자와|轻井泽|Karuizawa|軽井沢 | 숲속 별장 마을과 아웃렛 | Forest resort town and outlets
+A NRT 35.7720 140.3929 180 | 나리타 공항|成田机场|Narita (NRT)|成田空港
+A HND 35.5494 139.7798 150 | 하네다 공항|羽田机场|Haneda (HND)|羽田空港
+S kr_stay_station 36.3430 138.6350 | 가루이자와역 주변|轻井泽站周边|Karuizawa Station|軽井沢駅周辺 | 신칸센·아웃렛 권역 | Shinkansen and outlets
+S kr_stay_kyu 36.3580 138.6340 | 구 가루이자와|旧轻井泽|Kyu-Karuizawa|旧軽井沢 | 옛 별장 거리 | Old villa quarter
+Z krz_z1 | 역·구 가루이자와 | Station & Kyu-Karuizawa
+P krz_outlet shop 36.3410 138.6340 2 | 가루이자와 프린스 쇼핑 플라자|轻井泽王子购物广场|Karuizawa Prince Shopping Plaza|軽井沢・プリンスショッピングプラザ | 역 앞 대형 아웃렛 | Large outlet by the station
+P krz_ginza shop 36.3590 138.6340 1 | 구 가루이자와 긴자 거리|旧轻井泽银座|Kyu-Karuizawa Ginza Street|旧軽井沢銀座通り | 잼·빵 가게 거리 | Street of jam and bakery shops
+P krz_shaw palace 36.3620 138.6350 0.5 | 쇼 기념 예배당|肖纪念礼拜堂|Shaw Memorial Church|ショー記念礼拝堂 | 가루이자와 첫 교회 | Karuizawa's first church
+P krz_union palace 36.3600 138.6330 0.25 | 유니언 교회|联合教会|Karuizawa Union Church|ユニオンチャーチ | 목조 교회 | Wooden church
+P krz_kumoba nature 36.3510 138.6250 0.75 | 구모바 연못|云场池|Kumoba Pond|雲場池 | 단풍 비치는 연못 | Pond reflecting autumn leaves
+P krz_jam food 36.3590 138.6340 0.5 | 가루이자와 잼·소시지|轻井泽果酱|Karuizawa Jams & Sausages|軽井沢ジャム | 지역 특산 | Local specialties
+Z krz_z2 | 나카가루이자와·호시노 | Naka-Karuizawa & Hoshino
+P krz_harunire shop 36.3690 138.5960 1 | 하루니레 테라스|春榆露台|Harunire Terrace|ハルニレテラス | 숲속 상점 산책로 | Forest boardwalk of shops
+P krz_stonechurch palace 36.3700 138.5920 0.5 | 돌의 교회 (우치무라 간조 기념당)|石之教会|Stone Church|石の教会 | 돌과 유리 교회 | Stone and glass church
+P krz_kogera palace 36.3700 138.5930 0.5 | 가루이자와 고원 교회|高原教会|Karuizawa Kogen Church|軽井沢高原教会 | 숲속 교회 | Forest church
+P krz_tombo fun 36.3720 138.5950 1.5 | 돈보노유 온천|蜻蜓之汤|Tombo-no-Yu Onsen|トンボの湯 | 숲속 당일 온천 | Forest day onsen
+P krz_soba food 36.3480 138.6000 0.75 | 신슈 소바|信州荞麦面|Shinshu Soba|信州そば | 나가노 메밀국수 | Nagano buckwheat noodles
+Z krz_z3 | 근교 | Beyond
+P krz_shiraito nature 36.4300 138.5900 1 | 시라이토 폭포 (가루이자와)|白丝瀑布|Shiraito Falls, Karuizawa|白糸の滝 | 커튼 모양 폭포 | Curtain-like waterfall
+P krz_onioshidashi nature 36.4580 138.5280 1 | 오니오시다시엔|鬼押出园|Onioshidashi Park|鬼押出し園 | 화산 용암 정원 | Lava rock park
+P krz_usui nature 36.3430 138.6720 1 | 우스이 고개 전망대|碓冰峠瞭望台|Usui Pass Lookout|碓氷峠見晴台 | 경계 고개 전망 | Border pass lookout
+P krz_kusatsu fun 36.6220 138.5960 4 | 구사쓰 온천 (유바타케)|草津温泉|Kusatsu Onsen|草津温泉 | 유명 온천 마을 · 당일 | Famous onsen town day trip
+C kitakyushu jp 33.8834 130.8752 1 70 | 기타큐슈|北九州|Kitakyushu|北九州 | 모지코 레트로와 고쿠라성 | Mojiko Retro and Kokura Castle
+A KKJ 33.8459 131.0350 35 | 기타큐슈 공항|北九州机场|Kitakyushu Airport (KKJ)|北九州空港
+A FUK 33.5859 130.4511 70 | 후쿠오카 공항|福冈机场|Fukuoka Airport (FUK)|福岡空港
+S kq_stay_kokura 33.8860 130.8830 | 고쿠라역 주변|小仓站周边|Kokura Station|小倉駅周辺 | 시내 중심 | City centre
+S kq_stay_mojiko 33.9450 130.9620 | 모지코|门司港|Mojiko|門司港 | 항구 레트로 | Retro port
+Z kq_z1 | 고쿠라 | Kokura
+P kq_castle palace 33.8840 130.8740 1 | 고쿠라성|小仓城|Kokura Castle|小倉城 | 시내 천수각 | Downtown castle keep
+P kq_tanga food 33.8850 130.8790 1 | 단가 시장|旦过市场|Tanga Market|旦過市場 | 북쪽 부엌 시장 | 'Kitchen of Kitakyushu' market
+P kq_riverwalk shop 33.8830 130.8770 1 | 리버워크 기타큐슈|河岸步道北九州|Riverwalk Kitakyushu|リバーウォーク北九州 | 컬러 쇼핑몰 | Colourful shopping mall
+P kq_yakiudon food 33.8860 130.8800 0.5 | 고쿠라 야키우동|小仓炒乌冬|Kokura Yaki Udon|小倉焼うどん | 볶음 우동 발상지 | Birthplace of fried udon
+P kq_garden nature 33.8830 130.8740 0.5 | 고쿠라성 정원|小仓城庭园|Kokura Castle Garden|小倉城庭園 | 무가 정원 | Samurai garden
+P kq_manga palace 33.8860 130.8810 1 | 기타큐슈 만화 박물관|北九州漫画博物馆|Kitakyushu Manga Museum|北九州市漫画ミュージアム | 마쓰모토 레이지 만화관 | Manga museum
+Z kq_z2 | 모지코 | Mojiko
+P kq_mojiko_station palace 33.9450 130.9620 0.5 | 모지코역|门司港站|Mojiko Station|門司港駅 | 네오르네상스 역사 | Neo-Renaissance station
+P kq_bluewing nature 33.9460 130.9630 0.25 | 블루윙 모지 (도개교)|蓝翼门司|Blue Wing Moji|ブルーウィングもじ | 연인의 성지 도개교 | Lovers' drawbridge
+P kq_mojiko_tower nature 33.9470 130.9640 0.5 | 모지코 레트로 전망실|门司港怀旧展望室|Mojiko Retro Observation Room|門司港レトロ展望室 | 해협 전망 | Strait view
+P kq_mekari palace 33.9620 130.9650 0.5 | 메카리 신사|和布刈神社|Mekari Shrine|和布刈神社 | 해협 바로 앞 신사 | Shrine right on the strait
+Z kq_z3 | 야하타·근교 | Yahata & beyond
+P kq_sarakura nature 33.8550 130.8040 1 eve | 사라쿠라산 야경|皿仓山夜景|Mt Sarakura Night View|皿倉山夜景 | 신일본 3대 야경 | One of Japan's top night views
+P kq_kawachi nature 33.8350 130.7950 1 | 가와치 후지엔|河内藤园|Kawachi Fujien|河内藤園 | 등나무 꽃 터널 · 예약 | Wisteria tunnel; booking
+P kq_spaceworld palace 33.8730 130.8100 1.5 | 스페이스 LABO (기타큐슈 과학관)|北九州科学馆|Space LABO|スペースLABO | 과학관 | Science museum
+P kq_hiraodai nature 33.7600 130.8800 1.5 | 히라오다이 카르스트|平尾台|Hiraodai Karst Plateau|平尾台 | 석회암 고원 | Limestone plateau
+C aomori jp 40.8246 140.7400 0 150 | 아오모리|青森|Aomori|青森 | 네부타와 오이라세 계류, 사과의 고장 | Nebuta, Oirase Stream and apples
+A AOJ 40.7347 140.6908 40 | 아오모리 공항|青森机场|Aomori Airport (AOJ)|青森空港
+S ao_stay_station 40.8280 140.7340 | 아오모리역 주변|青森站周边|Aomori Station|青森駅周辺 | 시내 중심 | City centre
+S ao_stay_hirosaki 40.6030 140.4640 | 히로사키|弘前|Hirosaki|弘前 | 성하마을 | Castle town
+Z ao_z1 | 아오모리 시내 | Aomori city
+P ao_nebuta palace 40.8290 140.7350 1 | 네부타의 집 와랏세|睡魔之家|Nebuta Museum WA-RASSE|ねぶたの家ワ・ラッセ | 거대 등불 수레 전시 | Giant festival floats
+P ao_furukawa food 40.8240 140.7400 1 | 노케돈 (후루카와 시장)|自选海鲜盖饭|Nokkedon at Furukawa Market|のっけ丼 | 골라 얹는 해산물 덮밥 | Build-your-own seafood bowl
+P ao_asamushi palace 40.8180 140.7340 0.5 | A-FACTORY (사과 시드르 공방)|A-FACTORY|A-Factory|A-FACTORY | 사과 시드르 공방 | Apple cider workshop
+P ao_sannai palace 40.8120 140.6960 1.5 | 산나이마루야마 유적|三内丸山遗址|Sannai-Maruyama Site|三内丸山遺跡 | 조몬 시대 유적 · 세계유산 | Jomon village, World Heritage
+P ao_museum palace 40.8100 140.7000 1.5 | 아오모리 현립 미술관|青森县立美术馆|Aomori Museum of Art|青森県立美術館 | 나라 요시토모 아오모리견 | Yoshitomo Nara's Aomori Dog
+Z ao_z2 | 핫코다·오이라세 | Hakkoda & Oirase
+P ao_oirase nature 40.5700 140.9500 3 | 오이라세 계류|奥入濑溪流|Oirase Stream|奥入瀬渓流 | 이끼 계곡 산책 | Mossy stream walk
+P ao_towada nature 40.4700 140.8800 2 | 도와다호|十和田湖|Lake Towada|十和田湖 | 칼데라 호수 유람선 | Caldera lake cruise
+P ao_hakkoda nature 40.6690 140.8770 2 | 핫코다 로프웨이 (수빙)|八甲田缆车|Hakkoda Ropeway|八甲田ロープウェー | 겨울 수빙 | Winter snow monsters
+P ao_sukayu fun 40.6490 140.8480 1.5 | 스카유 온천 (천인탕)|酸汤温泉|Sukayu Onsen|酸ヶ湯温泉 | 큰 노송나무 혼욕탕 | Great cypress bath
+Z ao_z3 | 히로사키 | Hirosaki
+P ao_hirosaki palace 40.6070 140.4640 1.5 | 히로사키성·벚꽃|弘前城|Hirosaki Castle|弘前城 | 벚꽃 명소 성 | Cherry blossom castle
+P ao_apple food 40.5900 140.4500 1 | 히로사키 사과 공원|弘前苹果公园|Hirosaki Apple Park|弘前りんご公園 | 사과 따기 체험 | Apple picking
+P ao_neputa palace 40.6080 140.4600 0.75 | 쓰가루 번 네푸타 마을|津轻藩睡魔村|Tsugaru-han Neputa Village|津軽藩ねぷた村 | 부채형 등불 | Fan-shaped lantern floats
+C shirahama jp 33.6780 135.3480 0 120 | 시라하마|白滨|Shirahama|白浜 | 하얀 모래 해변과 판다, 온천 | White beach, pandas and onsen
+A SHM 33.6622 135.3644 15 | 난키 시라하마 공항|南纪白滨机场|Nanki-Shirahama Airport (SHM)|南紀白浜空港
+A KIX 34.4347 135.2440 150 | 간사이 공항|关西机场|Kansai (KIX)|関西空港
+S sh2_stay_beach 33.6800 135.3400 | 시라라하마 해변 주변|白良浜周边|Shirarahama Beach|白良浜周辺 | 해변 온천 호텔 | Beachfront onsen hotels
+S sh2_stay_station 33.6650 135.3800 | 시라하마역 주변|白滨站|Shirahama Station|白浜駅周辺 | 기차 이용 | Train access
+Z shm_z1 | 시라하마 | Shirahama
+P shm_beach nature 33.6810 135.3390 1 | 시라라하마 해변|白良浜|Shirarahama Beach|白良浜 | 하얀 모래 해변 | White-sand beach
+P shm_adventure fun 33.6700 135.3610 5 | 어드벤처 월드 (판다)|冒险大世界|Adventure World|アドベンチャーワールド | 판다·사파리 | Pandas and safari
+P shm_sandanbeki nature 33.6640 135.3350 1 | 산단베키|三段壁|Sandanbeki Cliffs|三段壁 | 절벽 동굴 | Sea cliffs and cave
+P shm_senjojiki nature 33.6680 135.3380 0.5 | 센조지키|千叠敷|Senjojiki|千畳敷 | 넓은 바위 해안 노을 | Rock terraces at sunset
+P shm_engetsu nature 33.6930 135.3360 0.5 eve | 엔게쓰토|圆月岛|Engetsu Island|円月島 | 구멍 뚫린 섬 노을 | Holed island at sunset
+P shm_sakinoyu fun 33.6720 135.3370 0.75 | 사키노유 온천|崎之汤|Sakinoyu Onsen|崎の湯 | 바다 앞 노천탕 | Seaside open-air bath
+P shm_toretore food 33.6650 135.3650 1 | 도레토레 시장|捕捕市场|Toretore Ichiba|とれとれ市場 | 해산물 시장 | Seafood market
+Z shm_z2 | 근교 (구마노) | Kumano
+P shm_kumano palace 33.8400 135.7730 3 | 구마노 혼구 다이샤|熊野本宫大社|Kumano Hongu Taisha|熊野本宮大社 | 순례길 성지 · 세계유산 | Pilgrimage shrine, World Heritage
+P shm_nachi nature 33.6720 135.8880 3 | 나치 폭포|那智瀑布|Nachi Falls|那智の滝 | 일본 최대 낙차 폭포 | Japan's tallest single-drop falls
+P shm_kawayu fun 33.8000 135.7700 1.5 | 가와유 온천|川汤温泉|Kawayu Onsen|川湯温泉 | 강바닥 온천 | Riverbed hot spring
+C huahin th 12.5684 99.9577 0 380 | 후아힌|华欣|Hua Hin|ホアヒン | 왕실 휴양지 해변과 야시장 | Royal beach resort and night markets
+A BKK 13.6900 100.7501 180 | 방콕 수완나품 공항|曼谷素万那普机场|Bangkok Suvarnabhumi (BKK)|スワンナプーム空港
+S hh_stay_center 12.5700 99.9580 | 후아힌 시내 (야시장)|华欣市区|Hua Hin centre|ホアヒン中心部 | 야시장·해변 걷기 | Walk to beach and night market
+S hh_stay_khaotakiab 12.5300 99.9700 | 카오따끼얍|猴子山|Khao Takiab|カオタキアップ | 조용한 남쪽 해변 | Quiet south beach
+Z hh_z1 | 시내 | Town
+P hh_beach nature 12.5700 99.9600 1 | 후아힌 해변|华欣海滩|Hua Hin Beach|ホアヒン・ビーチ | 긴 해변 승마 | Long beach with ponies
+P hh_station palace 12.5680 99.9500 0.25 | 후아힌 기차역|华欣火车站|Hua Hin Railway Station|ホアヒン駅 | 왕실 대기실 목조 역 | Wooden station with royal pavilion
+P hh_nightmarket food 12.5700 99.9550 1.5 | 후아힌 야시장|华欣夜市|Hua Hin Night Market|ホアヒン夜市 | 해산물 야시장 | Seafood night market
+P hh_cicada night 12.5480 99.9640 1.5 | 시카다 마켓|知了市场|Cicada Market|シカダ・マーケット | 주말 예술 야시장 | Weekend arts market
+P hh_tamarind food 12.5480 99.9640 1 | 타마린드 마켓|罗望子市场|Tamarind Market|タマリンド・マーケット | 주말 먹거리 시장 | Weekend food market
+P hh_maruekhathaiyawan palace 12.7180 99.9640 1.5 | 마르까타이야완 궁전|爱与希望之宫|Mrigadayavan Palace|マルカタイヤワン宮殿 | 해변 목조 궁전 | Seaside teak palace
+Z hh_z2 | 남쪽·근교 | South & beyond
+P hh_takiab palace 12.5180 99.9850 1 | 카오따끼얍 (원숭이 언덕)|猴子山|Khao Takiab Temple|カオタキアップ寺 | 원숭이 사원 언덕 | Hill temple with monkeys
+P hh_vana fun 12.5600 99.9200 3 | 바나나바 워터정글|华纳纳华水上乐园|Vana Nava Water Jungle|ヴァナ・ナヴァ | 워터파크 | Water park
+P hh_vineyard food 12.4000 99.8400 2 | 후아힌 힐스 빈야드|华欣山葡萄园|Hua Hin Hills Vineyard|ホアヒン・ヒルズ・ヴィンヤード | 포도밭 와이너리 | Vineyard winery
+P hh_santorini fun 12.7300 99.9500 2 | 산토리니 파크|圣托里尼公园|Santorini Park Cha-am|サントリーニ・パーク | 그리스풍 테마파크 | Greek-themed park
+P hh_kaengkrachan nature 12.8000 99.6200 6 | 깽끄라짠 국립공원|岗卡章国家公园|Kaeng Krachan National Park|ケーンクラチャン国立公園 | 정글 국립공원 · 세계유산 | Jungle park, World Heritage
+P hh_samroiyot nature 12.2030 100.0200 5 | 프라야나콘 동굴|帕雅那空洞|Phraya Nakhon Cave|プラヤーナコーン洞窟 | 동굴 속 정자 | Pavilion inside a cave
+C muine vn 10.9333 108.2833 0 330 | 무이네|美奈|Mui Ne|ムイネー | 붉은·흰 모래언덕과 카이트서핑 | Red and white dunes, kitesurfing
+A SGN 10.8188 106.6520 240 | 호찌민 떤선녓 공항|胡志明新山一机场|Tan Son Nhat (SGN)|タンソンニャット空港
+S mn_stay_beach 10.9450 108.2550 | 무이네 해변 리조트 거리|美奈海滩|Mui Ne beach strip|ムイネー・ビーチ | 해변 리조트 | Beach resorts
+S mn_stay_phanthiet 10.9280 108.1020 | 판티엣 시내|潘切|Phan Thiet|ファンティエット | 시내 숙소 | City stays
+Z mn_z1 | 무이네 해변 | Mui Ne beach
+P mn_beach nature 10.9450 108.2550 1 | 무이네 해변|美奈海滩|Mui Ne Beach|ムイネー・ビーチ | 카이트서핑 해변 | Kitesurfing beach
+P mn_kite fun 10.9500 108.2600 2 | 카이트서핑 강습|风筝冲浪|Kitesurfing Lessons|カイトサーフィン | 바람 좋은 해변 강습 | Lessons on a windy beach
+P mn_seafood food 10.9480 108.2700 1 | 무이네 해산물 바비큐|美奈海鲜|Mui Ne Seafood BBQ|ムイネー海鮮BBQ | 해변 해산물 | Beachside seafood
+P mn_fishingvillage nature 10.9550 108.2950 0.5 am | 무이네 어촌 (바구니배)|美奈渔村|Mui Ne Fishing Village|ムイネー漁村 | 아침 바구니배 풍경 | Morning basket boats
+Z mn_z2 | 모래언덕·계곡 | Dunes & stream
+P mn_reddune nature 10.9500 108.3000 1 eve | 붉은 모래언덕|红沙丘|Red Sand Dunes|レッドサンドデューン | 노을 모래언덕 | Sunset dunes
+P mn_whitedune nature 11.0600 108.4200 2 am | 흰 모래언덕 (사막)|白沙丘|White Sand Dunes|ホワイトサンドデューン | 지프 일출 사막 | Jeep to sunrise dunes
+P mn_fairy nature 10.9480 108.2830 1 | 요정의 시냇물|仙女溪|Fairy Stream|フェアリー・ストリーム | 맨발로 걷는 붉은 계곡 | Barefoot walk in a red canyon
+P mn_lotus nature 11.0400 108.4100 0.5 | 연꽃 호수 (바우짱)|莲花湖|Bau Trang Lotus Lake|ロータス湖 | 사막 옆 연꽃 호수 | Lotus lake by the dunes
+Z mn_z3 | 판티엣 | Phan Thiet
+P mn_poshanu palace 10.9370 108.1520 0.5 | 포샤누 참 탑|波沙奴占塔|Po Shanu Cham Towers|ポーシャヌ遺跡 | 언덕 위 참파 탑 | Hilltop Cham towers
+P mn_waterTower palace 10.9280 108.1010 0.25 | 판티엣 급수탑|潘切水塔|Phan Thiet Water Tower|ファンティエット給水塔 | 도시 상징 탑 | City landmark
+P mn_fishsauce food 10.9300 108.1500 1 | 느억맘 마을 (어장)|鱼露村|Fish Sauce Village|魚醤の村 | 전통 어장 견학 | Traditional fish-sauce making
+C harbin cn 45.8038 126.5350 1 150 | 하얼빈|哈尔滨|Harbin|ハルビン | 빙설제와 러시아풍 거리 | Ice festival and Russian-style streets
+A HRB 45.6234 126.2503 50 | 하얼빈 타이핑 공항|哈尔滨太平机场|Harbin Taiping (HRB)|ハルビン太平空港
+S hb_stay_central 45.7750 126.6200 | 중앙대가|中央大街|Central Street|中央大街 | 러시아풍 보행가 | Russian-style pedestrian street
+S hb_stay_station 45.7590 126.6340 | 하얼빈역 주변|哈尔滨站周边|Harbin Station|ハルビン駅周辺 | 기차 이용 | Train access
+Z hb_z1 | 다오리 | Daoli
+P hb_central shop 45.7760 126.6190 1.5 | 중앙대가|中央大街|Central Street|中央大街 | 돌길 러시아풍 거리 | Cobbled Russian-style street
+P hb_sophia palace 45.7720 126.6280 0.75 | 성 소피아 성당|圣索菲亚教堂|Saint Sophia Cathedral|聖ソフィア大聖堂 | 녹색 돔 정교회 | Green-domed Orthodox church
+P hb_floodcontrol nature 45.7830 126.6170 0.5 | 방홍기념탑|防洪纪念塔|Flood Control Monument|防洪記念塔 | 쑹화강 기념탑 | Songhua riverside monument
+P hb_icecream food 45.7750 126.6190 0.25 | 마디얼 아이스크림|马迭尔冰棍|Modern Ice Pops|マディエル・アイス | 겨울에도 먹는 명물 아이스 | Famous ice pops, even in winter
+P hb_guobaorou food 45.7700 126.6200 0.75 | 꿔바로우·하얼빈 소시지|锅包肉红肠|Guobaorou & Red Sausage|鍋包肉 | 동북 명물 | Northeastern classics
+P hb_ahnjunggeun palace 45.7590 126.6330 1 | 안중근 의사 기념관|安重根义士纪念馆|An Jung-geun Memorial Hall|安重根記念館 | 하얼빈역 의거 현장 | Site of An Jung-geun's 1909 act
+Z hb_z2 | 쑹화강 북쪽 | North of the Songhua
+P hb_icesnow fun 45.7880 126.5730 3 eve | 하얼빈 빙설대세계 (겨울)|冰雪大世界|Harbin Ice and Snow World|氷雪大世界 | 12~2월 얼음 도시 · 날짜 확인 | Ice city Dec–Feb; check dates
+P hb_sunisland nature 45.7950 126.6100 2 | 태양도 공원 (설조 박람회)|太阳岛|Sun Island|太陽島 | 겨울 눈 조각 | Winter snow sculptures
+P hb_siberian nature 45.8200 126.6000 2 | 동북 호랑이 공원|东北虎林园|Siberian Tiger Park|シベリアトラ公園 | 시베리아 호랑이 사파리 | Siberian tiger safari
+P hb_cableway fun 45.7850 126.6150 0.5 | 쑹화강 케이블카|松花江索道|Songhua River Cableway|松花江ロープウェイ | 강 건너는 케이블카 | Cable car over the river
+Z hb_z3 | 시내 동부 | East city
+P hb_jile palace 45.7590 126.6700 0.75 | 극락사|极乐寺|Jile Temple|極楽寺 | 대형 불교 사원 | Large Buddhist temple
+P hb_unit731 palace 45.6080 126.6290 2 | 731부대 죄증 진열관|侵华日军第七三一部队罪证陈列馆|Unit 731 Museum|731部隊罪証陳列館 | 전쟁 범죄 기록관 | War crimes museum
+P hb_tower nature 45.7480 126.6510 1 | 룽타 (헤이룽장 방송탑)|龙塔|Dragon Tower|龍塔 | 전망 타워 | Observation tower
+C kunming cn 25.0389 102.7183 1 290 | 쿤밍|昆明|Kunming|昆明 | 사계절 봄 도시와 석림 | City of eternal spring and the Stone Forest
+A KMG 25.1019 102.9292 40 | 쿤밍 창수이 공항|昆明长水机场|Kunming Changshui (KMG)|昆明長水空港
+S km2_stay_center 25.0400 102.7100 | 진비광장 주변|金碧广场|Jinbi Square|金碧広場 | 시내 중심 | City centre
+S km2_stay_cuihu 25.0500 102.7050 | 취후 공원 주변|翠湖周边|Green Lake|翠湖周辺 | 호숫가 숙소 | Lakeside stays
+Z kmg_z1 | 시내 | City
+P kmg_cuihu nature 25.0480 102.7060 1 | 취후 공원|翠湖公园|Green Lake Park|翠湖公園 | 겨울 붉은부리갈매기 | Winter black-headed gulls
+P kmg_jinbi palace 25.0350 102.7100 0.5 | 진마비지 패방|金马碧鸡坊|Jinma Biji Archways|金馬碧鶏坊 | 시내 상징 패방 | Landmark archways
+P kmg_noodle food 25.0400 102.7100 0.75 | 과교미선|过桥米线|Crossing-the-Bridge Noodles|過橋米線 | 윈난 쌀국수 | Yunnan rice noodles
+P kmg_flower shop 25.0450 102.7000 1 | 더우난 꽃시장|斗南花市|Dounan Flower Market|斗南花市 | 아시아 최대 꽃시장 | Asia's largest flower market
+P kmg_yuantong palace 25.0530 102.7140 0.75 | 원통사|圆通寺|Yuantong Temple|円通寺 | 도심 옛 사원 | Ancient downtown temple
+P kmg_mushroom food 25.0400 102.7200 1 | 윈난 야생버섯 전골|云南野生菌火锅|Yunnan Wild Mushroom Hot Pot|雲南キノコ鍋 | 여름 버섯 요리 | Summer mushroom dishes
+Z kmg_z2 | 뎬츠·서산 | Dian Lake & Western Hills
+P kmg_dianchi nature 24.9500 102.6500 1.5 | 뎬츠 호수|滇池|Dian Lake|滇池 | 큰 고원 호수 | Large plateau lake
+P kmg_xishan nature 24.9600 102.6300 2 | 시산 용문|西山龙门|Western Hills Dragon Gate|西山龍門 | 절벽 길 호수 전망 | Cliff path over the lake
+P kmg_haigeng nature 24.9800 102.7100 0.75 | 하이겅 대제 (갈매기)|海埂大坝|Haigeng Dam|海埂大堤 | 겨울 갈매기 산책 | Winter gull promenade
+P kmg_ethnic palace 24.9800 102.6900 2 | 윈난 민족촌|云南民族村|Yunnan Nationalities Village|雲南民族村 | 소수민족 문화 마을 | Ethnic minority villages
+Z kmg_z3 | 근교 | Beyond
+P kmg_stoneforest nature 24.8200 103.3200 4 | 석림|石林|Stone Forest|石林 | 돌기둥 숲 · 세계유산 | Karst pillar forest, World Heritage
+P kmg_jiuxiang nature 25.0700 103.3900 3 | 주샹 동굴|九乡溶洞|Jiuxiang Caves|九郷洞窟 | 거대 석회 동굴 | Huge limestone caves
+P kmg_dongchuan nature 26.1000 103.1600 8 | 둥촨 홍토지|东川红土地|Dongchuan Red Land|東川紅土地 | 붉은 흙 들판 · 당일 | Red-earth fields day trip
