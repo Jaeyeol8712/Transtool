@@ -1,6 +1,6 @@
 {
  "done": 643,
- "todo": 792,
+ "todo": 888,
  "regions": {
   "jeonju": [
    {
@@ -2115,6 +2115,16 @@
     "id": "seosan_samgil",
     "name": "삼길포항",
     "guide": false
+   },
+   {
+    "id": "seosan_haemisa",
+    "name": "해미순교성지",
+    "guide": false
+   },
+   {
+    "id": "seosan_buseoksa",
+    "name": "서산 부석사",
+    "guide": false
    }
   ],
   "yeoju": [
@@ -2146,6 +2156,16 @@
    {
     "id": "yeoju_gangcheon",
     "name": "강천섬",
+    "guide": false
+   },
+   {
+    "id": "yeoju_market2",
+    "name": "여주 천서리 막국수촌",
+    "guide": false
+   },
+   {
+    "id": "yeoju_geumeun",
+    "name": "금은모래강변공원",
     "guide": false
    }
   ],
@@ -2179,6 +2199,16 @@
     "id": "icheon_market",
     "name": "이천관고전통시장",
     "guide": false
+   },
+   {
+    "id": "icheon_sansuyu",
+    "name": "이천 백사 산수유마을",
+    "guide": false
+   },
+   {
+    "id": "icheon_yeju",
+    "name": "이천시립월전미술관",
+    "guide": false
    }
   ],
   "cheongsong": [
@@ -2210,6 +2240,16 @@
    {
     "id": "cheongsong_museum",
     "name": "청송 객주문학관",
+    "guide": false
+   },
+   {
+    "id": "cheongsong_dalgi",
+    "name": "달기약수 닭백숙 거리",
+    "guide": false
+   },
+   {
+    "id": "cheongsong_apple",
+    "name": "청송 사과 직판장",
     "guide": false
    }
   ],
@@ -2248,6 +2288,16 @@
     "id": "ulleungdo_dokdo",
     "name": "독도 (배편)",
     "guide": true
+   },
+   {
+    "id": "ulleungdo_taeha",
+    "name": "태하 향목 관광 모노레일",
+    "guide": false
+   },
+   {
+    "id": "ulleungdo_jeodong",
+    "name": "저동항",
+    "guide": false
    }
   ],
   "sancheong": [
@@ -2279,6 +2329,16 @@
    {
     "id": "sancheong_market",
     "name": "산청시장",
+    "guide": false
+   },
+   {
+    "id": "sancheong_museum",
+    "name": "목면시배유지",
+    "guide": false
+   },
+   {
+    "id": "sancheong_gyeongho",
+    "name": "경호강 래프팅",
     "guide": false
    }
   ],
@@ -2312,6 +2372,16 @@
     "id": "hapcheon_market",
     "name": "합천시장",
     "guide": false
+   },
+   {
+    "id": "hapcheon_hwangmae2",
+    "name": "합천 삼가 한우 거리",
+    "guide": false
+   },
+   {
+    "id": "hapcheon_gahoe",
+    "name": "대장경테마파크",
+    "guide": false
    }
   ],
   "jinan": [
@@ -2343,6 +2413,16 @@
    {
     "id": "jinan_museum",
     "name": "진안 가위박물관",
+    "guide": false
+   },
+   {
+    "id": "jinan_hongsam",
+    "name": "진안 홍삼스파",
+    "guide": false
+   },
+   {
+    "id": "jinan_tapyeongje",
+    "name": "탑영제",
     "guide": false
    }
   ],
@@ -2376,6 +2456,16 @@
     "id": "gokseong_market",
     "name": "곡성기차당시장",
     "guide": false
+   },
+   {
+    "id": "gokseong_kids",
+    "name": "곡성 요술랜드",
+    "guide": false
+   },
+   {
+    "id": "gokseong_amnok",
+    "name": "침곡역 (레일바이크 출발)",
+    "guide": false
    }
   ],
   "sinan": [
@@ -2407,6 +2497,16 @@
    {
     "id": "sinan_amtae",
     "name": "기동삼거리 벽화",
+    "guide": false
+   },
+   {
+    "id": "sinan_jaeun",
+    "name": "자은도 백길해수욕장",
+    "guide": false
+   },
+   {
+    "id": "sinan_salt",
+    "name": "소금박물관",
     "guide": false
    }
   ],
@@ -2440,6 +2540,16 @@
     "id": "gimhae_market",
     "name": "김해 동상시장",
     "guide": false
+   },
+   {
+    "id": "gimhae_lotte",
+    "name": "김해 롯데워터파크",
+    "guide": false
+   },
+   {
+    "id": "gimhae_bonghwangdong",
+    "name": "봉황동 유적",
+    "guide": false
    }
   ],
   "geochang": [
@@ -2471,6 +2581,16 @@
    {
     "id": "geochang_gamaksan",
     "name": "감악산",
+    "guide": false
+   },
+   {
+    "id": "geochang_skywalk2",
+    "name": "거창 위천 원학동 계곡",
+    "guide": false
+   },
+   {
+    "id": "geochang_sseolbaram",
+    "name": "거창 한우 식당가",
     "guide": false
    }
   ],
@@ -2504,6 +2624,16 @@
     "id": "hamyang_seoam",
     "name": "서암정사",
     "guide": false
+   },
+   {
+    "id": "hamyang_yongchu",
+    "name": "용추계곡",
+    "guide": false
+   },
+   {
+    "id": "hamyang_sanyang",
+    "name": "함양 산양삼 전시관",
+    "guide": false
    }
   ],
   "goryeong": [
@@ -2535,6 +2665,16 @@
    {
     "id": "goryeong_ureuk",
     "name": "우륵박물관",
+    "guide": false
+   },
+   {
+    "id": "goryeong_misung",
+    "name": "미숭산자연휴양림",
+    "guide": false
+   },
+   {
+    "id": "goryeong_strawberry",
+    "name": "고령 딸기 체험",
     "guide": false
    }
   ],
@@ -2568,6 +2708,16 @@
     "id": "yeongcheon_byeolbit",
     "name": "별별미술마을",
     "guide": false
+   },
+   {
+    "id": "yeongcheon_hwanghaesa",
+    "name": "영천 조양각",
+    "guide": false
+   },
+   {
+    "id": "yeongcheon_soup",
+    "name": "영천 곰탕·돔배기 거리",
+    "guide": false
    }
   ],
   "cheongdo": [
@@ -2600,6 +2750,16 @@
     "id": "cheongdo_market",
     "name": "청도시장",
     "guide": false
+   },
+   {
+    "id": "cheongdo_namsan",
+    "name": "청도 남산계곡",
+    "guide": false
+   },
+   {
+    "id": "cheongdo_railbike",
+    "name": "청도 레일바이크",
+    "guide": false
    }
   ],
   "bonghwa": [
@@ -2626,6 +2786,16 @@
    {
     "id": "bonghwa_market",
     "name": "봉화상설시장",
+    "guide": false
+   },
+   {
+    "id": "bonghwa_canyon",
+    "name": "백두대간 협곡열차",
+    "guide": false
+   },
+   {
+    "id": "bonghwa_seungbu",
+    "name": "승부역",
     "guide": false
    }
   ],
@@ -2659,6 +2829,16 @@
     "id": "yecheon_market",
     "name": "예천상설시장",
     "guide": false
+   },
+   {
+    "id": "yecheon_byeolbit",
+    "name": "회룡대 전망대",
+    "guide": false
+   },
+   {
+    "id": "yecheon_sundae",
+    "name": "용궁 순대 거리",
+    "guide": false
    }
   ],
   "sangju": [
@@ -2691,6 +2871,16 @@
     "id": "sangju_market",
     "name": "상주중앙시장",
     "guide": false
+   },
+   {
+    "id": "sangju_cheese",
+    "name": "상주 곶감공원",
+    "guide": false
+   },
+   {
+    "id": "sangju_sangjueupseong",
+    "name": "상주 왕산역사공원",
+    "guide": false
    }
   ],
   "gimcheon": [
@@ -2717,6 +2907,16 @@
    {
     "id": "gimcheon_cheongam",
     "name": "청암사",
+    "guide": false
+   },
+   {
+    "id": "gimcheon_sanggwang",
+    "name": "사명대사공원",
+    "guide": false
+   },
+   {
+    "id": "gimcheon_jirye",
+    "name": "지례 흑돼지 거리",
     "guide": false
    }
   ],
@@ -2750,6 +2950,16 @@
     "id": "uiseong_bingye",
     "name": "빙계계곡",
     "guide": false
+   },
+   {
+    "id": "uiseong_garlic",
+    "name": "의성 마늘 소 불고기",
+    "guide": false
+   },
+   {
+    "id": "uiseong_sanuncheon",
+    "name": "산운생태공원·산운마을",
+    "guide": false
    }
   ],
   "goesan": [
@@ -2781,6 +2991,16 @@
    {
     "id": "goesan_chungmin",
     "name": "괴산 연하협구름다리",
+    "guide": false
+   },
+   {
+    "id": "goesan_suok",
+    "name": "수옥폭포",
+    "guide": false
+   },
+   {
+    "id": "goesan_sanmagi_boat",
+    "name": "산막이옛길 입구 먹거리촌",
     "guide": false
    }
   ],
@@ -2814,6 +3034,16 @@
     "id": "chungju_market",
     "name": "충주 자유시장",
     "guide": false
+   },
+   {
+    "id": "chungju_apple",
+    "name": "충주 사과 직판장",
+    "guide": false
+   },
+   {
+    "id": "chungju_suanbo_food",
+    "name": "수안보 꿩요리 거리",
+    "guide": false
    }
   ],
   "boeun": [
@@ -2845,6 +3075,16 @@
    {
     "id": "boeun_market",
     "name": "보은전통시장",
+    "guide": false
+   },
+   {
+    "id": "boeun_market2",
+    "name": "속리산 산채비빔밥 거리",
+    "guide": false
+   },
+   {
+    "id": "boeun_malti",
+    "name": "말티재 전망대",
     "guide": false
    }
   ],
@@ -2878,6 +3118,16 @@
     "id": "yeongdong_market",
     "name": "영동전통시장",
     "guide": false
+   },
+   {
+    "id": "yeongdong_grape",
+    "name": "영동 포도 직판장",
+    "guide": false
+   },
+   {
+    "id": "yeongdong_ganggwa",
+    "name": "황간 반야사",
+    "guide": false
    }
   ],
   "okcheon": [
@@ -2909,6 +3159,16 @@
    {
     "id": "okcheon_jangnyeong",
     "name": "옥천 구읍",
+    "guide": false
+   },
+   {
+    "id": "okcheon_fishnoodle",
+    "name": "옥천 생선국수 식당가",
+    "guide": false
+   },
+   {
+    "id": "okcheon_jangnyeong2",
+    "name": "장계관광지",
     "guide": false
    }
   ],
@@ -2942,6 +3202,16 @@
     "id": "nonsan_market",
     "name": "논산화지시장",
     "guide": false
+   },
+   {
+    "id": "nonsan_strawberry",
+    "name": "논산 딸기 체험",
+    "guide": false
+   },
+   {
+    "id": "nonsan_army",
+    "name": "백제군사박물관",
+    "guide": false
    }
   ],
   "seocheon": [
@@ -2973,6 +3243,16 @@
    {
     "id": "seocheon_market",
     "name": "서천특화시장",
+    "guide": false
+   },
+   {
+    "id": "seocheon_hansan",
+    "name": "한산모시관",
+    "guide": false
+   },
+   {
+    "id": "seocheon_hongwon",
+    "name": "홍원항",
     "guide": false
    }
   ],
@@ -3006,6 +3286,16 @@
     "id": "yesan_imjonseong",
     "name": "임존성",
     "guide": false
+   },
+   {
+    "id": "yesan_marketsquare",
+    "name": "예산시장 장터광장",
+    "guide": false
+   },
+   {
+    "id": "yesan_apple",
+    "name": "예산 사과 농장",
+    "guide": false
    }
   ],
   "dangjin": [
@@ -3037,6 +3327,16 @@
    {
     "id": "dangjin_market",
     "name": "당진전통시장",
+    "guide": false
+   },
+   {
+    "id": "dangjin_sapgyo_food",
+    "name": "삽교호 조개구이촌",
+    "guide": false
+   },
+   {
+    "id": "dangjin_myeoncheon",
+    "name": "면천읍성",
     "guide": false
    }
   ],
@@ -3070,6 +3370,16 @@
     "id": "hongseong_manhae",
     "name": "한용운 생가",
     "guide": false
+   },
+   {
+    "id": "hongseong_daeha",
+    "name": "남당항 대하·새조개 축제장",
+    "guide": false
+   },
+   {
+    "id": "hongseong_hanu",
+    "name": "광천 토굴새우젓 시장",
+    "guide": false
    }
   ],
   "wanju": [
@@ -3101,6 +3411,16 @@
    {
     "id": "wanju_market",
     "name": "삼례시장",
+    "guide": false
+   },
+   {
+    "id": "wanju_hwasan",
+    "name": "완주 로컬푸드 직매장",
+    "guide": false
+   },
+   {
+    "id": "wanju_dongsang",
+    "name": "동상저수지·곶감마을",
     "guide": false
    }
   ],
@@ -3134,6 +3454,16 @@
     "id": "jeongeup_market",
     "name": "정읍 샘고을시장",
     "guide": false
+   },
+   {
+    "id": "jeongeup_ssanghwa",
+    "name": "정읍 쌍화차 거리",
+    "guide": false
+   },
+   {
+    "id": "jeongeup_cablecar",
+    "name": "내장산 케이블카",
+    "guide": false
    }
   ],
   "gimje": [
@@ -3166,6 +3496,16 @@
     "id": "gimje_market",
     "name": "김제전통시장",
     "guide": false
+   },
+   {
+    "id": "gimje_horizon",
+    "name": "지평선 들녘",
+    "guide": false
+   },
+   {
+    "id": "gimje_gwisinsa",
+    "name": "귀신사",
+    "guide": false
    }
   ],
   "imsil": [
@@ -3192,6 +3532,16 @@
    {
     "id": "imsil_market",
     "name": "임실시장",
+    "guide": false
+   },
+   {
+    "id": "imsil_okjeong2",
+    "name": "국사봉 전망대",
+    "guide": false
+   },
+   {
+    "id": "imsil_pizza",
+    "name": "임실 치즈 피자·요리 식당",
     "guide": false
    }
   ],
@@ -3225,6 +3575,16 @@
     "id": "sunchang_hunmong",
     "name": "순창 향가오토캠핑장",
     "guide": false
+   },
+   {
+    "id": "sunchang_jang",
+    "name": "순창 장류박물관",
+    "guide": false
+   },
+   {
+    "id": "sunchang_hoemun",
+    "name": "순창 경천 벚꽃길",
+    "guide": false
    }
   ],
   "yeonggwang": [
@@ -3256,6 +3616,16 @@
    {
     "id": "yeonggwang_market",
     "name": "영광터미널시장",
+    "guide": false
+   },
+   {
+    "id": "yeonggwang_baeksu_food",
+    "name": "백수해안 카페·식당",
+    "guide": false
+   },
+   {
+    "id": "yeonggwang_sangsa",
+    "name": "영광 원불교 영산성지",
     "guide": false
    }
   ],
@@ -3289,6 +3659,16 @@
     "id": "naju_pear",
     "name": "나주배 과수원",
     "guide": false
+   },
+   {
+    "id": "naju_hongeo",
+    "name": "영산포 홍어 거리",
+    "guide": false
+   },
+   {
+    "id": "naju_dreamy",
+    "name": "나주 영산강 황포돛배",
+    "guide": false
    }
   ],
   "yeongam": [
@@ -3320,6 +3700,16 @@
    {
     "id": "yeongam_fcity",
     "name": "코리아 인터내셔널 서킷",
+    "guide": false
+   },
+   {
+    "id": "yeongam_dokcheon",
+    "name": "독천 갈낙탕 거리",
+    "guide": false
+   },
+   {
+    "id": "yeongam_ki",
+    "name": "영암 기찬랜드",
     "guide": false
    }
   ],
@@ -3353,6 +3743,16 @@
     "id": "jangheung_tamjin",
     "name": "탐진강 수변공원",
     "guide": false
+   },
+   {
+    "id": "jangheung_sumunpo",
+    "name": "수문항 키조개 거리",
+    "guide": false
+   },
+   {
+    "id": "jangheung_literature",
+    "name": "천관문학관",
+    "guide": false
    }
   ],
   "goheung": [
@@ -3384,6 +3784,16 @@
    {
     "id": "goheung_market",
     "name": "고흥전통시장",
+    "guide": false
+   },
+   {
+    "id": "goheung_nokdong",
+    "name": "녹동항 해산물 거리",
+    "guide": false
+   },
+   {
+    "id": "goheung_bridge",
+    "name": "소록대교",
     "guide": false
    }
   ],
@@ -3417,6 +3827,16 @@
     "id": "gwangyang_market",
     "name": "광양 중마시장",
     "guide": false
+   },
+   {
+    "id": "gwangyang_bulgogi2",
+    "name": "광양 매실 체험",
+    "guide": false
+   },
+   {
+    "id": "gwangyang_lighthouse2",
+    "name": "광양 장도전시관",
+    "guide": false
    }
   ],
   "hwasun": [
@@ -3448,6 +3868,16 @@
    {
     "id": "hwasun_market",
     "name": "화순고인돌전통시장",
+    "guide": false
+   },
+   {
+    "id": "hwasun_oriental",
+    "name": "화순 만연사",
+    "guide": false
+   },
+   {
+    "id": "hwasun_market2",
+    "name": "화순 흑염소 식당가",
     "guide": false
    }
   ],
@@ -3481,6 +3911,16 @@
     "id": "cheorwon_market",
     "name": "동송전통시장",
     "guide": false
+   },
+   {
+    "id": "cheorwon_ice",
+    "name": "한탄강 물윗길",
+    "guide": false
+   },
+   {
+    "id": "cheorwon_samburyeon",
+    "name": "삼부연폭포",
+    "guide": false
    }
   ],
   "hwacheon": [
@@ -3512,6 +3952,16 @@
    {
     "id": "hwacheon_market",
     "name": "화천시장",
+    "guide": false
+   },
+   {
+    "id": "hwacheon_dumulmeori",
+    "name": "화천 붕어섬",
+    "guide": false
+   },
+   {
+    "id": "hwacheon_yonghwa",
+    "name": "이외수 문학관 (감성마을)",
     "guide": false
    }
   ],
@@ -3545,6 +3995,16 @@
     "id": "taebaek_market",
     "name": "태백 한우 실비 식당가",
     "guide": true
+   },
+   {
+    "id": "taebaek_gujamun",
+    "name": "구문소",
+    "guide": false
+   },
+   {
+    "id": "taebaek_ski",
+    "name": "오투리조트",
+    "guide": false
    }
   ],
   "sacheon": [
@@ -3577,6 +4037,16 @@
     "id": "sacheon_namilda",
     "name": "남일대해수욕장",
     "guide": false
+   },
+   {
+    "id": "sacheon_coffee",
+    "name": "삼천포 노산공원",
+    "guide": false
+   },
+   {
+    "id": "sacheon_sillan_food",
+    "name": "실안 해안 카페·장어 식당",
+    "guide": false
    }
   ],
   "changnyeong": [
@@ -3608,6 +4078,16 @@
    {
     "id": "changnyeong_market",
     "name": "창녕시장",
+    "guide": false
+   },
+   {
+    "id": "changnyeong_market2",
+    "name": "부곡 온천 식당가",
+    "guide": false
+   },
+   {
+    "id": "changnyeong_gwanryong",
+    "name": "관룡사 용선대",
     "guide": false
    }
   ],
