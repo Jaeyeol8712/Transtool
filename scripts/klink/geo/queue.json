@@ -1,140 +1,88 @@
 [
 {
 "id": "gyeongju_jungang",
-"q": "경주 중앙시장 야시장",
-"alt": [
-"경주 경주 중앙시장 야시장",
-"Gyeongju Jungang Night Market, South Korea"
-],
+"q": "경주중앙시장",
+"alt": [],
 "lat": 35.8426,
 "lng": 129.2085
 },
 {
-"id": "gyeongju_seongdong",
-"q": "경주 성동시장",
-"alt": [
-"경주 경주 성동시장",
-"Gyeongju Seongdong Market, South Korea"
-],
-"lat": 35.8441,
-"lng": 129.2195
-},
-{
-"id": "gyeongju_gampo",
-"q": "감포항",
-"alt": [
-"경주 감포항",
-"Gampo Port, South Korea"
-],
-"lat": 35.806,
-"lng": 129.504
-},
-{
 "id": "gangneung_sacheon",
-"q": "사천진항 물회 거리",
+"q": "사천진항",
 "alt": [
-"강릉 사천진항 물회 거리",
-"Sacheonjin Port Mulhoe Street, South Korea"
+"사천진해변"
 ],
 "lat": 37.841,
 "lng": 128.877
 },
 {
 "id": "gangneung_gangmun",
-"q": "강문해변 카페거리",
+"q": "강문해변",
 "alt": [
-"강릉 강문해변 카페거리",
-"Gangmun Beach Café Street, South Korea"
+"강문해수욕장"
 ],
 "lat": 37.796,
 "lng": 128.919
 },
 {
 "id": "jeonju_nambu",
-"q": "남부시장 야시장",
+"q": "남부시장",
 "alt": [
-"전주 남부시장 야시장",
-"Nambu Night Market, South Korea"
+"전주남부시장"
 ],
 "lat": 35.8136,
 "lng": 127.146
 },
 {
 "id": "jeonju_makgeolli",
-"q": "삼천동 막걸리골목",
+"q": "삼천동 전주",
 "alt": [
-"전주 삼천동 막걸리골목",
-"Samcheon-dong Makgeolli Alley, South Korea"
+"삼천1동"
 ],
 "lat": 35.803,
 "lng": 127.118
 },
 {
 "id": "jeonju_taejoro",
-"q": "한옥마을 태조로 먹거리",
+"q": "태조로",
 "alt": [
-"전주 한옥마을 태조로 먹거리",
-"Taejo-ro Street Food, Hanok Village, South Korea"
+"전주 태조로"
 ],
 "lat": 35.815,
 "lng": 127.153
 },
 {
-"id": "jeonju_jungang",
-"q": "전주 중앙시장",
-"alt": [
-"전주 전주 중앙시장",
-"Jeonju Jungang Market, South Korea"
-],
-"lat": 35.824,
-"lng": 127.146
-},
-{
 "id": "yeosu_pocha",
-"q": "여수 낭만포차 거리",
+"q": "여수 낭만포차",
 "alt": [
-"여수 여수 낭만포차 거리",
-"Yeosu Romantic Pocha Street, South Korea"
+"낭만포차"
 ],
 "lat": 34.738,
 "lng": 127.74
 },
 {
-"id": "yeosu_seosi",
-"q": "여수 서시장",
-"alt": [
-"여수 여수 서시장",
-"Yeosu Seo Market, South Korea"
-],
-"lat": 34.741,
-"lng": 127.731
-},
-{
 "id": "yeosu_gejang",
-"q": "봉산동 게장골목",
+"q": "봉산동 여수",
 "alt": [
-"여수 봉산동 게장골목",
-"Bongsan-dong Gejang Alley, South Korea"
+"봉산동"
 ],
 "lat": 34.737,
 "lng": 127.726
 },
 {
 "id": "gunsan_susan",
-"q": "군산 수산물종합센터",
+"q": "군산수산물종합센터",
 "alt": [
-"군산 군산 수산물종합센터",
-"Gunsan Seafood Center, South Korea"
+"군산 수산물"
 ],
 "lat": 35.979,
 "lng": 126.706
 },
 {
 "id": "gunsan_sinyeong",
-"q": "군산 신영시장",
+"q": "신영시장",
 "alt": [
-"군산 군산 신영시장",
-"Gunsan Sinyeong Market, South Korea"
+"군산 신영시장"
 ],
 "lat": 35.987,
 "lng": 126.714
@@ -143,428 +91,340 @@
 "id": "mokpo_jungang",
 "q": "목포 동부시장",
 "alt": [
-"목포 목포 동부시장",
-"Mokpo Dongbu Market, South Korea"
+"동부시장"
 ],
 "lat": 34.793,
 "lng": 126.388
 },
 {
 "id": "danyang_maneul",
-"q": "단양 마늘 음식 거리",
+"q": "단양 도전리",
 "alt": [
-"단양 단양 마늘 음식 거리",
-"Danyang Garlic Food Street, South Korea"
+"도전리"
 ],
 "lat": 36.984,
 "lng": 128.366
 },
 {
 "id": "danyang_ssogari",
-"q": "단양 쏘가리 매운탕 거리",
+"q": "단양 수변로",
 "alt": [
-"단양 단양 쏘가리 매운탕 거리",
-"Danyang Mandarin-fish Stew Street, South Korea"
+"수변로 단양"
 ],
 "lat": 36.983,
 "lng": 128.365
 },
 {
 "id": "pohang_guryongpo",
-"q": "구룡포항 과메기 거리",
+"q": "구룡포항",
 "alt": [
-"포항 구룡포항 과메기 거리",
-"Guryongpo Gwamegi Street, South Korea"
+"구룡포"
 ],
 "lat": 35.99,
 "lng": 129.556
 },
 {
 "id": "pohang_yeongildae",
-"q": "영일대 해변 카페거리",
+"q": "영일대해수욕장",
 "alt": [
-"포항 영일대 해변 카페거리",
-"Yeongildae Beach Café Street, South Korea"
+"영일대"
 ],
 "lat": 36.056,
 "lng": 129.378
 },
 {
 "id": "sokcho_abai",
-"q": "아바이마을 순대 거리",
+"q": "아바이마을",
 "alt": [
-"속초 아바이마을 순대 거리",
-"Abai Village Sundae Street, South Korea"
+"청호동 속초"
 ],
 "lat": 38.202,
 "lng": 128.594
 },
 {
-"id": "sokcho_dongmyeong",
-"q": "동명항",
-"alt": [
-"속초 동명항",
-"Dongmyeong Port, South Korea"
-],
-"lat": 38.211,
-"lng": 128.6
-},
-{
 "id": "daegu_makchang",
-"q": "대구 막창 골목",
+"q": "안지랑",
 "alt": [
-"대구 대구 막창 골목",
-"Anjirang Makchang Alley, South Korea"
+"안지랑곱창골목"
 ],
 "lat": 35.865,
 "lng": 128.542
 },
 {
 "id": "daegu_ttangttang",
-"q": "평화시장 닭똥집 골목",
+"q": "평화시장 대구",
 "alt": [
-"대구 평화시장 닭똥집 골목",
-"Pyeonghwa Market Chicken Gizzard Alley, South Korea"
+"대구 평화시장"
 ],
 "lat": 35.864,
 "lng": 128.617
 },
 {
 "id": "daegu_seomun",
-"q": "서문시장 야시장",
+"q": "서문시장",
 "alt": [
-"대구 서문시장 야시장",
-"Seomun Night Market, South Korea"
+"대구 서문시장"
 ],
 "lat": 35.869,
 "lng": 128.58
 },
 {
 "id": "daegu_bongridan",
-"q": "봉리단길",
+"q": "봉산동 대구",
 "alt": [
-"대구 봉리단길",
-"Bongridan-gil, South Korea"
+"대구 봉산문화거리"
 ],
 "lat": 35.858,
 "lng": 128.59
 },
 {
 "id": "daegu_samdeok",
-"q": "삼덕동 카페 골목",
+"q": "삼덕동 대구",
 "alt": [
-"대구 삼덕동 카페 골목",
-"Samdeok-dong Café Lanes, South Korea"
+"삼덕동"
 ],
 "lat": 35.867,
 "lng": 128.603
 },
 {
 "id": "chuncheon_makguksu",
-"q": "샘밭 막국수 거리",
+"q": "천전리 춘천",
 "alt": [
-"춘천 샘밭 막국수 거리",
-"Saembat Makguksu Street, South Korea"
+"샘밭"
 ],
 "lat": 37.915,
 "lng": 127.768
 },
 {
-"id": "chuncheon_jungang",
-"q": "춘천 중앙시장",
-"alt": [
-"춘천 춘천 중앙시장",
-"Chuncheon Jungang Market, South Korea"
-],
-"lat": 37.88,
-"lng": 127.727
-},
-{
-"id": "tongyeong_seoho",
-"q": "서호시장",
-"alt": [
-"통영 서호시장",
-"Seoho Market, South Korea"
-],
-"lat": 34.843,
-"lng": 128.42
-},
-{
 "id": "tongyeong_jungangdocks",
-"q": "통영 다찌 거리",
+"q": "항남동 통영",
 "alt": [
-"통영 통영 다찌 거리",
-"Tongyeong Dachi Bars, South Korea"
+"항남1번가"
 ],
 "lat": 34.844,
 "lng": 128.425
 },
 {
 "id": "tongyeong_dongpirang",
-"q": "동피랑 카페",
+"q": "동피랑",
 "alt": [
-"통영 동피랑 카페",
-"Dongpirang Cafés, South Korea"
+"동피랑벽화마을"
 ],
 "lat": 34.846,
 "lng": 128.427
 },
 {
 "id": "ulsan_jangsaengpo",
-"q": "장생포 고래고기 거리",
+"q": "장생포",
 "alt": [
-"울산 장생포 고래고기 거리",
-"Jangsaengpo Whale Meat Street, South Korea"
+"장생포고래문화특구"
 ],
 "lat": 35.505,
 "lng": 129.383
 },
 {
 "id": "ulsan_seongnam",
-"q": "울산 중앙시장 큰애기야시장",
+"q": "울산중앙시장",
 "alt": [
-"울산 울산 중앙시장 큰애기야시장",
-"Ulsan Jungang Night Market, South Korea"
+"울산 중앙전통시장"
 ],
 "lat": 35.554,
 "lng": 129.32
 },
 {
-"id": "damyang_market",
-"q": "담양 죽물시장",
-"alt": [
-"담양 담양 죽물시장",
-"Damyang Market, South Korea"
-],
-"lat": 35.32,
-"lng": 126.985
-},
-{
 "id": "incheon_yeonan",
-"q": "연안부두 어시장",
+"q": "연안부두",
 "alt": [
-"인천 연안부두 어시장",
-"Yeonan Pier Fish Market, South Korea"
+"인천종합어시장"
 ],
 "lat": 37.463,
 "lng": 126.6
 },
 {
 "id": "incheon_dongincheon",
-"q": "개항로 카페 거리",
+"q": "개항로 인천",
 "alt": [
-"인천 개항로 카페 거리",
-"Gaehang-ro Cafés, South Korea"
+"개항로"
 ],
 "lat": 37.475,
 "lng": 126.621
 },
 {
 "id": "andong_gangod",
-"q": "안동 간고등어·헛제삿밥 거리",
+"q": "월영교",
 "alt": [
-"안동 안동 간고등어·헛제삿밥 거리",
-"Andong Salted Mackerel Street, South Korea"
+"안동 월영교"
 ],
 "lat": 36.565,
 "lng": 128.726
 },
 {
-"id": "andong_singsi",
-"q": "안동 신시장",
-"alt": [
-"안동 안동 신시장",
-"Andong Sin Market, South Korea"
-],
-"lat": 36.564,
-"lng": 128.73
-},
-{
 "id": "namhae_myeolchi",
-"q": "미조 멸치쌈밥 거리",
+"q": "미조항",
 "alt": [
-"남해 미조 멸치쌈밥 거리",
-"Mijo Anchovy Ssambap Street, South Korea"
+"미조"
 ],
 "lat": 34.718,
 "lng": 128.04
 },
 {
 "id": "namhae_german",
-"q": "독일마을 카페",
+"q": "독일마을",
 "alt": [
-"남해 독일마을 카페",
-"German Village Cafés, South Korea"
+"남해 독일마을"
 ],
 "lat": 34.793,
 "lng": 128.042
 },
 {
 "id": "daejeon_bread",
-"q": "대전 은행동 으능정이 거리",
+"q": "으능정이",
 "alt": [
-"대전 대전 은행동 으능정이 거리",
-"Eunhaeng-dong Euneungjeongi Street, South Korea"
+"은행동 대전"
 ],
 "lat": 36.328,
 "lng": 127.427
 },
 {
 "id": "daejeon_soje",
-"q": "소제동 카페 거리",
+"q": "소제동",
 "alt": [
-"대전 소제동 카페 거리",
-"Soje-dong Café Street, South Korea"
+"소제동 대전"
 ],
 "lat": 36.333,
 "lng": 127.438
 },
 {
 "id": "daejeon_dunsan",
-"q": "둔산동 먹자골목",
+"q": "둔산동",
 "alt": [
-"대전 둔산동 먹자골목",
-"Dunsan-dong Food Alley, South Korea"
+"둔산동 대전"
 ],
 "lat": 36.352,
 "lng": 127.378
 },
 {
 "id": "wonju_mandu",
-"q": "원주 만두골목",
+"q": "원주중앙시장",
 "alt": [
-"원주 원주 만두골목",
-"Wonju Mandu Alley, South Korea"
+"원주 중앙시장"
 ],
 "lat": 37.348,
 "lng": 127.952
 },
 {
 "id": "cheongju_suamgol",
-"q": "수암골 카페 거리",
+"q": "수암골",
 "alt": [
-"청주 수암골 카페 거리",
-"Suamgol Café Street, South Korea"
+"청주 수암골"
 ],
 "lat": 36.646,
 "lng": 127.496
 },
 {
 "id": "cheongju_yukgeori",
-"q": "육거리 시장 먹자골목",
+"q": "육거리종합시장",
 "alt": [
-"청주 육거리 시장 먹자골목",
-"Yukgeori Market Food Alley, South Korea"
+"청주 육거리시장"
 ],
 "lat": 36.629,
 "lng": 127.49
 },
 {
 "id": "paju_jangdan",
-"q": "장단콩 두부 마을",
+"q": "장단콩",
 "alt": [
-"파주 장단콩 두부 마을",
-"Jangdan Bean Tofu Village, South Korea"
+"파주 문산읍"
 ],
 "lat": 37.903,
 "lng": 126.733
 },
 {
 "id": "paju_imjingak",
-"q": "임진각 장어 거리",
+"q": "임진각",
 "alt": [
-"파주 임진각 장어 거리",
-"Imjingak Eel Street, South Korea"
+"임진각관광지"
 ],
 "lat": 37.889,
 "lng": 126.74
 },
 {
 "id": "paju_cafe",
-"q": "출판도시 카페",
+"q": "파주출판도시",
 "alt": [
-"파주 출판도시 카페",
-"Paju Book City Cafés, South Korea"
+"출판도시"
 ],
 "lat": 37.74,
 "lng": 126.688
 },
 {
 "id": "suncheon_gukbap",
-"q": "웃장 국밥 거리",
+"q": "웃장",
 "alt": [
-"순천 웃장 국밥 거리",
-"Utjang Gukbap Street, South Korea"
+"순천 웃장"
 ],
 "lat": 34.952,
 "lng": 127.487
 },
 {
 "id": "suwon_galbi",
-"q": "수원 왕갈비 거리",
+"q": "인계동 수원",
 "alt": [
-"수원 수원 왕갈비 거리",
-"Suwon Galbi Street, South Korea"
+"인계동"
 ],
 "lat": 37.27,
 "lng": 127.037
 },
 {
 "id": "suwon_haenggung",
-"q": "행리단길 카페",
+"q": "행궁동",
 "alt": [
-"수원 행리단길 카페",
-"Haengridan-gil Cafés, South Korea"
+"행궁동 수원"
 ],
 "lat": 37.285,
 "lng": 127.014
 },
 {
 "id": "jecheon_market",
-"q": "제천 빨간오뎅·중앙시장 먹거리",
+"q": "제천중앙시장",
 "alt": [
-"제천 제천 빨간오뎅·중앙시장 먹거리",
-"Jecheon Red Fishcake & Market Food, South Korea"
+"제천 중앙시장"
 ],
 "lat": 37.136,
 "lng": 128.212
 },
 {
 "id": "pocheon_sanjeong",
-"q": "산정호수 먹거리촌",
+"q": "산정호수",
 "alt": [
-"포천 산정호수 먹거리촌",
-"Sanjeong Lake Food Village, South Korea"
+"산정호수 상가"
 ],
 "lat": 38.07,
 "lng": 127.315
 },
 {
 "id": "buyeo_market",
-"q": "부여 중앙시장",
+"q": "부여중앙시장",
 "alt": [
-"부여 부여 중앙시장",
-"Buyeo Jungang Market, South Korea"
+"부여시장"
 ],
 "lat": 36.278,
 "lng": 126.91
 },
 {
 "id": "buyeo_cafe",
-"q": "규암 자온길 카페",
+"q": "자온길",
 "alt": [
-"부여 규암 자온길 카페",
-"Gyuam Jaon-gil Cafés, South Korea"
+"규암리"
 ],
 "lat": 36.273,
 "lng": 126.913
 },
 {
 "id": "namwon_market",
-"q": "남원 공설시장",
+"q": "남원공설시장",
 "alt": [
-"남원 남원 공설시장",
-"Namwon Market, South Korea"
+"남원 공설시장"
 ],
 "lat": 35.41,
 "lng": 127.388
