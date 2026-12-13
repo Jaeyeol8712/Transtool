@@ -2931,14 +2931,22 @@ def build_home():
     faq_home = [(q, a if True else a.replace("국내·해외 모두 실제 지도에서 고르고, 3D 버튼으로 건물을 입체로 볼 수 있습니다. ", "")) for q, a in FAQ_HOME if not q.startswith(("계산 결과", "입력한 값"))]
     faqs = "".join(f"<details><summary>{esc(q)}</summary><div class=\"a\"><p>{esc(a)}</p></div></details>" for q, a in faq_home)
     # ── 2026-11-12 대표 지시: 여행 중심 개편. K링크가 맨 위, 여행·맛집이 그다음, 계산기·추천·가이드는 여행을 돕는 서브 ──
-    kr_chips = "".join(f'<li><a href="/klink/#{r["id"]}">{esc(r["name"])}</a></li>' for r in KLINK_INDEX if not r.get("ov"))
+    # ── 2026-12-14 대표 지시: 지역 칩 나열 대신 눈에 띄는 배너 박스(숫자 + 인기 여행지 + 국내·해외 전체 보기) ──
+    kr_all = [r for r in KLINK_INDEX if not r.get("ov")]
     ov_all = [r for r in KLINK_INDEX if r.get("ov")]
-    ov_pick = [r for rid in HOME_OV_FIRST for r in ov_all if r["id"] == rid][:7]   # 2026-11-12 버튼 정리: 칩은 한 묶음 8개까지
-    ov_chips = "".join(f'<li><a href="/klink/#{r["id"]}">{esc(r["name"])}</a></li>' for r in ov_pick)
-    if ov_all:
-        ov_chips += f'<li><a class="is-all" href="/klink/#overseas">해외 {len(ov_all)}곳 전체</a></li>'
-    dest = (f'<p>국내 <span>실제 지도</span></p><ul>{kr_chips}</ul>' +
-            (f'<p>해외 <span>실제 지도</span></p><ul>{ov_chips}</ul>' if ov_all else ''))
+    try:
+        _kp = json.load(open("scripts/klink/build/places.json", encoding="utf-8")); n_spots = len(_kp)
+    except Exception:
+        n_spots = 0
+    pick_kr = [r for rid in ["seoul", "busan", "jeju", "gyeongju", "gangneung", "yeosu"] for r in kr_all if r["id"] == rid]
+    pick_ov = [r for rid in HOME_OV_FIRST[:5] for r in ov_all if r["id"] == rid]
+    pick = "".join(f'<li><a href="/klink/#{r["id"]}">{esc(r["name"])}</a></li>' for r in pick_kr + pick_ov)
+    dest = (f'<div class="ah-kbox-num"><div><b>{len(kr_all)}</b><span>국내 여행지</span></div>'
+            f'<div><b>{len(ov_all)}</b><span>해외 여행지</span></div>'
+            + (f'<div><b>{n_spots:,}</b><span>명소·맛집</span></div>' if n_spots else '') + '</div>'
+            f'<p class="ah-kbox-h">많이 찾는 여행지</p><ul class="ah-kbox-pick">{pick}</ul>'
+            f'<div class="ah-kbox-go"><a href="/klink/#korea">국내 {len(kr_all)}곳 전체 <span aria-hidden="true">›</span></a>'
+            + (f'<a href="/klink/#overseas">해외 {len(ov_all)}곳 전체 <span aria-hidden="true">›</span></a>' if ov_all else '') + '</div>')
     trip_li = lambda slug, name: f'<li><a href="/{slug}.html">{esc(name)}</a></li>'
     trip_name = {sl: n for sl, n, _ in TRIP_PAGES}
     def first_trips(ids, kind_ov):  # K링크와 이어진 여행지를 먼저, 모자라면 최신 글로 채운다
@@ -2959,9 +2967,9 @@ def build_home():
     <p class="ah-khero-eb"><span class="ah-klink-mark">{K_MARK}</span><span><b>K링크</b> 여행 일정 플래너</span></p>
     <h1 id="ah-h1">가고 싶은 곳만 고르면 <br>여행 일정이 나와요</h1>
     <p class="ah-khero-lead">지도에서 관광지·맛집을 저장하면 거리와 운영 시간을 따져 날짜별 동선과 숙소 위치를 짜 드려요. 가입 없이 무료.</p>
-    <a class="ah-khero-cta" href="/klink/">여행 일정 짜기 <span aria-hidden="true">›</span></a>
+    <a class="ah-khero-cta ah-kgo" href="/klink/"><span class="ah-kgo-t">K링크 이용하기</span><span class="ah-kgo-s">가입 없이 무료</span><span class="ah-kgo-ar" aria-hidden="true">→</span></a>
   </div>
-  <div class="ah-khero-dest" aria-label="K링크 여행지 바로 가기">{dest}</div>
+  <div class="ah-kbox" aria-label="K링크 여행지 바로 가기">{dest}</div>
 </section>
 <a class="ah-banner" href="/tojeong_bigyeol_2027.html"><span class="ah-banner-ic" aria-hidden="true">🐑</span><span class="ah-banner-tx"><b>2027 토정비결 무료로 보기</b><span>정미년 붉은 양의 해, 음력 생일만 넣으면 나의 괘가 나와요</span></span><span class="ah-banner-go">운세 보기 ›</span></a>
 <div class="ah-row">

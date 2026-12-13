@@ -5295,6 +5295,7 @@ function init() {
   if ((REGIONS[h] && isOv(h)) || h === 'overseas' || (PBY[h] && isOv(PBY[h].r))) S.trip.kind = 'ov';
   if (REGIONS[h]) { S.seenIntro = true; S.ui.lvl = 'region'; S.ui.r = h; S.ui.scope = isOv(h) ? 'ov' : 'kr'; }
   else if (h === 'overseas') { S.seenIntro = true; S.ui.scope = 'ov'; }
+  else if (h === 'korea') { S.seenIntro = true; S.ui.scope = 'kr'; if (!S.trip.kind) S.trip.kind = 'kr'; }   // 2026-12-14 메인 배너 '국내 전체'
   else if (PBY[h]) { S.seenIntro = true; S.ui.lvl = 'region'; S.ui.r = PBY[h].r; S.ui.scope = isOv(PBY[h].r) ? 'ov' : 'kr'; S.ui.sel = h; }   // 여행 가이드 '명소 안내'에서 바로 이 장소로
   setLang(l); v2First(); setKindTimes(S.trip, tripKind()); buildShell();
   if (S._replan) { delete S._replan; if (S.saved.length) { try { S.plan = generatePlan(); } catch (e) { S.plan = null; } } persist(); }

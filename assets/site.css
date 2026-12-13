@@ -1661,3 +1661,72 @@ html body.b.mag .vx-cta-mid img{display:none}
 html body.b.mag .at-prose h2 .b-num{display:block!important;background:none!important;width:auto!important;height:auto!important;border-radius:0!important;color:var(--m-ac)!important;font-family:var(--m-serif);font-weight:900;font-size:13px!important;letter-spacing:.12em;margin:0 0 6px!important;padding:0!important}
 html body.b.mag .at-prose h2 .b-num::before{content:"No. "}
 html body.b.mag .at-prose h2{display:block!important}
+
+/* 2026-12-14 메인 K링크 배너 박스 (지역 칩 나열 대신) */
+.ah-kbox{position:relative;overflow:hidden;background:#fff;color:#14172b;border-radius:20px;padding:1.25rem 1.25rem 1.1rem;box-shadow:0 14px 34px rgba(10,20,90,.28)}
+.ah-kbox::before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#FFE14D 0,#FFE14D 38%,transparent 39%);opacity:.9}
+.ah-kbox-num{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:0 0 1rem}
+.ah-kbox-num div{background:#F2F4FF;border-radius:14px;padding:.7rem .4rem;text-align:center}
+.ah-kbox-num b{display:block;font-size:1.7rem;line-height:1.1;font-weight:900;letter-spacing:-.03em;color:var(--at-brand)}
+.ah-kbox-num span{display:block;margin-top:.2rem;font-size:.8rem;font-weight:700;color:#4a5070}
+.ah-kbox-h{position:relative;margin:0 0 .5rem;font-size:.85rem;font-weight:800;color:#14172b}
+.ah-kbox-pick{position:relative;list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.ah-kbox-pick li{margin:0}
+.ah-kbox-pick a{display:inline-flex;align-items:center;min-height:36px;padding:0 .85rem;border-radius:999px;background:#fff;border:1.5px solid #DCE1FF;color:#22264a!important;font-size:.9rem;font-weight:700;text-decoration:none!important}
+.ah-kbox-pick a:hover{border-color:var(--at-brand);color:var(--at-brand)!important}
+.ah-kbox-go{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ah-kbox-go a{display:flex;align-items:center;justify-content:center;gap:.3rem;min-height:48px;border-radius:14px;background:var(--at-brand);color:#fff!important;font-weight:800;font-size:.95rem;text-decoration:none!important}
+.ah-kbox-go a+a{background:#14172b}
+.ah-kbox-go a span{font-size:1.2rem;line-height:1}
+.ah-kbox-go a:hover{filter:brightness(1.1)}
+@media (max-width:43.99rem){
+.ah-kbox{grid-column:1/-1;grid-row:3;padding:14px 14px 12px;border-radius:16px;box-shadow:0 8px 22px rgba(10,20,90,.25)}
+.ah-kbox::before{width:120px;height:120px;right:-45px;top:-45px}
+.ah-kbox-num{gap:6px;margin-bottom:12px}
+.ah-kbox-num div{padding:8px 2px;border-radius:12px}
+.ah-kbox-num b{font-size:22px}
+.ah-kbox-num span{font-size:11.5px}
+.ah-kbox-h{font-size:13px;margin-bottom:6px}
+.ah-kbox-pick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}
+.ah-kbox-pick::-webkit-scrollbar{display:none}
+.ah-kbox-pick li{flex:0 0 auto}
+.ah-kbox-pick a{min-height:32px;padding:0 12px;font-size:13px}
+.ah-kbox-go a{min-height:44px;font-size:14px;border-radius:12px}
+}
+
+/* 2026-12-14 K링크 이용하기 버튼 강조 */
+.ah-khero .ah-kgo{position:relative;display:inline-grid!important;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:14px;align-items:center;min-height:64px;padding:10px 14px 10px 24px!important;border-radius:18px!important;background:#FFE14D!important;color:#14172b!important;box-shadow:0 10px 0 -2px #d9b800,0 16px 30px rgba(0,0,0,.25);text-decoration:none!important;transition:transform .15s ease,box-shadow .15s ease;animation:ah-kgo-pulse 2.4s ease-in-out infinite}
+.ah-kgo-t{grid-column:1;grid-row:1;font-size:1.25rem;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.ah-kgo-s{grid-column:1;grid-row:2;font-size:.8rem;font-weight:700;color:#5b4a00;line-height:1.2}
+.ah-kgo-ar{grid-column:2;grid-row:1/3;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#14172b;color:#FFE14D;font-size:1.35rem!important;font-weight:900}
+.ah-khero .ah-kgo:hover{transform:translateY(-2px);box-shadow:0 12px 0 -2px #d9b800,0 20px 34px rgba(0,0,0,.3);background:#FFE14D!important}
+.ah-khero .ah-kgo:active{transform:translateY(3px);box-shadow:0 5px 0 -2px #d9b800,0 8px 16px rgba(0,0,0,.25)}
+.ah-khero .ah-kgo:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes ah-kgo-pulse{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.ah-khero .ah-kgo{animation:none}}
+.ah-kbox-go a{background:#F2F4FF;color:var(--at-brand)!important}
+.ah-kbox-go a+a{background:#F2F4FF;color:#14172b!important}
+.ah-kbox-go a:hover{filter:none;background:#E3E8FF}
+@media (max-width:43.99rem){
+.ah-khero .ah-kgo{grid-column:1/-1!important;grid-row:4!important;display:grid!important;width:100%;justify-self:stretch;min-height:60px;padding:10px 12px 10px 20px!important;border-radius:16px!important;margin:4px 0 6px!important;white-space:normal}
+.ah-kgo-t{font-size:18px}
+.ah-kgo-s{font-size:12px}
+.ah-kgo-ar{width:38px;height:38px;justify-self:end}
+.ah-khero .ah-kgo{grid-template-columns:1fr auto}
+.ah-khero-eb,.ah-khero h1{grid-column:1/-1!important}
+}
+.ah-khero .ah-kgo{box-sizing:border-box}
+.ah-khero .ah-kgo .ah-kgo-t{font-size:1.25rem;line-height:1.2}
+.ah-khero .ah-kgo .ah-kgo-s{font-size:.8rem;line-height:1.3}
+.ah-khero .ah-kgo .ah-kgo-ar{font-size:1.3rem}
+@media (max-width:43.99rem){
+.ah-khero .ah-kgo{width:auto!important;max-width:none;grid-row:3!important;margin:2px 0 0!important}
+.ah-khero .ah-kbox{grid-row:4!important}
+.ah-khero .ah-kgo .ah-kgo-t{font-size:18px}
+.ah-khero .ah-kgo .ah-kgo-s{font-size:12px}
+.ah-khero .ah-kgo .ah-kgo-ar{font-size:20px}
+}
+@media (max-width:43.99rem){
+.ah-khero .ah-kgo{justify-self:start!important;width:auto!important;display:inline-grid!important;grid-template-columns:auto auto!important;min-height:58px;padding:9px 12px 9px 20px!important}
+.ah-khero .ah-kgo .ah-kgo-ar{justify-self:auto;width:38px;height:38px}
+}
