@@ -1,2862 +1,1019 @@
 [
 {
-"id": "seosan_haemi",
-"q": "해미읍성",
-"alt": [
-"서산 해미읍성",
-"Haemieupseong Fortress, South Korea"
-],
-"lat": 36.713,
-"lng": 126.549
-},
-{
 "id": "seosan_maae",
-"q": "서산 용현리 마애여래삼존상",
+"q": "서산시 운산면 용현리",
 "alt": [
-"서산 서산 용현리 마애여래삼존상",
-"Seosan Rock-carved Buddha Triad, South Korea"
+"서산시 운산면"
 ],
 "lat": 36.777,
 "lng": 126.617
 },
 {
-"id": "seosan_gaesimsa",
-"q": "개심사",
-"alt": [
-"서산 개심사",
-"Gaesimsa Temple, South Korea"
-],
-"lat": 36.747,
-"lng": 126.596
-},
-{
-"id": "seosan_ganwolam",
-"q": "간월암",
-"alt": [
-"서산 간월암",
-"Ganworam Hermitage, South Korea"
-],
-"lat": 36.606,
-"lng": 126.411
-},
-{
-"id": "seosan_market",
-"q": "서산동부전통시장",
-"alt": [
-"서산 서산동부전통시장",
-"Seosan Dongbu Market, South Korea"
-],
-"lat": 36.781,
-"lng": 126.452
-},
-{
-"id": "seosan_samgil",
-"q": "삼길포항",
-"alt": [
-"서산 삼길포항",
-"Samgilpo Port, South Korea"
-],
-"lat": 36.997,
-"lng": 126.455
-},
-{
-"id": "yeoju_yeongneung",
-"q": "세종대왕릉",
-"alt": [
-"여주 세종대왕릉",
-"Tomb of King Sejong, South Korea"
-],
-"lat": 37.308,
-"lng": 127.604
-},
-{
-"id": "yeoju_silleuksa",
-"q": "신륵사",
-"alt": [
-"여주 신륵사",
-"Silleuksa Temple, South Korea"
-],
-"lat": 37.299,
-"lng": 127.655
-},
-{
-"id": "yeoju_outlet",
-"q": "여주 프리미엄 아울렛",
-"alt": [
-"여주 여주 프리미엄 아울렛",
-"Yeoju Premium Outlets, South Korea"
-],
-"lat": 37.241,
-"lng": 127.646
-},
-{
 "id": "yeoju_dosaseang",
-"q": "여주 도자세상",
+"q": "여주시 신륵사길 7",
 "alt": [
-"여주 여주 도자세상",
-"Yeoju Ceramics World, South Korea"
+"여주시 신륵사길"
 ],
 "lat": 37.293,
 "lng": 127.65
 },
 {
 "id": "yeoju_market",
-"q": "여주한글시장",
+"q": "여주시 하동",
 "alt": [
-"여주 여주한글시장",
-"Yeoju Hangeul Market, South Korea"
+"여주시"
 ],
 "lat": 37.297,
 "lng": 127.638
 },
 {
-"id": "yeoju_gangcheon",
-"q": "강천섬",
-"alt": [
-"여주 강천섬",
-"Gangcheonseom Island, South Korea"
-],
-"lat": 37.296,
-"lng": 127.73
-},
-{
 "id": "icheon_ceramic",
-"q": "이천 도자예술마을",
+"q": "이천시 신둔면 도자예술로",
 "alt": [
-"이천 이천 도자예술마을",
-"Icheon Ceramic Art Village, South Korea"
+"이천시 신둔면"
 ],
 "lat": 37.283,
 "lng": 127.47
 },
 {
-"id": "icheon_seolbong",
-"q": "설봉공원",
-"alt": [
-"이천 설봉공원",
-"Seolbong Park, South Korea"
-],
-"lat": 37.26,
-"lng": 127.47
-},
-{
 "id": "icheon_terme",
-"q": "테르메덴",
+"q": "이천시 모가면 사실로 988",
 "alt": [
-"이천 테르메덴",
-"Termeden, South Korea"
+"이천시 모가면 사실로"
 ],
 "lat": 37.255,
 "lng": 127.49
 },
 {
 "id": "icheon_ssalbap",
-"q": "이천 쌀밥 거리",
+"q": "이천시 사음동",
 "alt": [
-"이천 이천 쌀밥 거리",
-"Icheon Rice Meal Street, South Korea"
+"이천시"
 ],
 "lat": 37.256,
 "lng": 127.458
 },
 {
-"id": "icheon_outlet",
-"q": "롯데프리미엄아울렛 이천",
-"alt": [
-"이천 롯데프리미엄아울렛 이천",
-"Lotte Premium Outlets Icheon, South Korea"
-],
-"lat": 37.235,
-"lng": 127.365
-},
-{
 "id": "icheon_market",
-"q": "이천관고전통시장",
+"q": "이천시 관고동",
 "alt": [
-"이천 이천관고전통시장",
-"Icheon Gwango Market, South Korea"
+"이천시"
 ],
 "lat": 37.279,
 "lng": 127.442
 },
 {
-"id": "cheongsong_juwangsan",
-"q": "주왕산",
-"alt": [
-"청송 주왕산",
-"Juwangsan National Park, South Korea"
-],
-"lat": 36.395,
-"lng": 129.149
-},
-{
-"id": "cheongsong_jusanji",
-"q": "주산지",
-"alt": [
-"청송 주산지",
-"Jusanji Pond, South Korea"
-],
-"lat": 36.38,
-"lng": 129.13
-},
-{
-"id": "cheongsong_songso",
-"q": "송소고택",
-"alt": [
-"청송 송소고택",
-"Songso Old House, South Korea"
-],
-"lat": 36.43,
-"lng": 129.04
-},
-{
 "id": "cheongsong_jusanji2",
-"q": "청송 얼음골",
+"q": "청송군 주왕산면 팔각산로",
 "alt": [
-"청송 청송 얼음골",
-"Cheongsong Eoreumgol, South Korea"
+"청송군 주왕산면"
 ],
 "lat": 36.45,
 "lng": 128.98
 },
 {
-"id": "cheongsong_market",
-"q": "청송시장",
-"alt": [
-"청송 청송시장",
-"Cheongsong Market, South Korea"
-],
-"lat": 36.436,
-"lng": 129.057
-},
-{
 "id": "cheongsong_museum",
-"q": "청송 객주문학관",
+"q": "청송군 진보면 경동로 4590",
 "alt": [
-"청송 청송 객주문학관",
-"Cheongsong Gaekju Literature Museum, South Korea"
+"청송군 진보면 경동로"
 ],
 "lat": 36.427,
 "lng": 129.06
 },
 {
-"id": "ulleungdo_dodong",
-"q": "도동항",
-"alt": [
-"울릉도 도동항",
-"Dodong Port, South Korea"
-],
-"lat": 37.484,
-"lng": 130.907
-},
-{
 "id": "ulleungdo_haean",
-"q": "행남 해안산책로",
+"q": "울릉군 울릉읍 도동리",
 "alt": [
-"울릉도 행남 해안산책로",
-"Haengnam Coastal Trail, South Korea"
+"울릉군 울릉읍"
 ],
 "lat": 37.483,
 "lng": 130.91
 },
 {
-"id": "ulleungdo_bongnae",
-"q": "봉래폭포",
-"alt": [
-"울릉도 봉래폭포",
-"Bongnae Falls, South Korea"
-],
-"lat": 37.5,
-"lng": 130.877
-},
-{
-"id": "ulleungdo_nari",
-"q": "나리분지",
-"alt": [
-"울릉도 나리분지",
-"Nari Basin, South Korea"
-],
-"lat": 37.525,
-"lng": 130.87
-},
-{
-"id": "ulleungdo_gwaneumdo",
-"q": "관음도",
-"alt": [
-"울릉도 관음도",
-"Gwaneumdo Island, South Korea"
-],
-"lat": 37.545,
-"lng": 130.903
-},
-{
-"id": "ulleungdo_cable",
-"q": "독도전망대 케이블카",
-"alt": [
-"울릉도 독도전망대 케이블카",
-"Dokdo Observatory Cable Car, South Korea"
-],
-"lat": 37.485,
-"lng": 130.903
-},
-{
-"id": "ulleungdo_dokdo",
-"q": "독도",
-"alt": [
-"울릉도 독도",
-"Dokdo, South Korea"
-],
-"lat": 37.242,
-"lng": 131.866
-},
-{
 "id": "sancheong_namsa",
-"q": "남사예담촌",
+"q": "산청군 단성면 남사리",
 "alt": [
-"산청 남사예담촌",
-"Namsa Yedam Village, South Korea"
+"산청군 단성면"
 ],
 "lat": 35.281,
 "lng": 127.901
 },
 {
-"id": "sancheong_donguibogam",
-"q": "동의보감촌",
-"alt": [
-"산청 동의보감촌",
-"Donguibogam Village, South Korea"
-],
-"lat": 35.428,
-"lng": 127.868
-},
-{
-"id": "sancheong_daewonsa",
-"q": "대원사",
-"alt": [
-"산청 대원사",
-"Daewonsa Temple, South Korea"
-],
-"lat": 35.3,
-"lng": 127.76
-},
-{
-"id": "sancheong_jungsan",
-"q": "중산리",
-"alt": [
-"산청 중산리",
-"Jungsan-ri, South Korea"
-],
-"lat": 35.27,
-"lng": 127.735
-},
-{
 "id": "sancheong_namgye",
-"q": "남명 조식 유적",
+"q": "산청군 시천면 남명로",
 "alt": [
-"산청 남명 조식 유적",
-"Nammyeong Jo Sik Site, South Korea"
+"산청군 시천면"
 ],
 "lat": 35.27,
 "lng": 127.83
 },
 {
-"id": "sancheong_market",
-"q": "산청시장",
-"alt": [
-"산청 산청시장",
-"Sancheong Market, South Korea"
-],
-"lat": 35.415,
-"lng": 127.873
-},
-{
-"id": "hapcheon_haeinsa",
-"q": "해인사",
-"alt": [
-"합천 해인사",
-"Haeinsa Temple, South Korea"
-],
-"lat": 35.801,
-"lng": 128.098
-},
-{
 "id": "hapcheon_sorigil",
-"q": "해인사 소리길",
+"q": "합천군 가야면 소리길",
 "alt": [
-"합천 해인사 소리길",
-"Haeinsa Sorigil Trail, South Korea"
+"합천군 가야면"
 ],
 "lat": 35.785,
 "lng": 128.118
 },
 {
-"id": "hapcheon_film",
-"q": "합천영상테마파크",
-"alt": [
-"합천 합천영상테마파크",
-"Hapcheon Film Theme Park, South Korea"
-],
-"lat": 35.56,
-"lng": 128.133
-},
-{
-"id": "hapcheon_hwangmae",
-"q": "황매산",
-"alt": [
-"합천 황매산",
-"Hwangmaesan, South Korea"
-],
-"lat": 35.534,
-"lng": 127.985
-},
-{
-"id": "hapcheon_lake",
-"q": "합천호",
-"alt": [
-"합천 합천호",
-"Hapcheon Lake, South Korea"
-],
-"lat": 35.56,
-"lng": 128.1
-},
-{
 "id": "hapcheon_market",
-"q": "합천시장",
+"q": "합천군 합천읍 합천리",
 "alt": [
-"합천 합천시장",
-"Hapcheon Market, South Korea"
+"합천군 합천읍"
 ],
 "lat": 35.566,
 "lng": 128.166
 },
 {
-"id": "jinan_maisan",
-"q": "마이산",
-"alt": [
-"진안 마이산",
-"Maisan, South Korea"
-],
-"lat": 35.757,
-"lng": 127.411
-},
-{
-"id": "jinan_tapsa",
-"q": "탑사",
-"alt": [
-"진안 탑사",
-"Tapsa Temple, South Korea"
-],
-"lat": 35.759,
-"lng": 127.413
-},
-{
-"id": "jinan_yongdam",
-"q": "용담호",
-"alt": [
-"진안 용담호",
-"Yongdam Lake, South Korea"
-],
-"lat": 35.94,
-"lng": 127.52
-},
-{
-"id": "jinan_unilam",
-"q": "운일암반일암",
-"alt": [
-"진안 운일암반일암",
-"Unilam Banilam Valley, South Korea"
-],
-"lat": 35.92,
-"lng": 127.48
-},
-{
 "id": "jinan_market",
-"q": "진안고원시장",
+"q": "진안군 진안읍 진안리",
 "alt": [
-"진안 진안고원시장",
-"Jinan Gowon Market, South Korea"
+"진안군 진안읍"
 ],
 "lat": 35.791,
 "lng": 127.425
 },
 {
 "id": "jinan_museum",
-"q": "진안 가위박물관",
+"q": "진안군 진안읍 거북바위로 3길",
 "alt": [
-"진안 진안 가위박물관",
-"Jinan Scissors Museum, South Korea"
+"진안군 진안읍 거북바위로"
 ],
 "lat": 35.795,
 "lng": 127.42
 },
 {
-"id": "gokseong_train",
-"q": "섬진강기차마을",
-"alt": [
-"곡성 섬진강기차마을",
-"Seomjingang Train Village, South Korea"
-],
-"lat": 35.278,
-"lng": 127.295
-},
-{
-"id": "gokseong_railbike",
-"q": "섬진강 레일바이크",
-"alt": [
-"곡성 섬진강 레일바이크",
-"Seomjingang Rail Bike, South Korea"
-],
-"lat": 35.26,
-"lng": 127.32
-},
-{
 "id": "gokseong_rose",
-"q": "곡성 장미공원",
+"q": "곡성군 오곡면 기차마을로 232",
 "alt": [
-"곡성 곡성 장미공원",
-"Gokseong Rose Garden, South Korea"
+"곡성군 오곡면 기차마을로"
 ],
 "lat": 35.279,
 "lng": 127.296
 },
 {
-"id": "gokseong_dorimsa",
-"q": "도림사",
-"alt": [
-"곡성 도림사",
-"Dorimsa Temple, South Korea"
-],
-"lat": 35.242,
-"lng": 127.311
-},
-{
-"id": "gokseong_taeansa",
-"q": "태안사",
-"alt": [
-"곡성 태안사",
-"Taeansa Temple, South Korea"
-],
-"lat": 35.15,
-"lng": 127.364
-},
-{
 "id": "gokseong_market",
-"q": "곡성기차당시장",
+"q": "곡성군 곡성읍 읍내리",
 "alt": [
-"곡성 곡성기차당시장",
-"Gokseong Market, South Korea"
+"곡성군 곡성읍"
 ],
 "lat": 35.282,
 "lng": 127.293
 },
 {
-"id": "sinan_purple",
-"q": "퍼플섬",
-"alt": [
-"신안 퍼플섬",
-"Purple Island, South Korea"
-],
-"lat": 34.695,
-"lng": 126.025
-},
-{
 "id": "sinan_jeungdo",
-"q": "증도 태평염전",
+"q": "신안군 증도면 지도증도로 1058",
 "alt": [
-"신안 증도 태평염전",
-"Taepyeong Salt Farm, Jeungdo, South Korea"
+"신안군 증도면 지도증도로"
 ],
 "lat": 35.0,
 "lng": 126.16
 },
 {
 "id": "sinan_ujeon",
-"q": "우전해변",
+"q": "신안군 증도면 우전리",
 "alt": [
-"신안 우전해변",
-"Ujeon Beach, South Korea"
+"신안군 증도면"
 ],
 "lat": 34.99,
 "lng": 126.14
 },
 {
-"id": "sinan_jeungdo_bridge",
-"q": "짱뚱어다리",
-"alt": [
-"신안 짱뚱어다리",
-"Jjangttungeo Bridge, South Korea"
-],
-"lat": 35.005,
-"lng": 126.18
-},
-{
-"id": "sinan_bridge",
-"q": "천사대교",
-"alt": [
-"신안 천사대교",
-"Cheonsa Bridge, South Korea"
-],
-"lat": 34.8,
-"lng": 126.29
-},
-{
 "id": "sinan_amtae",
-"q": "기동삼거리 벽화",
+"q": "신안군 암태면 기동리",
 "alt": [
-"신안 기동삼거리 벽화",
-"Gidong Mural, South Korea"
+"신안군 암태면"
 ],
 "lat": 34.79,
 "lng": 126.13
 },
 {
-"id": "gimhae_suro",
-"q": "수로왕릉",
-"alt": [
-"김해 수로왕릉",
-"Tomb of King Suro, South Korea"
-],
-"lat": 35.231,
-"lng": 128.878
-},
-{
-"id": "gimhae_museum",
-"q": "국립김해박물관",
-"alt": [
-"김해 국립김해박물관",
-"Gimhae National Museum, South Korea"
-],
-"lat": 35.243,
-"lng": 128.874
-},
-{
-"id": "gimhae_daeseong",
-"q": "대성동 고분군",
-"alt": [
-"김해 대성동 고분군",
-"Daeseong-dong Tumuli, South Korea"
-],
-"lat": 35.24,
-"lng": 128.873
-},
-{
-"id": "gimhae_gaya",
-"q": "김해가야테마파크",
-"alt": [
-"김해 김해가야테마파크",
-"Gimhae Gaya Theme Park, South Korea"
-],
-"lat": 35.256,
-"lng": 128.864
-},
-{
-"id": "gimhae_bongha",
-"q": "봉하마을",
-"alt": [
-"김해 봉하마을",
-"Bongha Village, South Korea"
-],
-"lat": 35.318,
-"lng": 128.738
-},
-{
 "id": "gimhae_market",
-"q": "김해 동상시장",
+"q": "김해시 동상동",
 "alt": [
-"김해 김해 동상시장",
-"Gimhae Dongsang Market, South Korea"
+"김해시"
 ],
 "lat": 35.234,
 "lng": 128.881
 },
 {
-"id": "geochang_suseungdae",
-"q": "수승대",
-"alt": [
-"거창 수승대",
-"Suseungdae, South Korea"
-],
-"lat": 35.735,
-"lng": 127.799
-},
-{
 "id": "geochang_skywalk",
-"q": "Y자형 출렁다리",
+"q": "거창군 가조면 의상봉길",
 "alt": [
-"거창 Y자형 출렁다리",
-"Y-shaped Suspension Bridge, South Korea"
+"거창군 가조면"
 ],
 "lat": 35.67,
 "lng": 127.93
 },
 {
-"id": "geochang_hwanggye",
-"q": "거창 황산마을",
-"alt": [
-"거창 거창 황산마을",
-"Hwangsan Village, South Korea"
-],
-"lat": 35.72,
-"lng": 127.805
-},
-{
-"id": "geochang_changpo",
-"q": "거창 창포원",
-"alt": [
-"거창 거창 창포원",
-"Geochang Changpowon, South Korea"
-],
-"lat": 35.61,
-"lng": 127.82
-},
-{
-"id": "geochang_market",
-"q": "거창시장",
-"alt": [
-"거창 거창시장",
-"Geochang Market, South Korea"
-],
-"lat": 35.687,
-"lng": 127.909
-},
-{
-"id": "geochang_gamaksan",
-"q": "감악산",
-"alt": [
-"거창 감악산",
-"Gamaksan, South Korea"
-],
-"lat": 35.7,
-"lng": 127.95
-},
-{
-"id": "hamyang_sangnim",
-"q": "함양 상림",
-"alt": [
-"함양 함양 상림",
-"Hamyang Sangnim Forest, South Korea"
-],
-"lat": 35.524,
-"lng": 127.723
-},
-{
 "id": "hamyang_gaepyeong",
-"q": "개평한옥마을",
+"q": "함양군 지곡면 개평리",
 "alt": [
-"함양 개평한옥마을",
-"Gaepyeong Hanok Village, South Korea"
+"함양군 지곡면"
 ],
 "lat": 35.617,
 "lng": 127.727
 },
 {
 "id": "hamyang_hwarim",
-"q": "화림동 계곡",
+"q": "함양군 서하면 육십령로",
 "alt": [
-"함양 화림동 계곡",
-"Hwarimdong Valley, South Korea"
+"함양군 서하면"
 ],
 "lat": 35.625,
 "lng": 127.76
 },
 {
 "id": "hamyang_obaek",
-"q": "지리산 오도재",
+"q": "함양군 마천면 구양리",
 "alt": [
-"함양 지리산 오도재",
-"Odojae Pass, South Korea"
+"함양군 마천면"
 ],
 "lat": 35.36,
 "lng": 127.66
 },
 {
-"id": "hamyang_market",
-"q": "함양시장",
-"alt": [
-"함양 함양시장",
-"Hamyang Market, South Korea"
-],
-"lat": 35.52,
-"lng": 127.727
-},
-{
 "id": "hamyang_seoam",
-"q": "서암정사",
+"q": "함양군 마천면 추성리",
 "alt": [
-"함양 서암정사",
-"Seoamjeongsa Temple, South Korea"
+"함양군 마천면"
 ],
 "lat": 35.37,
 "lng": 127.64
 },
 {
-"id": "goryeong_jisan",
-"q": "지산동 고분군",
-"alt": [
-"고령 지산동 고분군",
-"Jisan-dong Tumuli, South Korea"
-],
-"lat": 35.728,
-"lng": 128.266
-},
-{
-"id": "goryeong_museum",
-"q": "대가야박물관",
-"alt": [
-"고령 대가야박물관",
-"Daegaya Museum, South Korea"
-],
-"lat": 35.727,
-"lng": 128.263
-},
-{
 "id": "goryeong_experience",
-"q": "대가야생활촌",
+"q": "고령군 대가야읍 대가야로 1216",
 "alt": [
-"고령 대가야생활촌",
-"Daegaya Living Village, South Korea"
+"고령군 대가야읍 대가야로"
 ],
 "lat": 35.721,
 "lng": 128.258
 },
 {
 "id": "goryeong_gaeshil",
-"q": "개실마을",
+"q": "고령군 쌍림면 개실1길",
 "alt": [
-"고령 개실마을",
-"Gaesil Village, South Korea"
+"고령군 쌍림면"
 ],
 "lat": 35.77,
 "lng": 128.32
 },
 {
 "id": "goryeong_market",
-"q": "대가야시장",
+"q": "고령군 대가야읍 연조리",
 "alt": [
-"고령 대가야시장",
-"Daegaya Market, South Korea"
+"고령군 대가야읍"
 ],
 "lat": 35.726,
 "lng": 128.27
 },
 {
 "id": "goryeong_ureuk",
-"q": "우륵박물관",
+"q": "고령군 대가야읍 가야금길 98",
 "alt": [
-"고령 우륵박물관",
-"Ureuk Museum, South Korea"
+"고령군 대가야읍 가야금길"
 ],
 "lat": 35.735,
 "lng": 128.25
 },
 {
-"id": "yeongcheon_bohyeon",
-"q": "보현산천문과학관",
-"alt": [
-"영천 보현산천문과학관",
-"Bohyeonsan Astronomy Science Center, South Korea"
-],
-"lat": 36.164,
-"lng": 128.976
-},
-{
-"id": "yeongcheon_eunhaesa",
-"q": "은해사",
-"alt": [
-"영천 은해사",
-"Eunhaesa Temple, South Korea"
-],
-"lat": 36.079,
-"lng": 128.864
-},
-{
-"id": "yeongcheon_imgo",
-"q": "임고서원",
-"alt": [
-"영천 임고서원",
-"Imgo Seowon, South Korea"
-],
-"lat": 35.956,
-"lng": 128.952
-},
-{
 "id": "yeongcheon_wine",
-"q": "영천 와이너리",
+"q": "영천시",
 "alt": [
-"영천 영천 와이너리",
-"Yeongcheon Wineries, South Korea"
+"영천시"
 ],
 "lat": 35.98,
 "lng": 128.93
 },
 {
-"id": "yeongcheon_market",
-"q": "영천공설시장",
-"alt": [
-"영천 영천공설시장",
-"Yeongcheon Market, South Korea"
-],
-"lat": 35.972,
-"lng": 128.94
-},
-{
 "id": "yeongcheon_byeolbit",
-"q": "별별미술마을",
+"q": "영천시 화북면 별빛로",
 "alt": [
-"영천 별별미술마을",
-"Byeolbyeol Art Village, South Korea"
+"영천시 화북면"
 ],
 "lat": 36.158,
 "lng": 128.969
 },
 {
 "id": "cheongdo_wine",
-"q": "청도 와인터널",
+"q": "청도군 화양읍 송금길 100",
 "alt": [
-"청도 청도 와인터널",
-"Cheongdo Wine Tunnel, South Korea"
+"청도군 화양읍 송금길"
 ],
 "lat": 35.675,
 "lng": 128.759
 },
 {
-"id": "cheongdo_unmunsa",
-"q": "운문사",
-"alt": [
-"청도 운문사",
-"Unmunsa Temple, South Korea"
-],
-"lat": 35.634,
-"lng": 128.955
-},
-{
 "id": "cheongdo_bull",
-"q": "청도 소싸움경기장",
+"q": "청도군 화양읍 남성현로 348",
 "alt": [
-"청도 청도 소싸움경기장",
-"Cheongdo Bullfighting Arena, South Korea"
+"청도군 화양읍 남성현로"
 ],
 "lat": 35.687,
 "lng": 128.762
 },
 {
 "id": "cheongdo_provence",
-"q": "청도 프로방스",
+"q": "청도군 화양읍 이슬미로",
 "alt": [
-"청도 청도 프로방스",
-"Cheongdo Provence, South Korea"
+"청도군 화양읍"
 ],
 "lat": 35.664,
 "lng": 128.724
 },
 {
 "id": "cheongdo_gamnara",
-"q": "청도 반시 직판장",
+"q": "청도군 청도읍",
 "alt": [
-"청도 청도 반시 직판장",
-"Cheongdo Persimmon Market, South Korea"
+"청도군"
 ],
 "lat": 35.648,
 "lng": 128.736
 },
 {
-"id": "cheongdo_market",
-"q": "청도시장",
-"alt": [
-"청도 청도시장",
-"Cheongdo Market, South Korea"
-],
-"lat": 35.648,
-"lng": 128.734
-},
-{
 "id": "bonghwa_buncheon",
-"q": "분천 산타마을",
+"q": "봉화군 소천면 분천리",
 "alt": [
-"봉화 분천 산타마을",
-"Buncheon Santa Village, South Korea"
+"봉화군 소천면"
 ],
 "lat": 36.949,
 "lng": 128.949
 },
 {
-"id": "bonghwa_cheongnyang",
-"q": "청량산",
-"alt": [
-"봉화 청량산",
-"Cheongnyangsan, South Korea"
-],
-"lat": 36.793,
-"lng": 128.918
-},
-{
-"id": "bonghwa_arboretum",
-"q": "국립백두대간수목원",
-"alt": [
-"봉화 국립백두대간수목원",
-"Baekdudaegan National Arboretum, South Korea"
-],
-"lat": 36.84,
-"lng": 128.97
-},
-{
-"id": "bonghwa_dakssil",
-"q": "닭실마을",
-"alt": [
-"봉화 닭실마을",
-"Dalsil Village, South Korea"
-],
-"lat": 36.903,
-"lng": 128.713
-},
-{
-"id": "bonghwa_market",
-"q": "봉화상설시장",
-"alt": [
-"봉화 봉화상설시장",
-"Bonghwa Market, South Korea"
-],
-"lat": 36.892,
-"lng": 128.732
-},
-{
-"id": "yecheon_hoeryongpo",
-"q": "회룡포",
-"alt": [
-"예천 회룡포",
-"Hoeryongpo, South Korea"
-],
-"lat": 36.551,
-"lng": 128.479
-},
-{
-"id": "yecheon_samgang",
-"q": "삼강주막",
-"alt": [
-"예천 삼강주막",
-"Samgang Jumak Tavern, South Korea"
-],
-"lat": 36.568,
-"lng": 128.301
-},
-{
 "id": "yecheon_sky",
-"q": "예천천문우주센터",
+"q": "예천군 감천면 덕율리",
 "alt": [
-"예천 예천천문우주센터",
-"Yecheon Astronomy Center, South Korea"
+"예천군 감천면"
 ],
 "lat": 36.65,
 "lng": 128.42
 },
 {
 "id": "yecheon_seokgong",
-"q": "석송령",
+"q": "예천군 감천면 천향리",
 "alt": [
-"예천 석송령",
-"Seoksongnyeong Pine Tree, South Korea"
+"예천군 감천면"
 ],
 "lat": 36.69,
 "lng": 128.41
 },
 {
-"id": "yecheon_yongmunsa",
-"q": "예천 용문사",
-"alt": [
-"예천 예천 용문사",
-"Yongmunsa Temple, South Korea"
-],
-"lat": 36.7,
-"lng": 128.4
-},
-{
 "id": "yecheon_market",
-"q": "예천상설시장",
+"q": "예천군 예천읍",
 "alt": [
-"예천 예천상설시장",
-"Yecheon Market, South Korea"
+"예천군"
 ],
 "lat": 36.657,
 "lng": 128.452
 },
 {
-"id": "sangju_gyeongcheon",
-"q": "경천섬",
-"alt": [
-"상주 경천섬",
-"Gyeongcheonseom Island, South Korea"
-],
-"lat": 36.43,
-"lng": 128.26
-},
-{
-"id": "sangju_bike",
-"q": "상주자전거박물관",
-"alt": [
-"상주 상주자전거박물관",
-"Sangju Bicycle Museum, South Korea"
-],
-"lat": 36.435,
-"lng": 128.255
-},
-{
-"id": "sangju_gyeongcheondae",
-"q": "경천대",
-"alt": [
-"상주 경천대",
-"Gyeongcheondae, South Korea"
-],
-"lat": 36.4,
-"lng": 128.24
-},
-{
-"id": "sangju_namjang",
-"q": "남장사",
-"alt": [
-"상주 남장사",
-"Namjangsa Temple, South Korea"
-],
-"lat": 36.4,
-"lng": 128.09
-},
-{
 "id": "sangju_gotgam",
-"q": "상주 곶감",
+"q": "상주시 외남면",
 "alt": [
-"상주 상주 곶감",
-"Sangju Dried Persimmons, South Korea"
+"상주시"
 ],
 "lat": 36.41,
 "lng": 128.16
 },
 {
 "id": "sangju_market",
-"q": "상주중앙시장",
+"q": "상주시 서성동",
 "alt": [
-"상주 상주중앙시장",
-"Sangju Jungang Market, South Korea"
+"상주시"
 ],
 "lat": 36.414,
 "lng": 128.159
 },
 {
-"id": "gimcheon_jikjisa",
-"q": "직지사",
-"alt": [
-"김천 직지사",
-"Jikjisa Temple, South Korea"
-],
-"lat": 36.117,
-"lng": 128.005
-},
-{
 "id": "gimcheon_buhang",
-"q": "부항댐 출렁다리",
+"q": "김천시 부항면 유촌리",
 "alt": [
-"김천 부항댐 출렁다리",
-"Buhang Dam Bridge & Zipwire, South Korea"
+"김천시 부항면"
 ],
 "lat": 36.028,
 "lng": 128.035
 },
 {
-"id": "gimcheon_yeonhwaji",
-"q": "연화지",
-"alt": [
-"김천 연화지",
-"Yeonhwaji Pond, South Korea"
-],
-"lat": 36.12,
-"lng": 128.12
-},
-{
 "id": "gimcheon_market",
-"q": "김천황금시장",
+"q": "김천시 황금동",
 "alt": [
-"김천 김천황금시장",
-"Gimcheon Hwanggeum Market, South Korea"
+"김천시"
 ],
 "lat": 36.121,
 "lng": 128.113
 },
 {
-"id": "gimcheon_cheongam",
-"q": "청암사",
-"alt": [
-"김천 청암사",
-"Cheongamsa Temple, South Korea"
-],
-"lat": 36.05,
-"lng": 128.15
-},
-{
-"id": "uiseong_gounsa",
-"q": "고운사",
-"alt": [
-"의성 고운사",
-"Gounsa Temple, South Korea"
-],
-"lat": 36.381,
-"lng": 128.75
-},
-{
 "id": "uiseong_sansuyu",
-"q": "의성 산수유마을",
+"q": "의성군 사곡면 화전리",
 "alt": [
-"의성 의성 산수유마을",
-"Uiseong Sansuyu Village, South Korea"
+"의성군 사곡면"
 ],
 "lat": 36.39,
 "lng": 128.55
 },
 {
 "id": "uiseong_tapri",
-"q": "탑리리 오층석탑",
+"q": "의성군 금성면 탑리리",
 "alt": [
-"의성 탑리리 오층석탑",
-"Tap-ri Five-story Pagoda, South Korea"
+"의성군 금성면"
 ],
 "lat": 36.33,
 "lng": 128.63
 },
 {
 "id": "uiseong_jorangdal",
-"q": "조문국박물관",
+"q": "의성군 금성면 초전1길 108",
 "alt": [
-"의성 조문국박물관",
-"Jomunguk Museum, South Korea"
+"의성군 금성면 초전1길"
 ],
 "lat": 36.33,
 "lng": 128.62
 },
 {
-"id": "uiseong_market",
-"q": "의성전통시장",
-"alt": [
-"의성 의성전통시장",
-"Uiseong Market, South Korea"
-],
-"lat": 36.353,
-"lng": 128.697
-},
-{
 "id": "uiseong_bingye",
-"q": "빙계계곡",
+"q": "의성군 춘산면 빙계리",
 "alt": [
-"의성 빙계계곡",
-"Bingye Valley, South Korea"
+"의성군 춘산면"
 ],
 "lat": 36.38,
 "lng": 128.86
 },
 {
-"id": "goesan_sanmagi",
-"q": "산막이옛길",
-"alt": [
-"괴산 산막이옛길",
-"Sanmagi Old Trail, South Korea"
-],
-"lat": 36.768,
-"lng": 127.85
-},
-{
-"id": "goesan_hwayang",
-"q": "화양구곡",
-"alt": [
-"괴산 화양구곡",
-"Hwayang Gugok Valley, South Korea"
-],
-"lat": 36.66,
-"lng": 127.8
-},
-{
 "id": "goesan_seonyu",
-"q": "선유동계곡",
+"q": "괴산군 청천면 송면리",
 "alt": [
-"괴산 선유동계곡",
-"Seonyudong Valley, South Korea"
+"괴산군 청천면"
 ],
 "lat": 36.65,
 "lng": 127.85
 },
 {
 "id": "goesan_kimchi",
-"q": "괴산 절임배추",
+"q": "괴산군",
 "alt": [
-"괴산 괴산 절임배추",
-"Goesan Salted Cabbage Farms, South Korea"
+"괴산군"
 ],
 "lat": 36.81,
 "lng": 127.79
 },
 {
 "id": "goesan_market",
-"q": "괴산전통시장",
+"q": "괴산군 괴산읍 동부리",
 "alt": [
-"괴산 괴산전통시장",
-"Goesan Market, South Korea"
+"괴산군 괴산읍"
 ],
 "lat": 36.81,
 "lng": 127.787
 },
 {
-"id": "goesan_chungmin",
-"q": "괴산 연하협구름다리",
-"alt": [
-"괴산 괴산 연하협구름다리",
-"Yeonhahyeop Cloud Bridge, South Korea"
-],
-"lat": 36.82,
-"lng": 127.92
-},
-{
-"id": "chungju_hwalok",
-"q": "활옥동굴",
-"alt": [
-"충주 활옥동굴",
-"Hwalok Cave, South Korea"
-],
-"lat": 37.005,
-"lng": 127.95
-},
-{
-"id": "chungju_lake",
-"q": "충주호 유람선",
-"alt": [
-"충주 충주호 유람선",
-"Chungju Lake Cruise, South Korea"
-],
-"lat": 36.98,
-"lng": 128.0
-},
-{
-"id": "chungju_tangeumdae",
-"q": "탄금대",
-"alt": [
-"충주 탄금대",
-"Tangeumdae, South Korea"
-],
-"lat": 36.983,
-"lng": 127.902
-},
-{
-"id": "chungju_suanbo",
-"q": "수안보온천",
-"alt": [
-"충주 수안보온천",
-"Suanbo Hot Springs, South Korea"
-],
-"lat": 36.846,
-"lng": 127.993
-},
-{
-"id": "chungju_jungang",
-"q": "중앙탑사적공원",
-"alt": [
-"충주 중앙탑사적공원",
-"Jungangtap Historic Park, South Korea"
-],
-"lat": 37.017,
-"lng": 127.853
-},
-{
-"id": "chungju_market",
-"q": "충주 자유시장",
-"alt": [
-"충주 충주 자유시장",
-"Chungju Jayu Market, South Korea"
-],
-"lat": 36.972,
-"lng": 127.93
-},
-{
-"id": "boeun_beopjusa",
-"q": "법주사",
-"alt": [
-"보은 법주사",
-"Beopjusa Temple, South Korea"
-],
-"lat": 36.542,
-"lng": 127.833
-},
-{
-"id": "boeun_pine",
-"q": "정이품송",
-"alt": [
-"보은 정이품송",
-"Jeongipumsong Pine, South Korea"
-],
-"lat": 36.53,
-"lng": 127.79
-},
-{
 "id": "boeun_sejo",
-"q": "속리산 세조길",
+"q": "보은군 속리산면",
 "alt": [
-"보은 속리산 세조길",
-"Sejogil Trail, Songnisan, South Korea"
+"보은군"
 ],
 "lat": 36.545,
 "lng": 127.85
 },
 {
-"id": "boeun_samnyeon",
-"q": "삼년산성",
-"alt": [
-"보은 삼년산성",
-"Samnyeonsanseong Fortress, South Korea"
-],
-"lat": 36.49,
-"lng": 127.74
-},
-{
 "id": "boeun_seonbyeong",
-"q": "선병국 가옥",
+"q": "보은군 장안면 개안리",
 "alt": [
-"보은 선병국 가옥",
-"Seon Byeong-guk House, South Korea"
+"보은군 장안면"
 ],
 "lat": 36.46,
 "lng": 127.68
 },
 {
 "id": "boeun_market",
-"q": "보은전통시장",
+"q": "보은군 보은읍 삼산리",
 "alt": [
-"보은 보은전통시장",
-"Boeun Market, South Korea"
+"보은군 보은읍"
 ],
 "lat": 36.488,
 "lng": 127.73
 },
 {
-"id": "yeongdong_wollyu",
-"q": "월류봉",
-"alt": [
-"영동 월류봉",
-"Wollyubong, South Korea"
-],
-"lat": 36.224,
-"lng": 127.825
-},
-{
 "id": "yeongdong_wine",
-"q": "영동와인터널",
+"q": "영동군 영동읍 영동황간로 662",
 "alt": [
-"영동 영동와인터널",
-"Yeongdong Wine Tunnel, South Korea"
+"영동군 영동읍 영동황간로"
 ],
 "lat": 36.16,
 "lng": 127.77
 },
 {
 "id": "yeongdong_gugak",
-"q": "국악체험촌",
+"q": "영동군 심천면 국악로",
 "alt": [
-"영동 국악체험촌",
-"Gugak Experience Village, South Korea"
+"영동군 심천면"
 ],
 "lat": 36.1,
 "lng": 127.78
 },
 {
 "id": "yeongdong_nogeun",
-"q": "노근리평화공원",
+"q": "영동군 황간면 목화실길 7",
 "alt": [
-"영동 노근리평화공원",
-"Nogeun-ri Peace Park, South Korea"
+"영동군 황간면 목화실길"
 ],
 "lat": 36.21,
 "lng": 127.83
 },
 {
 "id": "yeongdong_okgye",
-"q": "옥계폭포",
+"q": "영동군 심천면 고당리",
 "alt": [
-"영동 옥계폭포",
-"Okgye Falls, South Korea"
+"영동군 심천면"
 ],
 "lat": 36.1,
 "lng": 127.75
 },
 {
-"id": "yeongdong_market",
-"q": "영동전통시장",
-"alt": [
-"영동 영동전통시장",
-"Yeongdong Market, South Korea"
-],
-"lat": 36.172,
-"lng": 127.78
-},
-{
-"id": "okcheon_jiyong",
-"q": "정지용 생가",
-"alt": [
-"옥천 정지용 생가",
-"Jeong Ji-yong House & Museum, South Korea"
-],
-"lat": 36.305,
-"lng": 127.577
-},
-{
-"id": "okcheon_busodamak",
-"q": "부소담악",
-"alt": [
-"옥천 부소담악",
-"Busodamak, South Korea"
-],
-"lat": 36.36,
-"lng": 127.61
-},
-{
 "id": "okcheon_yongam",
-"q": "용암사 일출",
+"q": "옥천군 옥천읍 삼청2길",
 "alt": [
-"옥천 용암사 일출",
-"Yongamsa Sunrise, South Korea"
+"옥천군 옥천읍"
 ],
 "lat": 36.29,
 "lng": 127.64
 },
 {
-"id": "okcheon_hyangsu",
-"q": "향수호수길",
-"alt": [
-"옥천 향수호수길",
-"Hyangsu Lake Trail, South Korea"
-],
-"lat": 36.3,
-"lng": 127.6
-},
-{
 "id": "okcheon_market",
-"q": "옥천시장",
+"q": "옥천군 옥천읍",
 "alt": [
-"옥천 옥천시장",
-"Okcheon Market, South Korea"
+"옥천군"
 ],
 "lat": 36.304,
 "lng": 127.572
 },
 {
 "id": "okcheon_jangnyeong",
-"q": "옥천 구읍",
+"q": "옥천군 옥천읍 교동리",
 "alt": [
-"옥천 옥천 구읍",
-"Okcheon Old Town, South Korea"
+"옥천군 옥천읍"
 ],
 "lat": 36.3,
 "lng": 127.58
 },
 {
-"id": "nonsan_gwanchoksa",
-"q": "관촉사",
-"alt": [
-"논산 관촉사",
-"Gwanchoksa Temple, South Korea"
-],
-"lat": 36.194,
-"lng": 127.119
-},
-{
 "id": "nonsan_tapjeong",
-"q": "탑정호 출렁다리",
+"q": "논산시 부적면 탑정리",
 "alt": [
-"논산 탑정호 출렁다리",
-"Tapjeong Lake Bridge, South Korea"
+"논산시 부적면"
 ],
 "lat": 36.16,
 "lng": 127.16
 },
 {
-"id": "nonsan_set",
-"q": "선샤인랜드",
-"alt": [
-"논산 선샤인랜드",
-"Sunshine Land, South Korea"
-],
-"lat": 36.22,
-"lng": 127.09
-},
-{
 "id": "nonsan_myeongjae",
-"q": "명재고택",
+"q": "논산시 노성면 노성산성길 50",
 "alt": [
-"논산 명재고택",
-"Myeongjae House, South Korea"
+"논산시 노성면 노성산성길"
 ],
 "lat": 36.25,
 "lng": 127.07
 },
 {
-"id": "nonsan_dondam",
-"q": "돈암서원",
-"alt": [
-"논산 돈암서원",
-"Donam Seowon, South Korea"
-],
-"lat": 36.29,
-"lng": 127.17
-},
-{
 "id": "nonsan_market",
-"q": "논산화지시장",
+"q": "논산시 화지동",
 "alt": [
-"논산 논산화지시장",
-"Nonsan Hwaji Market, South Korea"
+"논산시"
 ],
 "lat": 36.204,
 "lng": 127.087
 },
 {
-"id": "seocheon_ecorium",
-"q": "국립생태원",
-"alt": [
-"서천 국립생태원",
-"National Institute of Ecology, South Korea"
-],
-"lat": 36.028,
-"lng": 126.723
-},
-{
-"id": "seocheon_marine",
-"q": "국립해양생물자원관",
-"alt": [
-"서천 국립해양생물자원관",
-"Marine Biodiversity Museum, South Korea"
-],
-"lat": 36.015,
-"lng": 126.69
-},
-{
 "id": "seocheon_skywalk",
-"q": "장항스카이워크",
+"q": "서천군 장항읍 송림리",
 "alt": [
-"서천 장항스카이워크",
-"Janghang Skywalk, South Korea"
+"서천군 장항읍"
 ],
 "lat": 36.005,
 "lng": 126.69
 },
 {
 "id": "seocheon_sinseong",
-"q": "서천 갯벌",
+"q": "서천군 장항읍",
 "alt": [
-"서천 서천 갯벌",
-"Seocheon Mudflats, South Korea"
+"서천군"
 ],
-"lat": 36.04,
-"lng": 126.62
+"lat": 36.0597,
+"lng": 126.6365
 },
 {
 "id": "seocheon_dongbaek",
-"q": "마량리 동백나무숲",
+"q": "서천군 서면 마량리",
 "alt": [
-"서천 마량리 동백나무숲",
-"Maryang-ri Camellia Forest, South Korea"
+"서천군 서면"
 ],
-"lat": 36.13,
-"lng": 126.51
-},
-{
-"id": "seocheon_market",
-"q": "서천특화시장",
-"alt": [
-"서천 서천특화시장",
-"Seocheon Market, South Korea"
-],
-"lat": 36.08,
-"lng": 126.69
-},
-{
-"id": "yesan_sudeoksa",
-"q": "수덕사",
-"alt": [
-"예산 수덕사",
-"Sudeoksa Temple, South Korea"
-],
-"lat": 36.662,
-"lng": 126.62
-},
-{
-"id": "yesan_yedang",
-"q": "예당호 출렁다리",
-"alt": [
-"예산 예당호 출렁다리",
-"Yedang Lake Bridge, South Korea"
-],
-"lat": 36.62,
-"lng": 126.83
-},
-{
-"id": "yesan_chusa",
-"q": "추사고택",
-"alt": [
-"예산 추사고택",
-"Chusa House, South Korea"
-],
-"lat": 36.73,
-"lng": 126.81
-},
-{
-"id": "yesan_market",
-"q": "예산상설시장",
-"alt": [
-"예산 예산상설시장",
-"Yesan Market, South Korea"
-],
-"lat": 36.681,
-"lng": 126.847
-},
-{
-"id": "yesan_deoksan",
-"q": "덕산온천",
-"alt": [
-"예산 덕산온천",
-"Deoksan Hot Springs, South Korea"
-],
-"lat": 36.695,
-"lng": 126.66
+"lat": 36.1372,
+"lng": 126.4985
 },
 {
 "id": "yesan_imjonseong",
-"q": "임존성",
+"q": "예산군 대흥면 상중리",
 "alt": [
-"예산 임존성",
-"Imjonseong Fortress, South Korea"
+"예산군 대흥면"
 ],
 "lat": 36.64,
 "lng": 126.82
 },
 {
 "id": "dangjin_waemok",
-"q": "왜목마을",
+"q": "당진시 석문면 교로리",
 "alt": [
-"당진 왜목마을",
-"Waemok Village, South Korea"
+"당진시 석문면"
 ],
 "lat": 37.025,
 "lng": 126.525
 },
 {
 "id": "dangjin_sapgyo",
-"q": "삽교호관광지",
+"q": "당진시 신평면 삽교천3길",
 "alt": [
-"당진 삽교호관광지",
-"Sapgyoho Tourist Area, South Korea"
+"당진시 신평면"
 ],
-"lat": 36.9,
-"lng": 126.83
-},
-{
-"id": "dangjin_solmoe",
-"q": "솔뫼성지",
-"alt": [
-"당진 솔뫼성지",
-"Solmoe Holy Site, South Korea"
-],
-"lat": 36.85,
-"lng": 126.74
+"lat": 36.8883,
+"lng": 126.8216
 },
 {
 "id": "dangjin_pilkyung",
-"q": "필경사",
+"q": "당진시 송악읍 상록수길 105",
 "alt": [
-"당진 필경사",
-"Pilgyeongsa House, South Korea"
+"당진시 송악읍 상록수길"
 ],
 "lat": 36.91,
 "lng": 126.61
 },
 {
 "id": "dangjin_ami",
-"q": "아미미술관",
+"q": "당진시 순성면 남부로 753-4",
 "alt": [
-"당진 아미미술관",
-"Ami Art Museum, South Korea"
+"당진시 순성면 남부로"
 ],
 "lat": 36.96,
 "lng": 126.69
 },
 {
-"id": "dangjin_market",
-"q": "당진전통시장",
-"alt": [
-"당진 당진전통시장",
-"Dangjin Market, South Korea"
-],
-"lat": 36.892,
-"lng": 126.629
-},
-{
-"id": "hongseong_namdang",
-"q": "남당항",
-"alt": [
-"홍성 남당항",
-"Namdang Port, South Korea"
-],
-"lat": 36.54,
-"lng": 126.47
-},
-{
-"id": "hongseong_hongju",
-"q": "홍주읍성",
-"alt": [
-"홍성 홍주읍성",
-"Hongju Eupseong, South Korea"
-],
-"lat": 36.601,
-"lng": 126.664
-},
-{
-"id": "hongseong_yongbong",
-"q": "용봉산",
-"alt": [
-"홍성 용봉산",
-"Yongbongsan, South Korea"
-],
-"lat": 36.63,
-"lng": 126.63
-},
-{
-"id": "hongseong_haneul",
-"q": "속동전망대",
-"alt": [
-"홍성 속동전망대",
-"Sokdong Observatory, South Korea"
-],
-"lat": 36.55,
-"lng": 126.46
-},
-{
-"id": "hongseong_market",
-"q": "홍성전통시장",
-"alt": [
-"홍성 홍성전통시장",
-"Hongseong Market, South Korea"
-],
-"lat": 36.6,
-"lng": 126.66
-},
-{
 "id": "hongseong_manhae",
-"q": "한용운 생가",
+"q": "홍성군 결성면 성곡리",
 "alt": [
-"홍성 한용운 생가",
-"Han Yong-un's Birthplace, South Korea"
+"홍성군 결성면"
 ],
 "lat": 36.64,
 "lng": 126.57
 },
 {
-"id": "wanju_oseong",
-"q": "오성한옥마을",
-"alt": [
-"완주 오성한옥마을",
-"Oseong Hanok Village, South Korea"
-],
-"lat": 36.07,
-"lng": 127.24
-},
-{
-"id": "wanju_daedunsan",
-"q": "대둔산",
-"alt": [
-"완주 대둔산",
-"Daedunsan, South Korea"
-],
-"lat": 36.122,
-"lng": 127.32
-},
-{
 "id": "wanju_samnye",
-"q": "삼례문화예술촌",
+"q": "완주군 삼례읍 삼례역로 81-13",
 "alt": [
-"완주 삼례문화예술촌",
-"Samnye Culture & Art Village, South Korea"
+"완주군 삼례읍 삼례역로"
 ],
 "lat": 35.91,
 "lng": 127.07
-},
-{
-"id": "wanju_songgwang",
-"q": "송광사",
-"alt": [
-"완주 송광사",
-"Songgwangsa, South Korea"
-],
-"lat": 35.96,
-"lng": 127.26
-},
-{
-"id": "wanju_gosan",
-"q": "고산자연휴양림",
-"alt": [
-"완주 고산자연휴양림",
-"Gosan Recreational Forest, South Korea"
-],
-"lat": 36.03,
-"lng": 127.2
-},
-{
-"id": "wanju_market",
-"q": "삼례시장",
-"alt": [
-"완주 삼례시장",
-"Samnye Market, South Korea"
-],
-"lat": 35.91,
-"lng": 127.07
-},
-{
-"id": "jeongeup_naejang",
-"q": "내장산",
-"alt": [
-"정읍 내장산",
-"Naejangsan, South Korea"
-],
-"lat": 35.485,
-"lng": 126.889
-},
-{
-"id": "jeongeup_naejangsa",
-"q": "내장사",
-"alt": [
-"정읍 내장사",
-"Naejangsa Temple, South Korea"
-],
-"lat": 35.49,
-"lng": 126.89
-},
-{
-"id": "jeongeup_museong",
-"q": "무성서원",
-"alt": [
-"정읍 무성서원",
-"Museong Seowon, South Korea"
-],
-"lat": 35.65,
-"lng": 126.93
 },
 {
 "id": "jeongeup_donghak",
-"q": "동학농민혁명기념관",
+"q": "정읍시 덕천면 동학로 742",
 "alt": [
-"정읍 동학농민혁명기념관",
-"Donghak Peasant Revolution Memorial, South Korea"
+"정읍시 덕천면 동학로"
 ],
 "lat": 35.63,
 "lng": 126.87
 },
 {
 "id": "jeongeup_lake",
-"q": "내장호",
+"q": "정읍시 부전동",
 "alt": [
-"정읍 내장호",
-"Naejangho Lake, South Korea"
+"정읍시"
 ],
 "lat": 35.53,
 "lng": 126.88
 },
 {
 "id": "jeongeup_market",
-"q": "정읍 샘고을시장",
+"q": "정읍시 수성동",
 "alt": [
-"정읍 정읍 샘고을시장",
-"Jeongeup Saemgoeul Market, South Korea"
+"정읍시"
 ],
 "lat": 35.57,
 "lng": 126.856
 },
 {
-"id": "gimje_geumsansa",
-"q": "금산사",
-"alt": [
-"김제 금산사",
-"Geumsansa Temple, South Korea"
-],
-"lat": 35.723,
-"lng": 127.054
-},
-{
-"id": "gimje_byeokgolje",
-"q": "벽골제",
-"alt": [
-"김제 벽골제",
-"Byeokgolje Reservoir Site, South Korea"
-],
-"lat": 35.78,
-"lng": 126.87
-},
-{
-"id": "gimje_arirang",
-"q": "아리랑문학마을",
-"alt": [
-"김제 아리랑문학마을",
-"Arirang Literature Village, South Korea"
-],
-"lat": 35.8,
-"lng": 126.83
-},
-{
-"id": "gimje_mangyeong",
-"q": "망해사",
-"alt": [
-"김제 망해사",
-"Manghaesa Temple, South Korea"
-],
-"lat": 35.84,
-"lng": 126.75
-},
-{
-"id": "gimje_moak",
-"q": "모악산",
-"alt": [
-"김제 모악산",
-"Moaksan, South Korea"
-],
-"lat": 35.73,
-"lng": 127.05
-},
-{
 "id": "gimje_market",
-"q": "김제전통시장",
+"q": "김제시 요촌동",
 "alt": [
-"김제 김제전통시장",
-"Gimje Market, South Korea"
+"김제시"
 ],
 "lat": 35.8,
 "lng": 126.88
 },
 {
-"id": "imsil_cheese",
-"q": "임실치즈테마파크",
-"alt": [
-"임실 임실치즈테마파크",
-"Imsil Cheese Theme Park, South Korea"
-],
-"lat": 35.588,
-"lng": 127.249
-},
-{
 "id": "imsil_okjeong",
-"q": "옥정호 붕어섬",
+"q": "임실군 운암면",
 "alt": [
-"임실 옥정호 붕어섬",
-"Okjeongho Bungeoseom, South Korea"
+"임실군"
 ],
 "lat": 35.57,
 "lng": 127.13
 },
 {
 "id": "imsil_cheesevillage",
-"q": "임실치즈마을",
+"q": "임실군 임실읍 치즈마을1길",
 "alt": [
-"임실 임실치즈마을",
-"Imsil Cheese Village, South Korea"
+"임실군 임실읍"
 ],
 "lat": 35.63,
 "lng": 127.23
 },
 {
-"id": "imsil_sanyang",
-"q": "사선대",
-"alt": [
-"임실 사선대",
-"Saseondae, South Korea"
-],
-"lat": 35.58,
-"lng": 127.32
-},
-{
-"id": "imsil_market",
-"q": "임실시장",
-"alt": [
-"임실 임실시장",
-"Imsil Market, South Korea"
-],
-"lat": 35.615,
-"lng": 127.285
-},
-{
 "id": "sunchang_gochujang",
-"q": "순창 고추장마을",
+"q": "순창군 순창읍 민속마을길",
 "alt": [
-"순창 순창 고추장마을",
-"Sunchang Gochujang Village, South Korea"
+"순창군 순창읍"
 ],
 "lat": 35.38,
 "lng": 127.13
 },
 {
-"id": "sunchang_gangcheon",
-"q": "강천산",
-"alt": [
-"순창 강천산",
-"Gangcheonsan, South Korea"
-],
-"lat": 35.4,
-"lng": 127.04
-},
-{
 "id": "sunchang_chaegye",
-"q": "채계산 출렁다리",
+"q": "순창군 적성면 괴정리",
 "alt": [
-"순창 채계산 출렁다리",
-"Chaegyesan Suspension Bridge, South Korea"
+"순창군 적성면"
 ],
 "lat": 35.39,
 "lng": 127.21
 },
 {
 "id": "sunchang_yonggung",
-"q": "용궐산 하늘길",
+"q": "순창군 동계면 어치리",
 "alt": [
-"순창 용궐산 하늘길",
-"Yonggwolsan Sky Trail, South Korea"
+"순창군 동계면"
 ],
-"lat": 35.35,
-"lng": 127.2
+"lat": 35.3615,
+"lng": 127.1987
 },
 {
 "id": "sunchang_market",
-"q": "순창전통시장",
+"q": "순창군 순창읍 남계리",
 "alt": [
-"순창 순창전통시장",
-"Sunchang Market, South Korea"
+"순창군 순창읍"
 ],
 "lat": 35.374,
 "lng": 127.138
 },
 {
-"id": "sunchang_hunmong",
-"q": "순창 향가오토캠핑장",
-"alt": [
-"순창 순창 향가오토캠핑장",
-"Hyangga Camping Site, South Korea"
-],
-"lat": 35.33,
-"lng": 127.2
-},
-{
 "id": "yeonggwang_gulbi",
-"q": "법성포 굴비거리",
+"q": "영광군 법성면 법성리",
 "alt": [
-"영광 법성포 굴비거리",
-"Beopseongpo Gulbi Street, South Korea"
+"영광군 법성면"
 ],
 "lat": 35.36,
 "lng": 126.44
 },
 {
 "id": "yeonggwang_baeksu",
-"q": "백수해안도로",
+"q": "영광군 백수읍 백수해안도로",
 "alt": [
-"영광 백수해안도로",
-"Baeksu Coastal Road, South Korea"
+"영광군 백수읍"
 ],
 "lat": 35.27,
 "lng": 126.37
 },
 {
-"id": "yeonggwang_bulgapsa",
-"q": "불갑사",
-"alt": [
-"영광 불갑사",
-"Bulgapsa Temple, South Korea"
-],
-"lat": 35.2,
-"lng": 126.55
-},
-{
 "id": "yeonggwang_buddhism",
-"q": "백제불교최초도래지",
+"q": "영광군 법성면 진내리",
 "alt": [
-"영광 백제불교최초도래지",
-"Baekje Buddhism Arrival Site, South Korea"
+"영광군 법성면"
 ],
 "lat": 35.37,
 "lng": 126.43
 },
 {
-"id": "yeonggwang_garden",
-"q": "칠산타워",
-"alt": [
-"영광 칠산타워",
-"Chilsan Tower, South Korea"
-],
-"lat": 35.26,
-"lng": 126.38
-},
-{
-"id": "yeonggwang_market",
-"q": "영광터미널시장",
-"alt": [
-"영광 영광터미널시장",
-"Yeonggwang Market, South Korea"
-],
-"lat": 35.277,
-"lng": 126.512
-},
-{
 "id": "naju_gomtang",
-"q": "나주곰탕 거리",
+"q": "나주시 금계동",
 "alt": [
-"나주 나주곰탕 거리",
-"Naju Gomtang Street, South Korea"
+"나주시"
 ],
 "lat": 35.031,
 "lng": 126.717
 },
 {
 "id": "naju_moksa",
-"q": "나주목 관아",
+"q": "나주시 금성관길 8",
 "alt": [
-"나주 나주목 관아",
-"Naju Moksa Government Office, South Korea"
+"나주시 금성관길"
 ],
 "lat": 35.032,
 "lng": 126.717
 },
 {
-"id": "naju_yeongsanpo",
-"q": "영산포 홍어거리",
-"alt": [
-"나주 영산포 홍어거리",
-"Yeongsanpo, South Korea"
-],
-"lat": 35.0,
-"lng": 126.71
-},
-{
-"id": "naju_museum",
-"q": "국립나주박물관",
-"alt": [
-"나주 국립나주박물관",
-"Naju National Museum, South Korea"
-],
-"lat": 34.98,
-"lng": 126.65
-},
-{
-"id": "naju_bulhoesa",
-"q": "불회사",
-"alt": [
-"나주 불회사",
-"Bulhoesa Temple, South Korea"
-],
-"lat": 34.86,
-"lng": 126.7
-},
-{
 "id": "naju_pear",
-"q": "나주배 과수원",
+"q": "나주시",
 "alt": [
-"나주 나주배 과수원",
-"Naju Pear Orchards, South Korea"
+"나주시"
 ],
 "lat": 35.02,
 "lng": 126.72
 },
 {
 "id": "yeongam_wolchul",
-"q": "월출산 구름다리",
+"q": "영암군 영암읍 개신리",
 "alt": [
-"영암 월출산 구름다리",
-"Wolchulsan Cloud Bridge, South Korea"
+"영암군 영암읍"
 ],
 "lat": 34.76,
 "lng": 126.69
 },
 {
 "id": "yeongam_wangin",
-"q": "왕인박사유적지",
+"q": "영암군 군서면 왕인로 440",
 "alt": [
-"영암 왕인박사유적지",
-"Dr. Wangin Historic Site, South Korea"
+"영암군 군서면 왕인로"
 ],
 "lat": 34.77,
 "lng": 126.61
 },
 {
-"id": "yeongam_gurim",
-"q": "구림마을",
-"alt": [
-"영암 구림마을",
-"Gurim Village, South Korea"
-],
-"lat": 34.78,
-"lng": 126.62
-},
-{
-"id": "yeongam_dogapsa",
-"q": "도갑사",
-"alt": [
-"영암 도갑사",
-"Dogapsa Temple, South Korea"
-],
-"lat": 34.74,
-"lng": 126.65
-},
-{
 "id": "yeongam_market",
-"q": "영암 독천 낙지거리",
+"q": "영암군 학산면 독천리",
 "alt": [
-"영암 영암 독천 낙지거리",
-"Dokcheon Octopus Street, South Korea"
+"영암군 학산면"
 ],
 "lat": 34.8,
 "lng": 126.699
 },
 {
-"id": "yeongam_fcity",
-"q": "코리아 인터내셔널 서킷",
-"alt": [
-"영암 코리아 인터내셔널 서킷",
-"Korea International Circuit, South Korea"
-],
-"lat": 34.74,
-"lng": 126.45
-},
-{
 "id": "jangheung_woodland",
-"q": "정남진 편백숲 우드랜드",
+"q": "장흥군 장흥읍 우산리",
 "alt": [
-"장흥 정남진 편백숲 우드랜드",
-"Jeongnamjin Cypress Woodland, South Korea"
+"장흥군 장흥읍"
 ],
 "lat": 34.69,
 "lng": 126.93
 },
 {
 "id": "jangheung_tower",
-"q": "정남진 전망대",
+"q": "장흥군 관산읍 신동리",
 "alt": [
-"장흥 정남진 전망대",
-"Jeongnamjin Observatory, South Korea"
+"장흥군 관산읍"
 ],
 "lat": 34.51,
 "lng": 126.95
 },
 {
-"id": "jangheung_samhap",
-"q": "장흥 토요시장",
-"alt": [
-"장흥 장흥 토요시장",
-"Jangheung Saturday Market, South Korea"
-],
-"lat": 34.682,
-"lng": 126.907
-},
-{
-"id": "jangheung_borimsa",
-"q": "보림사",
-"alt": [
-"장흥 보림사",
-"Borimsa Temple, South Korea"
-],
-"lat": 34.74,
-"lng": 126.99
-},
-{
-"id": "jangheung_cheonggwan",
-"q": "천관산",
-"alt": [
-"장흥 천관산",
-"Cheongwansan, South Korea"
-],
-"lat": 34.61,
-"lng": 126.94
-},
-{
 "id": "jangheung_tamjin",
-"q": "탐진강 수변공원",
+"q": "장흥군 장흥읍",
 "alt": [
-"장흥 탐진강 수변공원",
-"Tamjingang Riverside Park, South Korea"
+"장흥군"
 ],
 "lat": 34.68,
 "lng": 126.91
 },
 {
-"id": "goheung_naro",
-"q": "나로우주센터 우주과학관",
-"alt": [
-"고흥 나로우주센터 우주과학관",
-"Naro Space Center Science Museum, South Korea"
-],
-"lat": 34.44,
-"lng": 127.53
-},
-{
-"id": "goheung_sorokdo",
-"q": "소록도",
-"alt": [
-"고흥 소록도",
-"Sorokdo Island, South Korea"
-],
-"lat": 34.53,
-"lng": 127.22
-},
-{
-"id": "goheung_palyeongsan",
-"q": "팔영산",
-"alt": [
-"고흥 팔영산",
-"Palyeongsan, South Korea"
-],
-"lat": 34.64,
-"lng": 127.42
-},
-{
-"id": "goheung_yeonhongdo",
-"q": "연홍도",
-"alt": [
-"고흥 연홍도",
-"Yeonhongdo Island, South Korea"
-],
-"lat": 34.48,
-"lng": 127.25
-},
-{
 "id": "goheung_namyeol",
-"q": "남열해돋이해수욕장",
+"q": "고흥군 영남면 남열리",
 "alt": [
-"고흥 남열해돋이해수욕장",
-"Namyeol Sunrise Beach, South Korea"
+"고흥군 영남면"
 ],
 "lat": 34.46,
 "lng": 127.48
 },
 {
-"id": "goheung_market",
-"q": "고흥전통시장",
-"alt": [
-"고흥 고흥전통시장",
-"Goheung Market, South Korea"
-],
-"lat": 34.61,
-"lng": 127.28
-},
-{
-"id": "gwangyang_maehwa",
-"q": "광양 매화마을",
-"alt": [
-"광양 광양 매화마을",
-"Gwangyang Maehwa Village, South Korea"
-],
-"lat": 35.08,
-"lng": 127.74
-},
-{
 "id": "gwangyang_bulgogi",
-"q": "광양불고기 거리",
+"q": "광양시 광양읍 칠성리",
 "alt": [
-"광양 광양불고기 거리",
-"Gwangyang Bulgogi Street, South Korea"
+"광양시 광양읍"
 ],
 "lat": 34.97,
 "lng": 127.58
 },
 {
-"id": "gwangyang_baegunsan",
-"q": "백운산",
-"alt": [
-"광양 백운산",
-"Baegunsan, South Korea"
-],
-"lat": 35.1,
-"lng": 127.65
-},
-{
-"id": "gwangyang_wine",
-"q": "광양와인동굴",
-"alt": [
-"광양 광양와인동굴",
-"Gwangyang Wine Cave, South Korea"
-],
-"lat": 34.96,
-"lng": 127.61
-},
-{
 "id": "gwangyang_lighthouse",
-"q": "이순신대교 야경",
+"q": "광양시 금호동",
 "alt": [
-"광양 이순신대교 야경",
-"Yi Sun-sin Bridge Night View, South Korea"
+"광양시"
 ],
 "lat": 34.91,
 "lng": 127.69
 },
 {
-"id": "gwangyang_market",
-"q": "광양 중마시장",
-"alt": [
-"광양 광양 중마시장",
-"Gwangyang Jungma Market, South Korea"
-],
-"lat": 34.94,
-"lng": 127.696
-},
-{
-"id": "hwasun_unjusa",
-"q": "운주사",
-"alt": [
-"화순 운주사",
-"Unjusa Temple, South Korea"
-],
-"lat": 34.93,
-"lng": 126.88
-},
-{
 "id": "hwasun_dolmen",
-"q": "화순 고인돌 유적",
+"q": "화순군 도곡면 효산리",
 "alt": [
-"화순 화순 고인돌 유적",
-"Hwasun Dolmen Site, South Korea"
+"화순군 도곡면"
 ],
 "lat": 34.98,
 "lng": 126.93
 },
 {
-"id": "hwasun_jeokbyeok",
-"q": "화순적벽",
-"alt": [
-"화순 화순적벽",
-"Hwasun Jeokbyeok Cliffs, South Korea"
-],
-"lat": 35.11,
-"lng": 127.08
-},
-{
-"id": "hwasun_ssangbong",
-"q": "쌍봉사",
-"alt": [
-"화순 쌍봉사",
-"Ssangbongsa Temple, South Korea"
-],
-"lat": 34.92,
-"lng": 127.03
-},
-{
-"id": "hwasun_oncheon",
-"q": "화순 도곡온천",
-"alt": [
-"화순 화순 도곡온천",
-"Dogok Hot Springs, South Korea"
-],
-"lat": 35.02,
-"lng": 126.95
-},
-{
-"id": "hwasun_market",
-"q": "화순고인돌전통시장",
-"alt": [
-"화순 화순고인돌전통시장",
-"Hwasun Market, South Korea"
-],
-"lat": 35.064,
-"lng": 126.986
-},
-{
-"id": "cheorwon_jusang",
-"q": "한탄강 주상절리길",
-"alt": [
-"철원 한탄강 주상절리길",
-"Hantangang Basalt Cliff Trail, South Korea"
-],
-"lat": 38.17,
-"lng": 127.3
-},
-{
-"id": "cheorwon_goseok",
-"q": "고석정",
-"alt": [
-"철원 고석정",
-"Goseokjeong, South Korea"
-],
-"lat": 38.18,
-"lng": 127.28
-},
-{
-"id": "cheorwon_jiktang",
-"q": "직탕폭포",
-"alt": [
-"철원 직탕폭포",
-"Jiktang Falls, South Korea"
-],
-"lat": 38.2,
-"lng": 127.23
-},
-{
 "id": "cheorwon_dmz",
-"q": "철원 DMZ 안보관광",
+"q": "철원군 동송읍",
 "alt": [
-"철원 철원 DMZ 안보관광",
-"Cheorwon DMZ Tour, South Korea"
+"철원군"
 ],
 "lat": 38.25,
 "lng": 127.21
 },
 {
 "id": "cheorwon_birds",
-"q": "철원 두루미 탐조",
+"q": "철원군 동송읍",
 "alt": [
-"철원 철원 두루미 탐조",
-"Cheorwon Crane Watching, South Korea"
+"철원군"
 ],
 "lat": 38.22,
 "lng": 127.25
 },
 {
 "id": "cheorwon_market",
-"q": "동송전통시장",
+"q": "철원군 동송읍 이평리",
 "alt": [
-"철원 동송전통시장",
-"Dongsong Market, South Korea"
+"철원군 동송읍"
 ],
 "lat": 38.2,
 "lng": 127.22
 },
 {
 "id": "hwacheon_trout",
-"q": "화천 산천어축제장",
+"q": "화천군 화천읍 산천어길",
 "alt": [
-"화천 화천 산천어축제장",
-"Hwacheon Sancheoneo Ice Festival, South Korea"
+"화천군 화천읍"
 ],
 "lat": 38.106,
 "lng": 127.706
 },
 {
-"id": "hwacheon_sanso",
-"q": "화천 산소길",
-"alt": [
-"화천 화천 산소길",
-"Hwacheon Sanso-gil & Forest Bridge, South Korea"
-],
-"lat": 38.09,
-"lng": 127.75
-},
-{
-"id": "hwacheon_paro",
-"q": "파로호",
-"alt": [
-"화천 파로호",
-"Paroho Lake, South Korea"
-],
-"lat": 38.11,
-"lng": 127.8
-},
-{
-"id": "hwacheon_peace",
-"q": "평화의 댐",
-"alt": [
-"화천 평화의 댐",
-"Peace Dam, South Korea"
-],
-"lat": 38.21,
-"lng": 127.85
-},
-{
 "id": "hwacheon_bisugumi",
-"q": "비수구미 마을",
+"q": "화천군 화천읍 동촌리",
 "alt": [
-"화천 비수구미 마을",
-"Bisugumi Village, South Korea"
+"화천군 화천읍"
 ],
 "lat": 38.16,
 "lng": 127.86
 },
 {
-"id": "hwacheon_market",
-"q": "화천시장",
-"alt": [
-"화천 화천시장",
-"Hwacheon Market, South Korea"
-],
-"lat": 38.106,
-"lng": 127.708
-},
-{
-"id": "taebaek_taebaeksan",
-"q": "태백산",
-"alt": [
-"태백 태백산",
-"Taebaeksan, South Korea"
-],
-"lat": 37.095,
-"lng": 128.915
-},
-{
-"id": "taebaek_geomnyongso",
-"q": "검룡소",
-"alt": [
-"태백 검룡소",
-"Geomnyongso Spring, South Korea"
-],
-"lat": 37.24,
-"lng": 128.92
-},
-{
-"id": "taebaek_hwangji",
-"q": "황지연못",
-"alt": [
-"태백 황지연못",
-"Hwangji Pond, South Korea"
-],
-"lat": 37.164,
-"lng": 128.986
-},
-{
-"id": "taebaek_coal",
-"q": "태백석탄박물관",
-"alt": [
-"태백 태백석탄박물관",
-"Taebaek Coal Museum, South Korea"
-],
-"lat": 37.1,
-"lng": 128.92
-},
-{
 "id": "taebaek_baramui",
-"q": "매봉산 바람의 언덕",
+"q": "태백시 창죽동",
 "alt": [
-"태백 매봉산 바람의 언덕",
-"Maebongsan Windy Hill, South Korea"
+"태백시"
 ],
 "lat": 37.22,
 "lng": 128.96
 },
 {
 "id": "taebaek_market",
-"q": "태백 한우 실비 식당가",
+"q": "태백시 황지동",
 "alt": [
-"태백 태백 한우 실비 식당가",
-"Taebaek Hanwoo Restaurants, South Korea"
+"태백시"
 ],
 "lat": 37.165,
 "lng": 128.988
 },
 {
-"id": "sacheon_cablecar",
-"q": "사천바다케이블카",
-"alt": [
-"사천 사천바다케이블카",
-"Sacheon Sea Cable Car, South Korea"
-],
-"lat": 34.97,
-"lng": 128.07
-},
-{
 "id": "sacheon_sillan",
-"q": "실안 낙조",
+"q": "사천시 실안동",
 "alt": [
-"사천 실안 낙조",
-"Sillan Sunset, South Korea"
+"사천시"
 ],
 "lat": 34.97,
 "lng": 128.05
 },
 {
-"id": "sacheon_aerospace",
-"q": "항공우주박물관",
-"alt": [
-"사천 항공우주박물관",
-"Aerospace Museum, South Korea"
-],
-"lat": 35.08,
-"lng": 128.08
-},
-{
-"id": "sacheon_bridge",
-"q": "삼천포대교",
-"alt": [
-"사천 삼천포대교",
-"Samcheonpo Bridge, South Korea"
-],
-"lat": 34.96,
-"lng": 128.06
-},
-{
 "id": "sacheon_market",
-"q": "삼천포 용궁수산시장",
+"q": "사천시 동동",
 "alt": [
-"사천 삼천포 용궁수산시장",
-"Samcheonpo Yonggung Fish Market, South Korea"
+"사천시"
 ],
 "lat": 34.93,
 "lng": 128.07
 },
 {
-"id": "sacheon_namilda",
-"q": "남일대해수욕장",
-"alt": [
-"사천 남일대해수욕장",
-"Namildae Beach, South Korea"
-],
-"lat": 34.96,
-"lng": 128.14
-},
-{
-"id": "changnyeong_upo",
-"q": "우포늪",
-"alt": [
-"창녕 우포늪",
-"Upo Wetland, South Korea"
-],
-"lat": 35.554,
-"lng": 128.417
-},
-{
 "id": "changnyeong_bugok",
-"q": "부곡온천",
+"q": "창녕군 부곡면 거문리",
 "alt": [
-"창녕 부곡온천",
-"Bugok Hot Springs, South Korea"
+"창녕군 부곡면"
 ],
 "lat": 35.44,
 "lng": 128.61
 },
 {
-"id": "changnyeong_hwawang",
-"q": "화왕산",
-"alt": [
-"창녕 화왕산",
-"Hwawangsan, South Korea"
-],
-"lat": 35.54,
-"lng": 128.54
-},
-{
 "id": "changnyeong_mangu",
-"q": "창녕 교동",
+"q": "창녕군 창녕읍 교리",
 "alt": [
-"창녕 창녕 교동",
-"Changnyeong Ancient Tombs, South Korea"
+"창녕군 창녕읍"
 ],
 "lat": 35.54,
 "lng": 128.49
 },
 {
 "id": "changnyeong_namji",
-"q": "남지 유채꽃밭",
+"q": "창녕군 남지읍 남지리",
 "alt": [
-"창녕 남지 유채꽃밭",
-"Namji Canola Fields, South Korea"
+"창녕군 남지읍"
 ],
 "lat": 35.39,
 "lng": 128.48
-},
-{
-"id": "changnyeong_market",
-"q": "창녕시장",
-"alt": [
-"창녕 창녕시장",
-"Changnyeong Market, South Korea"
-],
-"lat": 35.543,
-"lng": 128.492
 }
 ]
