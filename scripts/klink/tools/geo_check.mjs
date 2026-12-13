@@ -8,12 +8,25 @@ const out = [];
 const UA = { "User-Agent": "aroundtool-klink/1.0 (https://www.aroundtool.com/)" };
 for (const it of Q) {
   let hit = null;
-  for (const q of [it.q, ...(it.alt || [])]) {
+  for (const q of (it.q ? [it.q, ...(it.alt || [])] : [])) {
     const u = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=3&accept-language=ko,en&q=" + encodeURIComponent(q);
     const r = await fetch(u, { headers: { "User-Agent": "aroundtool-klink/1.0 (https://www.aroundtool.com/)" } });
     const j = r.ok ? await r.json() : [];
     await new Promise((ok) => setTimeout(ok, 1100));
     if (j.length) { const best = j.map((x) => ({ x, d: km(it.lat, it.lng, +x.lat, +x.lon) })).sort((a, b) => a.d - b.d)[0]; hit = { q, lat: +best.x.lat, lng: +best.x.lon, name: best.x.display_name.slice(0, 120), d: +best.d.toFixed(2) }; break; }
+  }
+  // 2026-12-13: Overpass(OSM) — 지역 범위 안에서 이름 일부(정규식)로 찾기
+  let ov = null;
+  if (it.ov) {
+    try {
+      const [s0, w0, n0, e0] = it.ov.bbox, re = it.ov.re.replace(/"/g, '');
+      const ql = `[out:json][timeout:25];(nwr["name"~"${re}"](${s0},${w0},${n0},${e0}););out center 20;`;
+      const r = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", headers: { ...UA, "Content-Type": "application/x-www-form-urlencoded" }, body: "data=" + encodeURIComponent(ql) });
+      const j = r.ok ? await r.json() : { elements: [] };
+      const c = (j.elements || []).map((x) => { const la = x.lat ?? (x.center || {}).lat, lo = x.lon ?? (x.center || {}).lon; return la ? { name: (x.tags || {}).name, kind: Object.entries(x.tags || {}).filter(([k]) => ["tourism", "amenity", "shop", "natural", "historic", "leisure", "place", "waterway", "railway", "man_made"].includes(k)).map(([k, v]) => k + "=" + v).join(","), lat: la, lng: lo, d: +km(it.lat, it.lng, la, lo).toFixed(2), n: 0 } : null; }).filter(Boolean).sort((a, b) => a.d - b.d);
+      if (c.length) ov = { re, count: c.length, top: c.slice(0, 4) };
+      await new Promise((ok) => setTimeout(ok, 1500));
+    } catch (x) {}
   }
   // 2026-12-13: 위키데이터(공개 데이터)에서도 같은 이름 항목의 좌표(P625)를 찾아 함께 남긴다
   let wd = null;
@@ -28,7 +41,7 @@ for (const it of Q) {
       if (c.length) { wd = { q: name, ...c[0] }; break; }
     } catch (x) {}
   }
-  out.push({ id: it.id, ours: [it.lat, it.lng], osm: hit, wd });
+  out.push({ id: it.id, ours: [it.lat, it.lng], osm: hit, wd, ov });
   console.log(it.id, hit ? `${hit.d}km ${hit.name}` : "없음");
 }
 fs.mkdirSync("_geo", { recursive: true });
