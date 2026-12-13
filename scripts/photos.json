@@ -7323,5 +7323,53 @@
   "height": 1080,
   "alt": "여수 향일암의 해수관음상과 뒤편 바위 절벽",
   "caption": "향일암 해수관음상"
+ },
+ "b-1213s-skyliner": {
+  "id": "commons:107656481",
+  "title": "Keisei-Type-AE.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Keisei-Type-AE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "creator": "MaedaAkihiko",
+  "creator_url": null,
+  "license": "by-sa",
+  "license_version": "4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Keisei-Type-AE.jpg",
+  "source": "wikimedia",
+  "width": 4833,
+  "height": 3222,
+  "alt": "나리타에서 도쿄로 가는 남색·흰색 게이세이 스카이라이너 열차",
+  "caption": "게이세이 스카이라이너 — 나리타공항과 닛포리·우에노를 잇는 특급"
+ },
+ "b-1213s-metro": {
+  "id": "commons:48412021",
+  "title": "Tokyo Metro 1000 20130406-01.JPG",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Tokyo_Metro_1000_20130406-01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "creator": "PekePON",
+  "creator_url": null,
+  "license": "by-sa",
+  "license_version": "4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Tokyo_Metro_1000_20130406-01.JPG",
+  "source": "wikimedia",
+  "width": 3648,
+  "height": 2736,
+  "alt": "도쿄 지하철 긴자선의 노란색 1000계 전동차",
+  "caption": "도쿄메트로 긴자선 — 아사쿠사·우에노·시부야를 잇는 노선"
+ },
+ "b-1213s-blizzard": {
+  "id": "commons:182918893",
+  "title": "Snowstorm on Danforth Avenue in Toronto - 20260125 02.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Snowstorm_on_Danforth_Avenue_in_Toronto_-_20260125_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "creator": "Can Pac Swire",
+  "creator_url": null,
+  "license": "by-sa",
+  "license_version": "4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Snowstorm_on_Danforth_Avenue_in_Toronto_-_20260125_02.jpg",
+  "source": "wikimedia",
+  "width": 5743,
+  "height": 3829,
+  "alt": "바람에 눈이 날려 체감온도가 낮아진 눈보라 치는 거리의 자동차",
+  "caption": "눈보라 치는 거리(캐나다 토론토 자료 사진)"
  }
 }
