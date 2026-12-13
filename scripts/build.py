@@ -686,10 +686,9 @@ for p in PAGES.values():
     elif "title" not in p:
         p["title"] = clean_title(p.get("old_title") or p["name"])
 
-PAGES["index.html"]["title"] = "어라운드툴 — 여행 일정 플래너 K링크 · 여행 코스 · 맛집 · 여행 계산기"
-PAGES["index.html"]["desc"] = (f"어딜 가나 가볍게, 여행을 엽니다. 가고 싶은 곳을 저장하면 날짜별 동선과 숙소를 짜 주는 여행 플래너 K링크, "
-                               f"국내외 여행 코스 {len(TRIP_PAGES)}곳, 대가 없이 근거를 밝힌 {N_GU}개 지역 맛집 {N_PLACES}곳, "
-                               f"환율·여행 경비를 비롯한 무료 계산기 {N_TOOLS}종을 한곳에서.")
+# 2026-12-14 대표 결정(B안): 네이버 권장 길이(제목 40자·설명 80자)에 맞춰 메인 제목·설명 축약. 이후 메인 제목은 바꾸지 않음
+PAGES["index.html"]["title"] = "어라운드툴 - 여행 일정 플래너 K링크·여행 코스·맛집·계산기"
+PAGES["index.html"]["desc"] = "가고 싶은 곳만 고르면 여행 일정이 나와요. 국내·해외 여행 코스와 지역 맛집, 환율·여행 경비 계산기까지 무료로 쓰세요."
 PAGES["food.html"]["title"] = f"전국 맛집 기록 — {len(FOOD_AREAS)}개 시도 {N_GU}개 지역 {N_PLACES}곳"
 PAGES["food.html"]["desc"] = (f"인천 연수구, 서울 강남·용산, 부산 해운대, 속초, 대전, 광주, 제주, 전남까지 {N_GU}개 지역의 맛집 {N_PLACES}곳. "
                               "광고·협찬을 빼고 재방문 언급과 공식 지정 근거로 고르고, 단점까지 적은 지역별 맛집 게시판입니다.")
