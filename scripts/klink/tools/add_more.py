@@ -12,14 +12,14 @@ MEAL = {'food': 'lunch'}
 n = 0
 for line in M.KR.strip().splitlines():
     f = [x.strip() for x in line.split('|')]
-    i, c, r, la, lo, h, best = f[0].split()
+    i, c, r, la, lo, h, best, *meal = f[0].split()
     if i in have: continue
     ko, zh, en, ja, dko, den, st = f[1:8]
     O = {'night': [17.0, 23.0], 'food': [9.0, 20.0], 'cafe': [10.0, 21.0]}.get(c, [9.0, 18.0])
     if c == 'nature' or c == 'night': O = [0.0, 24.0]
     P.append(dict(id=i, c=c, r=r, cost=0, rsv=False, closed=[], prem=False, st=st,
                   n=dict(ko=ko, zh=zh, en=en, ja=ja), d=dict(ko=dko, en=den),
-                  lat=float(la), lng=float(lo), o=O, best=BEST.get(best, 'day'), meal=MEAL.get(c), h=float(h), est=1))
+                  lat=float(la), lng=float(lo), o=O, best=BEST.get(best, 'day'), meal=(meal[0] if meal and meal[0] in ('lunch', 'dinner') else ('lunch' if best in ('lunch', 'dinner') and False else MEAL.get(c))), h=float(h), est=1))
     n += 1
 json.dump(P, open(B, 'w', encoding='utf-8'), ensure_ascii=False)
 print('국내 추가', n)

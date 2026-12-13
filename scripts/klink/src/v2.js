@@ -194,8 +194,28 @@ function v2Splash() {
     <span class="word">${esc(t.brand)}</span><span class="tag">${esc(t.tag)}</span></span><span class="site">${esc(t.site)}</span>`;
   const done = () => { if (!el.isConnected) return; el.classList.add('out'); setTimeout(() => el.remove(), 300); };
   el.onclick = done; document.body.appendChild(el);
-  setTimeout(done, 2350);   // 등장 약 1.85초 + 0.5초 정지, 이어서 0.3초 사라짐
+  // 2026-12-13 대표: 등장(약 1.85초) → 0.5초 멈춤 → 문구가 '국내·해외 여행지·명소 수'로 바뀜(데이터에서 바로 셈 → 장소가 늘면 자동 반영) → 읽을 시간 뒤 사라짐
+  const st = v2SplashStats(), tg = el.querySelector('.tag');
+  if (st && tg) {
+    setTimeout(() => { if (!el.isConnected) return; tg.classList.add('swap'); setTimeout(() => { tg.innerHTML = st; tg.classList.remove('swap'); tg.classList.add('stats'); }, 180); }, 2350);
+    setTimeout(done, 4300);
+  } else setTimeout(done, 2350);
   track('klink_splash');
+}
+function v2SplashStats() {
+  try {
+    const n = { kr: [0, 0], ov: [0, 0] };
+    Object.keys(REGIONS).forEach(r => { n[isOv(r) ? 'ov' : 'kr'][0]++; });
+    PLACES.forEach(p => { if (REGIONS[p.r]) n[isOv(p.r) ? 'ov' : 'kr'][1]++; });
+    const f = x => x.toLocaleString();
+    const L = {
+      ko: (a, b) => [`국내 <b>${f(a[0])}</b>곳 여행지 추천, 총 <b>${f(a[1])}</b>곳 명소 추천`, `해외 <b>${f(b[0])}</b>곳 여행지 추천, 총 <b>${f(b[1])}</b>곳 명소 추천`],
+      en: (a, b) => [`Korea: <b>${f(a[0])}</b> destinations, <b>${f(a[1])}</b> spots`, `Abroad: <b>${f(b[0])}</b> destinations, <b>${f(b[1])}</b> spots`],
+      ja: (a, b) => [`国内 <b>${f(a[0])}</b>か所の旅行先、計 <b>${f(a[1])}</b>か所の名所`, `海外 <b>${f(b[0])}</b>か所の旅行先、計 <b>${f(b[1])}</b>か所の名所`],
+      zh: (a, b) => [`国内 <b>${f(a[0])}</b> 个目的地，共 <b>${f(a[1])}</b> 个景点`, `海外 <b>${f(b[0])}</b> 个目的地，共 <b>${f(b[1])}</b> 个景点`]
+    };
+    return (L[S.lang] || L.en)(n.kr, n.ov).map(x => `<span>${x}</span>`).join('');
+  } catch (e) { return ''; }
 }
 /* 처음 쓰는 사람: 언어로 여행 종류를 정하고 바로 홈 */
 function v2First() {

@@ -1271,6 +1271,12 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 .v2-reset .v2-link.danger{color:#C8102E;font-weight:700;font-size:14px;padding:6px 0;background:none;border:0;cursor:pointer}
 .v2-reset small{font-size:12px;color:var(--ink3,#6B7280);line-height:1.5}
 
+/* 2026-12-13 시작 화면: 0.5초 멈춘 뒤 문구가 여행지·명소 수로 바뀜 */
+.v2-splash .tag{transition:opacity .18s ease}
+.v2-splash .tag.swap{opacity:0}
+.v2-splash .tag.stats{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px;font-size:14px;font-weight:600;opacity:.95;animation:none;text-align:center}
+.v2-splash .tag.stats b{font-weight:900;font-size:16px}
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zj3h69kfyh");</script>
@@ -4879,8 +4885,28 @@ function v2Splash() {
     <span class="word">${esc(t.brand)}</span><span class="tag">${esc(t.tag)}</span></span><span class="site">${esc(t.site)}</span>`;
   const done = () => { if (!el.isConnected) return; el.classList.add('out'); setTimeout(() => el.remove(), 300); };
   el.onclick = done; document.body.appendChild(el);
-  setTimeout(done, 2350);   // 등장 약 1.85초 + 0.5초 정지, 이어서 0.3초 사라짐
+  // 2026-12-13 대표: 등장(약 1.85초) → 0.5초 멈춤 → 문구가 '국내·해외 여행지·명소 수'로 바뀜(데이터에서 바로 셈 → 장소가 늘면 자동 반영) → 읽을 시간 뒤 사라짐
+  const st = v2SplashStats(), tg = el.querySelector('.tag');
+  if (st && tg) {
+    setTimeout(() => { if (!el.isConnected) return; tg.classList.add('swap'); setTimeout(() => { tg.innerHTML = st; tg.classList.remove('swap'); tg.classList.add('stats'); }, 180); }, 2350);
+    setTimeout(done, 4300);
+  } else setTimeout(done, 2350);
   track('klink_splash');
+}
+function v2SplashStats() {
+  try {
+    const n = { kr: [0, 0], ov: [0, 0] };
+    Object.keys(REGIONS).forEach(r => { n[isOv(r) ? 'ov' : 'kr'][0]++; });
+    PLACES.forEach(p => { if (REGIONS[p.r]) n[isOv(p.r) ? 'ov' : 'kr'][1]++; });
+    const f = x => x.toLocaleString();
+    const L = {
+      ko: (a, b) => [`국내 <b>${f(a[0])}</b>곳 여행지 추천, 총 <b>${f(a[1])}</b>곳 명소 추천`, `해외 <b>${f(b[0])}</b>곳 여행지 추천, 총 <b>${f(b[1])}</b>곳 명소 추천`],
+      en: (a, b) => [`Korea: <b>${f(a[0])}</b> destinations, <b>${f(a[1])}</b> spots`, `Abroad: <b>${f(b[0])}</b> destinations, <b>${f(b[1])}</b> spots`],
+      ja: (a, b) => [`国内 <b>${f(a[0])}</b>か所の旅行先、計 <b>${f(a[1])}</b>か所の名所`, `海外 <b>${f(b[0])}</b>か所の旅行先、計 <b>${f(b[1])}</b>か所の名所`],
+      zh: (a, b) => [`国内 <b>${f(a[0])}</b> 个目的地，共 <b>${f(a[1])}</b> 个景点`, `海外 <b>${f(b[0])}</b> 个目的地，共 <b>${f(b[1])}</b> 个景点`]
+    };
+    return (L[S.lang] || L.en)(n.kr, n.ov).map(x => `<span>${x}</span>`).join('');
+  } catch (e) { return ''; }
 }
 /* 처음 쓰는 사람: 언어로 여행 종류를 정하고 바로 홈 */
 function v2First() {
