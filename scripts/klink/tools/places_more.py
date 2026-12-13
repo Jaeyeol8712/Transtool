@@ -230,7 +230,7 @@ jinju_fortress palace jinju 35.1888 128.0776 1.5 day | 진주성|晋州城|Jinju
 jinju_chokseoknu palace jinju 35.1894 128.0818 0.5 eve | 촉석루|矗石楼|Chokseongnu Pavilion|矗石楼 | 남강 절벽 위 큰 누각 | Grand pavilion on a cliff over the Namgang | 진주시 남강로 626 진주성 안
 jinju_museum palace jinju 35.1891 128.0768 1 day | 국립진주박물관|国立晋州博物馆|Jinju National Museum|国立晋州博物館 | 임진왜란 전시 박물관 · 진주성 안 | Imjin War museum inside the fortress | 진주시 남강로 626-35
 jinju_jinyangho nature jinju 35.1740 128.0295 1 eve | 진양호|晋阳湖|Jinyangho Lake|晋陽湖 | 호수 전망대와 노을 | Lake lookout known for sunsets | 진주시 판문동
-jinju_arboretum nature jinju 35.1640 128.2550 2 day | 경남수목원|庆南树木园|Gyeongnam Arboretum|慶南樹木園 | 넓은 숲과 온실 | Large forest arboretum with a greenhouse | 진주시 이반성면 수목원로 386
+jinju_arboretum nature jinju 35.1525 128.2873 2 day | 경남수목원|庆南树木园|Gyeongnam Arboretum|慶南樹木園 | 넓은 숲과 온실 | Large forest arboretum with a greenhouse | 진주시 이반성면 수목원로 386
 jinju_jungang food jinju 35.1935 128.0855 1 day lunch | 진주 중앙시장|晋州中央市场|Jinju Jungang Market|晋州中央市場 | 육회비빔밥·국밥 먹거리 시장 | Market known for raw-beef bibimbap and soups | 진주시 중앙시장길
 jinju_nongae food jinju 35.1937 128.0867 1 day dinner | 논개시장|论介市场|Nongae Market|論介市場 | 시내 전통시장 · 저녁 먹거리 | Downtown market with evening food | 진주시 진양호로
 jinju_namgang night jinju 35.1880 128.0860 1 night | 남강 야경 산책길|南江夜景步道|Namgang Riverside Night Walk|南江夜景散歩道 | 진주성 조명이 비치는 강변 산책 | Riverside walk with the lit fortress | 진주시 남강로 일대
@@ -293,7 +293,7 @@ goseong_hwajinpo nature goseong 38.4783 128.4386 1 day | 화진포|花津浦|Hwa
 goseong_castle palace goseong 38.4741 128.4435 0.75 day | 화진포의 성|花津浦之城|Hwajinpo Castle|花津浦の城 | 호숫가 언덕 위 옛 별장 전시관 | Old villa exhibit on a lakeside hill | 고성군 현내면 화진포길 280
 goseong_geonbongsa palace goseong 38.4030 128.3786 1 day | 건봉사|乾凤寺|Geonbongsa Temple|乾鳳寺 | 민통선 가까운 큰 옛 절 | Historic temple near the civilian control line | 고성군 거진읍 건봉사로 723
 goseong_wanggok palace goseong 38.3378 128.5021 1 day | 왕곡마을|旺谷村|Wanggok Village|旺谷村 | 북방식 한옥이 모인 전통마을 | Traditional village of northern-style hanok | 고성군 죽왕면 왕곡마을길
-goseong_cheonhakjeong palace goseong 38.3700 128.5130 0.5 am | 천학정|天鹤亭|Cheonhakjeong Pavilion|天鶴亭 | 바다 절벽 위 정자 · 해돋이 | Clifftop pavilion for sunrise over the sea | 고성군 토성면 교암리
+goseong_cheonhakjeong palace goseong 38.2929 128.5471 0.5 am | 천학정|天鹤亭|Cheonhakjeong Pavilion|天鶴亭 | 바다 절벽 위 정자 · 해돋이 | Clifftop pavilion for sunrise over the sea | 고성군 토성면 교암리
 goseong_ayajin nature goseong 38.2768 128.5533 1 day | 아야진해변|鹅也津海边|Ayajin Beach|アヤジン海辺 | 맑은 물과 바위가 있는 작은 해변 | Small clear-water beach with rocks | 고성군 토성면 아야진리
 goseong_geojin food goseong 38.4466 128.4560 1 day lunch | 거진항|巨津港|Geojin Port|巨津港 | 회·생선 먹거리 항구 | Fishing port for raw fish and seafood | 고성군 거진읍 거진리
 inje_birch nature inje 37.9830 128.2000 2 day | 원대리 자작나무숲|院垈里白桦林|Wondae-ri Birch Forest|院垈里シラカバ林 | 하얀 자작나무 숲길 · 입산 기간 확인 | White birch forest trail; check open season | 인제군 인제읍 원남로 760
@@ -335,7 +335,7 @@ jindo_sea nature jindo 34.4272 126.3513 1.5 day | 진도 신비의 바닷길|珍
 jindo_unrim palace jindo 34.4662 126.3080 1 day | 운림산방|云林山房|Unrim Sanbang|雲林山房 | 남종화 화가 허련의 화실과 연못 | Painter Heo Ryeon's studio and pond | 진도군 의신면 운림산방로 315
 jindo_uldolmok nature jindo 34.5717 126.3051 1 day | 진도대교·울돌목|珍岛大桥·鸣梁海峡|Jindo Bridge & Uldolmok|珍島大橋・鳴梁海峡 | 물살이 센 해협과 다리 | Fast-current strait under the bridge | 진도군 군내면 녹진리
 jindo_sebang nature jindo 34.3820 126.1490 1 eve | 세방낙조|细方落照|Sebang Sunset Point|細方落照 | 다도해 노을 전망대 | Sunset lookout over the islands | 진도군 지산면 가학리
-jindo_dog fun jindo 34.4850 126.2600 1 day | 진돗개테마파크|珍岛犬主题公园|Jindo Dog Theme Park|珍島犬テーマパーク | 진돗개 공연과 전시 | Jindo dog shows and exhibits | 진도군 진도읍 진도대로
+jindo_dog fun jindo 34.4826 126.2803 1 day | 진돗개테마파크|珍岛犬主题公园|Jindo Dog Theme Park|珍島犬テーマパーク | 진돗개 공연과 전시 | Jindo dog shows and exhibits | 진도군 진도읍 진도대로
 jindo_yongjang palace jindo 34.5090 126.3363 0.75 day | 용장산성|龙藏山城|Yongjang Fortress|龍蔵山城 | 삼별초 항쟁 유적 | Site of the Sambyeolcho resistance | 진도군 군내면 용장리
 jindo_market food jindo 34.4802 126.2619 1 day lunch | 진도전통시장|珍岛传统市场|Jindo Market|珍島伝統市場 | 읍내 시장 · 해산물 | Town market with seafood | 진도군 진도읍 남동리
 gochang_seonunsa palace gochang 35.4970 126.5785 1.5 day | 선운사|禅云寺|Seonunsa Temple|禅雲寺 | 동백숲과 꽃무릇의 절 | Temple of camellias and red spider lilies | 고창군 아산면 선운사로 250
@@ -430,7 +430,7 @@ ulleungdo_nari nature ulleungdo 37.5205 130.8713 1.5 day | 나리분지|罗里�
 ulleungdo_gwaneumdo nature ulleungdo 37.5435 130.9214 1 day | 관음도|观音岛|Gwaneumdo Island|観音島 | 다리로 건너는 작은 섬 | Islet reached by footbridge | 울릉군 북면 천부리
 ulleungdo_cable fun ulleungdo 37.4815 130.9022 1 day | 독도전망대 케이블카|独岛瞭望台缆车|Dokdo Observatory Cable Car|独島展望台ケーブルカー | 맑은 날 독도가 보이는 전망대 | Lookout where Dokdo shows on clear days | 울릉군 울릉읍 도동리
 ulleungdo_dokdo nature ulleungdo 37.2421 131.8647 3 day | 독도 (배편)|独岛|Dokdo (by ferry)|独島 | 울릉도에서 배로 가는 섬 · 날씨 따라 접안 | Islets by ferry from Ulleungdo; landing depends on weather | 울릉군 울릉읍 독도리
-sancheong_namsa palace sancheong 35.2668 127.9415 1 day | 남사예담촌|南沙艺潭村|Namsa Yedam Village|南沙芸潭村 | 옛 담장과 고택 마을 | Village of old stone walls and houses | 산청군 단성면 남사리
+sancheong_namsa palace sancheong 35.2752 127.9355 1 day | 남사예담촌|南沙艺潭村|Namsa Yedam Village|南沙芸潭村 | 옛 담장과 고택 마을 | Village of old stone walls and houses | 산청군 단성면 남사리
 sancheong_donguibogam palace sancheong 35.4393 127.8281 1.5 day | 동의보감촌|东医宝鉴村|Donguibogam Village|東医宝鑑村 | 한방 테마 공원 | Herbal medicine theme park | 산청군 금서면 동의보감로555번길 45
 sancheong_daewonsa palace sancheong 35.3554 127.8068 1 day | 대원사|大源寺|Daewonsa Temple|大源寺 | 지리산 계곡 비구니 절 | Jirisan valley temple | 산청군 삼장면 대원사길 455
 sancheong_jungsan nature sancheong 35.2700 127.7350 4 am | 중산리 (천왕봉 들머리)|中山里|Jungsan-ri (Cheonwangbong trailhead)|中山里 | 지리산 천왕봉 최단 등산로 | Shortest trail to Jirisan's top peak | 산청군 시천면 중산리
@@ -755,7 +755,7 @@ gimje_horizon nature gimje 35.7900 126.8700 0.5 eve | 지평선 들녘|地平线
 gimje_gwisinsa palace gimje 35.7453 127.0470 0.5 day | 귀신사|归信寺|Gwisinsa Temple|帰信寺 | 모악산 자락 작은 옛 절 | Small old temple below Moaksan | 김제시 금산면 청도리
 imsil_okjeong2 nature imsil 35.6397 127.1495 0.5 am | 국사봉 전망대|国师峰瞭望台|Guksabong Lookout|国師峰展望台 | 옥정호 물안개 전망 | Lookout over Okjeong Lake mist | 임실군 운암면 
 imsil_pizza food imsil 35.5900 127.2500 1 day lunch | 임실 치즈 피자·요리 식당|任实奶酪披萨|Imsil Cheese Pizza Restaurants|任実チーズピザ | 치즈 요리 식당 | Cheese pizza and dishes | 임실군 성수면
-sunchang_jang palace sunchang 35.3790 127.1310 0.75 day | 순창 장류박물관|淳昌酱类博物馆|Sunchang Fermented Paste Museum|淳昌醤類博物館 | 고추장·된장 전시 | Exhibits on gochujang and doenjang | 순창군 순창읍 민속마을길 43
+sunchang_jang palace sunchang 35.3670 127.1095 0.75 day | 순창 장류박물관|淳昌酱类博物馆|Sunchang Fermented Paste Museum|淳昌醤類博物館 | 고추장·된장 전시 | Exhibits on gochujang and doenjang | 순창군 순창읍 민속마을길 43
 sunchang_hoemun nature sunchang 35.3700 127.1500 0.5 eve | 순창 경천 벚꽃길|淳昌樱花路|Sunchang Cherry Road|淳昌桜並木 | 봄 강변 벚꽃길 | Spring riverside cherry road | 순창군 순창읍
 yeonggwang_baeksu_food food yeonggwang 35.2700 126.3800 1 day dinner | 백수해안 카페·식당|白岫海岸咖啡|Baeksu Coast Cafés|白岫海岸カフェ | 노을 보는 해안 카페 거리 | Coastal café road at sunset | 영광군 백수읍
 yeonggwang_sangsa palace yeonggwang 35.3000 126.5300 0.5 day | 영광 원불교 영산성지|圆佛教灵山圣地|Won Buddhism Yeongsan Holy Site|円仏教霊山聖地 | 원불교 발상지 | Birthplace of Won Buddhism | 영광군 백수읍 길룡리
