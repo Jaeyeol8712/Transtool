@@ -5,6 +5,7 @@ const Q = JSON.parse(fs.readFileSync("scripts/klink/geo/queue.json", "utf8"));
 const R = (a) => (a * Math.PI) / 180;
 const km = (a, b, c, d) => { const x = Math.sin(R(c - a) / 2) ** 2 + Math.cos(R(a)) * Math.cos(R(c)) * Math.sin(R(d - b) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
 const out = [];
+const UA = { "User-Agent": "aroundtool-klink/1.0 (https://www.aroundtool.com/)" };
 for (const it of Q) {
   let hit = null;
   for (const q of [it.q, ...(it.alt || [])]) {
@@ -14,7 +15,20 @@ for (const it of Q) {
     await new Promise((ok) => setTimeout(ok, 1100));
     if (j.length) { const best = j.map((x) => ({ x, d: km(it.lat, it.lng, +x.lat, +x.lon) })).sort((a, b) => a.d - b.d)[0]; hit = { q, lat: +best.x.lat, lng: +best.x.lon, name: best.x.display_name.slice(0, 120), d: +best.d.toFixed(2) }; break; }
   }
-  out.push({ id: it.id, ours: [it.lat, it.lng], osm: hit });
+  // 2026-12-13: 위키데이터(공개 데이터)에서도 같은 이름 항목의 좌표(P625)를 찾아 함께 남긴다
+  let wd = null;
+  if (it.wd) for (const name of it.wd) {
+    try {
+      const s = await (await fetch("https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=ko&uselang=ko&type=item&limit=7&search=" + encodeURIComponent(name), { headers: UA })).json();
+      const ids = (s.search || []).map((x) => x.id); await new Promise((ok) => setTimeout(ok, 300));
+      if (!ids.length) continue;
+      const e = await (await fetch("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=claims|labels|descriptions&languages=ko|en&ids=" + ids.join("|"), { headers: UA })).json();
+      await new Promise((ok) => setTimeout(ok, 300));
+      const c = Object.values(e.entities || {}).map((x) => { const v = (((x.claims || {}).P625 || [])[0] || {}).mainsnak; const g = v && v.datavalue && v.datavalue.value; return g ? { qid: x.id, label: ((x.labels || {}).ko || (x.labels || {}).en || {}).value, desc: ((x.descriptions || {}).ko || (x.descriptions || {}).en || {}).value, lat: g.latitude, lng: g.longitude, d: +km(it.lat, it.lng, g.latitude, g.longitude).toFixed(2) } : null; }).filter(Boolean).sort((a, b) => a.d - b.d);
+      if (c.length) { wd = { q: name, ...c[0] }; break; }
+    } catch (x) {}
+  }
+  out.push({ id: it.id, ours: [it.lat, it.lng], osm: hit, wd });
   console.log(it.id, hit ? `${hit.d}km ${hit.name}` : "없음");
 }
 fs.mkdirSync("_geo", { recursive: true });
