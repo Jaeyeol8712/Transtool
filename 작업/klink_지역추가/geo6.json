@@ -1,0 +1,950 @@
+[
+ {
+  "id": "seosan_haemisa",
+  "ours": [
+   36.71,
+   126.55
+  ],
+  "osm": {
+   "q": "해미순교성지",
+   "lat": 36.7126433,
+   "lng": 126.5379025,
+   "name": "해미순교성지 대성당, 성지1로, 해미면, 서산시, 충청남도, 31957, 대한민국",
+   "d": 1.12
+  }
+ },
+ {
+  "id": "seosan_buseoksa",
+  "ours": [
+   36.681,
+   126.441
+  ],
+  "osm": {
+   "q": "서산 부석사",
+   "lat": 36.7038983,
+   "lng": 126.4121836,
+   "name": "부석사, 부석사길, 취평리, 서산시, 충청남도, 32019, 대한민국",
+   "d": 3.62
+  }
+ },
+ {
+  "id": "yeoju_market2",
+  "ours": [
+   37.296,
+   127.637
+  ],
+  "osm": null
+ },
+ {
+  "id": "yeoju_geumeun",
+  "ours": [
+   37.285,
+   127.66
+  ],
+  "osm": {
+   "q": "금은모래강변공원",
+   "lat": 37.2898214,
+   "lng": 127.6730823,
+   "name": "금은모래강변공원, 105, 이호리, 여주시, 경기도, 12634, 대한민국",
+   "d": 1.28
+  }
+ },
+ {
+  "id": "icheon_sansuyu",
+  "ours": [
+   37.32,
+   127.52
+  ],
+  "osm": null
+ },
+ {
+  "id": "icheon_yeju",
+  "ours": [
+   37.26,
+   127.47
+  ],
+  "osm": {
+   "q": "이천시립월전미술관",
+   "lat": 37.2796176,
+   "lng": 127.4236803,
+   "name": "이천시립월전미술관, 경충대로2709번길, 관고동, 이천시, 경기도, 17379, 대한민국",
+   "d": 4.64
+  }
+ },
+ {
+  "id": "cheongsong_dalgi",
+  "ours": [
+   36.43,
+   129.07
+  ],
+  "osm": null
+ },
+ {
+  "id": "cheongsong_apple",
+  "ours": [
+   36.42,
+   129.05
+  ],
+  "osm": null
+ },
+ {
+  "id": "ulleungdo_taeha",
+  "ours": [
+   37.51,
+   130.8
+  ],
+  "osm": null
+ },
+ {
+  "id": "ulleungdo_jeodong",
+  "ours": [
+   37.499,
+   130.91
+  ],
+  "osm": {
+   "q": "저동항",
+   "lat": 37.4954263,
+   "lng": 130.9100543,
+   "name": "저동항, 울릉읍, 울릉군, 경상북도, 40219, 대한민국",
+   "d": 0.4
+  }
+ },
+ {
+  "id": "sancheong_museum",
+  "ours": [
+   35.285,
+   127.88
+  ],
+  "osm": {
+   "q": "목면시배유지",
+   "lat": 35.2898909,
+   "lng": 127.9578778,
+   "name": "목면시배유지, 목화로, 성내리, 단성면, 산청군, 경상남도, 52251, 대한민국",
+   "d": 7.09
+  }
+ },
+ {
+  "id": "sancheong_gyeongho",
+  "ours": [
+   35.4,
+   127.88
+  ],
+  "osm": null
+ },
+ {
+  "id": "hapcheon_hwangmae2",
+  "ours": [
+   35.57,
+   128.17
+  ],
+  "osm": null
+ },
+ {
+  "id": "hapcheon_gahoe",
+  "ours": [
+   35.79,
+   128.1
+  ],
+  "osm": {
+   "q": "대장경테마파크",
+   "lat": 35.7667763,
+   "lng": 128.1352715,
+   "name": "대장경테마파크, 황산리, 합천군, 경상남도, 대한민국",
+   "d": 4.1
+  }
+ },
+ {
+  "id": "jinan_hongsam",
+  "ours": [
+   35.79,
+   127.43
+  ],
+  "osm": {
+   "q": "Jinan Red Ginseng Spa, South Korea",
+   "lat": 35.7761646,
+   "lng": 127.4174817,
+   "name": "Jinan red ginseng spa, 외사양길, 단양리, 진안군, 전북특별자치도, 55438, 대한민국",
+   "d": 1.91
+  }
+ },
+ {
+  "id": "jinan_tapyeongje",
+  "ours": [
+   35.755,
+   127.41
+  ],
+  "osm": {
+   "q": "탑영제",
+   "lat": 35.9528323,
+   "lng": 127.4349258,
+   "name": "탑영제, 운봉리, 진안군, 전북특별자치도, 대한민국",
+   "d": 22.11
+  }
+ },
+ {
+  "id": "gokseong_kids",
+  "ours": [
+   35.277,
+   127.296
+  ],
+  "osm": null
+ },
+ {
+  "id": "gokseong_amnok",
+  "ours": [
+   35.24,
+   127.34
+  ],
+  "osm": {
+   "q": "침곡역",
+   "lat": 35.2589203,
+   "lng": 127.3492333,
+   "name": "침곡역, 섬진강로, 침곡리, 오곡면, 곡성군, 전남광주통합특별시, 57544, 대한민국",
+   "d": 2.26
+  }
+ },
+ {
+  "id": "sinan_jaeun",
+  "ours": [
+   34.88,
+   126.03
+  ],
+  "osm": null
+ },
+ {
+  "id": "sinan_salt",
+  "ours": [
+   35.001,
+   126.155
+  ],
+  "osm": {
+   "q": "소금박물관",
+   "lat": 34.9963113,
+   "lng": 126.1755371,
+   "name": "소금박물관, 지도증도로, 대초리, 증도면, 신안군, 전남광주통합특별시, 58807, 대한민국",
+   "d": 1.94
+  }
+ },
+ {
+  "id": "gimhae_lotte",
+  "ours": [
+   35.224,
+   128.86
+  ],
+  "osm": {
+   "q": "김해 롯데워터파크",
+   "lat": 35.1802985,
+   "lng": 128.8286066,
+   "name": "김해 롯데워터파크, 555, 장유로, 장유, 김해시, 경상남도, 51011, 대한민국",
+   "d": 5.63
+  }
+ },
+ {
+  "id": "gimhae_bonghwangdong",
+  "ours": [
+   35.235,
+   128.877
+  ],
+  "osm": null
+ },
+ {
+  "id": "geochang_skywalk2",
+  "ours": [
+   35.74,
+   127.82
+  ],
+  "osm": null
+ },
+ {
+  "id": "geochang_sseolbaram",
+  "ours": [
+   35.688,
+   127.91
+  ],
+  "osm": null
+ },
+ {
+  "id": "hamyang_yongchu",
+  "ours": [
+   35.61,
+   127.7
+  ],
+  "osm": {
+   "q": "용추계곡",
+   "lat": 35.2380935,
+   "lng": 128.7194997,
+   "name": "용추계곡, 의창구, 창원시, 경상남도, 51139, 대한민국",
+   "d": 101.21
+  }
+ },
+ {
+  "id": "hamyang_sanyang",
+  "ours": [
+   35.525,
+   127.726
+  ],
+  "osm": null
+ },
+ {
+  "id": "goryeong_misung",
+  "ours": [
+   35.73,
+   128.2
+  ],
+  "osm": {
+   "q": "미숭산자연휴양림",
+   "lat": 35.7502723,
+   "lng": 128.2024073,
+   "name": "미숭산자연휴양림, 내상리, 대가야읍, 고령군, 경상북도, 대한민국",
+   "d": 2.26
+  }
+ },
+ {
+  "id": "goryeong_strawberry",
+  "ours": [
+   35.73,
+   128.28
+  ],
+  "osm": null
+ },
+ {
+  "id": "yeongcheon_hwanghaesa",
+  "ours": [
+   35.98,
+   128.94
+  ],
+  "osm": {
+   "q": "영천 조양각",
+   "lat": 35.9669662,
+   "lng": 128.9328783,
+   "name": "영천 조양각, 금호강 강변대로, 창구동, 중앙동, 영천시, 경상북도, 38836, 대한민국",
+   "d": 1.58
+  }
+ },
+ {
+  "id": "yeongcheon_soup",
+  "ours": [
+   35.973,
+   128.942
+  ],
+  "osm": null
+ },
+ {
+  "id": "cheongdo_namsan",
+  "ours": [
+   35.65,
+   128.74
+  ],
+  "osm": null
+ },
+ {
+  "id": "cheongdo_railbike",
+  "ours": [
+   35.68,
+   128.76
+  ],
+  "osm": null
+ },
+ {
+  "id": "bonghwa_canyon",
+  "ours": [
+   36.95,
+   128.95
+  ],
+  "osm": null
+ },
+ {
+  "id": "bonghwa_seungbu",
+  "ours": [
+   36.99,
+   129.03
+  ],
+  "osm": {
+   "q": "Seungbu Station, South Korea",
+   "lat": 36.9930934,
+   "lng": 129.0838656,
+   "name": "승부, 승부길, 석포면, 봉화군, 경상북도, 대한민국",
+   "d": 4.8
+  }
+ },
+ {
+  "id": "yecheon_byeolbit",
+  "ours": [
+   36.56,
+   128.46
+  ],
+  "osm": null
+ },
+ {
+  "id": "yecheon_sundae",
+  "ours": [
+   36.59,
+   128.36
+  ],
+  "osm": null
+ },
+ {
+  "id": "sangju_cheese",
+  "ours": [
+   36.42,
+   128.15
+  ],
+  "osm": null
+ },
+ {
+  "id": "sangju_sangjueupseong",
+  "ours": [
+   36.41,
+   128.16
+  ],
+  "osm": null
+ },
+ {
+  "id": "gimcheon_sanggwang",
+  "ours": [
+   36.13,
+   128.01
+  ],
+  "osm": {
+   "q": "사명대사공원",
+   "lat": 36.1192994,
+   "lng": 128.007562,
+   "name": "사명대사공원, 대항면, 김천시, 경상북도, 대한민국",
+   "d": 1.21
+  }
+ },
+ {
+  "id": "gimcheon_jirye",
+  "ours": [
+   35.99,
+   128.04
+  ],
+  "osm": null
+ },
+ {
+  "id": "uiseong_garlic",
+  "ours": [
+   36.35,
+   128.7
+  ],
+  "osm": null
+ },
+ {
+  "id": "uiseong_sanuncheon",
+  "ours": [
+   36.31,
+   128.54
+  ],
+  "osm": null
+ },
+ {
+  "id": "goesan_suok",
+  "ours": [
+   36.77,
+   127.99
+  ],
+  "osm": {
+   "q": "수옥폭포",
+   "lat": 36.8068851,
+   "lng": 128.0288429,
+   "name": "수옥폭포, 원풍리, 연풍면, 괴산군, 충청북도, 28012, 대한민국",
+   "d": 5.37
+  }
+ },
+ {
+  "id": "goesan_sanmagi_boat",
+  "ours": [
+   36.77,
+   127.84
+  ],
+  "osm": null
+ },
+ {
+  "id": "chungju_apple",
+  "ours": [
+   36.97,
+   127.94
+  ],
+  "osm": null
+ },
+ {
+  "id": "chungju_suanbo_food",
+  "ours": [
+   36.846,
+   127.995
+  ],
+  "osm": null
+ },
+ {
+  "id": "boeun_market2",
+  "ours": [
+   36.54,
+   127.83
+  ],
+  "osm": null
+ },
+ {
+  "id": "boeun_malti",
+  "ours": [
+   36.52,
+   127.78
+  ],
+  "osm": null
+ },
+ {
+  "id": "yeongdong_grape",
+  "ours": [
+   36.17,
+   127.77
+  ],
+  "osm": null
+ },
+ {
+  "id": "yeongdong_ganggwa",
+  "ours": [
+   36.23,
+   127.91
+  ],
+  "osm": null
+ },
+ {
+  "id": "okcheon_fishnoodle",
+  "ours": [
+   36.3,
+   127.58
+  ],
+  "osm": null
+ },
+ {
+  "id": "okcheon_jangnyeong2",
+  "ours": [
+   36.34,
+   127.6
+  ],
+  "osm": {
+   "q": "장계관광지",
+   "lat": 36.3773999,
+   "lng": 127.6366316,
+   "name": "장계관광지, 인포리, 옥천군, 충청북도, 대한민국",
+   "d": 5.3
+  }
+ },
+ {
+  "id": "nonsan_strawberry",
+  "ours": [
+   36.2,
+   127.1
+  ],
+  "osm": null
+ },
+ {
+  "id": "nonsan_army",
+  "ours": [
+   36.14,
+   127.08
+  ],
+  "osm": {
+   "q": "백제군사박물관",
+   "lat": 36.1924129,
+   "lng": 127.1813765,
+   "name": "백제군사박물관, 충곡로, 신풍리, 논산시, 충청남도, 32913, 대한민국",
+   "d": 10.81
+  }
+ },
+ {
+  "id": "seocheon_hansan",
+  "ours": [
+   36.08,
+   126.8
+  ],
+  "osm": {
+   "q": "한산모시관",
+   "lat": 36.0796952,
+   "lng": 126.7993676,
+   "name": "한산모시관, 충절로, 광암리, 서천군, 충청남도, 33624, 대한민국",
+   "d": 0.07
+  }
+ },
+ {
+  "id": "seocheon_hongwon",
+  "ours": [
+   36.15,
+   126.5
+  ],
+  "osm": null
+ },
+ {
+  "id": "yesan_marketsquare",
+  "ours": [
+   36.681,
+   126.846
+  ],
+  "osm": null
+ },
+ {
+  "id": "yesan_apple",
+  "ours": [
+   36.7,
+   126.82
+  ],
+  "osm": null
+ },
+ {
+  "id": "dangjin_sapgyo_food",
+  "ours": [
+   36.89,
+   126.82
+  ],
+  "osm": null
+ },
+ {
+  "id": "dangjin_myeoncheon",
+  "ours": [
+   36.82,
+   126.66
+  ],
+  "osm": null
+ },
+ {
+  "id": "hongseong_daeha",
+  "ours": [
+   36.53,
+   126.46
+  ],
+  "osm": null
+ },
+ {
+  "id": "hongseong_hanu",
+  "ours": [
+   36.6,
+   126.67
+  ],
+  "osm": null
+ },
+ {
+  "id": "wanju_hwasan",
+  "ours": [
+   35.89,
+   127.15
+  ],
+  "osm": null
+ },
+ {
+  "id": "wanju_dongsang",
+  "ours": [
+   36.03,
+   127.3
+  ],
+  "osm": null
+ },
+ {
+  "id": "jeongeup_ssanghwa",
+  "ours": [
+   35.57,
+   126.855
+  ],
+  "osm": null
+ },
+ {
+  "id": "jeongeup_cablecar",
+  "ours": [
+   35.488,
+   126.893
+  ],
+  "osm": null
+ },
+ {
+  "id": "gimje_horizon",
+  "ours": [
+   35.79,
+   126.87
+  ],
+  "osm": null
+ },
+ {
+  "id": "gimje_gwisinsa",
+  "ours": [
+   35.747,
+   127.04
+  ],
+  "osm": null
+ },
+ {
+  "id": "imsil_okjeong2",
+  "ours": [
+   35.56,
+   127.14
+  ],
+  "osm": {
+   "q": "국사봉 전망대",
+   "lat": 35.6396656,
+   "lng": 127.1494991,
+   "name": "국사봉 전망대, 국사봉로, 입석리, 임실군, 전북특별자치도, 55904, 대한민국",
+   "d": 8.9
+  }
+ },
+ {
+  "id": "imsil_pizza",
+  "ours": [
+   35.59,
+   127.25
+  ],
+  "osm": {
+   "q": "Imsil Cheese Pizza Restaurants, South Korea",
+   "lat": 35.6851525,
+   "lng": 127.9108812,
+   "name": "임실치즈피자, 23, 아림로, 거창읍, 거창군, 경상남도, 50144, 대한민국",
+   "d": 60.65
+  }
+ },
+ {
+  "id": "sunchang_jang",
+  "ours": [
+   35.379,
+   127.131
+  ],
+  "osm": null
+ },
+ {
+  "id": "sunchang_hoemun",
+  "ours": [
+   35.37,
+   127.15
+  ],
+  "osm": null
+ },
+ {
+  "id": "yeonggwang_baeksu_food",
+  "ours": [
+   35.27,
+   126.38
+  ],
+  "osm": null
+ },
+ {
+  "id": "yeonggwang_sangsa",
+  "ours": [
+   35.3,
+   126.53
+  ],
+  "osm": null
+ },
+ {
+  "id": "naju_hongeo",
+  "ours": [
+   35,
+   126.71
+  ],
+  "osm": null
+ },
+ {
+  "id": "naju_dreamy",
+  "ours": [
+   35.03,
+   126.72
+  ],
+  "osm": null
+ },
+ {
+  "id": "yeongam_dokcheon",
+  "ours": [
+   34.75,
+   126.57
+  ],
+  "osm": null
+ },
+ {
+  "id": "yeongam_ki",
+  "ours": [
+   34.8,
+   126.69
+  ],
+  "osm": null
+ },
+ {
+  "id": "jangheung_sumunpo",
+  "ours": [
+   34.58,
+   127
+  ],
+  "osm": null
+ },
+ {
+  "id": "jangheung_literature",
+  "ours": [
+   34.6,
+   126.93
+  ],
+  "osm": null
+ },
+ {
+  "id": "goheung_nokdong",
+  "ours": [
+   34.526,
+   127.14
+  ],
+  "osm": null
+ },
+ {
+  "id": "goheung_bridge",
+  "ours": [
+   34.54,
+   127.23
+  ],
+  "osm": {
+   "q": "소록대교",
+   "lat": 34.5249022,
+   "lng": 127.1230404,
+   "name": "소록대교, 목넘가는길, 도양읍, 고흥군, 전남광주통합특별시, 59559, 대한민국",
+   "d": 9.94
+  }
+ },
+ {
+  "id": "gwangyang_bulgogi2",
+  "ours": [
+   35.08,
+   127.74
+  ],
+  "osm": null
+ },
+ {
+  "id": "gwangyang_lighthouse2",
+  "ours": [
+   34.93,
+   127.7
+  ],
+  "osm": null
+ },
+ {
+  "id": "hwasun_oriental",
+  "ours": [
+   35.06,
+   126.99
+  ],
+  "osm": {
+   "q": "화순 만연사",
+   "lat": 35.0829113,
+   "lng": 126.9846996,
+   "name": "만연사, 367, 진각로, 신기리, 화순군, 전남광주통합특별시, 58105, 대한민국",
+   "d": 2.59
+  }
+ },
+ {
+  "id": "hwasun_market2",
+  "ours": [
+   35.062,
+   126.985
+  ],
+  "osm": null
+ },
+ {
+  "id": "cheorwon_ice",
+  "ours": [
+   38.18,
+   127.28
+  ],
+  "osm": {
+   "q": "한탄강 물윗길",
+   "lat": 38.1908248,
+   "lng": 127.2857743,
+   "name": "한탄강 물윗길, 내대리, 갈말읍, 철원군, 강원특별자치도, 24028, 대한민국",
+   "d": 1.31
+  }
+ },
+ {
+  "id": "cheorwon_samburyeon",
+  "ours": [
+   38.16,
+   127.29
+  ],
+  "osm": {
+   "q": "삼부연폭포",
+   "lat": 38.1402858,
+   "lng": 127.3269135,
+   "name": "삼부연폭포, 삼부연로, 신철원리, 갈말읍, 철원군, 강원특별자치도, 24051, 대한민국",
+   "d": 3.9
+  }
+ },
+ {
+  "id": "hwacheon_dumulmeori",
+  "ours": [
+   38.1,
+   127.73
+  ],
+  "osm": {
+   "q": "화천 붕어섬",
+   "lat": 38.0944886,
+   "lng": 127.6920794,
+   "name": "붕어섬, 하리, 화천읍, 화천군, 강원특별자치도, 대한민국",
+   "d": 3.37
+  }
+ },
+ {
+  "id": "hwacheon_yonghwa",
+  "ours": [
+   38.12,
+   127.68
+  ],
+  "osm": null
+ },
+ {
+  "id": "taebaek_gujamun",
+  "ours": [
+   37.11,
+   129.04
+  ],
+  "osm": {
+   "q": "구문소",
+   "lat": 37.0924242,
+   "lng": 129.0389934,
+   "name": "구문소동, 태백시, 강원특별자치도, 대한민국",
+   "d": 1.96
+  }
+ },
+ {
+  "id": "taebaek_ski",
+  "ours": [
+   37.09,
+   128.96
+  ],
+  "osm": {
+   "q": "오투리조트",
+   "lat": 37.1734732,
+   "lng": 128.9382954,
+   "name": "오투리조트, 삼수동, 태백시, 강원특별자치도, 26010, 대한민국",
+   "d": 9.48
+  }
+ },
+ {
+  "id": "sacheon_coffee",
+  "ours": [
+   34.94,
+   128.07
+  ],
+  "osm": null
+ },
+ {
+  "id": "sacheon_sillan_food",
+  "ours": [
+   34.97,
+   128.05
+  ],
+  "osm": null
+ },
+ {
+  "id": "changnyeong_market2",
+  "ours": [
+   35.44,
+   128.61
+  ],
+  "osm": null
+ },
+ {
+  "id": "changnyeong_gwanryong",
+  "ours": [
+   35.53,
+   128.53
+  ],
+  "osm": null
+ }
+]

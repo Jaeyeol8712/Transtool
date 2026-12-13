@@ -1,0 +1,2565 @@
+[
+ {
+  "id": "jinju_arboretum",
+  "ours": [
+   35.164,
+   128.255
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "jinju_namgang",
+  "ours": [
+   35.188,
+   128.086
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "남강",
+   "count": 20,
+   "top": [
+    {
+     "name": "진주경찰서 남강지구대",
+     "kind": "amenity=police",
+     "lat": 35.189601,
+     "lng": 128.0720928,
+     "d": 1.28,
+     "n": 0
+    },
+    {
+     "name": "남강카누빌",
+     "kind": "",
+     "lat": 35.1816848,
+     "lng": 128.0998835,
+     "d": 1.44,
+     "n": 0
+    },
+    {
+     "name": "남강동물병원",
+     "kind": "amenity=veterinary",
+     "lat": 35.19191,
+     "lng": 128.06481,
+     "d": 1.97,
+     "n": 0
+    },
+    {
+     "name": "남강초등학교",
+     "kind": "",
+     "lat": 35.1824489,
+     "lng": 128.1075236,
+     "d": 2.05,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "samcheok_market",
+  "ours": [
+   37.442,
+   129.166
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "중앙시장",
+   "count": 14,
+   "top": [
+    {
+     "name": "중앙시장길",
+     "kind": "",
+     "lat": 37.4421033,
+     "lng": 129.1657855,
+     "d": 0.02,
+     "n": 0
+    },
+    {
+     "name": "중앙시장1길",
+     "kind": "",
+     "lat": 37.4415155,
+     "lng": 129.1664265,
+     "d": 0.07,
+     "n": 0
+    },
+    {
+     "name": "삼척중앙시장",
+     "kind": "amenity=marketplace",
+     "lat": 37.4421271,
+     "lng": 129.1652097,
+     "d": 0.07,
+     "n": 0
+    },
+    {
+     "name": "중앙시장길",
+     "kind": "",
+     "lat": 37.4422826,
+     "lng": 129.1668222,
+     "d": 0.08,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "samcheok_jeongna",
+  "ours": [
+   37.437,
+   129.188
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeongwol_kimsatgat",
+  "ours": [
+   37.114,
+   128.667
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "김삿갓",
+   "count": 20,
+   "top": [
+    {
+     "name": "김삿갓휴게소",
+     "kind": "",
+     "lat": 37.121486,
+     "lng": 128.610914,
+     "d": 5.04,
+     "n": 0
+    },
+    {
+     "name": "김삿갓로",
+     "kind": "",
+     "lat": 37.1198768,
+     "lng": 128.6066232,
+     "d": 5.39,
+     "n": 0
+    },
+    {
+     "name": "김삿갓로",
+     "kind": "",
+     "lat": 37.1156376,
+     "lng": 128.6051329,
+     "d": 5.49,
+     "n": 0
+    },
+    {
+     "name": "김삿갓로",
+     "kind": "",
+     "lat": 37.1085088,
+     "lng": 128.6037986,
+     "d": 5.64,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "yeongwol_seobu",
+  "ours": [
+   37.183,
+   128.464
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "서부시장",
+   "count": 2,
+   "top": [
+    {
+     "name": "서부시장",
+     "kind": "",
+     "lat": 37.137419,
+     "lng": 128.205707,
+     "d": 23.44,
+     "n": 0
+    },
+    {
+     "name": "서부시장(맞은편 김밥천국앞)",
+     "kind": "",
+     "lat": 37.1377788,
+     "lng": 128.2053709,
+     "d": 23.46,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "hadong_cherry",
+  "ours": [
+   35.21,
+   127.635
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "boseong_yulpo",
+  "ours": [
+   34.678,
+   127.092
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "율포",
+   "count": 5,
+   "top": [
+    {
+     "name": "율포해수녹차센터",
+     "kind": "amenity=public_bath",
+     "lat": 34.6709303,
+     "lng": 127.0886482,
+     "d": 0.84,
+     "n": 0
+    },
+    {
+     "name": "율포솔밭해변",
+     "kind": "natural=beach",
+     "lat": 34.6698138,
+     "lng": 127.0906486,
+     "d": 0.92,
+     "n": 0
+    },
+    {
+     "name": "율포리",
+     "kind": "place=village",
+     "lat": 34.67746,
+     "lng": 127.08145,
+     "d": 0.97,
+     "n": 0
+    },
+    {
+     "name": "율포봇재가든",
+     "kind": "amenity=restaurant",
+     "lat": 34.6688007,
+     "lng": 127.085767,
+     "d": 1.17,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "boseong_kkomak",
+  "ours": [
+   34.845,
+   127.344
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "꼬막",
+   "count": 14,
+   "top": [
+    {
+     "name": "거시기꼬막식당",
+     "kind": "amenity=restaurant",
+     "lat": 34.8459663,
+     "lng": 127.3434433,
+     "d": 0.12,
+     "n": 0
+    },
+    {
+     "name": "벌교꼬막웰빙센터",
+     "kind": "",
+     "lat": 34.8456839,
+     "lng": 127.34539,
+     "d": 0.15,
+     "n": 0
+    },
+    {
+     "name": "부용산꼬막식당",
+     "kind": "amenity=restaurant",
+     "lat": 34.8466437,
+     "lng": 127.3439438,
+     "d": 0.18,
+     "n": 0
+    },
+    {
+     "name": "원조수라상꼬막정식",
+     "kind": "amenity=restaurant",
+     "lat": 34.8468471,
+     "lng": 127.3436139,
+     "d": 0.21,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "boseong_deungnyang",
+  "ours": [
+   34.747,
+   127.162
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "boseong_market",
+  "ours": [
+   34.771,
+   127.08
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yangpyeong_dumulmeori",
+  "ours": [
+   37.533,
+   127.318
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "두물머리",
+   "count": 20,
+   "top": [
+    {
+     "name": "양평 두물머리",
+     "kind": "tourism=attraction",
+     "lat": 37.532773,
+     "lng": 127.3159344,
+     "d": 0.18,
+     "n": 0
+    },
+    {
+     "name": "두물머리 연핫도그",
+     "kind": "amenity=restaurant",
+     "lat": 37.5347718,
+     "lng": 127.3169783,
+     "d": 0.22,
+     "n": 0
+    },
+    {
+     "name": "양평두물머리공원",
+     "kind": "leisure=park",
+     "lat": 37.5346671,
+     "lng": 127.3127193,
+     "d": 0.5,
+     "n": 0
+    },
+    {
+     "name": "두물머리길68번길",
+     "kind": "",
+     "lat": 37.5386388,
+     "lng": 127.3153946,
+     "d": 0.67,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "yangpyeong_okcheon",
+  "ours": [
+   37.529,
+   127.49
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "옥천냉면",
+   "count": 6,
+   "top": [
+    {
+     "name": "옥천냉면황해식당",
+     "kind": "amenity=restaurant",
+     "lat": 37.5197319,
+     "lng": 127.4578166,
+     "d": 3.02,
+     "n": 0
+    },
+    {
+     "name": "옥천냉면 황해식당",
+     "kind": "",
+     "lat": 37.5112311,
+     "lng": 127.4498388,
+     "d": 4.06,
+     "n": 0
+    },
+    {
+     "name": "옥천냉면 황해식당",
+     "kind": "amenity=restaurant",
+     "lat": 37.5110818,
+     "lng": 127.4496978,
+     "d": 4.07,
+     "n": 0
+    },
+    {
+     "name": "옥천냉면 황해식당",
+     "kind": "amenity=restaurant",
+     "lat": 37.5109368,
+     "lng": 127.4497535,
+     "d": 4.08,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "donghae_dojjaebi",
+  "ours": [
+   37.547,
+   129.117
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "스카이밸리",
+   "count": 1,
+   "top": [
+    {
+     "name": "도깨비골스카이밸리",
+     "kind": "tourism=viewpoint",
+     "lat": 37.5552193,
+     "lng": 129.119121,
+     "d": 0.93,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "donghae_bukpyeong",
+  "ours": [
+   37.487,
+   129.121
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "북평",
+   "count": 20,
+   "top": [
+    {
+     "name": "동해북평동우체국",
+     "kind": "amenity=post_office",
+     "lat": 37.4834082,
+     "lng": 129.1253946,
+     "d": 0.56,
+     "n": 0
+    },
+    {
+     "name": "북평삼거리",
+     "kind": "",
+     "lat": 37.4835143,
+     "lng": 129.1260585,
+     "d": 0.59,
+     "n": 0
+    },
+    {
+     "name": "북평초등학교병설유치원",
+     "kind": "amenity=kindergarten",
+     "lat": 37.4823641,
+     "lng": 129.1247967,
+     "d": 0.61,
+     "n": 0
+    },
+    {
+     "name": "동해경찰서 북평파출소",
+     "kind": "amenity=police",
+     "lat": 37.4835497,
+     "lng": 129.1263939,
+     "d": 0.61,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "gurye_sansuyu",
+  "ours": [
+   35.315,
+   127.463
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "산수유",
+   "count": 13,
+   "top": [
+    {
+     "name": "산수유사랑공원",
+     "kind": "leisure=park",
+     "lat": 35.3197867,
+     "lng": 127.4686917,
+     "d": 0.74,
+     "n": 0
+    },
+    {
+     "name": "산수유문화관",
+     "kind": "",
+     "lat": 35.3196991,
+     "lng": 127.4702085,
+     "d": 0.84,
+     "n": 0
+    },
+    {
+     "name": "산수유마을주차장",
+     "kind": "amenity=parking",
+     "lat": 35.3187325,
+     "lng": 127.4720076,
+     "d": 0.92,
+     "n": 0
+    },
+    {
+     "name": "산수유꽃담길",
+     "kind": "tourism=information",
+     "lat": 35.3243191,
+     "lng": 127.4727576,
+     "d": 1.36,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "gurye_market",
+  "ours": [
+   35.206,
+   127.463
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "구례.*시장|구례.*장",
+   "count": 6,
+   "top": [
+    {
+     "name": "구례 5일 시장",
+     "kind": "",
+     "lat": 35.2103127,
+     "lng": 127.4697745,
+     "d": 0.78,
+     "n": 0
+    },
+    {
+     "name": "구례5일시장 중앙건재",
+     "kind": "",
+     "lat": 35.211124,
+     "lng": 127.4693474,
+     "d": 0.81,
+     "n": 0
+    },
+    {
+     "name": "구례공영주차장",
+     "kind": "amenity=parking",
+     "lat": 35.2157066,
+     "lng": 127.4643699,
+     "d": 1.09,
+     "n": 0
+    },
+    {
+     "name": "구례공설 운동장",
+     "kind": "",
+     "lat": 35.2183956,
+     "lng": 127.4669243,
+     "d": 1.42,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "goseong_wanggok",
+  "ours": [
+   38.333,
+   128.51
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "왕곡마을",
+   "count": 4,
+   "top": [
+    {
+     "name": "왕곡마을1리",
+     "kind": "",
+     "lat": 38.33778,
+     "lng": 128.502063,
+     "d": 0.87,
+     "n": 0
+    },
+    {
+     "name": "왕곡마을입구",
+     "kind": "",
+     "lat": 38.342104,
+     "lng": 128.501241,
+     "d": 1.27,
+     "n": 0
+    },
+    {
+     "name": "오봉리.왕곡마을입구",
+     "kind": "",
+     "lat": 38.346884,
+     "lng": 128.509581,
+     "d": 1.54,
+     "n": 0
+    },
+    {
+     "name": "오봉리.왕곡마을입구",
+     "kind": "",
+     "lat": 38.347038,
+     "lng": 128.510224,
+     "d": 1.56,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "goseong_cheonhakjeong",
+  "ours": [
+   38.37,
+   128.513
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "inje_birch",
+  "ours": [
+   37.983,
+   128.2
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "inje_yongdae",
+  "ours": [
+   38.21,
+   128.35
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "황태|용대",
+   "count": 19,
+   "top": [
+    {
+     "name": "용대자연휴양림",
+     "kind": "tourism=picnic_site",
+     "lat": 38.214888,
+     "lng": 128.360208,
+     "d": 1.04,
+     "n": 0
+    },
+    {
+     "name": "용대 풍력",
+     "kind": "",
+     "lat": 38.201307,
+     "lng": 128.3549769,
+     "d": 1.06,
+     "n": 0
+    },
+    {
+     "name": "용대교차로",
+     "kind": "",
+     "lat": 38.216956,
+     "lng": 128.3632704,
+     "d": 1.39,
+     "n": 0
+    },
+    {
+     "name": "용대교차로",
+     "kind": "",
+     "lat": 38.2168716,
+     "lng": 128.3632274,
+     "d": 1.39,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "inje_market",
+  "ours": [
+   38.067,
+   128.17
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "hongcheon_market",
+  "ours": [
+   37.696,
+   127.887
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "gangjin_market",
+  "ours": [
+   34.642,
+   126.769
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "haenam_usuyeong",
+  "ours": [
+   34.576,
+   126.308
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "우수영",
+   "count": 20,
+   "top": [
+    {
+     "name": "우수영관광지입구",
+     "kind": "",
+     "lat": 34.5765338,
+     "lng": 126.3096352,
+     "d": 0.16,
+     "n": 0
+    },
+    {
+     "name": "우수영관광지입구",
+     "kind": "",
+     "lat": 34.5764999,
+     "lng": 126.3097317,
+     "d": 0.17,
+     "n": 0
+    },
+    {
+     "name": "우수영유스호스텔",
+     "kind": "tourism=hostel",
+     "lat": 34.573274,
+     "lng": 126.310589,
+     "d": 0.38,
+     "n": 0
+    },
+    {
+     "name": "해남우수영여객선터미널",
+     "kind": "amenity=ferry_terminal",
+     "lat": 34.5882979,
+     "lng": 126.3115448,
+     "d": 1.41,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "haenam_market",
+  "ours": [
+   34.573,
+   126.598
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "wando_cheonghaejin",
+  "ours": [
+   34.345,
+   126.768
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "jindo_sebang",
+  "ours": [
+   34.382,
+   126.149
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "세방낙조",
+   "count": 4,
+   "top": [
+    {
+     "name": "세방낙조로",
+     "kind": "",
+     "lat": 34.4292719,
+     "lng": 126.1024613,
+     "d": 6.77,
+     "n": 0
+    },
+    {
+     "name": "세방낙조로",
+     "kind": "",
+     "lat": 34.4390203,
+     "lng": 126.1139375,
+     "d": 7.11,
+     "n": 0
+    },
+    {
+     "name": "세방낙조로",
+     "kind": "",
+     "lat": 34.4406301,
+     "lng": 126.1044994,
+     "d": 7.69,
+     "n": 0
+    },
+    {
+     "name": "세방낙조로",
+     "kind": "",
+     "lat": 34.4404929,
+     "lng": 126.1035874,
+     "d": 7.72,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "jindo_dog",
+  "ours": [
+   34.485,
+   126.26
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "gochang_eel",
+  "ours": [
+   35.505,
+   126.596
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "장어",
+   "count": 4,
+   "top": [
+    {
+     "name": "장어명가청산",
+     "kind": "amenity=restaurant",
+     "lat": 35.3606109,
+     "lng": 126.4412343,
+     "d": 21.32,
+     "n": 0
+    },
+    {
+     "name": "해안로장어촌",
+     "kind": "amenity=restaurant",
+     "lat": 35.3626336,
+     "lng": 126.4138948,
+     "d": 22.87,
+     "n": 0
+    },
+    {
+     "name": "무령장어",
+     "kind": "amenity=restaurant",
+     "lat": 35.2883779,
+     "lng": 126.5125774,
+     "d": 25.25,
+     "n": 0
+    },
+    {
+     "name": "칠산장어",
+     "kind": "amenity=restaurant",
+     "lat": 35.2843318,
+     "lng": 126.4579982,
+     "d": 27.54,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "muju_gucheondong",
+  "ours": [
+   35.873,
+   127.748
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "무주구천동",
+   "count": 2,
+   "top": [
+    {
+     "name": "무주구천동우편취급국",
+     "kind": "amenity=post_office",
+     "lat": 35.900223,
+     "lng": 127.775899,
+     "d": 3.93,
+     "n": 0
+    },
+    {
+     "name": "무주구천동정민박",
+     "kind": "tourism=motel",
+     "lat": 35.906105,
+     "lng": 127.778453,
+     "d": 4.59,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "muju_bandi",
+  "ours": [
+   36.006,
+   127.662
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "muju_wine",
+  "ours": [
+   36.013,
+   127.651
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "muju_market",
+  "ours": [
+   36.007,
+   127.661
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "iksan_set",
+  "ours": [
+   36.11,
+   127.04
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "iksan_market",
+  "ours": [
+   35.941,
+   126.948
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeongju_modern",
+  "ours": [
+   36.824,
+   128.625
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "mungyeong_market",
+  "ours": [
+   36.588,
+   128.193
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeongdeok_windfarm",
+  "ours": [
+   36.42,
+   129.4
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "uljin_hupo",
+  "ours": [
+   36.678,
+   129.452
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "miryang_market",
+  "ours": [
+   35.488,
+   128.751
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeoju_market",
+  "ours": [
+   37.2997,
+   127.6302
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "icheon_ceramic",
+  "ours": [
+   37.283,
+   127.47
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "icheon_ssalbap",
+  "ours": [
+   37.294,
+   127.4193
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "icheon_market",
+  "ours": [
+   37.2816,
+   127.4298
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "cheongsong_juwangsan",
+  "ours": [
+   36.395,
+   129.149
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "cheongsong_jusanji2",
+  "ours": [
+   36.45,
+   128.98
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "sancheong_namsa",
+  "ours": [
+   35.2668,
+   127.9415
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "sancheong_jungsan",
+  "ours": [
+   35.27,
+   127.735
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "sancheong_namgye",
+  "ours": [
+   35.27,
+   127.83
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "hapcheon_sorigil",
+  "ours": [
+   35.785,
+   128.118
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "해인사",
+   "count": 15,
+   "top": [
+    {
+     "name": "해인사 홍류동매표소",
+     "kind": "",
+     "lat": 35.7842931,
+     "lng": 128.112405,
+     "d": 0.51,
+     "n": 0
+    },
+    {
+     "name": "해인사성보박물관",
+     "kind": "tourism=museum",
+     "lat": 35.7936715,
+     "lng": 128.0946655,
+     "d": 2.32,
+     "n": 0
+    },
+    {
+     "name": "해인사",
+     "kind": "amenity=place_of_worship,tourism=attraction",
+     "lat": 35.8011559,
+     "lng": 128.0981473,
+     "d": 2.54,
+     "n": 0
+    },
+    {
+     "name": "해인사입구",
+     "kind": "tourism=information",
+     "lat": 35.7999131,
+     "lng": 128.0961118,
+     "d": 2.58,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "hapcheon_market",
+  "ours": [
+   35.566,
+   128.166
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "jinan_market",
+  "ours": [
+   35.791,
+   127.425
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "jinan_museum",
+  "ours": [
+   35.795,
+   127.42
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "가위박물관",
+   "count": 1,
+   "top": [
+    {
+     "name": "진안가위박물관",
+     "kind": "tourism=museum",
+     "lat": 35.7659164,
+     "lng": 127.4150042,
+     "d": 3.27,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "gokseong_market",
+  "ours": [
+   35.282,
+   127.293
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "sinan_ujeon",
+  "ours": [
+   34.9586,
+   126.1359
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "sinan_amtae",
+  "ours": [
+   34.8425,
+   126.1064
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "기동|벽화",
+   "count": 4,
+   "top": [
+    {
+     "name": "기동리",
+     "kind": "place=village",
+     "lat": 34.84254,
+     "lng": 126.10636,
+     "d": 0.01,
+     "n": 0
+    },
+    {
+     "name": "기동저수지",
+     "kind": "natural=water",
+     "lat": 34.843034,
+     "lng": 126.1103882,
+     "d": 0.37,
+     "n": 0
+    },
+    {
+     "name": "기동리",
+     "kind": "",
+     "lat": 34.8384452,
+     "lng": 126.1175914,
+     "d": 1.12,
+     "n": 0
+    },
+    {
+     "name": "기동제",
+     "kind": "natural=water",
+     "lat": 34.5587985,
+     "lng": 126.0442597,
+     "d": 32.05,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "gimhae_market",
+  "ours": [
+   35.2433,
+   128.887
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "geochang_skywalk",
+  "ours": [
+   35.67,
+   127.93
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "출렁다리",
+   "count": 3,
+   "top": [
+    {
+     "name": "우두산 세갈래출렁다리",
+     "kind": "",
+     "lat": 35.7378197,
+     "lng": 128.0456086,
+     "d": 12.88,
+     "n": 0
+    },
+    {
+     "name": "우두산 세갈래출렁다리",
+     "kind": "",
+     "lat": 35.7381488,
+     "lng": 128.0456267,
+     "d": 12.9,
+     "n": 0
+    },
+    {
+     "name": "수승대출렁다리",
+     "kind": "",
+     "lat": 35.7676902,
+     "lng": 127.8260973,
+     "d": 14.35,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "geochang_hwanggye",
+  "ours": [
+   35.72,
+   127.805
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "hamyang_gaepyeong",
+  "ours": [
+   35.617,
+   127.727
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "hamyang_hwarim",
+  "ours": [
+   35.625,
+   127.76
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "hamyang_obaek",
+  "ours": [
+   35.36,
+   127.66
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "hamyang_seoam",
+  "ours": [
+   35.37,
+   127.64
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "goryeong_gaeshil",
+  "ours": [
+   35.77,
+   128.32
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "goryeong_market",
+  "ours": [
+   35.7331,
+   128.2631
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "goryeong_ureuk",
+  "ours": [
+   35.735,
+   128.25
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeongcheon_wine",
+  "ours": [
+   35.98,
+   128.93
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeongcheon_market",
+  "ours": [
+   35.972,
+   128.94
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeongcheon_byeolbit",
+  "ours": [
+   36.158,
+   128.969
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "cheongdo_wine",
+  "ours": [
+   35.675,
+   128.759
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "cheongdo_gamnara",
+  "ours": [
+   35.648,
+   128.736
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yecheon_sky",
+  "ours": [
+   36.65,
+   128.42
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yecheon_seokgong",
+  "ours": [
+   36.69,
+   128.41
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yecheon_market",
+  "ours": [
+   36.657,
+   128.452
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "sangju_market",
+  "ours": [
+   36.4176,
+   128.1611
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "gimcheon_market",
+  "ours": [
+   36.1125,
+   128.12
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "uiseong_sansuyu",
+  "ours": [
+   36.39,
+   128.55
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "uiseong_bingye",
+  "ours": [
+   36.38,
+   128.86
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "goesan_kimchi",
+  "ours": [
+   36.81,
+   127.79
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "goesan_market",
+  "ours": [
+   36.8089,
+   127.8008
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "boeun_seonbyeong",
+  "ours": [
+   36.46,
+   127.68
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "선병국",
+   "count": 1,
+   "top": [
+    {
+     "name": "선병국가옥",
+     "kind": "historic=memorial",
+     "lat": 36.4686314,
+     "lng": 127.7902318,
+     "d": 9.9,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "boeun_market",
+  "ours": [
+   36.488,
+   127.73
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeongdong_gugak",
+  "ours": [
+   36.1,
+   127.78
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeongdong_okgye",
+  "ours": [
+   36.1,
+   127.75
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeongdong_market",
+  "ours": [
+   36.172,
+   127.78
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "okcheon_market",
+  "ours": [
+   36.304,
+   127.572
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "okcheon_jangnyeong",
+  "ours": [
+   36.3,
+   127.58
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "육영수|구읍",
+   "count": 1,
+   "top": [
+    {
+     "name": "옥천구읍우편취급국",
+     "kind": "amenity=post_office",
+     "lat": 36.3150919,
+     "lng": 127.5807902,
+     "d": 1.68,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "nonsan_myeongjae",
+  "ours": [
+   36.25,
+   127.07
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "nonsan_market",
+  "ours": [
+   36.2075,
+   127.0856
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "seocheon_skywalk",
+  "ours": [
+   36.005,
+   126.69
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yesan_chusa",
+  "ours": [
+   36.73,
+   126.81
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "추사고택",
+   "count": 10,
+   "top": [
+    {
+     "name": "추사고택로",
+     "kind": "",
+     "lat": 36.7419021,
+     "lng": 126.8125857,
+     "d": 1.34,
+     "n": 0
+    },
+    {
+     "name": "추사고택로",
+     "kind": "",
+     "lat": 36.7435947,
+     "lng": 126.8186602,
+     "d": 1.7,
+     "n": 0
+    },
+    {
+     "name": "추사고택로",
+     "kind": "",
+     "lat": 36.7466663,
+     "lng": 126.8049486,
+     "d": 1.91,
+     "n": 0
+    },
+    {
+     "name": "예산추사고택(신암)",
+     "kind": "",
+     "lat": 36.7481539,
+     "lng": 126.8135945,
+     "d": 2.04,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "dangjin_ami",
+  "ours": [
+   36.96,
+   126.69
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "dangjin_market",
+  "ours": [
+   36.892,
+   126.629
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "hongseong_manhae",
+  "ours": [
+   36.64,
+   126.57
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "한용운",
+   "count": 1,
+   "top": [
+    {
+     "name": "한용운생가지역사문화공원",
+     "kind": "leisure=park",
+     "lat": 36.5628974,
+     "lng": 126.5535629,
+     "d": 8.7,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "wanju_samnye",
+  "ours": [
+   35.91,
+   127.07
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "jeongeup_lake",
+  "ours": [
+   35.5325,
+   126.9173
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "jeongeup_market",
+  "ours": [
+   35.5786,
+   126.8566
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "gimje_moak",
+  "ours": [
+   35.73,
+   127.05
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "gimje_market",
+  "ours": [
+   35.8032,
+   126.8889
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "imsil_cheesevillage",
+  "ours": [
+   35.63,
+   127.23
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": {
+   "re": "임실치즈마을",
+   "count": 2,
+   "top": [
+    {
+     "name": "임실치즈마을판매장",
+     "kind": "shop=cheese",
+     "lat": 35.6362876,
+     "lng": 127.2947965,
+     "d": 5.9,
+     "n": 0
+    },
+    {
+     "name": "임실치즈마을펜션",
+     "kind": "tourism=motel",
+     "lat": 35.6363094,
+     "lng": 127.2950325,
+     "d": 5.92,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "sunchang_gochujang",
+  "ours": [
+   35.38,
+   127.13
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "sunchang_market",
+  "ours": [
+   35.3709,
+   127.1444
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeonggwang_gulbi",
+  "ours": [
+   35.3644,
+   126.449
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeonggwang_baeksu",
+  "ours": [
+   35.27,
+   126.37
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeonggwang_buddhism",
+  "ours": [
+   35.3669,
+   126.4341
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "naju_pear",
+  "ours": [
+   35.02,
+   126.72
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeongam_gurim",
+  "ours": [
+   34.78,
+   126.62
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeongam_market",
+  "ours": [
+   34.8,
+   126.699
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "jangheung_woodland",
+  "ours": [
+   34.69,
+   126.93
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "jangheung_tower",
+  "ours": [
+   34.51,
+   126.95
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "jangheung_tamjin",
+  "ours": [
+   34.68,
+   126.91
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "goheung_namyeol",
+  "ours": [
+   34.46,
+   127.48
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "gwangyang_bulgogi",
+  "ours": [
+   34.9732,
+   127.5831
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "hwasun_dolmen",
+  "ours": [
+   34.98,
+   126.93
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "cheorwon_birds",
+  "ours": [
+   38.22,
+   127.25
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "cheorwon_market",
+  "ours": [
+   38.1963,
+   127.221
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "hwacheon_trout",
+  "ours": [
+   38.106,
+   127.706
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "hwacheon_sanso",
+  "ours": [
+   38.09,
+   127.75
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "taebaek_baramui",
+  "ours": [
+   37.2624,
+   128.9609
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "taebaek_market",
+  "ours": [
+   37.165,
+   128.9854
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "sacheon_sillan",
+  "ours": [
+   34.9494,
+   128.0476
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "sacheon_market",
+  "ours": [
+   34.9322,
+   128.07
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeoju_market2",
+  "ours": [
+   37.296,
+   127.637
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "cheongsong_dalgi",
+  "ours": [
+   36.43,
+   129.07
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "cheongsong_apple",
+  "ours": [
+   36.42,
+   129.05
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "sancheong_gyeongho",
+  "ours": [
+   35.4,
+   127.88
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "hapcheon_hwangmae2",
+  "ours": [
+   35.57,
+   128.17
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "gokseong_kids",
+  "ours": [
+   35.277,
+   127.296
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "geochang_skywalk2",
+  "ours": [
+   35.74,
+   127.82
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "geochang_sseolbaram",
+  "ours": [
+   35.688,
+   127.91
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "hamyang_sanyang",
+  "ours": [
+   35.525,
+   127.726
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "goryeong_strawberry",
+  "ours": [
+   35.73,
+   128.28
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeongcheon_soup",
+  "ours": [
+   35.973,
+   128.942
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "cheongdo_namsan",
+  "ours": [
+   35.65,
+   128.74
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "cheongdo_railbike",
+  "ours": [
+   35.68,
+   128.76
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "bonghwa_canyon",
+  "ours": [
+   36.95,
+   128.95
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yecheon_sundae",
+  "ours": [
+   36.59,
+   128.36
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "sangju_cheese",
+  "ours": [
+   36.42,
+   128.15
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "sangju_sangjueupseong",
+  "ours": [
+   36.41,
+   128.16
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "uiseong_garlic",
+  "ours": [
+   36.35,
+   128.7
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "uiseong_sanuncheon",
+  "ours": [
+   36.31,
+   128.54
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "goesan_sanmagi_boat",
+  "ours": [
+   36.77,
+   127.84
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "chungju_apple",
+  "ours": [
+   36.97,
+   127.94
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "boeun_market2",
+  "ours": [
+   36.54,
+   127.83
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "boeun_malti",
+  "ours": [
+   36.52,
+   127.78
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeongdong_grape",
+  "ours": [
+   36.17,
+   127.77
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "okcheon_fishnoodle",
+  "ours": [
+   36.3,
+   127.58
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "nonsan_strawberry",
+  "ours": [
+   36.2,
+   127.1
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "seocheon_hongwon",
+  "ours": [
+   36.15,
+   126.5
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yesan_marketsquare",
+  "ours": [
+   36.681,
+   126.846
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yesan_apple",
+  "ours": [
+   36.7,
+   126.82
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "dangjin_sapgyo_food",
+  "ours": [
+   36.89,
+   126.82
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "dangjin_myeoncheon",
+  "ours": [
+   36.82,
+   126.66
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "wanju_hwasan",
+  "ours": [
+   35.89,
+   127.15
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "wanju_dongsang",
+  "ours": [
+   36.03,
+   127.3
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "jeongeup_ssanghwa",
+  "ours": [
+   35.57,
+   126.855
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "jeongeup_cablecar",
+  "ours": [
+   35.488,
+   126.893
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "gimje_horizon",
+  "ours": [
+   35.79,
+   126.87
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "imsil_pizza",
+  "ours": [
+   35.59,
+   127.25
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "sunchang_jang",
+  "ours": [
+   35.379,
+   127.131
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "sunchang_hoemun",
+  "ours": [
+   35.37,
+   127.15
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeonggwang_baeksu_food",
+  "ours": [
+   35.27,
+   126.38
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeonggwang_sangsa",
+  "ours": [
+   35.3,
+   126.53
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "naju_hongeo",
+  "ours": [
+   35,
+   126.71
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeongam_dokcheon",
+  "ours": [
+   34.75,
+   126.57
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "yeongam_ki",
+  "ours": [
+   34.8,
+   126.69
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "jangheung_sumunpo",
+  "ours": [
+   34.585,
+   126.9891
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "jangheung_literature",
+  "ours": [
+   34.6,
+   126.93
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "gwangyang_bulgogi2",
+  "ours": [
+   35.0713,
+   127.7329
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "hwasun_market2",
+  "ours": [
+   35.062,
+   126.985
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "hwacheon_yonghwa",
+  "ours": [
+   38.12,
+   127.68
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "sacheon_sillan_food",
+  "ours": [
+   34.97,
+   128.05
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ },
+ {
+  "id": "changnyeong_market2",
+  "ours": [
+   35.44,
+   128.61
+  ],
+  "osm": null,
+  "wd": null,
+  "ov": null
+ }
+]

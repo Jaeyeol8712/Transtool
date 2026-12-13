@@ -1,0 +1,568 @@
+[
+ {
+  "id": "jn_omokdae",
+  "ours": [
+   35.8149,
+   127.1565
+  ],
+  "osm": {
+   "q": "오목대 전주",
+   "lat": 35.8140428,
+   "lng": 127.1541542,
+   "name": "오목대, 전주시, 전북특별자치도, 55041, 대한민국",
+   "d": 0.23
+  }
+ },
+ {
+  "id": "jn_jaman",
+  "ours": [
+   35.8168,
+   127.1592
+  ],
+  "osm": {
+   "q": "자만벽화마을 전주",
+   "lat": 35.8141429,
+   "lng": 127.1571634,
+   "name": "자만벽화마을, 자만동2길, 교동, 완산구, 전주시, 전북특별자치도, 55045, 대한민국",
+   "d": 0.35
+  }
+ },
+ {
+  "id": "jn_hyanggyo",
+  "ours": [
+   35.8117,
+   127.1567
+  ],
+  "osm": {
+   "q": "전주향교 전주",
+   "lat": 35.8125818,
+   "lng": 127.1571541,
+   "name": "전주향교, 향교길, 교동, 완산구, 전주시, 전북특별자치도, 55045, 대한민국",
+   "d": 0.11
+  }
+ },
+ {
+  "id": "jn_pungnam",
+  "ours": [
+   35.8126,
+   127.1476
+  ],
+  "osm": {
+   "q": "풍남문 전주",
+   "lat": 35.8134862,
+   "lng": 127.1474371,
+   "name": "풍남문, 풍남문2길, 전동, 완산구, 전주시, 전북특별자치도, 55038, 대한민국",
+   "d": 0.1
+  }
+ },
+ {
+  "id": "jn_gaekri",
+  "ours": [
+   35.8187,
+   127.1436
+  ],
+  "osm": {
+   "q": "Gaekridan-gil, South Korea",
+   "lat": 35.8199534,
+   "lng": 127.1442899,
+   "name": "Gaekridan Street, 전주객사4길, 고사동, 중앙동, 완산구, 전주시, 전북특별자치도, 54999, 대한민국",
+   "d": 0.15
+  }
+ },
+ {
+  "id": "jn_deokjin",
+  "ours": [
+   35.8476,
+   127.1219
+  ],
+  "osm": {
+   "q": "덕진공원 전주",
+   "lat": 35.8473769,
+   "lng": 127.121664,
+   "name": "덕진공원, 권삼득로, 덕진동2가, 덕진구, 전주시, 전북특별자치도, 54846, 대한민국",
+   "d": 0.03
+  }
+ },
+ {
+  "id": "ys_yisunsin",
+  "ours": [
+   34.7383,
+   127.7366
+  ],
+  "osm": {
+   "q": "이순신광장 여수",
+   "lat": 34.7393034,
+   "lng": 127.7359388,
+   "name": "이순신광장, 중앙동, 여수시, 전남광주통합특별시, 대한민국",
+   "d": 0.13
+  }
+ },
+ {
+  "id": "ys_jinnamgwan",
+  "ours": [
+   34.7397,
+   127.7369
+  ],
+  "osm": {
+   "q": "진남관 여수",
+   "lat": 34.7416939,
+   "lng": 127.7366011,
+   "name": "진남관, 진남상가길, 군자동, 여수시, 전남광주통합특별시, 59735, 대한민국",
+   "d": 0.22
+  }
+ },
+ {
+  "id": "ys_market",
+  "ours": [
+   34.7373,
+   127.733
+  ],
+  "osm": {
+   "q": "Yeosu Fish Market, South Korea",
+   "lat": 34.7368444,
+   "lng": 127.7328681,
+   "name": "여수수산물특화시장, 여객선터미널길, 교동, 여수시, 전남광주통합특별시, 59735, 대한민국",
+   "d": 0.05
+  }
+ },
+ {
+  "id": "ys_hamel",
+  "ours": [
+   34.7404,
+   127.7452
+  ],
+  "osm": {
+   "q": "하멜등대 여수",
+   "lat": 34.7364476,
+   "lng": 127.7470181,
+   "name": "하멜등대, 하멜로, 동문동, 종화동, 여수시, 전남광주통합특별시, 59746, 대한민국",
+   "d": 0.47
+  }
+ },
+ {
+  "id": "ys_expo",
+  "ours": [
+   34.7489,
+   127.748
+  ],
+  "osm": {
+   "q": "여수세계박람회장 여수",
+   "lat": 34.7486768,
+   "lng": 127.7472043,
+   "name": "여수세계박람회장, 여수시, 전남광주통합특별시, 59744, 대한민국",
+   "d": 0.08
+  }
+ },
+ {
+  "id": "sc_yongsan",
+  "ours": [
+   34.8638,
+   127.507
+  ],
+  "osm": {
+   "q": "용산전망대 순천",
+   "lat": 34.8730163,
+   "lng": 127.5192889,
+   "name": "용산전망대, The hard route, 해룡면, 순천시, 전남광주통합특별시, 58019, 대한민국",
+   "d": 1.52
+  }
+ },
+ {
+  "id": "sc_songgwang",
+  "ours": [
+   35.0026,
+   127.2747
+  ],
+  "osm": {
+   "q": "송광사 순천",
+   "lat": 35.0017786,
+   "lng": 127.2758075,
+   "name": "송광사, 조계산 등산로, 장안리, 순천시, 전남광주통합특별시, 57914, 대한민국",
+   "d": 0.14
+  }
+ },
+ {
+  "id": "sc_hwapo",
+  "ours": [
+   34.851,
+   127.5285
+  ],
+  "osm": null
+ },
+ {
+  "id": "sc_aret",
+  "ours": [
+   34.945,
+   127.494
+  ],
+  "osm": null
+ },
+ {
+  "id": "gn_seongyojang",
+  "ours": [
+   37.787,
+   128.8846
+  ],
+  "osm": {
+   "q": "Seongyojang House, South Korea",
+   "lat": 37.7862044,
+   "lng": 128.8847542,
+   "name": "강릉선교장, 63, 운정길, 운정동, 경포동, 강릉시, 강원특별자치도, 25464, 대한민국",
+   "d": 0.09
+  }
+ },
+ {
+  "id": "gn_jeongdongjin",
+  "ours": [
+   37.6906,
+   129.0336
+  ],
+  "osm": {
+   "q": "정동진 강릉",
+   "lat": 37.7084223,
+   "lng": 129.0120889,
+   "name": "Stay Interview 강릉, 율곡로, 강동면, 강릉시, 강원특별자치도, 25631, 대한민국",
+   "d": 2.74
+  }
+ },
+ {
+  "id": "gn_gyeongpoho",
+  "ours": [
+   37.7955,
+   128.9
+  ],
+  "osm": null
+ },
+ {
+  "id": "cb_magellan",
+  "ours": [
+   10.2936,
+   123.902
+  ],
+  "osm": {
+   "q": "Magellan's Cross Cebu",
+   "lat": 10.2935702,
+   "lng": 123.9019584,
+   "name": "Magellan's Cross Pavilion, Magallanes Street, Señor Santo Niño, Duljo Fatima, 세부시, 중앙비사야스 지방, 6000, 필리핀",
+   "d": 0.01
+  }
+ },
+ {
+  "id": "cb_sanpedro",
+  "ours": [
+   10.2925,
+   123.906
+  ],
+  "osm": {
+   "q": "Fort San Pedro Cebu",
+   "lat": 10.2927283,
+   "lng": 123.9058911,
+   "name": "Fort San Pedro, A. Pigafetta Street, San Roque, Carreta, 세부시, 중앙비사야스 지방, 6000, 필리핀",
+   "d": 0.03
+  }
+ },
+ {
+  "id": "cb_taoist",
+  "ours": [
+   10.3437,
+   123.8907
+  ],
+  "osm": {
+   "q": "Cebu Taoist Temple",
+   "lat": 10.3343184,
+   "lng": 123.8879852,
+   "name": "Cebu Taoist Temple, Canyon Road, Beverly Hillls, Kalunasan, 세부시, 중앙비사야스 지방, 6000, 필리핀",
+   "d": 1.08
+  }
+ },
+ {
+  "id": "cb_tops",
+  "ours": [
+   10.3683,
+   123.871
+  ],
+  "osm": {
+   "q": "Tops Lookout Cebu",
+   "lat": 10.37061,
+   "lng": 123.8708771,
+   "name": "Tops Lookout, Cebu Tops Road, Upper Busay, Busay, Malubog, 세부시, 중앙비사야스 지방, 6000, 필리핀",
+   "d": 0.26
+  }
+ },
+ {
+  "id": "cb_ayala",
+  "ours": [
+   10.318,
+   123.905
+  ],
+  "osm": {
+   "q": "Ayala Center Cebu",
+   "lat": 10.3181002,
+   "lng": 123.9051635,
+   "name": "Ayala Center Cebu, Luz, 세부시, 중앙비사야스 지방, 6000, 필리핀",
+   "d": 0.02
+  }
+ },
+ {
+  "id": "cb_sm",
+  "ours": [
+   10.3115,
+   123.918
+  ],
+  "osm": {
+   "q": "SM City Cebu",
+   "lat": 10.3120016,
+   "lng": 123.9177286,
+   "name": "Uniqlo, Juan Luna Avenue, Mabolo, 세부시, 중앙비사야스 지방, 6000, 필리핀",
+   "d": 0.06
+  }
+ },
+ {
+  "id": "cb_kawasan",
+  "ours": [
+   9.804,
+   123.374
+  ],
+  "osm": null
+ },
+ {
+  "id": "sz_toro",
+  "ours": [
+   34.958,
+   138.406
+  ],
+  "osm": {
+   "q": "Toro Ruins Shizuoka",
+   "lat": 34.9554579,
+   "lng": 138.4043979,
+   "name": "Toro Ruins, 石田三丁目, 南八幡町, 스루가구, 시즈오카시, 시즈오카현, 422-8550, 일본",
+   "d": 0.32
+  }
+ },
+ {
+  "id": "sz_kunozan",
+  "ours": [
+   34.9658,
+   138.4683
+  ],
+  "osm": null
+ },
+ {
+  "id": "sz_dream",
+  "ours": [
+   35.011,
+   138.489
+  ],
+  "osm": {
+   "q": "S-Pulse Dream Plaza",
+   "lat": 35.0108286,
+   "lng": 138.4927627,
+   "name": "S-Pulse Dream Plaza, 시미즈구, 시즈오카시, 시즈오카현, 424-0942, 일본",
+   "d": 0.34
+  }
+ },
+ {
+  "id": "sz_satta",
+  "ours": [
+   35.059,
+   138.53
+  ],
+  "osm": {
+   "q": "Satta Pass",
+   "lat": 35.0720266,
+   "lng": 138.5409109,
+   "name": "Satta Pass, 시즈오카시, 시즈오카현, 420-8602, 일본",
+   "d": 1.76
+  }
+ },
+ {
+  "id": "sz_tea",
+  "ours": [
+   34.7779,
+   138.145
+  ],
+  "osm": {
+   "q": "Fujinokuni Tea City Museum",
+   "lat": 34.8143927,
+   "lng": 138.1341657,
+   "name": "Tea City Museum, 3053番地の2, Kanaya-Fujimicho, 시마다시, 시즈오카현, 428-0034, 일본",
+   "d": 4.18
+  }
+ },
+ {
+  "id": "sz_sengen",
+  "ours": [
+   35.2229,
+   138.6106
+  ],
+  "osm": {
+   "q": "Fujisan Hongu Sengen Taisha",
+   "lat": 35.2273399,
+   "lng": 138.6100189,
+   "name": "Fujisan Hongu Sengen Taisha, 1, Miyachō, 후지노미야시, 시즈오카현, 418-0067, 일본",
+   "d": 0.5
+  }
+ },
+ {
+  "id": "cl_smclark",
+  "ours": [
+   15.1676,
+   120.5806
+  ],
+  "osm": {
+   "q": "SM City Clark",
+   "lat": 15.1672493,
+   "lng": 120.5801294,
+   "name": "SM City Clark, South Drive, Balibago, 앙헬레스, 중앙루손 지방, 2024, 필리핀",
+   "d": 0.06
+  }
+ },
+ {
+  "id": "cl_rosary",
+  "ours": [
+   15.1385,
+   120.59
+  ],
+  "osm": {
+   "q": "Holy Rosary Parish Church Angeles City",
+   "lat": 15.134258,
+   "lng": 120.590199,
+   "name": "Holy Rosary Parish Church, Santo Rosario Street, Santo Rosario, 앙헬레스, 중앙루손 지방, 1992, 필리핀",
+   "d": 0.47
+  }
+ },
+ {
+  "id": "cl_museum",
+  "ours": [
+   15.186,
+   120.555
+  ],
+  "osm": {
+   "q": "Clark Museum",
+   "lat": 15.1821831,
+   "lng": 120.5268837,
+   "name": "Clark Museum, R. Cardinal Santos Avenue, Clark Center Townhomes, Balibago, Mabalacat, 팜팡가주, 중앙루손 지방, 2023, 필리핀",
+   "d": 3.05
+  }
+ },
+ {
+  "id": "cl_parade",
+  "ours": [
+   15.1855,
+   120.56
+  ],
+  "osm": {
+   "q": "Clark Parade Grounds",
+   "lat": 15.1806039,
+   "lng": 120.5233024,
+   "name": "Parade Grounds Foot Path, Clark Center Townhomes, Balibago, Mabalacat, 팜팡가주, 중앙루손 지방, 2023, 필리핀",
+   "d": 3.98
+  }
+ },
+ {
+  "id": "cl_nayong",
+  "ours": [
+   15.184,
+   120.545
+  ],
+  "osm": null
+ },
+ {
+  "id": "cl_dino",
+  "ours": [
+   15.177,
+   120.533
+  ],
+  "osm": {
+   "q": "Dinosaurs Island Clark",
+   "lat": 15.2074895,
+   "lng": 120.5449793,
+   "name": "Clark Dinosaur Island, Gil Puyat Avenue, Balibago, Mabalacat, 팜팡가주, 중앙루손 지방, 2009, 필리핀",
+   "d": 3.63
+  }
+ },
+ {
+  "id": "sn_memorial",
+  "ours": [
+   15.2205,
+   145.7215
+  ],
+  "osm": {
+   "q": "American Memorial Park Saipan",
+   "lat": 15.2176434,
+   "lng": 145.7184422,
+   "name": "American Memorial Park, Garapan, Saipan Municipality, Northern Mariana Islands, 96950, 미국",
+   "d": 0.46
+  }
+ },
+ {
+  "id": "sn_sugar",
+  "ours": [
+   15.146,
+   145.709
+  ],
+  "osm": {
+   "q": "Sugar King Park Saipan",
+   "lat": 15.2015924,
+   "lng": 145.7216223,
+   "name": "Sugar King Park, Gualo Rai, Saipan Municipality, Northern Mariana Islands, 96950, 미국",
+   "d": 6.33
+  }
+ },
+ {
+  "id": "sn_lastcmd",
+  "ours": [
+   15.262,
+   145.817
+  ],
+  "osm": {
+   "q": "Last Command Post Saipan",
+   "lat": 15.2807609,
+   "lng": 145.805674,
+   "name": "Last Command Post, Chalan Pale Arnold, As Matuis, Nanasu, Saipan Municipality, Northern Mariana Islands, 96950, 미국",
+   "d": 2.41
+  }
+ },
+ {
+  "id": "sn_tapochau",
+  "ours": [
+   15.182,
+   145.743
+  ],
+  "osm": {
+   "q": "Mount Tapochau",
+   "lat": 15.1861984,
+   "lng": 145.7437434,
+   "name": "Mount Tapochau, Saipan Municipality, Northern Mariana Islands, 96950, 미국",
+   "d": 0.47
+  }
+ },
+ {
+  "id": "sn_ladder",
+  "ours": [
+   15.105,
+   145.714
+  ],
+  "osm": {
+   "q": "Ladder Beach Saipan",
+   "lat": 15.10787,
+   "lng": 145.7167236,
+   "name": "Ladder Beach, Ladder Beach Drive, Obyan, As Lito, Saipan Municipality, Northern Mariana Islands, 96950, 미국",
+   "d": 0.43
+  }
+ },
+ {
+  "id": "sn_obyan",
+  "ours": [
+   15.108,
+   145.735
+  ],
+  "osm": {
+   "q": "Obyan Beach Saipan",
+   "lat": 15.1056912,
+   "lng": 145.7393316,
+   "name": "Obyan Beach, Obyan, As Lito, Saipan Municipality, Northern Mariana Islands, 96950, 미국",
+   "d": 0.53
+  }
+ }
+]
