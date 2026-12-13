@@ -3,6 +3,7 @@
    K-Link core: data, geography helpers, state, persistence
    ========================================================= */
 const PLACES = window.__PLACES__, GEO = window.__GEO__;
+for (const p of PLACES) { if (p.rsv === undefined) p.rsv = false; if (p.prem === undefined) p.prem = false; if (!p.closed) p.closed = []; if (p.cost === undefined) p.cost = null; if (p.meal === undefined) p.meal = null; if (p.st === undefined) p.st = ''; if (p.est === undefined) p.est = null; }   // 2026-12-13: 빌드가 뺀 기본값
 // 해외 도시(어라운드툴 해외 여행 가이드에서 온 지역·공항·숙소 권역). tools/build_overseas.py 가 만든다.
 const OVD = window.__OV__ || { countries: {}, order: [], regions: {}, airports: {}, stays: [] };
 const PBY = Object.fromEntries(PLACES.map(p => [p.id, p]));

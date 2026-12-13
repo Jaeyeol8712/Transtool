@@ -19,6 +19,8 @@ for _p in _P:
         if _nn or _dd: _packs[_l][_p['id']] = [_nn or 0, _dd or 0]
     _p['n'] = {k: v for k, v in _n.items() if k in _keepn}
     _p['d'] = {k: v for k, v in _d.items() if k == 'ko'} or {k: v for k, v in _d.items() if k == 'en'}
+_DEF = {'rsv': False, 'prem': False, 'closed': [], 'cost': None, 'meal': None, 'st': '', 'est': None}   # 2026-12-13 가볍게: 기본값은 빼고 core.js 가 채운다
+_P = [{k: v for k, v in p.items() if not (k in _DEF and v == _DEF[k])} for p in _P]
 places = _jm.dumps(_P, ensure_ascii=False, separators=(',', ':'))
 _idir = os.path.join(os.path.dirname(os.path.abspath(out)), 'i18n'); os.makedirs(_idir, exist_ok=True)
 _iv = {}
