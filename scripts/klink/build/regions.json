@@ -973,6 +973,34 @@
 "ov": true
 },
 {
+"id": "karuizawa",
+"name": "가루이자와",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "kitakyushu",
+"name": "기타큐슈",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "aomori",
+"name": "아오모리",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "shirahama",
+"name": "시라하마",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
 "id": "taipei",
 "name": "타이베이",
 "cc": "tw",
@@ -1071,6 +1099,20 @@
 "ov": true
 },
 {
+"id": "harbin",
+"name": "하얼빈",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "kunming",
+"name": "쿤밍",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
 "id": "danang",
 "name": "다낭",
 "cc": "vn",
@@ -1134,6 +1176,13 @@
 "ov": true
 },
 {
+"id": "muine",
+"name": "무이네",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
 "id": "bangkok",
 "name": "방콕",
 "cc": "th",
@@ -1178,6 +1227,13 @@
 {
 "id": "chiangrai",
 "name": "치앙라이",
+"cc": "th",
+"country": "태국",
+"ov": true
+},
+{
+"id": "huahin",
+"name": "후아힌",
 "cc": "th",
 "country": "태국",
 "ov": true

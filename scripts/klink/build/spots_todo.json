@@ -1,6 +1,6 @@
 {
  "done": 643,
- "todo": 1995,
+ "todo": 2095,
  "regions": {
   "jeonju": [
    {
@@ -10348,6 +10348,522 @@
    {
     "id": "cd_huanglongxi",
     "name": "황룡계 고진",
+    "guide": false
+   }
+  ],
+  "karuizawa": [
+   {
+    "id": "krz_outlet",
+    "name": "가루이자와 프린스 쇼핑 플라자",
+    "guide": false
+   },
+   {
+    "id": "krz_ginza",
+    "name": "구 가루이자와 긴자 거리",
+    "guide": false
+   },
+   {
+    "id": "krz_shaw",
+    "name": "쇼 기념 예배당",
+    "guide": false
+   },
+   {
+    "id": "krz_union",
+    "name": "유니언 교회",
+    "guide": false
+   },
+   {
+    "id": "krz_kumoba",
+    "name": "구모바 연못",
+    "guide": false
+   },
+   {
+    "id": "krz_jam",
+    "name": "가루이자와 잼·소시지",
+    "guide": false
+   },
+   {
+    "id": "krz_harunire",
+    "name": "하루니레 테라스",
+    "guide": false
+   },
+   {
+    "id": "krz_stonechurch",
+    "name": "돌의 교회 (우치무라 간조 기념당)",
+    "guide": false
+   },
+   {
+    "id": "krz_kogera",
+    "name": "가루이자와 고원 교회",
+    "guide": false
+   },
+   {
+    "id": "krz_tombo",
+    "name": "돈보노유 온천",
+    "guide": false
+   },
+   {
+    "id": "krz_soba",
+    "name": "신슈 소바",
+    "guide": false
+   },
+   {
+    "id": "krz_shiraito",
+    "name": "시라이토 폭포 (가루이자와)",
+    "guide": false
+   },
+   {
+    "id": "krz_onioshidashi",
+    "name": "오니오시다시엔",
+    "guide": false
+   },
+   {
+    "id": "krz_usui",
+    "name": "우스이 고개 전망대",
+    "guide": false
+   },
+   {
+    "id": "krz_kusatsu",
+    "name": "구사쓰 온천 (유바타케)",
+    "guide": false
+   }
+  ],
+  "kitakyushu": [
+   {
+    "id": "kq_castle",
+    "name": "고쿠라성",
+    "guide": false
+   },
+   {
+    "id": "kq_tanga",
+    "name": "단가 시장",
+    "guide": false
+   },
+   {
+    "id": "kq_riverwalk",
+    "name": "리버워크 기타큐슈",
+    "guide": false
+   },
+   {
+    "id": "kq_yakiudon",
+    "name": "고쿠라 야키우동",
+    "guide": false
+   },
+   {
+    "id": "kq_garden",
+    "name": "고쿠라성 정원",
+    "guide": false
+   },
+   {
+    "id": "kq_manga",
+    "name": "기타큐슈 만화 박물관",
+    "guide": false
+   },
+   {
+    "id": "kq_mojiko_station",
+    "name": "모지코역",
+    "guide": false
+   },
+   {
+    "id": "kq_bluewing",
+    "name": "블루윙 모지 (도개교)",
+    "guide": false
+   },
+   {
+    "id": "kq_mojiko_tower",
+    "name": "모지코 레트로 전망실",
+    "guide": false
+   },
+   {
+    "id": "kq_mekari",
+    "name": "메카리 신사",
+    "guide": false
+   },
+   {
+    "id": "kq_sarakura",
+    "name": "사라쿠라산 야경",
+    "guide": false
+   },
+   {
+    "id": "kq_kawachi",
+    "name": "가와치 후지엔",
+    "guide": false
+   },
+   {
+    "id": "kq_spaceworld",
+    "name": "스페이스 LABO (기타큐슈 과학관)",
+    "guide": false
+   },
+   {
+    "id": "kq_hiraodai",
+    "name": "히라오다이 카르스트",
+    "guide": false
+   }
+  ],
+  "aomori": [
+   {
+    "id": "ao_nebuta",
+    "name": "네부타의 집 와랏세",
+    "guide": false
+   },
+   {
+    "id": "ao_furukawa",
+    "name": "노케돈 (후루카와 시장)",
+    "guide": false
+   },
+   {
+    "id": "ao_asamushi",
+    "name": "A-FACTORY (사과 시드르 공방)",
+    "guide": false
+   },
+   {
+    "id": "ao_sannai",
+    "name": "산나이마루야마 유적",
+    "guide": false
+   },
+   {
+    "id": "ao_museum",
+    "name": "아오모리 현립 미술관",
+    "guide": false
+   },
+   {
+    "id": "ao_oirase",
+    "name": "오이라세 계류",
+    "guide": false
+   },
+   {
+    "id": "ao_towada",
+    "name": "도와다호",
+    "guide": false
+   },
+   {
+    "id": "ao_hakkoda",
+    "name": "핫코다 로프웨이 (수빙)",
+    "guide": false
+   },
+   {
+    "id": "ao_sukayu",
+    "name": "스카유 온천 (천인탕)",
+    "guide": false
+   },
+   {
+    "id": "ao_hirosaki",
+    "name": "히로사키성·벚꽃",
+    "guide": false
+   },
+   {
+    "id": "ao_apple",
+    "name": "히로사키 사과 공원",
+    "guide": false
+   },
+   {
+    "id": "ao_neputa",
+    "name": "쓰가루 번 네푸타 마을",
+    "guide": false
+   }
+  ],
+  "shirahama": [
+   {
+    "id": "shm_beach",
+    "name": "시라라하마 해변",
+    "guide": false
+   },
+   {
+    "id": "shm_adventure",
+    "name": "어드벤처 월드 (판다)",
+    "guide": false
+   },
+   {
+    "id": "shm_sandanbeki",
+    "name": "산단베키",
+    "guide": false
+   },
+   {
+    "id": "shm_senjojiki",
+    "name": "센조지키",
+    "guide": false
+   },
+   {
+    "id": "shm_engetsu",
+    "name": "엔게쓰토",
+    "guide": false
+   },
+   {
+    "id": "shm_sakinoyu",
+    "name": "사키노유 온천",
+    "guide": false
+   },
+   {
+    "id": "shm_toretore",
+    "name": "도레토레 시장",
+    "guide": false
+   },
+   {
+    "id": "shm_kumano",
+    "name": "구마노 혼구 다이샤",
+    "guide": false
+   },
+   {
+    "id": "shm_nachi",
+    "name": "나치 폭포",
+    "guide": false
+   },
+   {
+    "id": "shm_kawayu",
+    "name": "가와유 온천",
+    "guide": false
+   }
+  ],
+  "huahin": [
+   {
+    "id": "hh_beach",
+    "name": "후아힌 해변",
+    "guide": false
+   },
+   {
+    "id": "hh_station",
+    "name": "후아힌 기차역",
+    "guide": false
+   },
+   {
+    "id": "hh_nightmarket",
+    "name": "후아힌 야시장",
+    "guide": false
+   },
+   {
+    "id": "hh_cicada",
+    "name": "시카다 마켓",
+    "guide": false
+   },
+   {
+    "id": "hh_tamarind",
+    "name": "타마린드 마켓",
+    "guide": false
+   },
+   {
+    "id": "hh_maruekhathaiyawan",
+    "name": "마르까타이야완 궁전",
+    "guide": false
+   },
+   {
+    "id": "hh_takiab",
+    "name": "카오따끼얍 (원숭이 언덕)",
+    "guide": false
+   },
+   {
+    "id": "hh_vana",
+    "name": "바나나바 워터정글",
+    "guide": false
+   },
+   {
+    "id": "hh_vineyard",
+    "name": "후아힌 힐스 빈야드",
+    "guide": false
+   },
+   {
+    "id": "hh_santorini",
+    "name": "산토리니 파크",
+    "guide": false
+   },
+   {
+    "id": "hh_kaengkrachan",
+    "name": "깽끄라짠 국립공원",
+    "guide": false
+   },
+   {
+    "id": "hh_samroiyot",
+    "name": "프라야나콘 동굴",
+    "guide": false
+   }
+  ],
+  "muine": [
+   {
+    "id": "mn_beach",
+    "name": "무이네 해변",
+    "guide": false
+   },
+   {
+    "id": "mn_kite",
+    "name": "카이트서핑 강습",
+    "guide": false
+   },
+   {
+    "id": "mn_seafood",
+    "name": "무이네 해산물 바비큐",
+    "guide": false
+   },
+   {
+    "id": "mn_fishingvillage",
+    "name": "무이네 어촌 (바구니배)",
+    "guide": false
+   },
+   {
+    "id": "mn_reddune",
+    "name": "붉은 모래언덕",
+    "guide": false
+   },
+   {
+    "id": "mn_whitedune",
+    "name": "흰 모래언덕 (사막)",
+    "guide": false
+   },
+   {
+    "id": "mn_fairy",
+    "name": "요정의 시냇물",
+    "guide": false
+   },
+   {
+    "id": "mn_lotus",
+    "name": "연꽃 호수 (바우짱)",
+    "guide": false
+   },
+   {
+    "id": "mn_poshanu",
+    "name": "포샤누 참 탑",
+    "guide": false
+   },
+   {
+    "id": "mn_waterTower",
+    "name": "판티엣 급수탑",
+    "guide": false
+   },
+   {
+    "id": "mn_fishsauce",
+    "name": "느억맘 마을 (어장)",
+    "guide": false
+   }
+  ],
+  "harbin": [
+   {
+    "id": "hb_central",
+    "name": "중앙대가",
+    "guide": false
+   },
+   {
+    "id": "hb_sophia",
+    "name": "성 소피아 성당",
+    "guide": false
+   },
+   {
+    "id": "hb_floodcontrol",
+    "name": "방홍기념탑",
+    "guide": false
+   },
+   {
+    "id": "hb_icecream",
+    "name": "마디얼 아이스크림",
+    "guide": false
+   },
+   {
+    "id": "hb_guobaorou",
+    "name": "꿔바로우·하얼빈 소시지",
+    "guide": false
+   },
+   {
+    "id": "hb_ahnjunggeun",
+    "name": "안중근 의사 기념관",
+    "guide": false
+   },
+   {
+    "id": "hb_icesnow",
+    "name": "하얼빈 빙설대세계 (겨울)",
+    "guide": false
+   },
+   {
+    "id": "hb_sunisland",
+    "name": "태양도 공원 (설조 박람회)",
+    "guide": false
+   },
+   {
+    "id": "hb_siberian",
+    "name": "동북 호랑이 공원",
+    "guide": false
+   },
+   {
+    "id": "hb_cableway",
+    "name": "쑹화강 케이블카",
+    "guide": false
+   },
+   {
+    "id": "hb_jile",
+    "name": "극락사",
+    "guide": false
+   },
+   {
+    "id": "hb_unit731",
+    "name": "731부대 죄증 진열관",
+    "guide": false
+   },
+   {
+    "id": "hb_tower",
+    "name": "룽타 (헤이룽장 방송탑)",
+    "guide": false
+   }
+  ],
+  "kunming": [
+   {
+    "id": "kmg_cuihu",
+    "name": "취후 공원",
+    "guide": false
+   },
+   {
+    "id": "kmg_jinbi",
+    "name": "진마비지 패방",
+    "guide": false
+   },
+   {
+    "id": "kmg_noodle",
+    "name": "과교미선",
+    "guide": false
+   },
+   {
+    "id": "kmg_flower",
+    "name": "더우난 꽃시장",
+    "guide": false
+   },
+   {
+    "id": "kmg_yuantong",
+    "name": "원통사",
+    "guide": false
+   },
+   {
+    "id": "kmg_mushroom",
+    "name": "윈난 야생버섯 전골",
+    "guide": false
+   },
+   {
+    "id": "kmg_dianchi",
+    "name": "뎬츠 호수",
+    "guide": false
+   },
+   {
+    "id": "kmg_xishan",
+    "name": "시산 용문",
+    "guide": false
+   },
+   {
+    "id": "kmg_haigeng",
+    "name": "하이겅 대제 (갈매기)",
+    "guide": false
+   },
+   {
+    "id": "kmg_ethnic",
+    "name": "윈난 민족촌",
+    "guide": false
+   },
+   {
+    "id": "kmg_stoneforest",
+    "name": "석림",
+    "guide": false
+   },
+   {
+    "id": "kmg_jiuxiang",
+    "name": "주샹 동굴",
+    "guide": false
+   },
+   {
+    "id": "kmg_dongchuan",
+    "name": "둥촨 홍토지",
     "guide": false
    }
   ]
