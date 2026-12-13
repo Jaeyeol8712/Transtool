@@ -1,6 +1,6 @@
 {
  "done": 643,
- "todo": 1728,
+ "todo": 1869,
  "regions": {
   "jeonju": [
    {
@@ -8981,6 +8981,727 @@
    {
     "id": "smn_kozanji",
     "name": "고잔지",
+    "guide": false
+   }
+  ],
+  "hue": [
+   {
+    "id": "hue_citadel",
+    "name": "후에 왕궁 (황성)",
+    "guide": false
+   },
+   {
+    "id": "hue_dongba",
+    "name": "동바 시장",
+    "guide": false
+   },
+   {
+    "id": "hue_bunbo",
+    "name": "분보후에",
+    "guide": false
+   },
+   {
+    "id": "hue_trangtien",
+    "name": "짱띠엔 다리",
+    "guide": false
+   },
+   {
+    "id": "hue_nightwalk",
+    "name": "흐엉강 야시장·보행자 거리",
+    "guide": false
+   },
+   {
+    "id": "hue_dragonboat",
+    "name": "흐엉강 용배 유람",
+    "guide": false
+   },
+   {
+    "id": "hue_banhkhoai",
+    "name": "반코아이·후에 떡 요리",
+    "guide": false
+   },
+   {
+    "id": "hue_museum",
+    "name": "후에 궁정 유물 박물관",
+    "guide": false
+   },
+   {
+    "id": "hue_thienmu",
+    "name": "티엔무 사원",
+    "guide": false
+   },
+   {
+    "id": "hue_khaidinh",
+    "name": "카이딘 황제릉",
+    "guide": false
+   },
+   {
+    "id": "hue_tuduc",
+    "name": "뜨득 황제릉",
+    "guide": false
+   },
+   {
+    "id": "hue_minhmang",
+    "name": "민망 황제릉",
+    "guide": false
+   },
+   {
+    "id": "hue_vongcanh",
+    "name": "봉까인 언덕",
+    "guide": false
+   },
+   {
+    "id": "hue_abandoned",
+    "name": "호투이띠엔 폐 워터파크",
+    "guide": false
+   },
+   {
+    "id": "hue_namgiao",
+    "name": "남자오 제단",
+    "guide": false
+   },
+   {
+    "id": "hue_thuanan",
+    "name": "투언안 해변",
+    "guide": false
+   },
+   {
+    "id": "hue_haivan",
+    "name": "하이반 고개",
+    "guide": false
+   },
+   {
+    "id": "hue_langco",
+    "name": "랑꼬 석호 마을",
+    "guide": false
+   },
+   {
+    "id": "hue_bachma",
+    "name": "박마 국립공원",
+    "guide": false
+   },
+   {
+    "id": "hue_dmz",
+    "name": "DMZ 투어 (빈목 터널)",
+    "guide": false
+   }
+  ],
+  "hualien": [
+   {
+    "id": "hl_dongdamen",
+    "name": "둥다먼 야시장",
+    "guide": false
+   },
+   {
+    "id": "hl_qixingtan",
+    "name": "치싱탄 해변",
+    "guide": false
+   },
+   {
+    "id": "hl_pine",
+    "name": "송위안 별관",
+    "guide": false
+   },
+   {
+    "id": "hl_culture",
+    "name": "화롄 문화창의산업원구",
+    "guide": false
+   },
+   {
+    "id": "hl_mochi",
+    "name": "화롄 모찌·편식(만두)",
+    "guide": false
+   },
+   {
+    "id": "hl_ocean",
+    "name": "화롄 오션파크",
+    "guide": false
+   },
+   {
+    "id": "hl_manbo",
+    "name": "화롄 해안 산책로 (태평양 공원)",
+    "guide": false
+   },
+   {
+    "id": "hl_jiqi",
+    "name": "지치 해변",
+    "guide": false
+   },
+   {
+    "id": "hl_taroko",
+    "name": "타이루거 협곡",
+    "guide": false
+   },
+   {
+    "id": "hl_shakadang",
+    "name": "샤카당 트레일",
+    "guide": false
+   },
+   {
+    "id": "hl_swallow",
+    "name": "옌쯔커우 (제비 동굴)",
+    "guide": false
+   },
+   {
+    "id": "hl_eternal",
+    "name": "창춘사 (장춘사)",
+    "guide": false
+   },
+   {
+    "id": "hl_qingshui",
+    "name": "칭수이 절벽",
+    "guide": false
+   },
+   {
+    "id": "hl_liyu",
+    "name": "리위탄 (잉어 호수)",
+    "guide": false
+   },
+   {
+    "id": "hl_sixty",
+    "name": "류스스산 원추리 꽃",
+    "guide": false
+   },
+   {
+    "id": "hl_shitiping",
+    "name": "스티핑",
+    "guide": false
+   },
+   {
+    "id": "hl_ruisui",
+    "name": "루이수이 온천·래프팅",
+    "guide": false
+   },
+   {
+    "id": "hl_tropic",
+    "name": "북회귀선 기념탑",
+    "guide": false
+   }
+  ],
+  "tainan": [
+   {
+    "id": "tn_chihkan",
+    "name": "적감루",
+    "guide": false
+   },
+   {
+    "id": "tn_confucius",
+    "name": "타이난 공자묘",
+    "guide": false
+   },
+   {
+    "id": "tn_shennong",
+    "name": "선눙제",
+    "guide": false
+   },
+   {
+    "id": "tn_guohua",
+    "name": "궈화제 샤오츠 거리",
+    "guide": false
+   },
+   {
+    "id": "tn_beef",
+    "name": "우육탕 아침",
+    "guide": false
+   },
+   {
+    "id": "tn_danzai",
+    "name": "단자이면·관차이반",
+    "guide": false
+   },
+   {
+    "id": "tn_hayashi",
+    "name": "하야시 백화점",
+    "guide": false
+   },
+   {
+    "id": "tn_garden_night",
+    "name": "화위안 야시장",
+    "guide": false
+   },
+   {
+    "id": "tn_blueprint",
+    "name": "블루프린트 문화창의공원",
+    "guide": false
+   },
+   {
+    "id": "tn_tianhou",
+    "name": "대천후궁",
+    "guide": false
+   },
+   {
+    "id": "tn_museum",
+    "name": "국립대만문학관",
+    "guide": false
+   },
+   {
+    "id": "tn_anping",
+    "name": "안핑구바오 (질란디아 요새)",
+    "guide": false
+   },
+   {
+    "id": "tn_treehouse",
+    "name": "안핑 수옥",
+    "guide": false
+   },
+   {
+    "id": "tn_anping_street",
+    "name": "안핑 옛 거리 간식",
+    "guide": false
+   },
+   {
+    "id": "tn_yuguang",
+    "name": "위광다오 해변 노을",
+    "guide": false
+   },
+   {
+    "id": "tn_eternal",
+    "name": "이짜이진청 (억재금성)",
+    "guide": false
+   },
+   {
+    "id": "tn_chimei",
+    "name": "치메이 박물관",
+    "guide": false
+   },
+   {
+    "id": "tn_salt",
+    "name": "치구 소금산",
+    "guide": false
+   },
+   {
+    "id": "tn_sicao",
+    "name": "쓰차오 녹색 터널",
+    "guide": false
+   },
+   {
+    "id": "tn_jingzaijiao",
+    "name": "징자이자오 염전",
+    "guide": false
+   }
+  ],
+  "penang": [
+   {
+    "id": "pn_murals",
+    "name": "조지타운 벽화 거리",
+    "guide": false
+   },
+   {
+    "id": "pn_khookongsi",
+    "name": "쿠 콩시",
+    "guide": false
+   },
+   {
+    "id": "pn_bluemansion",
+    "name": "청팟츠 저택 (블루 맨션)",
+    "guide": false
+   },
+   {
+    "id": "pn_jetties",
+    "name": "클랜 제티 (추 제티)",
+    "guide": false
+   },
+   {
+    "id": "pn_gurney",
+    "name": "거니 드라이브 호커센터",
+    "guide": false
+   },
+   {
+    "id": "pn_assam",
+    "name": "아쌈 락사·차퀘테오",
+    "guide": false
+   },
+   {
+    "id": "pn_chulia",
+    "name": "출리아 스트리트 야간 노점",
+    "guide": false
+   },
+   {
+    "id": "pn_fortcornwallis",
+    "name": "콘월리스 요새",
+    "guide": false
+   },
+   {
+    "id": "pn_peranakan",
+    "name": "페낭 페라나칸 맨션",
+    "guide": false
+   },
+   {
+    "id": "pn_littleindia",
+    "name": "리틀인디아 (페낭)",
+    "guide": false
+   },
+   {
+    "id": "pn_hill",
+    "name": "페낭 힐 (푸니쿨라)",
+    "guide": false
+   },
+   {
+    "id": "pn_kekloksi",
+    "name": "극락사",
+    "guide": false
+   },
+   {
+    "id": "pn_airitam",
+    "name": "에어이땀 락사",
+    "guide": false
+   },
+   {
+    "id": "pn_botanic",
+    "name": "페낭 보타닉 가든",
+    "guide": false
+   },
+   {
+    "id": "pn_batu",
+    "name": "바투 페링기 해변",
+    "guide": false
+   },
+   {
+    "id": "pn_batu_night",
+    "name": "바투 페링기 야시장",
+    "guide": false
+   },
+   {
+    "id": "pn_entopia",
+    "name": "엔토피아 (나비 공원)",
+    "guide": false
+   },
+   {
+    "id": "pn_national",
+    "name": "페낭 국립공원",
+    "guide": false
+   },
+   {
+    "id": "pn_escape",
+    "name": "이스케이프 테마파크",
+    "guide": false
+   }
+  ],
+  "langkawi": [
+   {
+    "id": "lk_cenang",
+    "name": "체낭 해변",
+    "guide": false
+   },
+   {
+    "id": "lk_tengah",
+    "name": "텡가 해변",
+    "guide": false
+   },
+   {
+    "id": "lk_underwater",
+    "name": "언더워터 월드 랑카위",
+    "guide": false
+   },
+   {
+    "id": "lk_cenang_food",
+    "name": "체낭 해변 식당가",
+    "guide": false
+   },
+   {
+    "id": "lk_nightmarket",
+    "name": "랑카위 야시장 (요일별)",
+    "guide": false
+   },
+   {
+    "id": "lk_cablecar",
+    "name": "랑카위 스카이캡 (케이블카)",
+    "guide": false
+   },
+   {
+    "id": "lk_skybridge",
+    "name": "스카이브리지",
+    "guide": false
+   },
+   {
+    "id": "lk_seventells",
+    "name": "텔라가 투주 (일곱 우물 폭포)",
+    "guide": false
+   },
+   {
+    "id": "lk_oriental",
+    "name": "오리엔탈 빌리지",
+    "guide": false
+   },
+   {
+    "id": "lk_datai",
+    "name": "다타이 만",
+    "guide": false
+   },
+   {
+    "id": "lk_eagle",
+    "name": "독수리 광장",
+    "guide": false
+   },
+   {
+    "id": "lk_kilim",
+    "name": "킬림 맹그로브 투어",
+    "guide": false
+   },
+   {
+    "id": "lk_dutyfree",
+    "name": "쿠아 면세 쇼핑",
+    "guide": false
+   },
+   {
+    "id": "lk_islandhop",
+    "name": "아일랜드 호핑 (다양 분팅 호수)",
+    "guide": false
+   },
+   {
+    "id": "lk_tanjungrhu",
+    "name": "탄중루 해변",
+    "guide": false
+   }
+  ],
+  "krabi": [
+   {
+    "id": "kbi_aonang",
+    "name": "아오낭 해변",
+    "guide": false
+   },
+   {
+    "id": "kbi_railay",
+    "name": "라일레이 해변",
+    "guide": false
+   },
+   {
+    "id": "kbi_phranang",
+    "name": "프라낭 동굴 해변",
+    "guide": false
+   },
+   {
+    "id": "kbi_fourisland",
+    "name": "4섬 투어 (포다·텁 섬)",
+    "guide": false
+   },
+   {
+    "id": "kbi_hong",
+    "name": "홍섬 투어",
+    "guide": false
+   },
+   {
+    "id": "kbi_aonang_night",
+    "name": "아오낭 야시장",
+    "guide": false
+   },
+   {
+    "id": "kbi_tigercave",
+    "name": "왓 탐 스어 (타이거 케이브 사원)",
+    "guide": false
+   },
+   {
+    "id": "kbi_walking",
+    "name": "끄라비 타운 주말 워킹 스트리트",
+    "guide": false
+   },
+   {
+    "id": "kbi_chaofa",
+    "name": "짜오파 부두 야시장",
+    "guide": false
+   },
+   {
+    "id": "kbi_crab",
+    "name": "블랙 크랩 조형물",
+    "guide": false
+   },
+   {
+    "id": "kbi_mangrove",
+    "name": "맹그로브 카약",
+    "guide": false
+   },
+   {
+    "id": "kbi_emerald",
+    "name": "에메랄드 풀",
+    "guide": false
+   },
+   {
+    "id": "kbi_hotspring",
+    "name": "끄라비 온천 폭포",
+    "guide": false
+   },
+   {
+    "id": "kbi_phiphi",
+    "name": "피피섬 당일 투어",
+    "guide": false
+   },
+   {
+    "id": "kbi_klong",
+    "name": "클롱 무앙 해변",
+    "guide": false
+   }
+  ],
+  "xian": [
+   {
+    "id": "xa_wall",
+    "name": "시안 성벽 (자전거)",
+    "guide": false
+   },
+   {
+    "id": "xa_bell",
+    "name": "종루·고루",
+    "guide": false
+   },
+   {
+    "id": "xa_muslim",
+    "name": "회족 거리 (후이민제)",
+    "guide": false
+   },
+   {
+    "id": "xa_biangbiang",
+    "name": "뱡뱡면·양러우파오모",
+    "guide": false
+   },
+   {
+    "id": "xa_forest",
+    "name": "비림 박물관",
+    "guide": false
+   },
+   {
+    "id": "xa_mosque",
+    "name": "시안 대청진사",
+    "guide": false
+   },
+   {
+    "id": "xa_wall_night",
+    "name": "영녕문 성벽 야경",
+    "guide": false
+   },
+   {
+    "id": "xa_dayan",
+    "name": "대안탑 (대자은사)",
+    "guide": false
+   },
+   {
+    "id": "xa_fountain",
+    "name": "대안탑 음악분수",
+    "guide": false
+   },
+   {
+    "id": "xa_datang",
+    "name": "대당불야성",
+    "guide": false
+   },
+   {
+    "id": "xa_museum",
+    "name": "섬서역사박물관",
+    "guide": false
+   },
+   {
+    "id": "xa_tangparadise",
+    "name": "대당부용원",
+    "guide": false
+   },
+   {
+    "id": "xa_smallgoose",
+    "name": "소안탑",
+    "guide": false
+   },
+   {
+    "id": "xa_terracotta",
+    "name": "진시황 병마용",
+    "guide": false
+   },
+   {
+    "id": "xa_huaqing",
+    "name": "화청지",
+    "guide": false
+   },
+   {
+    "id": "xa_lishan",
+    "name": "여산",
+    "guide": false
+   },
+   {
+    "id": "xa_huashan",
+    "name": "화산",
+    "guide": false
+   }
+  ],
+  "hangzhou": [
+   {
+    "id": "hz_westlake",
+    "name": "서호",
+    "guide": false
+   },
+   {
+    "id": "hz_sudi",
+    "name": "쑤디 제방",
+    "guide": false
+   },
+   {
+    "id": "hz_leifeng",
+    "name": "뇌봉탑",
+    "guide": false
+   },
+   {
+    "id": "hz_boat",
+    "name": "서호 유람선",
+    "guide": false
+   },
+   {
+    "id": "hz_broken",
+    "name": "단교",
+    "guide": false
+   },
+   {
+    "id": "hz_musical",
+    "name": "서호 음악분수",
+    "guide": false
+   },
+   {
+    "id": "hz_louwailou",
+    "name": "항저우 요리 (동파육·서호초어)",
+    "guide": false
+   },
+   {
+    "id": "hz_lingyin",
+    "name": "영은사·비래봉",
+    "guide": false
+   },
+   {
+    "id": "hz_longjing",
+    "name": "룽징 차밭 마을",
+    "guide": false
+   },
+   {
+    "id": "hz_meijiawu",
+    "name": "메이자우 차 마을",
+    "guide": false
+   },
+   {
+    "id": "hz_jiuxi",
+    "name": "구계연수 산책로",
+    "guide": false
+   },
+   {
+    "id": "hz_liuhe",
+    "name": "육화탑",
+    "guide": false
+   },
+   {
+    "id": "hz_hefang",
+    "name": "허팡제 옛 거리",
+    "guide": false
+   },
+   {
+    "id": "hz_hubin",
+    "name": "후빈 보행가",
+    "guide": false
+   },
+   {
+    "id": "hz_xixi",
+    "name": "시시 습지",
+    "guide": false
+   },
+   {
+    "id": "hz_wuzhen",
+    "name": "우전 수향",
+    "guide": false
+   },
+   {
+    "id": "hz_songcheng",
+    "name": "송성 천고정 쇼",
     "guide": false
    }
   ]

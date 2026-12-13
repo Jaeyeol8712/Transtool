@@ -994,6 +994,20 @@
 "ov": true
 },
 {
+"id": "hualien",
+"name": "화롄",
+"cc": "tw",
+"country": "대만",
+"ov": true
+},
+{
+"id": "tainan",
+"name": "타이난",
+"cc": "tw",
+"country": "대만",
+"ov": true
+},
+{
 "id": "hongkong",
 "name": "홍콩",
 "cc": "hk",
@@ -1031,6 +1045,20 @@
 {
 "id": "beijing",
 "name": "베이징",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "xian",
+"name": "시안",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "hangzhou",
+"name": "항저우",
 "cc": "cn",
 "country": "중국",
 "ov": true
@@ -1085,6 +1113,13 @@
 "ov": true
 },
 {
+"id": "hue",
+"name": "후에",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
 "id": "bangkok",
 "name": "방콕",
 "cc": "th",
@@ -1115,6 +1150,13 @@
 {
 "id": "samui",
 "name": "코사무이",
+"cc": "th",
+"country": "태국",
+"ov": true
+},
+{
+"id": "krabi",
+"name": "끄라비",
 "cc": "th",
 "country": "태국",
 "ov": true
@@ -1171,6 +1213,20 @@
 {
 "id": "kotakinabalu",
 "name": "코타키나발루",
+"cc": "my",
+"country": "말레이시아",
+"ov": true
+},
+{
+"id": "penang",
+"name": "페낭",
+"cc": "my",
+"country": "말레이시아",
+"ov": true
+},
+{
+"id": "langkawi",
+"name": "랑카위",
 "cc": "my",
 "country": "말레이시아",
 "ov": true
