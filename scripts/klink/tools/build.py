@@ -1,9 +1,32 @@
 import json, sys, os
 root = sys.argv[1]; out = sys.argv[2]
 src = lambda f: open(os.path.join(root, 'src', f), encoding='utf-8').read()
-import json as _jm
+import json as _jm, hashlib
 # 2026-12-13 대표 '사이트가 무거워지지 않게': 데이터는 빈칸 없이 압축해 싣는다
-places = _jm.dumps(_jm.load(open(os.path.join(root, 'build', 'places.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':'))
+# 2026-12-13 언어 나눠 받기: 본문에는 한국어(+영어 이름, 해외는 현지어 이름)만 싣고, 영어·중국어·일본어 설명/이름은 klink/i18n/<언어>.js 로 나눠
+#   그 언어로 볼 때만 받는다(main 앞의 작은 스크립트가 미리 붙이고, 도중에 언어를 바꾸면 core.js plLoad 가 받아 다시 그린다).
+_P = _jm.load(open(os.path.join(root, 'build', 'places.json'), encoding='utf-8'))
+_ovr = (_jm.load(open(os.path.join(root, 'build', 'overseas.json'), encoding='utf-8')) or {}).get('regions', {}) if os.path.exists(os.path.join(root, 'build', 'overseas.json')) else {}
+_LOCAL = {'jp': 'ja', 'tw': 'zh', 'hk': 'zh', 'mo': 'zh', 'cn': 'zh'}
+_packs = {'en': {}, 'zh': {}, 'ja': {}}
+for _p in _P:
+    _n, _d = _p.get('n', {}), _p.get('d', {})
+    _loc = _LOCAL.get((_ovr.get(_p['r']) or {}).get('cc'))
+    _keepn = {'ko', 'en'} | ({_loc} if _loc else set())
+    for _l in _packs:
+        _nn = _n.get(_l) if _l not in _keepn else None
+        _dd = _d.get(_l) or (_d.get('en') if _l != 'en' else None)
+        if _nn or _dd: _packs[_l][_p['id']] = [_nn or 0, _dd or 0]
+    _p['n'] = {k: v for k, v in _n.items() if k in _keepn}
+    _p['d'] = {k: v for k, v in _d.items() if k == 'ko'} or {k: v for k, v in _d.items() if k == 'en'}
+places = _jm.dumps(_P, ensure_ascii=False, separators=(',', ':'))
+_idir = os.path.join(os.path.dirname(os.path.abspath(out)), 'i18n'); os.makedirs(_idir, exist_ok=True)
+_iv = {}
+for _l, _pk in _packs.items():
+    _js = 'window.__PL_I18N__=window.__PL_I18N__||{};window.__PL_I18N__.' + _l + '=' + _jm.dumps(_pk, ensure_ascii=False, separators=(',', ':')) + ';'
+    open(os.path.join(_idir, _l + '.js'), 'w', encoding='utf-8').write(_js)
+    _iv[_l] = hashlib.md5(_js.encode()).hexdigest()[:8] if 'hashlib' in dir() else ''
+
 _g = json.loads(open(os.path.join(root, 'build', 'geo.json'), encoding='utf-8').read()); _g.pop('diorama', None)   # 3D 거리 모형은 더 쓰지 않는다
 # 2026-12-05 속도 개선 2단계: 지역 경계선(munis·neigh·water·구역 g)은 klink/geo/<지역>.json 으로 나누고, 목록 카드용 작은 윤곽(thumbs)만 미리 만들어 넣는다
 import math, hashlib
@@ -75,6 +98,7 @@ _li = ''.join(f"<li><a href=\"#{r['id']}\">{r['name']}</a> — {' · '.join(_R.g
 static = (f'<main id="seo"><h1>K링크 — 여행 일정 플래너</h1><p>지도에서 가고 싶은 관광지·맛집을 저장하면 거리와 운영 시간을 따져 날짜별 동선과 숙소 위치를 추천합니다. '
           f'국내 {sum(1 for r in _ov if not r.get("ov"))}곳과 해외 {sum(1 for r in _ov if r.get("ov"))}개 도시를 실제 지도(OpenStreetMap)에서 고르고, 국내 여행·해외 여행·한국 방문에 맞춰 일정을 짭니다. 정보는 어라운드툴 여행 가이드·맛집 기록·명소 안내에서 옵니다.</p>'
           f'<h2>여행지</h2><ul>{_li}</ul><p><a href="/travel.html">어라운드툴 여행 가이드 전체</a></p></main>')
+_ivj = _jm.dumps(_iv)
 html = f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -104,6 +128,7 @@ html = f'''<!DOCTYPE html>
 </head>
 <body>
 {static}
+<script>(function(){{try{{var l=null;try{{l=(JSON.parse(localStorage.getItem('klink-v3')||'{{}}')||{{}}).lang}}catch(e){{}}if(!l&&!/^#course-/.test(location.hash)){{var n=(navigator.language||'en').toLowerCase();l=n.indexOf('zh')==0?'zh':n.indexOf('ja')==0?'ja':n.indexOf('ko')==0?'ko':'en'}}if(l&&l!=='ko'&&{_ivj}[l])document.write('<script src="/klink/i18n/'+l+'.js?v='+{_ivj}[l]+'"><\\/script>')}}catch(e){{}}}})();window.__PL_IV__={_ivj};</script>
 <script>window.__PLACES__={places};window.__GEO__={geo};window.__OV__={ov};window.__AROUND__={around};window.__SPOTREG__={json.dumps(spotreg)};window.__SPOTV__='{spotv}';window.__GEOV__='{geov}';</script>
 ''' + '\n'.join(f'<script>\n{src(f)}\n</script>' for f in js) + '\n</body>\n</html>\n'
 open(out, 'w', encoding='utf-8').write(html)

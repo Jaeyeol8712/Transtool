@@ -19,6 +19,7 @@ const F = {
 };
 function setLang(l) {
   S.lang = l; T = I18N[l]; document.documentElement.lang = HTML_LANG[l]; loadFonts(); persist();
+  plLoad(l, () => { try { if (S.lang === l) renderAll(true); } catch (e) {} });
   if (!setLang.t0) setLang.t0 = document.title;
   document.title = l === 'ko' ? setLang.t0 : T.brand;   // 한국어는 검색용 제목 유지
 }

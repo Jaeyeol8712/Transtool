@@ -273,6 +273,11 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const tr4 = arr => arr[LANG_IDX[S.lang]] ?? arr[0];
 const pn = id => { const p = PBY[id]; return p ? (p.n[S.lang] || p.n.ko) : ''; };
 const pd = id => { const p = PBY[id]; return p ? (p.d[S.lang] || (S.lang !== 'ko' && p.d.en) || p.d.ko) : ''; };
+/* 2026-12-13 언어 나눠 받기: 영어·중국어·일본어 이름/설명은 klink/i18n/<언어>.js 에서 받아 붙인다 */
+const PL_DONE = { ko: true };
+function plMerge(l) { const pk = (window.__PL_I18N__ || {})[l]; if (!pk) return false; for (const id in pk) { const p = PBY[id]; if (!p) continue; const [n, d] = pk[id]; if (n) p.n[l] = n; if (d) p.d[l] = d; } PL_DONE[l] = true; return true; }
+function plLoad(l, cb) { if (!l || PL_DONE[l]) return true; if (plMerge(l)) return true; if (plLoad[l]) return false; plLoad[l] = 1;
+  const s = document.createElement('script'); s.src = '/klink/i18n/' + l + '.js?v=' + ((window.__PL_IV__ || {})[l] || ''); s.onload = () => { if (plMerge(l) && cb) cb(); }; document.head.appendChild(s); return false; }
 const rn = r => REGIONS[r] ? tr4(REGIONS[r].t) : r;
 const dn = id => DISTRICTS[id] ? tr4(DISTRICTS[id].n) : '';
 const sn = id => STAY_BY[id] ? tr4(STAY_BY[id].t) : '';
