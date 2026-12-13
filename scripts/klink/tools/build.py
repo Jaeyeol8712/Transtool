@@ -47,9 +47,14 @@ for _r, _reg in _g.get('regions', {}).items():
         if _xs:
             _x0, _x1, _y0, _y1 = min(_xs), max(_xs), min(_ys), max(_ys); _sc = 40 / max(_x1 - _x0, _y1 - _y0)
             _ox, _oy = (48 - (_x1 - _x0) * _sc) / 2, (48 - (_y1 - _y0) * _sc) / 2
-            _thumbs[_r] = ''.join('M' + 'L'.join(f'{(x - _x0) * _sc + _ox:.1f} {(y - _y0) * _sc + _oy:.1f}' for i, (x, y) in enumerate(rg) if i % 2 == 0 or len(rg) < 40) + 'Z' for rg in _rings)
+            # 2026-12-13 가볍게: 읍면 경계를 합쳐 바깥 윤곽만, 44px 그림에 맞게 단순화(정수 좌표)
+            from shapely.geometry import Polygon as _Pg
+            from shapely.ops import unary_union as _uu
+            _sh = _uu([_Pg([((x - _x0) * _sc + _ox, (y - _y0) * _sc + _oy) for x, y in rg]).buffer(0) for rg in _rings if len(rg) > 2]).buffer(0.3).buffer(-0.3).simplify(0.45)
+            _parts = [g for g in getattr(_sh, 'geoms', [_sh]) if g.area > 0.8]
+            _thumbs[_r] = ''.join('M' + 'L'.join(f'{x:.0f} {y:.0f}' for x, y in list(g.exterior.coords)[:-1]) + 'Z' for g in _parts)
     _reg['munis'], _reg['neigh'], _reg['water'], _reg['_lazy'] = [], [], [], 1
-    for d in _reg.get('districts', []): d.pop('g', None)
+    for d in _reg.get('districts', []): d.pop('g', None); d.pop('ids', None)   # 2026-12-13: ids 는 pd 로 페이지에서 다시 만든다(가볍게)
 _g['thumbs'] = _thumbs
 geov = _gh.hexdigest()[:8]
 # 2026-12-05 디자인: 명소 사진이 없는 지역의 커버 사진 — scripts/photos.json 에서 지역 이름이 들어간 무료 사진(로컬 파일 있는 것)

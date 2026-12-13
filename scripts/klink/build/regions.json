@@ -448,6 +448,342 @@
 "ov": false
 },
 {
+"id": "seosan",
+"name": "서산",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeoju",
+"name": "여주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "icheon",
+"name": "이천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "cheongsong",
+"name": "청송",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "ulleungdo",
+"name": "울릉도",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "sancheong",
+"name": "산청",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "hapcheon",
+"name": "합천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "jinan",
+"name": "진안",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gokseong",
+"name": "곡성",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "sinan",
+"name": "신안",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gimhae",
+"name": "김해",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "geochang",
+"name": "거창",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "hamyang",
+"name": "함양",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "goryeong",
+"name": "고령",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeongcheon",
+"name": "영천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "cheongdo",
+"name": "청도",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "bonghwa",
+"name": "봉화",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yecheon",
+"name": "예천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "sangju",
+"name": "상주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gimcheon",
+"name": "김천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "uiseong",
+"name": "의성",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "goesan",
+"name": "괴산",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "chungju",
+"name": "충주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "boeun",
+"name": "보은",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeongdong",
+"name": "영동",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "okcheon",
+"name": "옥천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "nonsan",
+"name": "논산",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "seocheon",
+"name": "서천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yesan",
+"name": "예산",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "dangjin",
+"name": "당진",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "hongseong",
+"name": "홍성",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "wanju",
+"name": "완주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "jeongeup",
+"name": "정읍",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gimje",
+"name": "김제",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "imsil",
+"name": "임실",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "sunchang",
+"name": "순창",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeonggwang",
+"name": "영광",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "naju",
+"name": "나주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeongam",
+"name": "영암",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "jangheung",
+"name": "장흥",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "goheung",
+"name": "고흥",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gwangyang",
+"name": "광양",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "hwasun",
+"name": "화순",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "cheorwon",
+"name": "철원",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "hwacheon",
+"name": "화천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "taebaek",
+"name": "태백",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "sacheon",
+"name": "사천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "changnyeong",
+"name": "창녕",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
 "id": "tokyo",
 "name": "도쿄",
 "cc": "jp",

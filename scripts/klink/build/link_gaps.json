@@ -1,8 +1,8 @@
 {
  "date": "2026-12-13",
- "places": 1149,
- "linked": 607,
- "gaps": 542,
+ "places": 1435,
+ "linked": 615,
+ "gaps": 820,
  "note": "글이 연결되지 않은 장소. 이 장소 이름(keys 중 하나)이 본문에 나오는 맛집·제철 글이나 다른 여행 글(3번 이상 또는 제목)을 쓰면 다음 빌드에서 자동 연결",
  "regions": {
   "seoul": [
@@ -778,6 +778,14 @@
    }
   ],
   "geoje": [
+   {
+    "id": "geoje_windhill",
+    "name": "바람의 언덕",
+    "keys": [
+     "바람의 언덕",
+     "바람의"
+    ]
+   },
    {
     "id": "geoje_oedo",
     "name": "외도 보타니아",
@@ -2513,6 +2521,2159 @@
     "name": "밀양아리랑시장",
     "keys": [
      "밀양아리랑시장"
+    ]
+   }
+  ],
+  "seosan": [
+   {
+    "id": "seosan_haemi",
+    "name": "해미읍성",
+    "keys": [
+     "해미읍성"
+    ]
+   },
+   {
+    "id": "seosan_maae",
+    "name": "서산 용현리 마애여래삼존상",
+    "keys": [
+     "서산 용현리 마애여래삼존상",
+     "용현리",
+     "마애여래삼존상"
+    ]
+   },
+   {
+    "id": "seosan_gaesimsa",
+    "name": "개심사",
+    "keys": [
+     "개심사"
+    ]
+   },
+   {
+    "id": "seosan_ganwolam",
+    "name": "간월암",
+    "keys": [
+     "간월암"
+    ]
+   },
+   {
+    "id": "seosan_market",
+    "name": "서산동부전통시장",
+    "keys": [
+     "서산동부전통시장"
+    ]
+   },
+   {
+    "id": "seosan_samgil",
+    "name": "삼길포항",
+    "keys": [
+     "삼길포항"
+    ]
+   }
+  ],
+  "yeoju": [
+   {
+    "id": "yeoju_yeongneung",
+    "name": "세종대왕릉(영릉)",
+    "keys": [
+     "세종대왕릉(영릉)",
+     "세종대왕릉"
+    ]
+   },
+   {
+    "id": "yeoju_silleuksa",
+    "name": "신륵사",
+    "keys": [
+     "신륵사"
+    ]
+   },
+   {
+    "id": "yeoju_outlet",
+    "name": "여주 프리미엄 아울렛",
+    "keys": [
+     "여주 프리미엄 아울렛",
+     "프리미엄",
+     "아울렛"
+    ]
+   },
+   {
+    "id": "yeoju_dosaseang",
+    "name": "여주 도자세상",
+    "keys": [
+     "여주 도자세상",
+     "도자세상"
+    ]
+   },
+   {
+    "id": "yeoju_market",
+    "name": "여주한글시장",
+    "keys": [
+     "여주한글시장"
+    ]
+   },
+   {
+    "id": "yeoju_gangcheon",
+    "name": "강천섬",
+    "keys": [
+     "강천섬"
+    ]
+   }
+  ],
+  "icheon": [
+   {
+    "id": "icheon_ceramic",
+    "name": "이천 도자예술마을",
+    "keys": [
+     "이천 도자예술마을",
+     "도자예술마을"
+    ]
+   },
+   {
+    "id": "icheon_seolbong",
+    "name": "설봉공원",
+    "keys": [
+     "설봉공원"
+    ]
+   },
+   {
+    "id": "icheon_terme",
+    "name": "테르메덴",
+    "keys": [
+     "테르메덴"
+    ]
+   },
+   {
+    "id": "icheon_ssalbap",
+    "name": "이천 쌀밥 거리",
+    "keys": [
+     "이천 쌀밥 거리"
+    ]
+   },
+   {
+    "id": "icheon_outlet",
+    "name": "롯데프리미엄아울렛 이천",
+    "keys": [
+     "롯데프리미엄아울렛 이천",
+     "롯데프리미엄아울렛"
+    ]
+   },
+   {
+    "id": "icheon_market",
+    "name": "이천관고전통시장",
+    "keys": [
+     "이천관고전통시장"
+    ]
+   }
+  ],
+  "cheongsong": [
+   {
+    "id": "cheongsong_songso",
+    "name": "송소고택",
+    "keys": [
+     "송소고택"
+    ]
+   },
+   {
+    "id": "cheongsong_jusanji2",
+    "name": "청송 얼음골",
+    "keys": [
+     "청송 얼음골",
+     "얼음골"
+    ]
+   },
+   {
+    "id": "cheongsong_market",
+    "name": "청송시장",
+    "keys": [
+     "청송시장"
+    ]
+   },
+   {
+    "id": "cheongsong_museum",
+    "name": "청송 객주문학관",
+    "keys": [
+     "청송 객주문학관",
+     "객주문학관"
+    ]
+   }
+  ],
+  "ulleungdo": [
+   {
+    "id": "ulleungdo_dodong",
+    "name": "도동항",
+    "keys": [
+     "도동항"
+    ]
+   },
+   {
+    "id": "ulleungdo_haean",
+    "name": "행남 해안산책로",
+    "keys": [
+     "행남 해안산책로",
+     "해안산책로"
+    ]
+   },
+   {
+    "id": "ulleungdo_bongnae",
+    "name": "봉래폭포",
+    "keys": [
+     "봉래폭포"
+    ]
+   },
+   {
+    "id": "ulleungdo_nari",
+    "name": "나리분지",
+    "keys": [
+     "나리분지"
+    ]
+   },
+   {
+    "id": "ulleungdo_gwaneumdo",
+    "name": "관음도",
+    "keys": [
+     "관음도"
+    ]
+   },
+   {
+    "id": "ulleungdo_cable",
+    "name": "독도전망대 케이블카",
+    "keys": [
+     "독도전망대 케이블카",
+     "독도전망대"
+    ]
+   },
+   {
+    "id": "ulleungdo_dokdo",
+    "name": "독도 (배편)",
+    "keys": [
+     "독도 (배편)"
+    ]
+   }
+  ],
+  "sancheong": [
+   {
+    "id": "sancheong_namsa",
+    "name": "남사예담촌",
+    "keys": [
+     "남사예담촌"
+    ]
+   },
+   {
+    "id": "sancheong_donguibogam",
+    "name": "동의보감촌",
+    "keys": [
+     "동의보감촌"
+    ]
+   },
+   {
+    "id": "sancheong_daewonsa",
+    "name": "대원사",
+    "keys": [
+     "대원사"
+    ]
+   },
+   {
+    "id": "sancheong_jungsan",
+    "name": "중산리 (천왕봉 들머리)",
+    "keys": [
+     "중산리 (천왕봉 들머리)",
+     "중산리",
+     "천왕봉",
+     "들머리"
+    ]
+   },
+   {
+    "id": "sancheong_namgye",
+    "name": "남명 조식 유적",
+    "keys": [
+     "남명 조식 유적"
+    ]
+   },
+   {
+    "id": "sancheong_market",
+    "name": "산청시장",
+    "keys": [
+     "산청시장"
+    ]
+   }
+  ],
+  "hapcheon": [
+   {
+    "id": "hapcheon_haeinsa",
+    "name": "해인사",
+    "keys": [
+     "해인사"
+    ]
+   },
+   {
+    "id": "hapcheon_sorigil",
+    "name": "해인사 소리길",
+    "keys": [
+     "해인사 소리길",
+     "해인사",
+     "소리길"
+    ]
+   },
+   {
+    "id": "hapcheon_film",
+    "name": "합천영상테마파크",
+    "keys": [
+     "합천영상테마파크"
+    ]
+   },
+   {
+    "id": "hapcheon_hwangmae",
+    "name": "황매산",
+    "keys": [
+     "황매산"
+    ]
+   },
+   {
+    "id": "hapcheon_lake",
+    "name": "합천호",
+    "keys": [
+     "합천호"
+    ]
+   },
+   {
+    "id": "hapcheon_market",
+    "name": "합천시장",
+    "keys": [
+     "합천시장"
+    ]
+   }
+  ],
+  "jinan": [
+   {
+    "id": "jinan_maisan",
+    "name": "마이산",
+    "keys": [
+     "마이산"
+    ]
+   },
+   {
+    "id": "jinan_tapsa",
+    "name": "탑사",
+    "keys": []
+   },
+   {
+    "id": "jinan_yongdam",
+    "name": "용담호",
+    "keys": [
+     "용담호"
+    ]
+   },
+   {
+    "id": "jinan_unilam",
+    "name": "운일암반일암",
+    "keys": [
+     "운일암반일암"
+    ]
+   },
+   {
+    "id": "jinan_market",
+    "name": "진안고원시장",
+    "keys": [
+     "진안고원시장"
+    ]
+   },
+   {
+    "id": "jinan_museum",
+    "name": "진안 가위박물관",
+    "keys": [
+     "진안 가위박물관",
+     "가위박물관"
+    ]
+   }
+  ],
+  "gokseong": [
+   {
+    "id": "gokseong_train",
+    "name": "섬진강기차마을",
+    "keys": [
+     "섬진강기차마을"
+    ]
+   },
+   {
+    "id": "gokseong_rose",
+    "name": "곡성 장미공원",
+    "keys": [
+     "곡성 장미공원",
+     "장미공원"
+    ]
+   },
+   {
+    "id": "gokseong_dorimsa",
+    "name": "도림사",
+    "keys": [
+     "도림사"
+    ]
+   },
+   {
+    "id": "gokseong_taeansa",
+    "name": "태안사",
+    "keys": [
+     "태안사"
+    ]
+   },
+   {
+    "id": "gokseong_market",
+    "name": "곡성기차당시장",
+    "keys": [
+     "곡성기차당시장"
+    ]
+   }
+  ],
+  "sinan": [
+   {
+    "id": "sinan_purple",
+    "name": "퍼플섬 (반월·박지도)",
+    "keys": [
+     "퍼플섬 (반월·박지도)",
+     "퍼플섬",
+     "박지도"
+    ]
+   },
+   {
+    "id": "sinan_jeungdo",
+    "name": "증도 태평염전",
+    "keys": [
+     "증도 태평염전",
+     "태평염전"
+    ]
+   },
+   {
+    "id": "sinan_ujeon",
+    "name": "우전해변",
+    "keys": [
+     "우전해변"
+    ]
+   },
+   {
+    "id": "sinan_jeungdo_bridge",
+    "name": "짱뚱어다리",
+    "keys": [
+     "짱뚱어다리"
+    ]
+   },
+   {
+    "id": "sinan_bridge",
+    "name": "천사대교",
+    "keys": [
+     "천사대교"
+    ]
+   },
+   {
+    "id": "sinan_amtae",
+    "name": "기동삼거리 벽화",
+    "keys": [
+     "기동삼거리 벽화",
+     "기동삼거리"
+    ]
+   }
+  ],
+  "gimhae": [
+   {
+    "id": "gimhae_suro",
+    "name": "수로왕릉",
+    "keys": [
+     "수로왕릉"
+    ]
+   },
+   {
+    "id": "gimhae_museum",
+    "name": "국립김해박물관",
+    "keys": [
+     "국립김해박물관"
+    ]
+   },
+   {
+    "id": "gimhae_daeseong",
+    "name": "대성동 고분군",
+    "keys": [
+     "대성동 고분군",
+     "대성동",
+     "고분군"
+    ]
+   },
+   {
+    "id": "gimhae_gaya",
+    "name": "김해가야테마파크",
+    "keys": [
+     "김해가야테마파크"
+    ]
+   },
+   {
+    "id": "gimhae_bongha",
+    "name": "봉하마을",
+    "keys": [
+     "봉하마을"
+    ]
+   },
+   {
+    "id": "gimhae_market",
+    "name": "김해 동상시장",
+    "keys": [
+     "김해 동상시장",
+     "동상시장"
+    ]
+   }
+  ],
+  "geochang": [
+   {
+    "id": "geochang_suseungdae",
+    "name": "수승대",
+    "keys": [
+     "수승대"
+    ]
+   },
+   {
+    "id": "geochang_skywalk",
+    "name": "Y자형 출렁다리",
+    "keys": [
+     "Y자형 출렁다리",
+     "Y자형",
+     "출렁다리"
+    ]
+   },
+   {
+    "id": "geochang_hwanggye",
+    "name": "거창 황산마을",
+    "keys": [
+     "거창 황산마을",
+     "황산마을"
+    ]
+   },
+   {
+    "id": "geochang_changpo",
+    "name": "거창 창포원",
+    "keys": [
+     "거창 창포원",
+     "창포원"
+    ]
+   },
+   {
+    "id": "geochang_market",
+    "name": "거창시장",
+    "keys": [
+     "거창시장"
+    ]
+   },
+   {
+    "id": "geochang_gamaksan",
+    "name": "감악산",
+    "keys": [
+     "감악산"
+    ]
+   }
+  ],
+  "hamyang": [
+   {
+    "id": "hamyang_sangnim",
+    "name": "함양 상림",
+    "keys": [
+     "함양 상림"
+    ]
+   },
+   {
+    "id": "hamyang_gaepyeong",
+    "name": "개평한옥마을",
+    "keys": [
+     "개평한옥마을"
+    ]
+   },
+   {
+    "id": "hamyang_hwarim",
+    "name": "화림동 계곡 (농월정)",
+    "keys": [
+     "화림동 계곡 (농월정)",
+     "화림동",
+     "농월정"
+    ]
+   },
+   {
+    "id": "hamyang_obaek",
+    "name": "지리산 오도재·제일문",
+    "keys": [
+     "지리산 오도재·제일문",
+     "지리산",
+     "오도재",
+     "제일문"
+    ]
+   },
+   {
+    "id": "hamyang_market",
+    "name": "함양시장",
+    "keys": [
+     "함양시장"
+    ]
+   },
+   {
+    "id": "hamyang_seoam",
+    "name": "서암정사",
+    "keys": [
+     "서암정사"
+    ]
+   }
+  ],
+  "goryeong": [
+   {
+    "id": "goryeong_jisan",
+    "name": "지산동 고분군",
+    "keys": [
+     "지산동 고분군",
+     "지산동",
+     "고분군"
+    ]
+   },
+   {
+    "id": "goryeong_museum",
+    "name": "대가야박물관",
+    "keys": [
+     "대가야박물관"
+    ]
+   },
+   {
+    "id": "goryeong_experience",
+    "name": "대가야생활촌",
+    "keys": [
+     "대가야생활촌"
+    ]
+   },
+   {
+    "id": "goryeong_gaeshil",
+    "name": "개실마을",
+    "keys": [
+     "개실마을"
+    ]
+   },
+   {
+    "id": "goryeong_market",
+    "name": "대가야시장",
+    "keys": [
+     "대가야시장"
+    ]
+   },
+   {
+    "id": "goryeong_ureuk",
+    "name": "우륵박물관",
+    "keys": [
+     "우륵박물관"
+    ]
+   }
+  ],
+  "yeongcheon": [
+   {
+    "id": "yeongcheon_bohyeon",
+    "name": "보현산천문과학관",
+    "keys": [
+     "보현산천문과학관"
+    ]
+   },
+   {
+    "id": "yeongcheon_eunhaesa",
+    "name": "은해사",
+    "keys": [
+     "은해사"
+    ]
+   },
+   {
+    "id": "yeongcheon_imgo",
+    "name": "임고서원",
+    "keys": [
+     "임고서원"
+    ]
+   },
+   {
+    "id": "yeongcheon_wine",
+    "name": "영천 와이너리",
+    "keys": [
+     "영천 와이너리",
+     "와이너리"
+    ]
+   },
+   {
+    "id": "yeongcheon_market",
+    "name": "영천공설시장",
+    "keys": [
+     "영천공설시장"
+    ]
+   },
+   {
+    "id": "yeongcheon_byeolbit",
+    "name": "별별미술마을",
+    "keys": [
+     "별별미술마을"
+    ]
+   }
+  ],
+  "cheongdo": [
+   {
+    "id": "cheongdo_wine",
+    "name": "청도 와인터널",
+    "keys": [
+     "청도 와인터널",
+     "와인터널"
+    ]
+   },
+   {
+    "id": "cheongdo_unmunsa",
+    "name": "운문사",
+    "keys": [
+     "운문사"
+    ]
+   },
+   {
+    "id": "cheongdo_bull",
+    "name": "청도 소싸움경기장",
+    "keys": [
+     "청도 소싸움경기장",
+     "소싸움경기장"
+    ]
+   },
+   {
+    "id": "cheongdo_provence",
+    "name": "청도 프로방스",
+    "keys": [
+     "청도 프로방스",
+     "프로방스"
+    ]
+   },
+   {
+    "id": "cheongdo_gamnara",
+    "name": "청도 반시 직판장",
+    "keys": [
+     "청도 반시 직판장",
+     "직판장"
+    ]
+   },
+   {
+    "id": "cheongdo_market",
+    "name": "청도시장",
+    "keys": [
+     "청도시장"
+    ]
+   }
+  ],
+  "bonghwa": [
+   {
+    "id": "bonghwa_buncheon",
+    "name": "분천 산타마을",
+    "keys": [
+     "분천 산타마을",
+     "산타마을"
+    ]
+   },
+   {
+    "id": "bonghwa_cheongnyang",
+    "name": "청량산",
+    "keys": [
+     "청량산"
+    ]
+   },
+   {
+    "id": "bonghwa_arboretum",
+    "name": "국립백두대간수목원",
+    "keys": [
+     "국립백두대간수목원"
+    ]
+   },
+   {
+    "id": "bonghwa_dakssil",
+    "name": "닭실마을",
+    "keys": [
+     "닭실마을"
+    ]
+   },
+   {
+    "id": "bonghwa_market",
+    "name": "봉화상설시장",
+    "keys": [
+     "봉화상설시장"
+    ]
+   }
+  ],
+  "yecheon": [
+   {
+    "id": "yecheon_hoeryongpo",
+    "name": "회룡포",
+    "keys": [
+     "회룡포"
+    ]
+   },
+   {
+    "id": "yecheon_samgang",
+    "name": "삼강주막",
+    "keys": [
+     "삼강주막"
+    ]
+   },
+   {
+    "id": "yecheon_sky",
+    "name": "예천천문우주센터",
+    "keys": [
+     "예천천문우주센터"
+    ]
+   },
+   {
+    "id": "yecheon_seokgong",
+    "name": "석송령",
+    "keys": [
+     "석송령"
+    ]
+   },
+   {
+    "id": "yecheon_yongmunsa",
+    "name": "예천 용문사",
+    "keys": [
+     "예천 용문사",
+     "용문사"
+    ]
+   },
+   {
+    "id": "yecheon_market",
+    "name": "예천상설시장",
+    "keys": [
+     "예천상설시장"
+    ]
+   }
+  ],
+  "sangju": [
+   {
+    "id": "sangju_gyeongcheon",
+    "name": "경천섬",
+    "keys": [
+     "경천섬"
+    ]
+   },
+   {
+    "id": "sangju_bike",
+    "name": "상주자전거박물관",
+    "keys": [
+     "상주자전거박물관"
+    ]
+   },
+   {
+    "id": "sangju_gyeongcheondae",
+    "name": "경천대",
+    "keys": [
+     "경천대"
+    ]
+   },
+   {
+    "id": "sangju_namjang",
+    "name": "남장사",
+    "keys": [
+     "남장사"
+    ]
+   },
+   {
+    "id": "sangju_gotgam",
+    "name": "상주 곶감 (외남면)",
+    "keys": [
+     "상주 곶감 (외남면)",
+     "외남면"
+    ]
+   },
+   {
+    "id": "sangju_market",
+    "name": "상주중앙시장",
+    "keys": [
+     "상주중앙시장"
+    ]
+   }
+  ],
+  "gimcheon": [
+   {
+    "id": "gimcheon_jikjisa",
+    "name": "직지사",
+    "keys": [
+     "직지사"
+    ]
+   },
+   {
+    "id": "gimcheon_buhang",
+    "name": "부항댐 출렁다리·짚와이어",
+    "keys": [
+     "부항댐 출렁다리·짚와이어",
+     "부항댐",
+     "출렁다리",
+     "짚와이어"
+    ]
+   },
+   {
+    "id": "gimcheon_yeonhwaji",
+    "name": "연화지",
+    "keys": [
+     "연화지"
+    ]
+   },
+   {
+    "id": "gimcheon_market",
+    "name": "김천황금시장",
+    "keys": [
+     "김천황금시장"
+    ]
+   },
+   {
+    "id": "gimcheon_cheongam",
+    "name": "청암사",
+    "keys": [
+     "청암사"
+    ]
+   }
+  ],
+  "uiseong": [
+   {
+    "id": "uiseong_gounsa",
+    "name": "고운사",
+    "keys": [
+     "고운사"
+    ]
+   },
+   {
+    "id": "uiseong_sansuyu",
+    "name": "의성 산수유마을",
+    "keys": [
+     "의성 산수유마을",
+     "산수유마을"
+    ]
+   },
+   {
+    "id": "uiseong_tapri",
+    "name": "탑리리 오층석탑",
+    "keys": [
+     "탑리리 오층석탑",
+     "탑리리",
+     "오층석탑"
+    ]
+   },
+   {
+    "id": "uiseong_jorangdal",
+    "name": "조문국박물관",
+    "keys": [
+     "조문국박물관"
+    ]
+   },
+   {
+    "id": "uiseong_market",
+    "name": "의성전통시장",
+    "keys": [
+     "의성전통시장"
+    ]
+   },
+   {
+    "id": "uiseong_bingye",
+    "name": "빙계계곡",
+    "keys": [
+     "빙계계곡"
+    ]
+   }
+  ],
+  "goesan": [
+   {
+    "id": "goesan_sanmagi",
+    "name": "산막이옛길",
+    "keys": [
+     "산막이옛길"
+    ]
+   },
+   {
+    "id": "goesan_hwayang",
+    "name": "화양구곡",
+    "keys": [
+     "화양구곡"
+    ]
+   },
+   {
+    "id": "goesan_seonyu",
+    "name": "선유동계곡",
+    "keys": [
+     "선유동계곡"
+    ]
+   },
+   {
+    "id": "goesan_kimchi",
+    "name": "괴산 절임배추·한지체험",
+    "keys": [
+     "괴산 절임배추·한지체험",
+     "절임배추",
+     "한지체험"
+    ]
+   },
+   {
+    "id": "goesan_market",
+    "name": "괴산전통시장",
+    "keys": [
+     "괴산전통시장"
+    ]
+   },
+   {
+    "id": "goesan_chungmin",
+    "name": "괴산 연하협구름다리",
+    "keys": [
+     "괴산 연하협구름다리",
+     "연하협구름다리"
+    ]
+   }
+  ],
+  "chungju": [
+   {
+    "id": "chungju_hwalok",
+    "name": "활옥동굴",
+    "keys": [
+     "활옥동굴"
+    ]
+   },
+   {
+    "id": "chungju_tangeumdae",
+    "name": "탄금대",
+    "keys": [
+     "탄금대"
+    ]
+   },
+   {
+    "id": "chungju_suanbo",
+    "name": "수안보온천",
+    "keys": [
+     "수안보온천"
+    ]
+   },
+   {
+    "id": "chungju_jungang",
+    "name": "중앙탑사적공원",
+    "keys": [
+     "중앙탑사적공원"
+    ]
+   },
+   {
+    "id": "chungju_market",
+    "name": "충주 자유시장",
+    "keys": [
+     "충주 자유시장",
+     "자유시장"
+    ]
+   }
+  ],
+  "boeun": [
+   {
+    "id": "boeun_beopjusa",
+    "name": "법주사",
+    "keys": [
+     "법주사"
+    ]
+   },
+   {
+    "id": "boeun_pine",
+    "name": "정이품송",
+    "keys": [
+     "정이품송"
+    ]
+   },
+   {
+    "id": "boeun_sejo",
+    "name": "속리산 세조길",
+    "keys": [
+     "속리산 세조길",
+     "속리산",
+     "세조길"
+    ]
+   },
+   {
+    "id": "boeun_samnyeon",
+    "name": "삼년산성",
+    "keys": [
+     "삼년산성"
+    ]
+   },
+   {
+    "id": "boeun_seonbyeong",
+    "name": "선병국 가옥",
+    "keys": [
+     "선병국 가옥",
+     "선병국"
+    ]
+   },
+   {
+    "id": "boeun_market",
+    "name": "보은전통시장",
+    "keys": [
+     "보은전통시장"
+    ]
+   }
+  ],
+  "yeongdong": [
+   {
+    "id": "yeongdong_wollyu",
+    "name": "월류봉",
+    "keys": [
+     "월류봉"
+    ]
+   },
+   {
+    "id": "yeongdong_wine",
+    "name": "영동와인터널",
+    "keys": [
+     "영동와인터널"
+    ]
+   },
+   {
+    "id": "yeongdong_gugak",
+    "name": "국악체험촌",
+    "keys": [
+     "국악체험촌"
+    ]
+   },
+   {
+    "id": "yeongdong_nogeun",
+    "name": "노근리평화공원",
+    "keys": [
+     "노근리평화공원"
+    ]
+   },
+   {
+    "id": "yeongdong_okgye",
+    "name": "옥계폭포",
+    "keys": [
+     "옥계폭포"
+    ]
+   },
+   {
+    "id": "yeongdong_market",
+    "name": "영동전통시장",
+    "keys": [
+     "영동전통시장"
+    ]
+   }
+  ],
+  "okcheon": [
+   {
+    "id": "okcheon_jiyong",
+    "name": "정지용 생가·문학관",
+    "keys": [
+     "정지용 생가·문학관",
+     "정지용",
+     "문학관"
+    ]
+   },
+   {
+    "id": "okcheon_busodamak",
+    "name": "부소담악",
+    "keys": [
+     "부소담악"
+    ]
+   },
+   {
+    "id": "okcheon_yongam",
+    "name": "용암사 일출",
+    "keys": [
+     "용암사 일출",
+     "용암사"
+    ]
+   },
+   {
+    "id": "okcheon_hyangsu",
+    "name": "향수호수길",
+    "keys": [
+     "향수호수길"
+    ]
+   },
+   {
+    "id": "okcheon_market",
+    "name": "옥천시장",
+    "keys": [
+     "옥천시장"
+    ]
+   },
+   {
+    "id": "okcheon_jangnyeong",
+    "name": "옥천 구읍",
+    "keys": [
+     "옥천 구읍"
+    ]
+   }
+  ],
+  "nonsan": [
+   {
+    "id": "nonsan_gwanchoksa",
+    "name": "관촉사",
+    "keys": [
+     "관촉사"
+    ]
+   },
+   {
+    "id": "nonsan_tapjeong",
+    "name": "탑정호 출렁다리",
+    "keys": [
+     "탑정호 출렁다리",
+     "탑정호",
+     "출렁다리"
+    ]
+   },
+   {
+    "id": "nonsan_set",
+    "name": "선샤인랜드",
+    "keys": [
+     "선샤인랜드"
+    ]
+   },
+   {
+    "id": "nonsan_myeongjae",
+    "name": "명재고택",
+    "keys": [
+     "명재고택"
+    ]
+   },
+   {
+    "id": "nonsan_dondam",
+    "name": "돈암서원",
+    "keys": [
+     "돈암서원"
+    ]
+   },
+   {
+    "id": "nonsan_market",
+    "name": "논산화지시장",
+    "keys": [
+     "논산화지시장"
+    ]
+   }
+  ],
+  "seocheon": [
+   {
+    "id": "seocheon_ecorium",
+    "name": "국립생태원",
+    "keys": [
+     "국립생태원"
+    ]
+   },
+   {
+    "id": "seocheon_marine",
+    "name": "국립해양생물자원관",
+    "keys": [
+     "국립해양생물자원관"
+    ]
+   },
+   {
+    "id": "seocheon_skywalk",
+    "name": "장항스카이워크",
+    "keys": [
+     "장항스카이워크"
+    ]
+   },
+   {
+    "id": "seocheon_sinseong",
+    "name": "서천 갯벌 (유부도·송림)",
+    "keys": [
+     "서천 갯벌 (유부도·송림)",
+     "유부도"
+    ]
+   },
+   {
+    "id": "seocheon_dongbaek",
+    "name": "마량리 동백나무숲",
+    "keys": [
+     "마량리 동백나무숲",
+     "마량리",
+     "동백나무숲"
+    ]
+   },
+   {
+    "id": "seocheon_market",
+    "name": "서천특화시장",
+    "keys": [
+     "서천특화시장"
+    ]
+   }
+  ],
+  "yesan": [
+   {
+    "id": "yesan_sudeoksa",
+    "name": "수덕사",
+    "keys": [
+     "수덕사"
+    ]
+   },
+   {
+    "id": "yesan_yedang",
+    "name": "예당호 출렁다리",
+    "keys": [
+     "예당호 출렁다리",
+     "예당호",
+     "출렁다리"
+    ]
+   },
+   {
+    "id": "yesan_chusa",
+    "name": "추사고택",
+    "keys": [
+     "추사고택"
+    ]
+   },
+   {
+    "id": "yesan_market",
+    "name": "예산상설시장",
+    "keys": [
+     "예산상설시장"
+    ]
+   },
+   {
+    "id": "yesan_deoksan",
+    "name": "덕산온천",
+    "keys": [
+     "덕산온천"
+    ]
+   },
+   {
+    "id": "yesan_imjonseong",
+    "name": "임존성",
+    "keys": [
+     "임존성"
+    ]
+   }
+  ],
+  "dangjin": [
+   {
+    "id": "dangjin_waemok",
+    "name": "왜목마을",
+    "keys": [
+     "왜목마을"
+    ]
+   },
+   {
+    "id": "dangjin_sapgyo",
+    "name": "삽교호관광지",
+    "keys": [
+     "삽교호관광지"
+    ]
+   },
+   {
+    "id": "dangjin_solmoe",
+    "name": "솔뫼성지",
+    "keys": [
+     "솔뫼성지"
+    ]
+   },
+   {
+    "id": "dangjin_pilkyung",
+    "name": "필경사",
+    "keys": [
+     "필경사"
+    ]
+   },
+   {
+    "id": "dangjin_ami",
+    "name": "아미미술관",
+    "keys": [
+     "아미미술관"
+    ]
+   },
+   {
+    "id": "dangjin_market",
+    "name": "당진전통시장",
+    "keys": [
+     "당진전통시장"
+    ]
+   }
+  ],
+  "hongseong": [
+   {
+    "id": "hongseong_hongju",
+    "name": "홍주읍성",
+    "keys": [
+     "홍주읍성"
+    ]
+   },
+   {
+    "id": "hongseong_yongbong",
+    "name": "용봉산",
+    "keys": [
+     "용봉산"
+    ]
+   },
+   {
+    "id": "hongseong_haneul",
+    "name": "속동전망대",
+    "keys": [
+     "속동전망대"
+    ]
+   },
+   {
+    "id": "hongseong_market",
+    "name": "홍성전통시장",
+    "keys": [
+     "홍성전통시장"
+    ]
+   },
+   {
+    "id": "hongseong_manhae",
+    "name": "한용운 생가",
+    "keys": [
+     "한용운 생가",
+     "한용운"
+    ]
+   }
+  ],
+  "wanju": [
+   {
+    "id": "wanju_oseong",
+    "name": "오성한옥마을",
+    "keys": [
+     "오성한옥마을"
+    ]
+   },
+   {
+    "id": "wanju_daedunsan",
+    "name": "대둔산",
+    "keys": [
+     "대둔산"
+    ]
+   },
+   {
+    "id": "wanju_samnye",
+    "name": "삼례문화예술촌",
+    "keys": [
+     "삼례문화예술촌"
+    ]
+   },
+   {
+    "id": "wanju_songgwang",
+    "name": "송광사(완주)",
+    "keys": [
+     "송광사(완주)",
+     "송광사"
+    ]
+   },
+   {
+    "id": "wanju_gosan",
+    "name": "고산자연휴양림",
+    "keys": [
+     "고산자연휴양림"
+    ]
+   },
+   {
+    "id": "wanju_market",
+    "name": "삼례시장",
+    "keys": [
+     "삼례시장"
+    ]
+   }
+  ],
+  "jeongeup": [
+   {
+    "id": "jeongeup_naejang",
+    "name": "내장산",
+    "keys": [
+     "내장산"
+    ]
+   },
+   {
+    "id": "jeongeup_naejangsa",
+    "name": "내장사",
+    "keys": [
+     "내장사"
+    ]
+   },
+   {
+    "id": "jeongeup_museong",
+    "name": "무성서원",
+    "keys": [
+     "무성서원"
+    ]
+   },
+   {
+    "id": "jeongeup_donghak",
+    "name": "동학농민혁명기념관",
+    "keys": [
+     "동학농민혁명기념관"
+    ]
+   },
+   {
+    "id": "jeongeup_lake",
+    "name": "내장호",
+    "keys": [
+     "내장호"
+    ]
+   },
+   {
+    "id": "jeongeup_market",
+    "name": "정읍 샘고을시장",
+    "keys": [
+     "정읍 샘고을시장",
+     "샘고을시장"
+    ]
+   }
+  ],
+  "gimje": [
+   {
+    "id": "gimje_geumsansa",
+    "name": "금산사",
+    "keys": [
+     "금산사"
+    ]
+   },
+   {
+    "id": "gimje_byeokgolje",
+    "name": "벽골제",
+    "keys": [
+     "벽골제"
+    ]
+   },
+   {
+    "id": "gimje_arirang",
+    "name": "아리랑문학마을",
+    "keys": [
+     "아리랑문학마을"
+    ]
+   },
+   {
+    "id": "gimje_mangyeong",
+    "name": "망해사",
+    "keys": [
+     "망해사"
+    ]
+   },
+   {
+    "id": "gimje_moak",
+    "name": "모악산",
+    "keys": [
+     "모악산"
+    ]
+   },
+   {
+    "id": "gimje_market",
+    "name": "김제전통시장",
+    "keys": [
+     "김제전통시장"
+    ]
+   }
+  ],
+  "imsil": [
+   {
+    "id": "imsil_cheese",
+    "name": "임실치즈테마파크",
+    "keys": [
+     "임실치즈테마파크"
+    ]
+   },
+   {
+    "id": "imsil_okjeong",
+    "name": "옥정호 붕어섬",
+    "keys": [
+     "옥정호 붕어섬",
+     "옥정호",
+     "붕어섬"
+    ]
+   },
+   {
+    "id": "imsil_cheesevillage",
+    "name": "임실치즈마을",
+    "keys": [
+     "임실치즈마을"
+    ]
+   },
+   {
+    "id": "imsil_sanyang",
+    "name": "사선대",
+    "keys": [
+     "사선대"
+    ]
+   },
+   {
+    "id": "imsil_market",
+    "name": "임실시장",
+    "keys": [
+     "임실시장"
+    ]
+   }
+  ],
+  "sunchang": [
+   {
+    "id": "sunchang_gochujang",
+    "name": "순창 고추장마을",
+    "keys": [
+     "순창 고추장마을",
+     "고추장마을"
+    ]
+   },
+   {
+    "id": "sunchang_gangcheon",
+    "name": "강천산",
+    "keys": [
+     "강천산"
+    ]
+   },
+   {
+    "id": "sunchang_chaegye",
+    "name": "채계산 출렁다리",
+    "keys": [
+     "채계산 출렁다리",
+     "채계산",
+     "출렁다리"
+    ]
+   },
+   {
+    "id": "sunchang_yonggung",
+    "name": "용궐산 하늘길",
+    "keys": [
+     "용궐산 하늘길",
+     "용궐산",
+     "하늘길"
+    ]
+   },
+   {
+    "id": "sunchang_market",
+    "name": "순창전통시장",
+    "keys": [
+     "순창전통시장"
+    ]
+   },
+   {
+    "id": "sunchang_hunmong",
+    "name": "순창 향가오토캠핑장",
+    "keys": [
+     "순창 향가오토캠핑장",
+     "향가오토캠핑장"
+    ]
+   }
+  ],
+  "yeonggwang": [
+   {
+    "id": "yeonggwang_baeksu",
+    "name": "백수해안도로",
+    "keys": [
+     "백수해안도로"
+    ]
+   },
+   {
+    "id": "yeonggwang_bulgapsa",
+    "name": "불갑사",
+    "keys": [
+     "불갑사"
+    ]
+   },
+   {
+    "id": "yeonggwang_buddhism",
+    "name": "백제불교최초도래지",
+    "keys": [
+     "백제불교최초도래지"
+    ]
+   },
+   {
+    "id": "yeonggwang_garden",
+    "name": "칠산타워",
+    "keys": [
+     "칠산타워"
+    ]
+   },
+   {
+    "id": "yeonggwang_market",
+    "name": "영광터미널시장",
+    "keys": [
+     "영광터미널시장"
+    ]
+   }
+  ],
+  "naju": [
+   {
+    "id": "naju_gomtang",
+    "name": "나주곰탕 거리",
+    "keys": [
+     "나주곰탕 거리",
+     "나주곰탕"
+    ]
+   },
+   {
+    "id": "naju_moksa",
+    "name": "나주목 관아 (금성관)",
+    "keys": [
+     "나주목 관아 (금성관)",
+     "나주목",
+     "금성관"
+    ]
+   },
+   {
+    "id": "naju_yeongsanpo",
+    "name": "영산포 홍어거리·등대",
+    "keys": [
+     "영산포 홍어거리·등대",
+     "영산포",
+     "홍어거리"
+    ]
+   },
+   {
+    "id": "naju_museum",
+    "name": "국립나주박물관",
+    "keys": [
+     "국립나주박물관"
+    ]
+   },
+   {
+    "id": "naju_bulhoesa",
+    "name": "불회사",
+    "keys": [
+     "불회사"
+    ]
+   }
+  ],
+  "yeongam": [
+   {
+    "id": "yeongam_wolchul",
+    "name": "월출산 구름다리",
+    "keys": [
+     "월출산 구름다리",
+     "월출산",
+     "구름다리"
+    ]
+   },
+   {
+    "id": "yeongam_wangin",
+    "name": "왕인박사유적지",
+    "keys": [
+     "왕인박사유적지"
+    ]
+   },
+   {
+    "id": "yeongam_gurim",
+    "name": "구림마을",
+    "keys": [
+     "구림마을"
+    ]
+   },
+   {
+    "id": "yeongam_dogapsa",
+    "name": "도갑사",
+    "keys": [
+     "도갑사"
+    ]
+   },
+   {
+    "id": "yeongam_market",
+    "name": "영암 독천 낙지거리",
+    "keys": [
+     "영암 독천 낙지거리",
+     "낙지거리"
+    ]
+   },
+   {
+    "id": "yeongam_fcity",
+    "name": "코리아 인터내셔널 서킷",
+    "keys": [
+     "코리아 인터내셔널 서킷",
+     "코리아",
+     "인터내셔널"
+    ]
+   }
+  ],
+  "jangheung": [
+   {
+    "id": "jangheung_woodland",
+    "name": "정남진 편백숲 우드랜드",
+    "keys": [
+     "정남진 편백숲 우드랜드",
+     "정남진",
+     "편백숲",
+     "우드랜드"
+    ]
+   },
+   {
+    "id": "jangheung_tower",
+    "name": "정남진 전망대",
+    "keys": [
+     "정남진 전망대",
+     "정남진"
+    ]
+   },
+   {
+    "id": "jangheung_borimsa",
+    "name": "보림사",
+    "keys": [
+     "보림사"
+    ]
+   },
+   {
+    "id": "jangheung_cheonggwan",
+    "name": "천관산",
+    "keys": [
+     "천관산"
+    ]
+   },
+   {
+    "id": "jangheung_tamjin",
+    "name": "탐진강 수변공원",
+    "keys": [
+     "탐진강 수변공원",
+     "탐진강",
+     "수변공원"
+    ]
+   }
+  ],
+  "goheung": [
+   {
+    "id": "goheung_naro",
+    "name": "나로우주센터 우주과학관",
+    "keys": [
+     "나로우주센터 우주과학관",
+     "나로우주센터",
+     "우주과학관"
+    ]
+   },
+   {
+    "id": "goheung_sorokdo",
+    "name": "소록도",
+    "keys": [
+     "소록도"
+    ]
+   },
+   {
+    "id": "goheung_palyeongsan",
+    "name": "팔영산",
+    "keys": [
+     "팔영산"
+    ]
+   },
+   {
+    "id": "goheung_yeonhongdo",
+    "name": "연홍도",
+    "keys": [
+     "연홍도"
+    ]
+   },
+   {
+    "id": "goheung_namyeol",
+    "name": "남열해돋이해수욕장",
+    "keys": [
+     "남열해돋이해수욕장"
+    ]
+   },
+   {
+    "id": "goheung_market",
+    "name": "고흥전통시장",
+    "keys": [
+     "고흥전통시장"
+    ]
+   }
+  ],
+  "gwangyang": [
+   {
+    "id": "gwangyang_maehwa",
+    "name": "광양 매화마을",
+    "keys": [
+     "광양 매화마을",
+     "매화마을"
+    ]
+   },
+   {
+    "id": "gwangyang_bulgogi",
+    "name": "광양불고기 거리",
+    "keys": [
+     "광양불고기 거리",
+     "광양불고기"
+    ]
+   },
+   {
+    "id": "gwangyang_baegunsan",
+    "name": "백운산",
+    "keys": [
+     "백운산"
+    ]
+   },
+   {
+    "id": "gwangyang_wine",
+    "name": "광양와인동굴",
+    "keys": [
+     "광양와인동굴"
+    ]
+   },
+   {
+    "id": "gwangyang_lighthouse",
+    "name": "이순신대교 야경",
+    "keys": [
+     "이순신대교 야경",
+     "이순신대교"
+    ]
+   },
+   {
+    "id": "gwangyang_market",
+    "name": "광양 중마시장",
+    "keys": [
+     "광양 중마시장",
+     "중마시장"
+    ]
+   }
+  ],
+  "hwasun": [
+   {
+    "id": "hwasun_unjusa",
+    "name": "운주사",
+    "keys": [
+     "운주사"
+    ]
+   },
+   {
+    "id": "hwasun_dolmen",
+    "name": "화순 고인돌 유적",
+    "keys": [
+     "화순 고인돌 유적",
+     "고인돌"
+    ]
+   },
+   {
+    "id": "hwasun_jeokbyeok",
+    "name": "화순적벽",
+    "keys": [
+     "화순적벽"
+    ]
+   },
+   {
+    "id": "hwasun_ssangbong",
+    "name": "쌍봉사",
+    "keys": [
+     "쌍봉사"
+    ]
+   },
+   {
+    "id": "hwasun_oncheon",
+    "name": "화순 도곡온천",
+    "keys": [
+     "화순 도곡온천",
+     "도곡온천"
+    ]
+   },
+   {
+    "id": "hwasun_market",
+    "name": "화순고인돌전통시장",
+    "keys": [
+     "화순고인돌전통시장"
+    ]
+   }
+  ],
+  "cheorwon": [
+   {
+    "id": "cheorwon_jusang",
+    "name": "한탄강 주상절리길",
+    "keys": [
+     "한탄강 주상절리길",
+     "한탄강",
+     "주상절리길"
+    ]
+   },
+   {
+    "id": "cheorwon_goseok",
+    "name": "고석정",
+    "keys": [
+     "고석정"
+    ]
+   },
+   {
+    "id": "cheorwon_jiktang",
+    "name": "직탕폭포",
+    "keys": [
+     "직탕폭포"
+    ]
+   },
+   {
+    "id": "cheorwon_dmz",
+    "name": "철원 DMZ 안보관광",
+    "keys": [
+     "철원 DMZ 안보관광",
+     "DMZ",
+     "안보관광"
+    ]
+   },
+   {
+    "id": "cheorwon_birds",
+    "name": "철원 두루미 탐조",
+    "keys": [
+     "철원 두루미 탐조",
+     "두루미"
+    ]
+   },
+   {
+    "id": "cheorwon_market",
+    "name": "동송전통시장",
+    "keys": [
+     "동송전통시장"
+    ]
+   }
+  ],
+  "hwacheon": [
+   {
+    "id": "hwacheon_trout",
+    "name": "화천 산천어축제장",
+    "keys": [
+     "화천 산천어축제장",
+     "산천어축제장"
+    ]
+   },
+   {
+    "id": "hwacheon_sanso",
+    "name": "화천 산소길·숲으로다리",
+    "keys": [
+     "화천 산소길·숲으로다리",
+     "산소길",
+     "숲으로다리"
+    ]
+   },
+   {
+    "id": "hwacheon_paro",
+    "name": "파로호",
+    "keys": [
+     "파로호"
+    ]
+   },
+   {
+    "id": "hwacheon_peace",
+    "name": "평화의 댐",
+    "keys": [
+     "평화의 댐",
+     "평화의"
+    ]
+   },
+   {
+    "id": "hwacheon_bisugumi",
+    "name": "비수구미 마을",
+    "keys": [
+     "비수구미 마을",
+     "비수구미"
+    ]
+   },
+   {
+    "id": "hwacheon_market",
+    "name": "화천시장",
+    "keys": [
+     "화천시장"
+    ]
+   }
+  ],
+  "taebaek": [
+   {
+    "id": "taebaek_taebaeksan",
+    "name": "태백산",
+    "keys": [
+     "태백산"
+    ]
+   },
+   {
+    "id": "taebaek_geomnyongso",
+    "name": "검룡소",
+    "keys": [
+     "검룡소"
+    ]
+   },
+   {
+    "id": "taebaek_hwangji",
+    "name": "황지연못",
+    "keys": [
+     "황지연못"
+    ]
+   },
+   {
+    "id": "taebaek_coal",
+    "name": "태백석탄박물관",
+    "keys": [
+     "태백석탄박물관"
+    ]
+   },
+   {
+    "id": "taebaek_baramui",
+    "name": "매봉산 바람의 언덕",
+    "keys": [
+     "매봉산 바람의 언덕",
+     "매봉산",
+     "바람의"
+    ]
+   }
+  ],
+  "sacheon": [
+   {
+    "id": "sacheon_cablecar",
+    "name": "사천바다케이블카",
+    "keys": [
+     "사천바다케이블카"
+    ]
+   },
+   {
+    "id": "sacheon_sillan",
+    "name": "실안 낙조",
+    "keys": [
+     "실안 낙조"
+    ]
+   },
+   {
+    "id": "sacheon_aerospace",
+    "name": "항공우주박물관",
+    "keys": [
+     "항공우주박물관"
+    ]
+   },
+   {
+    "id": "sacheon_bridge",
+    "name": "삼천포대교",
+    "keys": [
+     "삼천포대교"
+    ]
+   },
+   {
+    "id": "sacheon_market",
+    "name": "삼천포 용궁수산시장",
+    "keys": [
+     "삼천포 용궁수산시장",
+     "삼천포",
+     "용궁수산시장"
+    ]
+   },
+   {
+    "id": "sacheon_namilda",
+    "name": "남일대해수욕장",
+    "keys": [
+     "남일대해수욕장"
+    ]
+   }
+  ],
+  "changnyeong": [
+   {
+    "id": "changnyeong_upo",
+    "name": "우포늪",
+    "keys": [
+     "우포늪"
+    ]
+   },
+   {
+    "id": "changnyeong_bugok",
+    "name": "부곡온천",
+    "keys": [
+     "부곡온천"
+    ]
+   },
+   {
+    "id": "changnyeong_hwawang",
+    "name": "화왕산",
+    "keys": [
+     "화왕산"
+    ]
+   },
+   {
+    "id": "changnyeong_mangu",
+    "name": "창녕 교동·송현동 고분군",
+    "keys": [
+     "창녕 교동·송현동 고분군",
+     "송현동",
+     "고분군"
+    ]
+   },
+   {
+    "id": "changnyeong_namji",
+    "name": "남지 유채꽃밭",
+    "keys": [
+     "남지 유채꽃밭",
+     "유채꽃밭"
+    ]
+   },
+   {
+    "id": "changnyeong_market",
+    "name": "창녕시장",
+    "keys": [
+     "창녕시장"
     ]
    }
   ],

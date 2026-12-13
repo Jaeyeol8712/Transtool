@@ -91,6 +91,155 @@ GU_T = {
  '완산구':['完山区','Wansan-gu','完山区'],'군산시':['群山市','Gunsan-si','群山市'],'목포시':['木浦市','Mokpo-si','木浦市'],'단양군':['丹阳郡','Danyang-gun','丹陽郡'],'포항시남구':['浦项市南区','Nam-gu, Pohang','浦項市南区'],'포항시북구':['浦项市北区','Buk-gu, Pohang','浦項市北区'],'속초시':['束草市','Sokcho-si','束草市'],'춘천시':['春川市','Chuncheon-si','春川市'],'통영시':['统营市','Tongyeong-si','統営市'],'울주군':['蔚州郡','Ulju-gun','蔚州郡'],'담양군':['潭阳郡','Damyang-gun','潭陽郡'],'가평군':['加平郡','Gapyeong-gun','加平郡'],'연수구':['延寿区','Yeonsu-gu','延寿区'],'남동구':['南洞区','Namdong-gu','南洞区'],'남구':['南区','Nam-gu','南区'],'부평구':['富平区','Bupyeong-gu','富平区'],'계양구':['桂阳区','Gyeyang-gu','桂陽区'],'수성구':['寿城区','Suseong-gu','寿城区'],'달서구':['达西区','Dalseo-gu','達西区'],'덕진구':['德津区','Deokjin-gu','徳津区'],
 }
 ZONES = {
+ 'seosan': [
+           ('seosan_z', ['seosan_haemi', 'seosan_maae', 'seosan_gaesimsa', 'seosan_ganwolam', 'seosan_market', 'seosan_samgil'], ['서산 전역', '瑞山全域', 'All of Seosan', '瑞山全域']),
+],
+ 'yeoju': [
+           ('yeoju_z', ['yeoju_yeongneung', 'yeoju_silleuksa', 'yeoju_outlet', 'yeoju_dosaseang', 'yeoju_market', 'yeoju_gangcheon'], ['여주 전역', '骊州全域', 'All of Yeoju', '驪州全域']),
+],
+ 'icheon': [
+           ('icheon_z', ['icheon_ceramic', 'icheon_seolbong', 'icheon_terme', 'icheon_ssalbap', 'icheon_outlet', 'icheon_market'], ['이천 전역', '利川全域', 'All of Icheon', '利川全域']),
+],
+ 'cheongsong': [
+           ('cheongsong_z', ['cheongsong_juwangsan', 'cheongsong_jusanji', 'cheongsong_songso', 'cheongsong_jusanji2', 'cheongsong_market', 'cheongsong_museum'], ['청송 전역', '青松全域', 'All of Cheongsong', '青松全域']),
+],
+ 'ulleungdo': [
+           ('ulleungdo_z', ['ulleungdo_dodong', 'ulleungdo_haean', 'ulleungdo_bongnae', 'ulleungdo_nari', 'ulleungdo_gwaneumdo', 'ulleungdo_cable', 'ulleungdo_dokdo'], ['울릉도 전역', '郁陵岛全域', 'All of Ulleungdo', '鬱陵島全域']),
+],
+ 'sancheong': [
+           ('sancheong_z', ['sancheong_namsa', 'sancheong_donguibogam', 'sancheong_daewonsa', 'sancheong_jungsan', 'sancheong_namgye', 'sancheong_market'], ['산청 전역', '山清全域', 'All of Sancheong', '山清全域']),
+],
+ 'hapcheon': [
+           ('hapcheon_z1', ['hapcheon_haeinsa', 'hapcheon_sorigil'], ['가야면 (해인사)', 'Gaya (Haeinsa)', 'Gaya (Haeinsa)', 'Gaya (Haeinsa)']),
+           ('hapcheon_z2', ['hapcheon_film', 'hapcheon_hwangmae', 'hapcheon_lake', 'hapcheon_market'], ['합천읍·합천호', 'Town & lake', 'Town & lake', 'Town & lake']),
+],
+ 'jinan': [
+           ('jinan_z', ['jinan_maisan', 'jinan_tapsa', 'jinan_yongdam', 'jinan_unilam', 'jinan_market', 'jinan_museum'], ['진안 전역', '镇安全域', 'All of Jinan', '鎮安全域']),
+],
+ 'gokseong': [
+           ('gokseong_z', ['gokseong_train', 'gokseong_railbike', 'gokseong_rose', 'gokseong_dorimsa', 'gokseong_taeansa', 'gokseong_market'], ['곡성 전역', '谷城全域', 'All of Gokseong', '谷城全域']),
+],
+ 'sinan': [
+           ('sinan_z', ['sinan_purple', 'sinan_jeungdo', 'sinan_ujeon', 'sinan_jeungdo_bridge', 'sinan_bridge', 'sinan_amtae'], ['신안 섬들', '新安全域', 'All of Sinan', '新安全域']),
+],
+ 'gimhae': [
+           ('gimhae_z1', ['gimhae_suro', 'gimhae_museum', 'gimhae_daeseong', 'gimhae_gaya', 'gimhae_market'], ['김해 시내 (가야 유적)', 'Downtown (Gaya sites)', 'Downtown (Gaya sites)', 'Downtown (Gaya sites)']),
+           ('gimhae_z2', ['gimhae_bongha'], ['진영 (봉하마을)', 'Jinyeong (Bongha)', 'Jinyeong (Bongha)', 'Jinyeong (Bongha)']),
+],
+ 'geochang': [
+           ('geochang_z', ['geochang_suseungdae', 'geochang_skywalk', 'geochang_hwanggye', 'geochang_changpo', 'geochang_market', 'geochang_gamaksan'], ['거창 전역', '居昌全域', 'All of Geochang', '居昌全域']),
+],
+ 'hamyang': [
+           ('hamyang_z', ['hamyang_sangnim', 'hamyang_gaepyeong', 'hamyang_hwarim', 'hamyang_obaek', 'hamyang_market', 'hamyang_seoam'], ['함양 전역', '咸阳全域', 'All of Hamyang', '咸陽全域']),
+],
+ 'goryeong': [
+           ('goryeong_z', ['goryeong_jisan', 'goryeong_museum', 'goryeong_experience', 'goryeong_gaeshil', 'goryeong_market', 'goryeong_ureuk'], ['고령 전역', '高灵全域', 'All of Goryeong', '高霊全域']),
+],
+ 'yeongcheon': [
+           ('yeongcheon_z1', ['yeongcheon_bohyeon', 'yeongcheon_byeolbit'], ['북쪽 (보현산·별빛)', 'North (Bohyeonsan)', 'North (Bohyeonsan)', 'North (Bohyeonsan)']),
+           ('yeongcheon_z2', ['yeongcheon_eunhaesa', 'yeongcheon_imgo', 'yeongcheon_wine', 'yeongcheon_market'], ['시내·은해사', 'Town & Eunhaesa', 'Town & Eunhaesa', 'Town & Eunhaesa']),
+],
+ 'cheongdo': [
+           ('cheongdo_z1', ['cheongdo_wine', 'cheongdo_bull', 'cheongdo_provence', 'cheongdo_gamnara', 'cheongdo_market'], ['청도·화양읍', 'Cheongdo & Hwayang', 'Cheongdo & Hwayang', 'Cheongdo & Hwayang']),
+           ('cheongdo_z2', ['cheongdo_unmunsa'], ['운문면 (운문사)', 'Unmun (Unmunsa)', 'Unmun (Unmunsa)', 'Unmun (Unmunsa)']),
+],
+ 'bonghwa': [
+           ('bonghwa_z', ['bonghwa_buncheon', 'bonghwa_cheongnyang', 'bonghwa_arboretum', 'bonghwa_dakssil', 'bonghwa_market'], ['봉화 전역', '奉化全域', 'All of Bonghwa', '奉化全域']),
+],
+ 'yecheon': [
+           ('yecheon_z', ['yecheon_hoeryongpo', 'yecheon_samgang', 'yecheon_sky', 'yecheon_seokgong', 'yecheon_yongmunsa', 'yecheon_market'], ['예천 전역', '醴泉全域', 'All of Yecheon', '醴泉全域']),
+],
+ 'sangju': [
+           ('sangju_z', ['sangju_gyeongcheon', 'sangju_bike', 'sangju_gyeongcheondae', 'sangju_namjang', 'sangju_gotgam', 'sangju_market'], ['상주 전역', '尚州全域', 'All of Sangju', '尚州全域']),
+],
+ 'gimcheon': [
+           ('gimcheon_z', ['gimcheon_jikjisa', 'gimcheon_buhang', 'gimcheon_yeonhwaji', 'gimcheon_market', 'gimcheon_cheongam'], ['김천 전역', '金泉全域', 'All of Gimcheon', '金泉全域']),
+],
+ 'uiseong': [
+           ('uiseong_z', ['uiseong_gounsa', 'uiseong_sansuyu', 'uiseong_tapri', 'uiseong_jorangdal', 'uiseong_market', 'uiseong_bingye'], ['의성 전역', '义城全域', 'All of Uiseong', '義城全域']),
+],
+ 'goesan': [
+           ('goesan_z', ['goesan_sanmagi', 'goesan_hwayang', 'goesan_seonyu', 'goesan_kimchi', 'goesan_market', 'goesan_chungmin'], ['괴산 전역', '槐山全域', 'All of Goesan', '槐山全域']),
+],
+ 'chungju': [
+           ('chungju_z1', ['chungju_hwalok', 'chungju_lake', 'chungju_tangeumdae', 'chungju_jungang', 'chungju_market'], ['충주 시내·호수', 'Town & lake', 'Town & lake', 'Town & lake']),
+           ('chungju_z2', ['chungju_suanbo'], ['수안보', 'Suanbo', 'Suanbo', 'Suanbo']),
+],
+ 'boeun': [
+           ('boeun_z', ['boeun_beopjusa', 'boeun_pine', 'boeun_sejo', 'boeun_samnyeon', 'boeun_seonbyeong', 'boeun_market'], ['보은 전역', '报恩全域', 'All of Boeun', '報恩全域']),
+],
+ 'yeongdong': [
+           ('yeongdong_z', ['yeongdong_wollyu', 'yeongdong_wine', 'yeongdong_gugak', 'yeongdong_nogeun', 'yeongdong_okgye', 'yeongdong_market'], ['영동 전역', '永同全域', 'All of Yeongdong', '永同全域']),
+],
+ 'okcheon': [
+           ('okcheon_z', ['okcheon_jiyong', 'okcheon_busodamak', 'okcheon_yongam', 'okcheon_hyangsu', 'okcheon_market', 'okcheon_jangnyeong'], ['옥천 전역', '沃川全域', 'All of Okcheon', '沃川全域']),
+],
+ 'nonsan': [
+           ('nonsan_z', ['nonsan_gwanchoksa', 'nonsan_tapjeong', 'nonsan_set', 'nonsan_myeongjae', 'nonsan_dondam', 'nonsan_market'], ['논산 전역', '论山全域', 'All of Nonsan', '論山全域']),
+],
+ 'seocheon': [
+           ('seocheon_z', ['seocheon_ecorium', 'seocheon_marine', 'seocheon_skywalk', 'seocheon_sinseong', 'seocheon_dongbaek', 'seocheon_market'], ['서천 전역', '舒川全域', 'All of Seocheon', '舒川全域']),
+],
+ 'yesan': [
+           ('yesan_z', ['yesan_sudeoksa', 'yesan_yedang', 'yesan_chusa', 'yesan_market', 'yesan_deoksan', 'yesan_imjonseong'], ['예산 전역', '礼山全域', 'All of Yesan', '礼山全域']),
+],
+ 'dangjin': [
+           ('dangjin_z', ['dangjin_waemok', 'dangjin_sapgyo', 'dangjin_solmoe', 'dangjin_pilkyung', 'dangjin_ami', 'dangjin_market'], ['당진 전역', '唐津全域', 'All of Dangjin', '唐津全域']),
+],
+ 'hongseong': [
+           ('hongseong_z', ['hongseong_namdang', 'hongseong_hongju', 'hongseong_yongbong', 'hongseong_haneul', 'hongseong_market', 'hongseong_manhae'], ['홍성 전역', '洪城全域', 'All of Hongseong', '洪城全域']),
+],
+ 'wanju': [
+           ('wanju_z', ['wanju_oseong', 'wanju_daedunsan', 'wanju_samnye', 'wanju_songgwang', 'wanju_gosan', 'wanju_market'], ['완주 전역', '完州全域', 'All of Wanju', '完州全域']),
+],
+ 'jeongeup': [
+           ('jeongeup_z', ['jeongeup_naejang', 'jeongeup_naejangsa', 'jeongeup_museong', 'jeongeup_donghak', 'jeongeup_lake', 'jeongeup_market'], ['정읍 전역', '井邑全域', 'All of Jeongeup', '井邑全域']),
+],
+ 'gimje': [
+           ('gimje_z', ['gimje_geumsansa', 'gimje_byeokgolje', 'gimje_arirang', 'gimje_mangyeong', 'gimje_moak', 'gimje_market'], ['김제 전역', '金堤全域', 'All of Gimje', '金堤全域']),
+],
+ 'imsil': [
+           ('imsil_z', ['imsil_cheese', 'imsil_okjeong', 'imsil_cheesevillage', 'imsil_sanyang', 'imsil_market'], ['임실 전역', '任实全域', 'All of Imsil', '任実全域']),
+],
+ 'sunchang': [
+           ('sunchang_z', ['sunchang_gochujang', 'sunchang_gangcheon', 'sunchang_chaegye', 'sunchang_yonggung', 'sunchang_market', 'sunchang_hunmong'], ['순창 전역', '淳昌全域', 'All of Sunchang', '淳昌全域']),
+],
+ 'yeonggwang': [
+           ('yeonggwang_z', ['yeonggwang_gulbi', 'yeonggwang_baeksu', 'yeonggwang_bulgapsa', 'yeonggwang_buddhism', 'yeonggwang_garden', 'yeonggwang_market'], ['영광 전역', '灵光全域', 'All of Yeonggwang', '霊光全域']),
+],
+ 'naju': [
+           ('naju_z', ['naju_gomtang', 'naju_moksa', 'naju_yeongsanpo', 'naju_museum', 'naju_bulhoesa', 'naju_pear'], ['나주 전역', '罗州全域', 'All of Naju', '羅州全域']),
+],
+ 'yeongam': [
+           ('yeongam_z', ['yeongam_wolchul', 'yeongam_wangin', 'yeongam_gurim', 'yeongam_dogapsa', 'yeongam_market', 'yeongam_fcity'], ['영암 전역', '灵岩全域', 'All of Yeongam', '霊岩全域']),
+],
+ 'jangheung': [
+           ('jangheung_z', ['jangheung_woodland', 'jangheung_tower', 'jangheung_samhap', 'jangheung_borimsa', 'jangheung_cheonggwan', 'jangheung_tamjin'], ['장흥 전역', '长兴全域', 'All of Jangheung', '長興全域']),
+],
+ 'goheung': [
+           ('goheung_z', ['goheung_naro', 'goheung_sorokdo', 'goheung_palyeongsan', 'goheung_yeonhongdo', 'goheung_namyeol', 'goheung_market'], ['고흥 전역', '高兴全域', 'All of Goheung', '高興全域']),
+],
+ 'gwangyang': [
+           ('gwangyang_z', ['gwangyang_maehwa', 'gwangyang_bulgogi', 'gwangyang_baegunsan', 'gwangyang_wine', 'gwangyang_lighthouse', 'gwangyang_market'], ['광양 전역', '光阳全域', 'All of Gwangyang', '光陽全域']),
+],
+ 'hwasun': [
+           ('hwasun_z', ['hwasun_unjusa', 'hwasun_dolmen', 'hwasun_jeokbyeok', 'hwasun_ssangbong', 'hwasun_oncheon', 'hwasun_market'], ['화순 전역', '和顺全域', 'All of Hwasun', '和順全域']),
+],
+ 'cheorwon': [
+           ('cheorwon_z', ['cheorwon_jusang', 'cheorwon_goseok', 'cheorwon_jiktang', 'cheorwon_dmz', 'cheorwon_birds', 'cheorwon_market'], ['철원 전역', '铁原全域', 'All of Cheorwon', '鉄原全域']),
+],
+ 'hwacheon': [
+           ('hwacheon_z', ['hwacheon_trout', 'hwacheon_sanso', 'hwacheon_paro', 'hwacheon_peace', 'hwacheon_bisugumi', 'hwacheon_market'], ['화천 전역', '华川全域', 'All of Hwacheon', '華川全域']),
+],
+ 'taebaek': [
+           ('taebaek_z', ['taebaek_taebaeksan', 'taebaek_geomnyongso', 'taebaek_hwangji', 'taebaek_coal', 'taebaek_baramui', 'taebaek_market'], ['태백 전역', '太白全域', 'All of Taebaek', '太白全域']),
+],
+ 'sacheon': [
+           ('sacheon_z', ['sacheon_cablecar', 'sacheon_sillan', 'sacheon_aerospace', 'sacheon_bridge', 'sacheon_market', 'sacheon_namilda'], ['사천 전역', '泗川全域', 'All of Sacheon', '泗川全域']),
+],
+ 'changnyeong': [
+           ('changnyeong_z', ['changnyeong_upo', 'changnyeong_bugok', 'changnyeong_hwawang', 'changnyeong_mangu', 'changnyeong_namji', 'changnyeong_market'], ['창녕 전역', '昌宁全域', 'All of Changnyeong', '昌寧全域']),
+],
  'goseong': [
            ('goseong_z_north', ['goseong_unification', 'goseong_hwajinpo', 'goseong_castle', 'goseong_geonbongsa', 'goseong_geojin'], ['북쪽 (전망대·화진포·거진)', '北部', 'North (observatory, Hwajinpo)', '北部']),
            ('goseong_z_south', ['goseong_wanggok', 'goseong_cheonhakjeong', 'goseong_ayajin'], ['남쪽 해안 (왕곡마을·천학정)', '南部海岸', 'South coast', '南の海岸']),

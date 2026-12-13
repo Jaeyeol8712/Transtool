@@ -399,6 +399,292 @@ miryang_pyochungsa palace miryang 35.5328 128.9594 1 day | 표충사|表忠寺|P
 miryang_wiyangji nature miryang 35.5463 128.7159 0.75 day | 위양지|位良池|Wiyangji Pond|位良池 | 봄 이팝나무 연못 | Pond framed by white blossoms in spring | 밀양시 부북면 위양리
 miryang_maneosa palace miryang 35.4541 128.8470 0.75 day | 만어사|万鱼寺|Maneosa Temple|万魚寺 | 소리 나는 너덜 바위 절 | Temple above a field of ringing rocks | 밀양시 삼랑진읍 만어로 776
 miryang_market food miryang 35.4880 128.7510 1 day lunch | 밀양아리랑시장|密阳阿里郎市场|Miryang Arirang Market|密陽アリラン市場 | 시내 전통시장 · 돼지국밥 | Downtown market; try pork soup | 밀양시 내일동
+seosan_haemi palace seosan 36.7132 126.5491 1 day | 해미읍성|海美邑城|Haemieupseong Fortress|海美邑城 | 조선 성곽 안을 걷는 읍성 | Joseon walled town you can walk inside | 서산시 해미면 남문2로 143
+seosan_maae palace seosan 36.7770 126.6170 0.75 day | 서산 용현리 마애여래삼존상|瑞山磨崖三尊佛|Seosan Rock-carved Buddha Triad|瑞山磨崖三尊仏 | '백제의 미소' 바위 불상 | Rock Buddha triad called the Smile of Baekje | 서산시 운산면 용현리
+seosan_gaesimsa palace seosan 36.7469 126.5902 1 day | 개심사|开心寺|Gaesimsa Temple|開心寺 | 휜 기둥 건물과 봄 왕벚꽃 절 | Temple of curved pillars and spring cherry blossoms | 서산시 운산면 개심사로 321-86
+seosan_ganwolam palace seosan 36.6037 126.4112 0.75 eve | 간월암|看月庵|Ganworam Hermitage|看月庵 | 물때 따라 섬이 되는 암자 · 노을 | Tidal-island hermitage, sunset spot | 서산시 부석면 간월도리
+seosan_market food seosan 36.7826 126.4558 1 day lunch | 서산동부전통시장|瑞山东部传统市场|Seosan Dongbu Market|瑞山東部市場 | 굴·해산물 시장 | Market for oysters and seafood | 서산시 동문동
+seosan_samgil nature seosan 37.0043 126.4533 1 day | 삼길포항|三吉浦港|Samgilpo Port|三吉浦港 | 배 위 회 먹거리 항구 | Port known for sashimi bought off boats | 서산시 대산읍 화곡리
+yeoju_yeongneung palace yeoju 37.3048 127.6133 1 day | 세종대왕릉(영릉)|世宗大王陵|Tomb of King Sejong (Yeongneung)|世宗大王陵 | 세종대왕 왕릉 · 유네스코 세계유산 | King Sejong's royal tomb, UNESCO site | 여주시 세종대왕면 영릉로 269-50
+yeoju_silleuksa palace yeoju 37.3008 127.6548 1 day | 신륵사|神勒寺|Silleuksa Temple|神勒寺 | 남한강 바위 위 강변 절 | Riverside temple on rocks over the Namhangang | 여주시 신륵사길 73
+yeoju_outlet shop yeoju 37.2414 127.6125 2 day | 여주 프리미엄 아울렛|骊州名牌折扣店|Yeoju Premium Outlets|驪州プレミアムアウトレット | 큰 명품 아울렛 | Large designer outlet mall | 여주시 명품로 360
+yeoju_dosaseang palace yeoju 37.2930 127.6500 1 day | 여주 도자세상|骊州陶瓷世界|Yeoju Ceramics World|驪州陶磁世界 | 도자기 전시와 체험 | Pottery exhibits and workshops | 여주시 신륵사길 7
+yeoju_market food yeoju 37.2970 127.6380 1 day lunch | 여주한글시장|骊州韩文市场|Yeoju Hangeul Market|驪州ハングル市場 | 5일장·먹거리 | Five-day market and street food | 여주시 하동
+yeoju_gangcheon nature yeoju 37.2367 127.6932 1 day | 강천섬|江川岛|Gangcheonseom Island|江川島 | 은행나무 강섬 산책 | River island walk with ginkgo trees | 여주시 강천면 굴암리
+icheon_ceramic palace icheon 37.2830 127.4700 1 day | 이천 도자예술마을|利川陶艺村|Icheon Ceramic Art Village|利川陶芸村 | 공방 골목과 도자기 | Pottery workshop lanes | 이천시 신둔면 도자예술로
+icheon_seolbong nature icheon 37.2757 127.4258 1 day | 설봉공원|雪峰公园|Seolbong Park|雪峰公園 | 호수와 도자 미술관 공원 | Lake park with a ceramics museum | 이천시 경충대로 2697번길
+icheon_terme fun icheon 37.2550 127.4900 2 day | 테르메덴|特尔梅登|Termeden|テルメデン | 온천 스파 리조트 | Hot spring spa resort | 이천시 모가면 사실로 988
+icheon_ssalbap food icheon 37.2560 127.4580 1 day lunch | 이천 쌀밥 거리|利川米饭街|Icheon Rice Meal Street|利川ご飯通り | 돌솥 쌀밥 한정식 식당가 | Restaurants for stone-pot rice set meals | 이천시 사음동
+icheon_outlet shop icheon 37.2428 127.3979 2 day | 롯데프리미엄아울렛 이천|乐天名牌折扣店|Lotte Premium Outlets Icheon|ロッテアウトレット利川 | 큰 아울렛 | Large outlet mall | 이천시 호법면 덕평로
+icheon_market food icheon 37.2790 127.4420 1 am | 이천관고전통시장|利川官库传统市场|Icheon Gwango Market|利川官庫市場 | 5일장(2·7일) | Five-day market (dates ending 2 and 7) | 이천시 관고동
+cheongsong_juwangsan nature cheongsong 36.3950 129.1490 2.5 day | 주왕산|周王山|Juwangsan National Park|周王山 | 바위 봉우리와 폭포 계곡 | Rock peaks and waterfall gorge | 청송군 주왕산면 공원길
+cheongsong_jusanji nature cheongsong 36.3626 129.1901 1 am | 주산지|注山池|Jusanji Pond|注山池 | 물속 왕버들 호수 · 새벽 물안개 | Pond with willows growing from the water, misty at dawn | 청송군 주왕산면 주산지길
+cheongsong_songso palace cheongsong 36.4362 129.0264 0.75 day | 송소고택|松韶古宅|Songso Old House|松韶古宅 | 아흔아홉 칸 고택 | Grand 99-room traditional house | 청송군 파천면 송소고택길 15-2
+cheongsong_jusanji2 nature cheongsong 36.4500 128.9800 1 day | 청송 얼음골|青松冰谷|Cheongsong Eoreumgol|青松氷谷 | 여름 얼음 계곡과 인공 빙벽 | Ice valley and winter ice wall | 청송군 주왕산면 팔각산로
+cheongsong_market food cheongsong 36.4356 129.0529 1 day lunch | 청송시장|青松市场|Cheongsong Market|青松市場 | 사과·달기약수 닭백숙 먹거리 | Apples and mineral-water chicken soup | 청송군 청송읍 월막리
+cheongsong_museum palace cheongsong 36.4270 129.0600 0.75 day | 청송 객주문학관|青松客主文学馆|Cheongsong Gaekju Literature Museum|青松客主文学館 | 소설 '객주' 문학관 | Museum for the novel Gaekju | 청송군 진보면 경동로 4590
+ulleungdo_dodong food ulleungdo 37.4809 130.9093 1 day lunch | 도동항|道洞港|Dodong Port|道洞港 | 섬 입구 항구 · 오징어·홍합밥 | Island gateway port; squid and mussel rice | 울릉군 울릉읍 도동리
+ulleungdo_haean nature ulleungdo 37.4830 130.9100 1.5 day | 행남 해안산책로|杏南海岸步道|Haengnam Coastal Trail|杏南海岸遊歩道 | 바다 절벽 따라 걷는 길 | Cliffside coastal walk | 울릉군 울릉읍 도동리
+ulleungdo_bongnae nature ulleungdo 37.4983 130.8833 1 day | 봉래폭포|蓬莱瀑布|Bongnae Falls|蓬莱滝 | 숲속 3단 폭포 | Three-tier forest waterfall | 울릉군 울릉읍 저동리
+ulleungdo_nari nature ulleungdo 37.5205 130.8713 1.5 day | 나리분지|罗里盆地|Nari Basin|羅里盆地 | 화산 분지 마을과 너와집 | Volcanic basin village with shingle houses | 울릉군 북면 나리
+ulleungdo_gwaneumdo nature ulleungdo 37.5435 130.9214 1 day | 관음도|观音岛|Gwaneumdo Island|観音島 | 다리로 건너는 작은 섬 | Islet reached by footbridge | 울릉군 북면 천부리
+ulleungdo_cable fun ulleungdo 37.4815 130.9022 1 day | 독도전망대 케이블카|独岛瞭望台缆车|Dokdo Observatory Cable Car|独島展望台ケーブルカー | 맑은 날 독도가 보이는 전망대 | Lookout where Dokdo shows on clear days | 울릉군 울릉읍 도동리
+ulleungdo_dokdo nature ulleungdo 37.2421 131.8647 3 day | 독도 (배편)|独岛|Dokdo (by ferry)|独島 | 울릉도에서 배로 가는 섬 · 날씨 따라 접안 | Islets by ferry from Ulleungdo; landing depends on weather | 울릉군 울릉읍 독도리
+sancheong_namsa palace sancheong 35.2810 127.9010 1 day | 남사예담촌|南沙艺潭村|Namsa Yedam Village|南沙芸潭村 | 옛 담장과 고택 마을 | Village of old stone walls and houses | 산청군 단성면 남사리
+sancheong_donguibogam palace sancheong 35.4393 127.8281 1.5 day | 동의보감촌|东医宝鉴村|Donguibogam Village|東医宝鑑村 | 한방 테마 공원 | Herbal medicine theme park | 산청군 금서면 동의보감로555번길 45
+sancheong_daewonsa palace sancheong 35.3000 127.7600 1 day | 대원사|大源寺|Daewonsa Temple|大源寺 | 지리산 계곡 비구니 절 | Jirisan valley temple | 산청군 삼장면 대원사길 455
+sancheong_jungsan nature sancheong 35.2700 127.7350 4 am | 중산리 (천왕봉 들머리)|中山里|Jungsan-ri (Cheonwangbong trailhead)|中山里 | 지리산 천왕봉 최단 등산로 | Shortest trail to Jirisan's top peak | 산청군 시천면 중산리
+sancheong_namgye palace sancheong 35.2700 127.8300 1 day | 남명 조식 유적|南冥遗迹|Nammyeong Jo Sik Site|南冥遺跡 | 남명기념관·산천재 | Memorial hall of scholar Jo Sik | 산청군 시천면 남명로
+sancheong_market food sancheong 35.4150 127.8762 1 day lunch | 산청시장|山清市场|Sancheong Market|山清市場 | 약초 5일장 | Five-day herb market | 산청군 산청읍 산청리
+hapcheon_haeinsa palace hapcheon 35.8010 128.0980 2 day | 해인사|海印寺|Haeinsa Temple|海印寺 | 팔만대장경 장경판전 · 유네스코 | Home of the Tripitaka Koreana, UNESCO | 합천군 가야면 해인사길 122
+hapcheon_sorigil nature hapcheon 35.7850 128.1180 1 day | 해인사 소리길|海印寺声音路|Haeinsa Sorigil Trail|海印寺ソリギル | 홍류동 계곡 숲길 | Forest trail along Hongnyudong valley | 합천군 가야면 소리길
+hapcheon_film palace hapcheon 35.5489 128.0715 1.5 day | 합천영상테마파크|陕川影视主题公园|Hapcheon Film Theme Park|陜川映像テーマパーク | 1920~80년대 거리 촬영 세트 | Film set of 1920s–80s streets | 합천군 용주면 합천호수로 757
+hapcheon_hwangmae nature hapcheon 35.5340 127.9850 2 day | 황매산|黄梅山|Hwangmaesan|黄梅山 | 봄 철쭉·가을 억새 능선 | Azaleas in spring, silver grass in autumn | 합천군 가회면 황매산공원길
+hapcheon_lake nature hapcheon 35.5789 128.0191 1 eve | 합천호|陕川湖|Hapcheon Lake|陜川湖 | 호숫가 드라이브와 회양관광단지 | Lakeside drive and resort | 합천군 봉산면
+hapcheon_market food hapcheon 35.5660 128.1660 1 day lunch | 합천시장|陕川市场|Hapcheon Market|陜川市場 | 돼지국밥 읍내 시장 | Town market known for pork soup | 합천군 합천읍 합천리
+jinan_maisan nature jinan 35.7570 127.4110 2 day | 마이산|马耳山|Maisan|馬耳山 | 말 귀 모양 두 봉우리 | Twin peaks shaped like horse ears | 진안군 마령면 마이산남로
+jinan_tapsa palace jinan 35.7590 127.4130 1 day | 탑사|塔寺|Tapsa Temple|塔寺 | 돌탑 수십 기가 선 절 | Temple of dozens of stone towers | 진안군 마령면 마이산남로 367
+jinan_yongdam nature jinan 35.8938 127.4954 1 day | 용담호|龙潭湖|Yongdam Lake|龍潭湖 | 산 사이 큰 호수 드라이브 | Large mountain lake drive | 진안군 용담면
+jinan_unilam nature jinan 35.9790 127.4014 1 day | 운일암반일암|云日岩半日岩|Unilam Banilam Valley|雲日岩半日岩 | 바위 계곡 · 구름다리 | Rocky gorge with a suspension bridge | 진안군 주천면 대불리
+jinan_market food jinan 35.7910 127.4250 1 day lunch | 진안고원시장|镇安高原市场|Jinan Gowon Market|鎮安高原市場 | 홍삼·흑돼지 먹거리 | Red ginseng and black pork | 진안군 진안읍 진안리
+jinan_museum palace jinan 35.7950 127.4200 0.75 day | 진안 가위박물관|镇安剪刀博物馆|Jinan Scissors Museum|鎮安ハサミ博物館 | 세계 가위 전시 | Museum of scissors from around the world | 진안군 진안읍 거북바위로 3길
+gokseong_train fun gokseong 35.2778 127.3095 1.5 day | 섬진강기차마을|蟾津江火车村|Seomjingang Train Village|蟾津江汽車村 | 옛 곡성역과 증기기관차 | Old station and steam train rides | 곡성군 오곡면 기차마을로 232
+gokseong_railbike fun gokseong 35.2590 127.3493 1 day | 섬진강 레일바이크|蟾津江铁路自行车|Seomjingang Rail Bike|蟾津江レールバイク | 강변 옛 철길 레일바이크 | Rail bikes on the old riverside line | 곡성군 오곡면 침곡리
+gokseong_rose nature gokseong 35.2790 127.2960 0.75 day | 곡성 장미공원|谷城玫瑰公园|Gokseong Rose Garden|谷城バラ公園 | 5월 장미 정원 | Rose garden blooming in May | 곡성군 오곡면 기차마을로 232
+gokseong_dorimsa palace gokseong 35.2420 127.3110 1 day | 도림사|道林寺|Dorimsa Temple|道林寺 | 동악산 계곡 절 | Valley temple on Dongaksan | 곡성군 곡성읍 도림로 175
+gokseong_taeansa palace gokseong 35.1316 127.3865 1 day | 태안사|泰安寺|Taeansa Temple|泰安寺 | 숲길 끝 조용한 절 | Quiet temple at the end of a forest path | 곡성군 죽곡면 태안로 622-215
+gokseong_market food gokseong 35.2820 127.2930 1 day lunch | 곡성기차당시장|谷城火车堂市场|Gokseong Market|谷城市場 | 읍내 5일장 | Town five-day market | 곡성군 곡성읍 읍내리
+sinan_purple nature sinan 34.7158 126.1141 2 day | 퍼플섬 (반월·박지도)|紫色岛|Purple Island (Banwol & Bakji)|パープル島 | 보라색 다리와 마을 섬 | Island of purple bridges and houses | 신안군 안좌면 반월리
+sinan_jeungdo nature sinan 35.0000 126.1600 2 day | 증도 태평염전|曾岛太平盐田|Taepyeong Salt Farm, Jeungdo|曽島太平塩田 | 큰 천일염전과 소금 박물관 | Huge sea-salt farm and museum | 신안군 증도면 지도증도로 1058
+sinan_ujeon nature sinan 34.9900 126.1400 1 day | 우전해변|牛田海边|Ujeon Beach|牛田海辺 | 증도 솔숲 모래 해변 | Pine-lined sandy beach on Jeungdo | 신안군 증도면 우전리
+sinan_jeungdo_bridge nature sinan 34.9933 126.1369 0.75 eve | 짱뚱어다리|弹涂鱼桥|Jjangttungeo Bridge|ムツゴロウ橋 | 갯벌 위 나무다리 · 노을 | Boardwalk over mudflats, sunset spot | 신안군 증도면 증동리
+sinan_bridge nature sinan 34.8604 126.1943 0.5 day | 천사대교|千四大桥|Cheonsa Bridge|天使大橋 | 섬을 잇는 긴 바다 다리 | Long sea bridge linking the islands | 신안군 압해읍
+sinan_amtae palace sinan 34.7900 126.1300 0.5 day | 기동삼거리 벽화|基洞三岔路壁画|Gidong Mural (Amtaedo)|基洞壁画 | 동백 머리 할머니 할아버지 벽화 | Mural of an elderly couple with camellia hair | 신안군 암태면 기동리
+gimhae_suro palace gimhae 35.2354 128.8783 0.75 day | 수로왕릉|首露王陵|Tomb of King Suro|首露王陵 | 가야 시조 왕릉 | Tomb of Gaya's founding king | 김해시 가락로93번길 26
+gimhae_museum palace gimhae 35.2400 128.8718 1 day | 국립김해박물관|国立金海博物馆|Gimhae National Museum|国立金海博物館 | 가야 유물 전시 | Gaya artifacts museum | 김해시 가야의길 190
+gimhae_daeseong palace gimhae 35.2375 128.8739 0.75 day | 대성동 고분군|大成洞古坟群|Daeseong-dong Tumuli|大成洞古墳群 | 가야 고분 언덕 · 유네스코 | Gaya burial mounds, UNESCO | 김해시 대성동
+gimhae_gaya fun gimhae 35.2503 128.8931 1.5 day | 김해가야테마파크|金海伽倻主题公园|Gimhae Gaya Theme Park|金海伽耶テーマパーク | 가야 체험 공원 | Gaya history theme park | 김해시 가야테마길 161
+gimhae_bongha palace gimhae 35.3142 128.7704 1 day | 봉하마을|烽下村|Bongha Village|烽下村 | 노무현 대통령 생가·묘역 | Birthplace and grave of President Roh Moo-hyun | 김해시 진영읍 본산리
+gimhae_market food gimhae 35.2340 128.8810 1 day lunch | 김해 동상시장|金海东上市场|Gimhae Dongsang Market|金海東上市場 | 외국 음식 골목이 있는 시장 | Market with an international food alley | 김해시 동상동
+geochang_suseungdae nature geochang 35.7598 127.8345 1 day | 수승대|搜胜台|Suseungdae|捜勝台 | 너럭바위 계곡 명승 | Scenic gorge of broad rocks | 거창군 위천면 은하리
+geochang_skywalk fun geochang 35.6700 127.9300 1 day | Y자형 출렁다리|Y字形吊桥|Y-shaped Suspension Bridge|Y字型吊り橋 | 우두산 계곡 위 Y자 다리 | Y-shaped bridge over a mountain gorge | 거창군 가조면 의상봉길
+geochang_hwanggye palace geochang 35.7200 127.8050 1 day | 거창 황산마을|居昌黄山村|Hwangsan Village|居昌黄山村 | 옛 돌담 고택 마을 | Old stone-wall village | 거창군 위천면 황산리
+geochang_changpo nature geochang 35.6535 127.9414 1 day | 거창 창포원|居昌菖蒲园|Geochang Changpowon|居昌菖蒲園 | 수변 꽃 정원 | Riverside flower garden | 거창군 남상면 창포원길
+geochang_market food geochang 35.6861 127.9139 1 day lunch | 거창시장|居昌市场|Geochang Market|居昌市場 | 읍내 전통시장 | Town traditional market | 거창군 거창읍 중앙리
+geochang_gamaksan nature geochang 35.5956 127.9281 1 eve | 감악산|绀岳山|Gamaksan|紺岳山 | 산 위 풍차와 꽃밭 · 별 보기 | Hilltop windmills and flower fields | 거창군 신원면
+hamyang_sangnim nature hamyang 35.5240 127.7190 1 day | 함양 상림|咸阳上林|Hamyang Sangnim Forest|咸陽上林 | 천년 숲 산책 · 가을 꽃무릇 | Thousand-year-old forest walk | 함양군 함양읍 필봉산길 49
+hamyang_gaepyeong palace hamyang 35.6170 127.7270 1 day | 개평한옥마을|介坪韩屋村|Gaepyeong Hanok Village|介坪韓屋村 | 일두 고택 한옥 마을 | Hanok village with Ildu's house | 함양군 지곡면 개평리
+hamyang_hwarim nature hamyang 35.6250 127.7600 1 day | 화림동 계곡 (농월정)|花林洞溪谷|Hwarimdong Valley|花林洞渓谷 | 정자가 이어진 계곡 길 | Valley trail lined with pavilions | 함양군 서하면 육십령로
+hamyang_obaek nature hamyang 35.3600 127.6600 1 day | 지리산 오도재·제일문|五道岭|Odojae Pass|五道峠 | 지리산 전망 고갯길 | Mountain pass with Jirisan views | 함양군 마천면 구양리
+hamyang_market food hamyang 35.5311 127.7307 1 day lunch | 함양시장|咸阳市场|Hamyang Market|咸陽市場 | 산양삼·흑돼지 먹거리 | Wild ginseng and black pork | 함양군 함양읍 용평리
+hamyang_seoam palace hamyang 35.3700 127.6400 1 day | 서암정사|瑞岩精舍|Seoamjeongsa Temple|瑞岩精舎 | 바위에 새긴 불상 석굴 절 | Rock-carved cave temple | 함양군 마천면 추성리
+goryeong_jisan palace goryeong 35.7225 128.2592 1 day | 지산동 고분군|池山洞古坟群|Jisan-dong Tumuli|池山洞古墳群 | 능선 위 대가야 고분 · 유네스코 | Daegaya ridge-top tombs, UNESCO | 고령군 대가야읍 지산리
+goryeong_museum palace goryeong 35.7230 128.2573 1 day | 대가야박물관|大伽倻博物馆|Daegaya Museum|大伽耶博物館 | 대가야 유물·왕릉 전시관 | Daegaya artifacts and tomb hall | 고령군 대가야읍 대가야로 1203
+goryeong_experience fun goryeong 35.7210 128.2580 1.5 day | 대가야생활촌|大伽倻生活村|Daegaya Living Village|大伽耶生活村 | 옛 생활 체험 마을 | Hands-on old-life village | 고령군 대가야읍 대가야로 1216
+goryeong_gaeshil palace goryeong 35.7700 128.3200 0.75 day | 개실마을|开实村|Gaesil Village|開実村 | 고택 체험 전통마을 | Traditional village with homestays | 고령군 쌍림면 개실1길
+goryeong_market food goryeong 35.7260 128.2700 1 day lunch | 대가야시장|大伽倻市场|Daegaya Market|大伽耶市場 | 읍내 전통시장 | Town traditional market | 고령군 대가야읍 연조리
+goryeong_ureuk palace goryeong 35.7350 128.2500 0.75 day | 우륵박물관|于勒博物馆|Ureuk Museum|于勒博物館 | 가야금 박물관 | Gayageum zither museum | 고령군 대가야읍 가야금길 98
+yeongcheon_bohyeon fun yeongcheon 36.1403 128.9967 1.5 night | 보현산천문과학관|普贤山天文科学馆|Bohyeonsan Astronomy Science Center|普賢山天文科学館 | 별 보는 산 위 천문 시설 | Mountain center for stargazing | 영천시 화북면 별빛로
+yeongcheon_eunhaesa palace yeongcheon 35.9920 128.7899 1 day | 은해사|银海寺|Eunhaesa Temple|銀海寺 | 팔공산 소나무숲 절 | Pine-forest temple on Palgongsan | 영천시 청통면 청통로 951
+yeongcheon_imgo palace yeongcheon 36.0167 128.9735 0.75 day | 임고서원|临皋书院|Imgo Seowon|臨皐書院 | 정몽주 서원 | Confucian academy for Jeong Mong-ju | 영천시 임고면 포은로 447
+yeongcheon_wine fun yeongcheon 35.9800 128.9300 1 day | 영천 와이너리|永川酒庄|Yeongcheon Wineries|永川ワイナリー | 포도 와인 시음 체험 | Grape wine tasting | 영천시 일대
+yeongcheon_market food yeongcheon 35.9720 128.9400 1 day lunch | 영천공설시장|永川公设市场|Yeongcheon Market|永川公設市場 | 돔배기·곰탕 먹거리 | Shark meat and beef soup | 영천시 완산동
+yeongcheon_byeolbit fun yeongcheon 36.1580 128.9690 1 night | 별별미술마을|星星美术村|Byeolbyeol Art Village|星々美術村 | 벽화와 별빛 마을 | Mural and starlight village | 영천시 화북면 별빛로
+cheongdo_wine fun cheongdo 35.6750 128.7590 1 day | 청도 와인터널|清道葡萄酒隧道|Cheongdo Wine Tunnel|清道ワイントンネル | 옛 철도 터널 와인 저장고 | Old railway tunnel wine cellar | 청도군 화양읍 송금길 100
+cheongdo_unmunsa palace cheongdo 35.6611 128.9603 1.5 day | 운문사|云门寺|Unmunsa Temple|雲門寺 | 소나무숲과 처진 소나무 절 | Pine-forest temple with a drooping pine | 청도군 운문면 운문사길 264
+cheongdo_bull fun cheongdo 35.6870 128.7620 1.5 day | 청도 소싸움경기장|清道斗牛场|Cheongdo Bullfighting Arena|清道闘牛場 | 소싸움 경기 · 일정 확인 | Bullfighting events; check schedule | 청도군 화양읍 남성현로 348
+cheongdo_provence fun cheongdo 35.6640 128.7240 1.5 eve | 청도 프로방스|清道普罗旺斯|Cheongdo Provence|清道プロヴァンス | 빛 조명 포토 마을 | Light-display photo village | 청도군 화양읍 이슬미로
+cheongdo_gamnara food cheongdo 35.6480 128.7360 1 day | 청도 반시 직판장|清道柿子直销|Cheongdo Persimmon Market|清道柿直売所 | 씨 없는 감(반시)과 감 와인 | Seedless persimmons and persimmon wine | 청도군 청도읍
+cheongdo_market food cheongdo 35.6432 128.7440 1 day lunch | 청도시장|清道市场|Cheongdo Market|清道市場 | 추어탕 먹거리 시장 | Market known for loach soup | 청도군 청도읍 고수리
+bonghwa_buncheon fun bonghwa 36.9490 128.9490 1 day | 분천 산타마을|分川圣诞老人村|Buncheon Santa Village|汾川サンタ村 | 협곡열차가 서는 산타 마을역 | Santa-themed station village on the canyon line | 봉화군 소천면 분천리
+bonghwa_cheongnyang nature bonghwa 36.7930 128.9180 2 day | 청량산|清凉山|Cheongnyangsan|清涼山 | 하늘다리와 청량사 | Sky bridge and Cheongnyangsa temple | 봉화군 명호면 북곡리
+bonghwa_arboretum nature bonghwa 37.0051 128.8108 2 day | 국립백두대간수목원|国立白头大干树木园|Baekdudaegan National Arboretum|国立白頭大幹樹木園 | 백두산호랑이가 있는 큰 수목원 | Large arboretum with Siberian tigers | 봉화군 춘양면 백두대간수목원로 1501
+bonghwa_dakssil palace bonghwa 36.9038 128.7441 0.75 day | 닭실마을|酉谷村|Dalsil Village|酉谷村 | 청암정이 있는 옛 마을 | Old village with Cheongamjeong pavilion | 봉화군 봉화읍 유곡리
+bonghwa_market food bonghwa 36.8903 128.7354 1 day lunch | 봉화상설시장|奉化常设市场|Bonghwa Market|奉化常設市場 | 송이·한약우 먹거리 | Pine mushrooms and local beef | 봉화군 봉화읍 내성리
+yecheon_hoeryongpo nature yecheon 36.5682 128.4730 1 day | 회룡포|回龙浦|Hoeryongpo|回龍浦 | 강이 마을을 휘감는 물돌이 | River wrapping around a village | 예천군 용궁면 대은리
+yecheon_samgang food yecheon 36.5629 128.2981 1 day lunch | 삼강주막|三江酒幕|Samgang Jumak Tavern|三江酒幕 | 마지막 옛 주막 · 막걸리·배추전 | Last old riverside tavern | 예천군 풍양면 삼강리길 91
+yecheon_sky fun yecheon 36.6500 128.4200 1.5 day | 예천천문우주센터|醴泉天文宇宙中心|Yecheon Astronomy Center|醴泉天文宇宙センター | 우주 체험과 천문대 | Space experiences and observatory | 예천군 감천면 덕율리
+yecheon_seokgong palace yecheon 36.6900 128.4100 0.5 day | 석송령|石松灵|Seoksongnyeong Pine Tree|石松霊 | 땅을 가진 600년 소나무 | 600-year-old pine that owns land | 예천군 감천면 천향리
+yecheon_yongmunsa palace yecheon 36.6685 128.3855 1 day | 예천 용문사|醴泉龙门寺|Yongmunsa Temple (Yecheon)|醴泉龍門寺 | 회전 경장 윤장대가 있는 절 | Temple with a rotating sutra case | 예천군 용문면 용문사길
+yecheon_market food yecheon 36.6570 128.4520 1 day lunch | 예천상설시장|醴泉常设市场|Yecheon Market|醴泉常設市場 | 순대·읍내 먹거리 | Town food including sundae | 예천군 예천읍
+sangju_gyeongcheon nature sangju 36.4392 128.2592 1 day | 경천섬|擎天岛|Gyeongcheonseom Island|擎天島 | 낙동강 섬 공원과 출렁다리 | Nakdonggang island park with a bridge | 상주시 중동면 회상리
+sangju_bike palace sangju 36.4125 128.1178 1 day | 상주자전거박물관|尚州自行车博物馆|Sangju Bicycle Museum|尚州自転車博物館 | 자전거 역사 전시와 대여 | Bicycle history and rentals | 상주시 도남2길 119
+sangju_gyeongcheondae nature sangju 36.4583 128.2438 1 day | 경천대|擎天台|Gyeongcheondae|擎天台 | 낙동강 절벽 전망대 | Cliff lookout over the Nakdonggang | 상주시 사벌국면 경천로
+sangju_namjang palace sangju 36.4309 128.1058 0.75 day | 남장사|南长寺|Namjangsa Temple|南長寺 | 노악산 숲속 절 | Forest temple on Noaksan | 상주시 남장1길 259-22
+sangju_gotgam food sangju 36.4100 128.1600 1 day | 상주 곶감 (외남면)|尚州柿饼|Sangju Dried Persimmons|尚州干し柿 | 겨울 곶감 덕장 | Winter persimmon drying racks | 상주시 외남면
+sangju_market food sangju 36.4140 128.1590 1 day lunch | 상주중앙시장|尚州中央市场|Sangju Jungang Market|尚州中央市場 | 시내 전통시장 | Downtown traditional market | 상주시 서성동
+gimcheon_jikjisa palace gimcheon 36.1166 128.0037 1.5 day | 직지사|直指寺|Jikjisa Temple|直指寺 | 황악산 큰 절 · 템플스테이 | Large Hwangaksan temple with temple stays | 김천시 대항면 북암길 95
+gimcheon_buhang fun gimcheon 36.0280 128.0350 1 day | 부항댐 출렁다리·짚와이어|釜项坝吊桥|Buhang Dam Bridge & Zipwire|釜項ダム吊り橋 | 댐 호수 위 출렁다리 | Suspension bridge over a dam lake | 김천시 부항면 유촌리
+gimcheon_yeonhwaji nature gimcheon 36.1373 128.0938 0.5 eve | 연화지|莲花池|Yeonhwaji Pond|蓮花池 | 봉황루 연못 · 봄 벚꽃 야경 | Pavilion pond with spring night blossoms | 김천시 교동
+gimcheon_market food gimcheon 36.1210 128.1130 1 day lunch | 김천황금시장|金泉黄金市场|Gimcheon Hwanggeum Market|金泉黄金市場 | 지례 흑돼지·시장 먹거리 | Black pork and market food | 김천시 황금동
+gimcheon_cheongam palace gimcheon 35.8906 128.0028 0.75 day | 청암사|青岩寺|Cheongamsa Temple|青岩寺 | 계곡 옆 고요한 절 | Quiet temple by a valley | 김천시 증산면 평촌2길 335
+uiseong_gounsa palace uiseong 36.4308 128.7070 1 day | 고운사|孤云寺|Gounsa Temple|孤雲寺 | 숲길 끝 천년 고찰 | Thousand-year-old forest temple | 의성군 단촌면 고운사길 415
+uiseong_sansuyu nature uiseong 36.3900 128.5500 1 day | 의성 산수유마을|义城山茱萸村|Uiseong Sansuyu Village|義城サンシュユ村 | 봄 노란 산수유꽃 마을 (사곡면) | Yellow cornelian cherry blossoms in spring | 의성군 사곡면 화전리
+uiseong_tapri palace uiseong 36.3300 128.6300 0.5 day | 탑리리 오층석탑|塔里五层石塔|Tap-ri Five-story Pagoda|塔里五層石塔 | 국보 석탑 | National-treasure stone pagoda | 의성군 금성면 탑리리
+uiseong_jorangdal palace uiseong 36.3300 128.6200 1 day | 조문국박물관|召文国博物馆|Jomunguk Museum|召文国博物館 | 고대 조문국 고분과 전시 | Ancient Jomunguk tombs and exhibits | 의성군 금성면 초전1길 108
+uiseong_market food uiseong 36.3459 128.6990 1 day lunch | 의성전통시장|义城传统市场|Uiseong Market|義城市場 | 마늘·불고기 먹거리 | Garlic and grilled beef | 의성군 의성읍 도동리
+uiseong_bingye nature uiseong 36.3800 128.8600 1 day | 빙계계곡|冰溪溪谷|Bingye Valley|氷渓渓谷 | 여름에 찬바람 나는 얼음 계곡 | Valley with icy summer breezes | 의성군 춘산면 빙계리
+goesan_sanmagi nature goesan 36.7565 127.8367 2 day | 산막이옛길|山幕里古道|Sanmagi Old Trail|山幕里旧道 | 괴산호 따라 걷는 숲길 · 유람선 | Lakeside forest trail with boat rides | 괴산군 칠성면 산막이옛길 88
+goesan_hwayang nature goesan 36.6645 127.8308 1.5 day | 화양구곡|华阳九曲|Hwayang Gugok Valley|華陽九曲 | 바위와 맑은 물의 계곡 | Valley of rocks and clear water | 괴산군 청천면 화양리
+goesan_seonyu nature goesan 36.6500 127.8500 1 day | 선유동계곡|仙游洞溪谷|Seonyudong Valley|仙遊洞渓谷 | 너럭바위 계곡 | Valley of broad flat rocks | 괴산군 청천면 송면리
+goesan_kimchi fun goesan 36.8100 127.7900 1 day | 괴산 절임배추·한지체험|槐山泡菜白菜|Goesan Salted Cabbage Farms|槐山塩漬け白菜 | 가을 김장 배추 산지 | Autumn kimchi-cabbage farms | 괴산군 일대
+goesan_market food goesan 36.8100 127.7870 1 day lunch | 괴산전통시장|槐山传统市场|Goesan Market|槐山市場 | 올갱이국 먹거리 | Marsh-snail soup | 괴산군 괴산읍 동부리
+goesan_chungmin nature goesan 36.7401 127.8364 1 day | 괴산 연하협구름다리|槐山烟霞峡吊桥|Yeonhahyeop Cloud Bridge|烟霞峡雲橋 | 강 위 출렁다리 | Suspension bridge over the river | 괴산군 칠성면
+chungju_hwalok fun chungju 36.9611 128.0067 1.5 day | 활옥동굴|活玉洞窟|Hwalok Cave|活玉洞窟 | 옛 광산 동굴 · 보트 | Old mine cave with boat rides | 충주시 목벌안길 26
+chungju_lake nature chungju 36.9978 128.0047 1.5 day | 충주호 유람선|忠州湖游船|Chungju Lake Cruise|忠州湖遊覧船 | 큰 호수 유람선 | Cruise on a big lake | 충주시 동량면 지등로
+chungju_tangeumdae palace chungju 36.9880 127.8992 1 day | 탄금대|弹琴台|Tangeumdae|弾琴台 | 남한강 언덕 공원 · 우륵 | Riverside hill park | 충주시 탄금대안길 105
+chungju_suanbo fun chungju 36.8417 128.0050 1.5 day | 수안보온천|水安堡温泉|Suanbo Hot Springs|水安堡温泉 | 온천 마을 | Hot spring village | 충주시 수안보면 온천리
+chungju_jungang palace chungju 37.0168 127.8665 1 day | 중앙탑사적공원|中央塔史迹公园|Jungangtap Historic Park|中央塔史跡公園 | 국토 중앙 칠층석탑과 강변 | Central seven-story pagoda by the river | 충주시 중앙탑면 탑평리
+chungju_market food chungju 36.9738 127.9297 1 day lunch | 충주 자유시장|忠州自由市场|Chungju Jayu Market|忠州自由市場 | 시내 시장 먹거리 | Downtown market food | 충주시 성서동
+boeun_beopjusa palace boeun 36.5438 127.8350 1.5 day | 법주사|法住寺|Beopjusa Temple|法住寺 | 팔상전 목탑 · 유네스코 산사 | Wooden pagoda temple, UNESCO | 보은군 속리산면 법주사로 405
+boeun_pine palace boeun 36.5173 127.8156 0.25 day | 정이품송|正二品松|Jeongipumsong Pine|正二品松 | 벼슬을 받은 600년 소나무 | 600-year-old pine given a royal rank | 보은군 속리산면 상판리
+boeun_sejo nature boeun 36.5450 127.8500 2 day | 속리산 세조길|俗离山世祖路|Sejogil Trail, Songnisan|俗離山世祖道 | 저수지 옆 평탄한 숲길 | Easy forest path by a reservoir | 보은군 속리산면
+boeun_samnyeon palace boeun 36.4879 127.7408 1 day | 삼년산성|三年山城|Samnyeonsanseong Fortress|三年山城 | 신라 돌 산성 | Silla stone fortress | 보은군 보은읍 성주1길
+boeun_seonbyeong palace boeun 36.4600 127.6800 0.75 day | 선병국 가옥|宣炳国家屋|Seon Byeong-guk House|宣炳国家屋 | 99칸 고택 | 99-room traditional house | 보은군 장안면 개안리
+boeun_market food boeun 36.4880 127.7300 1 day lunch | 보은전통시장|报恩传统市场|Boeun Market|報恩市場 | 대추 5일장 | Jujube five-day market | 보은군 보은읍 삼산리
+yeongdong_wollyu nature yeongdong 36.2282 127.8876 0.75 day | 월류봉|月留峰|Wollyubong|月留峰 | 강 위 절벽 봉우리 · 둘레길 | Cliff peak above a river | 영동군 황간면 원촌리
+yeongdong_wine fun yeongdong 36.1600 127.7700 1 day | 영동와인터널|永同葡萄酒隧道|Yeongdong Wine Tunnel|永同ワイントンネル | 와인 저장 동굴과 시음 | Wine cellar tunnel with tastings | 영동군 영동읍 영동황간로 662
+yeongdong_gugak palace yeongdong 36.1000 127.7800 1 day | 국악체험촌|国乐体验村|Gugak Experience Village|国楽体験村 | 국악 악기 체험 | Traditional instrument experiences | 영동군 심천면 국악로
+yeongdong_nogeun palace yeongdong 36.2100 127.8300 0.75 day | 노근리평화공원|老斤里和平公园|Nogeun-ri Peace Park|老斤里平和公園 | 한국전쟁 추모 공원 | Korean War memorial park | 영동군 황간면 목화실길 7
+yeongdong_okgye nature yeongdong 36.1000 127.7500 0.75 day | 옥계폭포|玉溪瀑布|Okgye Falls|玉渓滝 | 높은 바위 폭포 | Tall rock waterfall | 영동군 심천면 고당리
+yeongdong_market food yeongdong 36.1720 127.7800 1 day lunch | 영동전통시장|永同传统市场|Yeongdong Market|永同市場 | 올뱅이국·감 먹거리 | Snail soup and persimmons | 영동군 영동읍 계산리
+okcheon_jiyong palace okcheon 36.3150 127.5816 0.75 day | 정지용 생가·문학관|郑芝溶故居|Jeong Ji-yong House & Museum|鄭芝溶生家 | 시 '향수' 시인 생가 | Home of the poet of Hyangsu | 옥천군 옥천읍 향수길 56
+okcheon_busodamak nature okcheon 36.3510 127.5652 1 day | 부소담악|芙沼潭岳|Busodamak|芙沼潭岳 | 호수 위 병풍 바위 | Folding-screen cliffs in a lake | 옥천군 군북면 추소리
+okcheon_yongam nature okcheon 36.2900 127.6400 0.75 eve | 용암사 일출|龙岩寺日出|Yongamsa Sunrise|龍岩寺日の出 | 운해 일출 전망 절 | Temple lookout for sunrise over clouds | 옥천군 옥천읍 삼청2길
+okcheon_hyangsu nature okcheon 36.3483 127.6110 1.5 day | 향수호수길|乡愁湖畔路|Hyangsu Lake Trail|郷愁湖水道 | 대청호 숲길 | Forest trail along Daecheong Lake | 옥천군 동이면
+okcheon_market food okcheon 36.3040 127.5720 1 day lunch | 옥천시장|沃川市场|Okcheon Market|沃川市場 | 생선국수 먹거리 | Fish-broth noodles | 옥천군 옥천읍
+okcheon_jangnyeong palace okcheon 36.3000 127.5800 0.5 day | 옥천 구읍|沃川旧邑|Okcheon Old Town|沃川旧邑 | 옛 골목과 육영수 생가 | Old lanes and historic house | 옥천군 옥천읍 교동리
+nonsan_gwanchoksa palace nonsan 36.1884 127.1130 1 day | 관촉사|灌烛寺|Gwanchoksa Temple|灌燭寺 | 큰 은진미륵 석불 | Giant Eunjin Maitreya stone Buddha | 논산시 관촉로1번길 25
+nonsan_tapjeong nature nonsan 36.1600 127.1600 1 day | 탑정호 출렁다리|塔亭湖吊桥|Tapjeong Lake Bridge|塔亭湖吊り橋 | 호수 위 긴 출렁다리 | Long suspension bridge over a lake | 논산시 부적면 탑정리
+nonsan_set palace nonsan 36.1024 127.1065 1 day | 선샤인랜드|阳光乐园|Sunshine Land|サンシャインランド | 드라마 촬영 세트와 체험 | Drama sets and experiences | 논산시 연무읍 봉황로 102
+nonsan_myeongjae palace nonsan 36.2500 127.0700 0.75 day | 명재고택|明斋古宅|Myeongjae House|明斎古宅 | 장독대가 있는 고택 | Old house with crock terraces | 논산시 노성면 노성산성길 50
+nonsan_dondam palace nonsan 36.2091 127.1805 0.75 day | 돈암서원|遯岩书院|Donam Seowon|遯岩書院 | 유네스코 세계유산 서원 | UNESCO Confucian academy | 논산시 연산면 임리
+nonsan_market food nonsan 36.2040 127.0870 1 day lunch | 논산화지시장|论山花枝市场|Nonsan Hwaji Market|論山花枝市場 | 시내 전통시장 · 딸기 | Downtown market with strawberries | 논산시 화지동
+seocheon_ecorium palace seocheon 36.0267 126.7206 2 day | 국립생태원|国立生态院|National Institute of Ecology|国立生態院 | 세계 기후 온실 에코리움 | Ecorium greenhouses of world climates | 서천군 마서면 금강로 1210
+seocheon_marine palace seocheon 36.0175 126.6690 1.5 day | 국립해양생물자원관|国立海洋生物资源馆|Marine Biodiversity Museum|国立海洋生物資源館 | 바다 생물 전시관 | Marine life exhibition | 서천군 장항읍 장산로 101번길 75
+seocheon_skywalk fun seocheon 36.0050 126.6900 0.75 day | 장항스카이워크|长项天空步道|Janghang Skywalk|長項スカイウォーク | 솔숲 위 높은 산책 다리 | High walkway over a pine forest | 서천군 장항읍 송림리
+seocheon_sinseong nature seocheon 36.0597 126.6365 1 eve | 서천 갯벌 (유부도·송림)|舒川滩涂|Seocheon Mudflats|舒川干潟 | 유네스코 갯벌 · 노을 | UNESCO tidal flats at sunset | 서천군 장항읍
+seocheon_dongbaek nature seocheon 36.1372 126.4985 0.75 day | 마량리 동백나무숲|马梁里山茶林|Maryang-ri Camellia Forest|馬梁里椿林 | 바다 언덕 동백숲과 정자 | Seaside camellia grove with a pavilion | 서천군 서면 마량리
+seocheon_market food seocheon 36.0748 126.6869 1 day lunch | 서천특화시장|舒川特化市场|Seocheon Market|舒川特化市場 | 수산물 시장 | Seafood market | 서천군 서천읍 충절로
+yesan_sudeoksa palace yesan 36.6618 126.6221 1.5 day | 수덕사|修德寺|Sudeoksa Temple|修徳寺 | 고려 목조 대웅전 | Goryeo-era wooden main hall | 예산군 덕산면 수덕사안길 79
+yesan_yedang nature yesan 36.6388 126.8020 1 eve | 예당호 출렁다리|礼唐湖吊桥|Yedang Lake Bridge|礼唐湖吊り橋 | 호수 출렁다리와 음악분수 | Lake bridge with a music fountain | 예산군 응봉면 후사리
+yesan_chusa palace yesan 36.7300 126.8100 0.75 day | 추사고택|秋史古宅|Chusa House|秋史古宅 | 김정희 고택 | Former home of Kim Jeong-hui | 예산군 신암면 추사고택로 261
+yesan_market food yesan 36.6771 126.8496 1 day lunch | 예산상설시장|礼山常设市场|Yesan Market|礼山常設市場 | 국밥·먹거리 골목 | Soup and food alleys | 예산군 예산읍 예산리
+yesan_deoksan fun yesan 36.6901 126.6597 1.5 day | 덕산온천|德山温泉|Deoksan Hot Springs|徳山温泉 | 온천 마을과 리솜 | Hot spring village | 예산군 덕산면 사동리
+yesan_imjonseong palace yesan 36.6400 126.8200 0.75 day | 임존성|任存城|Imjonseong Fortress|任存城 | 백제 부흥 운동 산성 | Baekje restoration movement fortress | 예산군 대흥면 상중리
+dangjin_waemok nature dangjin 37.0250 126.5250 1 am | 왜목마을|倭木村|Waemok Village|倭木村 | 서해에서 해돋이를 보는 마을 | West-coast village where you see sunrise | 당진시 석문면 교로리
+dangjin_sapgyo fun dangjin 36.8883 126.8216 1.5 day | 삽교호관광지|插桥湖观光地|Sapgyoho Tourist Area|挿橋湖観光地 | 함상공원과 놀이공원 | Warship park and amusement rides | 당진시 신평면 삽교천3길
+dangjin_solmoe palace dangjin 36.8198 126.7849 0.75 day | 솔뫼성지|松山圣地|Solmoe Holy Site|ソルメ聖地 | 김대건 신부 생가 | Birthplace of Father Kim Dae-geon | 당진시 우강면 솔뫼로 132
+dangjin_pilkyung palace dangjin 36.9100 126.6100 0.75 day | 필경사|必耕舍|Pilgyeongsa House|必耕舎 | 소설 '상록수' 심훈 집 | Home of novelist Sim Hun | 당진시 송악읍 상록수길 105
+dangjin_ami palace dangjin 36.9600 126.6900 1 day | 아미미술관|阿美美术馆|Ami Art Museum|アミ美術館 | 폐교를 꾸민 미술관 | Art museum in a former school | 당진시 순성면 남부로 753-4
+dangjin_market food dangjin 36.8920 126.6290 1 day lunch | 당진전통시장|唐津传统市场|Dangjin Market|唐津市場 | 꽈리고추·해산물 | Local peppers and seafood | 당진시 읍내동
+hongseong_namdang food hongseong 36.5392 126.4693 1 day lunch | 남당항|南塘港|Namdang Port|南塘港 | 새조개·대하 먹거리 항구 | Port for cockles and prawns | 홍성군 서부면 남당리
+hongseong_hongju palace hongseong 36.6034 126.6637 0.75 day | 홍주읍성|洪州邑城|Hongju Eupseong|洪州邑城 | 시내 옛 성곽 | Old town walls downtown | 홍성군 홍성읍 오관리
+hongseong_yongbong nature hongseong 36.6437 126.6493 2 day | 용봉산|龙凤山|Yongbongsan|龍鳳山 | 바위 능선 낮은 산 | Low mountain of rocky ridges | 홍성군 홍북읍
+hongseong_haneul nature hongseong 36.5766 126.4624 1 eve | 속동전망대|束洞瞭望台|Sokdong Observatory|束洞展望台 | 천수만 노을 전망 | Sunset over Cheonsuman Bay | 홍성군 서부면
+hongseong_market food hongseong 36.6050 126.6631 1 day lunch | 홍성전통시장|洪城传统市场|Hongseong Market|洪城市場 | 한우·국밥 먹거리 | Beef and soup | 홍성군 홍성읍 오관리
+hongseong_manhae palace hongseong 36.6400 126.5700 0.75 day | 한용운 생가|韩龙云故居|Han Yong-un's Birthplace|韓龍雲生家 | 시인·독립운동가 생가 | Birthplace of the poet-activist | 홍성군 결성면 성곡리
+wanju_oseong palace wanju 35.9036 127.2440 1 day | 오성한옥마을|五星韩屋村|Oseong Hanok Village|五星韓屋村 | 산자락 한옥과 찻집 마을 | Hillside hanok and tea village | 완주군 소양면 대흥리
+wanju_daedunsan nature wanju 36.1246 127.3205 2 day | 대둔산|大芚山|Daedunsan|大芚山 | 바위산 구름다리와 케이블카 | Rock peaks with a cable car and bridge | 완주군 운주면 산북리
+wanju_samnye palace wanju 35.9100 127.0700 1 day | 삼례문화예술촌|参礼文化艺术村|Samnye Culture & Art Village|参礼文化芸術村 | 옛 양곡창고 문화 공간 | Old rice warehouses turned art spaces | 완주군 삼례읍 삼례역로 81-13
+wanju_songgwang palace wanju 35.8856 127.2418 1 day | 송광사(완주)|松广寺|Songgwangsa (Wanju)|松広寺 | 벚꽃길과 십자각 종루 | Cherry road and cross-shaped bell pavilion | 완주군 소양면 송광수만로 255-16
+wanju_gosan nature wanju 35.9631 127.2334 1 day | 고산자연휴양림|高山自然休养林|Gosan Recreational Forest|高山自然休養林 | 숲과 계곡 휴양림 | Forest and valley retreat | 완주군 고산면 오산리
+wanju_market food wanju 35.9111 127.0737 1 day lunch | 삼례시장|参礼市场|Samnye Market|参礼市場 | 읍내 전통시장 | Town traditional market | 완주군 삼례읍
+jeongeup_naejang nature jeongeup 35.4850 126.8890 2 day | 내장산|内藏山|Naejangsan|内蔵山 | 가을 단풍 명산 · 케이블카 | Famed autumn-color mountain with a cable car | 정읍시 내장산로 1207
+jeongeup_naejangsa palace jeongeup 35.4897 126.9020 1 day | 내장사|内藏寺|Naejangsa Temple|内蔵寺 | 단풍 터널 끝 절 | Temple at the end of a maple tunnel | 정읍시 내장산로 1253
+jeongeup_museong palace jeongeup 35.6020 126.9839 0.75 day | 무성서원|武城书院|Museong Seowon|武城書院 | 유네스코 세계유산 서원 | UNESCO Confucian academy | 정읍시 칠보면 원촌1길 44-12
+jeongeup_donghak palace jeongeup 35.6300 126.8700 1 day | 동학농민혁명기념관|东学农民革命纪念馆|Donghak Peasant Revolution Memorial|東学農民革命記念館 | 동학 혁명 기념 공원 | Memorial park for the 1894 uprising | 정읍시 덕천면 동학로 742
+jeongeup_lake nature jeongeup 35.5300 126.8800 0.75 eve | 내장호|内藏湖|Naejangho Lake|内蔵湖 | 호숫가 산책 | Lakeside walk | 정읍시 부전동
+jeongeup_market food jeongeup 35.5700 126.8560 1 day lunch | 정읍 샘고을시장|井邑泉乡市场|Jeongeup Saemgoeul Market|井邑泉郷市場 | 시내 전통시장 | Downtown traditional market | 정읍시 수성동
+gimje_geumsansa palace gimje 35.7230 127.0537 1.5 day | 금산사|金山寺|Geumsansa Temple|金山寺 | 3층 미륵전 큰 절 | Large temple with a three-story Maitreya hall | 김제시 금산면 모악15길 1
+gimje_byeokgolje palace gimje 35.7537 126.8535 1 day | 벽골제|碧骨堤|Byeokgolje Reservoir Site|碧骨堤 | 옛 저수지 둑과 농경 전시 | Ancient reservoir dike and farming museum | 김제시 부량면 벽골제로 442
+gimje_arirang palace gimje 35.7743 126.8429 0.75 day | 아리랑문학마을|阿里郎文学村|Arirang Literature Village|アリラン文学村 | 소설 '아리랑' 재현 마을 | Recreated village of the novel Arirang | 김제시 부량면 용성리
+gimje_mangyeong nature gimje 35.8598 126.7158 1 eve | 망해사|望海寺|Manghaesa Temple|望海寺 | 바다를 내려다보는 작은 절 · 노을 | Small seaside temple at sunset | 김제시 진봉면 심포리
+gimje_moak nature gimje 35.7300 127.0500 2 day | 모악산|母岳山|Moaksan|母岳山 | 금산사 뒤 산행 | Hike above Geumsansa | 김제시 금산면
+gimje_market food gimje 35.8000 126.8800 1 day lunch | 김제전통시장|金堤传统市场|Gimje Market|金堤市場 | 읍내 시장 먹거리 | Town market food | 김제시 요촌동
+imsil_cheese fun imsil 35.6332 127.3014 1.5 day | 임실치즈테마파크|任实奶酪主题公园|Imsil Cheese Theme Park|任実チーズテーマパーク | 치즈 만들기 체험 | Cheese-making experiences | 임실군 성수면 도인2길 50
+imsil_okjeong nature imsil 35.5700 127.1300 1 am | 옥정호 붕어섬|玉井湖鲫鱼岛|Okjeongho Bungeoseom|玉井湖フナ島 | 물안개 호수와 출렁다리 | Misty lake with a suspension bridge | 임실군 운암면
+imsil_cheesevillage food imsil 35.6300 127.2300 1 day | 임실치즈마을|任实奶酪村|Imsil Cheese Village|任実チーズ村 | 한국 치즈 시작 마을 | Village where Korean cheese began | 임실군 임실읍 치즈마을1길
+imsil_sanyang nature imsil 35.6719 127.2759 1 day | 사선대|四仙台|Saseondae|四仙台 | 강가 정자 공원 | Riverside pavilion park | 임실군 관촌면 관진로
+imsil_market food imsil 35.6144 127.2831 1 day lunch | 임실시장|任实市场|Imsil Market|任実市場 | 읍내 5일장 | Town five-day market | 임실군 임실읍
+sunchang_gochujang food sunchang 35.3800 127.1300 1 day | 순창 고추장마을|淳昌辣椒酱村|Sunchang Gochujang Village|淳昌コチュジャン村 | 장 담그는 민속마을 | Folk village making red pepper paste | 순창군 순창읍 민속마을길
+sunchang_gangcheon nature sunchang 35.4019 127.0484 2 day | 강천산|刚泉山|Gangcheonsan|剛泉山 | 맨발 산책로와 구름다리 · 단풍 | Barefoot trail and cloud bridge | 순창군 팔덕면 청계리
+sunchang_chaegye fun sunchang 35.3900 127.2100 1 day | 채계산 출렁다리|钗笄山吊桥|Chaegyesan Suspension Bridge|釵笄山吊り橋 | 산과 산을 잇는 긴 다리 | Long bridge between peaks | 순창군 적성면 괴정리
+sunchang_yonggung nature sunchang 35.3615 127.1987 1 day | 용궐산 하늘길|龙阙山天空路|Yonggwolsan Sky Trail|龍闕山天空道 | 바위 절벽 잔도 길 | Cliffside walkway over the river | 순창군 동계면 어치리
+sunchang_market food sunchang 35.3740 127.1380 1 day lunch | 순창전통시장|淳昌传统市场|Sunchang Market|淳昌市場 | 순대·장류 시장 | Sundae and fermented paste market | 순창군 순창읍 남계리
+sunchang_hunmong nature sunchang 35.3390 127.1925 0.5 day | 순창 향가오토캠핑장|淳昌乡歌露营场|Hyangga Camping Site|淳昌郷歌キャンプ場 | 섬진강 옛 터널 캠핑장 | Riverside camping with an old tunnel | 순창군 풍산면 향가리
+yeonggwang_gulbi food yeonggwang 35.3600 126.4400 1 day lunch | 법성포 굴비거리|法圣浦黄鱼干街|Beopseongpo Gulbi Street|法聖浦クルビ通り | 굴비 정식 식당과 가게 | Dried croaker set meals and shops | 영광군 법성면 법성리
+yeonggwang_baeksu nature yeonggwang 35.2700 126.3700 1 eve | 백수해안도로|白岫海岸道路|Baeksu Coastal Road|白岫海岸道路 | 서해 노을 해안 드라이브 | Coastal drive with sunsets | 영광군 백수읍 백수해안도로
+yeonggwang_bulgapsa palace yeonggwang 35.2008 126.5498 1 day | 불갑사|佛甲寺|Bulgapsa Temple|仏甲寺 | 가을 꽃무릇 절 | Temple of red spider lilies in autumn | 영광군 불갑면 불갑사로 450
+yeonggwang_buddhism palace yeonggwang 35.3700 126.4300 0.75 day | 백제불교최초도래지|百济佛教最初渡来地|Baekje Buddhism Arrival Site|百済仏教最初渡来地 | 마라난타 불교 전래지 공원 | Park marking Buddhism's arrival | 영광군 법성면 진내리
+yeonggwang_garden nature yeonggwang 35.1687 126.3601 0.75 day | 칠산타워|七山塔|Chilsan Tower|七山タワー | 바다 다리 옆 전망 타워 | Lookout tower by a sea bridge | 영광군 염산면 옥실리
+yeonggwang_market food yeonggwang 35.2749 126.5028 1 am | 영광터미널시장|灵光市场|Yeonggwang Market|霊光市場 | 읍내 시장 | Town market | 영광군 영광읍
+naju_gomtang food naju 35.0310 126.7170 1 day lunch | 나주곰탕 거리|罗州牛骨汤街|Naju Gomtang Street|羅州コムタン通り | 맑은 소고기 국밥 식당가 | Restaurants for clear beef soup | 나주시 금계동
+naju_moksa palace naju 35.0320 126.7170 0.75 day | 나주목 관아 (금성관)|罗州牧官衙|Naju Moksa Government Office|羅州牧官衙 | 조선 지방 관아 | Joseon provincial office | 나주시 금성관길 8
+naju_yeongsanpo nature naju 35.0054 126.7071 1 eve | 영산포 홍어거리·등대|荣山浦|Yeongsanpo|栄山浦 | 강변 등대와 홍어 먹거리 | Riverside lighthouse and skate dishes | 나주시 영산동
+naju_museum palace naju 34.9151 126.6595 1 day | 국립나주박물관|国立罗州博物馆|Naju National Museum|国立羅州博物館 | 마한 옹관 고분 전시 | Mahan jar-coffin tombs | 나주시 반남면 고분로 747
+naju_bulhoesa palace naju 34.9083 126.8231 0.75 day | 불회사|佛会寺|Bulhoesa Temple|仏会寺 | 숲속 조용한 절 | Quiet forest temple | 나주시 다도면 다도로 1224-142
+naju_pear food naju 35.0200 126.7200 1 day | 나주배 과수원|罗州梨园|Naju Pear Orchards|羅州梨園 | 배꽃·배 산지 | Pear blossoms and pears | 나주시 일대
+yeongam_wolchul nature yeongam 34.7600 126.6900 3 day | 월출산 구름다리|月出山云桥|Wolchulsan Cloud Bridge|月出山雲橋 | 바위산 위 구름다리 | Cloud bridge on a rocky mountain | 영암군 영암읍 개신리
+yeongam_wangin palace yeongam 34.7700 126.6100 1 day | 왕인박사유적지|王仁博士遗迹地|Dr. Wangin Historic Site|王仁博士遺跡地 | 일본에 학문을 전한 왕인 유적 · 봄 벚꽃 | Site of the scholar Wangin, cherry blossoms in spring | 영암군 군서면 왕인로 440
+yeongam_gurim palace yeongam 34.7800 126.6200 1 day | 구림마을|鸠林村|Gurim Village|鳩林村 | 돌담 옛 마을과 도기박물관 | Stone-wall village with a pottery museum | 영암군 군서면 동구림리
+yeongam_dogapsa palace yeongam 34.7522 126.6628 1 day | 도갑사|道岬寺|Dogapsa Temple|道岬寺 | 월출산 자락 절 | Temple below Wolchulsan | 영암군 군서면 도갑사로 306
+yeongam_market food yeongam 34.8000 126.6990 1 day lunch | 영암 독천 낙지거리|灵岩犊川章鱼街|Dokcheon Octopus Street|独川タコ通り | 갈낙탕·낙지 식당가 | Octopus and beef-rib soup restaurants | 영암군 학산면 독천리
+yeongam_fcity fun yeongam 34.7352 126.4146 1.5 day | 코리아 인터내셔널 서킷|韩国国际赛车场|Korea International Circuit|コリア国際サーキット | 자동차 경주장 · 일정 확인 | Racing circuit; check events | 영암군 삼호읍 F1로 2
+jangheung_woodland nature jangheung 34.6900 126.9300 2 day | 정남진 편백숲 우드랜드|正南津扁柏林|Jeongnamjin Cypress Woodland|正南津ヒノキの森 | 편백 숲 산책과 목재 체험 | Cypress forest walks and wood crafts | 장흥군 장흥읍 우산리
+jangheung_tower fun jangheung 34.5100 126.9500 1 day | 정남진 전망대|正南津瞭望台|Jeongnamjin Observatory|正南津展望台 | 서울 정남쪽 바다 전망대 | Sea lookout due south of Seoul | 장흥군 관산읍 신동리
+jangheung_samhap food jangheung 34.6773 126.9032 1 day lunch | 장흥 토요시장 (한우삼합)|长兴周六市场|Jangheung Saturday Market|長興土曜市場 | 한우·키조개·표고 삼합 | Beef, scallop and mushroom trio | 장흥군 장흥읍 예양리
+jangheung_borimsa palace jangheung 34.8078 126.8967 1 day | 보림사|宝林寺|Borimsa Temple|宝林寺 | 가지산 비자림 절 | Temple with a nutmeg-yew forest | 장흥군 유치면 보림사로 224
+jangheung_cheonggwan nature jangheung 34.5317 126.9197 2 day | 천관산|天冠山|Cheongwansan|天冠山 | 가을 억새 바위 능선 | Rocky ridge of autumn silver grass | 장흥군 관산읍
+jangheung_tamjin nature jangheung 34.6800 126.9100 0.75 eve | 탐진강 수변공원|耽津江滨水公园|Tamjingang Riverside Park|耽津江水辺公園 | 강변 산책 | Riverside walk | 장흥군 장흥읍
+goheung_naro palace goheung 34.4536 127.5176 1.5 day | 나로우주센터 우주과학관|罗老宇宙中心|Naro Space Center Science Museum|羅老宇宙センター | 로켓 발사 기지 과학관 | Rocket launch base museum | 고흥군 봉래면 하반로 490
+goheung_sorokdo palace goheung 34.5130 127.1094 1 day | 소록도|小鹿岛|Sorokdo Island|小鹿島 | 다리로 가는 섬 · 중앙공원 | Island reached by bridge, central park | 고흥군 도양읍 소록리
+goheung_palyeongsan nature goheung 34.6320 127.4449 2 day | 팔영산|八影山|Palyeongsan|八影山 | 여덟 봉우리 바위산 | Mountain of eight rocky peaks | 고흥군 점암면 성기리
+goheung_yeonhongdo nature goheung 34.4582 127.0913 2 day | 연홍도|莲洪岛|Yeonhongdo Island|蓮洪島 | 지붕 없는 미술관 섬 | Island known as a roofless art museum | 고흥군 금산면 신평리
+goheung_namyeol nature goheung 34.4600 127.4800 1 am | 남열해돋이해수욕장|南列日出海水浴场|Namyeol Sunrise Beach|南列日の出海水浴場 | 해돋이 해변과 전망대 | Sunrise beach with a lookout | 고흥군 영남면 남열리
+goheung_market food goheung 34.6079 127.2859 1 day lunch | 고흥전통시장|高兴传统市场|Goheung Market|高興市場 | 유자·해산물 시장 | Yuja citrus and seafood | 고흥군 고흥읍
+gwangyang_maehwa nature gwangyang 35.0782 127.7175 1.5 day | 광양 매화마을|光阳梅花村|Gwangyang Maehwa Village|光陽梅花村 | 3월 매화 언덕 · 섬진강 | Hills of plum blossoms in March | 광양시 다압면 지막1길 55
+gwangyang_bulgogi food gwangyang 34.9700 127.5800 1 day dinner | 광양불고기 거리|光阳烤肉街|Gwangyang Bulgogi Street|光陽プルコギ通り | 숯불 소불고기 식당가 | Charcoal-grilled beef restaurants | 광양시 광양읍 칠성리
+gwangyang_baegunsan nature gwangyang 35.1064 127.6213 3 day | 백운산|白云山|Baegunsan|白雲山 | 큰 숲과 휴양림 | Large forests and a recreation forest | 광양시 옥룡면
+gwangyang_wine fun gwangyang 34.9613 127.6087 0.75 day | 광양와인동굴|光阳葡萄酒洞窟|Gwangyang Wine Cave|光陽ワイン洞窟 | 옛 철도 터널 와인 동굴 | Wine cave in an old rail tunnel | 광양시 광양읍 강정길 33
+gwangyang_lighthouse nature gwangyang 34.9100 127.6900 1 night | 이순신대교 야경|李舜臣大桥夜景|Yi Sun-sin Bridge Night View|李舜臣大橋夜景 | 큰 현수교 야경 | Night view of a large suspension bridge | 광양시 금호동
+gwangyang_market food gwangyang 34.9382 127.6988 1 day lunch | 광양 중마시장|光阳中马市场|Gwangyang Jungma Market|光陽中馬市場 | 시내 시장 | Downtown market | 광양시 중동
+hwasun_unjusa palace hwasun 34.9255 126.8801 1 day | 운주사|云住寺|Unjusa Temple|雲住寺 | 천불천탑 · 와불 | Temple of many stone Buddhas and pagodas | 화순군 도암면 천태로 91-44
+hwasun_dolmen palace hwasun 34.9800 126.9300 1 day | 화순 고인돌 유적|和顺支石墓遗址|Hwasun Dolmen Site|和順支石墓遺跡 | 유네스코 세계유산 고인돌 | UNESCO World Heritage dolmens | 화순군 도곡면 효산리
+hwasun_jeokbyeok nature hwasun 35.1034 127.0876 1 day | 화순적벽|和顺赤壁|Hwasun Jeokbyeok Cliffs|和順赤壁 | 호수 위 붉은 절벽 · 투어 예약 | Red cliffs over a lake; tour booking | 화순군 이서면 장학리
+hwasun_ssangbong palace hwasun 34.8579 127.0303 1 day | 쌍봉사|双峰寺|Ssangbongsa Temple|双峰寺 | 3층 목탑 대웅전 | Three-story wooden pagoda hall | 화순군 이양면 쌍봉길 459
+hwasun_oncheon fun hwasun 35.0244 126.9043 1.5 day | 화순 도곡온천|和顺道谷温泉|Dogok Hot Springs|道谷温泉 | 온천 마을 | Hot spring village | 화순군 도곡면 천암리
+hwasun_market food hwasun 35.0596 126.9826 1 day lunch | 화순고인돌전통시장|和顺支石墓传统市场|Hwasun Market|和順市場 | 읍내 시장 | Town market | 화순군 화순읍
+cheorwon_jusang nature cheorwon 38.1866 127.3018 2 day | 한탄강 주상절리길|汉滩江柱状节理路|Hantangang Basalt Cliff Trail|漢灘江柱状節理道 | 절벽 잔도 · 유네스코 지질공원 | Cliffside walkway, UNESCO geopark | 철원군 갈말읍 군탄리
+cheorwon_goseok nature cheorwon 38.1849 127.2879 1 day | 고석정|孤石亭|Goseokjeong|孤石亭 | 강 가운데 바위와 정자 | Rock islet and pavilion in the river | 철원군 동송읍 태봉로 1825
+cheorwon_jiktang nature cheorwon 38.2100 127.2661 0.5 day | 직탕폭포|直湯瀑布|Jiktang Falls|直湯滝 | 넓은 일자형 폭포 | Wide straight-line waterfall | 철원군 동송읍 장흥리
+cheorwon_dmz palace cheorwon 38.2500 127.2100 2 day | 철원 DMZ 안보관광|铁原DMZ安保观光|Cheorwon DMZ Tour|鉄原DMZ安保観光 | 노동당사·전망대 · 신분증 필요 | Old party building and lookouts; bring ID | 철원군 동송읍
+cheorwon_birds nature cheorwon 38.2200 127.2500 1 day | 철원 두루미 탐조|铁原丹顶鹤观鸟|Cheorwon Crane Watching|鉄原タンチョウ観察 | 겨울 두루미 철새 | Winter red-crowned cranes | 철원군 동송읍
+cheorwon_market food cheorwon 38.2000 127.2200 1 day lunch | 동송전통시장|东松传统市场|Dongsong Market|東松市場 | 오대쌀·막국수 먹거리 | Local rice and buckwheat noodles | 철원군 동송읍 이평리
+hwacheon_trout fun hwacheon 38.1060 127.7060 1 day | 화천 산천어축제장|华川山鳟鱼节|Hwacheon Sancheoneo Ice Festival|華川ヤマメ祭り | 1월 얼음낚시 축제 · 기간 확인 | January ice-fishing festival; check dates | 화천군 화천읍 산천어길
+hwacheon_sanso nature hwacheon 38.0900 127.7500 2 day | 화천 산소길·숲으로다리|华川氧气路|Hwacheon Sanso-gil & Forest Bridge|華川酸素道 | 북한강 위 부교 자전거길 | Riverside bike path with a floating bridge | 화천군 하남면
+hwacheon_paro nature hwacheon 38.1100 127.8000 1 day | 파로호|破虏湖|Paroho Lake|破虜湖 | 산 사이 큰 호수 | Large lake between mountains | 화천군 간동면
+hwacheon_peace palace hwacheon 38.2101 127.8463 1 day | 평화의 댐|和平大坝|Peace Dam|平和のダム | 큰 댐과 평화 종 | Large dam and peace bell | 화천군 화천읍 동촌리
+hwacheon_bisugumi nature hwacheon 38.1600 127.8600 1 day | 비수구미 마을|秘水九美村|Bisugumi Village|秘水九美村 | 오지 강마을 트레킹 | Remote river village trek | 화천군 화천읍 동촌리
+hwacheon_market food hwacheon 38.1043 127.7051 1 day lunch | 화천시장|华川市场|Hwacheon Market|華川市場 | 읍내 시장 · 토마토 | Town market | 화천군 화천읍
+taebaek_taebaeksan nature taebaek 37.0950 128.9150 3 day | 태백산|太白山|Taebaeksan|太白山 | 천제단과 겨울 눈꽃 | Summit altar and winter snow | 태백시 소도동
+taebaek_geomnyongso nature taebaek 37.2270 128.9248 1 day | 검룡소|俭龙沼|Geomnyongso Spring|倹龍沼 | 한강의 발원지 | Source spring of the Hangang | 태백시 창죽동
+taebaek_hwangji nature taebaek 37.1731 128.9910 0.5 day | 황지연못|黄池|Hwangji Pond|黄池 | 낙동강 발원지 · 시내 | Source of the Nakdonggang, downtown | 태백시 황지동
+taebaek_coal palace taebaek 37.1174 128.9506 1 day | 태백석탄박물관|太白煤炭博物馆|Taebaek Coal Museum|太白石炭博物館 | 탄광 역사 전시 | Coal-mining history museum | 태백시 천제단길 195
+taebaek_baramui nature taebaek 37.2200 128.9600 1 day | 매봉산 바람의 언덕|梅峰山风之丘|Maebongsan Windy Hill|梅峰山風の丘 | 고랭지 배추밭과 풍차 | Highland cabbage fields and windmills | 태백시 창죽동
+taebaek_market food taebaek 37.1650 128.9880 1 day dinner | 태백 한우 실비 식당가|太白韩牛|Taebaek Hanwoo Restaurants|太白韓牛食堂街 | 연탄 한우구이 | Briquette-grilled beef | 태백시 황지동
+sacheon_cablecar fun sacheon 34.9335 128.0529 1.5 day | 사천바다케이블카|泗川海上缆车|Sacheon Sea Cable Car|泗川海上ケーブルカー | 바다와 섬을 잇는 케이블카 | Cable car linking sea and islands | 사천시 사천대로 18
+sacheon_sillan nature sacheon 34.9700 128.0500 1 eve | 실안 낙조|实安落照|Sillan Sunset|実安落照 | 죽방렴 너머 노을 | Sunset over traditional fish weirs | 사천시 실안동
+sacheon_aerospace palace sacheon 35.0715 128.0634 1.5 day | 항공우주박물관|航空宇宙博物馆|Aerospace Museum|航空宇宙博物館 | 비행기 전시 | Aircraft exhibits | 사천시 사남면 공단1로 78
+sacheon_bridge nature sacheon 34.9316 128.0537 0.5 night | 삼천포대교|三千浦大桥|Samcheonpo Bridge|三千浦大橋 | 섬을 잇는 다리 야경 | Island bridges at night | 사천시 대방동
+sacheon_market food sacheon 34.9300 128.0700 1 day lunch | 삼천포 용궁수산시장|三千浦龙宫水产市场|Samcheonpo Yonggung Fish Market|三千浦龍宮水産市場 | 회·해산물 시장 | Raw fish and seafood market | 사천시 동동
+sacheon_namilda nature sacheon 34.9308 128.0983 0.75 day | 남일대해수욕장|南一台海水浴场|Namildae Beach|南一台海水浴場 | 작은 모래 해변과 코끼리바위 | Small beach with Elephant Rock | 사천시 향촌동
+changnyeong_upo nature changnyeong 35.5530 128.4148 2 am | 우포늪|牛浦湿地|Upo Wetland|牛浦湿地 | 큰 내륙 습지 · 아침 물안개 | Large inland wetland with morning mist | 창녕군 유어면 세진리
+changnyeong_bugok fun changnyeong 35.4400 128.6100 1.5 day | 부곡온천|釜谷温泉|Bugok Hot Springs|釜谷温泉 | 유황 온천 마을 | Sulfur hot spring village | 창녕군 부곡면 거문리
+changnyeong_hwawang nature changnyeong 35.5471 128.5317 2.5 day | 화왕산|火旺山|Hwawangsan|火旺山 | 가을 억새 산성 | Autumn silver grass in a hill fortress | 창녕군 창녕읍 옥천리
+changnyeong_mangu palace changnyeong 35.5400 128.4900 0.75 day | 창녕 교동·송현동 고분군|昌宁古坟群|Changnyeong Ancient Tombs|昌寧古墳群 | 비화가야 고분 · 유네스코 | Bihwa Gaya tombs, UNESCO | 창녕군 창녕읍 교리
+changnyeong_namji nature changnyeong 35.3900 128.4800 1 day | 남지 유채꽃밭|南旨油菜花田|Namji Canola Fields|南旨菜の花畑 | 봄 낙동강 유채꽃 | Spring canola by the Nakdonggang | 창녕군 남지읍 남지리
+changnyeong_market food changnyeong 35.5403 128.4974 1 day lunch | 창녕시장|昌宁市场|Changnyeong Market|昌寧市場 | 수구레국밥 먹거리 | Market known for beef skin soup | 창녕군 창녕읍 술정리
 """
 OV = r"""
 cb_z2 | P cb_magellan palace 10.2936 123.9020 0.3 | 마젤란 십자가||Magellan's Cross| | 산토니뇨 성당 옆 십자가 정자 | Cross kiosk beside the Basilica del Santo Niño | Magellan's Cross Cebu
