@@ -546,7 +546,7 @@ yeongdong_wollyu nature yeongdong 36.2282 127.8876 0.75 day | 월류봉|月留�
 yeongdong_wine fun yeongdong 36.1680 127.7731 1 day | 영동와인터널|永同葡萄酒隧道|Yeongdong Wine Tunnel|永同ワイントンネル | 와인 저장 동굴과 시음 | Wine cellar tunnel with tastings | 영동군 영동읍 영동황간로 662
 yeongdong_gugak palace yeongdong 36.1000 127.7800 1 day | 국악체험촌|国乐体验村|Gugak Experience Village|国楽体験村 | 국악 악기 체험 | Traditional instrument experiences | 영동군 심천면 국악로
 yeongdong_nogeun palace yeongdong 36.2130 127.8815 0.75 day | 노근리평화공원|老斤里和平公园|Nogeun-ri Peace Park|老斤里平和公園 | 한국전쟁 추모 공원 | Korean War memorial park | 영동군 황간면 목화실길 7
-yeongdong_okgye nature yeongdong 36.1000 127.7500 0.75 day | 옥계폭포|玉溪瀑布|Okgye Falls|玉渓滝 | 높은 바위 폭포 | Tall rock waterfall | 영동군 심천면 고당리
+yeongdong_okgye nature yeongdong 36.2140 127.6897 0.75 day | 옥계폭포|玉溪瀑布|Okgye Falls|玉渓滝 | 높은 바위 폭포 | Tall rock waterfall | 영동군 심천면 고당리
 yeongdong_market food yeongdong 36.1720 127.7800 1 day lunch | 영동전통시장|永同传统市场|Yeongdong Market|永同市場 | 올뱅이국·감 먹거리 | Snail soup and persimmons | 영동군 영동읍 계산리
 okcheon_jiyong palace okcheon 36.3150 127.5816 0.75 day | 정지용 생가·문학관|郑芝溶故居|Jeong Ji-yong House & Museum|鄭芝溶生家 | 시 '향수' 시인 생가 | Home of the poet of Hyangsu | 옥천군 옥천읍 향수길 56
 okcheon_busodamak nature okcheon 36.3510 127.5652 1 day | 부소담악|芙沼潭岳|Busodamak|芙沼潭岳 | 호수 위 병풍 바위 | Folding-screen cliffs in a lake | 옥천군 군북면 추소리
