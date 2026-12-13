@@ -21,8 +21,11 @@ for (const it of Q) {
     try {
       const [s0, w0, n0, e0] = it.ov.bbox, re = it.ov.re.replace(/"/g, '');
       const ql = `[out:json][timeout:25];(nwr["name"~"${re}"](${s0},${w0},${n0},${e0}););out center 20;`;
-      const r = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", headers: { ...UA, "Content-Type": "application/x-www-form-urlencoded" }, body: "data=" + encodeURIComponent(ql) });
-      const j = r.ok ? await r.json() : { elements: [] };
+      let j = { elements: [] };
+      for (const host of ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass-api.de/api/interpreter"]) {   // 느릴 때 다른 서버로 한 번 더
+        try { const r = await fetch(host, { method: "POST", signal: AbortSignal.timeout(60000), headers: { ...UA, "Content-Type": "application/x-www-form-urlencoded" }, body: "data=" + encodeURIComponent(ql) }); if (r.ok) { j = await r.json(); break; } } catch (x) {}
+        await new Promise((ok) => setTimeout(ok, 5000));
+      }
       const c = (j.elements || []).map((x) => { const la = x.lat ?? (x.center || {}).lat, lo = x.lon ?? (x.center || {}).lon; return la ? { name: (x.tags || {}).name, kind: Object.entries(x.tags || {}).filter(([k]) => ["tourism", "amenity", "shop", "natural", "historic", "leisure", "place", "waterway", "railway", "man_made"].includes(k)).map(([k, v]) => k + "=" + v).join(","), lat: la, lng: lo, d: +km(it.lat, it.lng, la, lo).toFixed(2), n: 0 } : null; }).filter(Boolean).sort((a, b) => a.d - b.d);
       if (c.length) ov = { re, count: c.length, top: c.slice(0, 4) };
       await new Promise((ok) => setTimeout(ok, 1500));
