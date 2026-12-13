@@ -1,0 +1,199 @@
+C hue vn 16.4637 107.5909 0 300 | 후에|顺化|Hue|フエ | 응우옌 왕조 궁궐과 황제릉의 옛 수도 | Old imperial capital of citadels and royal tombs
+A HUI 16.4015 107.7026 25 | 푸바이 공항|富牌机场|Phu Bai Airport (HUI)|フーバイ空港
+A DAD 16.0439 108.1994 150 | 다낭 공항|岘港机场|Da Nang Airport (DAD)|ダナン空港
+S hue_stay_center 16.4680 107.5960 | 흐엉강 남쪽 시내|香江南岸|South bank city centre|フォン川南岸 | 식당·야시장이 모인 여행자 거리 | Traveller area with food and night market
+S hue_stay_citadel 16.4700 107.5790 | 왕궁 주변|皇城周边|Around the Citadel|王宮周辺 | 왕궁을 걸어서 다니는 권역 | Walk to the Imperial City
+Z hue_z1 | 왕궁·시내 | Citadel & city
+P hue_citadel palace 16.4698 107.5786 2.5 | 후에 왕궁 (황성)|顺化皇城|Imperial City of Hue|フエ王宮 | 응우옌 왕조 궁궐 · 세계유산 | Nguyen dynasty palace, World Heritage
+P hue_dongba food 16.4730 107.5880 1 | 동바 시장|东巴市场|Dong Ba Market|ドンバ市場 | 후에 최대 재래시장 | Hue's biggest market
+P hue_bunbo food 16.4660 107.5950 0.75 | 분보후에|顺化牛肉粉|Bun Bo Hue|ブンボーフエ | 매콤한 소고기 쌀국수 | Spicy beef noodle soup
+P hue_trangtien nature 16.4700 107.5900 0.25 | 짱띠엔 다리|长钱桥|Truong Tien Bridge|チャンティエン橋 | 밤 조명 철교 | Iron bridge lit at night
+P hue_nightwalk night 16.4680 107.5960 1 | 흐엉강 야시장·보행자 거리|香江夜市|Perfume River Night Market|フォン川ナイトマーケット | 강변 밤 산책 | Riverside evening walk
+P hue_dragonboat fun 16.4690 107.5930 1 | 흐엉강 용배 유람|香江龙舟|Perfume River Dragon Boat|フォン川ドラゴンボート | 강 따라 배 유람 | Boat trip on the river
+P hue_banhkhoai food 16.4650 107.5960 0.5 | 반코아이·후에 떡 요리|顺化煎饼|Banh Khoai & Hue Rice Cakes|バインコアイ | 궁중풍 간식 | Royal-style snacks
+P hue_museum palace 16.4680 107.5820 1 | 후에 궁정 유물 박물관|顺化宫廷文物博物馆|Hue Royal Antiquities Museum|フエ宮廷骨董博物館 | 왕실 유물 | Royal artefacts
+Z hue_z2 | 흐엉강 상류 황제릉 | Royal tombs upriver
+P hue_thienmu palace 16.4537 107.5446 1 | 티엔무 사원|天姥寺|Thien Mu Pagoda|ティエンムー寺 | 강가 7층 탑 | Seven-tier riverside pagoda
+P hue_khaidinh palace 16.3990 107.5900 1.5 | 카이딘 황제릉|启定陵|Tomb of Khai Dinh|カイディン帝廟 | 유리 모자이크 황제릉 | Glass-mosaic royal tomb
+P hue_tuduc palace 16.4330 107.5650 1.5 | 뜨득 황제릉|嗣德陵|Tomb of Tu Duc|トゥドゥック帝廟 | 연못 정원 황제릉 | Royal tomb with lotus ponds
+P hue_minhmang palace 16.3880 107.5700 1.5 | 민망 황제릉|明命陵|Tomb of Minh Mang|ミンマン帝廟 | 대칭 정원 황제릉 | Symmetrical garden tomb
+P hue_vongcanh nature 16.4200 107.5600 0.75 | 봉까인 언덕|御屏山|Vong Canh Hill|ヴォンカン丘 | 강 굽이 노을 전망 | River-bend sunset view
+P hue_abandoned palace 16.4110 107.5470 0.75 | 호투이띠엔 폐 워터파크|天仙湖废弃水上乐园|Ho Thuy Tien Abandoned Water Park|フオトゥイティエン廃墟 | 용 조형 폐허 | Ruined park with a dragon · check access
+P hue_namgiao palace 16.4380 107.5780 0.5 | 남자오 제단|南郊坛|Nam Giao Esplanade|南郊壇 | 하늘 제사 제단 | Altar for heaven worship
+Z hue_z3 | 바다·근교 | Coast & beyond
+P hue_thuanan nature 16.5700 107.6300 1 | 투언안 해변|顺安海滩|Thuan An Beach|トゥアンアンビーチ | 시내 가까운 해변 | Beach near the city
+P hue_haivan nature 16.1920 108.1300 1.5 | 하이반 고개|海云关|Hai Van Pass|ハイヴァン峠 | 다낭으로 가는 바다 고갯길 | Coastal pass toward Da Nang
+P hue_langco nature 16.2700 108.0700 1 | 랑꼬 석호 마을|朗姑|Lang Co Lagoon|ランコー | 석호와 해변 | Lagoon and beach
+P hue_bachma nature 16.1950 107.8550 4 | 박마 국립공원|白马国家公园|Bach Ma National Park|バクマー国立公園 | 산 폭포 국립공원 | Mountain park with waterfalls
+P hue_dmz palace 16.9900 107.0500 6 | DMZ 투어 (빈목 터널)|非军事区永墨地道|DMZ Tour & Vinh Moc Tunnels|DMZツアー | 전쟁 유적 투어 | War history tour
+C hualien tw 23.9910 121.6110 0 170 | 화롄|花莲|Hualien|花蓮 | 타이루거 협곡과 태평양 해안 | Taroko Gorge and the Pacific coast
+A TPE 25.0797 121.2342 180 | 타이베이 타오위안 공항|台北桃园机场|Taipei Taoyuan (TPE)|台北桃園空港
+S hl_stay_station 23.9930 121.6010 | 화롄역 주변|花莲站周边|Hualien Station|花蓮駅周辺 | 기차·투어 출발에 편한 권역 | Handy for trains and tours
+S hl_stay_city 23.9770 121.6080 | 화롄 시내 (야시장 주변)|花莲市区|Downtown near the night market|花蓮市内 | 야시장·식당 근처 | Near night market and restaurants
+Z hl_z1 | 화롄 시내 | Hualien city
+P hl_dongdamen food 23.9750 121.6140 1.5 | 둥다먼 야시장|东大门夜市|Dongdamen Night Market|東大門夜市 | 원주민 꼬치 야시장 | Night market with indigenous skewers
+P hl_qixingtan nature 24.0310 121.6290 1 | 치싱탄 해변|七星潭|Qixingtan Beach|七星潭 | 자갈 해변과 해돋이 | Pebble beach and sunrise
+P hl_pine palace 23.9800 121.6180 0.75 | 송위안 별관|松园别馆|Pine Garden|松園別館 | 소나무 언덕 옛 관사 | Old residence on a pine hill
+P hl_culture palace 23.9790 121.6100 1 | 화롄 문화창의산업원구|花莲文创园区|Hualien Cultural & Creative Park|花蓮文創園区 | 옛 양조장 문화 공간 | Old winery arts park
+P hl_mochi food 23.9780 121.6080 0.5 | 화롄 모찌·편식(만두)|花莲麻糬扁食|Hualien Mochi & Wontons|花蓮餅 | 지역 명물 간식 | Local snacks
+P hl_ocean fun 23.8850 121.6150 4 | 화롄 오션파크|远雄海洋公园|Farglory Ocean Park|遠雄海洋公園 | 해양 테마파크 | Marine theme park
+P hl_manbo nature 23.9800 121.6210 0.75 | 화롄 해안 산책로 (태평양 공원)|太平洋公园|Pacific Park Promenade|太平洋公園 | 바다 산책로 | Seaside promenade
+P hl_jiqi nature 23.7150 121.5000 1 | 지치 해변|矶崎海水浴场|Jiqi Beach|磯崎海水浴場 | 남쪽 해안 해변 | South-coast beach
+Z hl_z2 | 타이루거 협곡 | Taroko Gorge
+P hl_taroko nature 24.1580 121.6200 5 | 타이루거 협곡|太鲁阁峡谷|Taroko Gorge|タロコ渓谷 | 대리석 협곡 · 통제 구간 확인 | Marble gorge; check closures
+P hl_shakadang nature 24.1640 121.6150 1.5 | 샤카당 트레일|砂卡礑步道|Shakadang Trail|砂卡礑歩道 | 맑은 계곡 산책로 | Clear-stream trail
+P hl_swallow nature 24.1730 121.5650 1 | 옌쯔커우 (제비 동굴)|燕子口|Yanzikou (Swallow Grotto)|燕子口 | 협곡 절벽 길 | Cliffside gorge path
+P hl_eternal palace 24.1610 121.6080 0.5 | 창춘사 (장춘사)|长春祠|Eternal Spring Shrine|長春祠 | 폭포 옆 사당 | Shrine beside a waterfall
+P hl_qingshui nature 24.2160 121.6870 0.5 | 칭수이 절벽|清水断崖|Qingshui Cliffs|清水断崖 | 바다 위 절벽 해안 | Sea cliffs
+Z hl_z3 | 화둥 종곡·해안 | East Rift Valley & coast
+P hl_liyu nature 23.8890 121.5470 1.5 | 리위탄 (잉어 호수)|鲤鱼潭|Liyu Lake|鯉魚潭 | 산속 호수 자전거 | Mountain lake with bikes
+P hl_sixty nature 23.1060 121.2300 2 | 류스스산 원추리 꽃|六十石山|Sixty Stone Mountain|六十石山 | 8~9월 원추리 꽃밭 | Daylily fields in Aug–Sep
+P hl_shitiping nature 23.4930 121.5100 1 | 스티핑|石梯坪|Shitiping|石梯坪 | 해안 암반 지형 | Coastal rock terraces
+P hl_ruisui fun 23.5000 121.3800 2 | 루이수이 온천·래프팅|瑞穗温泉泛舟|Ruisui Hot Spring & Rafting|瑞穂温泉 | 온천과 수궈란시 래프팅 | Hot spring and river rafting
+P hl_tropic palace 23.4500 121.4900 0.5 | 북회귀선 기념탑|北回归线标志塔|Tropic of Cancer Marker|北回帰線標塔 | 북회귀선 표지탑 | Tropic of Cancer monument
+C tainan tw 22.9971 120.2027 0 150 | 타이난|台南|Tainan|台南 | 대만의 옛 수도, 사원과 샤오츠 | Taiwan's old capital of temples and snacks
+A KHH 22.5771 120.3500 60 | 가오슝 공항|高雄机场|Kaohsiung Airport (KHH)|高雄空港
+A TPE 25.0797 121.2342 150 | 타이베이 타오위안 공항|台北桃园机场|Taipei Taoyuan (TPE)|台北桃園空港
+S tn_stay_central 22.9930 120.2010 | 중시구 (사원·먹거리 거리)|中西区|West Central District|中西区 | 옛 거리 먹거리 권역 | Old-town food area
+S tn_stay_station 22.9970 120.2130 | 타이난역 주변|台南站周边|Tainan Station|台南駅周辺 | 기차 이용 편한 권역 | Handy for trains
+Z tn_z1 | 중시구 옛 시가지 | Old town
+P tn_chihkan palace 22.9975 120.2025 0.75 | 적감루|赤崁楼|Chihkan Tower|赤崁楼 | 네덜란드 시대 성루 | Dutch-era fort tower
+P tn_confucius palace 22.9905 120.2040 0.75 | 타이난 공자묘|台南孔庙|Tainan Confucius Temple|台南孔子廟 | 대만 최초 공자묘 | Taiwan's first Confucius temple
+P tn_shennong shop 22.9980 120.1960 0.75 | 선눙제|神农街|Shennong Street|神農街 | 옛 골목 카페·바 | Old lane of cafés and bars
+P tn_guohua food 22.9940 120.1990 1 | 궈화제 샤오츠 거리|国华街小吃|Guohua Street Snacks|国華街 | 타이난 길거리 음식 | Tainan street snacks
+P tn_beef food 22.9930 120.2000 0.75 | 우육탕 아침|台南牛肉汤|Tainan Beef Soup|牛肉湯 | 아침 소고기탕 | Fresh beef soup breakfast
+P tn_danzai food 22.9920 120.2000 0.5 | 단자이면·관차이반|担仔面棺材板|Danzai Noodles & Coffin Bread|担仔麺 | 타이난 명물 | Tainan classics
+P tn_hayashi shop 22.9920 120.2050 0.75 | 하야시 백화점|林百货|Hayashi Department Store|林百貨 | 일제 시대 백화점 | Colonial-era department store
+P tn_garden_night food 23.0110 120.2000 1.5 | 화위안 야시장|花园夜市|Garden Night Market|花園夜市 | 대형 주말 야시장 | Big weekend night market
+P tn_blueprint palace 22.9880 120.2030 0.5 | 블루프린트 문화창의공원|蓝晒图文创园区|Blueprint Culture & Creative Park|藍晒図 | 벽화 예술 공간 | Mural arts space
+P tn_tianhou palace 22.9970 120.2000 0.5 | 대천후궁|大天后宫|Grand Matsu Temple|大天后宮 | 마조 사원 | Mazu temple
+P tn_museum palace 22.9910 120.2040 1 | 국립대만문학관|国立台湾文学馆|National Museum of Taiwan Literature|国立台湾文学館 | 옛 관청 건물 박물관 | Museum in a colonial building
+Z tn_z2 | 안핑 | Anping
+P tn_anping palace 23.0015 120.1606 1 | 안핑구바오 (질란디아 요새)|安平古堡|Anping Old Fort|安平古堡 | 네덜란드 요새 터 | Dutch fort site
+P tn_treehouse palace 23.0020 120.1590 0.75 | 안핑 수옥|安平树屋|Anping Tree House|安平樹屋 | 나무가 삼킨 창고 | Warehouse swallowed by banyan trees
+P tn_anping_street food 23.0010 120.1620 1 | 안핑 옛 거리 간식|安平老街|Anping Old Street|安平老街 | 새우과자·젤리 | Shrimp crackers and snacks
+P tn_yuguang nature 22.9850 120.1570 0.75 | 위광다오 해변 노을|渔光岛|Yuguang Island Sunset|漁光島 | 해변 노을 | Beach sunset
+P tn_eternal palace 22.9880 120.1600 0.5 | 이짜이진청 (억재금성)|亿载金城|Eternal Golden Castle|億載金城 | 청나라 포대 | Qing-dynasty fort
+Z tn_z3 | 근교 | Beyond the city
+P tn_chimei palace 22.9350 120.2260 2 | 치메이 박물관|奇美博物馆|Chimei Museum|奇美博物館 | 서양식 궁전 미술관 | Palace-style art museum
+P tn_salt nature 23.1530 120.1000 1.5 | 치구 소금산|七股盐山|Qigu Salt Mountain|七股塩山 | 하얀 소금 언덕 | White salt hill
+P tn_sicao fun 23.0300 120.1400 1 | 쓰차오 녹색 터널|四草绿色隧道|Sicao Green Tunnel|四草緑色トンネル | 맹그로브 뱃길 | Mangrove boat tunnel
+P tn_jingzaijiao nature 23.1580 120.1010 0.75 | 징자이자오 염전|井仔脚瓦盘盐田|Jingzaijiao Tile-paved Salt Fields|井仔脚瓦盤塩田 | 타일 염전 노을 | Tile salt pans at sunset
+C penang my 5.4141 100.3288 0 400 | 페낭|槟城|Penang|ペナン | 조지타운 벽화 거리와 호커 음식 | George Town murals and hawker food
+A PEN 5.2971 100.2769 40 | 페낭 공항|槟城机场|Penang Airport (PEN)|ペナン空港
+S pn_stay_gt 5.4170 100.3360 | 조지타운|乔治市|George Town|ジョージタウン | 세계유산 구시가지 | World Heritage old town
+S pn_stay_batu 5.4800 100.2550 | 바투 페링기|峇都丁宜|Batu Ferringhi|バトゥ・フェリンギ | 해변 리조트 | Beach resorts
+Z pn_z1 | 조지타운 | George Town
+P pn_murals nature 5.4150 100.3370 1.5 | 조지타운 벽화 거리|乔治市壁画|George Town Street Art|ジョージタウン壁画 | 아르메니안 거리 벽화 | Murals around Armenian Street
+P pn_khookongsi palace 5.4140 100.3370 0.75 | 쿠 콩시|邱公司|Khoo Kongsi|クー・コンシー | 화려한 가문 사당 | Ornate clan house
+P pn_bluemansion palace 5.4210 100.3350 0.75 | 청팟츠 저택 (블루 맨션)|张弼士故居|Cheong Fatt Tze Blue Mansion|ブルー・マンション | 남색 저택 | Indigo-blue mansion
+P pn_jetties palace 5.4120 100.3410 0.75 | 클랜 제티 (추 제티)|姓周桥|Clan Jetties|クラン・ジェティ | 수상 가옥 부두 | Waterfront stilt villages
+P pn_gurney food 5.4380 100.3100 1 | 거니 드라이브 호커센터|新关仔角|Gurney Drive Hawker Centre|ガーニードライブ屋台 | 해변 호커 음식 | Seafront hawker food
+P pn_assam food 5.4170 100.3330 0.75 | 아쌈 락사·차퀘테오|亚参叻沙炒粿条|Assam Laksa & Char Kway Teow|アッサム・ラクサ | 페낭 명물 국수 | Penang signature noodles
+P pn_chulia night 5.4170 100.3360 1 | 출리아 스트리트 야간 노점|牛干冬街|Chulia Street Night Hawkers|チュリア通り | 밤 노점 거리 | Night hawker street
+P pn_fortcornwallis palace 5.4210 100.3440 0.5 | 콘월리스 요새|康华丽堡|Fort Cornwallis|コーンウォリス要塞 | 영국 시대 요새 | British-era fort
+P pn_peranakan palace 5.4190 100.3390 0.75 | 페낭 페라나칸 맨션|侨生博物馆|Pinang Peranakan Mansion|プラナカン・マンション | 녹색 저택 박물관 | Green mansion museum
+P pn_littleindia food 5.4170 100.3380 0.75 | 리틀인디아 (페낭)|小印度|Little India Penang|リトル・インディア | 인도 음식·향신료 | Indian food and spices
+Z pn_z2 | 페낭 힐·에어이땀 | Penang Hill & Air Itam
+P pn_hill nature 5.4240 100.2690 2 | 페낭 힐 (푸니쿨라)|升旗山|Penang Hill|ペナン・ヒル | 등산 열차 전망 | Funicular to the summit
+P pn_kekloksi palace 5.3990 100.2740 1.5 | 극락사|极乐寺|Kek Lok Si Temple|極楽寺 | 거대 불교 사원 | Huge Buddhist temple
+P pn_airitam food 5.4000 100.2800 0.5 | 에어이땀 락사|亚依淡叻沙|Air Itam Laksa|アイル・イタム・ラクサ | 시장 락사 | Market laksa
+P pn_botanic nature 5.4380 100.2900 1 | 페낭 보타닉 가든|槟城植物园|Penang Botanic Gardens|ペナン植物園 | 원숭이 정원 | Gardens with monkeys
+Z pn_z3 | 바투 페링기·북부 | Batu Ferringhi & north
+P pn_batu nature 5.4770 100.2500 1 | 바투 페링기 해변|峇都丁宜海滩|Batu Ferringhi Beach|バトゥ・フェリンギ・ビーチ | 리조트 해변 | Resort beach
+P pn_batu_night night 5.4760 100.2480 1 | 바투 페링기 야시장|峇都丁宜夜市|Batu Ferringhi Night Market|バトゥ・フェリンギ夜市 | 해변 야시장 | Beach night market
+P pn_entopia palace 5.4720 100.2730 1.5 | 엔토피아 (나비 공원)|蝴蝶公园|Entopia|エントピア | 나비·곤충 정원 | Butterfly and insect garden
+P pn_national nature 5.4600 100.1970 3 | 페낭 국립공원|槟城国家公园|Penang National Park|ペナン国立公園 | 정글 트레킹·해변 | Jungle trek to beaches
+P pn_escape fun 5.4500 100.2160 4 | 이스케이프 테마파크|ESCAPE主题公园|ESCAPE Penang|エスケープ・ペナン | 어드벤처·워터파크 | Adventure and water park
+C langkawi my 6.3500 99.8000 0 390 | 랑카위|兰卡威|Langkawi|ランカウイ | 케이블카와 맹그로브, 면세 섬 | Cable car, mangroves and duty-free island
+A LGK 6.3297 99.7287 25 | 랑카위 공항|兰卡威机场|Langkawi Airport (LGK)|ランカウイ空港
+S lk_stay_cenang 6.2930 99.7280 | 판타이 체낭|珍南海滩|Pantai Cenang|チェナン・ビーチ | 해변 식당가 | Beach dining strip
+S lk_stay_kuah 6.3200 99.8500 | 쿠아 타운|瓜镇|Kuah Town|クア・タウン | 페리·면세점 | Ferry and duty-free shops
+Z lk_z1 | 체낭·남서부 | Cenang & southwest
+P lk_cenang nature 6.2920 99.7270 1 | 체낭 해변|珍南海滩|Cenang Beach|チェナン・ビーチ | 노을 해변 | Sunset beach
+P lk_tengah nature 6.2830 99.7300 1 | 텡가 해변|登加海滩|Tengah Beach|テンガー・ビーチ | 조용한 해변 | Quieter beach
+P lk_underwater fun 6.2900 99.7280 1.5 | 언더워터 월드 랑카위|兰卡威海底世界|Underwater World Langkawi|アンダーウォーター・ワールド | 수족관 | Aquarium
+P lk_cenang_food food 6.2930 99.7280 1 | 체낭 해변 식당가|珍南美食|Cenang Beach Food Strip|チェナン屋台 | 해산물·나시고랭 | Seafood and fried rice
+P lk_nightmarket food 6.3100 99.7600 1 | 랑카위 야시장 (요일별)|兰卡威夜市|Langkawi Night Market|ランカウイ夜市 | 요일마다 장소 변경 | Moves location by day
+Z lk_z2 | 마창 부팟·서부 | Machinchang & west
+P lk_cablecar fun 6.3710 99.6720 2 | 랑카위 스카이캡 (케이블카)|兰卡威缆车|Langkawi SkyCab|ランカウイ・スカイキャブ | 산 정상 케이블카 | Cable car to the summit
+P lk_skybridge nature 6.3860 99.6620 1 | 스카이브리지|天空之桥|Langkawi Sky Bridge|スカイブリッジ | 곡선 현수 다리 | Curved suspension bridge
+P lk_seventells nature 6.3850 99.6820 1.5 | 텔라가 투주 (일곱 우물 폭포)|七仙井瀑布|Seven Wells Waterfall|セブン・ウェルズ滝 | 계단식 폭포 | Tiered waterfall
+P lk_oriental shop 6.3700 99.6720 1 | 오리엔탈 빌리지|东方村|Oriental Village|オリエンタル・ビレッジ | 케이블카 아래 상점 | Shops at the cable car base
+P lk_datai nature 6.4250 99.6700 1 | 다타이 만|达泰湾|Datai Bay|ダタイ湾 | 정글 해변 | Jungle-fringed bay
+Z lk_z3 | 쿠아·동부 | Kuah & east
+P lk_eagle palace 6.3150 99.8530 0.5 | 독수리 광장|鹰广场|Eagle Square|イーグル・スクエア | 거대 독수리 상 | Giant eagle statue
+P lk_kilim nature 6.4100 99.8600 3 | 킬림 맹그로브 투어|基林红树林|Kilim Geoforest Mangrove Tour|キリム・マングローブ | 독수리·맹그로브 보트 | Eagles and mangrove boat
+P lk_dutyfree shop 6.3200 99.8500 1 | 쿠아 면세 쇼핑|瓜镇免税|Kuah Duty-free Shopping|クア免税店 | 면세 섬 쇼핑 | Duty-free island shopping
+P lk_islandhop nature 6.2000 99.7600 4 | 아일랜드 호핑 (다양 분팅 호수)|跳岛游|Island Hopping & Dayang Bunting Lake|アイランド・ホッピング | 섬 호수 수영 | Swim in an island lake
+P lk_tanjungrhu nature 6.4600 99.8200 1 | 탄중루 해변|丹绒鲁海滩|Tanjung Rhu Beach|タンジュン・ルー | 조용한 북쪽 해변 | Quiet north beach
+C krabi th 8.0863 98.9063 0 370 | 끄라비|甲米|Krabi|クラビ | 석회암 절벽과 섬 호핑 | Limestone cliffs and island hopping
+A KBV 8.0992 98.9862 30 | 끄라비 공항|甲米机场|Krabi Airport (KBV)|クラビ空港
+S kb2_stay_aonang 8.0330 98.8250 | 아오낭|奥南|Ao Nang|アオナン | 해변 식당·투어 출발 | Beach base for tours
+S kb2_stay_town 8.0700 98.9150 | 끄라비 타운|甲米镇|Krabi Town|クラビ・タウン | 야시장·강변 | Night market and riverside
+Z kbi_z1 | 아오낭·라일레이 | Ao Nang & Railay
+P kbi_aonang nature 8.0320 98.8230 1 | 아오낭 해변|奥南海滩|Ao Nang Beach|アオナン・ビーチ | 절벽 배경 해변 | Beach under cliffs
+P kbi_railay nature 8.0110 98.8380 3 | 라일레이 해변|莱利海滩|Railay Beach|ライレイ・ビーチ | 배로만 가는 절벽 해변 | Cliff beach reached by boat
+P kbi_phranang nature 8.0060 98.8370 1 | 프라낭 동굴 해변|帕南洞穴海滩|Phra Nang Cave Beach|プラナン・ビーチ | 동굴 옆 해변 | Beach beside a cave
+P kbi_fourisland nature 7.9600 98.8000 5 | 4섬 투어 (포다·텁 섬)|四岛游|Four Islands Tour|4アイランドツアー | 썰물 모래길 섬 | Islands linked by a sandbar
+P kbi_hong nature 8.0800 98.6800 5 | 홍섬 투어|洪岛|Hong Islands|ホン島 | 석호 섬 카약 | Lagoon island kayaking
+P kbi_aonang_night night 8.0330 98.8250 1 | 아오낭 야시장|奥南夜市|Ao Nang Night Market|アオナン夜市 | 먹거리 노점 | Food stalls
+Z kbi_z2 | 끄라비 타운 | Krabi Town
+P kbi_tigercave palace 8.1250 98.9230 2 | 왓 탐 스어 (타이거 케이브 사원)|虎窟寺|Tiger Cave Temple|タイガー・ケーブ寺院 | 1,237계단 산 정상 불상 | 1,237 steps to a summit Buddha
+P kbi_walking night 8.0620 98.9180 1 | 끄라비 타운 주말 워킹 스트리트|甲米镇周末夜市|Krabi Town Walking Street|クラビ週末市 | 주말 밤 시장 | Weekend night market
+P kbi_chaofa food 8.0650 98.9170 1 | 짜오파 부두 야시장|乍发码头夜市|Chao Fah Pier Night Market|チャオファー桟橋夜市 | 강변 먹거리 | Riverside food
+P kbi_crab palace 8.0640 98.9180 0.25 | 블랙 크랩 조형물|黑蟹雕塑|Black Crab Statue|ブラッククラブ像 | 강변 상징 조형 | Riverside landmark
+P kbi_mangrove nature 8.0600 98.9200 1.5 | 맹그로브 카약|红树林皮划艇|Mangrove Kayaking|マングローブ・カヤック | 석회 동굴 카약 | Kayak through limestone caves
+Z kbi_z3 | 근교 | Around Krabi
+P kbi_emerald nature 7.9250 99.2700 3 | 에메랄드 풀|翡翠池|Emerald Pool|エメラルド・プール | 숲속 맑은 천연 수영장 | Clear jungle pool
+P kbi_hotspring fun 7.9350 99.2100 1.5 | 끄라비 온천 폭포|甲米温泉瀑布|Krabi Hot Spring Waterfall|クラビ温泉滝 | 따뜻한 폭포 | Warm-water falls
+P kbi_phiphi nature 7.7400 98.7700 8 | 피피섬 당일 투어|皮皮岛|Phi Phi Islands Day Trip|ピピ島 | 끄라비 출발 섬 투어 | Island trip from Krabi
+P kbi_klong nature 8.0400 98.8600 1 | 클롱 무앙 해변|空孟海滩|Klong Muang Beach|クロンムアン・ビーチ | 조용한 해변 | Quiet beach
+C xian cn 34.2658 108.9541 1 200 | 시안|西安|Xi'an|西安 | 병마용과 성벽의 천년 고도 | Terracotta Army and ancient walls
+A XIY 34.4471 108.7516 50 | 시안 셴양 공항|西安咸阳机场|Xi'an Xianyang (XIY)|西安咸陽空港
+S xa_stay_bell 34.2610 108.9470 | 종루 주변|钟楼周边|Around the Bell Tower|鐘楼周辺 | 성벽 안 중심가 | Centre inside the walls
+S xa_stay_dayan 34.2190 108.9640 | 대안탑 주변|大雁塔周边|Around the Big Wild Goose Pagoda|大雁塔周辺 | 분수 쇼·당나라 거리 | Fountain show and Tang streets
+Z xa_z1 | 성벽 안 | Inside the city walls
+P xa_wall nature 34.2580 108.9460 2 | 시안 성벽 (자전거)|西安城墙|Xi'an City Wall|西安城壁 | 성벽 위 자전거 한 바퀴 | Cycle on top of the wall
+P xa_bell palace 34.2610 108.9470 0.5 | 종루·고루|钟楼鼓楼|Bell & Drum Towers|鐘楼・鼓楼 | 시내 중심 누각 | Central towers
+P xa_muslim food 34.2630 108.9420 1.5 | 회족 거리 (후이민제)|回民街|Muslim Quarter|回民街 | 양고기 꼬치·러우자모 | Lamb skewers and roujiamo
+P xa_biangbiang food 34.2620 108.9440 0.75 | 뱡뱡면·양러우파오모|biangbiang面羊肉泡馍|Biangbiang Noodles & Paomo|ビャンビャン麺 | 시안 명물 면 | Xi'an noodle specialties
+P xa_forest palace 34.2560 108.9530 1 | 비림 박물관|碑林博物馆|Forest of Stone Steles Museum|碑林博物館 | 비석 숲 박물관 | Museum of stone tablets
+P xa_mosque palace 34.2640 108.9400 0.5 | 시안 대청진사|西安大清真寺|Great Mosque of Xi'an|西安大清真寺 | 중국식 모스크 | Chinese-style mosque
+P xa_wall_night night 34.2520 108.9470 1 | 영녕문 성벽 야경|永宁门夜景|South Gate Night View|永寧門夜景 | 성문 조명 | Illuminated city gate
+Z xa_z2 | 대안탑·남쪽 | Big Wild Goose Pagoda & south
+P xa_dayan palace 34.2190 108.9640 1 | 대안탑 (대자은사)|大雁塔|Big Wild Goose Pagoda|大雁塔 | 당나라 불탑 | Tang-dynasty pagoda
+P xa_fountain night 34.2210 108.9640 0.5 | 대안탑 음악분수|大雁塔音乐喷泉|Big Wild Goose Pagoda Fountain|大雁塔噴水ショー | 저녁 분수 쇼 | Evening fountain show
+P xa_datang night 34.2150 108.9640 1.5 | 대당불야성|大唐不夜城|Datang Everbright City|大唐不夜城 | 당나라풍 야경 거리 | Tang-style night street
+P xa_museum palace 34.2240 108.9600 2 | 섬서역사박물관|陕西历史博物馆|Shaanxi History Museum|陝西歴史博物館 | 예약제 역사 박물관 | History museum, booking needed
+P xa_tangparadise nature 34.2130 108.9750 1.5 | 대당부용원|大唐芙蓉园|Tang Paradise|大唐芙蓉園 | 당나라 정원 공원 | Tang-style garden park
+P xa_smallgoose palace 34.2410 108.9410 0.75 | 소안탑|小雁塔|Small Wild Goose Pagoda|小雁塔 | 조용한 옛 탑 | Quiet ancient pagoda
+Z xa_z3 | 근교 (린퉁) | Lintong & beyond
+P xa_terracotta palace 34.3841 109.2785 3 | 진시황 병마용|秦始皇兵马俑|Terracotta Army|兵馬俑 | 세계유산 토용 군단 | World Heritage clay army
+P xa_huaqing palace 34.3630 109.2120 1.5 | 화청지|华清池|Huaqing Palace|華清池 | 양귀비 온천 궁 | Imperial hot spring palace
+P xa_lishan nature 34.3550 109.2150 2 | 여산|骊山|Mount Li|驪山 | 케이블카 산 | Mountain with cable car
+P xa_huashan nature 34.4850 110.0850 8 | 화산|华山|Mount Hua|華山 | 험준한 명산 · 당일 | Dramatic mountain, full day
+C hangzhou cn 30.2741 120.1551 1 120 | 항저우|杭州|Hangzhou|杭州 | 서호와 롱징차, 강남의 호반 도시 | West Lake and Longjing tea
+A HGH 30.2295 120.4344 50 | 항저우 샤오산 공항|杭州萧山机场|Hangzhou Xiaoshan (HGH)|杭州蕭山空港
+S hz_stay_lake 30.2580 120.1650 | 서호 동쪽 (후빈)|湖滨|Hubin (East of West Lake)|湖浜 | 호숫가 쇼핑 거리 | Lakeside shopping area
+S hz_stay_wulin 30.2770 120.1650 | 우린 광장|武林广场|Wulin Square|武林広場 | 지하철 중심가 | Metro hub
+Z hz_z1 | 서호 | West Lake
+P hz_westlake nature 30.2460 120.1470 2 | 서호|西湖|West Lake|西湖 | 세계유산 호수 산책 | World Heritage lake walk
+P hz_sudi nature 30.2460 120.1430 1 | 쑤디 제방|苏堤|Su Causeway|蘇堤 | 버드나무 제방길 | Willow-lined causeway
+P hz_leifeng palace 30.2310 120.1490 1 | 뇌봉탑|雷峰塔|Leifeng Pagoda|雷峰塔 | 서호 전망 탑 | Pagoda with lake views
+P hz_boat fun 30.2520 120.1560 1 | 서호 유람선|西湖游船|West Lake Boat|西湖遊覧船 | 섬 사이 배 유람 | Boat among islands
+P hz_broken nature 30.2590 120.1520 0.5 | 단교|断桥|Broken Bridge|断橋 | 전설의 다리 | Legendary bridge
+P hz_musical night 30.2550 120.1640 0.5 | 서호 음악분수|西湖音乐喷泉|West Lake Musical Fountain|西湖音楽噴水 | 저녁 분수 쇼 | Evening fountain show
+P hz_louwailou food 30.2560 120.1460 1 | 항저우 요리 (동파육·서호초어)|杭帮菜|Hangzhou Cuisine|杭州料理 | 동파육·식초 생선 | Dongpo pork and vinegar fish
+Z hz_z2 | 링인·룽징 | Lingyin & Longjing
+P hz_lingyin palace 30.2410 120.1010 2 | 영은사·비래봉|灵隐寺飞来峰|Lingyin Temple & Feilai Peak|霊隠寺 | 석굴 불상과 고찰 | Ancient temple and rock carvings
+P hz_longjing nature 30.2200 120.1250 1.5 | 룽징 차밭 마을|龙井村|Longjing Tea Village|龍井村 | 녹차밭과 찻집 | Tea fields and teahouses
+P hz_meijiawu nature 30.2120 120.1100 1 | 메이자우 차 마을|梅家坞|Meijiawu Tea Village|梅家塢 | 차밭 산책 | Tea plantation walk
+P hz_jiuxi nature 30.2050 120.1200 1.5 | 구계연수 산책로|九溪烟树|Jiuxi Creek Trail|九渓煙樹 | 계곡 숲길 | Creek forest trail
+P hz_liuhe palace 30.2000 120.1300 0.75 | 육화탑|六和塔|Liuhe Pagoda|六和塔 | 첸탕강 탑 | Pagoda over the Qiantang River
+Z hz_z3 | 시내·근교 | City & beyond
+P hz_hefang shop 30.2420 120.1700 1.5 | 허팡제 옛 거리|河坊街|Hefang Street|河坊街 | 옛 상점·간식 거리 | Old shopping and snack street
+P hz_hubin shop 30.2600 120.1660 1 | 후빈 보행가|湖滨步行街|Hubin Pedestrian Street|湖浜歩行街 | 호숫가 쇼핑가 | Lakeside shopping street
+P hz_xixi nature 30.2700 120.0600 2 | 시시 습지|西溪湿地|Xixi Wetland|西渓湿地 | 습지 배 유람 | Wetland boat ride
+P hz_wuzhen palace 30.7450 120.4900 6 | 우전 수향|乌镇|Wuzhen Water Town|烏鎮 | 운하 마을 · 당일 | Canal town day trip
+P hz_songcheng fun 30.1750 120.1000 3 | 송성 천고정 쇼|宋城千古情|Songcheng Show|宋城千古情 | 송나라 테마파크 공연 | Song dynasty theme park show
