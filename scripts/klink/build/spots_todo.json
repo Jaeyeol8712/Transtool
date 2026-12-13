@@ -1,6 +1,6 @@
 {
  "done": 643,
- "todo": 333,
+ "todo": 395,
  "regions": {
   "jeonju": [
    {
@@ -1170,6 +1170,332 @@
     "id": "ganghwa_peace",
     "name": "강화 평화전망대",
     "guide": true
+   }
+  ],
+  "jinju": [
+   {
+    "id": "jinju_fortress",
+    "name": "진주성",
+    "guide": true
+   },
+   {
+    "id": "jinju_chokseoknu",
+    "name": "촉석루",
+    "guide": true
+   },
+   {
+    "id": "jinju_museum",
+    "name": "국립진주박물관",
+    "guide": true
+   },
+   {
+    "id": "jinju_jinyangho",
+    "name": "진양호",
+    "guide": false
+   },
+   {
+    "id": "jinju_arboretum",
+    "name": "경남수목원",
+    "guide": false
+   },
+   {
+    "id": "jinju_jungang",
+    "name": "진주 중앙시장",
+    "guide": true
+   },
+   {
+    "id": "jinju_nongae",
+    "name": "논개시장",
+    "guide": false
+   },
+   {
+    "id": "jinju_namgang",
+    "name": "남강 야경 산책길",
+    "guide": true
+   }
+  ],
+  "samcheok": [
+   {
+    "id": "samcheok_hwanseon",
+    "name": "환선굴",
+    "guide": true
+   },
+   {
+    "id": "samcheok_daegeum",
+    "name": "대금굴",
+    "guide": true
+   },
+   {
+    "id": "samcheok_haesindang",
+    "name": "해신당공원",
+    "guide": true
+   },
+   {
+    "id": "samcheok_jangho",
+    "name": "장호항",
+    "guide": true
+   },
+   {
+    "id": "samcheok_cablecar",
+    "name": "삼척해상케이블카",
+    "guide": false
+   },
+   {
+    "id": "samcheok_jukseoru",
+    "name": "죽서루",
+    "guide": false
+   },
+   {
+    "id": "samcheok_beach",
+    "name": "삼척해수욕장",
+    "guide": false
+   },
+   {
+    "id": "samcheok_market",
+    "name": "삼척 중앙시장",
+    "guide": true
+   },
+   {
+    "id": "samcheok_jeongna",
+    "name": "정라진항",
+    "guide": false
+   }
+  ],
+  "yeongwol": [
+   {
+    "id": "yeongwol_cheongnyeongpo",
+    "name": "청령포",
+    "guide": true
+   },
+   {
+    "id": "yeongwol_jangneung",
+    "name": "장릉",
+    "guide": true
+   },
+   {
+    "id": "yeongwol_peninsula",
+    "name": "한반도지형",
+    "guide": true
+   },
+   {
+    "id": "yeongwol_byeolmaro",
+    "name": "별마로천문대",
+    "guide": true
+   },
+   {
+    "id": "yeongwol_gossi",
+    "name": "고씨굴",
+    "guide": false
+   },
+   {
+    "id": "yeongwol_kimsatgat",
+    "name": "김삿갓 유적지",
+    "guide": false
+   },
+   {
+    "id": "yeongwol_seobu",
+    "name": "영월 서부시장",
+    "guide": true
+   },
+   {
+    "id": "yeongwol_seondol",
+    "name": "선돌",
+    "guide": false
+   }
+  ],
+  "hadong": [
+   {
+    "id": "hadong_ssanggyesa",
+    "name": "쌍계사",
+    "guide": true
+   },
+   {
+    "id": "hadong_hwagae",
+    "name": "화개장터",
+    "guide": true
+   },
+   {
+    "id": "hadong_choi",
+    "name": "최참판댁",
+    "guide": true
+   },
+   {
+    "id": "hadong_cherry",
+    "name": "십리벚꽃길",
+    "guide": false
+   },
+   {
+    "id": "hadong_tea",
+    "name": "하동야생차박물관",
+    "guide": false
+   },
+   {
+    "id": "hadong_songrim",
+    "name": "하동송림공원",
+    "guide": false
+   },
+   {
+    "id": "hadong_samsung",
+    "name": "삼성궁",
+    "guide": false
+   },
+   {
+    "id": "hadong_market",
+    "name": "하동공설시장",
+    "guide": false
+   }
+  ],
+  "boseong": [
+   {
+    "id": "boseong_daehan",
+    "name": "대한다원(보성녹차밭)",
+    "guide": true
+   },
+   {
+    "id": "boseong_botjae",
+    "name": "봇재",
+    "guide": false
+   },
+   {
+    "id": "boseong_yulpo",
+    "name": "율포솔밭해수욕장",
+    "guide": false
+   },
+   {
+    "id": "boseong_literature",
+    "name": "태백산맥문학관",
+    "guide": true
+   },
+   {
+    "id": "boseong_kkomak",
+    "name": "벌교 꼬막 거리",
+    "guide": true
+   },
+   {
+    "id": "boseong_deungnyang",
+    "name": "득량역 추억의 거리",
+    "guide": false
+   },
+   {
+    "id": "boseong_market",
+    "name": "보성전통시장",
+    "guide": false
+   }
+  ],
+  "yangpyeong": [
+   {
+    "id": "yangpyeong_dumulmeori",
+    "name": "두물머리",
+    "guide": true
+   },
+   {
+    "id": "yangpyeong_semiwon",
+    "name": "세미원",
+    "guide": true
+   },
+   {
+    "id": "yangpyeong_yongmunsa",
+    "name": "용문사",
+    "guide": true
+   },
+   {
+    "id": "yangpyeong_railbike",
+    "name": "양평레일바이크",
+    "guide": false
+   },
+   {
+    "id": "yangpyeong_flower",
+    "name": "들꽃수목원",
+    "guide": false
+   },
+   {
+    "id": "yangpyeong_market",
+    "name": "양평물맑은시장",
+    "guide": false
+   },
+   {
+    "id": "yangpyeong_okcheon",
+    "name": "옥천냉면 마을",
+    "guide": false
+   }
+  ],
+  "donghae": [
+   {
+    "id": "donghae_chuam",
+    "name": "추암 촛대바위",
+    "guide": false
+   },
+   {
+    "id": "donghae_mureung",
+    "name": "무릉계곡",
+    "guide": false
+   },
+   {
+    "id": "donghae_nongol",
+    "name": "논골담길",
+    "guide": false
+   },
+   {
+    "id": "donghae_dojjaebi",
+    "name": "도째비골 스카이밸리",
+    "guide": false
+   },
+   {
+    "id": "donghae_mukho",
+    "name": "묵호항",
+    "guide": false
+   },
+   {
+    "id": "donghae_mangsang",
+    "name": "망상해수욕장",
+    "guide": false
+   },
+   {
+    "id": "donghae_cheongok",
+    "name": "천곡황금박쥐동굴",
+    "guide": false
+   },
+   {
+    "id": "donghae_bukpyeong",
+    "name": "북평 5일장",
+    "guide": false
+   }
+  ],
+  "gurye": [
+   {
+    "id": "gurye_hwaeomsa",
+    "name": "화엄사",
+    "guide": false
+   },
+   {
+    "id": "gurye_nogodan",
+    "name": "노고단",
+    "guide": false
+   },
+   {
+    "id": "gurye_saseongam",
+    "name": "사성암",
+    "guide": false
+   },
+   {
+    "id": "gurye_sansuyu",
+    "name": "산수유마을",
+    "guide": false
+   },
+   {
+    "id": "gurye_unjoru",
+    "name": "운조루",
+    "guide": false
+   },
+   {
+    "id": "gurye_piagol",
+    "name": "피아골",
+    "guide": false
+   },
+   {
+    "id": "gurye_market",
+    "name": "구례 5일장",
+    "guide": false
    }
   ],
   "tokyo": [

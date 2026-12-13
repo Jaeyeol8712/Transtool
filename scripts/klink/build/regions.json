@@ -280,6 +280,62 @@
 "ov": false
 },
 {
+"id": "jinju",
+"name": "진주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "samcheok",
+"name": "삼척",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeongwol",
+"name": "영월",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "hadong",
+"name": "하동",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "boseong",
+"name": "보성",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yangpyeong",
+"name": "양평",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "donghae",
+"name": "동해",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gurye",
+"name": "구례",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
 "id": "tokyo",
 "name": "도쿄",
 "cc": "jp",

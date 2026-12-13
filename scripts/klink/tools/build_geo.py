@@ -91,6 +91,50 @@ GU_T = {
  '완산구':['完山区','Wansan-gu','完山区'],'군산시':['群山市','Gunsan-si','群山市'],'목포시':['木浦市','Mokpo-si','木浦市'],'단양군':['丹阳郡','Danyang-gun','丹陽郡'],'포항시남구':['浦项市南区','Nam-gu, Pohang','浦項市南区'],'포항시북구':['浦项市北区','Buk-gu, Pohang','浦項市北区'],'속초시':['束草市','Sokcho-si','束草市'],'춘천시':['春川市','Chuncheon-si','春川市'],'통영시':['统营市','Tongyeong-si','統営市'],'울주군':['蔚州郡','Ulju-gun','蔚州郡'],'담양군':['潭阳郡','Damyang-gun','潭陽郡'],'가평군':['加平郡','Gapyeong-gun','加平郡'],'연수구':['延寿区','Yeonsu-gu','延寿区'],'남동구':['南洞区','Namdong-gu','南洞区'],'남구':['南区','Nam-gu','南区'],'부평구':['富平区','Bupyeong-gu','富平区'],'계양구':['桂阳区','Gyeyang-gu','桂陽区'],'수성구':['寿城区','Suseong-gu','寿城区'],'달서구':['达西区','Dalseo-gu','達西区'],'덕진구':['德津区','Deokjin-gu','徳津区'],
 }
 ZONES = {
+ 'jinju': [
+           ('jinju_z_city', ['jinju_fortress', 'jinju_chokseoknu', 'jinju_museum', 'jinju_jungang', 'jinju_nongae', 'jinju_namgang'], ['진주성·시내', '晋州城·市区', 'Jinjuseong & downtown', '晋州城・市内']),
+           ('jinju_z_lake', ['jinju_jinyangho'], ['진양호', '晋阳湖', 'Jinyangho', '晋陽湖']),
+           ('jinju_z_east', ['jinju_arboretum'], ['이반성면 (수목원)', '二班城面（树木园）', 'Ibanseong (arboretum)', '二班城面（樹木園）']),
+],
+ 'samcheok': [
+           ('samcheok_z_town', ['samcheok_jukseoru', 'samcheok_beach', 'samcheok_market', 'samcheok_jeongna'], ['시내 (죽서루·해수욕장·시장)', '市区（竹西楼·海滩·市场）', 'Downtown (Jukseoru, beach, market)', '市内（竹西楼・海辺・市場）']),
+           ('samcheok_z_south', ['samcheok_jangho', 'samcheok_cablecar', 'samcheok_haesindang'], ['남쪽 해안 (장호항·케이블카·해신당)', '南部海岸', 'South coast', '南の海岸']),
+           ('samcheok_z_cave', ['samcheok_hwanseon', 'samcheok_daegeum'], ['신기면 (환선굴·대금굴)', '新基面（洞窟）', 'Singi (caves)', '新基面（洞窟）']),
+],
+ 'yeongwol': [
+           ('yeongwol_z_town', ['yeongwol_cheongnyeongpo', 'yeongwol_jangneung', 'yeongwol_seobu', 'yeongwol_byeolmaro'], ['영월읍 (청령포·장릉·시장·천문대)', '宁越邑', 'Yeongwol town', '寧越邑']),
+           ('yeongwol_z_west', ['yeongwol_peninsula', 'yeongwol_seondol'], ['서쪽 (한반도지형·선돌)', '西部', 'West (river views)', '西部']),
+           ('yeongwol_z_east', ['yeongwol_gossi', 'yeongwol_kimsatgat'], ['김삿갓면 (고씨굴·유적지)', '金笠面', 'Gimsatgat-myeon', '金笠面']),
+],
+ 'hadong': [
+           ('hadong_z_hwagae', ['hadong_ssanggyesa', 'hadong_hwagae', 'hadong_cherry', 'hadong_tea'], ['화개면 (쌍계사·장터·차)', '花开面', 'Hwagae (temple, market, tea)', '花開面']),
+           ('hadong_z_akyang', ['hadong_choi'], ['악양면 (최참판댁)', '岳阳面', 'Agyang (Choi house)', '岳陽面']),
+           ('hadong_z_town', ['hadong_songrim', 'hadong_market'], ['하동읍 (송림·시장)', '河东邑', 'Hadong town', '河東邑']),
+           ('hadong_z_cheongam', ['hadong_samsung'], ['청암면 (삼성궁)', '青岩面', 'Cheongam (Samseonggung)', '青岩面']),
+],
+ 'boseong': [
+           ('boseong_z_tea', ['boseong_daehan', 'boseong_botjae', 'boseong_yulpo'], ['차밭·율포', '茶园·栗浦', 'Tea fields & Yulpo', '茶畑・栗浦']),
+           ('boseong_z_beolgyo', ['boseong_literature', 'boseong_kkomak'], ['벌교 (문학관·꼬막)', '筏桥', 'Beolgyo', '筏橋']),
+           ('boseong_z_deungnyang', ['boseong_deungnyang'], ['득량면', '得粮面', 'Deungnyang', '得粮面']),
+           ('boseong_z_town', ['boseong_market'], ['보성읍 (시장)', '宝城邑', 'Boseong town', '宝城邑']),
+],
+ 'yangpyeong': [
+           ('yangpyeong_z_west', ['yangpyeong_dumulmeori', 'yangpyeong_semiwon'], ['양서면 (두물머리·세미원)', '杨西面', 'Yangseo (Dumulmeori, Semiwon)', '楊西面']),
+           ('yangpyeong_z_town', ['yangpyeong_market', 'yangpyeong_flower', 'yangpyeong_okcheon'], ['양평읍·옥천 (시장·수목원·냉면)', '杨平邑·玉泉', 'Yangpyeong town & Okcheon', '楊平邑・玉泉']),
+           ('yangpyeong_z_yongmun', ['yangpyeong_yongmunsa', 'yangpyeong_railbike'], ['용문면 (용문사·레일바이크)', '龙门面', 'Yongmun (temple, rail bike)', '龍門面']),
+],
+ 'donghae': [
+           ('donghae_z_mukho', ['donghae_nongol', 'donghae_dojjaebi', 'donghae_mukho'], ['묵호 (논골담길·스카이밸리·항구)', '墨湖', 'Mukho', '墨湖']),
+           ('donghae_z_city', ['donghae_cheongok', 'donghae_mangsang'], ['시내·망상 (동굴·해변)', '市区·望祥', 'Downtown & Mangsang', '市内・望祥']),
+           ('donghae_z_south', ['donghae_chuam', 'donghae_bukpyeong'], ['남쪽 (추암·북평장)', '南部', 'South (Chuam, market)', '南部']),
+           ('donghae_z_mureung', ['donghae_mureung'], ['무릉계곡', '武陵溪谷', 'Mureung Valley', '武陵渓谷']),
+],
+ 'gurye': [
+           ('gurye_z_town', ['gurye_market', 'gurye_saseongam'], ['구례읍 (5일장·사성암)', '求礼邑', 'Gurye town', '求礼邑']),
+           ('gurye_z_hwaeom', ['gurye_hwaeomsa', 'gurye_nogodan'], ['화엄사·노고단', '华严寺·老姑坛', 'Hwaeomsa & Nogodan', '華厳寺・老姑壇']),
+           ('gurye_z_sandong', ['gurye_sansuyu'], ['산동면 (산수유마을)', '山洞面', 'Sandong (cornelian cherry village)', '山洞面']),
+           ('gurye_z_toji', ['gurye_unjoru', 'gurye_piagol'], ['토지면 (운조루·피아골)', '土旨面', 'Toji (Unjoru, Piagol)', '土旨面']),
+],
  'geoje': [
            ('geoje_z_south', ['geoje_windhill', 'geoje_sinseondae', 'geoje_haegeumgang', 'geoje_hakdong', 'geoje_oedo'], ['남부 해안 (바람의 언덕·해금강·학동)', '南部海岸（风之丘·海金刚·鹤洞）', 'South coast (Windy Hill, Haegeumgang, Hakdong)', '南部海岸（風の丘・海金剛・鶴洞）']),
            ('geoje_z_city', ['geoje_pow', 'geoje_gohyeon'], ['고현 시내 (포로수용소·시장)', '古县市区（战俘营·市场）', 'Gohyeon (POW camp, market)', '古県市内（捕虜収容所・市場）']),

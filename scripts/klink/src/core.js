@@ -57,7 +57,15 @@ const REGIONS = {
   taean: { lat: 36.75, lng: 126.3, sub: false, air: 'ICN', fromSeoul: 150, t: ["태안", "泰安", "Taean", "泰安"] },
   boryeong: { lat: 36.335, lng: 126.6, sub: false, air: 'ICN', fromSeoul: 150, t: ["보령", "保宁", "Boryeong", "保寧"] },
   gongju: { lat: 36.46, lng: 127.12, sub: false, air: 'ICN', fromSeoul: 100, t: ["공주", "公州", "Gongju", "公州"] },
-  ganghwa: { lat: 37.747, lng: 126.488, sub: false, air: 'ICN', fromSeoul: 90, t: ["강화", "江华", "Ganghwa", "江華"] }
+  ganghwa: { lat: 37.747, lng: 126.488, sub: false, air: 'ICN', fromSeoul: 90, t: ["강화", "江华", "Ganghwa", "江華"] },
+  jinju: { lat: 35.18, lng: 128.09, sub: false, air: 'ICN', fromSeoul: 210, t: ["진주", "晋州", "Jinju", "晋州"] },
+  samcheok: { lat: 37.44, lng: 129.16, sub: false, air: 'ICN', fromSeoul: 210, t: ["삼척", "三陟", "Samcheok", "三陟"] },
+  yeongwol: { lat: 37.18, lng: 128.46, sub: false, air: 'ICN', fromSeoul: 150, t: ["영월", "宁越", "Yeongwol", "寧越"] },
+  hadong: { lat: 35.07, lng: 127.75, sub: false, air: 'ICN', fromSeoul: 240, t: ["하동", "河东", "Hadong", "河東"] },
+  boseong: { lat: 34.77, lng: 127.08, sub: false, air: 'ICN', fromSeoul: 270, t: ["보성", "宝城", "Boseong", "宝城"] },
+  yangpyeong: { lat: 37.49, lng: 127.49, sub: false, air: 'ICN', fromSeoul: 70, t: ["양평", "杨平", "Yangpyeong", "楊平"] },
+  donghae: { lat: 37.52, lng: 129.11, sub: false, air: 'ICN', fromSeoul: 150, t: ["동해", "东海", "Donghae", "東海"] },
+  gurye: { lat: 35.2, lng: 127.46, sub: false, air: 'ICN', fromSeoul: 210, t: ["구례", "求礼", "Gurye", "求礼"] }
 };
 const KR_IDS = Object.keys(REGIONS);
 for (const r of KR_IDS) REGIONS[r].cc = 'kr';
@@ -197,9 +205,33 @@ const STAYS = [
   ["gongju_stay_terminal", "gongju", 36.47, 127.14, ["공주종합버스터미널 주변 (신관동)", "公州综合客运站周边（新官洞）", "Gongju bus terminal area (Singwan-dong)", "公州総合バスターミナル周辺（新官洞）"], ["버스로 도착해 금강을 건너 원도심으로 가기 편해요", "乘巴士抵达，过锦江去老城区方便", "Arrive by bus and cross the Geumgang to the old town", "バスで着いて錦江を渡り旧市街へ行きやすい"]],
   ["ganghwa_stay_town", "ganghwa", 37.747, 126.488, ["강화읍 시내 (터미널·풍물시장 주변)", "江华邑市区（客运站·风物市场周边）", "Ganghwa town (terminal & Pungmul Market)", "江華邑市内（ターミナル・風物市場周辺）"], ["고인돌·조양방직·시장을 가까이 다녀요", "靠近支石墓、朝阳纺织和市场", "Close to the dolmen, Joyang Bangjik and the market", "支石墓・朝陽紡織・市場に近い"]],
   ["ganghwa_stay_south", "ganghwa", 37.62, 126.46, ["화도면 (마니산·동막해변 주변)", "华道面（摩尼山·东幕海边周边）", "Hwado-myeon (Manisan & Dongmak Beach)", "華道面（摩尼山・東幕海辺周辺）"], ["마니산 등산과 갯벌 노을에 가까워요", "靠近摩尼山登山和滩涂日落", "Close to Manisan hikes and mudflat sunsets", "摩尼山登山や干潟の夕日に近い"]],
+  ["jinju_stay_old", "jinju", 35.192, 128.085, ["진주성·중앙시장 주변", "晋州城·中央市场周边", "Around Jinjuseong & Jungang Market", "晋州城・中央市場周辺"], ["진주성 야경과 시장을 걸어서 다녀요", "步行可到晋州城夜景和市场", "Walk to the fortress night view and markets", "晋州城の夜景や市場へ歩いて行ける"]],
+  ["jinju_stay_station", "jinju", 35.153, 128.118, ["진주역 주변 (가좌동)", "晋州站周边", "Jinju Station area", "晋州駅周辺"], ["KTX로 도착해 바로 쉬기 좋아요", "乘KTX抵达后就近休息", "Rest right after arriving by KTX", "KTX到着後すぐ休める"]],
+  ["samcheok_stay_town", "samcheok", 37.44, 129.17, ["삼척 시내 (터미널·해수욕장 사이)", "三陟市区", "Samcheok town", "三陟市内"], ["죽서루·시장·해변을 다니기 편해요", "方便去竹西楼、市场和海滩", "Handy for Jukseoru, the market and beach", "竹西楼・市場・海辺に便利"]],
+  ["samcheok_stay_jangho", "samcheok", 37.288, 129.315, ["장호항·용화 주변", "庄湖港·龙化周边", "Jangho & Yonghwa area", "荘湖港・龍化周辺"], ["케이블카와 남쪽 해안에 가까워요", "靠近缆车和南部海岸", "Close to the cable car and southern coast", "ケーブルカーと南の海岸に近い"]],
+  ["yeongwol_stay_town", "yeongwol", 37.184, 128.462, ["영월읍 시내 (서부시장 주변)", "宁越邑市区", "Yeongwol town", "寧越邑市内"], ["청령포·장릉·시장을 가까이 다녀요", "靠近清泠浦、庄陵和市场", "Close to Cheongnyeongpo, Jangneung and the market", "清泠浦・荘陵・市場に近い"]],
+  ["yeongwol_stay_donggang", "yeongwol", 37.19, 128.49, ["동강 주변", "东江周边", "Donggang riverside", "東江周辺"], ["래프팅과 천문대에 가까워요", "靠近漂流和天文台", "Close to rafting and the observatory", "ラフティングや天文台に近い"]],
+  ["hadong_stay_hwagae", "hadong", 35.19, 127.624, ["화개장터 주변", "花开集市周边", "Hwagae Market area", "花開市場周辺"], ["쌍계사·차밭·벚꽃길에 가까워요", "靠近双溪寺、茶园和樱花路", "Close to Ssanggyesa, tea fields and cherry road", "双渓寺・茶畑・桜並木に近い"]],
+  ["hadong_stay_town", "hadong", 35.066, 127.755, ["하동읍 시내", "河东邑市区", "Hadong town", "河東邑市内"], ["버스로 도착해 송림공원·시장을 걸어요", "乘巴士抵达，步行去松林公园和市场", "Arrive by bus; walk to the pine park and market", "バスで着いて松林公園や市場へ歩ける"]],
+  ["boseong_stay_town", "boseong", 34.771, 127.08, ["보성읍 시내", "宝城邑市区", "Boseong town", "宝城邑市内"], ["차밭과 시장으로 가기 편해요", "去茶园和市场方便", "Handy for the tea fields and market", "茶畑や市場に行きやすい"]],
+  ["boseong_stay_yulpo", "boseong", 34.678, 127.092, ["율포해변 주변", "栗浦海边周边", "Yulpo Beach area", "栗浦海辺周辺"], ["해변과 해수녹차탕에 가까워요", "靠近海滩和海水绿茶浴", "Close to the beach and tea spa", "海辺と海水緑茶湯に近い"]],
+  ["yangpyeong_stay_town", "yangpyeong", 37.492, 127.49, ["양평역 주변", "杨平站周边", "Yangpyeong Station area", "楊平駅周辺"], ["전철로 도착해 시장·수목원에 가까워요", "乘地铁抵达，靠近市场和树木园", "Arrive by subway; close to the market and garden", "電車で着いて市場・植物園に近い"]],
+  ["yangpyeong_stay_yangsu", "yangpyeong", 37.545, 127.32, ["양수역·두물머리 주변", "两水站·两水头周边", "Yangsu Station & Dumulmeori", "両水駅・両水頭周辺"], ["물안개 아침 산책에 좋아요", "适合晨雾散步", "Good for misty morning walks", "朝霧の散歩に向く"]],
+  ["donghae_stay_mukho", "donghae", 37.548, 129.112, ["묵호항 주변", "墨湖港周边", "Mukho Port area", "墨湖港周辺"], ["논골담길·스카이밸리·어시장을 걸어요", "步行可到论谷墙路、天空谷和鱼市", "Walk to Nongol-damgil, Sky Valley and the fish market", "ノンゴルダムキル・スカイバレー・魚市場へ歩ける"]],
+  ["donghae_stay_station", "donghae", 37.495, 129.12, ["동해역·천곡동 주변", "东海站·天谷洞周边", "Donghae Station & Cheongok-dong", "東海駅・天谷洞周辺"], ["KTX로 도착해 추암·시내에 가까워요", "乘KTX抵达，靠近湫岩和市区", "Arrive by KTX; close to Chuam and downtown", "KTXで着いて湫岩・市内に近い"]],
+  ["gurye_stay_town", "gurye", 35.206, 127.463, ["구례읍 시내", "求礼邑市区", "Gurye town", "求礼邑市内"], ["5일장과 사성암·화엄사로 가기 편해요", "去五日集市、四圣庵和华严寺方便", "Handy for the market, Saseongam and Hwaeomsa", "五日市や四聖庵・華厳寺に行きやすい"]],
+  ["gurye_stay_hwaeom", "gurye", 35.252, 127.493, ["화엄사 입구", "华严寺入口", "Hwaeomsa entrance", "華厳寺入口"], ["아침 절 산책과 지리산 등산에 좋아요", "适合清晨游寺和登智异山", "Good for early temple walks and Jirisan hikes", "朝の寺散歩や智異山登山に向く"]],
 ].concat(OVD.stays).map(([id, r, lat, lng, t, st]) => ({ id, r, lat, lng, t, st }));
 const STAY_BY = Object.fromEntries(STAYS.map(s => [s.id, s]));
 const REGION_TAG = {
+  jinju: ["남강 위 진주성과 촉석루, 육회비빔밥의 도시", "南江畔的晋州城与矗石楼，生拌牛肉拌饭之城", "City of Jinjuseong and Chokseongnu on the Namgang", "南江の晋州城と矗石楼、ユッケビビンバの街"],
+  samcheok: ["동굴과 해상케이블카, 장호항의 동해안", "洞窟、海上缆车和庄湖港的东海岸", "East coast of caves, a sea cable car and Jangho Port", "洞窟と海上ケーブルカー、荘湖港の東海岸"],
+  yeongwol: ["단종 유적과 동강, 별 보는 천문대의 강원 고을", "端宗遗迹、东江与观星天文台的江原小城", "Gangwon town of King Danjong sites, the Donggang and a stargazing observatory", "端宗の遺跡と東江、星の天文台がある江原の町"],
+  hadong: ["섬진강과 화개장터, 녹차와 벚꽃길의 고을", "蟾津江、花开集市、绿茶与樱花路之乡", "Town of the Seomjingang, Hwagae Market, green tea and cherry blossoms", "蟾津江と花開市場、緑茶と桜並木の町"],
+  boseong: ["녹차밭과 율포 해변, 벌교 꼬막의 고을", "绿茶园、栗浦海滩和筏桥血蚶之乡", "Town of green-tea fields, Yulpo Beach and Beolgyo cockles", "緑茶畑と栗浦の浜、筏橋のハイガイの町"],
+  yangpyeong: ["두물머리와 용문사, 서울 가까운 강변 고을", "两水头与龙门寺，离首尔近的江边小城", "Riverside town near Seoul with Dumulmeori and Yongmunsa", "両水頭と龍門寺、ソウル近郊の川辺の町"],
+  donghae: ["추암 해돋이와 묵호 언덕, 무릉계곡의 동해안 도시", "湫岩日出、墨湖山坡和武陵溪谷的东海岸城市", "East-coast city of Chuam sunrise, Mukho hills and Mureung Valley", "湫岩の日の出と墨湖の丘、武陵渓谷の東海岸の街"],
+  gurye: ["화엄사와 노고단, 산수유꽃의 지리산 고을", "华严寺、老姑坛和山茱萸花的智异山小城", "Jirisan town of Hwaeomsa, Nogodan and cornelian cherry blossoms", "華厳寺と老姑壇、サンシュユの花の智異山の町"],
   geoje: ["바람의 언덕과 외도, 몽돌해변이 있는 남해안 섬", "有风之丘、外岛和卵石海滩的南海岸岛屿", "A south-coast island of Windy Hill, Oedo and pebble beaches", "風の丘と外島、玉石の浜がある南海岸の島"],
   yangyang: ["낙산사와 서핑 해변의 동해안", "有洛山寺和冲浪海滩的东海岸", "East coast of Naksansa and surf beaches", "洛山寺とサーフビーチの東海岸"],
   pyeongchang: ["오대산 절과 대관령 목장, 봉평 메밀의 고원", "五台山古寺、大关岭牧场和蓬坪荞麦的高原", "Highlands of Odaesan temples, Daegwallyeong ranches and Bongpyeong buckwheat", "五台山の寺と大関嶺の牧場、蓬坪のそばの高原"],
