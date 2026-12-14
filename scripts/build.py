@@ -404,13 +404,17 @@ def write(p, s):
             s = trip_hub_list(s)
         s = b_layout.tidy_spacing(s)
         # 2026-12-07 추천 글 잡지형: "mag": True 인 글만 body.mag + 명조 글꼴
-        if (PAGES.get(p, {}).get("post") or {}).get("mag"):
-            s = s.replace('<body class="b"', '<body class="b mag"', 1)
+        _mag_trip = p in MAG_TRIP   # 2026-12-14 여행 가이드 잡지형 시범 5개(모양만, 제목·주소·본문 그대로)
+        if (PAGES.get(p, {}).get("post") or {}).get("mag") or _mag_trip:
+            s = s.replace('<body class="b"', '<body class="b mag trip"' if _mag_trip else '<body class="b mag"', 1)
             if "family=Noto+Serif+KR" not in s:
                 s = s.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800;900&display=swap">\n</head>', 1)
     with open(p, "w", encoding="utf-8") as f:
         f.write(s)
 
+
+# 2026-12-14 여행 가이드 잡지형 시범(결정기록 2026-12-11 순차 확대). 되돌리기: 여기서 빼고 빌드
+MAG_TRIP = {"travel-kaohsiung.html", "travel-taichung.html", "travel-shanghai.html", "travel-macau.html", "travel-nhatrang.html"}
 
 _PLEX_LINK = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">\n'
 _GF_PRECONNECT = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
