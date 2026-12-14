@@ -104,6 +104,7 @@ function panelPlan() {
     <div class="dhead"><div><h2>${T.day(i + 1)} · ${esc(rn(day.r))}</h2><small>${F.date(day.date, true)} · ${T.daySumOv(sc.places, F.dur(sc.moveMin))}</small></div></div>
     <div class="routebox inline" id="rbox"></div>
     <div class="tl">${tl}</div>
+    ${sendBox(rows, day)}
     <div class="dayacts"><button class="btn sm ghost" data-act="optDay" data-v="${i}">${ICONS.magic}${T.optimize}</button><button class="btn sm ghost" data-act="addStop" data-v="${i}">${ICONS.plus}${T.addStop}</button></div>
     ${uns.length ? `<div class="sec"><h3>${T.unsched}</h3><small>${T.unschedSub}</small></div><div class="list">${uns.map(u => { const p = PBY[u.id]; const can = ds.some(d => d.r === p.r);
       return `<div class="prow">${cicon(p.c)}<span class="tx"><span class="nm">${esc(pn(u.id))}</span><span class="ds">${esc(rn(p.r))} · ${T.why[u.why] || ''}</span></span>${can ? `<button class="btn sm soft" data-act="placeUns" data-v="${u.id}">${T.putIn}</button>` : ''}</div>`; }).join('')}</div>` : ''}
@@ -266,3 +267,50 @@ Object.assign(ACT, {
 });
 const _renderPanel0 = renderPanel;
 renderPanel = function () { _renderPanel0(); if (S.ui.tab === 'plan') afterPlanRender(); };
+
+/* 2026-12-14 지도 앱으로 보내기: 국내 일정의 그날 장소를 순서대로 네이버 지도(경유지 최대 5 → 한 번에 7곳, 넘으면 나눔)·티맵(한 곳씩)으로 연다.
+   휴대폰에서만 앱이 열린다. 앱이 없으면 스토어로 보낸다. 근거: 네이버 지도 URL Scheme 공식 문서(경유지 v1~v5). */
+const SEND_T = {
+  ko: { h: '지도 앱으로 보내기', sub: n => `이 날 장소 ${n}곳을 순서대로 열어요`, nv: '네이버 지도로 동선 열기', part: (a, b) => `${a}–${b}번째`, tm: '티맵으로 한 곳씩 길안내', pc: '휴대폰에서 누르면 네이버 지도·티맵 앱으로 바로 열려요.' },
+  en: { h: 'Send to a map app', sub: n => `Open today's ${n} stops in order`, nv: 'Open route in Naver Map', part: (a, b) => `Stops ${a}–${b}`, tm: 'TMAP turn-by-turn, one stop at a time', pc: 'Tap on your phone to open Naver Map or TMAP.' },
+  zh: { h: '发送到地图应用', sub: n => `按顺序打开当天 ${n} 个地点`, nv: '用 Naver 地图打开路线', part: (a, b) => `第 ${a}–${b} 个`, tm: '用 TMAP 逐个导航', pc: '在手机上点击即可打开 Naver 地图或 TMAP。' },
+  ja: { h: '地図アプリに送る', sub: n => `この日の ${n} か所を順番に開きます`, nv: 'NAVER地図でルートを開く', part: (a, b) => `${a}〜${b}番目`, tm: 'TMAPで1か所ずつ案内', pc: 'スマホでタップするとNAVER地図・TMAPが開きます。' }
+};
+const SEND_PHONE = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+const SEND_AND = () => /Android/i.test(navigator.userAgent || '');
+function sendOpen(scheme, pkg, store) {   // scheme: nmap://... / tmap://...
+  if (SEND_AND()) { const [sc, rest] = scheme.split('://'); location.href = `intent://${rest}#Intent;scheme=${sc};package=${pkg};end`; return; }
+  const t0 = Date.now(); location.href = scheme;
+  setTimeout(() => { if (!document.hidden && Date.now() - t0 < 2500) location.href = store; }, 1600);   // 앱이 없으면 앱스토어
+}
+function sendBox(rows, day) {
+  if (!day || isOv(day.r)) return '';
+  const pts = rows.map(o => o.e && o.e.id ? PBY[o.e.id] : null).filter(Boolean).filter((p, k, a) => a.findIndex(q => q.id === p.id) === k);
+  if (!pts.length) return '';
+  const t = SEND_T[S.lang] || SEND_T.en, nm = p => (p.n.ko || p.n.en || '').slice(0, 40);
+  const chunks = []; for (let a = 0; a < pts.length; a += 6) { const c = pts.slice(a, a + 7); if (c.length > 1 || !chunks.length) chunks.push([a, c]); if (a + 7 >= pts.length) break; }
+  const nv = ([a, c]) => {
+    const q = [], s0 = c[0], d0 = c[c.length - 1];
+    if (c.length > 1) q.push(`slat=${s0.lat}&slng=${s0.lng}&sname=${encodeURIComponent(nm(s0))}`);
+    q.push(`dlat=${d0.lat}&dlng=${d0.lng}&dname=${encodeURIComponent(nm(d0))}`);
+    c.slice(1, -1).forEach((p, k) => q.push(`v${k + 1}lat=${p.lat}&v${k + 1}lng=${p.lng}&v${k + 1}name=${encodeURIComponent(nm(p))}`));
+    const url = `nmap://route/car?${q.join('&')}&appname=www.aroundtool.com`;
+    return `<button class="k-send-nv" data-send="nv" data-u="${esc(url)}"><span class="k-send-ic nv">${ICONS.pin}</span><span class="tx"><b>${esc(t.nv)}</b>${chunks.length > 1 ? `<small>${esc(t.part(a + 1, a + c.length))}</small>` : ''}</span><span class="ar">›</span></button>`;
+  };
+  const tm = pts.map((p, k) => `<button class="k-send-tm" data-send="tm" data-u="${esc(`tmap://route?rGoName=${encodeURIComponent(nm(p))}&rGoX=${p.lng}&rGoY=${p.lat}`)}"><i>${k + 1}</i><span>${esc(pn(p.id))}</span></button>`).join('');
+  return `<section class="k-send">
+    <div class="k-send-h"><b>${esc(t.h)}</b><small>${esc(t.sub(pts.length))}</small></div>
+    <div class="k-send-nvs">${chunks.map(nv).join('')}</div>
+    <div class="k-send-tmh"><span class="k-send-ic tm">${ICONS.pin}</span><b>${esc(t.tm)}</b></div>
+    <div class="k-send-tms">${tm}</div>
+    ${SEND_PHONE() ? '' : `<p class="k-send-pc">${esc(t.pc)}</p>`}
+  </section>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-send]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const k = b.dataset.send; try { track('klink_send', { app: k }); } catch (x) {}
+  if (!SEND_PHONE()) { toast((SEND_T[S.lang] || SEND_T.en).pc); return; }
+  if (k === 'nv') sendOpen(b.dataset.u, 'com.nhn.android.nmap', 'https://apps.apple.com/kr/app/id311867728');
+  else sendOpen(b.dataset.u, 'com.skt.tmap.ku', 'https://apps.apple.com/kr/app/id431589174');
+}, true);

@@ -1015,3 +1015,21 @@ html.k-big .modal{zoom:1.1}
 .g-reg.g-h{display:none!important}
 .g-reg.g-x span{display:none}
 .g-reg.g-x i{width:10px!important;height:10px!important;border-width:2px!important;box-shadow:0 0 0 3px rgba(36,67,232,.14)!important}
+
+/* 2026-12-14 지도 앱으로 보내기 */
+.k-send{margin:14px 0 6px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--white)}
+.k-send-h b{display:block;font-size:16px;font-weight:800}.k-send-h small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.k-send-nvs{display:grid;gap:8px;margin-top:12px}
+.k-send-nv{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;border:0;border-radius:12px;background:#03C75A;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.k-send-nv .tx{flex:1;min-width:0}.k-send-nv b{display:block;font-size:15px;font-weight:800}.k-send-nv small{display:block;font-size:12.5px;opacity:.9}
+.k-send-nv .ar{font-size:20px;opacity:.9}
+.k-send-ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:14px;flex-shrink:0}
+.k-send-ic.nv{background:#fff;color:#03C75A}.k-send-ic.tm{background:#0B1E8F;color:#fff;width:22px;height:22px;font-size:12px;border-radius:6px}
+.k-send-tmh{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px}
+.k-send-tms{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:8px -14px 0;padding:0 14px 2px}
+.k-send-tms::-webkit-scrollbar{display:none}
+.k-send-tm{display:flex;align-items:center;gap:6px;flex-shrink:0;height:40px;padding:0 12px 0 6px;border:1px solid var(--line);border-radius:999px;background:var(--white);font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;max-width:220px}
+.k-send-tm i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#0B1E8F;color:#fff;display:grid;place-items:center;font-size:12.5px;flex-shrink:0}
+.k-send-tm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k-send-pc{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.k-send-ic svg{width:16px;height:16px}.k-send-ic.tm svg{width:13px;height:13px}
