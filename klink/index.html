@@ -1012,6 +1012,21 @@ html.k-big .modal{zoom:1.1}
 .brand.at-home{border:0!important;padding:6px 6px 6px 2px!important;gap:8px!important;box-shadow:none!important}
 @media (max-width:979px){.k-crumb{top:-6px;margin-top:-6px}}
 
+/* 2026-12-14 깔끔하게: 종류 칩 한 줄(모바일도 가로 스크롤)+개수, 아이콘은 종류 색을 옅게, 대표 8곳 + 더 보기 */
+.panel .chips.scroll.k-fchips{flex-wrap:nowrap!important;overflow-x:auto!important;white-space:nowrap!important}
+.panel .chips.scroll.k-fchips .chip{margin-bottom:0;flex-shrink:0}
+.k-fn{margin-left:5px;font-size:12px;font-weight:600;color:var(--ink3,#8a8f98)}
+.chip.on .k-fn{color:inherit;opacity:.75}
+.panel .k-short .cicon{background:color-mix(in srgb,var(--cc) 14%,#fff)!important;color:var(--cc)!important}
+.panel .k-short .cicon svg{color:var(--cc)!important}
+.k-short .nm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k-short .tx{min-width:0}
+.k-pmore2{margin-top:10px}
+.k-pmore2>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;height:48px;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:15px;color:var(--ink);background:var(--white)}
+.k-pmore2>summary::-webkit-details-marker{display:none}
+.k-pmore2>summary::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.k-pmore2[open]>summary{display:none}
+
 /* =========================================================
    K링크 리디자인 v2 (2026-12-07, 확정안 '최종안' Z1~Z10)
    디자인 기준: Pretendard · 밝은 회백 바탕 · 진한 남색 글자 · 코발트 행동색 · 둥근 카드(16~20px) · 옅은 그림자
@@ -3403,7 +3418,7 @@ function loadFonts() {
   const l = document.createElement('link'); l.id = 'f-' + S.lang; l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${want}&display=swap`; document.head.appendChild(l);
 }
 function toast(msg) { $$('.toast').forEach(t => t.remove()); const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); }
-const cicon = (c, cls = '') => `<span class="cicon ${cls}" style="background:${CATS[c].col}">${catIcon(c)}</span>`;
+const cicon = (c, cls = '') => `<span class="cicon ${cls}" style="background:${CATS[c].col};--cc:${CATS[c].col}">${catIcon(c)}</span>`;
 const heartBtn = id => `<button class="heart ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}" aria-label="${isSaved(id) ? T.unsave : T.save}">${isSaved(id) ? ICONS.heartF : ICONS.heart}</button>`;
 
 /* ---------- shell ---------- */
@@ -3616,10 +3631,23 @@ function panelMap0() {
     : `<div class="eyebrow"><button data-act="korea">${esc(isOv(r) ? `${T.scopeOv} · ${countryName(REGIONS[r].cc)}` : T.korea)}</button><span class="sep">›</span><span>${esc(rn(r))}</span></div>${regionHero(r)}
        <div class="sec"><h3>${T.pickDistrict}</h3></div>
        <div class="chips scroll">${ds.map(d => `<button class="chip" data-act="district" data-v="${d.id}">${ICONS.pin.replace('<svg ', '<svg width="16" height="16" ')}${esc(tr4(d.n))}<span class="muted" style="font-weight:500">${d.ids.length}</span></button>`).join('')}</div>`;
+  // 2026-12-14 깔끔하게: '전체'일 때는 종류가 고루 섞인 대표 8곳만, 나머지는 '더 보기'. 종류 칩은 한 줄 + 개수.
+  const base = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d));
+  const cnt = c => base.filter(p => p.c === c).length;
+  let top = list, rest = [];
+  if (S.ui.filter === 'all' && list.length > 10) {
+    const pool = {}; for (const p of list) (pool[p.c] = pool[p.c] || []).push(p);
+    for (const c in pool) pool[c].sort((a, b) => (a.far ? 1 : 0) - (b.far ? 1 : 0));
+    top = []; const cs = CAT_ORDER.filter(c => pool[c]);
+    for (let k = 0; top.length < 8 && k < 8; k++) for (const c of cs) { if (top.length < 8 && pool[c][k]) top.push(pool[c][k]); }
+    const ids = new Set(top.map(p => p.id)); rest = list.filter(p => !ids.has(p.id));
+    if (S.ui.sel && rest.some(p => p.id === S.ui.sel)) { top = list; rest = []; }
+  }
   return `${head}
-    <div class="sec"><h3>${inD ? T.inDistrict : T.allPlaces}</h3><small>${list.length}</small></div>
-    <div class="chips scroll" style="margin-bottom:12px"><button class="chip ${S.ui.filter === 'all' ? 'on' : ''}" data-act="filter" data-v="all">${T.all}</button>${cats.map(c => `<button class="chip ${S.ui.filter === c ? 'on' : ''}" data-act="filter" data-v="${c}"><span class="ci" style="background:${CATS[c].col}">${catIcon(c)}</span>${T.cats[c]}</button>`).join('')}</div>
-    <div class="list k-short">${list.map(p => placeRow(p, { sub: ' ' })).join('') || `<div class="empty">${T.noneFilter}</div>`}</div>`;
+    <div class="sec"><h3>${rest.length ? '대표 장소' : (inD ? T.inDistrict : T.allPlaces)}</h3><small>${rest.length ? `${top.length} / ${list.length}` : list.length}</small></div>
+    <div class="chips scroll k-fchips" style="margin-bottom:12px"><button class="chip ${S.ui.filter === 'all' ? 'on' : ''}" data-act="filter" data-v="all">${T.all}<span class="k-fn">${base.length}</span></button>${cats.map(c => `<button class="chip ${S.ui.filter === c ? 'on' : ''}" data-act="filter" data-v="${c}"><span class="ci" style="background:${CATS[c].col}">${catIcon(c)}</span>${T.cats[c]}<span class="k-fn">${cnt(c)}</span></button>`).join('')}</div>
+    <div class="list k-short">${top.map(p => placeRow(p, { sub: ' ' })).join('') || `<div class="empty">${T.noneFilter}</div>`}</div>
+    ${rest.length ? `<details class="k-pmore2"><summary>장소 ${rest.length}곳 더 보기</summary><div class="list k-short">${rest.map(p => placeRow(p, { sub: ' ' })).join('')}</div></details>` : ''}`;
 }
 /* ---------- 디자인 D2 (2026-12-05): 지역 화면 머리 — 커버 사진·한 줄 소개·숫자·추천 코스 바로 담기 ---------- */
 const photoCredit = ph => `${T.photoBy || '사진'} ${ph.link ? `<a href="${esc(ph.link)}" target="_blank" rel="noopener nofollow">${esc(ph.by)}</a>` : esc(ph.by || '')}${ph.lic ? ` · ${esc(ph.lic)}` : ''}`;
@@ -4364,9 +4392,10 @@ const UI_DICT = {
   '도착': ['Arrive', '到达', '到着'], '출국': ['Depart', '出发', '出発'], '귀가': ['Return', '返程', '帰宅'], '숙소': ['Stay', '住宿', '宿泊'],
   '누르면 자세히': ['Tap for details', '点击查看', 'タップで詳細'], '숙소 위치 바꾸기': ['Change stay area', '更换住宿区域', '宿泊エリアを変更'],
   '꼭 확인할 것': ['Must check', '必看', '必ず確認'], '내 여행지': ['My places', '我的目的地', '私の旅行先'], '코레일 예매 ›': ['Korail booking ›', 'Korail 订票 ›', 'KORAIL予約 ›'],
-  '어라운드툴': ['AroundTool', 'AroundTool', 'AroundTool'], '지도 앱으로 길찾기': ['Directions', '导航', '道案内'], '장소': ['Places', '地点', 'スポット'], '이동': ['Travel', '移动', '移動'], '지역': ['Regions', '地区', '地域']
+  '어라운드툴': ['AroundTool', 'AroundTool', 'AroundTool'], '지도 앱으로 길찾기': ['Directions', '导航', '道案内'], '장소': ['Places', '地点', 'スポット'], '이동': ['Travel', '移动', '移動'], '지역': ['Regions', '地区', '地域'], '대표 장소': ['Top picks', '精选地点', '代表スポット']
 };
 const UI_RE = [
+  [/^장소 (\d+)곳 더 보기$/, ['$1 more places', '还有 $1 个地点', 'あと$1か所']],
   [/^글 (\d+)개 더 보기$/, ['$1 more articles', '还有 $1 篇文章', '記事をあと$1件']],
   [/^계산기 (\d+)개 더 보기$/, ['$1 more calculators', '还有 $1 个计算器', '計算機をあと$1個']],
   [/^가이드 (\d+)개 더 보기$/, ['$1 more guides', '还有 $1 篇指南', 'ガイドをあと$1件']],

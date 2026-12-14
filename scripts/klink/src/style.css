@@ -995,3 +995,18 @@ html.k-big .modal{zoom:1.1}
 .k-atlogo{width:22px;height:22px;border-radius:6px;display:block}
 .brand.at-home{border:0!important;padding:6px 6px 6px 2px!important;gap:8px!important;box-shadow:none!important}
 @media (max-width:979px){.k-crumb{top:-6px;margin-top:-6px}}
+
+/* 2026-12-14 깔끔하게: 종류 칩 한 줄(모바일도 가로 스크롤)+개수, 아이콘은 종류 색을 옅게, 대표 8곳 + 더 보기 */
+.panel .chips.scroll.k-fchips{flex-wrap:nowrap!important;overflow-x:auto!important;white-space:nowrap!important}
+.panel .chips.scroll.k-fchips .chip{margin-bottom:0;flex-shrink:0}
+.k-fn{margin-left:5px;font-size:12px;font-weight:600;color:var(--ink3,#8a8f98)}
+.chip.on .k-fn{color:inherit;opacity:.75}
+.panel .k-short .cicon{background:color-mix(in srgb,var(--cc) 14%,#fff)!important;color:var(--cc)!important}
+.panel .k-short .cicon svg{color:var(--cc)!important}
+.k-short .nm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k-short .tx{min-width:0}
+.k-pmore2{margin-top:10px}
+.k-pmore2>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;height:48px;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:15px;color:var(--ink);background:var(--white)}
+.k-pmore2>summary::-webkit-details-marker{display:none}
+.k-pmore2>summary::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.k-pmore2[open]>summary{display:none}

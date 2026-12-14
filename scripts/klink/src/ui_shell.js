@@ -29,7 +29,7 @@ function loadFonts() {
   const l = document.createElement('link'); l.id = 'f-' + S.lang; l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${want}&display=swap`; document.head.appendChild(l);
 }
 function toast(msg) { $$('.toast').forEach(t => t.remove()); const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); }
-const cicon = (c, cls = '') => `<span class="cicon ${cls}" style="background:${CATS[c].col}">${catIcon(c)}</span>`;
+const cicon = (c, cls = '') => `<span class="cicon ${cls}" style="background:${CATS[c].col};--cc:${CATS[c].col}">${catIcon(c)}</span>`;
 const heartBtn = id => `<button class="heart ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}" aria-label="${isSaved(id) ? T.unsave : T.save}">${isSaved(id) ? ICONS.heartF : ICONS.heart}</button>`;
 
 /* ---------- shell ---------- */
@@ -242,10 +242,23 @@ function panelMap0() {
     : `<div class="eyebrow"><button data-act="korea">${esc(isOv(r) ? `${T.scopeOv} · ${countryName(REGIONS[r].cc)}` : T.korea)}</button><span class="sep">›</span><span>${esc(rn(r))}</span></div>${regionHero(r)}
        <div class="sec"><h3>${T.pickDistrict}</h3></div>
        <div class="chips scroll">${ds.map(d => `<button class="chip" data-act="district" data-v="${d.id}">${ICONS.pin.replace('<svg ', '<svg width="16" height="16" ')}${esc(tr4(d.n))}<span class="muted" style="font-weight:500">${d.ids.length}</span></button>`).join('')}</div>`;
+  // 2026-12-14 깔끔하게: '전체'일 때는 종류가 고루 섞인 대표 8곳만, 나머지는 '더 보기'. 종류 칩은 한 줄 + 개수.
+  const base = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d));
+  const cnt = c => base.filter(p => p.c === c).length;
+  let top = list, rest = [];
+  if (S.ui.filter === 'all' && list.length > 10) {
+    const pool = {}; for (const p of list) (pool[p.c] = pool[p.c] || []).push(p);
+    for (const c in pool) pool[c].sort((a, b) => (a.far ? 1 : 0) - (b.far ? 1 : 0));
+    top = []; const cs = CAT_ORDER.filter(c => pool[c]);
+    for (let k = 0; top.length < 8 && k < 8; k++) for (const c of cs) { if (top.length < 8 && pool[c][k]) top.push(pool[c][k]); }
+    const ids = new Set(top.map(p => p.id)); rest = list.filter(p => !ids.has(p.id));
+    if (S.ui.sel && rest.some(p => p.id === S.ui.sel)) { top = list; rest = []; }
+  }
   return `${head}
-    <div class="sec"><h3>${inD ? T.inDistrict : T.allPlaces}</h3><small>${list.length}</small></div>
-    <div class="chips scroll" style="margin-bottom:12px"><button class="chip ${S.ui.filter === 'all' ? 'on' : ''}" data-act="filter" data-v="all">${T.all}</button>${cats.map(c => `<button class="chip ${S.ui.filter === c ? 'on' : ''}" data-act="filter" data-v="${c}"><span class="ci" style="background:${CATS[c].col}">${catIcon(c)}</span>${T.cats[c]}</button>`).join('')}</div>
-    <div class="list k-short">${list.map(p => placeRow(p, { sub: ' ' })).join('') || `<div class="empty">${T.noneFilter}</div>`}</div>`;
+    <div class="sec"><h3>${rest.length ? '대표 장소' : (inD ? T.inDistrict : T.allPlaces)}</h3><small>${rest.length ? `${top.length} / ${list.length}` : list.length}</small></div>
+    <div class="chips scroll k-fchips" style="margin-bottom:12px"><button class="chip ${S.ui.filter === 'all' ? 'on' : ''}" data-act="filter" data-v="all">${T.all}<span class="k-fn">${base.length}</span></button>${cats.map(c => `<button class="chip ${S.ui.filter === c ? 'on' : ''}" data-act="filter" data-v="${c}"><span class="ci" style="background:${CATS[c].col}">${catIcon(c)}</span>${T.cats[c]}<span class="k-fn">${cnt(c)}</span></button>`).join('')}</div>
+    <div class="list k-short">${top.map(p => placeRow(p, { sub: ' ' })).join('') || `<div class="empty">${T.noneFilter}</div>`}</div>
+    ${rest.length ? `<details class="k-pmore2"><summary>장소 ${rest.length}곳 더 보기</summary><div class="list k-short">${rest.map(p => placeRow(p, { sub: ' ' })).join('')}</div></details>` : ''}`;
 }
 /* ---------- 디자인 D2 (2026-12-05): 지역 화면 머리 — 커버 사진·한 줄 소개·숫자·추천 코스 바로 담기 ---------- */
 const photoCredit = ph => `${T.photoBy || '사진'} ${ph.link ? `<a href="${esc(ph.link)}" target="_blank" rel="noopener nofollow">${esc(ph.by)}</a>` : esc(ph.by || '')}${ph.lic ? ` · ${esc(ph.lic)}` : ''}`;
