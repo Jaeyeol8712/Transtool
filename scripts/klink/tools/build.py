@@ -31,7 +31,14 @@ for _p in _P:
     _p['d'] = {k: v for k, v in _d.items() if k == 'ko'} or {k: v for k, v in _d.items() if k == 'en'}
 _DEF = {'rsv': False, 'prem': False, 'closed': [], 'cost': None, 'meal': None, 'st': '', 'est': None}   # 2026-12-13 가볍게: 기본값은 빼고 core.js 가 채운다
 _P = [{k: v for k, v in p.items() if not (k in _DEF and v == _DEF[k])} for p in _P]
+# 2026-12-14 가볍게: 해외 장소는 페이지에 싣지 않고 klink/places-ov.json 으로 나눠, 시작 직후(또는 해외가 필요할 때) 받는다
+_POV = [p for p in _P if p['r'] in _ovr]
+places_all = _jm.dumps(_P, ensure_ascii=False, separators=(',', ':'))   # 명소 안내 파일·검색용 정적 목록은 해외까지 모두
+_P = [p for p in _P if p['r'] not in _ovr]
 places = _jm.dumps(_P, ensure_ascii=False, separators=(',', ':'))
+_ovtxt = _jm.dumps(_POV, ensure_ascii=False, separators=(',', ':'))
+open(os.path.join(os.path.dirname(os.path.abspath(out)), 'places-ov.json'), 'w', encoding='utf-8').write(_ovtxt)
+plov = hashlib.md5(_ovtxt.encode()).hexdigest()[:8]
 _idir = os.path.join(os.path.dirname(os.path.abspath(out)), 'i18n'); os.makedirs(_idir, exist_ok=True)
 _iv = {}
 for _l, _pk in _packs.items():
@@ -47,9 +54,24 @@ _regs = {m.group(1): {'lat': float(m.group(2))} for m in _re.finditer(r"^\s*'?([
 _gdir = os.path.join(os.path.dirname(os.path.abspath(out)), 'geo'); os.makedirs(_gdir, exist_ok=True)
 for _f in os.listdir(_gdir):
     if _f.endswith('.json'): os.remove(os.path.join(_gdir, _f))
+# 2026-12-14 가볍게: 주변 땅(neigh)은 배경일 뿐이라 약 250m 단위로 단순화하고 아주 작은 섬은 뺀다 (섬 지역 파일이 크게 줄어듦)
+def _slim_neigh(neigh, tol=0.0025):
+    from shapely.geometry import Polygon as _P2
+    out = []
+    for poly in neigh:
+        try:
+            g = _P2(poly[0], [h for h in poly[1:] if len(h) > 3]).buffer(0)
+        except Exception:
+            out.append(poly); continue
+        if g.is_empty or g.area < (tol * 2) ** 2: continue
+        g = g.simplify(tol, preserve_topology=True)
+        for q in getattr(g, 'geoms', [g]):
+            if q.is_empty or q.geom_type != 'Polygon' or q.area < (tol * 2) ** 2: continue
+            out.append([[[round(x, 3), round(y, 3)] for x, y in r.coords] for r in [q.exterior] + list(q.interiors) if len(r.coords) > 3])
+    return out
 _thumbs, _gh = {}, hashlib.md5()
 for _r, _reg in _g.get('regions', {}).items():
-    _part = {'munis': _reg.get('munis', []), 'neigh': _reg.get('neigh', []), 'water': _reg.get('water', []), 'dg': {d['id']: d.get('g', []) for d in _reg.get('districts', [])}}
+    _part = {'munis': _reg.get('munis', []), 'neigh': _slim_neigh(_reg.get('neigh', [])), 'water': _reg.get('water', []), 'dg': {d['id']: d.get('g', []) for d in _reg.get('districts', [])}}
     _txt = json.dumps(_part, ensure_ascii=False, separators=(',', ':')); _gh.update(_txt.encode())
     open(os.path.join(_gdir, _r + '.json'), 'w', encoding='utf-8').write(_txt)
     _lat = (_regs.get(_r) or {}).get('lat')
@@ -94,7 +116,7 @@ spotreg, spotv = [], '0'
 if around != 'null':
     import hashlib
     _A = json.loads(around); _sp = _A.get('spots') or {}
-    _reg = {p['id']: p['r'] for p in json.loads(places)}
+    _reg = {p['id']: p['r'] for p in json.loads(places_all)}
     _by = {}
     for _id, _v in _sp.items(): _by.setdefault(_reg.get(_id, '_etc'), {})[_id] = _v
     _dir = os.path.join(os.path.dirname(os.path.abspath(out)), 'spots'); os.makedirs(_dir, exist_ok=True)
@@ -108,7 +130,7 @@ if around != 'null':
     around = json.dumps(_A, ensure_ascii=False, separators=(',', ':'))
 js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'mobile.js', 'nav.js', 'v2.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
 import json as _j
-_P = _j.loads(places); _R = {}
+_P = _j.loads(places_all); _R = {}
 for _p in _P: _R.setdefault(_p['r'], []).append(_p['n']['ko'])
 _ov = _j.loads(open(os.path.join(root, 'build', 'regions.json'), encoding='utf-8').read()) if os.path.exists(os.path.join(root, 'build', 'regions.json')) else []
 _li = ''.join(f"<li><a href=\"#{r['id']}\">{r['name']}</a> — {' · '.join(_R.get(r['id'], [])[:6])}</li>" for r in _ov)
@@ -147,7 +169,7 @@ html = f'''<!DOCTYPE html>
 <body>
 {static}
 <script>(function(){{try{{var l=null;try{{l=(JSON.parse(localStorage.getItem('klink-v3')||'{{}}')||{{}}).lang}}catch(e){{}}if(!l&&!/^#course-/.test(location.hash)){{var n=(navigator.language||'en').toLowerCase();l=n.indexOf('zh')==0?'zh':n.indexOf('ja')==0?'ja':n.indexOf('ko')==0?'ko':'en'}}if(l&&l!=='ko'&&{_ivj}[l])document.write('<script src="/klink/i18n/'+l+'.js?v='+{_ivj}[l]+'"><\\/script>')}}catch(e){{}}}})();window.__PL_IV__={_ivj};</script>
-<script>window.__PLACES__={places};window.__GEO__={geo};window.__OV__={ov};window.__AROUND__=null;window.__SPOTREG__={json.dumps(spotreg)};window.__SPOTV__='{spotv}';window.__GEOV__='{geov}';</script>
+<script>window.__PLACES__={places};window.__GEO__={geo};window.__OV__={ov};window.__AROUND__=null;window.__SPOTREG__={json.dumps(spotreg)};window.__SPOTV__='{spotv}';window.__GEOV__='{geov}';window.__PLOV__='{plov}';</script>
 ''' + '\n'.join(f'<script>\n{src(f)}\n</script>' for f in js) + '\n</body>\n</html>\n'
 open(out, 'w', encoding='utf-8').write(html)
 print('bytes', len(html.encode('utf-8')))

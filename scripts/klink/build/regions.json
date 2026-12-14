@@ -1001,6 +1001,55 @@
 "ov": true
 },
 {
+"id": "tokushima",
+"name": "도쿠시마",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "kochi",
+"name": "고치",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "matsumoto",
+"name": "마쓰모토",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "okayama",
+"name": "오카야마",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "toyama",
+"name": "도야마",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "niigata",
+"name": "니가타",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "ise",
+"name": "이세",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
 "id": "taipei",
 "name": "타이베이",
 "cc": "tw",
@@ -1031,6 +1080,20 @@
 {
 "id": "tainan",
 "name": "타이난",
+"cc": "tw",
+"country": "대만",
+"ov": true
+},
+{
+"id": "yilan",
+"name": "이란",
+"cc": "tw",
+"country": "대만",
+"ov": true
+},
+{
+"id": "kenting",
+"name": "컨딩",
 "cc": "tw",
 "country": "대만",
 "ov": true
@@ -1113,6 +1176,27 @@
 "ov": true
 },
 {
+"id": "guilin",
+"name": "구이린",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "xiamen",
+"name": "샤먼",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "dalian",
+"name": "다롄",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
 "id": "danang",
 "name": "다낭",
 "cc": "vn",
@@ -1183,6 +1267,20 @@
 "ov": true
 },
 {
+"id": "hagiang",
+"name": "하장",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
+"id": "condao",
+"name": "꼰다오",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
 "id": "bangkok",
 "name": "방콕",
 "cc": "th",
@@ -1234,6 +1332,20 @@
 {
 "id": "huahin",
 "name": "후아힌",
+"cc": "th",
+"country": "태국",
+"ov": true
+},
+{
+"id": "kanchanaburi",
+"name": "깐짜나부리",
+"cc": "th",
+"country": "태국",
+"ov": true
+},
+{
+"id": "sukhothai",
+"name": "수코타이",
 "cc": "th",
 "country": "태국",
 "ov": true
@@ -1295,6 +1407,20 @@
 "ov": true
 },
 {
+"id": "siargao",
+"name": "시아르가오",
+"cc": "ph",
+"country": "필리핀",
+"ov": true
+},
+{
+"id": "puertoprincesa",
+"name": "푸에르토프린세사",
+"cc": "ph",
+"country": "필리핀",
+"ov": true
+},
+{
 "id": "singapore",
 "name": "싱가포르",
 "cc": "sg",
@@ -1337,6 +1463,13 @@
 "ov": true
 },
 {
+"id": "ipoh",
+"name": "이포",
+"cc": "my",
+"country": "말레이시아",
+"ov": true
+},
+{
 "id": "bali",
 "name": "발리",
 "cc": "id",
@@ -1346,6 +1479,20 @@
 {
 "id": "yogyakarta",
 "name": "족자카르타",
+"cc": "id",
+"country": "인도네시아",
+"ov": true
+},
+{
+"id": "lombok",
+"name": "롬복",
+"cc": "id",
+"country": "인도네시아",
+"ov": true
+},
+{
+"id": "labuanbajo",
+"name": "라부안바조",
 "cc": "id",
 "country": "인도네시아",
 "ov": true

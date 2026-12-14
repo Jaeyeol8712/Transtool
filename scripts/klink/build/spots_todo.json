@@ -1,6 +1,6 @@
 {
  "done": 643,
- "todo": 2095,
+ "todo": 2352,
  "regions": {
   "jeonju": [
    {
@@ -10864,6 +10864,1333 @@
    {
     "id": "kmg_dongchuan",
     "name": "둥촨 홍토지",
+    "guide": false
+   }
+  ],
+  "tokushima": [
+   {
+    "id": "tks_bizan",
+    "name": "비잔 산 로프웨이",
+    "guide": false
+   },
+   {
+    "id": "tks_awaodori",
+    "name": "아와오도리 회관",
+    "guide": false
+   },
+   {
+    "id": "tks_shinmachi",
+    "name": "신마치가와 수변공원",
+    "guide": false
+   },
+   {
+    "id": "tks_ramen",
+    "name": "도쿠시마 라멘",
+    "guide": false
+   },
+   {
+    "id": "tks_castle",
+    "name": "도쿠시마 중앙공원 (성터)",
+    "guide": false
+   },
+   {
+    "id": "tks_uzushio",
+    "name": "나루토 소용돌이 관조선",
+    "guide": false
+   },
+   {
+    "id": "tks_uzunomichi",
+    "name": "우즈노미치",
+    "guide": false
+   },
+   {
+    "id": "tks_otsuka",
+    "name": "오쓰카 국제미술관",
+    "guide": false
+   },
+   {
+    "id": "tks_ryozenji",
+    "name": "료젠지 (시코쿠 1번 절)",
+    "guide": false
+   },
+   {
+    "id": "tks_naruto_food",
+    "name": "나루토 도미·와카메",
+    "guide": false
+   },
+   {
+    "id": "tks_iya",
+    "name": "이야 덩굴다리",
+    "guide": false
+   },
+   {
+    "id": "tks_oboke",
+    "name": "오보케 협곡 유람선",
+    "guide": false
+   },
+   {
+    "id": "tks_udatsu",
+    "name": "우다쓰 거리",
+    "guide": false
+   }
+  ],
+  "kochi": [
+   {
+    "id": "kcz_castle",
+    "name": "고치성",
+    "guide": false
+   },
+   {
+    "id": "kcz_hirome",
+    "name": "히로메 시장",
+    "guide": false
+   },
+   {
+    "id": "kcz_sundaymarket",
+    "name": "일요시",
+    "guide": false
+   },
+   {
+    "id": "kcz_harimaya",
+    "name": "하리마야바시",
+    "guide": false
+   },
+   {
+    "id": "kcz_katsuo",
+    "name": "가쓰오 다타키",
+    "guide": false
+   },
+   {
+    "id": "kcz_katsurahama",
+    "name": "가쓰라하마",
+    "guide": false
+   },
+   {
+    "id": "kcz_ryoma",
+    "name": "고치현립 사카모토 료마 기념관",
+    "guide": false
+   },
+   {
+    "id": "kcz_godaisan",
+    "name": "고다이산 전망대",
+    "guide": false
+   },
+   {
+    "id": "kcz_chikurinji",
+    "name": "지쿠린지",
+    "guide": false
+   },
+   {
+    "id": "kcz_makino",
+    "name": "마키노 식물원",
+    "guide": false
+   },
+   {
+    "id": "kcz_niyodo",
+    "name": "니요도강",
+    "guide": false
+   },
+   {
+    "id": "kcz_ryugado",
+    "name": "류가도 동굴",
+    "guide": false
+   },
+   {
+    "id": "kcz_shimanto",
+    "name": "시만토강 침하교",
+    "guide": false
+   }
+  ],
+  "matsumoto": [
+   {
+    "id": "mtm_castle",
+    "name": "마쓰모토성",
+    "guide": false
+   },
+   {
+    "id": "mtm_nawate",
+    "name": "나와테 거리",
+    "guide": false
+   },
+   {
+    "id": "mtm_nakamachi",
+    "name": "나카마치 거리",
+    "guide": false
+   },
+   {
+    "id": "mtm_kaichi",
+    "name": "구 가이치 학교",
+    "guide": false
+   },
+   {
+    "id": "mtm_soba",
+    "name": "신슈 소바",
+    "guide": false
+   },
+   {
+    "id": "mtm_ukiyoe",
+    "name": "일본 우키요에 박물관",
+    "guide": false
+   },
+   {
+    "id": "mtm_daio",
+    "name": "다이오 와사비 농장",
+    "guide": false
+   },
+   {
+    "id": "mtm_azumino",
+    "name": "아즈미노 들판",
+    "guide": false
+   },
+   {
+    "id": "mtm_kamikochi",
+    "name": "가미코치",
+    "guide": false
+   },
+   {
+    "id": "mtm_utsukushigahara",
+    "name": "우쓰쿠시가하라 고원",
+    "guide": false
+   },
+   {
+    "id": "mtm_narai",
+    "name": "나라이주쿠",
+    "guide": false
+   },
+   {
+    "id": "mtm_alpine",
+    "name": "다테야마 구로베 알펜루트",
+    "guide": false
+   }
+  ],
+  "okayama": [
+   {
+    "id": "okj_korakuen",
+    "name": "고라쿠엔",
+    "guide": false
+   },
+   {
+    "id": "okj_castle",
+    "name": "오카야마성",
+    "guide": false
+   },
+   {
+    "id": "okj_momotaro",
+    "name": "오카야마 과일 파르페",
+    "guide": false
+   },
+   {
+    "id": "okj_kibitsu",
+    "name": "기비쓰 신사",
+    "guide": false
+   },
+   {
+    "id": "okj_barazushi",
+    "name": "바라즈시",
+    "guide": false
+   },
+   {
+    "id": "okj_bikan",
+    "name": "구라시키 미관지구",
+    "guide": false
+   },
+   {
+    "id": "okj_ohara",
+    "name": "오하라 미술관",
+    "guide": false
+   },
+   {
+    "id": "okj_ivy",
+    "name": "구라시키 아이비 스퀘어",
+    "guide": false
+   },
+   {
+    "id": "okj_denim",
+    "name": "고지마 진스 스트리트",
+    "guide": false
+   },
+   {
+    "id": "okj_boat",
+    "name": "구라시키강 뱃놀이",
+    "guide": false
+   },
+   {
+    "id": "okj_washuzan",
+    "name": "와슈잔 전망대",
+    "guide": false
+   },
+   {
+    "id": "okj_bizen",
+    "name": "비젠 도자기 마을",
+    "guide": false
+   },
+   {
+    "id": "okj_fukiya",
+    "name": "후키야 마을",
+    "guide": false
+   }
+  ],
+  "toyama": [
+   {
+    "id": "toy_kansui",
+    "name": "후간 운하 간스이 공원",
+    "guide": false
+   },
+   {
+    "id": "toy_glass",
+    "name": "도야마 유리 미술관",
+    "guide": false
+   },
+   {
+    "id": "toy_castle",
+    "name": "도야마성 공원",
+    "guide": false
+   },
+   {
+    "id": "toy_sushi",
+    "name": "도야마만 초밥",
+    "guide": false
+   },
+   {
+    "id": "toy_blackramen",
+    "name": "도야마 블랙 라멘",
+    "guide": false
+   },
+   {
+    "id": "toy_iwase",
+    "name": "이와세 옛 거리",
+    "guide": false
+   },
+   {
+    "id": "toy_zuiryuji",
+    "name": "즈이류지",
+    "guide": false
+   },
+   {
+    "id": "toy_amaharashi",
+    "name": "아마하라시 해안",
+    "guide": false
+   },
+   {
+    "id": "toy_himi",
+    "name": "히미 어항 시장",
+    "guide": false
+   },
+   {
+    "id": "toy_unazuki",
+    "name": "구로베 협곡 도롯코 열차",
+    "guide": false
+   },
+   {
+    "id": "toy_shomyo",
+    "name": "쇼묘 폭포",
+    "guide": false
+   },
+   {
+    "id": "toy_gokayama2",
+    "name": "아이노쿠라 합장촌",
+    "guide": false
+   }
+  ],
+  "niigata": [
+   {
+    "id": "kij_ponshukan",
+    "name": "폰슈칸 사케 시음",
+    "guide": false
+   },
+   {
+    "id": "kij_bandai",
+    "name": "반다이 다리",
+    "guide": false
+   },
+   {
+    "id": "kij_toki",
+    "name": "도키메세 전망실",
+    "guide": false
+   },
+   {
+    "id": "kij_pier",
+    "name": "피아 반다이",
+    "guide": false
+   },
+   {
+    "id": "kij_hegisoba",
+    "name": "헤기 소바",
+    "guide": false
+   },
+   {
+    "id": "kij_hakusan",
+    "name": "하쿠산 신사",
+    "guide": false
+   },
+   {
+    "id": "kij_sado_gold",
+    "name": "사도 긴잔",
+    "guide": false
+   },
+   {
+    "id": "kij_tarai",
+    "name": "다라이 부네",
+    "guide": false
+   },
+   {
+    "id": "kij_senkaku",
+    "name": "센카쿠만",
+    "guide": false
+   },
+   {
+    "id": "kij_yahiko",
+    "name": "야히코 신사",
+    "guide": false
+   },
+   {
+    "id": "kij_echigo",
+    "name": "에치고 쓰마리 대지 예술제 작품",
+    "guide": false
+   },
+   {
+    "id": "kij_kiyotsu",
+    "name": "기요쓰쿄 터널",
+    "guide": false
+   }
+  ],
+  "ise": [
+   {
+    "id": "ise_naiku",
+    "name": "이세 신궁 내궁",
+    "guide": false
+   },
+   {
+    "id": "ise_geku",
+    "name": "이세 신궁 외궁",
+    "guide": false
+   },
+   {
+    "id": "ise_oharai",
+    "name": "오하라이 마치",
+    "guide": false
+   },
+   {
+    "id": "ise_okage",
+    "name": "오카게 요코초",
+    "guide": false
+   },
+   {
+    "id": "ise_udon",
+    "name": "이세 우동",
+    "guide": false
+   },
+   {
+    "id": "ise_akafuku",
+    "name": "아카후쿠 떡",
+    "guide": false
+   },
+   {
+    "id": "ise_meotoiwa",
+    "name": "메오토이와",
+    "guide": false
+   },
+   {
+    "id": "ise_toba_aquarium",
+    "name": "도바 수족관",
+    "guide": false
+   },
+   {
+    "id": "ise_mikimoto",
+    "name": "미키모토 진주섬",
+    "guide": false
+   },
+   {
+    "id": "ise_ama",
+    "name": "해녀 오두막 해산물",
+    "guide": false
+   },
+   {
+    "id": "ise_yokoyama",
+    "name": "요코야마 전망대",
+    "guide": false
+   },
+   {
+    "id": "ise_parque",
+    "name": "시마 스페인 마을",
+    "guide": false
+   },
+   {
+    "id": "ise_matsusaka",
+    "name": "마쓰사카 소고기",
+    "guide": false
+   }
+  ],
+  "yilan": [
+   {
+    "id": "yl_jiaoxi_park",
+    "name": "자오시 온천공원",
+    "guide": false
+   },
+   {
+    "id": "yl_wufengqi",
+    "name": "우펑치 폭포",
+    "guide": false
+   },
+   {
+    "id": "yl_tangweigou",
+    "name": "탕웨이거우 온천",
+    "guide": false
+   },
+   {
+    "id": "yl_luodong_night",
+    "name": "뤄둥 야시장",
+    "guide": false
+   },
+   {
+    "id": "yl_jimmy",
+    "name": "지미 광장 (이란역)",
+    "guide": false
+   },
+   {
+    "id": "yl_ntcc",
+    "name": "국립전통예술센터",
+    "guide": false
+   },
+   {
+    "id": "yl_luodong_forest",
+    "name": "뤄둥 임업문화원구",
+    "guide": false
+   },
+   {
+    "id": "yl_scallion",
+    "name": "싼싱 파 마을",
+    "guide": false
+   },
+   {
+    "id": "yl_turtle",
+    "name": "구이산섬",
+    "guide": false
+   },
+   {
+    "id": "yl_wai_ao",
+    "name": "와이아오 해변",
+    "guide": false
+   },
+   {
+    "id": "yl_nanfangao",
+    "name": "난팡아오 어항",
+    "guide": false
+   },
+   {
+    "id": "yl_taipingshan",
+    "name": "타이핑산 숲",
+    "guide": false
+   }
+  ],
+  "kenting": [
+   {
+    "id": "kt_street",
+    "name": "컨딩 대가 야시장",
+    "guide": false
+   },
+   {
+    "id": "kt_nanwan",
+    "name": "난완 해변",
+    "guide": false
+   },
+   {
+    "id": "kt_baisha",
+    "name": "바이사완",
+    "guide": false
+   },
+   {
+    "id": "kt_dajian",
+    "name": "촨판스",
+    "guide": false
+   },
+   {
+    "id": "kt_eluanbi",
+    "name": "어롼비 등대",
+    "guide": false
+   },
+   {
+    "id": "kt_longpan",
+    "name": "룽판 공원",
+    "guide": false
+   },
+   {
+    "id": "kt_forest",
+    "name": "컨딩 국가삼림유락구",
+    "guide": false
+   },
+   {
+    "id": "kt_maobitou",
+    "name": "마오비터우",
+    "guide": false
+   },
+   {
+    "id": "kt_hengchun",
+    "name": "헝춘 고성",
+    "guide": false
+   },
+   {
+    "id": "kt_aquarium",
+    "name": "국립해양생물박물관",
+    "guide": false
+   },
+   {
+    "id": "kt_xiaoliuqiu",
+    "name": "샤오류추",
+    "guide": false
+   },
+   {
+    "id": "kt_onion",
+    "name": "헝춘 양파",
+    "guide": false
+   }
+  ],
+  "hagiang": [
+   {
+    "id": "hg_km0",
+    "name": "하장 0km 표지",
+    "guide": false
+   },
+   {
+    "id": "hg_heaven",
+    "name": "꽌바 하늘문",
+    "guide": false
+   },
+   {
+    "id": "hg_twin",
+    "name": "꽌바 쌍둥이산",
+    "guide": false
+   },
+   {
+    "id": "hg_lungcu",
+    "name": "룽꾸 국기탑",
+    "guide": false
+   },
+   {
+    "id": "hg_vuong",
+    "name": "브엉 가문 저택",
+    "guide": false
+   },
+   {
+    "id": "hg_dongvan_old",
+    "name": "동반 옛 거리",
+    "guide": false
+   },
+   {
+    "id": "hg_mapileng",
+    "name": "마피렝 고개",
+    "guide": false
+   },
+   {
+    "id": "hg_nhoque",
+    "name": "뇨꿰 강 보트",
+    "guide": false
+   },
+   {
+    "id": "hg_market",
+    "name": "동반 일요 시장",
+    "guide": false
+   },
+   {
+    "id": "hg_meovac",
+    "name": "메오박",
+    "guide": false
+   },
+   {
+    "id": "hg_hoangsu",
+    "name": "호앙수피 계단식 논",
+    "guide": false
+   },
+   {
+    "id": "hg_buckwheat",
+    "name": "메밀꽃 들판",
+    "guide": false
+   },
+   {
+    "id": "hg_thangco",
+    "name": "탕꼬·옥수수술",
+    "guide": false
+   }
+  ],
+  "condao": [
+   {
+    "id": "cdo_prison",
+    "name": "꼰다오 감옥 유적",
+    "guide": false
+   },
+   {
+    "id": "cdo_museum",
+    "name": "꼰다오 박물관",
+    "guide": false
+   },
+   {
+    "id": "cdo_hangduong",
+    "name": "항즈엉 묘지",
+    "guide": false
+   },
+   {
+    "id": "cdo_market",
+    "name": "꼰다오 시장",
+    "guide": false
+   },
+   {
+    "id": "cdo_seafront",
+    "name": "해변 산책로",
+    "guide": false
+   },
+   {
+    "id": "cdo_damtrau",
+    "name": "담 짜우 해변",
+    "guide": false
+   },
+   {
+    "id": "cdo_ongdung",
+    "name": "옹둥 해변",
+    "guide": false
+   },
+   {
+    "id": "cdo_nhatrai",
+    "name": "안하이 해변",
+    "guide": false
+   },
+   {
+    "id": "cdo_baycanh",
+    "name": "바이까인섬 거북 관찰",
+    "guide": false
+   },
+   {
+    "id": "cdo_snorkel",
+    "name": "꼰다오 스노클링",
+    "guide": false
+   }
+  ],
+  "kanchanaburi": [
+   {
+    "id": "kcb_bridge",
+    "name": "콰이강의 다리",
+    "guide": false
+   },
+   {
+    "id": "kcb_cemetery",
+    "name": "깐짜나부리 연합군 묘지",
+    "guide": false
+   },
+   {
+    "id": "kcb_museum",
+    "name": "태국-버마 철도 센터",
+    "guide": false
+   },
+   {
+    "id": "kcb_nightmarket",
+    "name": "깐짜나부리 야시장",
+    "guide": false
+   },
+   {
+    "id": "kcb_jeath",
+    "name": "JEATH 전쟁 박물관",
+    "guide": false
+   },
+   {
+    "id": "kcb_tham_krasae",
+    "name": "탐 끄라세 목조 교각",
+    "guide": false
+   },
+   {
+    "id": "kcb_train",
+    "name": "죽음의 철도 열차",
+    "guide": false
+   },
+   {
+    "id": "kcb_hellfire",
+    "name": "헬파이어 패스 기념관",
+    "guide": false
+   },
+   {
+    "id": "kcb_erawan",
+    "name": "에라완 폭포",
+    "guide": false
+   },
+   {
+    "id": "kcb_saiyok",
+    "name": "사이욕 노이 폭포",
+    "guide": false
+   },
+   {
+    "id": "kcb_raft",
+    "name": "콰이강 수상 숙소·뗏목",
+    "guide": false
+   }
+  ],
+  "sukhothai": [
+   {
+    "id": "skt_mahathat",
+    "name": "왓 마하탓",
+    "guide": false
+   },
+   {
+    "id": "skt_srasri",
+    "name": "왓 사 시",
+    "guide": false
+   },
+   {
+    "id": "skt_srisawai",
+    "name": "왓 시 사와이",
+    "guide": false
+   },
+   {
+    "id": "skt_bike",
+    "name": "유적 공원 자전거",
+    "guide": false
+   },
+   {
+    "id": "skt_museum",
+    "name": "람캄행 국립박물관",
+    "guide": false
+   },
+   {
+    "id": "skt_srichum",
+    "name": "왓 시 춤",
+    "guide": false
+   },
+   {
+    "id": "skt_saphan",
+    "name": "왓 사판 힌",
+    "guide": false
+   },
+   {
+    "id": "skt_noodle",
+    "name": "수코타이 국수",
+    "guide": false
+   },
+   {
+    "id": "skt_loykrathong",
+    "name": "러이끄라통 축제",
+    "guide": false
+   },
+   {
+    "id": "skt_sisatchanalai",
+    "name": "시 사차날라이 역사공원",
+    "guide": false
+   },
+   {
+    "id": "skt_kamphaeng",
+    "name": "깜팽펫 역사공원",
+    "guide": false
+   }
+  ],
+  "siargao": [
+   {
+    "id": "sgo_cloud9",
+    "name": "클라우드 9",
+    "guide": false
+   },
+   {
+    "id": "sgo_tourism",
+    "name": "투어리즘 로드 식당가",
+    "guide": false
+   },
+   {
+    "id": "sgo_coconut",
+    "name": "코코넛 전망대",
+    "guide": false
+   },
+   {
+    "id": "sgo_surflesson",
+    "name": "서핑 강습",
+    "guide": false
+   },
+   {
+    "id": "sgo_naked",
+    "name": "네이키드 아일랜드",
+    "guide": false
+   },
+   {
+    "id": "sgo_daku",
+    "name": "다쿠섬",
+    "guide": false
+   },
+   {
+    "id": "sgo_guyam",
+    "name": "구얌섬",
+    "guide": false
+   },
+   {
+    "id": "sgo_magpupungko",
+    "name": "막푸풍코 바위 수영장",
+    "guide": false
+   },
+   {
+    "id": "sgo_sugba",
+    "name": "수그바 석호",
+    "guide": false
+   },
+   {
+    "id": "sgo_maasin",
+    "name": "마아신 강 야자 다리",
+    "guide": false
+   },
+   {
+    "id": "sgo_pacifico",
+    "name": "파시피코 해변",
+    "guide": false
+   }
+  ],
+  "puertoprincesa": [
+   {
+    "id": "pp_baywalk",
+    "name": "푸에르토프린세사 베이워크",
+    "guide": false
+   },
+   {
+    "id": "pp_cathedral",
+    "name": "원죄 없는 잉태 대성당",
+    "guide": false
+   },
+   {
+    "id": "pp_plaza",
+    "name": "쿠아르텔 광장",
+    "guide": false
+   },
+   {
+    "id": "pp_seafood",
+    "name": "팔라완 해산물·바비큐",
+    "guide": false
+   },
+   {
+    "id": "pp_crocodile",
+    "name": "팔라완 야생동물 구조센터",
+    "guide": false
+   },
+   {
+    "id": "pp_honda",
+    "name": "혼다만 섬 호핑",
+    "guide": false
+   },
+   {
+    "id": "pp_luli",
+    "name": "룰리섬",
+    "guide": false
+   },
+   {
+    "id": "pp_underground",
+    "name": "푸에르토프린세사 지하강",
+    "guide": false
+   },
+   {
+    "id": "pp_sabang",
+    "name": "사방 해변",
+    "guide": false
+   },
+   {
+    "id": "pp_mitra",
+    "name": "미트라 목장 전망",
+    "guide": false
+   },
+   {
+    "id": "pp_firefly",
+    "name": "이와히그 반딧불 투어",
+    "guide": false
+   }
+  ],
+  "lombok": [
+   {
+    "id": "lb_senggigi",
+    "name": "셍기기 해변",
+    "guide": false
+   },
+   {
+    "id": "lb_malimbu",
+    "name": "말림부 언덕",
+    "guide": false
+   },
+   {
+    "id": "lb_batubolong",
+    "name": "바투볼롱 사원",
+    "guide": false
+   },
+   {
+    "id": "lb_ayamtaliwang",
+    "name": "아얌 탈리왕",
+    "guide": false
+   },
+   {
+    "id": "lb_narmada",
+    "name": "타만 나르마다",
+    "guide": false
+   },
+   {
+    "id": "lb_gilit",
+    "name": "길리 트라왕안",
+    "guide": false
+   },
+   {
+    "id": "lb_giliair",
+    "name": "길리 에어",
+    "guide": false
+   },
+   {
+    "id": "lb_gilimeno",
+    "name": "길리 메노",
+    "guide": false
+   },
+   {
+    "id": "lb_kuta",
+    "name": "꾸따 롬복 해변",
+    "guide": false
+   },
+   {
+    "id": "lb_tanjungaan",
+    "name": "탄중 안 해변",
+    "guide": false
+   },
+   {
+    "id": "lb_merese",
+    "name": "메레세 언덕",
+    "guide": false
+   },
+   {
+    "id": "lb_sade",
+    "name": "사데 사삭 마을",
+    "guide": false
+   },
+   {
+    "id": "lb_sendang",
+    "name": "센당길레 폭포",
+    "guide": false
+   },
+   {
+    "id": "lb_rinjani",
+    "name": "린자니 산",
+    "guide": false
+   }
+  ],
+  "labuanbajo": [
+   {
+    "id": "lbj_sylvia",
+    "name": "아멜리아 언덕 노을",
+    "guide": false
+   },
+   {
+    "id": "lbj_market",
+    "name": "캄풍 우중 야시장",
+    "guide": false
+   },
+   {
+    "id": "lbj_batucermin",
+    "name": "바투 체르민 동굴",
+    "guide": false
+   },
+   {
+    "id": "lbj_komodo",
+    "name": "코모도섬",
+    "guide": false
+   },
+   {
+    "id": "lbj_rinca",
+    "name": "린차섬",
+    "guide": false
+   },
+   {
+    "id": "lbj_padar",
+    "name": "파다르섬",
+    "guide": false
+   },
+   {
+    "id": "lbj_pinkbeach",
+    "name": "핑크 비치",
+    "guide": false
+   },
+   {
+    "id": "lbj_manta",
+    "name": "만타 포인트",
+    "guide": false
+   },
+   {
+    "id": "lbj_kanawa",
+    "name": "카나와섬",
+    "guide": false
+   },
+   {
+    "id": "lbj_kelor",
+    "name": "켈로르섬",
+    "guide": false
+   },
+   {
+    "id": "lbj_cunca",
+    "name": "쭌짜 완각 폭포",
+    "guide": false
+   },
+   {
+    "id": "lbj_waerebo",
+    "name": "와에레보 마을",
+    "guide": false
+   }
+  ],
+  "ipoh": [
+   {
+    "id": "iph_concubine",
+    "name": "첩골목",
+    "guide": false
+   },
+   {
+    "id": "iph_murals",
+    "name": "이포 벽화 거리",
+    "guide": false
+   },
+   {
+    "id": "iph_station",
+    "name": "이포 기차역",
+    "guide": false
+   },
+   {
+    "id": "iph_whitecoffee",
+    "name": "이포 화이트 커피",
+    "guide": false
+   },
+   {
+    "id": "iph_hanjin",
+    "name": "한친 펫 소 박물관",
+    "guide": false
+   },
+   {
+    "id": "iph_taugeh",
+    "name": "숙주 닭고기 (나가 아얌)",
+    "guide": false
+   },
+   {
+    "id": "iph_hor",
+    "name": "이포 사허펀",
+    "guide": false
+   },
+   {
+    "id": "iph_dimsum",
+    "name": "이포 딤섬 아침",
+    "guide": false
+   },
+   {
+    "id": "iph_samphoh",
+    "name": "삼포동 동굴 사원",
+    "guide": false
+   },
+   {
+    "id": "iph_kekloktong",
+    "name": "극락동",
+    "guide": false
+   },
+   {
+    "id": "iph_perak",
+    "name": "페락동",
+    "guide": false
+   },
+   {
+    "id": "iph_kellie",
+    "name": "켈리의 성",
+    "guide": false
+   },
+   {
+    "id": "iph_gunungl",
+    "name": "이포 거울 호수",
+    "guide": false
+   },
+   {
+    "id": "iph_cameron",
+    "name": "캐머런 하이랜드",
+    "guide": false
+   }
+  ],
+  "guilin": [
+   {
+    "id": "gl_elephant",
+    "name": "상비산",
+    "guide": false
+   },
+   {
+    "id": "gl_twinpagoda",
+    "name": "일월쌍탑",
+    "guide": false
+   },
+   {
+    "id": "gl_reedflute",
+    "name": "루디옌 동굴",
+    "guide": false
+   },
+   {
+    "id": "gl_diecai",
+    "name": "첩채산",
+    "guide": false
+   },
+   {
+    "id": "gl_mifen",
+    "name": "구이린 미펀",
+    "guide": false
+   },
+   {
+    "id": "gl_zhengyang",
+    "name": "정양 보행가",
+    "guide": false
+   },
+   {
+    "id": "gl_licruise",
+    "name": "리강 유람선",
+    "guide": false
+   },
+   {
+    "id": "gl_xingping",
+    "name": "싱핑 20위안 풍경",
+    "guide": false
+   },
+   {
+    "id": "gl_weststreet",
+    "name": "양숴 시가",
+    "guide": false
+   },
+   {
+    "id": "gl_yulong",
+    "name": "위룽강 대나무 뗏목",
+    "guide": false
+   },
+   {
+    "id": "gl_moonhill",
+    "name": "월량산",
+    "guide": false
+   },
+   {
+    "id": "gl_impression",
+    "name": "인상 류싼제",
+    "guide": false
+   },
+   {
+    "id": "gl_beerfish",
+    "name": "양숴 맥주 생선찜",
+    "guide": false
+   },
+   {
+    "id": "gl_longji",
+    "name": "룽지 계단식 논",
+    "guide": false
+   }
+  ],
+  "xiamen": [
+   {
+    "id": "xm_gulangyu",
+    "name": "구랑위",
+    "guide": false
+   },
+   {
+    "id": "xm_sunlight",
+    "name": "일광암",
+    "guide": false
+   },
+   {
+    "id": "xm_shuzhuang",
+    "name": "수좡 화원",
+    "guide": false
+   },
+   {
+    "id": "xm_piano",
+    "name": "구랑위 피아노 박물관",
+    "guide": false
+   },
+   {
+    "id": "xm_zhongshan",
+    "name": "중산로 보행가",
+    "guide": false
+   },
+   {
+    "id": "xm_badashi",
+    "name": "바스 해산물 시장",
+    "guide": false
+   },
+   {
+    "id": "xm_nanputuo",
+    "name": "남보타사",
+    "guide": false
+   },
+   {
+    "id": "xm_university",
+    "name": "샤먼대학 캠퍼스",
+    "guide": false
+   },
+   {
+    "id": "xm_shacha",
+    "name": "사차미엔",
+    "guide": false
+   },
+   {
+    "id": "xm_zengcuoan",
+    "name": "쩡춰안 골목",
+    "guide": false
+   },
+   {
+    "id": "xm_huandao",
+    "name": "환다오로 해변길",
+    "guide": false
+   },
+   {
+    "id": "xm_tulou",
+    "name": "푸젠 토루",
+    "guide": false
+   }
+  ],
+  "dalian": [
+   {
+    "id": "dl2_zhongshan",
+    "name": "중산 광장",
+    "guide": false
+   },
+   {
+    "id": "dl2_russian",
+    "name": "러시아풍 거리",
+    "guide": false
+   },
+   {
+    "id": "dl2_tianjin",
+    "name": "톈진가 보행가",
+    "guide": false
+   },
+   {
+    "id": "dl2_seafood",
+    "name": "다롄 해산물",
+    "guide": false
+   },
+   {
+    "id": "dl2_ancient",
+    "name": "동관가",
+    "guide": false
+   },
+   {
+    "id": "dl2_xinghai",
+    "name": "싱하이 광장",
+    "guide": false
+   },
+   {
+    "id": "dl2_bridge",
+    "name": "싱하이만 대교 야경",
+    "guide": false
+   },
+   {
+    "id": "dl2_binhai",
+    "name": "빈하이로 해안도로",
+    "guide": false
+   },
+   {
+    "id": "dl2_tiger",
+    "name": "라오후탄 해양공원",
+    "guide": false
+   },
+   {
+    "id": "dl2_fujiazhuang",
+    "name": "푸자좡 해변",
+    "guide": false
+   },
+   {
+    "id": "dl2_lushun",
+    "name": "뤼순 일아감옥 구지",
+    "guide": false
+   },
+   {
+    "id": "dl2_baiyu",
+    "name": "바이위산",
     "guide": false
    }
   ]

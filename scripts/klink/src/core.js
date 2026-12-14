@@ -539,6 +539,27 @@ const DISTRICTS = {};
 { const _di = {}; for (const reg of Object.values(GEO.regions)) for (const d of reg.districts) { d.ids = []; _di[d.id] = d; } for (const p of PLACES) { const d = _di[GEO.pd[p.id]]; if (d) d.ids.push(p.id); } }   // 2026-12-13: 구역 장소 목록은 pd 로 페이지에서 만든다(가볍게)
 for (const [r, reg] of Object.entries(GEO.regions)) for (const d of reg.districts) DISTRICTS[d.id] = Object.assign({ r }, d);
 for (const p of PLACES) p.dist = GEO.pd[p.id];
+/* 2026-12-14 가볍게: 해외 장소는 klink/places-ov.json 에서 따로 받아 PLACES·PBY·구역에 붙인다.
+   저장된 여행·주소에 해외가 있으면 받은 뒤 시작하고(main.js), 아니면 시작 후 바로 받아 둔다. 받기 전 해외 동작은 받은 뒤 이어서 한다. */
+let OV_READY = !window.__PLOV__, OV_WAIT = [];
+function ovMerge(list) {
+  const di = {}; for (const reg of Object.values(GEO.regions)) for (const d of reg.districts) di[d.id] = d;
+  for (const p of list) {
+    if (PBY[p.id]) continue;
+    if (p.rsv === undefined) p.rsv = false; if (p.prem === undefined) p.prem = false; if (!p.closed) p.closed = []; if (p.cost === undefined) p.cost = null; if (p.meal === undefined) p.meal = null; if (p.st === undefined) p.st = ''; if (p.est === undefined) p.est = null;
+    PLACES.push(p); PBY[p.id] = p; p.dist = GEO.pd[p.id]; const d = di[p.dist]; if (d && d.ids && !d.ids.includes(p.id)) d.ids.push(p.id);
+  }
+  for (const l in PL_DONE) if (l !== 'ko') { try { plMerge(l); } catch (e) {} }
+  OV_READY = true; if (typeof S !== 'undefined' && S.saved) S.saved = S.saved.filter(id => PBY[id]); const w = OV_WAIT; OV_WAIT = []; w.forEach(f => { try { f(); } catch (e) { console.error(e); } });
+}
+function ovLoad(cb) {
+  if (OV_READY) { if (cb) cb(); return true; }
+  if (cb) OV_WAIT.push(cb);
+  if (ovLoad.busy) return false; ovLoad.busy = 1;
+  const go = n => fetch('/klink/places-ov.json?v=' + window.__PLOV__).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(ovMerge)
+    .catch(e => { if (n < 2) setTimeout(() => go(n + 1), 1500); else { console.error('places-ov', e); ovLoad.busy = 0; } });
+  go(0); return false;
+}
 
 /* ---------- 어라운드툴 연결 데이터 ---------- */
 // build.py가 만드는 /klink/around-lite.json(2026-12-13: 페이지에 넣지 않고 따로 받아 첫 화면을 가볍게).
@@ -695,7 +716,7 @@ try {
   }
 } catch (e) { S = DEFAULT(); }
 S.ui.mode3d = false;   // 2026-12-12 3D 버튼 뺌 — 켜 둔 기기도 2D로
-S.saved = S.saved.filter(id => PBY[id]); S.order = (S.order || []).filter(r => REGIONS[r]);
+S.saved = S.saved.filter(id => PBY[id] || !OV_READY); S.order = (S.order || []).filter(r => REGIONS[r]);
 let saveT = null;
 function persist() {
   clearTimeout(saveT);

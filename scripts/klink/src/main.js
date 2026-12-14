@@ -30,4 +30,30 @@ document.addEventListener('click', e => {
 }, true);
 const _renderAll0 = renderAll;
 renderAll = function (keep) { renderChrome(); renderPanel(); safeStage(); };
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+/* 2026-12-14 가볍게: 해외 장소(places-ov.json)가 필요한 시작이면 받은 뒤 init, 아니면 바로 init 하고 뒤에서 받는다 */
+function ovNeeded() {
+  if (OV_READY) return false;
+  const h = (location.hash || '').slice(1).replace(/^course-(.+)-\d+$/, '$1');
+  if (h === 'overseas' || (REGIONS[h] && isOv(h)) || (h && !PBY[h] && !REGIONS[h] && /_/.test(h))) return true;
+  if (/[?&]trip=/.test(location.search)) return true;
+  if (S.ui && (S.ui.scope === 'ov' || (S.ui.r && isOv(S.ui.r)))) return true;
+  const ids = [...(S.saved || []), ...(S.order || [])];
+  if (S.plan && S.plan.days) for (const d of S.plan.days) { if (isOv(d.r)) return true; for (const x of d.stops || []) if (x.id) ids.push(x.id); }
+  for (const t of (Array.isArray(S.trips) ? S.trips : [])) ids.push(...(t.saved || []));
+  return ids.some(id => !PBY[id]);
+}
+function boot() {
+  if (ovNeeded()) { let done = false; const t = setTimeout(() => { if (!done) { done = true; init(); } }, 8000); ovLoad(() => { if (!done) { done = true; clearTimeout(t); init(); } else { try { renderAll(); } catch (e) {} } }); }
+  else { init(); ovLoad(() => { try { renderAll(); } catch (e) {} }); }
+}
+/* 받기 전에 해외로 가는 동작은 받은 뒤 이어서 한다 */
+{
+  const gate = (obj, fn, need) => { const o = obj[fn]; if (typeof o !== 'function') return; obj[fn] = function (...a) { if (!OV_READY && need(...a)) { ovLoad(() => o.apply(this, a)); return; } return o.apply(this, a); }; };
+  gate(window, 'openRegion', r => isOv(r));
+  gate(window, 'openKorea', v => v === 'ov' || (v == null && S.ui.scope === 'ov'));
+  gate(ACT, 'v2scope', v => v === 'ov');
+  gate(ACT, 'trips', () => true);
+  gate(ACT, 'scope', v => v === 'ov');
+  gate(ACT, 'region', r => isOv(r));
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

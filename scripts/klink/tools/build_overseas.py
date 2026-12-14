@@ -160,7 +160,7 @@ def build_geo(cities, land_path):
                 raw.append(((x0, y0, x1, y1), ext, [np.asarray(h, dtype='f8') for h in poly[1:]]))
         del g, geoms
         pickle.dump(raw, open(cache, 'wb'), protocol=4)
-    polys = [(bb, Polygon(ext, holes)) for bb, ext, holes in raw]
+    polys = [(bb, Polygon(ext, [h for h in holes if len(h) >= 4])) for bb, ext, holes in raw]   # 2026-12-14: 점 3개 이하 구멍이 있으면 clip 이 실패해 아주 느린 buffer(0) 로 빠졌다
     del raw
     print('  land polygons', len(polys), 'loaded in', round(time.time() - t0), 's')
 
@@ -169,8 +169,11 @@ def build_geo(cities, land_path):
         for (x0, y0, x1, y1), poly in polys:
             if x1 < b[0] or x0 > b[2] or y1 < b[1] or y0 > b[3]: continue
             if skip and skip((x0, y0, x1, y1)): continue
-            try: c = shapely.clip_by_rect(poly, *b)
-            except Exception: c = poly.buffer(0).intersection(box(*b))   # 잘게 쪼개진 섬 경계에서 clip 오류 시
+            c = None
+            for e in (0, 0.0013, 0.0031, 0.0057):   # 2026-12-14: 자른 결과에 점 3개 고리가 생기면 오류 — 사각형을 아주 조금 넓혀 다시 자른다(큰 대륙에 buffer(0) 은 수십 분 걸림)
+                try: c = shapely.clip_by_rect(poly, b[0] - e, b[1] - e, b[2] + e, b[3] + e); break
+                except Exception: c = None
+            if c is None: c = poly.buffer(0).intersection(box(*b))   # 잘게 쪼개진 섬 경계에서 clip 오류 시
             if c is not None and not c.is_empty: parts.append(c.buffer(0))
         return unary_union(parts) if parts else None
     def rings_of(geom, nd):
