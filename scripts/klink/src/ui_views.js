@@ -60,13 +60,13 @@ function flagPill(f) {
 }
 /* 2026-12-14 일정 화면 개선(대표 확인 샘플): 여행 제목 문장 + 한 줄 설명, 날짜 카드(그날 갈 곳 미리보기) 누르면 상세 열림, 다음 할 일 3개, '다시 짜기'는 확인 후 */
 const PL_T = {
-  ko: { title: (r, nt) => `${r} ${nt} 여행`, ex: n => `저장한 장소 ${n}곳을 가까운 곳끼리 묶어 날짜별로 나눴어요. 순서는 직접 바꿀 수 있어요.`, tap: '날짜를 누르면 그날 동선이 열려요', free: '자유 일정',
+  ko: { title: (r, nt) => `${r} ${nt} 여행`, ex: n => `장소 ${n}곳을 가까운 곳끼리 날짜별로 나눴어요`, tap: '날짜를 누르면 그날 동선이 열려요', free: '자유 일정',
     move: d => `이동 ${d}`, color: '번호 색은 지도 위 동선 색과 같아요', send: '지도 앱으로', share: '공유하기', img: '이미지 저장', replan: '자동으로 다시 나누기', replanQ: '자동으로 다시 나누면 직접 바꾼 순서가 처음 자동 일정으로 돌아가요. 계속할까요?' },
-  en: { title: (r, nt) => `${r} · ${nt}`, ex: n => `We grouped your ${n} saved places by distance and split them by day. You can reorder them.`, tap: 'Tap a day to open its route', free: 'Free time',
+  en: { title: (r, nt) => `${r} · ${nt}`, ex: n => `${n} places grouped by distance, split by day`, tap: 'Tap a day to open its route', free: 'Free time',
     move: d => `${d} moving`, color: 'Number colors match the route colors on the map', send: 'Map app', share: 'Share', img: 'Save image', replan: 'Re-split automatically', replanQ: 'Re-splitting resets any order you changed by hand. Continue?' },
-  zh: { title: (r, nt) => `${r} ${nt}`, ex: n => `已将收藏的 ${n} 个地点按距离分组并分配到每天。顺序可以自行调整。`, tap: '点击日期查看当天路线', free: '自由活动',
+  zh: { title: (r, nt) => `${r} ${nt}`, ex: n => `${n} 个地点已按距离分配到每天`, tap: '点击日期查看当天路线', free: '自由活动',
     move: d => `交通 ${d}`, color: '编号颜色与地图上的路线颜色相同', send: '地图应用', share: '分享', img: '保存图片', replan: '自动重新分配', replanQ: '重新分配后，手动调整的顺序会恢复为自动行程。继续吗？' },
-  ja: { title: (r, nt) => `${r} ${nt}の旅`, ex: n => `保存した${n}か所を近い場所ごとにまとめて日ごとに分けました。順番は自分で変えられます。`, tap: '日付をタップするとその日のルートが開きます', free: '自由行動',
+  ja: { title: (r, nt) => `${r} ${nt}の旅`, ex: n => `${n}か所を近い場所ごとに日別に分けました`, tap: '日付をタップするとその日のルートが開きます', free: '自由行動',
     move: d => `移動 ${d}`, color: '番号の色は地図上のルートの色と同じです', send: '地図アプリへ', share: '共有', img: '画像を保存', replan: '自動で分け直す', replanQ: '分け直すと手動で変えた順番が自動の日程に戻ります。続けますか？' }
 };
 function panelPlan() {
@@ -103,7 +103,7 @@ function panelPlan() {
       ${!sp ? `<button class="more" data-act="stopMenu" data-v="${e.si}" aria-label="${T.more}">${ICONS.more}</button>` : ''}</div></div>`;
   });
   const uns = P.unsched.filter(u => PBY[u.id]);
-  const PT = PL_T[S.lang] || PL_T.ko, open = S.ui.dayOpen !== false;
+  const PT = PL_T[S.lang] || PL_T.ko, open = S.ui.dayOpen === true;   // 2026-12-14 대표: 처음부터 접어 두고 누를 때만 열기
   const dayIds = k => [...new Set(scheduleDay(P, k).rows.map(o => o.e && o.e.id && PBY[o.e.id] ? o.e.id : null).filter(Boolean))];
   const prev = k => { const r = dayIds(k).map(pn); return r.length ? r.join(' → ') : PT.free; };
   const allIds = new Set(ds.flatMap((_, k) => dayIds(k)));
@@ -256,11 +256,11 @@ Object.assign(ACT, {
   ordUp: v => { const o = tripOrder(), k = o.indexOf(v); if (k > 0) { [o[k - 1], o[k]] = [o[k], o[k - 1]]; S.order = o; S.orderManual = true; persist(); renderPanel(); } },
   ordDown: v => { const o = tripOrder(), k = o.indexOf(v); if (k >= 0 && k < o.length - 1) { [o[k + 1], o[k]] = [o[k], o[k + 1]]; S.order = o; S.orderManual = true; persist(); renderPanel(); } },
   ordAuto: () => { S.orderManual = false; persist(); renderPanel(); },
-  genPlan: () => { if (S.ui.tab === 'saved' && S.plan && S.plan.sig === planSig()) { go('plan'); return; } S.plan = generatePlan(); S.ui.day = 0; persist(); track('klink_plan', { places: S.saved.length }); go('plan'); toast(T.planned); },
+  genPlan: () => { if (S.ui.tab === 'saved' && S.plan && S.plan.sig === planSig()) { go('plan'); return; } S.plan = generatePlan(); S.ui.day = 0; S.ui.dayOpen = false; persist(); track('klink_plan', { places: S.saved.length }); go('plan'); toast(T.planned); },
   day: v => { S.ui.day = +v; S.ui.dayOpen = true; persist(); renderPanel(); if (isDesk()) renderStage(); },
-  dayCard: v => { const k = +v, was = S.ui.day === k && S.ui.dayOpen !== false; S.ui.day = k; S.ui.dayOpen = !was; persist(); renderPanel(); if (isDesk()) renderStage();
+  dayCard: v => { const k = +v, was = S.ui.day === k && S.ui.dayOpen === true; S.ui.day = k; S.ui.dayOpen = !was; persist(); renderPanel(); if (isDesk()) renderStage();
     track('klink_day_card', { open: !was }); if (!was) setTimeout(() => { const c = document.querySelector(`.k-dcard[data-v="${k}"]`); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60); },
-  goSend: () => { if (S.ui.dayOpen === false) { S.ui.dayOpen = true; persist(); renderPanel(); } setTimeout(() => { const b = document.querySelector('.k-send'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); track('klink_next', { a: 'send' }); },
+  goSend: () => { if (S.ui.dayOpen !== true) { S.ui.dayOpen = true; persist(); renderPanel(); } setTimeout(() => { const b = document.querySelector('.k-send'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); track('klink_next', { a: 'send' }); },
   replanAsk: () => { if (confirm((PL_T[S.lang] || PL_T.ko).replanQ)) ACT.genPlan(); },
   openPlace: v => selectPlace(v),
   stopMenu: (v, el) => { const i = S.ui.day, si = +v, st = S.plan.days[i].stops, e = st[si];

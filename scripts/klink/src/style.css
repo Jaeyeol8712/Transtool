@@ -1063,3 +1063,15 @@ html.k-big .modal{zoom:1.1}
 .k-nexts svg{width:20px;height:20px;color:var(--at,#2443E8)}
 .k-replan{text-align:center;margin:12px 0 4px}.k-replan button{border:0;background:none;font:inherit;font-size:13px;color:var(--mute);text-decoration:underline;cursor:pointer;padding:8px}
 .stickycta{transition:transform .2s,opacity .2s}.stickycta.k-hide{transform:translateY(120%);opacity:0;pointer-events:none}
+/* 2026-12-14 대표: 요약 상자 공간 줄이기 — D-n·날짜 한 줄, 설명 한 줄, 지역 경로 한 줄(넘치면 옆으로 밀기) */
+.k-sum{padding:13px 14px 12px}
+.k-sum .k-dd{margin:0 6px 0 0;height:20px;font-size:11.5px;vertical-align:1px}
+.k-sum .k-sum-hd>div>.k-dd+.eyebrow,.k-sum .eyebrow{display:inline-flex;margin-bottom:2px;font-size:12.5px}
+.k-sum .h1{font-size:20px;line-height:1.3;margin:2px 0 0}
+.k-sum-ex{margin:4px 0 0;font-size:13px;line-height:1.45}
+.k-sum .route{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -14px 0;padding:0 14px 2px;gap:4px}
+.k-sum .route::-webkit-scrollbar{display:none}
+.k-sum .route .rc{flex-shrink:0;height:26px;padding:0 9px;font-size:12.5px;gap:4px}
+.k-sum .route .tr{flex-shrink:0;font-size:11px;gap:2px}.k-sum .route .tr svg{width:12px;height:12px}
+.k-sum .k-sum-ft{margin-top:8px}
+.k-dlist-h{margin:12px 2px 6px}

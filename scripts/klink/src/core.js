@@ -725,6 +725,7 @@ try {
   }
 } catch (e) { S = DEFAULT(); }
 const LOAD_AT = S._at || 0;   // 2026-12-14 이 기기에서 불러온 기록의 시각(계정 기록과 비교)
+S.ui.dayOpen = false;   // 2026-12-14 일정 날짜 카드는 열 때마다 접힌 상태로 시작
 S.ui.mode3d = false;   // 2026-12-12 3D 버튼 뺌 — 켜 둔 기기도 2D로
 S.saved = S.saved.filter(id => PBY[id] || !OV_READY); S.order = (S.order || []).filter(r => REGIONS[r]);
 let saveT = null;
