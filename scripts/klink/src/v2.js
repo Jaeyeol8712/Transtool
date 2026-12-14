@@ -115,25 +115,90 @@ function panelHome() {
 }
 
 /* ---------- 내 여행 ---------- */
+/* 2026-12-14 대표 확인 샘플: 여행 카드 하나(저장한 곳 → 일정 → 준비물), '이어서 하기' 버튼 하나, 회원/비회원 차이(맨 위 계정 줄·여러 여행 보관은 회원),
+   여행이 끝나면 '어라운드툴에 후기 남기기' — 일정을 틀에 넣은 후기 초안을 여행 이야기 쓰기로 넘긴다. 앱으로 옮길 때도 이 세 덩어리(계정·지금 여행·여행 목록)를 그대로 쓴다. */
+const MY_T = {
+  ko: { gH: '이 여행은 이 창에만 있어요', gS: '로그인하면 저장되고, 휴대폰·PC 어디서든 이어서 볼 수 있어요', kakao: '카카오', google: 'Google', mH: '나의 여행', synced: '계정에 저장됨', mypage: '마이페이지',
+    saved: '저장한 곳', plan: '일정', prep: '준비물', planDone: n => `${n}일 완성`, planNo: '아직', go: { plan: '이어서 하기 · 일정 만들기', prep: '이어서 하기 · 준비물 챙기기', view: '일정 보기', today: '오늘 일정 보기' },
+    ended: '다녀온 여행', endedSub: '여행은 어땠나요? 다녀온 곳을 넣은 틀로 후기를 쉽게 쓸 수 있어요', review: '어라운드툴에 후기 남기기', again: '같은 곳으로 새 여행', replay: '일정 다시 보기',
+    trips: n => `내 여행 ${n}개`, newTrip: '+ 새 여행', lock: '여러 여행 보관 · 지난 여행 기록은 회원 전용이에요', lockQ: '여러 여행 보관은 회원 전용이에요. 로그인하면 여행을 계속 저장할 수 있어요.',
+    draftQ: '쓰던 후기가 있어요. 이 여행 후기 틀로 바꿀까요?', rvT: (name, nt) => `${name} ${nt} 여행 후기` },
+  en: { gH: 'This trip lives only in this tab', gS: 'Sign in to save it and continue on any phone or PC', kakao: 'Kakao', google: 'Google', mH: 'My trips', synced: 'Saved to your account', mypage: 'My page',
+    saved: 'Saved', plan: 'Plan', prep: 'Packing', planDone: n => `${n} days ready`, planNo: 'Not yet', go: { plan: 'Continue · Make a plan', prep: 'Continue · Packing list', view: 'View plan', today: "Today's plan" },
+    ended: 'Past trip', endedSub: 'How was it? Write a review with your route already filled in', review: 'Write a review on AroundTool', again: 'New trip, same places', replay: 'See the plan',
+    trips: n => `${n} trips`, newTrip: '+ New trip', lock: 'Keeping several trips and past trips is for members', lockQ: 'Keeping several trips is for members. Sign in to keep your trips.',
+    draftQ: 'You have an unfinished review. Replace it with this trip?', rvT: (name, nt) => `${name} ${nt} trip review` },
+  zh: { gH: '此行程只保存在当前页面', gS: '登录后可保存，并在手机、电脑上继续查看', kakao: 'Kakao', google: 'Google', mH: '我的旅行', synced: '已保存到账号', mypage: '我的页面',
+    saved: '收藏', plan: '行程', prep: '行前清单', planDone: n => `${n} 天已完成`, planNo: '还没有', go: { plan: '继续 · 生成行程', prep: '继续 · 准备物品', view: '查看行程', today: '查看今天行程' },
+    ended: '已完成的旅行', endedSub: '旅行怎么样？已为你填好路线，轻松写游记', review: '在 AroundTool 写游记', again: '同样地点新建旅行', replay: '再看行程',
+    trips: n => `我的旅行 ${n} 个`, newTrip: '+ 新旅行', lock: '保存多个旅行和历史记录仅限会员', lockQ: '保存多个旅行仅限会员。登录后可持续保存。',
+    draftQ: '有未完成的游记。要换成这次旅行的模板吗？', rvT: (name, nt) => `${name} ${nt} 游记` },
+  ja: { gH: 'この旅行はこのタブにだけあります', gS: 'ログインすると保存され、スマホ・PCどこでも続きを見られます', kakao: 'Kakao', google: 'Google', mH: 'わたしの旅行', synced: 'アカウントに保存済み', mypage: 'マイページ',
+    saved: '保存', plan: '日程', prep: '持ち物', planDone: n => `${n}日 完成`, planNo: 'まだ', go: { plan: '続ける · 日程を作る', prep: '続ける · 持ち物を確認', view: '日程を見る', today: '今日の日程' },
+    ended: '行ってきた旅行', endedSub: 'いかがでしたか？行った場所を入れた形で口コミを簡単に書けます', review: 'AroundToolに口コミを書く', again: '同じ場所で新しい旅行', replay: '日程をもう一度見る',
+    trips: n => `わたしの旅行 ${n}件`, newTrip: '+ 新しい旅行', lock: '複数の旅行の保存・過去の旅行は会員限定です', lockQ: '複数の旅行の保存は会員限定です。ログインすると旅行を保存できます。',
+    draftQ: '書きかけの口コミがあります。この旅行の形に置き換えますか？', rvT: (name, nt) => `${name} ${nt}の旅の口コミ` }
+};
+const MYT = () => MY_T[S.lang] || MY_T.ko;
+function myMe() { try { return JSON.parse(localStorage.getItem('at_story_me') || 'null'); } catch (e) { return null; } }
 function panelMine() {
-  const t = VT(), seg = S.ui.mineSeg === 'prep' ? 1 : 0;
+  const t = VT(), m = MYT(), seg = S.ui.mineSeg || null;
   const rs = tripOrder().filter(Boolean), ds = tripDates(), n = S.saved.filter(id => PBY[id]).length;
+  const login = p => `<a class="my-lg ${p}" href="/story/?login=1" data-guest-login>${p === 'k' ? esc(m.kakao) : V2_G + esc(m.google)}</a>`;
+  const acct = MEMBER ? (() => { const me = myMe() || {}; return `<a class="my-acct" href="/story/?me=1">${me.pic ? `<img src="${esc(me.pic)}" alt="">` : `<span class="av">${esc(String(me.name || '·').slice(0, 1))}</span>`}<span class="tx"><b>${esc(me.name || m.mH)}</b><small>${V2_CLOUD}${esc(m.synced)}</small></span><span class="go">${esc(m.mypage)} ›</span></a>`; })()
+    : `<div class="my-guest"><b>${esc(m.gH)}</b><p>${esc(m.gS)}</p><div class="row">${login('k')}${login('g')}</div></div>`;
   let card;
   if (!n) card = `<div class="v2-plan empty"><b>${esc(t.noTrip)}</b><p>${esc(t.noTripSub)}</p><button class="v2-btn" data-act="v2go" data-v="map">${esc(t.openMap)}</button></div>`;
   else {
-    const name = rs.slice(0, 3).map(rn).join(' · ');
-    card = `<div class="v2-plan"><small>${esc(t.cur)}</small><b>${esc(name)}</b>
-      <p>${esc(F.date(ds[0]))} – ${esc(F.date(ds[ds.length - 1]))} · ${esc(t.nDays(ds.length))} · ${esc(t.nPlaces(n))}${S.plan ? ' · ' + esc(t.planned) : ''}</p>
-      ${v2Prep()}<div class="row"><button class="v2-btn" data-act="v2go" data-v="plan">${esc(t.openPlan)}</button><button class="v2-btn ghost" data-act="v2go" data-v="map">${esc(t.openMap)}</button></div></div>`;
+    const tt = typeof tripToday === 'function' ? tripToday() : null, ended = !!(tt && tt.ended), nt = F.nights(ds.length);
+    const name = rs.slice(0, 3).map(rn).join('·') + (rs.length > 3 ? ` +${rs.length - 3}` : '');
+    let pd = { n: 0, all: 0 }; try { const it = chkItems(), d = chkState().done; pd = { n: it.filter(x => d[x.k]).length, all: it.length }; } catch (e) {}
+    const badge = ended ? `<span class="my-badge end">${esc(m.ended)}</span>` : tt && tt.during != null ? `<span class="k-dd on">${esc(EX().during(tt.during + 1))}</span>` : tt && tt.left != null ? `<span class="k-dd">${esc(EX().dday(tt.left))}</span>` : '';
+    const steps = [['saved', m.saved, T.spots ? T.spots(n) : `${n}`, '', true], ['plan', m.plan, S.plan ? m.planDone(S.plan.days.length) : m.planNo, '', !!S.plan], ['prep', m.prep, `${pd.n}/${pd.all}`, '', pd.all && pd.n === pd.all]];
+    const stepsHtml = MEMBER ? `<div class="my-tiles">${steps.map(([k, l, v]) => `<button data-act="mySeg" data-v="${k}" class="${seg === k ? 'on' : ''}"><b>${esc(v)}</b><small>${esc(l)}</small></button>`).join('')}</div>`
+      : `<div class="my-steps">${steps.map(([k, l, v, sub, ok]) => `<button data-act="mySeg" data-v="${k}" class="${seg === k ? 'on' : ''}"><span class="ck ${ok ? 'ok' : ''}">${ok ? '✓' : ''}</span><span class="l">${esc(l)}</span><span class="v">${esc(v)} ›</span></button>`).join('')}</div>`;
+    const next = !S.plan ? ['plan', m.go.plan] : tt && tt.during != null ? ['today', m.go.today] : pd.all && pd.n < pd.all ? ['prep', m.go.prep] : ['view', m.go.view];
+    const cta = ended ? `<p class="my-endsub">${esc(m.endedSub)}</p><button class="v2-btn my-cta" data-act="myReview">${V2_PEN}${esc(m.review)}</button>
+        <div class="my-links"><button data-act="v2go" data-v="plan">${esc(m.replay)} ›</button><button data-act="myAgain">${esc(m.again)} ›</button></div>`
+      : `<button class="v2-btn my-cta" data-act="myNext" data-v="${next[0]}">${esc(next[1])}</button>`;
+    card = `<div class="v2-plan my-card"><div class="my-top">${badge}<span>${esc(F.date(ds[0]))} – ${esc(F.date(ds[ds.length - 1]))}</span></div><b class="my-name">${esc(name)} ${esc(nt)}</b>${ended ? '' : stepsHtml}${cta}</div>`;
   }
-  const others = typeof tripCount === 'function' ? tripCount() - 1 : 0;
-  const inner = seg ? panelPrep() : panelSaved();
-  return `<div class="v2-mine"><h1 class="v2-h1 sm">${esc(t.mine)}</h1>
-    <section class="v2-sec" aria-label="${esc(t.plans)}"><div class="v2-sh"><h2>${esc(t.plans)}</h2>${others > 0 ? `<button class="v2-link" data-act="trips">${esc(t.others(others + 1))}</button>` : ''}</div>${card}</section>
-    <div class="v2-seg wide" role="tablist">${t.seg.map((s, i) => `<button role="tab" aria-selected="${i === seg}" class="${i === seg ? 'on' : ''}" data-act="v2seg" data-v="${i ? 'prep' : 'saved'}">${esc(s)}${i === 0 && S.saved.length ? ` <span>${S.saved.length}</span>` : ''}</button>`).join('')}</div>
-    <div class="v2-mine-in">${inner}</div>
+  const inner = seg === 'prep' ? panelPrep() : seg === 'saved' ? panelSaved() : '';
+  const others = tripList().filter(x => x.id !== tripId() && ((x.saved || []).length || x.plan));
+  const list = MEMBER ? `<section class="my-list"><div class="h"><b>${esc(m.trips(others.length + (n ? 1 : 0)))}</b><button data-act="myNew">${esc(m.newTrip)}</button></div>
+      ${others.slice(0, 4).map(x => { const L = tripLabel(x), past = x.trip && x.trip.end < ymd(new Date()); return `<button class="row ${past ? 'past' : ''}" data-act="trips"><span>${esc(L.name)}</span><small>${esc(L.date)}</small></button>`; }).join('')}</section>`
+    : `<button class="my-lock" data-act="myLock">${V2_LOCK}${esc(m.lock)}</button>`;
+  return `<div class="v2-mine"><h1 class="v2-h1 sm">${esc(t.mine)}</h1>${acct}${card}${inner ? `<div class="v2-mine-in">${inner}</div>` : ''}${list}
     <div class="v2-reset"><button class="v2-link danger" data-act="v2reset">${esc((RESET_T[S.lang] || RESET_T.en).btn)}</button><small>${esc((RESET_T[S.lang] || RESET_T.en).sub)}</small></div></div>`;
 }
+const V2_G = '<svg viewBox="0 0 48 48" width="16" height="16" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
+const V2_CLOUD = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1 0 8z"/><path d="m9.5 13.5 2 2 3.5-3.5"/></svg>';
+const V2_LOCK = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const V2_PEN = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></svg>';
+ACT.mySeg = v => { S.ui.mineSeg = S.ui.mineSeg === v ? null : v; if (v === 'plan') { S.ui.mineSeg = null; go('plan'); return; } persist(); renderPanel(); };
+ACT.myNext = v => { if (v === 'plan') { if (!S.plan) ACT.genPlan(); go('plan'); } else if (v === 'prep') { S.ui.mineSeg = 'prep'; persist(); renderPanel(); }
+  else { if (v === 'today') { const tt = tripToday(); if (tt && tt.during != null) { S.ui.day = tt.during; S.ui.dayOpen = true; } } go('plan'); } track('klink_my_next', { a: v }); };
+ACT.myLock = () => { toast(MYT().lockQ); track('klink_my_lock', {}); };
+ACT.myNew = () => { if (ACT.tripNew) ACT.tripNew(); };
+ACT.myAgain = () => { const [a] = nextWeekend(), n = S.trip ? Math.max(0, Math.round((new Date(S.trip.end) - new Date(S.trip.start)) / 864e5)) : 2, e = new Date(a); e.setDate(e.getDate() + n);
+  if (typeof tripStash === 'function') { const keep = tripSnap(); tripList().unshift(Object.assign(keep, { id: 't' + Date.now().toString(36) + 'p' })); }
+  S.trip.start = a; S.trip.end = ymd(e); S.plan = null; S.tripId = null; persist(); track('klink_my_again', {}); go('saved'); };
+/* 후기 틀: 제목·지역·날짜별 다녀온 곳을 채우고, 느낀 점을 적을 자리를 나눠 둔다. 여행 이야기 쓰기의 초안(story_draft)으로 넘긴다. */
+ACT.myReview = () => {
+  const m = MYT(), P = S.plan, ds = tripDates(), rs = tripOrder().filter(Boolean);
+  const name = rs.slice(0, 3).map(r => (REGIONS[r] && REGIONS[r].t ? REGIONS[r].t[0] : rn(r))).join('·');
+  const lines = [];
+  if (P) P.days.forEach((d, k) => { const ids = [...new Set(scheduleDay(P, k).rows.map(o => o.e && o.e.id && PBY[o.e.id] ? o.e.id : null).filter(Boolean))];
+    lines.push(`${k + 1}일차 · ${F.date(d.date)} · ${(REGIONS[d.r] && REGIONS[d.r].t ? REGIONS[d.r].t[0] : rn(d.r))}: ${ids.map(id => PBY[id].n.ko).join(' → ') || '자유 일정'}`); });
+  else lines.push(S.saved.filter(id => PBY[id]).map(id => PBY[id].n.ko).join(', '));
+  const body = ['■ 여행 코스 (K링크 일정에서 불러왔어요. 실제로 간 곳에 맞게 고쳐 주세요)', ...lines, '', '■ 가장 좋았던 곳과 이유', '', '', '■ 아쉬웠던 점', '', '', '■ 다음에 가는 사람에게 팁 (이동·시간·비용)', '', ''].join('\n');
+  const draft = { t: m.rvT(name, F.nights(ds.length)).replace(/\s+/g, ' ').slice(0, 60), r: rs[0] || '', b: body, from: 'klink' };
+  try { const old = JSON.parse(localStorage.getItem('story_draft') || 'null');
+    if (old && old.b && old.b.trim() && old.from !== 'klink' && !confirm(m.draftQ)) return;
+    localStorage.setItem('story_draft', JSON.stringify(draft)); } catch (e) {}
+  track('klink_review_start', { member: MEMBER });
+  LEAVING_OK = true; location.href = '/story/?write=1';
+};
 /* 2026-12-12 대표: 여행 기록 모두 지우기 — 이 기기에 저장된 K링크 기록(저장한 곳·일정·여행 목록·준비물)을 지워 처음 상태로 */
 const RESET_T = {
   ko: { btn: '여행 기록 모두 지우기', sub: '저장한 곳·일정·여행 목록·준비물 체크를 이 기기에서 지우고 처음 상태로 돌아가요.', q: '이 기기의 K링크 여행 기록을 모두 지울까요?\n저장한 곳, 일정, 여행 목록, 준비물 체크가 사라지고 되돌릴 수 없어요.', done: '기록을 지웠어요' },

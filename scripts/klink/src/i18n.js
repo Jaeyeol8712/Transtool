@@ -33,7 +33,7 @@ I18N.ko = {
   introH: '어딜 가나 가볍게,<br>여행을 엽니다.', introP: '한국 지도를 둘러보고, 3D 거리에서 마음에 드는 곳을 저장하세요. 저장한 곳의 영업시간과 거리를 따져 날짜별 최적 동선과 숙소를 추천해 드려요.',
   introStops: ['서울', '경주', '부산', '제주'], introSteps: ['지도에서 지역과 구역 고르기', '3D 거리에서 관광지·맛집 저장', '날짜별 최적 동선과 숙소 추천', '맛집·병원 예약과 통역 가이드'], introGo: '시작하기',
   savedTitle: '저장한 곳', savedEmptyH: '아직 저장한 곳이 없어요', savedEmpty: '지도에서 건물이나 핀을 누르고 ♥를 눌러 보세요.', exploreMap: '지도에서 둘러보기',
-  savedLead: '저장한 곳을 바탕으로 날짜별 동선과 숙소를 짜 드려요.', needDays: x => `둘러보는 데 약 ${x}일 필요`, tripDays: n => `여행 ${n}일`, tooMany: '여행 기간보다 많아요. 일정을 짜면 들어가지 못한 곳은 따로 알려 드려요.',
+  savedLead: '저장한 곳을 바탕으로 날짜별 동선과 숙소를 짜 드려요.', needDays: x => { const v = +x; return v <= 1 ? '하루면 충분해요' : `${Math.floor(v)}~${Math.ceil(v)}일이면 충분해요`; }, tripDays: n => `여행 ${n}일`, tooMany: '여행 기간보다 많아요. 일정을 짜면 들어가지 못한 곳은 따로 알려 드려요.',
   regionOrder: '지역 순서', orderManual: '직접 정한 순서', orderAuto: '공항에 맞춘 자동 순서', orderReset: '자동 순서로 되돌리기', replan: '일정 다시 짜기', makePlan: n => `저장한 ${n}곳으로 일정 짜기`,
   mWalk: '도보', mSubway: '지하철', mTaxi: '택시', mCar: '택시·차량', mRail: 'KTX·기차', mFlight: '국내선', mAirport: '공항철도·리무진',
   eArrive: ap => `${ap} 도착 · 입국 심사`, eCheckout: s => `${s} 숙소 체크아웃`, eTransfer: r => `${r}${koRo(r)} 이동`, eDrop: s => `${s} 숙소에 짐 맡기기`, ePickup: s => `${s} 숙소에서 짐 찾기`,

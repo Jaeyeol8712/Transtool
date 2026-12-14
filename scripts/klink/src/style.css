@@ -1075,3 +1075,34 @@ html.k-big .modal{zoom:1.1}
 .k-sum .route .tr{flex-shrink:0;font-size:11px;gap:2px}.k-sum .route .tr svg{width:12px;height:12px}
 .k-sum .k-sum-ft{margin-top:8px}
 .k-dlist-h{margin:12px 2px 6px}
+/* 2026-12-14 내 여행 개편: 계정 줄(회원/비회원) · 여행 카드 하나 · 이어서 하기 · 후기 남기기 · 여행 목록 */
+.my-guest{background:#141A2E;color:#fff;border-radius:16px;padding:14px;margin:0 0 12px}
+.my-guest b{display:block;font-size:15px}.my-guest p{margin:3px 0 10px;font-size:13px;opacity:.82;line-height:1.45}
+.my-guest .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.my-lg{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none}
+.my-lg.k{background:#FEE500;color:#191919}.my-lg.g{background:#fff;color:#1F1F1F}
+.my-acct{display:flex;align-items:center;gap:10px;background:var(--white);border-radius:16px;padding:11px 13px;margin:0 0 12px;box-shadow:var(--sh1);text-decoration:none;color:var(--ink)}
+.my-acct img,.my-acct .av{width:38px;height:38px;border-radius:50%;flex-shrink:0;object-fit:cover;background:var(--cobalt-soft);color:var(--cobalt);display:grid;place-items:center;font-weight:800}
+.my-acct .tx{flex:1;min-width:0}.my-acct b{display:block;font-size:15px}.my-acct small{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--green)}
+.my-acct .go{font-size:12.5px;color:var(--mute);flex-shrink:0}
+.my-card .my-top{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute)}.my-card .my-top .k-dd{margin:0}
+.my-badge.end{display:inline-flex;height:20px;align-items:center;padding:0 8px;border-radius:999px;background:var(--green-soft);color:var(--green);font-size:11.5px;font-weight:800}
+.my-card .my-name{display:block;font-size:19px;margin:4px 0 10px}
+.my-steps{display:grid;border-top:1px solid var(--line);margin-bottom:10px}
+.my-steps button{display:flex;align-items:center;gap:8px;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-size:14px;color:var(--ink);text-align:left;cursor:pointer}
+.my-steps .ck{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:900;flex-shrink:0;box-sizing:border-box}
+.my-steps .ck.ok{background:var(--green);border-color:var(--green);color:#fff}
+.my-steps .l{flex:1;font-weight:700}.my-steps .v{color:var(--mute);font-size:13px}
+.my-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.my-tiles button{border:0;border-radius:12px;background:var(--soft);padding:9px 4px;font:inherit;color:var(--ink);cursor:pointer}
+.my-tiles button.on,.my-steps button.on .l{color:var(--cobalt)}
+.my-tiles b{display:block;font-size:17px}.my-tiles small{font-size:12px;color:var(--mute)}
+.my-cta{width:100%;justify-content:center;gap:6px}
+.my-endsub{margin:0 0 10px;font-size:13.5px;color:var(--mute);line-height:1.5}
+.my-links{display:flex;justify-content:space-between;margin-top:10px}.my-links button{border:0;background:none;font:inherit;font-size:13px;color:var(--mute);cursor:pointer;padding:4px 0}
+.my-list{background:var(--white);border-radius:16px;padding:12px 14px;margin-top:12px;box-shadow:var(--sh1)}
+.my-list .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.my-list .h b{font-size:14.5px}
+.my-list .h button{border:0;background:none;font:inherit;font-size:13.5px;font-weight:800;color:var(--cobalt);cursor:pointer}
+.my-list .row{display:flex;justify-content:space-between;gap:8px;width:100%;padding:9px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:13.5px;color:var(--ink);text-align:left;cursor:pointer}
+.my-list .row small{color:var(--mute);flex-shrink:0}.my-list .row.past{color:var(--mute)}
+.my-lock{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:12px;border:1.5px dashed var(--line);border-radius:14px;background:none;font:inherit;font-size:13px;color:var(--mute);cursor:pointer}

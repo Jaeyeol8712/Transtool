@@ -720,7 +720,7 @@ try {
     if (d && d.v === 3) {
       S = Object.assign(base, d, { trip: Object.assign(base.trip, d.trip || {}), ui: Object.assign(base.ui, d.ui || {}, { sel: null }) });
       RESTORED = true;
-      if (S.trip.end < ymd(new Date())) { const n = Math.max(0, Math.round((new Date(S.trip.end) - new Date(S.trip.start)) / 864e5)), [a] = nextWeekend(), e = new Date(a); e.setDate(e.getDate() + n); S.trip.start = a; S.trip.end = ymd(e); S.plan = null; S._replan = true; }
+      if (S.trip.end < ymd(new Date()) && !S.plan && !(S.saved || []).length) {   /* 2026-12-14: 일정·저장이 있는 지난 여행은 '다녀온 여행'으로 남겨 후기를 쓰게 한다 */ const n = Math.max(0, Math.round((new Date(S.trip.end) - new Date(S.trip.start)) / 864e5)), [a] = nextWeekend(), e = new Date(a); e.setDate(e.getDate() + n); S.trip.start = a; S.trip.end = ymd(e); S.plan = null; S._replan = true; }
     }
   }
 } catch (e) { S = DEFAULT(); }
