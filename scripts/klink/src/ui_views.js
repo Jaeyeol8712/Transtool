@@ -58,6 +58,17 @@ function flagPill(f) {
   const m = { wait: ['warn', T.fWait(v)], closed: ['warn', T.fClosed], season: ['warn', T.fSeasonOff], shut: ['warn', T.fShut], late: ['warn', T.fLate], night: ['info', T.fNight], eve: ['info', T.fEve], sug: ['sug', T.fSug], free: ['ok', T.fFree(F.dur(v))], depLate: ['warn', T.fDepLate] }[k];
   return m ? `<span class="pill ${m[0]}">${m[1]}</span>` : '';
 }
+/* 2026-12-14 일정 화면 개선(대표 확인 샘플): 여행 제목 문장 + 한 줄 설명, 날짜 카드(그날 갈 곳 미리보기) 누르면 상세 열림, 다음 할 일 3개, '다시 짜기'는 확인 후 */
+const PL_T = {
+  ko: { title: (r, nt) => `${r} ${nt} 여행`, ex: n => `저장한 장소 ${n}곳을 가까운 곳끼리 묶어 날짜별로 나눴어요. 순서는 직접 바꿀 수 있어요.`, tap: '날짜를 누르면 그날 동선이 열려요', free: '자유 일정',
+    move: d => `이동 ${d}`, color: '번호 색은 지도 위 동선 색과 같아요', send: '지도 앱으로', share: '공유하기', img: '이미지 저장', replan: '자동으로 다시 나누기', replanQ: '자동으로 다시 나누면 직접 바꾼 순서가 처음 자동 일정으로 돌아가요. 계속할까요?' },
+  en: { title: (r, nt) => `${r} · ${nt}`, ex: n => `We grouped your ${n} saved places by distance and split them by day. You can reorder them.`, tap: 'Tap a day to open its route', free: 'Free time',
+    move: d => `${d} moving`, color: 'Number colors match the route colors on the map', send: 'Map app', share: 'Share', img: 'Save image', replan: 'Re-split automatically', replanQ: 'Re-splitting resets any order you changed by hand. Continue?' },
+  zh: { title: (r, nt) => `${r} ${nt}`, ex: n => `已将收藏的 ${n} 个地点按距离分组并分配到每天。顺序可以自行调整。`, tap: '点击日期查看当天路线', free: '自由活动',
+    move: d => `交通 ${d}`, color: '编号颜色与地图上的路线颜色相同', send: '地图应用', share: '分享', img: '保存图片', replan: '自动重新分配', replanQ: '重新分配后，手动调整的顺序会恢复为自动行程。继续吗？' },
+  ja: { title: (r, nt) => `${r} ${nt}の旅`, ex: n => `保存した${n}か所を近い場所ごとにまとめて日ごとに分けました。順番は自分で変えられます。`, tap: '日付をタップするとその日のルートが開きます', free: '自由行動',
+    move: d => `移動 ${d}`, color: '番号の色は地図上のルートの色と同じです', send: '地図アプリへ', share: '共有', img: '画像を保存', replan: '自動で分け直す', replanQ: '分け直すと手動で変えた順番が自動の日程に戻ります。続けますか？' }
+};
 function panelPlan() {
   if (!S.plan) {
     if (!S.saved.length) return `<h1 class="h1">${T.planTitle}</h1><div class="empty" style="margin-top:20px">${emptyArt('cal')}<b>${T.planEmptyH}</b>${T.planEmpty}<div style="margin-top:16px"><button class="btn" data-act="toMap">${ICONS.map}${T.exploreMap}</button></div></div>`;
@@ -92,20 +103,29 @@ function panelPlan() {
       ${!sp ? `<button class="more" data-act="stopMenu" data-v="${e.si}" aria-label="${T.more}">${ICONS.more}</button>` : ''}</div></div>`;
   });
   const uns = P.unsched.filter(u => PBY[u.id]);
+  const PT = PL_T[S.lang] || PL_T.ko, open = S.ui.dayOpen !== false;
+  const dayIds = k => [...new Set(scheduleDay(P, k).rows.map(o => o.e && o.e.id && PBY[o.e.id] ? o.e.id : null).filter(Boolean))];
+  const prev = k => { const r = dayIds(k).map(pn); return r.length ? r.join(' → ') : PT.free; };
+  const allIds = new Set(ds.flatMap((_, k) => dayIds(k)));
   return `<section class="k-sum">
-      <div class="k-sum-hd"><div><div class="eyebrow">${F.date(ds[0].date)} – ${F.date(ds[n - 1].date)} · ${F.nights(n)}</div><h1 class="h1">${T.planTitle}</h1></div><button class="btn sm ghost" data-act="genPlan">${ICONS.magic}${T.replanShort}</button></div>
-      <div class="route">${route}</div>
-      <div class="k-sum-st"><span><b>${totals.places}</b><small>장소</small></span><span><b>${F.dur(totals.move)}</b><small>이동</small></span><span><b>${R.length}</b><small>지역</small></span></div>
-    </section>
-    ${stale ? `<div class="banner">${ICONS.info.replace('<svg ', '<svg width="20" height="20" style="flex-shrink:0" ')}<span class="grow">${T.stale}</span><button class="btn sm" data-act="genPlan">${T.replanShort}</button></div>` : ''}
+      <div class="k-sum-hd"><div><div class="eyebrow">${F.date(ds[0].date)} – ${F.date(ds[n - 1].date)}</div><h1 class="h1">${esc(PT.title(R.map(rn).join(' · '), F.nights(n)))}</h1></div></div>
+      <p class="k-sum-ex">${esc(PT.ex(allIds.size))}</p>
+      ${R.length > 1 ? `<div class="route">${route}</div>` : '<div class="route" hidden></div>'}
+      <!--ksum-end--></section>    ${stale ? `<div class="banner">${ICONS.info.replace('<svg ', '<svg width="20" height="20" style="flex-shrink:0" ')}<span class="grow">${T.stale}</span><button class="btn sm" data-act="genPlan">${T.replanShort}</button></div>` : ''}
     ${P.warn && P.warn.k === 'farDep' ? `<div class="banner">${ICONS.warn.replace('<svg ', '<svg width="20" height="20" style="flex-shrink:0" ')}<span class="grow">${T.farDep(rn(P.warn.r), F.dur(P.warn.min))}</span><button class="btn sm ghost" data-act="trip">${T.editTrip}</button></div>` : ''}
-    <div class="sec"><h3>${T.byDay}</h3></div>
-    <div class="days">${ds.map((d, k) => `<button class="dchip ${k === i ? 'on' : ''}" style="--c:${LINE[k % LINE.length]}" data-act="day" data-v="${k}"><span class="n">${k + 1}</span><span class="d"><b>${F.date(d.date)}</b><small>${esc(rn(d.r))}</small></span></button>`).join('')}</div>
-    <div class="dhead"><div><h2>${T.day(i + 1)} · ${esc(rn(day.r))}</h2><small>${F.date(day.date, true)} · ${T.daySumOv(sc.places, F.dur(sc.moveMin))}</small></div></div>
-    <div class="routebox inline" id="rbox"></div>
-    <div class="tl">${tl}</div>
-    ${sendBox(rows, day)}
-    <div class="dayacts"><button class="btn sm ghost" data-act="optDay" data-v="${i}">${ICONS.magic}${T.optimize}</button><button class="btn sm ghost" data-act="addStop" data-v="${i}">${ICONS.plus}${T.addStop}</button></div>
+    <div class="k-dlist-h">${esc(PT.tap)}</div>
+    <div class="k-dlist">${ds.map((d, k) => { const s2 = scheduleDay(P, k), on = k === i && open;
+      return `<button class="k-dcard ${on ? 'on' : ''}" style="--c:${LINE[k % LINE.length]}" data-act="dayCard" data-v="${k}" aria-expanded="${on}"><span class="n">${k + 1}</span><span class="tx"><b>${F.date(d.date)} · ${esc(T.spots(dayIds(k).length))}${R.length > 1 ? ` · ${esc(rn(d.r))}` : ''}</b><small>${esc(prev(k))}</small></span><span class="mv">${s2.moveMin ? esc(PT.move(F.dur(s2.moveMin))) : ''}</span><span class="ch" aria-hidden="true">›</span></button>`
+        + (on ? `<div class="k-dopen" style="--c:${LINE[k % LINE.length]}">
+      <div class="dhead"><div><h2>${T.day(i + 1)} · ${esc(rn(day.r))}</h2><small>${F.date(day.date, true)} · ${T.daySumOv(dayIds(i).length, F.dur(sc.moveMin))}</small></div></div>
+      <div class="routebox inline" id="rbox"></div>
+      <div class="tl">${tl}</div>
+      ${sendBox(rows, day)}
+      <div class="dayacts"><button class="btn sm ghost" data-act="optDay" data-v="${i}">${ICONS.magic}${T.optimize}</button><button class="btn sm ghost" data-act="addStop" data-v="${i}">${ICONS.plus}${T.addStop}</button></div>
+    </div>` : ''); }).join('')}</div>
+    <p class="k-dlist-note">${esc(PT.color)}</p>
+    <div class="k-nexts"><button data-act="goSend">${ICONS.pin}<span>${esc(PT.send)}</span></button><button data-act="shareTrip">${ICONS.copy}<span>${esc(PT.share)}</span></button><button data-act="planImage">${ICONS.cal || ''}<span>${esc(PT.img)}</span></button></div>
+    <div class="k-replan"><button data-act="replanAsk">${esc(PT.replan)}</button></div>
     ${uns.length ? `<div class="sec"><h3>${T.unsched}</h3><small>${T.unschedSub}</small></div><div class="list">${uns.map(u => { const p = PBY[u.id]; const can = ds.some(d => d.r === p.r);
       return `<div class="prow">${cicon(p.c)}<span class="tx"><span class="nm">${esc(pn(u.id))}</span><span class="ds">${esc(rn(p.r))} · ${T.why[u.why] || ''}</span></span>${can ? `<button class="btn sm soft" data-act="placeUns" data-v="${u.id}">${T.putIn}</button>` : ''}</div>`; }).join('')}</div>` : ''}
     ${(() => { const ta = tripAir(), st0 = STAY_BY[P.stays[R[0]]], stN = STAY_BY[P.stays[R[R.length - 1]]];
@@ -237,7 +257,11 @@ Object.assign(ACT, {
   ordDown: v => { const o = tripOrder(), k = o.indexOf(v); if (k >= 0 && k < o.length - 1) { [o[k + 1], o[k]] = [o[k], o[k + 1]]; S.order = o; S.orderManual = true; persist(); renderPanel(); } },
   ordAuto: () => { S.orderManual = false; persist(); renderPanel(); },
   genPlan: () => { if (S.ui.tab === 'saved' && S.plan && S.plan.sig === planSig()) { go('plan'); return; } S.plan = generatePlan(); S.ui.day = 0; persist(); track('klink_plan', { places: S.saved.length }); go('plan'); toast(T.planned); },
-  day: v => { S.ui.day = +v; persist(); renderPanel(); if (isDesk()) renderStage(); },
+  day: v => { S.ui.day = +v; S.ui.dayOpen = true; persist(); renderPanel(); if (isDesk()) renderStage(); },
+  dayCard: v => { const k = +v, was = S.ui.day === k && S.ui.dayOpen !== false; S.ui.day = k; S.ui.dayOpen = !was; persist(); renderPanel(); if (isDesk()) renderStage();
+    track('klink_day_card', { open: !was }); if (!was) setTimeout(() => { const c = document.querySelector(`.k-dcard[data-v="${k}"]`); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60); },
+  goSend: () => { if (S.ui.dayOpen === false) { S.ui.dayOpen = true; persist(); renderPanel(); } setTimeout(() => { const b = document.querySelector('.k-send'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); track('klink_next', { a: 'send' }); },
+  replanAsk: () => { if (confirm((PL_T[S.lang] || PL_T.ko).replanQ)) ACT.genPlan(); },
   openPlace: v => selectPlace(v),
   stopMenu: (v, el) => { const i = S.ui.day, si = +v, st = S.plan.days[i].stops, e = st[si];
     const others = S.plan.days.map((d, k) => ({ d, k })).filter(x => x.k !== i && x.d.r === S.plan.days[i].r);

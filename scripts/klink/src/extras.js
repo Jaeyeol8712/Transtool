@@ -121,7 +121,7 @@ function tripsBtn() { const n = tripCount(); return `<button class="k-tripsbtn" 
   panelSaved = function () { const h = _ps.apply(this, arguments); if (!S.saved.length && tripCount() < 2) return h;
     return h.replace(/<h1 class="h1">/, `<div class="k-h1row">${tripsBtn()}</div><h1 class="h1">`); };
   panelPlan = function () { const h = _pp.apply(this, arguments); if (!S.plan) return h;
-    return h.replace(/(<div class="k-sum-st">[\s\S]*?<\/div>)(\s*<\/section>)/, `$1<div class="k-sum-ft">${tripsBtn()}</div>$2`); };
+    return h.replace('<!--ksum-end-->', `<div class="k-sum-ft">${tripsBtn()}</div>`); };
 }
 /* 공유 링크(?trip=)로 열 때 기기에 있던 여행을 지우지 않고 '내 여행'에 보관 */
 try {

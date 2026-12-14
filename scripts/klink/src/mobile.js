@@ -193,3 +193,6 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
   openTrip = function () { if (K_INTRO) { K_INTRO = false; const f = INTRO_T[S.lang] || INTRO_T.en; setTimeout(() => toast(f(`${F.date(S.trip.start)} – ${F.date(S.trip.end)}`)), 300); return; }
     return _ot.apply(this, arguments); };
 }
+/* 2026-12-14 '여행 준비 보기' 바: 내리는 동안 숨기고, 올리거나 끝에 닿으면 다시 보이기 (지도·카드를 가리지 않게) */
+{ let ly = 0; document.addEventListener('scroll', e => { const el = e.target; if (!el || el.id !== 'pin') return; const c = el.querySelector('.stickycta'); if (!c) return;
+  const y = el.scrollTop, end = y + el.clientHeight >= el.scrollHeight - 40; c.classList.toggle('k-hide', y > ly + 4 && !end && y > 120); if (y < ly - 4 || end) c.classList.remove('k-hide'); ly = y; }, true); }
