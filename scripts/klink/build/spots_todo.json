@@ -142,7 +142,7 @@
    {
     "id": "gangneung_sacheon",
     "name": "사천진항 물회 거리",
-    "guide": true
+    "guide": false
    },
    {
     "id": "gangneung_gangmun",
@@ -6370,7 +6370,7 @@
    {
     "id": "nt_coffee",
     "name": "베트남 커피 (카페 쓰어다)",
-    "guide": false
+    "guide": true
    },
    {
     "id": "nt_xomoi",

@@ -625,6 +625,9 @@ for _f in ("kerosene_heating_cost_calculator.html", "gas_bill_calculator.html", 
 # 2026-12-13 간판 글 보강: 도쿄 여행·평수별 인테리어 비용·체감온도
 for _f in ("travel-tokyo.html", "guide-interior-cost-by-pyeong.html", "wind_chill_calculator.html"):
     PAGES[_f]["updated"] = "2026-12-13"
+# 2026-12-14 간판 글 보강: 오키나와·강릉·나트랑 여행
+for _f in ("travel-okinawa.html", "travel-gangneung.html", "travel-nhatrang.html"):
+    PAGES[_f]["updated"] = "2026-12-14"
 
 FOOD = [p for p in PAGES.values() if p["section"] == "food"]
 FOOD_OK = [p for p in FOOD if not p["research"]]
