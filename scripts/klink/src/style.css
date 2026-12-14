@@ -1033,3 +1033,6 @@ html.k-big .modal{zoom:1.1}
 .k-send-tm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .k-send-pc{margin:10px 0 0;font-size:13px;color:var(--mute)}
 .k-send-ic svg{width:16px;height:16px}.k-send-ic.tm svg{width:13px;height:13px}
+/* 2026-12-14 해외: 구글 지도 */
+.k-send-g{background:#1A73E8;text-decoration:none}.k-send-g:hover{background:#1765CC}
+.k-send-ic.g{background:#fff;color:#1A73E8}

@@ -1049,6 +1049,9 @@ html.k-big .modal{zoom:1.1}
 .k-send-tm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .k-send-pc{margin:10px 0 0;font-size:13px;color:var(--mute)}
 .k-send-ic svg{width:16px;height:16px}.k-send-ic.tm svg{width:13px;height:13px}
+/* 2026-12-14 해외: 구글 지도 */
+.k-send-g{background:#1A73E8;text-decoration:none}.k-send-g:hover{background:#1765CC}
+.k-send-ic.g{background:#fff;color:#1A73E8}
 
 /* =========================================================
    K링크 리디자인 v2 (2026-12-07, 확정안 '최종안' Z1~Z10)
@@ -4363,8 +4366,32 @@ function sendOpen(scheme, pkg, store) {   // scheme: nmap://... / tmap://...
   const t0 = Date.now(); location.href = scheme;
   setTimeout(() => { if (!document.hidden && Date.now() - t0 < 2500) location.href = store; }, 1600);   // 앱이 없으면 앱스토어
 }
+/* 2026-12-14 해외 일정: 구글 지도 길찾기 URL(공식 Maps URLs, api=1). 휴대폰 브라우저는 경유지 최대 3 → 한 번에 5곳, 넘으면 이어서 나눔. 이동 수단은 구글 지도에서 고른다. */
+const GSEND_T = {
+  ko: { h: '구글 지도로 보내기', sub: n => `이 날 장소 ${n}곳을 순서대로 열어요`, g: '구글 지도로 동선 열기', one: '구글 지도에서 보기' },
+  en: { h: 'Send to Google Maps', sub: n => `Open today's ${n} stops in order`, g: 'Open route in Google Maps', one: 'View in Google Maps' },
+  zh: { h: '发送到 Google 地图', sub: n => `按顺序打开当天 ${n} 个地点`, g: '用 Google 地图打开路线', one: '在 Google 地图中查看' },
+  ja: { h: 'Googleマップに送る', sub: n => `この日の ${n} か所を順番に開きます`, g: 'Googleマップでルートを開く', one: 'Googleマップで見る' }
+};
+function gsendBox(pts) {
+  const t = GSEND_T[S.lang] || GSEND_T.en, tp = SEND_T[S.lang] || SEND_T.en, ll = p => `${p.lat},${p.lng}`;
+  const chunks = []; for (let a = 0; a < pts.length; a += 4) { const c = pts.slice(a, a + 5); if (c.length > 1 || !chunks.length) chunks.push([a, c]); if (a + 5 >= pts.length) break; }
+  const btn = ([a, c]) => {
+    const url = c.length === 1 ? `https://www.google.com/maps/search/?api=1&query=${ll(c[0])}`
+      : `https://www.google.com/maps/dir/?api=1&origin=${ll(c[0])}&destination=${ll(c[c.length - 1])}` + (c.length > 2 ? `&waypoints=${encodeURIComponent(c.slice(1, -1).map(ll).join('|'))}` : '');
+    return `<a class="k-send-nv k-send-g" href="${esc(url)}" target="_blank" rel="noopener" data-gsend="1"><span class="k-send-ic g">${ICONS.pin}</span><span class="tx"><b>${esc(c.length === 1 ? t.one : t.g)}</b>${chunks.length > 1 ? `<small>${esc(tp.part(a + 1, a + c.length))}</small>` : ''}</span><span class="ar">›</span></a>`;
+  };
+  return `<section class="k-send">
+    <div class="k-send-h"><b>${esc(t.h)}</b><small>${esc(t.sub(pts.length))}</small></div>
+    <div class="k-send-nvs">${chunks.map(btn).join('')}</div>
+  </section>`;
+}
 function sendBox(rows, day) {
-  if (!day || isOv(day.r)) return '';
+  if (!day) return '';
+  if (isOv(day.r)) {
+    const gp = rows.map(o => o.e && o.e.id ? PBY[o.e.id] : null).filter(Boolean).filter((p, k, a) => a.findIndex(q => q.id === p.id) === k);
+    return gp.length ? gsendBox(gp) : '';
+  }
   const pts = rows.map(o => o.e && o.e.id ? PBY[o.e.id] : null).filter(Boolean).filter((p, k, a) => a.findIndex(q => q.id === p.id) === k);
   if (!pts.length) return '';
   const t = SEND_T[S.lang] || SEND_T.en, nm = p => (p.n.ko || p.n.en || '').slice(0, 40);
@@ -4387,6 +4414,7 @@ function sendBox(rows, day) {
   </section>`;
 }
 document.addEventListener('click', e => {
+  const g = e.target.closest && e.target.closest('[data-gsend]'); if (g) { try { track('klink_send', { app: 'gm' }); } catch (x) {} return; }
   const b = e.target.closest && e.target.closest('[data-send]'); if (!b) return;
   e.preventDefault(); e.stopPropagation();
   const k = b.dataset.send; try { track('klink_send', { app: k }); } catch (x) {}
