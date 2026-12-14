@@ -1,10 +1,13 @@
-== 2026-12-13T23:30:38Z push 8f95457c153495ca744e7888104e42fb11aa1fa0
-· 대상 1개
-  https://www.aroundtool.com/
+== 2026-12-14T03:14:51Z push 8b30ef43e7c6e7009d7569e5d1212a0aa702dcf9
+· 대상 4개
+  https://www.aroundtool.com/travel-gangneung.html
+  https://www.aroundtool.com/travel-nhatrang.html
+  https://www.aroundtool.com/travel-okinawa.html
+  https://www.aroundtool.com/travel.html
 
   ✓ api.indexnow.org — 200 접수됨
   ✓ www.bing.com — 200 접수됨
-  ✗ searchadvisor.naver.com — 422 URL이 host와 맞지 않습니다
+  ✓ searchadvisor.naver.com — 200 접수됨
 
 · 접수는 색인 확정이 아닙니다. 크롤링 우선순위가 올라갈 뿐입니다.
 · 서비스 계정이 볼 수 있는 속성: sc-domain:aroundtool.com (siteFullUser)
