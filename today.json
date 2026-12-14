@@ -1,21 +1,21 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "reports": [
   {
    "type": "daily",
-   "file": "reports/daily-2026-12-13.html",
-   "title": "일간 보고서 · 2026-12-13(일)",
+   "file": "reports/daily-2026-12-14.html",
+   "title": "일간 보고서 · 2026-12-14(월)",
    "kpi": {
+    "views": 11,
+    "viewers": 9,
+    "clicks": 1,
+    "clickers": 1
+   },
+   "prev": {
     "views": 8,
     "viewers": 5,
     "clicks": 2,
     "clickers": 1
-   },
-   "prev": {
-    "views": 11,
-    "viewers": 7,
-    "clicks": 2,
-    "clickers": 2
    },
    "ai": {
     "sessions": 15,
@@ -39,11 +39,6 @@
     ]
    },
    "site": {
-    "20261207": {
-     "views": 198,
-     "users": 73,
-     "sessions": 86
-    },
     "20261208": {
      "views": 119,
      "users": 73,
@@ -73,18 +68,14 @@
      "views": 153,
      "users": 86,
      "sessions": 98
+    },
+    "20261214": {
+     "views": 237,
+     "users": 94,
+     "sessions": 107
     }
    },
    "days7": [
-    {
-     "key": "20261207",
-     "label": "12.7(월)",
-     "views": 8,
-     "viewers": 6,
-     "clicks": 2,
-     "clickers": 2,
-     "site": 198
-    },
     {
      "key": "20261208",
      "label": "12.8(화)",
@@ -138,19 +129,18 @@
      "clicks": 2,
      "clickers": 1,
      "site": 153
+    },
+    {
+     "key": "20261214",
+     "label": "12.14(월)",
+     "views": 11,
+     "viewers": 9,
+     "clicks": 1,
+     "clickers": 1,
+     "site": 237
     }
    ],
    "weeks8": [
-    {
-     "key": "202643",
-     "label": "10.19~10.25",
-     "done": true,
-     "views": 157,
-     "viewers": 7,
-     "clicks": 0,
-     "clickers": 0,
-     "site": 527
-    },
     {
      "key": "202644",
      "label": "10.26~11.1",
@@ -220,13 +210,23 @@
      "clicks": 10,
      "clickers": 9,
      "site": 889
+    },
+    {
+     "key": "202651",
+     "label": "12.14~(진행 중)",
+     "done": false,
+     "views": 11,
+     "viewers": 9,
+     "clicks": 1,
+     "clickers": 1,
+     "site": 237
     }
    ],
    "clickSrc7": [
     {
      "channel": "Organic Search",
      "keyword": "(검색어 미전달)",
-     "clicks": 8
+     "clicks": 7
     },
     {
      "channel": "Organic Search",
@@ -246,12 +246,12 @@
      "clicks": 2
     },
     {
-     "post": "마장동 투풀 한우 선물 세트 고르는 법",
-     "views": 4,
+     "post": "경동나비엔 온수매트 추천 가격 고르는 법",
+     "views": 5,
      "clicks": 2
     },
     {
-     "post": "경동나비엔 온수매트 추천 가격 고르는 법",
+     "post": "마장동 투풀 한우 선물 세트 고르는 법",
      "views": 4,
      "clicks": 2
     }
@@ -259,8 +259,8 @@
    "sources": [
     {
      "name": "m.search.naver.com / referral",
-     "sessions": 21,
-     "users": 20
+     "sessions": 23,
+     "users": 22
     },
     {
      "name": "naver / organic",
@@ -299,14 +299,20 @@
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "food-waste-disposer",
+     "post": "neck-traction",
      "sessions": 4
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "neck-traction",
-     "sessions": 4
+     "post": "food-waste-disposer",
+     "sessions": 3
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "navien-water-mat",
+     "sessions": 2
     },
     {
      "engine": "네이버",
@@ -315,21 +321,15 @@
      "sessions": 2
     },
     {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
-     "post": "wireless-gaming-keyboard",
-     "sessions": 2
-    },
-    {
      "engine": "다음",
-     "query": "비스포크 AI",
-     "post": "bespoke-ai-fridge-4door",
+     "query": "거북목",
+     "post": "neck-traction",
      "sessions": 1
     },
     {
      "engine": "다음",
-     "query": "갤럭시탭 S12",
-     "post": "galaxy-tab-s12-ultra",
+     "query": "이탈리아 스위스",
+     "post": "italy-swiss-9days",
      "sessions": 1
     }
    ],
