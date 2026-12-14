@@ -157,7 +157,7 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
     if (u.need_nick) return json(req, { error: 'need_nick' }, 400);   // 구글 회원은 닉네임을 정한 뒤 글쓰기(실명 노출 방지)
     const raw = await req.text(); if (raw.length > 30000) return json(req, { error: 'too_large' }, 413);
     let b; try { b = JSON.parse(raw); } catch (e) { return json(req, { error: 'bad_json' }, 400); }
-    const title = clean(b.title, 60), body = clean(b.body, 8000), region = /^[a-z0-9-]{2,30}$/.test(b.region || '') ? b.region : null;
+    const title = clean(b.title, 60), body = clean(b.body, 8000), region = /^[a-z0-9-]{2,30}$/.test(b.region || '') ? b.region : /^t:[가-힣A-Za-z0-9·\- ]{1,20}$/.test(b.region || '') ? b.region : null;   // 2026-12-14 목록에 없는 지역은 t:이름
     if (title.length < 2 || body.length < 20) return json(req, { error: 'short' }, 400);
     const pre = base(env) + '/storage/v1/object/public/stories/' + u.id + '/';
     const photos = Array.isArray(b.photos) ? b.photos.filter(x => typeof x === 'string' && x.startsWith(pre) && x.length < 300).slice(0, 5) : [];
@@ -196,7 +196,7 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
     const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
     const raw = await req.text(); if (raw.length > 30000) return json(req, { error: 'too_large' }, 413);
     let b; try { b = JSON.parse(raw); } catch (e) { return json(req, { error: 'bad_json' }, 400); }
-    const title = clean(b.title, 60), body = clean(b.body, 8000), region = /^[a-z0-9-]{2,30}$/.test(b.region || '') ? b.region : null;
+    const title = clean(b.title, 60), body = clean(b.body, 8000), region = /^[a-z0-9-]{2,30}$/.test(b.region || '') ? b.region : /^t:[가-힣A-Za-z0-9·\- ]{1,20}$/.test(b.region || '') ? b.region : null;   // 2026-12-14 목록에 없는 지역은 t:이름
     if (title.length < 2 || body.length < 20) return json(req, { error: 'short' }, 400);
     const pre = base(env) + '/storage/v1/object/public/stories/' + u.id + '/';
     const photos = Array.isArray(b.photos) ? b.photos.filter(x => typeof x === 'string' && x.startsWith(pre) && x.length < 300).slice(0, 5) : [];

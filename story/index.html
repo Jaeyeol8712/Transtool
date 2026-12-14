@@ -26,6 +26,8 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 .btn.ink{background:var(--ink);color:#fff}.btn.brand{background:var(--brand);color:#fff}.btn.ghost{background:var(--sf);color:var(--ink);border:1px solid var(--line2)}
 .btn.kakao{background:var(--kakao);color:#191919}.btn.google{background:#fff;color:#1F1F1F;border:1px solid #747775}.btn .gi{width:18px;height:18px;flex-shrink:0}
 .login .btn+.btn{margin-top:8px}.nick-in{width:100%;box-sizing:border-box;min-height:46px;border:1px solid var(--line2);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;margin:4px 0 6px}
+.rp{position:relative}.rp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--bg);margin-bottom:8px}.rp-tabs button{min-height:36px;border:0;border-radius:9px;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--sub);cursor:pointer}.rp-tabs button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}.rp-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rp-list:empty{display:none}.rp-h{width:100%;font-size:12.5px;color:var(--sub)}
+.rp-o{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--line2);border-radius:999px;background:var(--sf);font:inherit;font-size:14px;color:var(--ink);cursor:pointer}.rp-o small{font-size:11.5px;color:var(--sub)}.rp-o.free{border-style:dashed;color:var(--brand)}
 .nick-err{color:var(--hot);font-size:13px;min-height:18px;margin:0 0 8px}.mem-b{flex-shrink:0;font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--bg);color:var(--sub)}.mem-b.ad{background:var(--tint);color:var(--brand);font-weight:700}.btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}.btn.block{width:100%}
 .btn:disabled{opacity:.5;cursor:default}
 .btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
@@ -148,6 +150,29 @@ function loadMe(){if(!loadAuth()){ME=null;drawWho();return Promise.resolve()}ret
 /* ── 화면 ── */
 function go(u){history.pushState(null,'',u);route();window.scrollTo(0,0)}
 function link(u,cls,kids,label){var a=h('a',{href:u,class:cls||''},kids);if(label)a.setAttribute('aria-label',label);a.onclick=function(e){if(e.metaKey||e.ctrlKey)return;e.preventDefault();go(u)};return a}
+function rname(v){return v?(RN[v]||(v.indexOf('t:')===0?v.slice(2):'')):''}
+/* 2026-12-14 대표: 지역이 너무 많아 찾기 어려움 → 검색해서 고르기, 목록에 없으면 입력한 그대로(t:이름) 저장 */
+function regionPicker(id,val){
+  var all=REG.dom.map(function(x){return [x[0],x[1],'국내']}).concat(REG.abr.map(function(x){return [x[0],x[1],'해외']}));
+  var POP={'국내':['seoul','busan','jeju','gyeongju','gangneung','jeonju','yeosu','sokcho'],'해외':['tokyo','osaka','fukuoka','bangkok','danang','taipei','hongkong','cebu']},tab='국내';
+  var cur='',inp=h('input',{type:'text',id:id,placeholder:'지역 이름 검색 (예: 경주, 오사카)',autocomplete:'off','aria-autocomplete':'list'});
+  var list=h('div',{class:'rp-list',role:'listbox'}),hint=h('p',{class:'hint',text:'목록에 없으면 입력한 그대로 저장돼요. 비워 둬도 돼요.'});
+  var tabs=h('div',{class:'rp-tabs',role:'tablist'},['국내','해외'].map(function(g){return h('button',{type:'button',role:'tab','data-g':g,onmousedown:function(e){e.preventDefault()},onclick:function(){tab=g;drawTabs();show()}},[g])}));
+  function drawTabs(){[].forEach.call(tabs.children,function(b){var on=b.getAttribute('data-g')===tab;b.className=on?'on':'';b.setAttribute('aria-selected',on)})}
+  var box=h('div',{class:'rp'},[tabs,inp,list,hint]);drawTabs();
+  function set(v){cur=v||'';inp.value=rname(cur);list.innerHTML='';var m=all.filter(function(x){return x[0]===cur})[0];if(m){tab=m[2];drawTabs()}}
+  function show(){var q=inp.value.trim().replace(/\s/g,'');list.innerHTML='';
+    var pool=all.filter(function(x){return x[2]===tab});
+    var hit=q?pool.filter(function(x){return x[1].replace(/\s/g,'').indexOf(q)>=0}).slice(0,12):POP[tab].map(function(k){return pool.filter(function(x){return x[0]===k})[0]}).filter(Boolean);
+    if(q&&!hit.length){var other=all.filter(function(x){return x[2]!==tab&&x[1].replace(/\s/g,'').indexOf(q)>=0}).slice(0,6);if(other.length){list.appendChild(h('small',{class:'rp-h',text:(tab==='국내'?'해외':'국내')+'에서 찾았어요'}));hit=other}}
+    if(!q)list.appendChild(h('small',{class:'rp-h',text:tab+' 자주 고르는 지역 · 검색하면 전체에서 찾아요'}));
+    hit.forEach(function(x){list.appendChild(h('button',{type:'button',class:'rp-o',role:'option',onmousedown:function(e){e.preventDefault()},onclick:function(){set(x[0])}},[x[1],h('small',{text:x[2]})]))});
+    if(q&&!hit.some(function(x){return x[1]===inp.value.trim()}))list.appendChild(h('button',{type:'button',class:'rp-o free',onmousedown:function(e){e.preventDefault()},onclick:function(){set('t:'+inp.value.trim().slice(0,20))}},['"'+inp.value.trim().slice(0,20)+'" 그대로 쓰기']))}
+  inp.onfocus=show;inp.oninput=function(){cur='';show()};
+  inp.onblur=function(){setTimeout(function(){var t=inp.value.trim();if(!cur&&t){var m=all.filter(function(x){return x[1]===t})[0];cur=m?m[0]:'t:'+t.slice(0,20)}if(!t)cur='';list.innerHTML=''},150)};
+  Object.defineProperty(box,'value',{get:function(){var t=inp.value.trim();if(!t)return '';if(cur)return cur;var m=all.filter(function(x){return x[1]===t})[0];return m?m[0]:'t:'+t.slice(0,20)},set:set});
+  set(val);return box;
+}
 function regionSelect(id,val,allLabel){
   var s=h('select',{id:id});s.appendChild(h('option',{value:''},[allLabel]));
   [['국내',REG.dom],['해외',REG.abr]].forEach(function(g){var og=h('optgroup',{label:g[0]});g[1].forEach(function(x){var o=h('option',{value:x[0]},[x[1]]);if(x[0]===val)o.selected=true;og.appendChild(o)});s.appendChild(og)});
@@ -155,7 +180,7 @@ function regionSelect(id,val,allLabel){
 }
 function card(p){
   var cover=p.photos&&p.photos[0];
-  var txt=h('div',null,[h('h2',{text:p.title}),h('div',{class:'meta'},[p.region&&RN[p.region]?h('span',{class:'chip',text:RN[p.region]}):null,p.author_pic?h('img',{class:'av',src:p.author_pic,alt:''}):null,h('span',{text:p.author||'여행자'}),h('span',{text:'· '+ago(p.created_at)+' · 조회 '+p.views})])]);
+  var txt=h('div',null,[h('h2',{text:p.title}),h('div',{class:'meta'},[rname(p.region)?h('span',{class:'chip',text:rname(p.region)}):null,p.author_pic?h('img',{class:'av',src:p.author_pic,alt:''}):null,h('span',{text:p.author||'여행자'}),h('span',{text:'· '+ago(p.created_at)+' · 조회 '+p.views})])]);
   return link('/story/?id='+p.id,'card'+(cover?'':' np'),[txt,cover?h('img',{class:'th',src:cover,alt:'',loading:'lazy'}):null]);
 }
 function viewList(q){
@@ -217,7 +242,7 @@ function viewPost(id){
     document.title=p.title+' | 여행 이야기 | 어라운드툴';
     var art=h('article',{class:'post'});
     art.appendChild(h('h1',{text:p.title}));
-    art.appendChild(h('div',{class:'meta'},[p.region&&RN[p.region]?link('/story/?region='+p.region,'chip',[RN[p.region]]):null,p.author_pic?h('img',{class:'av',src:p.author_pic,alt:''}):null,h('span',{text:p.author||'여행자'}),h('span',{text:'· '+ago(p.created_at)+' · 조회 '+p.views}),stBadge(p.status)]));
+    art.appendChild(h('div',{class:'meta'},[rname(p.region)?(RN[p.region]?link('/story/?region='+p.region,'chip',[RN[p.region]]):h('span',{class:'chip',text:rname(p.region)})):null,p.author_pic?h('img',{class:'av',src:p.author_pic,alt:''}):null,h('span',{text:p.author||'여행자'}),h('span',{text:'· '+ago(p.created_at)+' · 조회 '+p.views}),stBadge(p.status)]));
     var ph=h('div',{class:'ph'});(p.photos||[]).forEach(function(u,i){ph.appendChild(h('img',{src:u,alt:p.title+' 사진 '+(i+1),loading:i?'lazy':'eager'}))});
     if(p.photos&&p.photos.length)art.appendChild(ph);
     art.appendChild(h('div',{class:'body',text:p.body}));
@@ -264,7 +289,7 @@ function viewWrite(q,P){
   app.appendChild(h('div',{class:'rule'},[h('b',{text:'올리기 전에 확인해 주세요'}),'직접 다녀온 여행만 써 주세요. 광고·홍보 글, 다른 사람이 찍은 사진, 다른 사람 얼굴이 크게 나온 사진은 올리지 마세요. 글은 운영자가 확인한 뒤 누구나 볼 수 있게 공개돼요. 고친 글도 다시 확인해요.']));
   var photos=[],busy=false;
   var title=h('input',{type:'text',id:'w-t',maxlength:'60',placeholder:'예: 비 오는 날 경주 대릉원 산책'});
-  var reg=regionSelect('w-r',q.get('region')||'','지역 고르기 (선택)');
+  var reg=regionPicker('w-r',q.get('region')||'');
   var body=h('textarea',{id:'w-b',maxlength:'8000',placeholder:'언제, 누구와, 어디를 다녀왔는지, 좋았던 점과 아쉬웠던 점, 다음 사람에게 알려 주고 싶은 팁을 적어 주세요.'});
   var cnt=h('p',{class:'hint',text:'0 / 8,000자'});body.oninput=function(){cnt.textContent=body.value.length.toLocaleString()+' / 8,000자';try{localStorage.setItem('story_draft',JSON.stringify({t:title.value,r:reg.value,b:body.value}))}catch(e){}};title.oninput=body.oninput;
   if(P){title.value=P.title;body.value=P.body;if(P.region)reg.value=P.region;cnt.textContent=body.value.length.toLocaleString()+' / 8,000자';title.oninput=body.oninput=function(){cnt.textContent=body.value.length.toLocaleString()+' / 8,000자'};(P.photos||[]).forEach(function(u){photos.push({url:u,prev:u})})}
@@ -325,12 +350,12 @@ function viewMe(){
     if(!d.length){mine.appendChild(h('div',{class:'empty'},['아직 쓴 글이 없어요. ',link('/story/?write=1','',['첫 이야기 쓰기'])]));return}
     var tv=0;d.forEach(function(p){tv+=p.views});
     mine.querySelector('.lead').textContent='글 '+d.length+'개 · 전체 조회 '+tv.toLocaleString()+'회';
-    d.forEach(function(p){mine.appendChild(h('div',{class:'row'},[h('div',{class:'tx'},[link('/story/?id='+p.id,'',[p.title]),h('small',null,[stBadge(p.status),' '+(p.region&&RN[p.region]?RN[p.region]+' · ':'')+ago(p.created_at)+' · 조회 '+p.views])]),link('/story/?edit='+p.id,'btn ghost sm',['고치기']),h('button',{class:'btn ghost sm',onclick:function(){del(p.id)}},['지우기'])]))});
+    d.forEach(function(p){mine.appendChild(h('div',{class:'row'},[h('div',{class:'tx'},[link('/story/?id='+p.id,'',[p.title]),h('small',null,[stBadge(p.status),' '+(rname(p.region)?rname(p.region)+' · ':'')+ago(p.created_at)+' · 조회 '+p.views])]),link('/story/?edit='+p.id,'btn ghost sm',['고치기']),h('button',{class:'btn ghost sm',onclick:function(){del(p.id)}},['지우기'])]))});
   });
   // 검수 대기 (대표만)
   if(ME.admin){var rq=h('section',{class:'sec'},[h('h2',{text:'검수 대기'}),h('p',{class:'lead',text:'불러오는 중'})]);app.insertBefore(rq,mine);
     api('/stories?pending=1').then(function(j){var d=j.data||[];rq.querySelector('.lead').textContent=d.length?'확인을 기다리는 글 '+d.length+'개. 제목을 눌러 읽고 공개하거나 반려해 주세요.':'기다리는 글이 없어요.';
-      d.forEach(function(p){rq.appendChild(h('div',{class:'row'},[h('div',{class:'tx'},[link('/story/?id='+p.id,'',[p.title]),h('small',{text:(p.author||'여행자')+' · '+(p.region&&RN[p.region]?RN[p.region]+' · ':'')+ago(p.created_at)})]),h('button',{class:'btn brand sm',onclick:function(){review(p.id,'approve')}},['공개'])]))})})}
+      d.forEach(function(p){rq.appendChild(h('div',{class:'row'},[h('div',{class:'tx'},[link('/story/?id='+p.id,'',[p.title]),h('small',{text:(p.author||'여행자')+' · '+(rname(p.region)?rname(p.region)+' · ':'')+ago(p.created_at)})]),h('button',{class:'btn brand sm',onclick:function(){review(p.id,'approve')}},['공개'])]))})})}
   // 저장한 K링크
   var ks=h('section',{class:'sec'},[h('h2',{text:'저장한 K링크'}),h('p',{class:'lead',text:'K링크에서 저장한 장소와 여행이에요. 회원 계정에 저장돼서 다른 기기에서 로그인해도 그대로 보여요.'})]);
   app.appendChild(ks);
