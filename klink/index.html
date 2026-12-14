@@ -1441,6 +1441,22 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 /* 2026-12-14 대표: 겨울 떠몽이(배경 있는 사진) → 둥근 카드로 */
 .v2-splash .mong img{width:170px;height:170px;border-radius:36px;border:4px solid #fff;object-fit:cover;filter:none;box-shadow:0 18px 36px rgba(8,20,90,.4)}
 @media (max-height:640px){.v2-splash .mong img{width:120px;height:120px;border-radius:28px}}
+/* 2026-12-14 대표 '더 예쁘게': 떠몽이 겨울 사진을 화면 위쪽 가득, 아래로 파랑과 이어지게. 로고·이름·문구는 아래쪽 */
+.v2-splash.mongv{align-items:flex-end;overflow:hidden;background:#1d3fe0}
+.v2-splash.mongv .mbg{position:absolute;left:0;right:0;top:0;height:74%;overflow:hidden}
+.v2-splash.mongv .mbg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:v2kb 6s ease-out both}
+.v2-splash.mongv .mbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,63,224,0) 45%,rgba(29,63,224,.55) 75%,#1d3fe0 100%)}
+.v2-splash.mongv .all{position:relative;padding-bottom:calc(84px + var(--safe-b));z-index:1}
+.v2-splash.mongv .box{width:84px;height:84px;border-radius:26px}
+.v2-splash.mongv .box .pin{width:56px;height:56px}
+.v2-splash.mongv .ring{display:none}
+.v2-splash.mongv .word{margin-top:14px;font-size:36px;text-shadow:0 2px 12px rgba(8,20,90,.35)}
+.v2-splash.mongv .tag{text-shadow:0 1px 8px rgba(8,20,90,.4)}
+.v2-splash.mongv .say{position:absolute;z-index:2;right:18px;top:calc(56px + var(--safe-t, 0px));max-width:62%;padding:10px 15px;border-radius:18px 18px 4px 18px;background:#fff;color:#1B34C4;font-size:15px;font-weight:800;line-height:1.35;box-shadow:0 10px 26px rgba(8,20,90,.28);animation:v2say .7s 1s cubic-bezier(.3,1.5,.5,1) both}
+.v2-splash.mongv .site{z-index:1}
+@keyframes v2kb{0%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes v2say{0%{opacity:0;transform:translateY(8px) scale(.85)}100%{opacity:1;transform:none}}
+@media (min-width:700px){.v2-splash.mongv .mbg{height:100%}.v2-splash.mongv .mbg img{object-position:50% 35%}.v2-splash.mongv .mbg::after{background:linear-gradient(180deg,rgba(29,63,224,0) 40%,rgba(29,63,224,.6) 72%,#1d3fe0 100%)}}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -5807,7 +5823,8 @@ function v2Splash() {
   el.className = 'v2-splash'; el.type = 'button'; el.setAttribute('aria-label', t.skip);
   el.innerHTML = `<span class="all"><span class="box"><span class="ring"></span><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23s-7.2-7.2-7.2-12.6a7.2 7.2 0 0114.4 0C19.2 15.8 12 23 12 23z" fill="#2443E8"/><text class="k" x="12" y="13.6" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="9.6" font-weight="900" fill="#fff">K</text></svg></span>
     <span class="word">${esc(t.brand)}</span><span class="tag">${esc(t.tag)}</span>
-    <span class="mong"><span class="say">${esc(MONG_T[S.lang] || MONG_T.ko)}</span><img src="/klink/img/ttmong.webp?v=2" alt="" width="170" height="170" decoding="async"></span></span><span class="site">${esc(t.site)}</span>`;
+    </span><span class="site">${esc(t.site)}</span>`;
+  el.classList.add('mongv'); el.insertAdjacentHTML('afterbegin', `<span class="mbg" aria-hidden="true"><img src="/klink/img/ttmong.webp?v=3" alt="" decoding="async"></span><span class="say">${esc(MONG_T[S.lang] || MONG_T.ko)}</span>`);
   const done = () => { if (!el.isConnected) return; el.classList.add('out'); setTimeout(() => el.remove(), 300); };
   el.onclick = done; document.body.appendChild(el);
   // 2026-12-13 대표: 등장(약 1.85초) → 0.5초 멈춤 → 문구가 '국내·해외 여행지·명소 수'로 바뀜(데이터에서 바로 셈 → 장소가 늘면 자동 반영) → 읽을 시간 뒤 사라짐
