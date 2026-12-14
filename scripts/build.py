@@ -1796,6 +1796,12 @@ def klink_links(pl, zone, gus):
     return {k: v for k, v in o.items() if v}
 
 
+# 2026-12-14 (아이디어 37) 가이드 일정 낱말 → K링크 장소 id (이름이 달라 자동으로 못 잇는 것만, 같은 장소인 경우만)
+KLINK_COURSE_ALIAS = {
+    "yangpyeong": {"양평역 시장": "yangpyeong_market"},
+}
+
+
 def klink_courses(rid, P):
     """여행 가이드의 일정(ul.days)을 K링크 장소 id 순서로 바꾼 추천 코스."""
     f = f"travel-{rid}.html"
@@ -1810,6 +1816,16 @@ def klink_courses(rid, P):
             nm = p["n"]["ko"]
             if any(k in tok for k in link_keys(p) + [nm]) or (len(core) >= 3 and core in nm):
                 return p["id"]
+        # 2026-12-14 (아이디어 37): '삼악산 케이블카'처럼 낱말이 모두 장소 이름에 들어 있으면 같은 곳(낱말 2개 이상일 때만)
+        ws = [w for w in re.split(r"\s+", core) if len(w) >= 2]
+        if len(ws) >= 2:
+            for p in mine:
+                nm = p["n"]["ko"].replace(" ", "")
+                if all(w in nm for w in ws):
+                    return p["id"]
+        for k, v in KLINK_COURSE_ALIAS.get(rid, {}).items():
+            if k in tok:
+                return v
         return None
     out, cur = [], None
     for plan, dn, dt, dc in g["days"]:
