@@ -1896,10 +1896,10 @@ def klink_spots(regions=None):
         g = guide_for(pl)
         if g:
             o["g"] = g
-        if "s" not in o and PLACE_PHOTOS.get(pl["id"]):   # 2026-12-14 (아이디어 16) 명소 안내가 아직 없는 장소도 대표 사진만 먼저
+        if not (o.get("s") or {}).get("photo") and PLACE_PHOTOS.get(pl["id"]):   # 2026-12-14 (아이디어 16) 사진 없는 장소(명소 안내가 없어도)에 대표 사진
             ph = spot_photo(PLACE_PHOTOS[pl["id"]])
             if ph:
-                o["s"] = {"photo": ph}
+                o.setdefault("s", {})["photo"] = ph
         if o:
             out[pl["id"]] = o
         if pl["id"] not in SPOTS:
