@@ -1,5 +1,14 @@
-== 2026-12-14T08:39:30Z push 76753e9dfa159572f747b6817e403e2651a06df2
-· 전송할 URL이 없습니다. 변경된 HTML이 없습니다.
+== 2026-12-14T08:41:35Z push f298ddd7c7e05193b99477861dc3c4742fc61c71
+· 대상 3개
+  https://www.aroundtool.com/travel-chuncheon-attractions.html
+  https://www.aroundtool.com/travel-chuncheon.html
+  https://www.aroundtool.com/travel-yangpyeong.html
+
+  ✓ api.indexnow.org — 200 접수됨
+  ✓ www.bing.com — 200 접수됨
+  ✓ searchadvisor.naver.com — 200 접수됨
+
+· 접수는 색인 확정이 아닙니다. 크롤링 우선순위가 올라갈 뿐입니다.
 · 서비스 계정이 볼 수 있는 속성: sc-domain:aroundtool.com (siteFullUser)
   · GSC_SITE(https://www.aroundtool.com/) 대신 실제 속성 sc-domain:aroundtool.com 을 사용합니다. GitHub 변수 GSC_SITE 를 이 값으로 바꿔 두면 좋습니다.
   ✓ 구글 서치콘솔 — https://www.aroundtool.com/sitemap.xml 제출됨
