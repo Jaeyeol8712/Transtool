@@ -279,7 +279,9 @@ const SEND_T = {
 const SEND_PHONE = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
 const SEND_AND = () => /Android/i.test(navigator.userAgent || '');
 function sendOpen(scheme, pkg, store) {   // scheme: nmap://... / tmap://...
-  if (SEND_AND()) { const [sc, rest] = scheme.split('://'); location.href = `intent://${rest}#Intent;scheme=${sc};package=${pkg};end`; return; }
+  if (SEND_AND()) {   // 안드로이드: 티맵은 goal 값만(예전 rGo 값이 섞이면 목적지가 비는 경우 대비), 앱이 없으면 플레이 스토어
+    if (scheme.startsWith('tmap:')) scheme = scheme.replace(/&rGo(Name|X|Y)=[^&]*/g, '');
+    const [sc, rest] = scheme.split('://'); location.href = `intent://${rest}#Intent;scheme=${sc};package=${pkg};S.browser_fallback_url=${encodeURIComponent('https://play.google.com/store/apps/details?id=' + pkg)};end`; return; }
   const t0 = Date.now(); location.href = scheme;
   setTimeout(() => { if (!document.hidden && Date.now() - t0 < 2500) location.href = store; }, 1600);   // 앱이 없으면 앱스토어
 }
