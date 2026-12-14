@@ -1457,6 +1457,32 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 @keyframes v2kb{0%{transform:scale(1.12)}100%{transform:scale(1)}}
 @keyframes v2say{0%{opacity:0;transform:translateY(8px) scale(.85)}100%{opacity:1;transform:none}}
 @media (min-width:700px){.v2-splash.mongv .mbg{height:100%}.v2-splash.mongv .mbg img{object-position:50% 35%}.v2-splash.mongv .mbg::after{background:linear-gradient(180deg,rgba(29,63,224,0) 40%,rgba(29,63,224,.6) 72%,#1d3fe0 100%)}}
+/* 2026-12-14 대표 '너무 큰데': 사진 영역 줄이고 장면 전체가 보이게 */
+.v2-splash.mongv .mbg{height:50%}
+.v2-splash.mongv .mbg img{object-position:50% 50%}
+.v2-splash.mongv .all{padding-bottom:calc(120px + var(--safe-b))}
+.v2-splash.mongv .say{top:calc(32px + var(--safe-t, 0px));font-size:14px;padding:8px 13px}
+@media (min-width:700px){.v2-splash.mongv .mbg{left:50%;right:auto;width:520px;height:520px;top:6%;margin-left:-260px;border-radius:40px}.v2-splash.mongv .mbg::after{background:linear-gradient(180deg,rgba(29,63,224,0) 60%,#1d3fe0 100%)}.v2-splash.mongv .say{right:calc(50% - 280px)}}
+.v2-splash.mongv{align-items:flex-start}
+.v2-splash.mongv .all{margin-top:43vh;padding-bottom:0}
+@media (min-width:700px){.v2-splash.mongv .all{margin-top:calc(6% + 480px)}}
+/* 2026-12-14 대표 '너무 큰데' 2: 가운데 둥근 사진(약 300px) + 뒤에 흐린 같은 사진, 로고·문구는 바로 아래 */
+.v2-splash.mongv{align-items:center;background:#1d3fe0}
+.v2-splash.mongv .mblur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) saturate(1.2);opacity:.45}
+.v2-splash.mongv .mblur::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(29,63,224,.15),rgba(29,63,224,.85) 70%)}
+.v2-splash.mongv .mbg,.v2-splash.mongv .mbg::after{all:unset}
+.v2-splash.mongv .mbg{position:absolute;left:50%;top:calc(50% - 300px);width:min(70vw,290px);aspect-ratio:1;transform:translateX(-50%);border-radius:44px;overflow:hidden;box-shadow:0 26px 50px rgba(6,16,80,.45),0 0 0 5px rgba(255,255,255,.9);animation:v2pop .9s cubic-bezier(.25,1.35,.5,1) both}
+.v2-splash.mongv .mbg img{width:100%;height:100%;object-fit:cover;animation:v2kb 6s ease-out both}
+.v2-splash.mongv .all{margin-top:calc(50% + 0px);margin-top:min(330px,44vh);padding:0}
+.v2-splash.mongv .box{width:64px;height:64px;border-radius:20px}.v2-splash.mongv .box .pin{width:44px;height:44px;margin-top:-4px}
+.v2-splash.mongv .word{margin-top:12px;font-size:32px}
+.v2-splash.mongv .say{right:auto;left:50%;top:calc(50% - 336px);transform:translateX(-10%);border-radius:18px 18px 18px 4px;animation:v2say2 .7s 1s cubic-bezier(.3,1.5,.5,1) both}
+.v2-splash.mongv .say::after{left:22px;margin-left:0}
+@keyframes v2pop{0%{opacity:0;transform:translateX(-50%) translateY(30px) scale(.8)}100%{opacity:1;transform:translateX(-50%)}}
+@keyframes v2say2{0%{opacity:0;transform:translateX(-10%) translateY(8px) scale(.85)}100%{opacity:1;transform:translateX(-10%)}}
+@media (max-height:700px){.v2-splash.mongv .mbg{width:220px;top:calc(50% - 250px)}.v2-splash.mongv .all{margin-top:min(250px,40vh)}.v2-splash.mongv .say{top:calc(50% - 282px)}}
+@media (min-width:700px){.v2-splash.mongv .mbg{left:50%;right:auto;width:300px;height:auto;top:calc(50% - 310px);margin-left:0;border-radius:44px}.v2-splash.mongv .all{margin-top:340px}.v2-splash.mongv .say{right:auto;top:calc(50% - 346px)}}
+.v2-splash.mongv .all{margin-top:min(250px,34vh)}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -5824,7 +5850,7 @@ function v2Splash() {
   el.innerHTML = `<span class="all"><span class="box"><span class="ring"></span><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23s-7.2-7.2-7.2-12.6a7.2 7.2 0 0114.4 0C19.2 15.8 12 23 12 23z" fill="#2443E8"/><text class="k" x="12" y="13.6" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="9.6" font-weight="900" fill="#fff">K</text></svg></span>
     <span class="word">${esc(t.brand)}</span><span class="tag">${esc(t.tag)}</span>
     </span><span class="site">${esc(t.site)}</span>`;
-  el.classList.add('mongv'); el.insertAdjacentHTML('afterbegin', `<span class="mbg" aria-hidden="true"><img src="/klink/img/ttmong.webp?v=3" alt="" decoding="async"></span><span class="say">${esc(MONG_T[S.lang] || MONG_T.ko)}</span>`);
+  el.classList.add('mongv'); el.insertAdjacentHTML('afterbegin', `<span class="mblur" aria-hidden="true" style="background-image:url(/klink/img/ttmong.webp?v=4)"></span><span class="mbg" aria-hidden="true"><img src="/klink/img/ttmong.webp?v=4" alt="" decoding="async"></span><span class="say">${esc(MONG_T[S.lang] || MONG_T.ko)}</span>`);
   const done = () => { if (!el.isConnected) return; el.classList.add('out'); setTimeout(() => el.remove(), 300); };
   el.onclick = done; document.body.appendChild(el);
   // 2026-12-13 대표: 등장(약 1.85초) → 0.5초 멈춤 → 문구가 '국내·해외 여행지·명소 수'로 바뀜(데이터에서 바로 셈 → 장소가 늘면 자동 반영) → 읽을 시간 뒤 사라짐

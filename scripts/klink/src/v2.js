@@ -282,7 +282,7 @@ function v2Splash() {
   el.innerHTML = `<span class="all"><span class="box"><span class="ring"></span><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23s-7.2-7.2-7.2-12.6a7.2 7.2 0 0114.4 0C19.2 15.8 12 23 12 23z" fill="#2443E8"/><text class="k" x="12" y="13.6" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="9.6" font-weight="900" fill="#fff">K</text></svg></span>
     <span class="word">${esc(t.brand)}</span><span class="tag">${esc(t.tag)}</span>
     </span><span class="site">${esc(t.site)}</span>`;
-  el.classList.add('mongv'); el.insertAdjacentHTML('afterbegin', `<span class="mbg" aria-hidden="true"><img src="/klink/img/ttmong.webp?v=3" alt="" decoding="async"></span><span class="say">${esc(MONG_T[S.lang] || MONG_T.ko)}</span>`);
+  el.classList.add('mongv'); el.insertAdjacentHTML('afterbegin', `<span class="mblur" aria-hidden="true" style="background-image:url(/klink/img/ttmong.webp?v=4)"></span><span class="mbg" aria-hidden="true"><img src="/klink/img/ttmong.webp?v=4" alt="" decoding="async"></span><span class="say">${esc(MONG_T[S.lang] || MONG_T.ko)}</span>`);
   const done = () => { if (!el.isConnected) return; el.classList.add('out'); setTimeout(() => el.remove(), 300); };
   el.onclick = done; document.body.appendChild(el);
   // 2026-12-13 대표: 등장(약 1.85초) → 0.5초 멈춤 → 문구가 '국내·해외 여행지·명소 수'로 바뀜(데이터에서 바로 셈 → 장소가 늘면 자동 반영) → 읽을 시간 뒤 사라짐
