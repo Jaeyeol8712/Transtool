@@ -13,7 +13,7 @@
 4. python3 scripts/klink/tools/add_more.py (국내 places.json·해외 overseas_data.py 반영, 여러 번 돌려도 같음)
 5. 해외를 넣었으면: npm i @geo-maps/earth-lands-250m (없으면) → python3 scripts/klink/tools/build_overseas.py <map.geo.json> --keep-world (약 12초, 구역 경계 갱신)
 6. python3 scripts/build.py → python3 scripts/klink/tools/build.py scripts/klink klink/index.html klink/around.json → python3 scripts/title_guard.py
-7. git diff 로 K링크 밖 글이 바뀌었는지 확인. season-tongyeong-gul.html 이 FAQ 스키마 1개 늘어나면 되돌린다(빌드와 직접 수정본 차이, 별도 수정 대기).
+7. git diff 로 K링크 밖 글이 바뀌었는지 확인. (2026-12-14 해결: 통영 굴 FAQ 빌드 차이 없음)
 8. 커밋·푸시. 일지에 지역별 전후 장소 수.
 
 ## 진행
