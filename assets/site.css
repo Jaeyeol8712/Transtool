@@ -1565,7 +1565,7 @@ body .b-more>section{border:0!important;margin:0!important}
 .at-header .at-in{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"logo auth open" "search search search" "nav nav nav"}
 .at-gnb ul{grid-template-columns:repeat(7,minmax(0,1fr))}
 .at-auth{grid-area:auth;display:flex;align-items:center}
-.at-login{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 .8rem;border-radius:10px;background:#FEE500;color:#191919;font-weight:700;font-size:.875rem;text-decoration:none;white-space:nowrap}
+.at-login{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 .8rem;border-radius:10px;background:#2443E8;color:#fff;font-weight:700;font-size:.875rem;text-decoration:none;white-space:nowrap}
 .at-login:hover{filter:brightness(.97)}
 .at-me{display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:0 .25rem;color:var(--at-ink);text-decoration:none;font-weight:600;font-size:.875rem;max-width:9rem}
 .at-me img,.at-me i{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--at-brand-tint);flex:none;display:block}
@@ -1782,3 +1782,12 @@ html body.b.mag.trip .at-spot-facts dd{font-size:15px;font-weight:600;color:var(
 html body.b.mag.trip .at-spot-tips{border-radius:0!important}
 html body.b.mag.trip .at-spot-see li{border-radius:0}
 
+
+/* 2026-12-14 로그인 고르는 창 (카카오·구글) */
+.at-lg{position:fixed;inset:0;z-index:9999;background:rgba(14,18,32,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.at-lg-box{position:relative;background:#fff;border-radius:18px;padding:26px 22px 20px;width:100%;max-width:360px;box-shadow:0 12px 40px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:8px}
+.at-lg-box b{font-size:1.25rem;color:#141A2E}.at-lg-box p{margin:0 0 10px;color:#4E5872;font-size:.9rem}
+.at-lg-box button[data-p]{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;font:inherit;font-size:1rem;font-weight:700;cursor:pointer}
+.at-lg-k{background:#FEE500;color:#191919;border:0}.at-lg-g{background:#fff;color:#1F1F1F;border:1px solid #747775}.at-lg-g svg{width:18px;height:18px}
+.at-lg-box small{color:#4E5872;font-size:.8rem;margin-top:6px}.at-lg-box small a{color:#4E5872}
+.at-lg-x{position:absolute;top:8px;right:10px;width:36px;height:36px;border:0;background:none;font-size:1.5rem;color:#4E5872;cursor:pointer}

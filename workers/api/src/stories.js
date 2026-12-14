@@ -19,11 +19,13 @@ async function me(req, env) {
   const u = await r.json();
   if (!u || !u.id) return null;
   const m = u.user_metadata || {};
-  const name = String(m.name || m.full_name || m.nickname || m.preferred_username || '여행자').slice(0, 30);
+  const am = u.app_metadata || {};
+  // 2026-12-14: 닉네임(app_metadata.nick)이 있으면 그것을 쓴다. 구글은 실명이 오므로 처음 로그인 때 닉네임을 정하게 한다(need_nick).
+  const name = String(am.nick || m.name || m.full_name || m.nickname || m.preferred_username || '여행자').slice(0, 30);
   const p0 = String(m.avatar_url || m.picture || '').replace(/^http:\/\//, 'https://');
   const pic = /^https:\/\/[^\s"'<>]+$/.test(p0) ? p0.slice(0, 300) : null;
-  const am = u.app_metadata || {};
-  return { id: u.id, name, pic, joined: u.created_at || null, provider: am.provider || 'kakao', email: !!u.email, admin: am.story_admin === true };
+  const provider = am.provider || 'kakao';
+  return { id: u.id, name, pic, joined: u.created_at || null, provider, providers: am.providers || [provider], nick: !!am.nick, need_nick: provider !== 'kakao' && !am.nick, email: !!u.email, admin: am.story_admin === true };
 }
 
 const clean = (v, n) => (typeof v === 'string' ? v.replace(/\r\n/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, n) : '');
@@ -54,6 +56,33 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
     if (!r.ok) return json(req, { error: 'expired' }, 401);
     const t = await r.json();
     return json(req, { access_token: t.access_token, refresh_token: t.refresh_token, expires_at: t.expires_at });
+  }
+  // 2026-12-14 닉네임 정하기·바꾸기: 2~12자, 한글·영문·숫자·공백·_ 만. 운영자 사칭 낱말 금지(관리자 제외). 내가 쓴 글의 글쓴이도 같이 바꾼다.
+  if (p === '/me/nick' && req.method === 'POST') {
+    const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
+    let b = {}; try { b = await req.json(); } catch (e) {}
+    const nick = clean(b.nick, 40).replace(/\s+/g, ' ');
+    if (!/^[가-힣A-Za-z0-9_ ]{2,12}$/.test(nick)) return json(req, { error: 'bad_nick' }, 400);
+    if (!u.admin && /(운영자|관리자|어라운드툴|aroundtool|admin)/i.test(nick.replace(/\s/g, ''))) return json(req, { error: 'reserved' }, 400);
+    const g = await fetch(base(env) + '/auth/v1/admin/users/' + u.id, { headers: hdr(env) });
+    if (!g.ok) return json(req, { error: 'auth', status: g.status }, 502);
+    const full = await g.json();
+    const r = await fetch(base(env) + '/auth/v1/admin/users/' + u.id, { method: 'PUT', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ app_metadata: { ...(full.app_metadata || {}), nick } }) });
+    if (!r.ok) return json(req, { error: 'auth', status: r.status }, 502);
+    await sb(env, `stories?user_id=eq.${u.id}`, { method: 'PATCH', body: JSON.stringify({ author: nick }) });
+    return json(req, { ok: true, nick });
+  }
+  // 2026-12-14 관리자: 회원 목록(가입 방식·가입일·마지막 로그인·관리자 여부). 이메일은 보내지 않는다.
+  if (p === '/admin/members' && req.method === 'GET') {
+    const u = await me(req, env); if (!u || !u.admin) return json(req, { error: 'forbidden' }, 403);
+    const r = await fetch(base(env) + '/auth/v1/admin/users?page=1&per_page=500', { headers: hdr(env) });
+    if (!r.ok) return json(req, { error: 'auth', status: r.status }, 502);
+    const list = ((await r.json()).users || []).map(x => {
+      const a = x.app_metadata || {}, m = x.user_metadata || {};
+      return { id: x.id.slice(0, 8), name: String(a.nick || m.name || m.full_name || m.nickname || '여행자').slice(0, 30), provider: a.provider || 'kakao', providers: a.providers || [a.provider || 'kakao'],
+        joined: x.created_at || null, last: x.last_sign_in_at || null, admin: a.story_admin === true, me: x.id === u.id };
+    }).sort((a, b) => (b.joined || '').localeCompare(a.joined || ''));
+    return json(req, { data: list });
   }
   if (p === '/me' && req.method === 'GET') {
     const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
@@ -97,6 +126,7 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
   // 글쓰기 (검수 대기로 저장 → 대표가 공개)
   if (p === '/stories' && req.method === 'POST') {
     const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
+    if (u.need_nick) return json(req, { error: 'need_nick' }, 400);   // 구글 회원은 닉네임을 정한 뒤 글쓰기(실명 노출 방지)
     const raw = await req.text(); if (raw.length > 30000) return json(req, { error: 'too_large' }, 413);
     let b; try { b = JSON.parse(raw); } catch (e) { return json(req, { error: 'bad_json' }, 400); }
     const title = clean(b.title, 60), body = clean(b.body, 8000), region = /^[a-z0-9-]{2,30}$/.test(b.region || '') ? b.region : null;

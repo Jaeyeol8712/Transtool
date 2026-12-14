@@ -24,7 +24,9 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 .av{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--tint);flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 14px;font-weight:700;font-size:15px;text-decoration:none;min-height:44px}
 .btn.ink{background:var(--ink);color:#fff}.btn.brand{background:var(--brand);color:#fff}.btn.ghost{background:var(--sf);color:var(--ink);border:1px solid var(--line2)}
-.btn.kakao{background:var(--kakao);color:#191919}.btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}.btn.block{width:100%}
+.btn.kakao{background:var(--kakao);color:#191919}.btn.google{background:#fff;color:#1F1F1F;border:1px solid #747775}.btn .gi{width:18px;height:18px;flex-shrink:0}
+.login .btn+.btn{margin-top:8px}.nick-in{width:100%;box-sizing:border-box;min-height:46px;border:1px solid var(--line2);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;margin:4px 0 6px}
+.nick-err{color:var(--hot);font-size:13px;min-height:18px;margin:0 0 8px}.mem-b{flex-shrink:0;font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--bg);color:var(--sub)}.mem-b.ad{background:var(--tint);color:var(--brand);font-weight:700}.btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}.btn.block{width:100%}
 .btn:disabled{opacity:.5;cursor:default}
 .btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 main{max-width:720px;margin:0 auto;padding:20px 16px 80px}
@@ -94,7 +96,7 @@ textarea{min-height:240px;resize:vertical;line-height:1.7}
 (function(){
 'use strict';
 var API='https://aroundtool-api.aroundtool.workers.dev', KEY='at_story_auth';
-var REG={"dom": [["seoul", "서울"], ["busan", "부산"], ["jeju", "제주"], ["gyeongju", "경주"], ["gangneung", "강릉"], ["jeonju", "전주"], ["yeosu", "여수"], ["gunsan", "군산"], ["mokpo", "목포"], ["danyang", "단양"], ["pohang", "포항"], ["sokcho", "속초"], ["daegu", "대구"], ["chuncheon", "춘천"], ["tongyeong", "통영"], ["ulsan", "울산"], ["damyang", "담양"], ["gapyeong", "가평"], ["incheon", "인천"], ["andong", "안동"], ["namhae", "남해"], ["daejeon", "대전"], ["wonju", "원주"], ["cheongju", "청주"], ["paju", "파주"], ["suncheon", "순천"], ["suwon", "수원"], ["jecheon", "제천"], ["pocheon", "포천"], ["buyeo", "부여"], ["asan", "아산"], ["namwon", "남원"]], "abr": [["tokyo", "도쿄"], ["osaka", "오사카"], ["kyoto", "교토"], ["fukuoka", "후쿠오카"], ["sapporo", "삿포로"], ["okinawa", "오키나와"], ["nagoya", "나고야"], ["hakodate", "하코다테"], ["beppu", "벳푸"], ["matsuyama", "마쓰야마"], ["kagoshima", "가고시마"], ["shizuoka", "시즈오카"], ["takamatsu", "다카마쓰"], ["nagasaki", "나가사키"], ["hiroshima", "히로시마"], ["kobe", "고베"], ["hakone", "하코네"], ["nara", "나라"], ["kanazawa", "가나자와"], ["kumamoto", "구마모토"], ["yokohama", "요코하마"], ["miyakojima", "미야코지마"], ["sendai", "센다이"], ["yufuin", "유후인"], ["takayama", "다카야마·시라카와고"], ["miyazaki", "미야자키"], ["shimonoseki", "시모노세키"], ["taipei", "타이베이"], ["kaohsiung", "가오슝"], ["taichung", "타이중"], ["hongkong", "홍콩"], ["macau", "마카오"], ["shanghai", "상하이"], ["qingdao", "칭다오"], ["zhangjiajie", "장가계"], ["beijing", "베이징"], ["danang", "다낭"], ["nhatrang", "나트랑"], ["hanoi", "하노이"], ["hochiminh", "호치민"], ["phuquoc", "푸꾸옥"], ["dalat", "달랏"], ["sapa", "사파"], ["bangkok", "방콕"], ["chiangmai", "치앙마이"], ["phuket", "푸켓"], ["pattaya", "파타야"], ["samui", "코사무이"], ["cebu", "세부"], ["bohol", "보홀"], ["clark", "클락"], ["boracay", "보라카이"], ["manila", "마닐라"], ["singapore", "싱가포르"], ["kualalumpur", "쿠알라룸푸르"], ["kotakinabalu", "코타키나발루"], ["bali", "발리"], ["guam", "괌"], ["saipan", "사이판"]]};
+var REG={"dom": [["seoul", "서울"], ["busan", "부산"], ["jeju", "제주"], ["gyeongju", "경주"], ["gangneung", "강릉"], ["jeonju", "전주"], ["yeosu", "여수"], ["gunsan", "군산"], ["mokpo", "목포"], ["danyang", "단양"], ["pohang", "포항"], ["sokcho", "속초"], ["daegu", "대구"], ["chuncheon", "춘천"], ["tongyeong", "통영"], ["ulsan", "울산"], ["damyang", "담양"], ["gapyeong", "가평"], ["incheon", "인천"], ["andong", "안동"], ["namhae", "남해"], ["daejeon", "대전"], ["wonju", "원주"], ["cheongju", "청주"], ["paju", "파주"], ["suncheon", "순천"], ["suwon", "수원"], ["jecheon", "제천"], ["pocheon", "포천"], ["buyeo", "부여"], ["asan", "아산"], ["namwon", "남원"], ["geoje", "거제"], ["yangyang", "양양"], ["pyeongchang", "평창"], ["jeongseon", "정선"], ["taean", "태안"], ["boryeong", "보령"], ["gongju", "공주"], ["ganghwa", "강화"], ["jinju", "진주"], ["samcheok", "삼척"], ["yeongwol", "영월"], ["hadong", "하동"], ["boseong", "보성"], ["yangpyeong", "양평"], ["donghae", "동해"], ["gurye", "구례"], ["goseong", "고성"], ["inje", "인제"], ["hongcheon", "홍천"], ["gangjin", "강진"], ["haenam", "해남"], ["wando", "완도"], ["jindo", "진도"], ["gochang", "고창"], ["buan", "부안"], ["muju", "무주"], ["iksan", "익산"], ["yeongju", "영주"], ["mungyeong", "문경"], ["yeongdeok", "영덕"], ["uljin", "울진"], ["miryang", "밀양"], ["seosan", "서산"], ["yeoju", "여주"], ["icheon", "이천"], ["cheongsong", "청송"], ["ulleungdo", "울릉도"], ["sancheong", "산청"], ["hapcheon", "합천"], ["jinan", "진안"], ["gokseong", "곡성"], ["sinan", "신안"], ["gimhae", "김해"], ["geochang", "거창"], ["hamyang", "함양"], ["goryeong", "고령"], ["yeongcheon", "영천"], ["cheongdo", "청도"], ["bonghwa", "봉화"], ["yecheon", "예천"], ["sangju", "상주"], ["gimcheon", "김천"], ["uiseong", "의성"], ["goesan", "괴산"], ["chungju", "충주"], ["boeun", "보은"], ["yeongdong", "영동"], ["okcheon", "옥천"], ["nonsan", "논산"], ["seocheon", "서천"], ["yesan", "예산"], ["dangjin", "당진"], ["hongseong", "홍성"], ["wanju", "완주"], ["jeongeup", "정읍"], ["gimje", "김제"], ["imsil", "임실"], ["sunchang", "순창"], ["yeonggwang", "영광"], ["naju", "나주"], ["yeongam", "영암"], ["jangheung", "장흥"], ["goheung", "고흥"], ["gwangyang", "광양"], ["hwasun", "화순"], ["cheorwon", "철원"], ["hwacheon", "화천"], ["taebaek", "태백"], ["sacheon", "사천"], ["changnyeong", "창녕"]], "abr": [["tokyo", "도쿄"], ["osaka", "오사카"], ["kyoto", "교토"], ["fukuoka", "후쿠오카"], ["sapporo", "삿포로"], ["okinawa", "오키나와"], ["nagoya", "나고야"], ["hakodate", "하코다테"], ["beppu", "벳푸"], ["matsuyama", "마쓰야마"], ["kagoshima", "가고시마"], ["shizuoka", "시즈오카"], ["takamatsu", "다카마쓰"], ["nagasaki", "나가사키"], ["hiroshima", "히로시마"], ["kobe", "고베"], ["hakone", "하코네"], ["nara", "나라"], ["kanazawa", "가나자와"], ["kumamoto", "구마모토"], ["yokohama", "요코하마"], ["miyakojima", "미야코지마"], ["sendai", "센다이"], ["yufuin", "유후인"], ["takayama", "다카야마·시라카와고"], ["miyazaki", "미야자키"], ["shimonoseki", "시모노세키"], ["karuizawa", "가루이자와"], ["kitakyushu", "기타큐슈"], ["aomori", "아오모리"], ["shirahama", "시라하마"], ["tokushima", "도쿠시마"], ["kochi", "고치"], ["matsumoto", "마쓰모토"], ["okayama", "오카야마"], ["toyama", "도야마"], ["niigata", "니가타"], ["ise", "이세"], ["taipei", "타이베이"], ["kaohsiung", "가오슝"], ["taichung", "타이중"], ["hualien", "화롄"], ["tainan", "타이난"], ["yilan", "이란"], ["kenting", "컨딩"], ["hongkong", "홍콩"], ["macau", "마카오"], ["shanghai", "상하이"], ["qingdao", "칭다오"], ["zhangjiajie", "장가계"], ["beijing", "베이징"], ["xian", "시안"], ["hangzhou", "항저우"], ["chengdu", "청두"], ["harbin", "하얼빈"], ["kunming", "쿤밍"], ["guilin", "구이린"], ["xiamen", "샤먼"], ["dalian", "다롄"], ["danang", "다낭"], ["nhatrang", "나트랑"], ["hanoi", "하노이"], ["hochiminh", "호치민"], ["phuquoc", "푸꾸옥"], ["dalat", "달랏"], ["sapa", "사파"], ["hue", "후에"], ["quynhon", "꾸이년"], ["muine", "무이네"], ["hagiang", "하장"], ["condao", "꼰다오"], ["bangkok", "방콕"], ["chiangmai", "치앙마이"], ["phuket", "푸켓"], ["pattaya", "파타야"], ["samui", "코사무이"], ["krabi", "끄라비"], ["chiangrai", "치앙라이"], ["huahin", "후아힌"], ["kanchanaburi", "깐짜나부리"], ["sukhothai", "수코타이"], ["siemreap", "씨엠립"], ["luangprabang", "루앙프라방"], ["cebu", "세부"], ["bohol", "보홀"], ["clark", "클락"], ["boracay", "보라카이"], ["manila", "마닐라"], ["elnido", "엘니도"], ["siargao", "시아르가오"], ["puertoprincesa", "푸에르토프린세사"], ["singapore", "싱가포르"], ["kualalumpur", "쿠알라룸푸르"], ["kotakinabalu", "코타키나발루"], ["penang", "페낭"], ["langkawi", "랑카위"], ["malacca", "말라카"], ["ipoh", "이포"], ["bali", "발리"], ["yogyakarta", "족자카르타"], ["lombok", "롬복"], ["labuanbajo", "라부안바조"], ["guam", "괌"], ["saipan", "사이판"]]};
 var RN={};REG.dom.concat(REG.abr).forEach(function(x){RN[x[0]]=x[1]});
 var app=document.getElementById('app'), who=document.getElementById('who');
 function $(s,r){return (r||document).querySelector(s)}
@@ -130,14 +132,18 @@ function token(){
   return refreshing;
 }
 function api(path,opt){opt=opt||{};return token().then(function(t){var hd=opt.headers||{};if(t)hd.Authorization='Bearer '+t;opt.headers=hd;return fetch(API+path,opt)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){j._s=r.status;return j})})}
-function login(next){try{sessionStorage.setItem('story_next',next||location.pathname+location.search)}catch(e){}track('story_login_start');location.href=API+'/auth/kakao?to='+encodeURIComponent('https://www.aroundtool.com/story/')}
+function login(next,prov){prov=prov==='google'?'google':'kakao';try{sessionStorage.setItem('story_next',next||location.pathname+location.search)}catch(e){}track('story_login_start',{method:prov});location.href=API+'/auth/'+prov+'?to='+encodeURIComponent('https://www.aroundtool.com/story/')}
+/* 2026-12-14 구글 로그인 추가: 가입 방식 이름, 구글 공식 G 로고 */
+var PV={kakao:'카카오',google:'구글'};function pv(x){return PV[x]||x||'카카오'}
+var GSVG='<svg class="gi" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
+function gBtn(next){var b=h('button',{class:'btn google block',onclick:function(){login(next,'google')}});b.innerHTML=GSVG+'<span>Google로 시작하기</span>';return b}
 var ME=null;
 function drawWho(){
   who.innerHTML='';
-  if(ME){who.appendChild(h('a',{href:'/story/?me=1',class:'who','aria-label':'마이페이지'},[ME.pic?h('img',{class:'av',src:ME.pic,alt:''}):h('span',{class:'av'}),h('span',{text:ME.name})]))}
-  else who.appendChild(h('button',{class:'btn kakao sm',onclick:function(){login()}},['카카오 로그인']));
+  if(ME){who.appendChild(h('a',{href:'/story/?me=1',class:'who','aria-label':'마이페이지'},[ME.pic?h('img',{class:'av',src:ME.pic,alt:''}):h('span',{class:'av'}),h('span',{text:ME.need_nick?'닉네임 정하기':ME.name})]))}
+  else who.appendChild(h('button',{class:'btn brand sm',onclick:function(){go('/story/?login=1')}},['로그인']));
 }
-function loadMe(){if(!loadAuth()){ME=null;drawWho();return Promise.resolve()}return api('/me').then(function(j){ME=j.user||null;if(!ME)saveAuth(null);try{ME?localStorage.setItem('at_story_me',JSON.stringify(ME)):localStorage.removeItem('at_story_me')}catch(e){}drawWho()})}
+function loadMe(){if(!loadAuth()){ME=null;drawWho();return Promise.resolve()}return api('/me').then(function(j){ME=j.user||null;if(!ME)saveAuth(null);try{ME?localStorage.setItem('at_story_me',JSON.stringify(ME.need_nick?{name:'닉네임 정하기',pic:ME.pic}:ME)):localStorage.removeItem('at_story_me')}catch(e){}drawWho()})}
 
 /* ── 화면 ── */
 function go(u){history.pushState(null,'',u);route();window.scrollTo(0,0)}
@@ -179,9 +185,24 @@ function viewList(q){
   }
   more.onclick=load;load();
 }
-function viewLogin(msg,next){
+function viewLogin(msg,next,title){
   app.innerHTML='';
-  app.appendChild(h('div',{class:'login'},[h('h1',{text:'로그인이 필요해요'}),h('p',{text:msg}),h('button',{class:'btn kakao block',onclick:function(){login(next)}},['카카오로 시작하기']),h('p',{style:'font-size:13px;margin:12px 0 0',text:'만 14세 이상만 가입할 수 있어요. 글은 운영자 확인 뒤 공개되고, 카카오 닉네임이 글쓴이로 표시됩니다.'}),h('p',{style:'font-size:13px;margin:6px 0 0'},[h('a',{href:'/privacy.html'},['개인정보처리방침'])])]));
+  app.appendChild(h('div',{class:'login'},[h('h1',{text:title||'로그인이 필요해요'}),h('p',{text:msg}),h('button',{class:'btn kakao block',onclick:function(){login(next,'kakao')}},['카카오로 시작하기']),gBtn(next),h('p',{style:'font-size:13px;margin:12px 0 0',text:'만 14세 이상만 가입할 수 있어요. 글은 운영자 확인 뒤 공개돼요. 카카오는 카카오 닉네임이, 구글은 처음 로그인할 때 정한 닉네임이 글쓴이로 표시돼요.'}),h('p',{style:'font-size:13px;margin:6px 0 0'},[h('a',{href:'/privacy.html'},['개인정보처리방침'])])]));
+}
+/* 2026-12-14 닉네임 정하기(구글 첫 로그인) · 바꾸기(마이페이지) */
+function viewNick(first){
+  app.innerHTML='';
+  var inp=h('input',{class:'nick-in',type:'text',maxlength:'12',placeholder:'바다여행자','aria-label':'닉네임'}),err=h('p',{class:'nick-err',role:'alert'});
+  if(!first&&ME)inp.value=ME.name;
+  var save=h('button',{class:'btn brand block'},[first?'시작하기':'저장하기']);
+  function ok(){var v=inp.value.replace(/\s+/g,' ').trim();if(!/^[가-힣A-Za-z0-9_ ]{2,12}$/.test(v)){err.textContent='한글·영문·숫자 2~12자로 정해 주세요.';inp.focus();return}
+    save.disabled=true;api('/me/nick',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nick:v})}).then(function(j){save.disabled=false;
+      if(j.ok){track('story_nick',{first:!!first});loadMe().then(function(){toast(first?'반가워요, '+v+'님':'닉네임을 바꿨어요');go(first?'/story/':'/story/?me=1')})}
+      else err.textContent=j.error==='reserved'?'운영자로 오해될 수 있는 이름은 쓸 수 없어요.':'저장하지 못했어요. 다시 시도해 주세요.'})}
+  save.onclick=ok;inp.onkeydown=function(e){if(e.key==='Enter')ok()};inp.oninput=function(){err.textContent=''};
+  app.appendChild(h('div',{class:'login',style:'text-align:left'},[h('h1',{text:first?'닉네임을 정해 주세요':'닉네임 바꾸기'}),h('p',{style:'margin:6px 0 14px',text:'글쓴이로 표시돼요. '+(ME&&ME.provider==='google'?'구글 계정의 실명은 보이지 않아요.':'')}),inp,h('p',{style:'font-size:12.5px;margin:0 0 4px',text:'한글·영문·숫자 2~12자, 마이페이지에서 바꿀 수 있어요'}),err,save,
+    first?h('button',{class:'btn ghost block',style:'margin-top:8px',onclick:function(){saveAuth(null);ME=null;toast('로그아웃했어요');location.href='/'}},['나중에 할게요 (로그아웃)']):link('/story/?me=1','btn ghost block',['취소'])]));
+  setTimeout(function(){try{inp.focus()}catch(e){}},50);
 }
 function viewPost(id){
   app.innerHTML='';app.appendChild(h('div',{class:'sk',style:'height:300px'}));
@@ -294,8 +315,8 @@ function viewMe(){
   app.appendChild(h('h1',{text:'마이페이지'}));
   app.appendChild(h('p',{class:'lead',text:'내 글, 저장한 K링크, 내 정보와 권한을 한곳에서 관리해요.'}));
   // 프로필
-  app.appendChild(h('section',{class:'sec'},[h('div',{class:'prof'},[ME.pic?h('img',{class:'av',src:ME.pic,alt:''}):h('span',{class:'av'}),h('div',null,[h('b',{text:ME.name}),h('small',{style:'color:var(--sub)',text:'카카오로 가입'+(ME.joined?' · '+fmtDay(ME.joined):'')})])]),
-    h('div',{class:'acts',style:'border-top:0;padding-top:0'},[link('/story/?write=1','btn brand sm',['이야기 쓰기']),h('button',{class:'btn ghost sm',onclick:function(){saveAuth(null);ME=null;toast('로그아웃했어요');location.href='/'}},['로그아웃'])])]));
+  app.appendChild(h('section',{class:'sec'},[h('div',{class:'prof'},[ME.pic?h('img',{class:'av',src:ME.pic,alt:''}):h('span',{class:'av'}),h('div',null,[h('b',{text:ME.name}),h('small',{style:'color:var(--sub)',text:pv(ME.provider)+'로 가입'+(ME.joined?' · '+fmtDay(ME.joined):'')+(ME.admin?' · 관리자':'')})])]),
+    h('div',{class:'acts',style:'border-top:0;padding-top:0'},[link('/story/?write=1','btn brand sm',['이야기 쓰기']),link('/story/?nick=1','btn ghost sm',['닉네임 바꾸기']),h('button',{class:'btn ghost sm',onclick:function(){saveAuth(null);ME=null;toast('로그아웃했어요');location.href='/'}},['로그아웃'])])]));
   // 내 글
   var mine=h('section',{class:'sec',id:'my-posts'},[h('h2',{text:'내가 쓴 이야기'}),h('p',{class:'lead',text:'제목을 누르면 글을 볼 수 있어요. 고치거나 지울 수 있어요.'}),h('div',{class:'sk',style:'height:60px'})]);
   app.appendChild(mine);
@@ -323,9 +344,9 @@ function viewMe(){
   });ks.appendChild(h('div',{class:'acts',style:'border-top:0'},[h('a',{class:'btn ghost sm',href:'/klink/'},['K링크에서 열기'])]))});
   // 내 정보와 권한
   var rows=[
-    ['로그인 방식','카카오'],
+    ['가입 유형',(ME.providers||[ME.provider]).map(pv).join(' · ')+' 로그인'+(ME.admin?' (관리자)':' (일반 회원)')],
     ['가입일',fmtDay(ME.joined)||'-'],
-    ['받은 정보','카카오 닉네임 · 프로필 사진'+(ME.email?' · 이메일(동의함)':' (이메일은 동의하지 않음)')],
+    ['받은 정보',ME.provider==='google'?'구글 이름 · 이메일 · 프로필 사진 (이름은 공개하지 않고 닉네임만 표시)':'카카오 닉네임 · 프로필 사진'+(ME.email?' · 이메일(동의함)':' (이메일은 동의하지 않음)')],
     ['공개되는 정보','운영자가 확인해 공개한 글은 누구나 볼 수 있어요. 글쓴이로 닉네임이 표시되고, 프로필 사진은 로그인한 회원에게만 보여요. 이메일은 공개하지 않아요.'],
     ['할 수 있는 것','여행 이야기 쓰기 · 고치기 · 지우기, 공유하기 (읽기는 누구나)'],
     ['이용 한도','하루 글 5개 · 사진 30장 (글당 사진 5장)'],
@@ -334,7 +355,12 @@ function viewMe(){
   ];
   var tb=h('tbody');rows.forEach(function(r){tb.appendChild(h('tr',null,[h('th',{scope:'row',text:r[0]}),h('td',{text:r[1]})]))});
   app.appendChild(h('section',{class:'sec'},[h('h2',{text:'내 정보와 권한'}),h('table',{class:'kv'},[tb]),
-    h('p',{class:'hint',style:'font-size:13px;color:var(--sub);margin:12px 0 0'},['자세한 내용은 ',h('a',{href:'/privacy.html'},['개인정보처리방침']),'에서 볼 수 있어요. 카카오 쪽 연결은 카카오 계정의 \'연결된 서비스 관리\'에서도 끊을 수 있어요.'])]));
+    h('p',{class:'hint',style:'font-size:13px;color:var(--sub);margin:12px 0 0'},['자세한 내용은 ',h('a',{href:'/privacy.html'},['개인정보처리방침']),'에서 볼 수 있어요. '+(ME.provider==='google'?'구글 쪽 연결은 구글 계정의 \'보안 → 서드 파티 앱 및 서비스\'에서도 끊을 수 있어요.':'카카오 쪽 연결은 카카오 계정의 \'연결된 서비스 관리\'에서도 끊을 수 있어요.')])]));
+  // 2026-12-14 회원 목록 (관리자만): 가입 유형·가입일·마지막 로그인. 이메일은 보이지 않는다.
+  if(ME.admin){var mem=h('section',{class:'sec'},[h('h2',{text:'회원 목록 (관리자)'}),h('p',{class:'lead',text:'불러오는 중'})]);app.insertBefore(mem,mine);
+    api('/admin/members').then(function(j){var d=j.data||[];var c={};d.forEach(function(x){c[x.provider]=(c[x.provider]||0)+1});
+      mem.querySelector('.lead').textContent='전체 '+d.length+'명 · '+Object.keys(c).map(function(k){return pv(k)+' '+c[k]+'명'}).join(' · ');
+      d.forEach(function(x){mem.appendChild(h('div',{class:'row'},[h('div',{class:'tx'},[h('b',{text:x.name+(x.me?' (나)':'')}),h('small',{text:x.providers.map(pv).join('·')+' 가입 · '+fmtDay(x.joined)+' · 마지막 로그인 '+(x.last?ago(x.last):'-')})]),h('span',{class:'mem-b'+(x.admin?' ad':''),text:x.admin?'관리자':'회원'})]))})})}
   // 탈퇴
   app.appendChild(h('section',{class:'sec'},[h('h2',{text:'회원 탈퇴'}),h('p',{class:'lead',text:'탈퇴하면 내가 쓴 글과 사진이 모두 지워지고 되돌릴 수 없어요. 이 기기의 K링크 저장 내용은 그대로 남아요.'}),
     h('button',{class:'btn ghost danger',onclick:quit},['탈퇴하기'])]));
@@ -349,7 +375,9 @@ function quit(){
 }
 function route(){
   var q=new URLSearchParams(location.search);
-  if(q.get('login')){if(!ME)return login('/story/');history.replaceState(null,'','/story/');q=new URLSearchParams('')}
+  if(q.get('login')){if(!ME){document.title='로그인 | 어라운드툴';return viewLogin('여행 이야기 쓰기와 마이페이지에 쓰여요.','/story/','어라운드툴 시작하기')}history.replaceState(null,'','/story/');q=new URLSearchParams('')}
+  if(ME&&ME.need_nick)return viewNick(true);
+  if(q.get('nick')&&ME)return viewNick(false);
   document.title='여행 이야기 | 어라운드툴';
   if(q.get('id')&&/^[A-Za-z0-9]{8}$/.test(q.get('id')))return viewPost(q.get('id'));
   if(q.get('me')||q.get('mine'))return viewMe();
