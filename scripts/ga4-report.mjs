@@ -542,6 +542,21 @@ async function siteKpi() {
     media = { keys: KEYS, daily: fin(dd, "date", (k) => `${k.slice(0, 4)}-${k.slice(4, 6)}-${k.slice(6)}`), monthly: fin(mm, "month", (k) => `${k.slice(0, 4)}-${k.slice(4)}`),
       note: "세션 기준. google·naver·daum·bing = 각 검색엔진(자연 검색), ai = ChatGPT·Perplexity 등, direct = 직접 방문, other = SNS·다른 사이트·광고" };
   } catch (e) { media = { error: e.message }; }
+  // 2026-12-14 대표 지시: 매일 보고에 구글 노출(서치콘솔, 일별 최근 14일)
+  let gscDaily = null;
+  try {
+    const t = await token();
+    const sites = await (await fetch("https://www.googleapis.com/webmasters/v3/sites", { headers: { Authorization: `Bearer ${t}` } })).json();
+    const site = (sites.siteEntry || []).map((x) => x.siteUrl).find((u) => /aroundtool\.com/.test(u));
+    if (site) {
+      const end = add(kstToday(), -1), start = add(end, -13);
+      const r = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, {
+        method: "POST", headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ startDate: iso(start), endDate: iso(end), dimensions: ["date"], rowLimit: 100 }) });
+      const rows = (await r.json()).rows || [];
+      gscDaily = { note: "서치콘솔은 2~3일 늦게 집계", daily: rows.map((x) => ({ date: x.keys[0], impressions: x.impressions, clicks: x.clicks, position: Math.round(x.position * 10) / 10 })) };
+    }
+  } catch (e) { gscDaily = { error: e.message }; }
   const g = {};
   try {
     const last = add(kstToday(), -3), t = await token();
@@ -584,7 +599,7 @@ async function siteKpi() {
     organic: { cur: chCur["Organic Search"] || 0, prev: chPrev["Organic Search"] || 0 }, channels: { cur: chCur, prev: chPrev },
     daily: series.map((x) => ({ date: x.d[0], users: x.m[0], sessions: x.m[1] })).sort((a, b) => a.date.localeCompare(b.date)),
     landing: land.map((x) => ({ page: x.d[0], sessions: x.m[0] })), google: g,
-    ai: { cur: aiCur, prev: aiPrev }, klink, media };
+    ai: { cur: aiCur, prev: aiPrev }, klink, media, gscDaily };
 }
 
 // ───────── 실행 ─────────
