@@ -1802,3 +1802,38 @@ html body.b.mag.trip .at-spot-see li{border-radius:0}
 .ah-khero .ah-kgo{grid-row:4!important}
 .ah-khero .ah-kbox{grid-row:5!important}
 }
+/* 2026-12-14 블로그형(네이버 블로그·티스토리처럼 휴대폰에서 읽기 쉽게) — 수정일 2026-12-15 이후 글만 body.blog */
+html body.b.blog main p,html body.b.blog main li{font-size:17px;line-height:1.85;letter-spacing:-.01em}
+html body.b.blog main p{margin:0 0 14px}
+html body.b.blog .b-card{border:0!important;border-radius:16px!important;padding:22px 18px!important;margin:0 0 10px!important}
+html body.b.blog .b-card h2,html body.b.blog .b-card>h2.sec{border-left:4px solid var(--at-brand)!important;padding:2px 0 2px 12px!important;font-size:1.25rem!important;line-height:1.45!important;margin:0 0 14px!important;align-items:center}
+html body.b.blog .b-card h2 .b-num{display:none}
+html body.b.blog .b-card h3{font-size:1.0625rem!important;margin:1.4em 0 .5em!important}
+html body.b.blog .b-sum{background:var(--at-brand-tint)!important;border:0!important;border-radius:16px!important;padding:18px!important}
+html body.b.blog .b-sum p{font-size:16px!important;line-height:1.8!important}
+html body.b.blog .b-facts{list-style:none;margin:0 0 10px!important;padding:4px 14px!important;background:#fff;border-radius:12px}
+html body.b.blog .b-facts li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0!important;margin:0!important;border-bottom:1px solid var(--at-line);font-size:15px!important;line-height:1.5!important}
+html body.b.blog .b-facts li:last-child{border-bottom:0}
+html body.b.blog .b-facts li>span{color:var(--at-sub)}
+html body.b.blog .b-facts li>b{color:var(--at-ink)!important;text-align:right;font-weight:800}
+html body.b.blog .b-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:0 0 4px;scrollbar-width:none}
+html body.b.blog .b-chips::-webkit-scrollbar{display:none}
+html body.b.blog .b-chips a{flex:none;font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--at-line);color:var(--at-ink);text-decoration:none;white-space:nowrap}
+html body.b.blog main table:not(.b-stack){width:100%;border-collapse:collapse;font-size:14px}
+html body.b.blog main table:not(.b-stack) th,html body.b.blog main table:not(.b-stack) td{padding:10px 6px!important;border-bottom:1px solid var(--at-line);text-align:center;font-size:14px!important;line-height:1.45;white-space:normal}
+html body.b.blog main table:not(.b-stack) thead th{background:var(--at-sunk);color:var(--at-sub);font-weight:700}
+html body.b.blog main table:not(.b-stack) tbody th{text-align:left;font-weight:700}
+html body.b.blog .at-fig{margin:18px 0 20px}
+html body.b.blog .at-fig figcaption{text-align:center}
+html body.b.blog .at-fig figcaption span{font-size:14px;color:var(--at-sub)}
+html body.b.blog .at-fig .at-credit{font-size:11px;opacity:.85}
+@media (max-width:43.99rem){
+  html body.b.blog .b-card{padding:20px 16px!important;border-radius:0!important;margin:0 -12px 8px!important}
+  html body.b.blog .at-fig{margin:16px -16px 20px}
+  html body.b.blog .at-fig img{border-radius:0;border:0;width:100%}
+  html body.b.blog .at-fig figcaption{padding:0 16px}
+}
+html body.b.blog .b-chips{flex-wrap:nowrap!important}
+html body.b.blog main table:not(.b-stack) :is(th,td){padding:9px 6px!important;text-align:center!important;vertical-align:middle!important;line-height:1.4!important}
+html body.b.blog main table:not(.b-stack) tbody th{text-align:left!important;font-size:13px!important}
+html body.b.blog main table:not(.b-stack) td.num{font-weight:700}

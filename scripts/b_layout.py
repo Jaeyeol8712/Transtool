@@ -20,7 +20,7 @@ def _text(el):
     return re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip()
 
 
-def _label_tables(root):
+def _label_tables(root, blog=False):
     for t in root.find_all("table"):
         head = t.find("thead")
         if not head:
@@ -35,6 +35,10 @@ def _label_tables(root):
         # 3열 이하는 일반 표(네이버식 격자), 4열 이상만 카드형으로 쌓음
         longest = max((len(_text(c)) for c in t.find_all(["td", "th"])), default=0)
         stack = len(names) >= 4 or longest > 16
+        if blog:
+            # 2026-12-14 블로그형: 칸 내용이 짧으면 4열까지 표 그대로(휴대폰에서도 한눈에)
+            tdlong = max((len(_text(c)) for c in t.find_all("td")), default=0)
+            stack = len(names) >= 5 or tdlong > 12 or longest > 18
         t["class"] = cls + ((["b-stack"] + (["b-stack2"] if len(names) == 2 else [])) if stack else [])
         if not t["class"]:
             del t["class"]
@@ -264,7 +268,24 @@ def tidy_spacing(s):
     return s[:a] + str(soup) + s[b:]
 
 
-def apply(s):
+def _chips(soup, toc):
+    """블로그형: 요약 상자 바로 아래 목차 칩(휴대폰에서 가로로 밀어 보기)."""
+    for old in soup.find_all("nav", class_="b-chips"):
+        old.decompose()
+    if len(toc) < 3:
+        return
+    li = "".join(f'<a href="#{i}">{html.escape(t)}</a>' for i, t in toc)
+    nav = BeautifulSoup(f'<nav class="b-chips" aria-label="이 글의 목차">{li}</nav>', "html.parser").nav
+    anchor = soup.find(class_="b-sum")
+    if anchor is not None:
+        anchor.insert_after(nav)
+    else:
+        first = soup.find(class_="b-card")
+        if first is not None:
+            first.insert_before(nav)
+
+
+def apply(s, blog=False):
     if TOP not in s or BOT not in s:
         return s
     a = s.index(TOP) + len(TOP)
@@ -286,11 +307,16 @@ def apply(s):
                 _group(soup, m)
             else:
                 _mark_blocks(m)
-    _label_tables(soup)
+    _label_tables(soup, blog)
     _tidy_heads(soup)
     _tidy_formula(soup)
     _tidy_text(soup)
     toc = _toc(root)
+    if blog:
+        _chips(soup, toc)
+    else:
+        for old in soup.find_all("nav", class_="b-chips"):
+            old.decompose()
     region = str(soup)
     s = s[:a] + region + s[b:]
     # 사이드바 끝 목차 (PC)

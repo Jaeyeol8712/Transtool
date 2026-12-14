@@ -396,8 +396,11 @@ def write(p, s):
     if p.endswith(".html"):
         s = focusable_tables(s)
         s = drop_unused_fonts(s)
+        _blog = is_blog(p)
         if PAGES.get(p, {}).get("section") in B_SECTIONS:
-            s = b_layout.apply(s)
+            s = b_layout.apply(s, blog=_blog)
+        if _blog:
+            s = s.replace('<body class="b"', '<body class="b blog"', 1)
         if p == "etc.html":
             s = guide_hub_list(s)
         if p == "travel.html":
@@ -405,7 +408,7 @@ def write(p, s):
         s = b_layout.tidy_spacing(s)
         # 2026-12-07 추천 글 잡지형: "mag": True 인 글만 body.mag + 명조 글꼴
         _mag_trip = p in MAG_TRIP   # 2026-12-14 여행 가이드 잡지형 시범 5개(모양만, 제목·주소·본문 그대로)
-        if (PAGES.get(p, {}).get("post") or {}).get("mag") or _mag_trip:
+        if ((PAGES.get(p, {}).get("post") or {}).get("mag") or _mag_trip) and not _blog:
             s = s.replace('<body class="b"', '<body class="b mag trip"' if _mag_trip else '<body class="b mag"', 1)
             if "family=Noto+Serif+KR" not in s:
                 s = s.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800;900&display=swap">\n</head>', 1)
@@ -414,6 +417,26 @@ def write(p, s):
 
 
 # 2026-12-14 여행 가이드 잡지형 시범(결정기록 2026-12-11 순차 확대). 되돌리기: 여기서 빼고 빌드
+# 2026-12-14 대표 지시: 블로그형 화면(네이버 블로그·티스토리처럼 휴대폰에서 읽기 쉽게)은
+# 지금까지 고친 글은 그대로 두고, 앞으로 수정일(updated)이 BLOG_FROM 이후인 글에만 적용합니다.
+# 잡지형 고도화도 앞으로 고치는 글은 블로그형(대표 지시 같은 날). 제목·주소·본문 내용은 바꾸지 않고 모양만.
+BLOG_FROM = "2026-12-15"
+
+
+def is_blog(p):
+    """블로그형 대상: 수정일이 BLOG_FROM 이후인 글(간판 글 보강·잡지형 고도화 포함),
+    BLOG_FROM 이후 새로 쓰는 추천 글, 그리고 "blog": True 를 단 새 글."""
+    pg = PAGES.get(p) or {}
+    post = pg.get("post") or {}
+    if p in os.environ.get("BLOG_SAMPLE", "").split(","):
+        return True
+    if pg.get("blog") or post.get("blog"):
+        return True
+    if str(pg.get("updated") or post.get("updated") or "") >= BLOG_FROM:
+        return True
+    return pg.get("section") == "connect" and str(post.get("date") or "") >= BLOG_FROM
+
+
 MAG_TRIP = {"travel-kaohsiung.html", "travel-taichung.html", "travel-shanghai.html", "travel-macau.html", "travel-nhatrang.html"}
 
 _PLEX_LINK = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">\n'
