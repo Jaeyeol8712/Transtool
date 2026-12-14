@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "list 또는 grant"
+        description: "list, grant 또는 bucket(K링크 저장 버킷 확인·생성)"
         default: "list"
       ids:
         description: "grant 할 회원 id 앞 8자 (쉼표로 여러 개)"
@@ -32,4 +32,8 @@ jobs:
               AM=$(jq -c --arg i "$ID" '.users[] | select(.id==$i) | .app_metadata + {story_admin: true}' u.json)
               curl -s -o /dev/null -w "$P 관리자 지정: %{http_code}\n" -X PUT "${H[@]}" -H "Content-Type: application/json" "$B/auth/v1/admin/users/$ID" -d "{\"app_metadata\":$AM}"
             done
+          fi
+          if [[ "$ACT" == "bucket" ]]; then
+            curl -s -o /dev/null -w "버킷 만들기: %{http_code}\n" -X POST "${H[@]}" -H "Content-Type: application/json" "$B/storage/v1/bucket" -d '{"id":"klink","name":"klink","public":false,"file_size_limit":262144}'
+            curl -s "${H[@]}" "$B/storage/v1/bucket/klink" | jq -c '{id,public,file_size_limit}'
           fi
