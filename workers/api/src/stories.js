@@ -40,6 +40,12 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
     if (!/^https:\/\/www\.aroundtool\.com\//.test(to)) return json(req, { error: 'bad_to' }, 400);
     return Response.redirect(base(env) + '/auth/v1/authorize?provider=kakao&redirect_to=' + encodeURIComponent(to), 302);
   }
+  // 2026-12-14 구글 로그인 시작(카카오와 같은 방식, Supabase Google provider)
+  if (p === '/auth/google' && req.method === 'GET') {
+    const to = url.searchParams.get('to') || 'https://www.aroundtool.com/story/';
+    if (!/^https:\/\/www\.aroundtool\.com\//.test(to)) return json(req, { error: 'bad_to' }, 400);
+    return Response.redirect(base(env) + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(to), 302);
+  }
   // 로그인 유지: refresh token → 새 access token
   if (p === '/auth/refresh' && req.method === 'POST') {
     let b; try { b = await req.json(); } catch (e) { return json(req, { error: 'bad_json' }, 400); }
