@@ -2204,6 +2204,9 @@ def html_faq_pairs(body):
         if not sm:
             continue
         q = sm.get_text(" ", strip=True)
+        # 2026-12-14: '더 보기'(b-more)로 접은 본문 소제목은 질문이 아니므로 FAQ 구조화 데이터에 넣지 않는다
+        if "b-more" in (d.get("class") or []) and not q.rstrip().endswith("?"):
+            continue
         sm.extract()
         a = d.get_text(" ", strip=True)
         if q and a and len(a) > 10:
