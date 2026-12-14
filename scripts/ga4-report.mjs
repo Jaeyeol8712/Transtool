@@ -555,8 +555,27 @@ async function siteKpi() {
         body: JSON.stringify({ startDate: iso(start), endDate: iso(end), dimensions: ["date"], rowLimit: 100 }) });
       const rows = (await r.json()).rows || [];
       gscDaily = { note: "서치콘솔은 2~3일 늦게 집계", daily: rows.map((x) => ({ date: x.keys[0], impressions: x.impressions, clicks: x.clicks, position: Math.round(x.position * 10) / 10 })) };
+      // 집계된 마지막 날의 구글 노출 상위 10개 글(노출·클릭·평균 순위)
+      const lastDay = rows.length ? rows[rows.length - 1].keys[0] : null;
+      if (lastDay) {
+        const pr = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, {
+          method: "POST", headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ startDate: lastDay, endDate: lastDay, dimensions: ["page"], rowLimit: 200 }) });
+        const prow = (await pr.json()).rows || [];
+        gscDaily.topDate = lastDay;
+        gscDaily.top = prow.sort((a, b) => b.impressions - a.impressions || b.clicks - a.clicks).slice(0, 10)
+          .map((x) => ({ page: x.keys[0].replace(/^https?:\/\/(www\.)?aroundtool\.com/, ""), impressions: x.impressions, clicks: x.clicks, position: Math.round(x.position * 10) / 10 }));
+      }
     }
   } catch (e) { gscDaily = { error: e.message }; }
+  // 네이버 어제 상위 10개 글: 네이버는 노출수 API가 없어 GA4 네이버 유입 세션(=클릭) 기준
+  let naverTop = null;
+  try {
+    const NF = { filter: { fieldName: "sessionSource", stringFilter: { matchType: "CONTAINS", value: "naver", caseSensitive: false } } };
+    const rows = await ga(y, y, ["landingPage"], ["sessions", "totalUsers"], NF, 200);
+    naverTop = { date: iso(y), note: "네이버는 노출수를 제공하는 API가 없어 GA4 네이버 유입 세션(클릭) 기준",
+      top: rows.sort((a, b) => b.m[0] - a.m[0]).slice(0, 10).map((x) => ({ page: x.d[0], sessions: x.m[0], users: x.m[1] })) };
+  } catch (e) { naverTop = { error: e.message }; }
   const g = {};
   try {
     const last = add(kstToday(), -3), t = await token();
@@ -599,7 +618,7 @@ async function siteKpi() {
     organic: { cur: chCur["Organic Search"] || 0, prev: chPrev["Organic Search"] || 0 }, channels: { cur: chCur, prev: chPrev },
     daily: series.map((x) => ({ date: x.d[0], users: x.m[0], sessions: x.m[1] })).sort((a, b) => a.date.localeCompare(b.date)),
     landing: land.map((x) => ({ page: x.d[0], sessions: x.m[0] })), google: g,
-    ai: { cur: aiCur, prev: aiPrev }, klink, media, gscDaily };
+    ai: { cur: aiCur, prev: aiPrev }, klink, media, gscDaily, naverTop };
 }
 
 // ───────── 실행 ─────────
