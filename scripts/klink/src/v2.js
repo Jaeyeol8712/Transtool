@@ -270,6 +270,8 @@ bindPanel = function () {
 if (S.ui.tab === 'saved' || S.ui.tab === 'prep') { S.ui.mineSeg = S.ui.tab; S.ui.tab = 'mine'; }
 
 /* ---------- 시작 화면 ---------- */
+/* 2026-12-14 대표: K링크 시작 화면에 캐릭터 '떠몽이'(하늘색 구름) — 날아 들어와 인사 */
+const MONG_T = { ko: '떠몽이랑 같이 떠나 볼까요?', en: "Let's go with Ttomong!", zh: '和小云一起出发吧！', ja: 'トモンと一緒に出かけよう！' };
 function v2Splash() {
   if (/[?&]trip=/.test(location.search) || location.hash.length > 1) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -278,7 +280,8 @@ function v2Splash() {
   const t = VT(), el = document.createElement('button');
   el.className = 'v2-splash'; el.type = 'button'; el.setAttribute('aria-label', t.skip);
   el.innerHTML = `<span class="all"><span class="box"><span class="ring"></span><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23s-7.2-7.2-7.2-12.6a7.2 7.2 0 0114.4 0C19.2 15.8 12 23 12 23z" fill="#2443E8"/><text class="k" x="12" y="13.6" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="9.6" font-weight="900" fill="#fff">K</text></svg></span>
-    <span class="word">${esc(t.brand)}</span><span class="tag">${esc(t.tag)}</span></span><span class="site">${esc(t.site)}</span>`;
+    <span class="word">${esc(t.brand)}</span><span class="tag">${esc(t.tag)}</span>
+    <span class="mong"><span class="say">${esc(MONG_T[S.lang] || MONG_T.ko)}</span><img src="/klink/img/ttmong.webp?v=2" alt="" width="170" height="170" decoding="async"></span></span><span class="site">${esc(t.site)}</span>`;
   const done = () => { if (!el.isConnected) return; el.classList.add('out'); setTimeout(() => el.remove(), 300); };
   el.onclick = done; document.body.appendChild(el);
   // 2026-12-13 대표: 등장(약 1.85초) → 0.5초 멈춤 → 문구가 '국내·해외 여행지·명소 수'로 바뀜(데이터에서 바로 셈 → 장소가 늘면 자동 반영) → 읽을 시간 뒤 사라짐
