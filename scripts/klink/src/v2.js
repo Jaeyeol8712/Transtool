@@ -273,10 +273,8 @@ if (S.ui.tab === 'saved' || S.ui.tab === 'prep') { S.ui.mineSeg = S.ui.tab; S.ui
 /* 2026-12-14 대표: K링크 시작 화면에 캐릭터 '떠몽이'(하늘색 구름) — 날아 들어와 인사 */
 const MONG_T = { ko: '떠몽이랑 같이 떠나 볼까요?', en: "Let's go with Ttomong!", zh: '和小云一起出发吧！', ja: 'トモンと一緒に出かけよう！' };
 function v2Splash() {
-  if (/[?&]trip=/.test(location.search) || location.hash.length > 1) return;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const day = ymd(new Date());
-  try { if (localStorage.getItem('klink-splash') === day) return; localStorage.setItem('klink-splash', day); } catch (e) { return; }
+  /* 2026-12-14 대표: K링크를 열 때마다 무조건 시작 화면(저장한 여행이 있어도, 바로 가기 주소로 와도). 누르면 바로 넘어감. 움직임 줄이기 설정이면 움직임만 없이 보여 준다 */
+  try { localStorage.setItem('klink-splash', ymd(new Date())); } catch (e) {}
   const t = VT(), el = document.createElement('button');
   el.className = 'v2-splash'; el.type = 'button'; el.setAttribute('aria-label', t.skip);
   el.innerHTML = `<span class="all"><span class="box"><span class="ring"></span><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23s-7.2-7.2-7.2-12.6a7.2 7.2 0 0114.4 0C19.2 15.8 12 23 12 23z" fill="#2443E8"/><text class="k" x="12" y="13.6" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="9.6" font-weight="900" fill="#fff">K</text></svg></span>

@@ -17,7 +17,7 @@ function init() {
   loadAround(() => { if (S.ui.tab !== 'saved') renderPanel(); try { renderStage(true); } catch (e) {} });
   renderChrome(); renderPanel(); safeStage();
   if (course) { try { loadCourse(course); } catch (e) { console.error(e); } try { history.replaceState(null, '', '#' + h); } catch (e) {} }
-  v2Splash();   // 2026-12-07 리디자인: 첫 안내 창 대신 시작 화면(하루 첫 실행)
+  v2Splash();   // 2026-12-07 리디자인: 첫 안내 창 대신 시작 화면 (2026-12-14: 열 때마다)
   if (RESTORED && S.saved.length) toast(KL_UX().resumed(S.saved.length));
   Share.boot();
 }
