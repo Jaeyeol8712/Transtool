@@ -3297,5 +3297,11 @@
   "blowing snow wind Korea",
   "snowstorm wind trees",
   "drifting snow strong wind landscape"
- ]
+ ],
+ "b-1214s-naha": ["Kokusai Dori Naha street", "Naha monorail Yui Rail"],
+ "b-1214s-kouri": ["Kouri Bridge Okinawa", "Manzamo cape Okinawa"],
+ "b-1214s-ktx": ["Gangneung station KTX", "KTX Eum train Gangneung line"],
+ "b-1214s-jeongdong": ["Jeongdongjin beach sunrise", "Jeongdongjin station sea", "Gangneung Gyeongpo beach winter"],
+ "b-1214s-ponagar": ["Po Nagar towers Nha Trang", "Thap Ba Ponagar"],
+ "b-1214s-nhabeach": ["Nha Trang beach", "Nha Trang cable car Vinpearl sea"]
 }
