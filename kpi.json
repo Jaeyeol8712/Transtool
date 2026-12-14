@@ -233,7 +233,7 @@
    "position": 40.1
   }
  ],
- "made": "2026-12-14T10:45:03.872Z",
+ "made": "2026-12-14T13:14:12.005Z",
  "range": "2026-12-07 ~ 2026-12-13",
  "prevRange": "2026-11-30 ~ 2026-12-06",
  "cur": {
@@ -696,5 +696,88 @@
    }
   ],
   "note": "세션 기준. google·naver·daum·bing = 각 검색엔진(자연 검색), ai = ChatGPT·Perplexity 등, direct = 직접 방문, other = SNS·다른 사이트·광고"
+ },
+ "gscDaily": {
+  "note": "서치콘솔은 2~3일 늦게 집계",
+  "daily": [
+   {
+    "date": "2026-11-30",
+    "impressions": 10,
+    "clicks": 1,
+    "position": 19.1
+   },
+   {
+    "date": "2026-12-01",
+    "impressions": 7,
+    "clicks": 0,
+    "position": 58
+   },
+   {
+    "date": "2026-12-02",
+    "impressions": 11,
+    "clicks": 0,
+    "position": 37
+   },
+   {
+    "date": "2026-12-03",
+    "impressions": 4,
+    "clicks": 0,
+    "position": 13.3
+   },
+   {
+    "date": "2026-12-04",
+    "impressions": 4,
+    "clicks": 0,
+    "position": 3.5
+   },
+   {
+    "date": "2026-12-05",
+    "impressions": 6,
+    "clicks": 0,
+    "position": 49.2
+   },
+   {
+    "date": "2026-12-06",
+    "impressions": 6,
+    "clicks": 0,
+    "position": 37.7
+   },
+   {
+    "date": "2026-12-07",
+    "impressions": 18,
+    "clicks": 0,
+    "position": 42.7
+   },
+   {
+    "date": "2026-12-08",
+    "impressions": 5,
+    "clicks": 0,
+    "position": 35.2
+   },
+   {
+    "date": "2026-12-09",
+    "impressions": 4,
+    "clicks": 0,
+    "position": 35
+   },
+   {
+    "date": "2026-12-10",
+    "impressions": 2,
+    "clicks": 0,
+    "position": 36
+   },
+   {
+    "date": "2026-12-11",
+    "impressions": 3,
+    "clicks": 0,
+    "position": 42.7
+   },
+   {
+    "date": "2026-12-12",
+    "impressions": 4,
+    "clicks": 0,
+    "position": 30.8
+   }
+  ]
  }
 }
