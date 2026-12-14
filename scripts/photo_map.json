@@ -710,5 +710,17 @@
  "wind_chill_calculator.html": [
   "b-1213s-blizzard",
   "b-coldwave-1"
+ ],
+ "travel-okinawa.html": [
+  "b-1214s-kouri",
+  "b-1214s-naha"
+ ],
+ "travel-gangneung.html": [
+  "b-1214s-ktx",
+  "b-1214s-jeongdong"
+ ],
+ "travel-nhatrang.html": [
+  "b-1214s-nhabeach",
+  "b-1214s-ponagar"
  ]
 }
