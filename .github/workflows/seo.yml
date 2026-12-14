@@ -1,15 +1,10 @@
 name: SEO 자동화
 
-# main 에 HTML 이 올라갈 때마다, 그리고 매주 월요일 아침에 실행됩니다.
+# 2026-12-14 대표: 수정할 때마다 보내지 말고 하루에 딱 한 번 — 매일 23:17(한국) 지난 24시간 동안 바뀐 글만 모아 한 번에 보낸다.
+# (예전: main 에 HTML 이 올라갈 때마다 + 매주 월요일 → 하루 여러 번 보내 Bing 이 '요청 너무 잦음'으로 막음)
 on:
-  push:
-    branches: [main]
-    paths:
-      - "**.html"
-      - "sitemap.xml"
-      - "feed.xml"
   schedule:
-    - cron: "17 23 * * 0"   # 매주 월요일 08:17 (한국 시간) — 구글·빙 사이트맵 재제출
+    - cron: "17 14 * * *"   # 매일 23:17 (한국 시간) — 네이버·Bing IndexNow + 구글·Bing 사이트맵
   workflow_dispatch:
     inputs:
       submit_all:
@@ -57,8 +52,11 @@ jobs:
           fi
 
       # ── 2. 네이버·Bing 등에 바뀐 페이지 색인 요청 (IndexNow) ──
+      - name: 지난 24시간 기준 커밋 찾기
+        id: base
+        run: echo "sha=$(git rev-list -1 --before='24 hours ago' HEAD)" >> $GITHUB_OUTPUT
+
       - name: IndexNow 전송 (네이버·Bing)
-        if: github.event_name != 'schedule'
         run: |
           if [[ "${{ inputs.submit_all }}" == "true" ]]; then
             node scripts/indexnow.mjs --all | tee -a _seo.log
@@ -68,7 +66,7 @@ jobs:
         env:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           SITE_HOST: ${{ vars.SITE_HOST || 'www.aroundtool.com' }}
-          BEFORE_SHA: ${{ github.event.before }}
+          BEFORE_SHA: ${{ steps.base.outputs.sha }}
 
       # ── 3. 구글 서치콘솔에 사이트맵 제출 (설정한 경우에만) ──
       # 구글 키 없는 인증 (Workload Identity) — Variables 에 GCP_WIF_PROVIDER 가 있을 때만
