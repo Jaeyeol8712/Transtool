@@ -1010,3 +1010,8 @@ html.k-big .modal{zoom:1.1}
 .k-pmore2>summary::-webkit-details-marker{display:none}
 .k-pmore2>summary::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
 .k-pmore2[open]>summary{display:none}
+
+/* 2026-12-14 전국·해외 지도: 처음엔 큰 도시만, 확대하면 단계적으로. 겹치는 이름은 작은 점만 */
+.g-reg.g-h{display:none!important}
+.g-reg.g-x span{display:none}
+.g-reg.g-x i{width:10px!important;height:10px!important;border-width:2px!important;box-shadow:0 0 0 3px rgba(36,67,232,.14)!important}

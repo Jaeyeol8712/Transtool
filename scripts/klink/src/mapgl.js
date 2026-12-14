@@ -24,7 +24,7 @@ const MapGL = (() => {
     map.on('error', e => { if (!inst.ready && e && e.error && /style|Failed to fetch|NetworkError/i.test(String(e.error.message || e.error))) glFail(); });
     map.on('click', e => { const t = e.originalEvent && e.originalEvent.target; if (t && t.closest && t.closest('.gm')) return; if (I === inst && ctx.onBg) ctx.onBg(); });
     map.on('zoom', () => { if (I === inst) labelVis(); });
-    map.on('moveend', () => { if (I === inst && mode === 'region') clusterPins(inst); });
+    map.on('moveend', () => { if (I === inst && mode === 'region') clusterPins(inst); if (I === inst && (mode === 'korea' || mode === 'world')) declutter(inst); });
     map.on('click', 'dist-fill', e => { if (I !== inst || mode !== 'region' || !ctx.onDistrict) return; const t = e.originalEvent && e.originalEvent.target; if (t && t.closest && t.closest('.gm')) return;
       const f = e.features && e.features[0]; if (f && f.properties.id !== ctx.district && map.getZoom() < 13) ctx.onDistrict(f.properties.id); });
     insts.set(el, inst);
@@ -111,14 +111,35 @@ const MapGL = (() => {
     I.el.classList.toggle('gl-dist-off', mode === 'region' && z >= 13.6);
   }
 
+  /* 2026-12-14 지역이 많아져도 깔끔하게: 처음엔 큰 도시만, 확대할수록 작은 도시가 단계적으로 나타난다.
+     보이는 것끼리도 이름표가 겹치면 덜 중요한 쪽은 작은 점만 남긴다. 저장한 장소가 있는 지역은 항상 보인다. */
+  const KR_TOP = ['seoul', 'busan', 'jeju', 'gyeongju', 'gangneung', 'jeonju', 'yeosu', 'sokcho', 'tongyeong', 'incheon', 'daegu', 'gwangju', 'daejeon', 'andong', 'pohang', 'chuncheon', 'mokpo', 'suncheon', 'namhae', 'pyeongchang'];
+  const regPri = r => { const t = KR_TOP.indexOf(r); return (t >= 0 ? t : OV_TOP.has(r) ? 0 : 100) * 1e3 - PLACES.filter(x => x.r === r).length; };
+  function tierOf(ms) {   // 중요도 순위 → 나타나는 확대 단계(0, 0.9, 1.7)
+    const o = ms.slice().sort((a, b) => (+a.getElement().dataset.p) - (+b.getElement().dataset.p)), nTop = mode === 'korea' ? KR_TOP.length : OV_TOP.size;
+    o.forEach((m, k) => { const r = m.getElement().dataset.r, saved = S.saved.some(id => PBY[id] && PBY[id].r === r);
+      m.getElement().dataset.t = saved || k < nTop ? 0 : k < nTop * 2.5 ? 0.9 : 1.7; });
+  }
+  function declutter(inst) {
+    if (inst.baseZ == null) return;
+    const ms = inst.markers.filter(m => m.getElement().classList.contains('g-reg')), z = inst.map.getZoom() - inst.baseZ;
+    ms.forEach(m => { const el = m.getElement(); el.classList.remove('g-x'); el.classList.toggle('g-h', z + 0.05 < +el.dataset.t); });
+    const it = ms.filter(m => !m.getElement().classList.contains('g-h')).map(m => { const el = m.getElement(), sp = el.querySelector('span');
+      return { el, p: +el.dataset.p || 0, a: sp ? sp.getBoundingClientRect() : null, b: el.querySelector('i').getBoundingClientRect() }; }).sort((x, y) => x.p - y.p);
+    const hit = (u, v, g) => u.left < v.right + g && u.right + g > v.left && u.top < v.bottom + g && u.bottom + g > v.top;
+    const keep = [];
+    it.forEach(x => { const ok = x.a && !keep.some(v => hit(x.a, v, 2));
+      if (ok) { keep.push(x.a, x.b); x.el.style.zIndex = 3; } else { x.el.classList.add('g-x'); x.el.style.zIndex = 1; } });
+  }
+  const startDeclutter = inst => { inst.baseZ = inst.map.getZoom(); tierOf(inst.markers.filter(m => m.getElement().classList.contains('g-reg'))); requestAnimationFrame(() => declutter(inst)); };
   /* ---------- 한국 전체 ---------- */
   function showKorea(opts) {
     clearTimeout(focusT);
     ctx = opts || {}; mode = 'korea';
     run(inst => { clear(inst); set3dRaw(inst, false);
       for (const r of KR_IDS) { const n = PLACES.filter(x => x.r === r).length, f = S.saved.filter(id => PBY[id].r === r).length;
-        marker(inst, REGIONS[r].lng, REGIONS[r].lat, mkEl('button', 'g-reg', `<i></i><span>${esc(rn(r))}<small>${T.spots(n)}${f ? ` · <span class="hrt">♥${f}</span>` : ''}</small></span>`, () => ctx.onRegion(r)), 'left', [-9, 0]); }
-      fit([[124.9, 33.1], [130.9, 38.4]], 7.2, 0); labelVis(); });
+        marker(inst, REGIONS[r].lng, REGIONS[r].lat, mkEl('button', 'g-reg', `<i></i><span>${esc(rn(r))}<small>${T.spots(n)}${f ? ` · <span class="hrt">♥${f}</span>` : ''}</small></span>`, () => ctx.onRegion(r)), 'left', [-9, 0]).getElement().dataset.p = regPri(r), inst.markers[inst.markers.length - 1].getElement().dataset.r = r; }
+      fit([[124.9, 33.1], [130.9, 38.4]], 7.2, 0); labelVis(); startDeclutter(inst); });
   }
   /* ---------- 해외 전체 ---------- */
   const OV_TOP = new Set(['tokyo', 'osaka', 'fukuoka', 'sapporo', 'okinawa', 'taipei', 'hongkong', 'shanghai', 'hanoi', 'danang', 'hochiminh', 'bangkok', 'singapore', 'kualalumpur', 'cebu', 'guam']);
@@ -127,8 +148,8 @@ const MapGL = (() => {
     ctx = opts || {}; mode = 'world';
     run(inst => { clear(inst); set3dRaw(inst, false);
       for (const r of OV_IDS) { const f = S.saved.filter(id => PBY[id].r === r).length;
-        marker(inst, REGIONS[r].lng, REGIONS[r].lat, mkEl('button', 'g-reg sm' + (OV_TOP.has(r) || f ? '' : ' minor'), `<i></i><span>${esc(rn(r))}${f ? `<small><span class="hrt">♥${f}</span></small>` : ''}</span>`, () => ctx.onRegion(r)), 'left', [-7, 0]); }
-      fit(OV_IDS.map(r => [REGIONS[r].lng, REGIONS[r].lat]), 6, 0); labelVis(); });
+        marker(inst, REGIONS[r].lng, REGIONS[r].lat, mkEl('button', 'g-reg sm' + (OV_TOP.has(r) || f ? '' : ' minor'), `<i></i><span>${esc(rn(r))}${f ? `<small><span class="hrt">♥${f}</span></small>` : ''}</span>`, () => ctx.onRegion(r)), 'left', [-7, 0]).getElement().dataset.p = regPri(r), inst.markers[inst.markers.length - 1].getElement().dataset.r = r; }
+      fit(OV_IDS.map(r => [REGIONS[r].lng, REGIONS[r].lat]), 6, 0); labelVis(); startDeclutter(inst); });
   }
   /* ---------- 지역·구역 ---------- */
   const ringPts = g => g.flat(2);
