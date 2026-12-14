@@ -1,4 +1,5 @@
-== 2026-12-14T10:45:38Z schedule f052e5dc40d5c34f46cb3470441a7822e971ae49
+== 2026-12-14T10:46:04Z push 7723a4ff01fcdc07f39aa04e1c544ee5e9c30090
+· 전송할 URL이 없습니다. 변경된 HTML이 없습니다.
 · 서비스 계정이 볼 수 있는 속성: sc-domain:aroundtool.com (siteFullUser)
   · GSC_SITE(https://www.aroundtool.com/) 대신 실제 속성 sc-domain:aroundtool.com 을 사용합니다. GitHub 변수 GSC_SITE 를 이 값으로 바꿔 두면 좋습니다.
   ✓ 구글 서치콘솔 — https://www.aroundtool.com/sitemap.xml 제출됨
