@@ -1036,3 +1036,9 @@ html.k-big .modal{zoom:1.1}
 /* 2026-12-14 해외: 구글 지도 */
 .k-send-g{background:#1A73E8;text-decoration:none}.k-send-g:hover{background:#1765CC}
 .k-send-ic.g{background:#fff;color:#1A73E8}
+
+/* 2026-12-14 비회원 안내 (탭을 닫으면 기록이 사라짐) */
+.k-guest{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;max-width:520px;margin:0 auto;background:#141A2E;color:#fff;border-radius:14px;padding:12px 40px 12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.k-guest p{margin:0;font-size:14px;line-height:1.45;flex:1 1 220px}
+.k-guest a{flex-shrink:0;background:#2443E8;color:#fff;font-weight:800;font-size:14px;padding:8px 12px;border-radius:10px;text-decoration:none}
+.k-guest button{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;color:#fff;font-size:20px;cursor:pointer;opacity:.8}

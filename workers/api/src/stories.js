@@ -84,6 +84,34 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
     }).sort((a, b) => (b.joined || '').localeCompare(a.joined || ''));
     return json(req, { data: list });
   }
+  // 2026-12-14 K링크 여행기록 계정 저장: 비공개 Storage 버킷 'klink' 의 <회원id>.json (회원 본인만, 비밀 키로 이 Worker 가 읽고 쓴다)
+  if (p === '/klink/state') {
+    const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
+    const obj = base(env) + '/storage/v1/object/klink/' + u.id + '.json';
+    if (req.method === 'GET') {
+      const r = await fetch(obj, { headers: hdr(env) });
+      if (!r.ok) return json(req, { data: null });
+      let d = null; try { d = await r.json(); } catch (e) {}
+      return json(req, { data: d }, 200, { 'Cache-Control': 'no-store' });
+    }
+    if (req.method === 'PUT') {
+      const raw = await req.text();
+      if (raw.length > 200000) return json(req, { error: 'too_large' }, 413);
+      let d; try { d = JSON.parse(raw); } catch (e) { return json(req, { error: 'bad_json' }, 400); }
+      if (!d || d.v !== 3 || !Array.isArray(d.saved) || d.saved.length > 400) return json(req, { error: 'bad_state' }, 400);
+      const put = () => fetch(obj, { method: 'POST', headers: hdr(env, { 'Content-Type': 'application/json', 'x-upsert': 'true' }), body: raw });
+      let r = await put();
+      if (r.status === 404 || r.status === 400) {   // 버킷이 아직 없으면 비공개로 만든다(처음 한 번)
+        await fetch(base(env) + '/storage/v1/bucket', { method: 'POST', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ id: 'klink', name: 'klink', public: false, file_size_limit: 262144 }) });
+        r = await put();
+      }
+      return r.ok ? json(req, { ok: true }) : json(req, { error: 'storage', status: r.status }, 502);
+    }
+    if (req.method === 'DELETE') {
+      await fetch(base(env) + '/storage/v1/object/klink', { method: 'DELETE', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefixes: [u.id + '.json'] }) });
+      return json(req, { ok: true });
+    }
+  }
   if (p === '/me' && req.method === 'GET') {
     const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
     return json(req, { user: u });
@@ -199,6 +227,7 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
     for (let i = 0; i < paths.length; i += 100) await fetch(base(env) + '/storage/v1/object/stories', { method: 'DELETE', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefixes: paths.slice(i, i + 100) }) });
     const r1 = await sb(env, `stories?user_id=eq.${u.id}`, { method: 'DELETE' });
     if (!r1.ok) return json(req, { error: 'db', status: r1.status }, 502);
+    await fetch(base(env) + '/storage/v1/object/klink', { method: 'DELETE', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefixes: [u.id + '.json'] }) });   // K링크 계정 기록도 지움
     const r2 = await fetch(base(env) + '/auth/v1/admin/users/' + u.id, { method: 'DELETE', headers: hdr(env) });
     if (!r2.ok) return json(req, { error: 'auth', status: r2.status }, 502);
     return json(req, { ok: true, photos: paths.length });

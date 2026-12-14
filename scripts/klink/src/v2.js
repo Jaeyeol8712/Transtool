@@ -146,7 +146,9 @@ ACT.v2reset = () => {
   if (!confirm(t.q)) return;
   track('klink_reset', {});
   clearTimeout(saveT); saveT = null;
-  try { localStorage.removeItem(KEY3); localStorage.removeItem(KEY); localStorage.removeItem('klink-splash'); sessionStorage.setItem('klink-reset', '1'); } catch (e) {}
+  try { localStorage.removeItem(KEY3); sessionStorage.removeItem(KEY3); localStorage.removeItem(KEY); localStorage.removeItem('klink-splash'); sessionStorage.setItem('klink-reset', '1'); } catch (e) {}
+  if (MEMBER) { LEAVING_OK = true; kToken().then(t => t && fetch(K_API + '/klink/state', { method: 'DELETE', keepalive: true, headers: { Authorization: 'Bearer ' + t } })).catch(() => {}).then(() => location.replace(location.pathname)); return; }   // 2026-12-14 계정 기록도 지움
+  LEAVING_OK = true;
   location.replace(location.pathname);
 };
 

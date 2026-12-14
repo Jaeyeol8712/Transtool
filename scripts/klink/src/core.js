@@ -703,9 +703,18 @@ let S = DEFAULT();
 /* 이 기기에 자동 저장 (2026-12-05 대표 승인): 새로고침·뒤로 가기에도 저장한 곳·일정이 남는다. 서버로 보내지 않는다.
    공유 링크(?trip=)로 열었을 때는 그 일정을 먼저 보여 준다. 여행 날짜가 이미 지났으면 같은 길이로 다음 주말로 옮긴다. */
 let RESTORED = false;
+/* 2026-12-14 대표 지시: 회원은 여행기록을 계정(서버)에 저장해 나가도 남고, 비회원은 이 탭에서만(sessionStorage) — 탭을 닫으면 사라진다.
+   회원 = 어라운드툴 로그인 정보(at_story_auth)가 있는 기기. 비회원 기기에 예전에 저장된 기록도 바로 이 규칙을 따른다(이번 탭으로 옮기고 기기 저장은 지움). */
+const K_API = 'https://aroundtool-api.aroundtool.workers.dev';
+const MEMBER = (() => { try { return !!JSON.parse(localStorage.getItem('at_story_auth') || 'null'); } catch (e) { return false; } })();
+const STORE = (() => { try { return MEMBER ? localStorage : sessionStorage; } catch (e) { return null; } })();
+try {
+  if (!MEMBER) { const old = localStorage.getItem(KEY3); if (old && !sessionStorage.getItem(KEY3)) sessionStorage.setItem(KEY3, old); localStorage.removeItem(KEY3); }
+  else if (!localStorage.getItem(KEY3) && sessionStorage.getItem(KEY3)) { localStorage.setItem(KEY3, sessionStorage.getItem(KEY3)); sessionStorage.removeItem(KEY3); }   // 비회원으로 쓰다가 로그인한 탭: 그 기록을 계정으로
+} catch (e) {}
 try {
   localStorage.removeItem(KEY);
-  const raw = localStorage.getItem(KEY3);
+  const raw = STORE && STORE.getItem(KEY3);
   if (raw && !/[?&]trip=/.test(location.search)) {
     const d = JSON.parse(raw), base = DEFAULT();
     if (d && d.v === 3) {
@@ -715,14 +724,74 @@ try {
     }
   }
 } catch (e) { S = DEFAULT(); }
+const LOAD_AT = S._at || 0;   // 2026-12-14 이 기기에서 불러온 기록의 시각(계정 기록과 비교)
 S.ui.mode3d = false;   // 2026-12-12 3D 버튼 뺌 — 켜 둔 기기도 2D로
 S.saved = S.saved.filter(id => PBY[id] || !OV_READY); S.order = (S.order || []).filter(r => REGIONS[r]);
 let saveT = null;
+function stateJSON() { const o = Object.assign({}, S, { v: 3 }); delete o._replan; return JSON.stringify(o); }
 function persist() {
-  clearTimeout(saveT);
-  saveT = setTimeout(() => { try { const o = Object.assign({}, S, { v: 3 }); delete o._replan; localStorage.setItem(KEY3, JSON.stringify(o)); } catch (e) {} }, 300);
+  clearTimeout(saveT); S._at = Date.now();
+  saveT = setTimeout(() => { saveT = null; try { STORE.setItem(KEY3, stateJSON()); } catch (e) {} cloudPush(); guestNote(); }, 300);
 }
-window.addEventListener('pagehide', () => { if (saveT) { clearTimeout(saveT); try { localStorage.setItem(KEY3, JSON.stringify(Object.assign({}, S, { v: 3 }))); } catch (e) {} } });
+window.addEventListener('pagehide', () => { if (saveT) { clearTimeout(saveT); saveT = null; try { STORE.setItem(KEY3, stateJSON()); } catch (e) {} cloudPush(true); } });
+
+/* ── 회원: 계정 저장 (GET/PUT /klink/state). 로그인 토큰은 여행 이야기와 같은 at_story_auth 를 쓰고, 만료가 가까우면 새로 받는다. ── */
+let cloudT = null, cloudBusy = null;
+function kToken() {
+  let a = null; try { a = JSON.parse(localStorage.getItem('at_story_auth') || 'null'); } catch (e) {}
+  if (!a) return Promise.resolve(null);
+  if (a.expires_at - Date.now() / 1e3 > 90) return Promise.resolve(a.access_token);
+  if (!a.refresh_token) return Promise.resolve(null);
+  return fetch(K_API + '/auth/refresh', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: a.refresh_token }) })
+    .then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.access_token) return null; try { localStorage.setItem('at_story_auth', JSON.stringify(j)); } catch (e) {} return j.access_token; }).catch(() => null);
+}
+function cloudPush(now) {
+  if (!MEMBER) return; clearTimeout(cloudT);
+  const go = () => kToken().then(t => { if (!t) return; const body = stateJSON(); if (body.length > 190000) return;
+    return fetch(K_API + '/klink/state', { method: 'PUT', keepalive: body.length < 60000, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t }, body }); }).catch(() => {});
+  if (now) go(); else cloudT = setTimeout(go, 2000);
+}
+function cloudPull() {   // 열 때 계정 기록이 이 기기보다 새로우면 그것으로 바꾼다. 계정이 비어 있으면 이 기기 기록을 올린다.
+  if (!MEMBER || /[?&]trip=/.test(location.search)) return;
+  kToken().then(t => t && fetch(K_API + '/klink/state', { headers: { Authorization: 'Bearer ' + t } })).then(r => r && r.ok ? r.json() : null).then(j => {
+    if (!j) return;
+    const d = j.data;
+    if (!d || d.v !== 3) { if (S.saved.length || S.plan || (S.trips || []).length) cloudPush(true); return; }
+    if ((d._at || 0) <= LOAD_AT) { if (LOAD_AT > (d._at || 0)) cloudPush(true); return; }
+    const base = DEFAULT(), ui = S.ui;
+    S = Object.assign(base, d, { trip: Object.assign(base.trip, d.trip || {}), ui: Object.assign(base.ui, ui, { sel: null }) });
+    S.saved = S.saved.filter(id => PBY[id] || !OV_READY);
+    try { STORE.setItem(KEY3, stateJSON()); } catch (e) {}
+    try { renderAll(); } catch (e) {}
+  }).catch(() => {});
+}
+setTimeout(cloudPull, 600);
+
+/* ── 비회원: 탭을 닫으면 기록이 사라진다는 안내 (처음 저장할 때 한 번) + 나갈 때 브라우저 확인창 ── */
+const GUEST_T = {
+  ko: ['비회원은 이 창을 닫으면 여행기록이 사라져요. 계속 저장하려면 회원가입(로그인)해 주세요.', '로그인하고 저장'],
+  en: ['As a guest, your trip is lost when you close this tab. Sign in to keep it.', 'Sign in to save'],
+  zh: ['未登录时，关闭此页面后行程记录会消失。登录即可保存。', '登录并保存'],
+  ja: ['ゲストはこのタブを閉じると旅行の記録が消えます。保存するにはログインしてください。', 'ログインして保存']
+};
+let LEAVING_OK = false;
+function guestNote() {
+  if (MEMBER || !(S.saved.length || S.plan)) return;
+  try { if (sessionStorage.getItem('klink-guest-note')) return; sessionStorage.setItem('klink-guest-note', '1'); } catch (e) { return; }
+  const t = GUEST_T[S.lang] || GUEST_T.ko, el = document.createElement('div');
+  el.className = 'k-guest'; el.setAttribute('role', 'status');
+  el.innerHTML = `<p></p><a href="/story/?login=1" data-guest-login></a><button type="button" aria-label="닫기">×</button>`;
+  el.querySelector('p').textContent = t[0]; el.querySelector('a').textContent = t[1];
+  el.querySelector('button').onclick = () => el.remove();
+  document.body.appendChild(el); setTimeout(() => el.remove(), 9000);
+  track('klink_guest_note', {});
+}
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-guest-login]'); if (!a) return;
+  LEAVING_OK = true; try { sessionStorage.setItem('story_next', '/klink/'); } catch (x) {} track('klink_guest_login', {}); }, true);
+window.addEventListener('beforeunload', e => {
+  if (MEMBER || LEAVING_OK || !(S.saved.length || S.plan)) return;
+  e.preventDefault(); e.returnValue = '';   // 브라우저 기본 '페이지를 나가시겠어요?' 창 (문구는 브라우저가 정한다)
+});
 
 function savedRegions() {
   const rs = [...new Set(S.saved.map(id => PBY[id].r))];

@@ -125,7 +125,7 @@ function tripsBtn() { const n = tripCount(); return `<button class="k-tripsbtn" 
 }
 /* 공유 링크(?trip=)로 열 때 기기에 있던 여행을 지우지 않고 '내 여행'에 보관 */
 try {
-  if (/[?&]trip=/.test(location.search)) { const d = JSON.parse(localStorage.getItem(KEY3) || 'null');
+  if (/[?&]trip=/.test(location.search)) { const d = JSON.parse((STORE && STORE.getItem(KEY3)) || 'null');
     if (d && d.v === 3) { S.trips = Array.isArray(d.trips) ? d.trips : [];
       if ((d.saved || []).length || d.plan) { const o = { id: d.tripId || ('t' + Date.now().toString(36) + 'x'), at: Date.now() }; TRIP_KEYS.forEach(k => { if (d[k] !== undefined) o[k] = d[k]; });
         S.trips = S.trips.filter(t => t.id !== o.id); S.trips.unshift(o); S.trips = S.trips.slice(0, 10); }

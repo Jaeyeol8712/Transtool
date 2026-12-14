@@ -296,8 +296,8 @@ function viewWrite(q,P){
   app.appendChild(form);drawThumbs();
 }
 /* ── 마이페이지 ── */
-function klinkData(){
-  var d=null;try{d=JSON.parse(localStorage.getItem('klink-v3')||'null')}catch(e){}
+function klinkData(d){
+  if(!d){try{d=JSON.parse(localStorage.getItem('klink-v3')||'null')}catch(e){}}
   if(!d)return [];
   var out=[];
   var cur={saved:d.saved||[],trip:d.trip,plan:d.plan,now:true};if(cur.saved.length)out.push(cur);
@@ -330,16 +330,18 @@ function viewMe(){
     api('/stories?pending=1').then(function(j){var d=j.data||[];rq.querySelector('.lead').textContent=d.length?'확인을 기다리는 글 '+d.length+'개. 제목을 눌러 읽고 공개하거나 반려해 주세요.':'기다리는 글이 없어요.';
       d.forEach(function(p){rq.appendChild(h('div',{class:'row'},[h('div',{class:'tx'},[link('/story/?id='+p.id,'',[p.title]),h('small',{text:(p.author||'여행자')+' · '+(p.region&&RN[p.region]?RN[p.region]+' · ':'')+ago(p.created_at)})]),h('button',{class:'btn brand sm',onclick:function(){review(p.id,'approve')}},['공개'])]))})})}
   // 저장한 K링크
-  var ks=h('section',{class:'sec'},[h('h2',{text:'저장한 K링크'}),h('p',{class:'lead',text:'K링크에서 저장한 장소와 여행이에요. 이 기기(브라우저)에만 저장돼 있어 다른 기기에서는 보이지 않아요.'})]);
+  var ks=h('section',{class:'sec'},[h('h2',{text:'저장한 K링크'}),h('p',{class:'lead',text:'K링크에서 저장한 장소와 여행이에요. 회원 계정에 저장돼서 다른 기기에서 로그인해도 그대로 보여요.'})]);
   app.appendChild(ks);
-  var kd=klinkData();
-  if(!kd.length)ks.appendChild(h('div',{class:'empty'},['이 기기에 저장한 K링크 장소가 없어요. ',h('a',{href:'/klink/'},['K링크 열기'])]));
+  api('/klink/state').then(function(j){
+  var kd=klinkData(j&&j.data&&j.data.v===3?j.data:null);
+  if(!kd.length)ks.appendChild(h('div',{class:'empty'},['아직 저장한 K링크 장소가 없어요. ',h('a',{href:'/klink/'},['K링크 열기'])]));
   else places().then(function(P){kd.forEach(function(t,i){
     var regs=[],names=[];t.saved.forEach(function(id){var x=P[id];if(!x)return;names.push(x[0]);if(regs.indexOf(x[1])<0)regs.push(x[1])});
     var ttl=(regs.length?regs.slice(0,3).map(function(r){return RN[r]||r}).join(' · '):'여행')+(t.now?' (지금 여행)':'');
     var dt=t.trip&&t.trip.start?(t.trip.start+' ~ '+(t.trip.end||'')):'';
     ks.appendChild(h('div',{class:'row',style:'display:block'},[h('div',{class:'tx'},[h('b',{text:ttl}),h('small',{text:[dt,'장소 '+names.length+'곳',t.plan?'일정 있음':''].filter(Boolean).join(' · ')})]),h('div',{class:'pl'},names.slice(0,12).map(function(n){return h('span',{text:n})}).concat(names.length>12?[h('span',{text:'+'+(names.length-12)})]:[]))]));
   });ks.appendChild(h('div',{class:'acts',style:'border-top:0'},[h('a',{class:'btn ghost sm',href:'/klink/'},['K링크에서 열기'])]))});
+  });
   // 내 정보와 권한
   var rows=[
     ['가입 유형',(ME.providers||[ME.provider]).map(pv).join(' · ')+' 로그인'+(ME.admin?' (관리자)':' (일반 회원)')],
@@ -349,7 +351,8 @@ function viewMe(){
     ['할 수 있는 것','여행 이야기 쓰기 · 고치기 · 지우기, 공유하기 (읽기는 누구나)'],
     ['이용 한도','하루 글 5개 · 사진 30장 (글당 사진 5장)'],
     ['포인트','준비 중이에요. 시작하면 이곳에서 내역을 볼 수 있어요.'],
-    ['기기에만 있는 정보','K링크 저장 장소·여행, 쓰다 만 글은 이 브라우저에만 있고 서버로 보내지 않아요.']
+    ['K링크 여행기록','저장한 장소·일정·여행 목록은 회원 계정에 저장돼요. 탈퇴하면 함께 지워져요. (비회원은 창을 닫으면 사라져요)'],
+    ['기기에만 있는 정보','쓰다 만 글은 이 브라우저에만 있고 서버로 보내지 않아요.']
   ];
   var tb=h('tbody');rows.forEach(function(r){tb.appendChild(h('tr',null,[h('th',{scope:'row',text:r[0]}),h('td',{text:r[1]})]))});
   app.appendChild(h('section',{class:'sec'},[h('h2',{text:'내 정보와 권한'}),h('table',{class:'kv'},[tb]),
@@ -360,7 +363,7 @@ function viewMe(){
       mem.querySelector('.lead').textContent='전체 '+d.length+'명 · '+Object.keys(c).map(function(k){return pv(k)+' '+c[k]+'명'}).join(' · ');
       d.forEach(function(x){mem.appendChild(h('div',{class:'row'},[h('div',{class:'tx'},[h('b',{text:x.name+(x.me?' (나)':'')}),h('small',{text:x.providers.map(pv).join('·')+' 가입 · '+fmtDay(x.joined)+' · 마지막 로그인 '+(x.last?ago(x.last):'-')})]),h('span',{class:'mem-b'+(x.admin?' ad':''),text:x.admin?'관리자':'회원'})]))})})}
   // 탈퇴
-  app.appendChild(h('section',{class:'sec'},[h('h2',{text:'회원 탈퇴'}),h('p',{class:'lead',text:'탈퇴하면 내가 쓴 글과 사진이 모두 지워지고 되돌릴 수 없어요. 이 기기의 K링크 저장 내용은 그대로 남아요.'}),
+  app.appendChild(h('section',{class:'sec'},[h('h2',{text:'회원 탈퇴'}),h('p',{class:'lead',text:'탈퇴하면 내가 쓴 글과 사진, 계정에 저장한 K링크 여행기록이 모두 지워지고 되돌릴 수 없어요.'}),
     h('button',{class:'btn ghost danger',onclick:quit},['탈퇴하기'])]));
 }
 function quit(){
@@ -373,7 +376,7 @@ function quit(){
 }
 function route(){
   var q=new URLSearchParams(location.search);
-  if(q.get('login')){if(!ME){document.title='로그인 | 어라운드툴';return viewLogin('여행 이야기 쓰기와 마이페이지에 쓰여요.','/story/','어라운드툴 시작하기')}history.replaceState(null,'','/story/');q=new URLSearchParams('')}
+  if(q.get('login')){if(!ME){document.title='로그인 | 어라운드툴';var nx0='/story/';try{nx0=sessionStorage.getItem('story_next')||'/story/'}catch(e){}return viewLogin('여행 이야기 쓰기, K링크 여행기록 저장, 마이페이지에 쓰여요.',nx0,'어라운드툴 시작하기')}history.replaceState(null,'','/story/');q=new URLSearchParams('')}
   if(ME&&ME.need_nick)return viewNick(true);
   if(q.get('nick')&&ME)return viewNick(false);
   document.title='여행 이야기 | 어라운드툴';
