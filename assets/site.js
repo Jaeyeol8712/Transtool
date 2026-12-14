@@ -325,12 +325,23 @@
     var box=document.getElementById('at-auth'); if(!box) return;
     var a=JSON.parse(localStorage.getItem('at_story_auth')||'null'), me=JSON.parse(localStorage.getItem('at_story_me')||'null');
     var login=box.querySelector('.at-login');
-    if(a && me && me.name){
+    /* 2026-12-14 수정: 로그인 직후 원래 보던 글로 바로 돌아오면 at_story_me 가 아직 없어 헤더가 '로그인'으로 남던 문제 → 여기서 /me 로 채운다 */
+    if(a && a.access_token && !(me && me.name) && (a.expires_at||0)-Date.now()/1e3>30){
+      fetch('https://aroundtool-api.aroundtool.workers.dev/me',{headers:{Authorization:'Bearer '+a.access_token}})
+        .then(function(r){return r.ok?r.json():null}).then(function(j){
+          var u=j&&j.user; if(!u) return;
+          var m=u.need_nick?{name:'닉네임 정하기',pic:u.pic}:u;
+          try{localStorage.setItem('at_story_me',JSON.stringify(m))}catch(x){}
+          if(m.name) drawMe(m);
+        }).catch(function(){});
+    }
+    function drawMe(me){
       box.innerHTML='';
       var l=document.createElement('a'); l.className='at-me'; l.href='/story/?me=1'; l.setAttribute('aria-label','마이페이지 ('+me.name+')');
       var im; if(me.pic){im=document.createElement('img'); im.src=me.pic; im.alt='';} else im=document.createElement('i');
       var s=document.createElement('span'); s.textContent=me.name; l.appendChild(im); l.appendChild(s); box.appendChild(l);
-    } else if(login){
+    }
+    if(a && me && me.name){ drawMe(me); } else if(login){
       /* 2026-12-14 구글 로그인 추가: 로그인 버튼 → 카카오·구글 고르는 창 */
       var go=function(prov){
         try{sessionStorage.setItem('story_next',location.pathname+location.search)}catch(x){}
