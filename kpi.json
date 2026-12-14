@@ -233,7 +233,7 @@
    "position": 40.1
   }
  ],
- "made": "2026-12-14T13:14:12.005Z",
+ "made": "2026-12-14T13:14:59.357Z",
  "range": "2026-12-07 ~ 2026-12-13",
  "prevRange": "2026-11-30 ~ 2026-12-06",
  "cur": {
@@ -777,6 +777,89 @@
     "impressions": 4,
     "clicks": 0,
     "position": 30.8
+   }
+  ],
+  "topDate": "2026-12-12",
+  "top": [
+   {
+    "page": "/season-gunsan-isungdang.html",
+    "impressions": 1,
+    "clicks": 0,
+    "position": 20
+   },
+   {
+    "page": "/travel-chiangmai.html",
+    "impressions": 1,
+    "clicks": 0,
+    "position": 69
+   },
+   {
+    "page": "/travel-hakodate.html",
+    "impressions": 1,
+    "clicks": 0,
+    "position": 28
+   },
+   {
+    "page": "/travel-namhae-german-village.html",
+    "impressions": 1,
+    "clicks": 0,
+    "position": 6
+   }
+  ]
+ },
+ "naverTop": {
+  "date": "2026-12-13",
+  "note": "네이버는 노출수를 제공하는 API가 없어 GA4 네이버 유입 세션(클릭) 기준",
+  "top": [
+   {
+    "page": "/japan_travel_calculator.html",
+    "sessions": 5,
+    "users": 5
+   },
+   {
+    "page": "/travel-singapore.html",
+    "sessions": 5,
+    "users": 5
+   },
+   {
+    "page": "/travel-yeosu.html",
+    "sessions": 5,
+    "users": 5
+   },
+   {
+    "page": "/",
+    "sessions": 4,
+    "users": 2
+   },
+   {
+    "page": "(not set)",
+    "sessions": 3,
+    "users": 3
+   },
+   {
+    "page": "/travel-jeonju.html",
+    "sessions": 3,
+    "users": 3
+   },
+   {
+    "page": "/travel-okinawa.html",
+    "sessions": 3,
+    "users": 3
+   },
+   {
+    "page": "/travel-tokyo.html",
+    "sessions": 3,
+    "users": 3
+   },
+   {
+    "page": "/increase_decrease_calculator",
+    "sessions": 2,
+    "users": 2
+   },
+   {
+    "page": "/kerosene_heating_cost_calculator.html",
+    "sessions": 2,
+    "users": 2
    }
   ]
  }
