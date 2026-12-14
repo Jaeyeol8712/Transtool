@@ -6,6 +6,16 @@ import json as _jm, hashlib
 # 2026-12-13 언어 나눠 받기: 본문에는 한국어(+영어 이름, 해외는 현지어 이름)만 싣고, 영어·중국어·일본어 설명/이름은 klink/i18n/<언어>.js 로 나눠
 #   그 언어로 볼 때만 받는다(main 앞의 작은 스크립트가 미리 붙이고, 도중에 언어를 바꾸면 core.js plLoad 가 받아 다시 그린다).
 _P = _jm.load(open(os.path.join(root, 'build', 'places.json'), encoding='utf-8'))
+# 2026-12-14 해외 장소 중국어·일본어 설명: build_overseas.py 가 places.json 을 다시 만들어도 남도록 따로 두고 여기서 채운다
+_DI = os.path.join(root, 'build', 'desc_i18n.json')
+if os.path.exists(_DI):
+    _DIJ = _jm.load(open(_DI, encoding='utf-8'))
+    for _p in _P:
+        _t = _DIJ.get(_p['id'])
+        if _t:
+            _p.setdefault('d', {})
+            if not _p['d'].get('zh'): _p['d']['zh'] = _t[0]
+            if not _p['d'].get('ja'): _p['d']['ja'] = _t[1]
 _ovr = (_jm.load(open(os.path.join(root, 'build', 'overseas.json'), encoding='utf-8')) or {}).get('regions', {}) if os.path.exists(os.path.join(root, 'build', 'overseas.json')) else {}
 _LOCAL = {'jp': 'ja', 'tw': 'zh', 'hk': 'zh', 'mo': 'zh', 'cn': 'zh'}
 _packs = {'en': {}, 'zh': {}, 'ja': {}}
