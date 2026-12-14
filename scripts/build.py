@@ -2999,8 +2999,9 @@ def build_home():
   <div class="ah-khero-tx">
     <p class="ah-khero-eb"><span class="ah-klink-mark">{K_MARK}</span><span><b>K링크</b> 여행 일정 플래너</span></p>
     <h1 id="ah-h1">가고 싶은 곳만 고르면 <br>여행 일정이 나와요</h1>
-    <p class="ah-khero-lead">지도에서 관광지·맛집을 저장하면 거리와 운영 시간을 따져 날짜별 동선과 숙소 위치를 짜 드려요. 가입 없이 무료.</p>
-    <a class="ah-khero-cta ah-kgo" href="/klink/"><span class="ah-kgo-t">K링크 이용하기</span><span class="ah-kgo-s">가입 없이 무료</span><span class="ah-kgo-ar" aria-hidden="true">→</span></a>
+    <p class="ah-khero-lead">지도에서 장소만 저장하면 날짜별 코스와 입장료·식비·교통 예상 경비, 숙소 위치까지 자동으로 짜 드려요.</p>
+    <ol class="ah-kauto" aria-label="K링크로 여행 준비하는 순서"><li><i>1</i>장소 고르기</li><li><i>2</i>코스 자동</li><li><i>3</i>경비 자동 계산</li></ol>
+    <a class="ah-khero-cta ah-kgo" href="/klink/"><span class="ah-kgo-t">K링크 이용하기</span><span class="ah-kgo-s">코스부터 경비까지 한 번에</span><span class="ah-kgo-ar" aria-hidden="true">→</span></a>
   </div>
   <div class="ah-kbox" aria-label="K링크 여행지 바로 가기">{dest}</div>
 </section>

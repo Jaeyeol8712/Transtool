@@ -1791,3 +1791,14 @@ html body.b.mag.trip .at-spot-see li{border-radius:0}
 .at-lg-k{background:#FEE500;color:#191919;border:0}.at-lg-g{background:#fff;color:#1F1F1F;border:1px solid #747775}.at-lg-g svg{width:18px;height:18px}
 .at-lg-box small{color:#4E5872;font-size:.8rem;margin-top:6px}.at-lg-box small a{color:#4E5872}
 .at-lg-x{position:absolute;top:8px;right:10px;width:36px;height:36px;border:0;background:none;font-size:1.5rem;color:#4E5872;cursor:pointer}
+/* 2026-12-14 대표: '가입 없이 무료' 대신 K링크 장점(코스부터 경비까지 자동) */
+.ah-kauto{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 1rem;padding:0;list-style:none}
+.ah-kauto li{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 6px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:.86rem;font-weight:700;white-space:nowrap}
+.ah-kauto li+li::before{content:"›";margin:0 4px 0 -2px;opacity:.7;order:-1}
+.ah-kauto i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#FFE066;color:#1d2bb8;font-style:normal;font-size:.75rem;font-weight:900}
+@media (max-width:43.99rem){
+.ah-khero .ah-kauto{grid-column:1/-1!important;grid-row:3!important;margin:2px 0 0!important;gap:4px}
+.ah-khero .ah-kauto li{font-size:12.5px;padding:4px 9px 4px 4px}
+.ah-khero .ah-kgo{grid-row:4!important}
+.ah-khero .ah-kbox{grid-row:5!important}
+}
