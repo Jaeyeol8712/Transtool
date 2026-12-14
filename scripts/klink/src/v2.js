@@ -184,20 +184,40 @@ ACT.myAgain = () => { const [a] = nextWeekend(), n = S.trip ? Math.max(0, Math.r
   if (typeof tripStash === 'function') { const keep = tripSnap(); tripList().unshift(Object.assign(keep, { id: 't' + Date.now().toString(36) + 'p' })); }
   S.trip.start = a; S.trip.end = ymd(e); S.plan = null; S.tripId = null; persist(); track('klink_my_again', {}); go('saved'); };
 /* 후기 틀: 제목·지역·날짜별 다녀온 곳을 채우고, 느낀 점을 적을 자리를 나눠 둔다. 여행 이야기 쓰기의 초안(story_draft)으로 넘긴다. */
-ACT.myReview = () => {
-  const m = MYT(), P = S.plan, ds = tripDates(), rs = tripOrder().filter(Boolean);
-  const name = rs.slice(0, 3).map(r => (REGIONS[r] && REGIONS[r].t ? REGIONS[r].t[0] : rn(r))).join('·');
-  const lines = [];
-  if (P) P.days.forEach((d, k) => { const ids = [...new Set(scheduleDay(P, k).rows.map(o => o.e && o.e.id && PBY[o.e.id] ? o.e.id : null).filter(Boolean))];
-    lines.push(`${k + 1}일차 · ${F.date(d.date)} · ${(REGIONS[d.r] && REGIONS[d.r].t ? REGIONS[d.r].t[0] : rn(d.r))}: ${ids.map(id => PBY[id].n.ko).join(' → ') || '자유 일정'}`); });
-  else lines.push(S.saved.filter(id => PBY[id]).map(id => PBY[id].n.ko).join(', '));
-  const body = ['■ 여행 코스 (K링크 일정에서 불러왔어요. 실제로 간 곳에 맞게 고쳐 주세요)', ...lines, '', '■ 가장 좋았던 곳과 이유', '', '', '■ 아쉬웠던 점', '', '', '■ 다음에 가는 사람에게 팁 (이동·시간·비용)', '', ''].join('\n');
-  const draft = { t: m.rvT(name, F.nights(ds.length)).replace(/\s+/g, ' ').slice(0, 60), r: rs[0] || '', b: body, from: 'klink' };
+/* 2026-12-14 대표: 후기에는 실제로 간 곳만 — 고르는 창에서 날짜별 장소를 체크(저장한 곳은 미리 체크, K링크가 끼워 넣은 식사 장소 등은 비워 둠) */
+const RV_T = {
+  ko: { h: '후기에 넣을 곳 고르기', sub: '실제로 다녀온 곳만 체크해 주세요. 나중에 글에서 고칠 수도 있어요.', go: n => `고른 ${n}곳으로 후기 쓰기`, none: '간 곳 없이 쓰기', free: '(다녀온 곳을 직접 적어 주세요)' },
+  en: { h: 'Pick places for your review', sub: 'Check only the places you actually visited. You can edit later.', go: n => `Write with ${n} places`, none: 'Write without places', free: '(write the places you visited)' },
+  zh: { h: '选择要写进游记的地点', sub: '只勾选实际去过的地点，之后也可以修改。', go: n => `用 ${n} 个地点写游记`, none: '不选地点直接写', free: '（请自行填写去过的地点）' },
+  ja: { h: '口コミに入れる場所を選ぶ', sub: '実際に行った場所だけチェックしてください。あとで直せます。', go: n => `${n}か所で口コミを書く`, none: '場所なしで書く', free: '（行った場所を書いてください）' }
+};
+function reviewDays() { const P = S.plan; if (!P) return [];
+  return P.days.map((d, k) => ({ k, date: d.date, r: d.r, ids: [...new Set(scheduleDay(P, k).rows.map(o => o.e && o.e.id && PBY[o.e.id] ? o.e.id : null).filter(Boolean))] })); }
+const krName = r => (REGIONS[r] && REGIONS[r].t ? REGIONS[r].t[0] : rn(r));
+function reviewWrite(pick) {
+  const m = MYT(), rt = RV_T[S.lang] || RV_T.ko, ds = tripDates(), rs = tripOrder().filter(Boolean), days = reviewDays(), lines = [];
+  if (days.length) days.forEach(d => { const ids = d.ids.filter(id => pick.has(id)); lines.push(`${d.k + 1}일차 · ${F.date(d.date)} · ${krName(d.r)}: ${ids.length ? ids.map(id => PBY[id].n.ko).join(' → ') : rt.free}`); });
+  else { const ids = S.saved.filter(id => PBY[id] && pick.has(id)); lines.push(ids.length ? ids.map(id => PBY[id].n.ko).join(', ') : rt.free); }
+  const usedR = rs.filter(r => days.length ? days.some(d => d.r === r && d.ids.some(id => pick.has(id))) : true), R2 = usedR.length ? usedR : rs;
+  const body = ['■ 다녀온 코스 (K링크 일정에서 불러왔어요)', ...lines, '', '■ 가장 좋았던 곳과 이유', '', '', '■ 아쉬웠던 점', '', '', '■ 다음에 가는 사람에게 팁 (이동·시간·비용)', '', ''].join('\n');
+  const draft = { t: m.rvT(R2.slice(0, 3).map(krName).join('·'), F.nights(ds.length)).replace(/\s+/g, ' ').slice(0, 60), r: R2[0] || '', b: body, from: 'klink' };
   try { const old = JSON.parse(localStorage.getItem('story_draft') || 'null');
     if (old && old.b && old.b.trim() && old.from !== 'klink' && !confirm(m.draftQ)) return;
     localStorage.setItem('story_draft', JSON.stringify(draft)); } catch (e) {}
-  track('klink_review_start', { member: MEMBER });
+  track('klink_review_start', { member: MEMBER, n: pick.size });
   LEAVING_OK = true; location.href = '/story/?write=1';
+}
+ACT.myReview = () => {
+  const rt = RV_T[S.lang] || RV_T.ko, days = reviewDays(), saved = new Set(S.saved);
+  const groups = days.length ? days : [{ k: -1, ids: S.saved.filter(id => PBY[id]) }];
+  openModal(`<h2 class="h2" style="margin-bottom:4px">${esc(rt.h)}</h2><p class="lead" style="margin-bottom:12px">${esc(rt.sub)}</p>
+    <div class="rv-pick">${groups.map(g => `${g.k >= 0 ? `<div class="rv-day">${esc(T.day(g.k + 1))} · ${esc(F.date(g.date))} · ${esc(rn(g.r))}</div>` : ''}${g.ids.map(id => `<label class="rv-row"><input type="checkbox" value="${id}" ${saved.has(id) ? 'checked' : ''}><span>${esc(pn(id))}</span></label>`).join('')}`).join('')}</div>
+    <button class="btn block" style="margin-top:14px" data-rv="go"></button>`, md => {
+    const box = () => [...md.querySelectorAll('.rv-row input')], btn = md.querySelector('[data-rv="go"]');
+    const sync = () => { const n = box().filter(x => x.checked).length; btn.textContent = n ? rt.go(n) : rt.none; };
+    box().forEach(x => x.onchange = sync); sync();
+    btn.onclick = () => { const pick = new Set(box().filter(x => x.checked).map(x => x.value)); closeModal(); reviewWrite(pick); };
+  });
 };
 /* 2026-12-12 대표: 여행 기록 모두 지우기 — 이 기기에 저장된 K링크 기록(저장한 곳·일정·여행 목록·준비물)을 지워 처음 상태로 */
 const RESET_T = {
