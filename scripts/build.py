@@ -1875,6 +1875,10 @@ def klink_auto_course(rid, P):
              "days": [{"d": f"DAY {i + 1}", "t": "가까운 곳끼리", "ids": [q["id"] for q in d]} for i, d in enumerate(days)]}]
 
 
+# 2026-12-14 (아이디어 16) 장소 id → scripts/photos.json 사진 이름 (위키미디어 공용 무료 사진, 사람 얼굴 위주 사진 제외, 직접 보고 고름)
+PLACE_PHOTOS = json.load(open("scripts/klink/place_photos.json", encoding="utf-8")) if os.path.exists("scripts/klink/place_photos.json") else {}
+
+
 def klink_spots(regions=None):
     """around.json 의 spots: 장소 id → {s: 어라운드툴 명소 안내, g: 가이드에서 나온 줄, f/t/gu: 이 장소를 다룬 글}. 안내가 없는 곳은 spots_todo.json 에 남긴다."""
     P, zone = klink_places()
@@ -1892,6 +1896,10 @@ def klink_spots(regions=None):
         g = guide_for(pl)
         if g:
             o["g"] = g
+        if "s" not in o and PLACE_PHOTOS.get(pl["id"]):   # 2026-12-14 (아이디어 16) 명소 안내가 아직 없는 장소도 대표 사진만 먼저
+            ph = spot_photo(PLACE_PHOTOS[pl["id"]])
+            if ph:
+                o["s"] = {"photo": ph}
         if o:
             out[pl["id"]] = o
         if pl["id"] not in SPOTS:
