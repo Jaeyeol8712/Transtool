@@ -3298,10 +3298,441 @@
   "snowstorm wind trees",
   "drifting snow strong wind landscape"
  ],
- "b-1214s-naha": ["Kokusai Dori Naha street", "Naha monorail Yui Rail"],
- "b-1214s-kouri": ["Kouri Bridge Okinawa", "Manzamo cape Okinawa"],
- "b-1214s-ktx": ["Gangneung station KTX", "KTX Eum train Gangneung line"],
- "b-1214s-jeongdong": ["Jeongdongjin beach sunrise", "Jeongdongjin station sea", "Gangneung Gyeongpo beach winter"],
- "b-1214s-ponagar": ["Po Nagar towers Nha Trang", "Thap Ba Ponagar"],
- "b-1214s-nhabeach": ["Nha Trang beach", "Nha Trang cable car Vinpearl sea"]
+ "b-1214s-naha": [
+  "Kokusai Dori Naha street",
+  "Naha monorail Yui Rail"
+ ],
+ "b-1214s-kouri": [
+  "Kouri Bridge Okinawa",
+  "Manzamo cape Okinawa"
+ ],
+ "b-1214s-ktx": [
+  "Gangneung station KTX",
+  "KTX Eum train Gangneung line"
+ ],
+ "b-1214s-jeongdong": [
+  "Jeongdongjin beach sunrise",
+  "Jeongdongjin station sea",
+  "Gangneung Gyeongpo beach winter"
+ ],
+ "b-1214s-ponagar": [
+  "Po Nagar towers Nha Trang",
+  "Thap Ba Ponagar"
+ ],
+ "b-1214s-nhabeach": [
+  "Nha Trang beach",
+  "Nha Trang cable car Vinpearl sea"
+ ],
+ "seoul-gbg": [
+  "Gyeongbokgung Palace",
+  "경복궁"
+ ],
+ "gunsan-gs-museum": [
+  "Gunsan Modern History Museum",
+  "군산근대역사박물관"
+ ],
+ "mokpo-mp-cable": [
+  "Mokpo Marine Cable Car",
+  "목포해상케이블카"
+ ],
+ "danyang-dy-dodam": [
+  "Dodamsambong Peaks",
+  "도담삼봉"
+ ],
+ "pohang-ph-spacewalk": [
+  "Space Walk",
+  "스페이스워크"
+ ],
+ "sokcho-sc-seorak-cable": [
+  "Seorak Cable Car",
+  "설악산 케이블카"
+ ],
+ "daegu-dg-eworld": [
+  "E-World & 83 Tower",
+  "이월드·83타워"
+ ],
+ "chuncheon-cc-skywalk": [
+  "Soyanggang Skywalk",
+  "소양강 스카이워크"
+ ],
+ "tongyeong-ty-cablecar": [
+  "Tongyeong Cable Car",
+  "통영케이블카"
+ ],
+ "ulsan-ul-taehwagang": [
+  "Taehwagang National Garden",
+  "태화강 국가정원"
+ ],
+ "damyang-dm-juknokwon": [
+  "Juknokwon Bamboo Garden",
+  "죽녹원"
+ ],
+ "gapyeong-gp-nami": [
+  "Nami Island",
+  "남이섬"
+ ],
+ "incheon-ic-jjajang-museum": [
+  "Jajangmyeon Museum",
+  "짜장면박물관"
+ ],
+ "andong-ad-hahoe": [
+  "Andong Hahoe Village",
+  "안동 하회마을"
+ ],
+ "namhae-nh-german": [
+  "Namhae German Village",
+  "남해 독일마을"
+ ],
+ "daejeon-dj-hanbat": [
+  "Daejeon Hanbat Arboretum",
+  "대전 한밭수목원"
+ ],
+ "wonju-wj-museumsan": [
+  "Wonju Museum SAN",
+  "원주 뮤지엄 산"
+ ],
+ "cheongju-cj-cheongnamdae": [
+  "Cheongnamdae",
+  "청남대"
+ ],
+ "paju-pj-majang": [
+  "Paju Majang Lake Suspension Bridge",
+  "파주 마장호수 출렁다리"
+ ],
+ "suncheon-sc-garden": [
+  "Suncheonman National Garden",
+  "순천만국가정원"
+ ],
+ "suwon-sw-haenggung": [
+  "Hwaseong Haenggung Palace",
+  "수원 화성행궁"
+ ],
+ "jecheon-jc-uirimji": [
+  "Uirimji Reservoir",
+  "제천 의림지"
+ ],
+ "pocheon-pc-sanjeong": [
+  "Pocheon Sanjeong Lake",
+  "포천 산정호수"
+ ],
+ "geoje-geoje-windhill": [
+  "Windy Hill",
+  "바람의 언덕"
+ ],
+ "yangyang-yangyang-naksansa": [
+  "Naksansa Temple",
+  "낙산사"
+ ],
+ "pyeongchang-pyeongchang-woljeongsa": [
+  "Woljeongsa Temple",
+  "월정사"
+ ],
+ "jeongseon-jeongseon-byeongbangchi": [
+  "Byeongbangchi Skywalk",
+  "병방치 스카이워크"
+ ],
+ "taean-taean-kkotji": [
+  "Kkotji Beach",
+  "꽃지해수욕장"
+ ],
+ "boryeong-boryeong-daecheon": [
+  "Daecheon Beach",
+  "대천해수욕장"
+ ],
+ "gongju-gongju-gongsanseong": [
+  "Gongsanseong Fortress",
+  "공산성"
+ ],
+ "ganghwa-ganghwa-dolmen": [
+  "Ganghwa Dolmen Site",
+  "강화 고인돌 유적"
+ ],
+ "jinju-jinju-fortress": [
+  "Jinjuseong Fortress",
+  "진주성"
+ ],
+ "samcheok-samcheok-hwanseon": [
+  "Hwanseongul Cave",
+  "환선굴"
+ ],
+ "yeongwol-yeongwol-cheongnyeongpo": [
+  "Cheongnyeongpo",
+  "청령포"
+ ],
+ "hadong-hadong-ssanggyesa": [
+  "Ssanggyesa Temple",
+  "쌍계사"
+ ],
+ "boseong-boseong-daehan": [
+  "Daehan Dawon Tea Plantation",
+  "대한다원(보성녹차밭)"
+ ],
+ "yangpyeong-yangpyeong-dumulmeori": [
+  "Dumulmeori",
+  "두물머리"
+ ],
+ "donghae-donghae-chuam": [
+  "Chuam Candlestick Rock",
+  "추암 촛대바위"
+ ],
+ "gurye-gurye-hwaeomsa": [
+  "Hwaeomsa Temple",
+  "화엄사"
+ ],
+ "goseong-goseong-unification": [
+  "Goseong Unification Observatory",
+  "고성 통일전망대"
+ ],
+ "inje-inje-birch": [
+  "Wondae-ri Birch Forest",
+  "원대리 자작나무숲"
+ ],
+ "hongcheon-hongcheon-sutasa": [
+  "Sutasa Temple",
+  "수타사"
+ ],
+ "gangjin-gangjin-dasan": [
+  "Dasan Chodang",
+  "다산초당"
+ ],
+ "haenam-haenam-ttangkkeut": [
+  "Ttangkkeut Village (Land's End)",
+  "땅끝마을"
+ ],
+ "wando-wando-cheongsando": [
+  "Cheongsando Island",
+  "청산도"
+ ],
+ "jindo-jindo-sea": [
+  "Jindo Sea Parting Road",
+  "진도 신비의 바닷길"
+ ],
+ "gochang-gochang-seonunsa": [
+  "Seonunsa Temple",
+  "선운사"
+ ],
+ "buan-buan-chaeseokgang": [
+  "Chaeseokgang Cliffs",
+  "채석강"
+ ],
+ "muju-muju-deogyusan": [
+  "Deogyusan Gondola",
+  "덕유산 곤돌라"
+ ],
+ "iksan-iksan-mireuksa": [
+  "Mireuksa Temple Site",
+  "미륵사지"
+ ],
+ "yeongju-yeongju-buseoksa": [
+  "Buseoksa Temple",
+  "부석사"
+ ],
+ "mungyeong-mungyeong-saejae": [
+  "Mungyeong Saejae",
+  "문경새재"
+ ],
+ "yeongdeok-yeongdeok-haemaji": [
+  "Haemaji Park & Changpomal Lighthouse",
+  "해맞이공원·창포말등대"
+ ],
+ "uljin-uljin-bulyeongsa": [
+  "Bulyeongsa Temple",
+  "불영사"
+ ],
+ "miryang-miryang-yeongnamnu": [
+  "Yeongnamnu Pavilion",
+  "영남루"
+ ],
+ "seosan-seosan-haemi": [
+  "Haemieupseong Fortress",
+  "해미읍성"
+ ],
+ "yeoju-yeoju-yeongneung": [
+  "Tomb of King Sejong (Yeongneung)",
+  "세종대왕릉(영릉)"
+ ],
+ "icheon-icheon-ceramic": [
+  "Icheon Ceramic Art Village",
+  "이천 도자예술마을"
+ ],
+ "cheongsong-cheongsong-juwangsan": [
+  "Juwangsan National Park",
+  "주왕산"
+ ],
+ "ulleungdo-ulleungdo-haean": [
+  "Haengnam Coastal Trail",
+  "행남 해안산책로"
+ ],
+ "sancheong-sancheong-namsa": [
+  "Namsa Yedam Village",
+  "남사예담촌"
+ ],
+ "hapcheon-hapcheon-haeinsa": [
+  "Haeinsa Temple",
+  "해인사"
+ ],
+ "jinan-jinan-maisan": [
+  "Maisan",
+  "마이산"
+ ],
+ "gokseong-gokseong-train": [
+  "Seomjingang Train Village",
+  "섬진강기차마을"
+ ],
+ "sinan-sinan-purple": [
+  "Purple Island (Banwol & Bakji)",
+  "퍼플섬 (반월·박지도)"
+ ],
+ "gimhae-gimhae-suro": [
+  "Tomb of King Suro",
+  "수로왕릉"
+ ],
+ "geochang-geochang-suseungdae": [
+  "Suseungdae",
+  "수승대"
+ ],
+ "hamyang-hamyang-sangnim": [
+  "Hamyang Sangnim Forest",
+  "함양 상림"
+ ],
+ "goryeong-goryeong-jisan": [
+  "Jisan-dong Tumuli",
+  "지산동 고분군"
+ ],
+ "yeongcheon-yeongcheon-bohyeon": [
+  "Bohyeonsan Astronomy Science Center",
+  "보현산천문과학관"
+ ],
+ "cheongdo-cheongdo-wine": [
+  "Cheongdo Wine Tunnel",
+  "청도 와인터널"
+ ],
+ "bonghwa-bonghwa-buncheon": [
+  "Buncheon Santa Village",
+  "분천 산타마을"
+ ],
+ "yecheon-yecheon-hoeryongpo": [
+  "Hoeryongpo",
+  "회룡포"
+ ],
+ "sangju-sangju-gyeongcheon": [
+  "Gyeongcheonseom Island",
+  "경천섬"
+ ],
+ "gimcheon-gimcheon-jikjisa": [
+  "Jikjisa Temple",
+  "직지사"
+ ],
+ "uiseong-uiseong-gounsa": [
+  "Gounsa Temple",
+  "고운사"
+ ],
+ "goesan-goesan-sanmagi": [
+  "Sanmagi Old Trail",
+  "산막이옛길"
+ ],
+ "chungju-chungju-hwalok": [
+  "Hwalok Cave",
+  "활옥동굴"
+ ],
+ "boeun-boeun-beopjusa": [
+  "Beopjusa Temple",
+  "법주사"
+ ],
+ "yeongdong-yeongdong-wollyu": [
+  "Wollyubong",
+  "월류봉"
+ ],
+ "okcheon-okcheon-jiyong": [
+  "Jeong Ji-yong House & Museum",
+  "정지용 생가·문학관"
+ ],
+ "nonsan-nonsan-gwanchoksa": [
+  "Gwanchoksa Temple",
+  "관촉사"
+ ],
+ "seocheon-seocheon-ecorium": [
+  "National Institute of Ecology",
+  "국립생태원"
+ ],
+ "yesan-yesan-sudeoksa": [
+  "Sudeoksa Temple",
+  "수덕사"
+ ],
+ "dangjin-dangjin-waemok": [
+  "Waemok Village",
+  "왜목마을"
+ ],
+ "hongseong-hongseong-hongju": [
+  "Hongju Eupseong",
+  "홍주읍성"
+ ],
+ "wanju-wanju-oseong": [
+  "Oseong Hanok Village",
+  "오성한옥마을"
+ ],
+ "jeongeup-jeongeup-naejang": [
+  "Naejangsan",
+  "내장산"
+ ],
+ "gimje-gimje-geumsansa": [
+  "Geumsansa Temple",
+  "금산사"
+ ],
+ "imsil-imsil-cheese": [
+  "Imsil Cheese Theme Park",
+  "임실치즈테마파크"
+ ],
+ "sunchang-sunchang-gangcheon": [
+  "Gangcheonsan",
+  "강천산"
+ ],
+ "yeonggwang-yeonggwang-baeksu": [
+  "Baeksu Coastal Road",
+  "백수해안도로"
+ ],
+ "naju-naju-moksa": [
+  "Naju Moksa Government Office",
+  "나주목 관아 (금성관)"
+ ],
+ "yeongam-yeongam-wolchul": [
+  "Wolchulsan Cloud Bridge",
+  "월출산 구름다리"
+ ],
+ "jangheung-jangheung-woodland": [
+  "Jeongnamjin Cypress Woodland",
+  "정남진 편백숲 우드랜드"
+ ],
+ "goheung-goheung-naro": [
+  "Naro Space Center Science Museum",
+  "나로우주센터 우주과학관"
+ ],
+ "gwangyang-gwangyang-maehwa": [
+  "Gwangyang Maehwa Village",
+  "광양 매화마을"
+ ],
+ "hwasun-hwasun-unjusa": [
+  "Unjusa Temple",
+  "운주사"
+ ],
+ "cheorwon-cheorwon-jusang": [
+  "Hantangang Basalt Cliff Trail",
+  "한탄강 주상절리길"
+ ],
+ "hwacheon-hwacheon-trout": [
+  "Hwacheon Sancheoneo Ice Festival",
+  "화천 산천어축제장"
+ ],
+ "taebaek-taebaek-taebaeksan": [
+  "Taebaeksan",
+  "태백산"
+ ],
+ "sacheon-sacheon-cablecar": [
+  "Sacheon Sea Cable Car",
+  "사천바다케이블카"
+ ],
+ "changnyeong-changnyeong-upo": [
+  "Upo Wetland",
+  "우포늪"
+ ]
 }
