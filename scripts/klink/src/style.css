@@ -1111,3 +1111,29 @@ html.k-big .modal{zoom:1.1}
 .rv-day{font-size:12.5px;font-weight:800;color:var(--mute);margin:10px 0 2px}
 .rv-row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}
 .rv-row input{width:20px;height:20px;accent-color:var(--cobalt);flex-shrink:0}
+/* 2026-12-14 여행 예산·지출 */
+.k-bud{background:var(--white);border-radius:var(--r-md);box-shadow:var(--sh1);padding:12px 14px;margin:10px 0 4px}
+.k-bud.empty{display:flex;align-items:center;gap:10px}.k-bud.empty>div{flex:1;min-width:0}.k-bud.empty b{display:block;font-size:14.5px}.k-bud.empty small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.k-bud .h{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mute)}
+.k-bud .lk{border:0;background:none;font:inherit;font-size:12.5px;color:var(--cobalt);font-weight:700;cursor:pointer;padding:4px 0}
+.k-bud .v{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:2px}.k-bud .v span{font-size:13px;color:var(--ink)}.k-bud .v b{font-size:19px;color:var(--cobalt);white-space:nowrap}
+.k-bud.over .v b{color:#B42318}.k-bud.over .bar{box-shadow:inset 0 0 0 1.5px #F04438}
+.k-bud .bar{display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--cobalt-soft);margin:8px 0 6px}.k-bud .bar i{display:block;height:100%}
+.k-bud .lg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--mute)}.k-bud .lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+.k-bud .nt{display:block;font-size:11.5px;color:var(--faint);margin-top:6px}
+.k-bud .acts{display:flex;gap:6px;margin-top:10px}
+.k-dcard .mv{display:flex;flex-direction:column;align-items:flex-end;gap:1px}.k-dcard .mv em{font-style:normal;font-weight:800;color:#B42318;font-size:12.5px}
+.k-stayallow{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--cobalt-soft)}.k-stayallow b{display:block;font-size:14px;color:var(--cobalt)}.k-stayallow small{font-size:12px;color:var(--mute)}
+.k-stayallow.over{background:#FEF3F2}.k-stayallow.over b{color:#B42318}
+.ex-cats{display:flex;flex-wrap:wrap;gap:6px}.ex-cats button{min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+.ex-cats button.on{background:var(--c);border-color:var(--c);color:#fff}
+.ex-amt{display:flex;align-items:center;gap:6px;margin:12px 0 6px;border:2px solid var(--cobalt);border-radius:12px;padding:0 12px}.ex-amt input{flex:1;border:0;outline:0;font:inherit;font-size:22px;font-weight:800;min-height:50px;background:none}.ex-amt span{font-weight:800;color:var(--mute)}
+.ex-q{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ex-q button{min-height:34px;padding:0 10px;border-radius:9px;border:0;background:var(--soft);font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.ex-row{display:flex;align-items:center;gap:10px;margin:6px 0}.ex-row span{width:40px;flex-shrink:0;font-size:13.5px;font-weight:700;color:var(--mute)}.ex-row select,.ex-row input{flex:1;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:16px;background:var(--white)}
+.ex-err{color:#B42318;font-size:13px;min-height:18px;margin:4px 0}
+.ex-list{display:grid;gap:6px;max-height:50vh;overflow:auto}.ex-it{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--white);font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.ex-it>i{width:10px;height:10px;border-radius:3px;flex-shrink:0}.ex-it .tx{flex:1;min-width:0}.ex-it b{display:block;font-size:14px}.ex-it small{font-size:12px;color:var(--mute)}.ex-it .am{font-weight:800}
+.t2-pm{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--white);font-size:18px;font-weight:800;cursor:pointer}.t2-pn{min-width:44px;text-align:center}
+.t2-money{display:flex;align-items:center;gap:6px;margin-top:8px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px}.t2-money input{flex:1;border:0;outline:0;font:inherit;font-size:17px;font-weight:700;min-height:44px;background:none}.t2-money span{color:var(--mute);font-weight:700}
+.t2-mq{margin-top:6px}
+.k-bud-warn{margin:8px 0 0;padding:7px 9px;border-radius:9px;background:#FFF6E5;color:#8A5A00;font-size:12px;line-height:1.45;font-weight:600}

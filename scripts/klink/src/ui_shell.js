@@ -591,12 +591,20 @@ function openTrip() {
         <div class="t2-row"><span class="t2-k">${H ? '가는 날' : '도착'}</span><select id="t-aa" class="t2-s">${apOpts(t.arr)}</select><span>${H ? '에서' : ''}</span><select id="t-at" class="t2-s">${hOpts(t.arrT)}</select><span>${H ? '출발' : '도착'}</span></div>
         <div class="t2-row"><span class="t2-k">${H ? '오는 날' : '출발'}</span>${t.diffBack ? `<select id="t-da" class="t2-s">${apOpts(t.dep)}</select>` : `<span class="t2-same">${esc(an(t.arr))}</span>`}<span>${H ? '에' : ''}</span><select id="t-dt" class="t2-s">${hOpts(t.depT)}</select><span>${H ? '도착' : '출발'}</span></div>
         <label class="t2-chk"><input type="checkbox" id="t-diff" ${t.diffBack ? 'checked' : ''}> ${H ? '돌아오는 역이 달라요' : '돌아오는 공항이 달라요'}</label></div>
+      <div class="t2-f"><div class="t2-l">인원·예산<small>예산은 ${t.people || 1}명 합계 · 왕복 교통을 넣어도 돼요</small></div>
+        <div class="t2-row"><span class="t2-k">인원</span><button class="t2-pm" data-pm="-1" aria-label="한 명 줄이기">−</button><b class="t2-pn">${t.people || 1}명</b><button class="t2-pm" data-pm="1" aria-label="한 명 늘리기">+</button></div>
+        <label class="t2-money"><input id="t-m" type="text" inputmode="numeric" placeholder="예산 (비워 둬도 돼요)" value="${t.money ? (+t.money).toLocaleString() : ''}"><span>원</span></label>
+        <div class="t2-chips t2-mq">${[200000, 300000, 500000, 1000000, 2000000].map(v => `<button data-mq="${v}" class="${+t.money === v ? 'on' : ''}">${v / 10000}만</button>`).join('')}</div></div>
       <div class="t2-f"><div class="t2-l">하루 일정</div><div class="t2-chips">${T.paces.map((b, i) => `<button class="${t.pace === i ? 'on' : ''}" data-pace="${i}">${b[0]}</button>`).join('')}</div><p class="t2-note">${paceTxt}</p></div>
       <button class="btn block" id="t-ok">${T.saveTrip}</button>`;
     const re = () => { const y = m.scrollTop; draw(m); m.scrollTop = y; };
     $('#t-s', m).onchange = e => { t.start = e.target.value || t.start; if (t.end < t.start) t.end = t.start; if (addDays(t.start, 13) < t.end) t.end = addDays(t.start, 13); re(); };
     $('#t-e', m).onchange = e => { t.end = e.target.value || t.end; if (t.end < t.start) t.end = t.start; if (addDays(t.start, 13) < t.end) t.end = addDays(t.start, 13); re(); };
     $$('.dbox', m).forEach(b => b.onclick = e => { const i = b.querySelector('input'); if (e.target !== i) { try { i.showPicker(); } catch (er) { i.focus(); } } });
+    const mIn = $('#t-m', m), mNum = () => +String(mIn.value).replace(/[^0-9]/g, '') || 0, band = () => { const pp = t.money / Math.max(1, t.people || 1); t.budget = !t.money ? t.budget : pp <= 500000 ? 0 : pp <= 1000000 ? 1 : 2; };
+    mIn.oninput = () => { const v = mNum(); mIn.value = v ? v.toLocaleString() : ''; t.money = v || null; band(); $$('[data-mq]', m).forEach(b => b.classList.toggle('on', +b.dataset.mq === v)); };
+    $$('[data-mq]', m).forEach(b => b.onclick = () => { t.money = +b.dataset.mq; band(); re(); });
+    $$('[data-pm]', m).forEach(b => b.onclick = () => { t.people = Math.max(1, Math.min(20, (t.people || 1) + +b.dataset.pm)); band(); re(); });
     $('#t-aa', m).onchange = e => { t.arr = e.target.value; if (!t.diffBack) t.dep = t.arr; }; if ($('#t-da', m)) $('#t-da', m).onchange = e => t.dep = e.target.value;
     $('#t-diff', m).onchange = e => { t.diffBack = e.target.checked; if (!t.diffBack) t.dep = t.arr; re(); };
     $('#t-at', m).onchange = e => t.arrT = +e.target.value; $('#t-dt', m).onchange = e => t.depT = +e.target.value;
