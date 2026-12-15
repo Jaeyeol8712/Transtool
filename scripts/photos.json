@@ -8367,5 +8367,39 @@
   "width": 5184,
   "height": 3035,
   "alt": "우포늪"
+ },
+ "b-1215s-cebusea": {
+  "id": "commons:15830191",
+  "title": "Mactan-beach.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Mactan-beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Mactan-beach.jpg/330px-Mactan-beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "creator": "Lsj",
+  "creator_url": null,
+  "license": "by-sa",
+  "license_version": "3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Mactan-beach.jpg",
+  "source": "wikimedia",
+  "width": 2885,
+  "height": 2144,
+  "alt": "세부 막탄섬의 흰 모래 해변과 얕은 바다",
+  "caption": "막탄 해변 — 세부 바다 일정의 중심"
+ },
+ "b-1215s-cebuair": {
+  "id": "commons:144679696",
+  "title": "Mactan-Cebu International Airport Terminal 2, Jan 2024.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Mactan-Cebu_International_Airport_Terminal_2%2C_Jan_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Mactan-Cebu_International_Airport_Terminal_2%2C_Jan_2024.jpg/330px-Mactan-Cebu_International_Airport_Terminal_2%2C_Jan_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "creator": "Ralff Nestor Nacor",
+  "creator_url": null,
+  "license": "by-sa",
+  "license_version": "4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Mactan-Cebu_International_Airport_Terminal_2,_Jan_2024.jpg",
+  "source": "wikimedia",
+  "width": 4080,
+  "height": 3072,
+  "alt": "밤에 불이 켜진 막탄-세부 국제공항 2터미널과 앞 도로",
+  "caption": "막탄-세부 국제공항 2터미널"
  }
 }
