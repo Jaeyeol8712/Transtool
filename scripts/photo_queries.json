@@ -3743,20 +3743,23 @@
   "Mactan-Cebu International Airport Terminal 2",
   "Chocolate Hills Bohol"
  ],
- "b-1215s-mujupeak": [
-  "덕유산 향적봉 설경",
-  "Deogyusan winter snow Hyangjeokbong"
+ "b-1215s-deogyu": [
+  "Deogyusan",
+  "덕유산"
  ],
- "b-1215s-mujuresort": [
-  "Muju Deogyusan Resort gondola",
-  "덕유산 곤돌라"
+ "b-1215s-muju": [
+  "Muju resort",
+  "Muju county Korea",
+  "무주"
  ],
- "b-1215s-tbsnow": [
-  "Taebaeksan snow Cheonjedan",
-  "태백산 설경 주목"
+ "b-1215s-hwangji": [
+  "Hwangji",
+  "황지",
+  "Geomnyongso",
+  "Cheoram"
  ],
- "b-1215s-tbpond": [
-  "황지연못",
-  "Cheoram coal village Taebaek"
+ "b-1215s-taebaek": [
+  "Taebaeksan",
+  "태백산"
  ]
 }
