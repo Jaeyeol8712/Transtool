@@ -54,7 +54,8 @@ POSTS = [
         "slug": "c-type-65w-charger",
         "program": "shopping",
         "date": "2026-10-23",
-        "updated": "2026-10-26",
+        "updated": "2026-12-15",
+        "mag": True,
         "product": "65W 일체형 C타입 고속 충전기",
         "short": "C타입 65W 충전기",
         "brand": None,
@@ -992,6 +993,17 @@ POSTS = [
 ]
 
 # 2026-10-31 추가분 (대표 키워드 9개)
+# 2026-12-15 보강 근거(C타입 65W): samsungsvc.co.kr/solution/25867 · 1351996, support.apple.com/102574.
+for _p in POSTS:
+    if _p["slug"] == "c-type-65w-charger":
+        _b = _p["body"]
+        _head, _rest = _b[1].split("됐어요. ", 1)
+        _b[1:2] = ["<b>C타입 고속 충전기</b> 65W는 20V 기준 약 3.25A라서, 출력 숫자와 함께 PD·PPS 지원과 케이블 전류를 봐야 해요. " + _head + "됐어요.", _rest]
+        _b.insert(_b.index("{img2}"), "<h2>아이폰 고속 충전 어댑터 정리표</h2><p>Apple 지원 문서의 유선 충전 안내를 옮겼어요(2026년 12월 15일 확인).</p><div class='at-table'><table><thead><tr><th>아이폰 기종</th><th>어댑터</th><th>50% 충전</th></tr></thead><tbody><tr><td>18 프로·맥스</td><td>60W 지원</td><td>약 15분</td></tr><tr><td>17·17 프로</td><td>40W 이상</td><td>약 20분</td></tr><tr><td>17e·에어</td><td>20W 이상</td><td>약 30분</td></tr></tbody></table></div><p>17 프로 맥스는 17·17 프로와 같은 기준이에요. 너무 춥거나 더우면 고속 충전이 안 될 수 있고, 18 프로는 상자에 든 케이블로 충전하는 조건이에요.</p><h2>갤럭시 초고속 충전 케이블 확인</h2><p>삼성전자서비스는 충전기 출력과 함께 PD PPS 지원 여부를 확인하라고 안내해요. 출력이 높아도 PPS가 없으면 초고속 충전이 안 될 수 있어요.</p><p>케이블 조건은 모델마다 달라요. 갤럭시 S25 이후 모델은 구성품의 3A 케이블로 초고속 충전 2.0이 된다고 하고, 다른 안내에는 45W에 5A 케이블이 필요하다고 적혀 있어요.</p>")
+        for _i, _x in enumerate(_b):
+            if "vx-check" in _x:
+                _b[_i] = _x.replace("</li></ul></section>", "</li><li><b>내 휴대폰 조건</b><span>제조사가 안내하는 와트·규격·케이블과 맞는지</span></li></ul></section>")
+
 from posts_1031 import POSTS_1031  # noqa: E402
 POSTS = POSTS_1031 + POSTS
 from posts_1103 import POSTS_1103  # noqa: E402

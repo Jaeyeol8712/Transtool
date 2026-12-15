@@ -522,3 +522,16 @@ for _p in POSTS_1031:
     if _p["slug"] == "east-europe-3countries":
         _p.update({"updated": "2026-12-12", "mag": True})
         _p["body"].insert(_p["body"].index("{img2}"), "<h2>동유럽 3개국 출발 전 정리표</h2><p>체코·오스트리아·헝가리는 모두 솅겐 지역이에요. EU와 각국 관광청 안내를 옮겼어요(2026년 12월 12일 확인).</p><div class='at-table'><table><thead><tr><th>항목</th><th>확인할 것</th></tr></thead><tbody><tr><td>동유럽 3개국 입국(EES)</td><td>솅겐 국경에서 얼굴 사진·지문 등을 기록, 2026년 4월 10일부터 전면 시행, 사전 신청은 필요 없음</td></tr><tr><td>솅겐 무비자 체류</td><td>단기 방문은 180일 중 90일 이내</td></tr><tr><td>여권 유효기간</td><td>솅겐 지역을 떠나는 날 뒤로 3개월 이상, 발급한 지 10년 이내</td></tr><tr><td>유럽 ETIAS</td><td>아직 시행 전, 시작일은 EU가 몇 달 전에 알림</td></tr><tr><td>체코·헝가리 콘센트</td><td>둘 다 230V, 헝가리는 C·F형</td></tr></tbody></table></div><h2>프라하·빈·부다페스트 기차 확인</h2><p>오스트리아 철도(ÖBB) 안내로는 빈에서 프라하까지 직행 열차(Railjet)가 2시간 간격, 빈에서 부다페스트까지 열차가 1시간 간격으로 다녀요. 공사나 시간표 개편이 있을 수 있으니 타는 날짜로 다시 조회하세요. 공식 안내는 <a href='https://home-affairs.ec.europa.eu/news/main-differences-between-ees-and-etias-what-travellers-need-know-2026-04-28_en' rel='noopener' target='_blank'>EU 집행위원회 EES·ETIAS 안내</a>, <a href='https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm' rel='noopener' target='_blank'>EU 입국 서류 안내</a>, <a href='https://www.oebb.at/en/reiseplanung-services/oebb-zugverbindungen/zugverbindungen-europa/budapest' rel='noopener' target='_blank'>ÖBB 부다페스트 노선</a>에서 볼 수 있어요.</p>")
+
+# 2026-12-15 보강 근거(이탈리아 스위스 9일): europa.eu/youreurope 비EU 국민 입국 서류, home-affairs.ec.europa.eu EES 전면 시행(2026-04-10),
+# colosseo.it 입장권 안내, museivaticani.va 방문 안내, jungfrau.ch 도착 안내, italia.it 실용 정보, myswitzerland.com 전기 안내.
+for _p in POSTS_1031:
+    if _p["slug"] == "italy-swiss-9days":
+        _p.update({"updated": "2026-12-15", "mag": True})
+        _b = _p["body"]
+        _head, _rest = _b[1].split("인기예요. ", 1)
+        _b[1:2] = ["<b>이탈리아 스위스 9일 여행 코스 추천</b> 예시는 로마에서 피렌체까지 약 1시간 30분, 밀라노에서 루체른까지 약 3시간 40분을 옮겨 가요. " + _head + "인기예요.", _rest]
+        _b.insert(_b.index("{img2}"), "<h2>이탈리아 스위스 입국·입장 정리표</h2><p>두 나라는 모두 솅겐 지역이에요. EU와 현지 공식 안내를 옮겼어요(2026년 12월 15일 확인).</p><div class='at-table'><table><thead><tr><th>항목</th><th>기준</th></tr></thead><tbody><tr><td>솅겐 무비자 체류</td><td>180일 중 90일</td></tr><tr><td>여권 남은 기간</td><td>출국 뒤 3개월+</td></tr><tr><td>여권 발급일</td><td>10년 이내</td></tr><tr><td>EES 전면 시행</td><td>2026.4.10</td></tr><tr><td>콜로세움 입장권</td><td>이름·신분증</td></tr></tbody></table></div><p>EES는 솅겐 국경에서 얼굴 사진과 지문 등을 기록하는 제도예요. 여권 남은 기간은 솅겐 지역을 떠나는 날부터 셉니다.</p><h2>콜로세움·바티칸에서 챙길 것</h2><p>콜로세움 입장권에는 이름이 들어가요. 신분증과 이름이 다르면 들어갈 수 없고 환불도 안 된다고 안내해요.</p><p>바티칸 박물관·시스티나 성당·성 베드로 대성당은 복장을 봐요. 민소매, 깊게 파인 옷, 무릎 위 반바지, 미니스커트, 모자는 허용하지 않아요. 바티칸 박물관 온라인 예매는 tickets.museivaticani.va에서만 하고, 비슷한 사이트를 주의하라고 안내해요.</p><h2>융프라우 좌석 예약과 콘센트</h2><p>융프라우 철도 좌석 예약은 2026년 5월 1일~10월 31일에는 필수였고, 그 밖의 기간은 권장으로 안내돼 있어요. 여행하는 해의 조건은 융프라우 철도 공식 사이트에서 다시 확인하세요.</p><p>콘센트는 이탈리아가 C형·L형, 스위스가 C형·J형이에요. 둥근 2핀 C형은 J형에도 꽂힌다고 하니, 가져갈 플러그 모양을 미리 확인하세요.</p>")
+        for _i, _x in enumerate(_b):
+            if "vx-check" in _x:
+                _b[_i] = _x.replace("</li></ul></section>", "</li><li><b>여권·복장</b><span>여권 기간이 맞는지, 바티칸에 입고 갈 옷이 있는지</span></li></ul></section>")

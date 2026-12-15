@@ -2732,7 +2732,7 @@ def build_connect_blog(p):
     content = f"""<article>
 <header class="at-page-head">
   <h1>{esc(post['title'])}</h1>
-  <p class="meta"><span>{esc(KINDS[kind_of(p)])} · 광고</span>{f"<span>{esc(post['brand'])}</span>" if post.get('brand') else ''}<span>작성 <time datetime="{p['date']}">{p['date'].replace('-', '.')}</time></span></p>
+  <p class="meta"><span>{esc(KINDS[kind_of(p)])} · 광고</span>{f"<span>{esc(post['brand'])}</span>" if post.get('brand') else ''}<span>작성 <time datetime="{p['date']}">{p['date'].replace('-', '.')}</time></span>{f'<span>수정 <time datetime="{post["updated"]}">{post["updated"].replace("-", ".")}</time></span>' if str(post.get("updated") or "") >= BLOG_FROM else ""}</p>
 </header>
 {disclosure_box(post)}
 <div class="at-og-wrap">{top_photo(post)}{link_card(post, "top")}</div>
