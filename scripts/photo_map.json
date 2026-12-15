@@ -726,5 +726,13 @@
  "travel-cebu.html": [
   "b-1215s-cebusea",
   "b-1215s-cebuair"
+ ],
+ "travel-muju.html": [
+  "b-1215s-deogyu",
+  "b-1215s-deogyu-path"
+ ],
+ "travel-taebaek.html": [
+  "b-1215s-taebaek",
+  "b-1215s-hwangji"
  ]
 }
