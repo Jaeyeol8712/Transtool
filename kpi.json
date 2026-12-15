@@ -1,10 +1,10 @@
 {
  "yday": {
   "date": "2026-12-15",
-  "users": 84,
-  "sessions": 96,
-  "views": 121,
-  "organic": 70
+  "users": 97,
+  "sessions": 110,
+  "views": 141,
+  "organic": 82
  },
  "yday0": {
   "date": "2026-12-14",
@@ -89,10 +89,10 @@
    "start": "2026-12-14",
    "end": "2026-12-20",
    "done": false,
-   "users": 178,
-   "sessions": 203,
-   "views": 358,
-   "organic": 147
+   "users": 191,
+   "sessions": 217,
+   "views": 378,
+   "organic": 159
   }
  ],
  "lastWeek": {
@@ -233,13 +233,13 @@
    "position": null
   }
  ],
- "made": "2026-12-15T16:49:39.642Z",
+ "made": "2026-12-15T23:51:14.396Z",
  "range": "2026-12-09 ~ 2026-12-15",
  "prevRange": "2026-12-02 ~ 2026-12-08",
  "cur": {
-  "users": 540,
-  "sessions": 612,
-  "views": 930
+  "users": 553,
+  "sessions": 626,
+  "views": 950
  },
  "prev": {
   "users": 387,
@@ -247,14 +247,14 @@
   "views": 785
  },
  "organic": {
-  "cur": 448,
+  "cur": 460,
   "prev": 383
  },
  "channels": {
   "cur": {
-   "Organic Search": 448,
+   "Organic Search": 460,
    "Organic Social": 78,
-   "Direct": 65,
+   "Direct": 67,
    "AI Assistant": 10,
    "Referral": 9,
    "Unassigned": 7
@@ -406,14 +406,14 @@
   },
   {
    "date": "20261215",
-   "users": 84,
-   "sessions": 96
+   "users": 97,
+   "sessions": 110
   }
  ],
  "landing": [
   {
    "page": "/",
-   "sessions": 62
+   "sessions": 63
   },
   {
    "page": "/travel-yeosu.html",
@@ -421,7 +421,7 @@
   },
   {
    "page": "/travel-okinawa.html",
-   "sessions": 21
+   "sessions": 22
   },
   {
    "page": "/travel-singapore.html",
@@ -436,16 +436,16 @@
    "sessions": 14
   },
   {
-   "page": "/travel-chiangmai.html",
-   "sessions": 12
-  },
-  {
    "page": "/travel-pyeongchang.html",
-   "sessions": 12
+   "sessions": 13
   },
   {
    "page": "/gas_bill_calculator.html",
-   "sessions": 11
+   "sessions": 12
+  },
+  {
+   "page": "/travel-chiangmai.html",
+   "sessions": 12
   },
   {
    "page": "/percent_calculator.html",
@@ -634,13 +634,13 @@
    {
     "date": "2026-12-15",
     "google": 0,
-    "naver": 67,
-    "daum": 3,
+    "naver": 78,
+    "daum": 4,
     "bing": 2,
     "ai": 1,
-    "direct": 14,
+    "direct": 16,
     "other": 14,
-    "total": 101
+    "total": 115
    }
   ],
   "monthly": [
@@ -691,13 +691,13 @@
    {
     "month": "2026-12",
     "google": 1,
-    "naver": 795,
-    "daum": 71,
+    "naver": 806,
+    "daum": 72,
     "bing": 10,
     "ai": 21,
-    "direct": 132,
+    "direct": 134,
     "other": 91,
-    "total": 1121
+    "total": 1135
    }
   ],
   "note": "세션 기준. google·naver·daum·bing = 각 검색엔진(자연 검색), ai = ChatGPT·Perplexity 등, direct = 직접 방문, other = SNS·다른 사이트·광고"
@@ -799,17 +799,37 @@
   "note": "네이버는 노출수를 제공하는 API가 없어 GA4 네이버 유입 세션(클릭) 기준",
   "top": [
    {
+    "page": "/travel-okinawa.html",
+    "sessions": 7,
+    "users": 6
+   },
+   {
     "page": "",
     "sessions": 6,
     "users": 6
    },
    {
-    "page": "/travel-okinawa.html",
-    "sessions": 6,
-    "users": 5
+    "page": "/travel-muju.html",
+    "sessions": 4,
+    "users": 4
+   },
+   {
+    "page": "/gas_bill_calculator.html",
+    "sessions": 3,
+    "users": 3
+   },
+   {
+    "page": "/shop-food-waste-disposer.html",
+    "sessions": 3,
+    "users": 3
    },
    {
     "page": "/travel-cebu.html",
+    "sessions": 3,
+    "users": 3
+   },
+   {
+    "page": "/travel-hongkong.html",
     "sessions": 3,
     "users": 3
    },
@@ -819,32 +839,12 @@
     "users": 3
    },
    {
-    "page": "/gas_bill_calculator.html",
-    "sessions": 2,
-    "users": 2
-   },
-   {
     "page": "/gpa_calculator.html",
     "sessions": 2,
     "users": 1
    },
    {
-    "page": "/increase_decrease_calculator",
-    "sessions": 2,
-    "users": 2
-   },
-   {
-    "page": "/shop-food-waste-disposer.html",
-    "sessions": 2,
-    "users": 2
-   },
-   {
-    "page": "/shop-fukuoka-3days.html",
-    "sessions": 2,
-    "users": 1
-   },
-   {
-    "page": "/travel-gyeongju.html",
+    "page": "/guide-unemployment-benefit-application-steps.html",
     "sessions": 2,
     "users": 2
    }

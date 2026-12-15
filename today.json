@@ -6,8 +6,8 @@
    "file": "reports/daily-2026-12-15.html",
    "title": "일간 보고서 · 2026-12-15(화)",
    "kpi": {
-    "views": 10,
-    "viewers": 6,
+    "views": 11,
+    "viewers": 7,
     "clicks": 2,
     "clickers": 2
    },
@@ -70,9 +70,9 @@
      "sessions": 107
     },
     "20261215": {
-     "views": 121,
-     "users": 84,
-     "sessions": 96
+     "views": 141,
+     "users": 97,
+     "sessions": 110
     }
    },
    "days7": [
@@ -133,11 +133,11 @@
     {
      "key": "20261215",
      "label": "12.15(화)",
-     "views": 10,
-     "viewers": 6,
+     "views": 11,
+     "viewers": 7,
      "clicks": 2,
      "clickers": 2,
-     "site": 121
+     "site": 141
     }
    ],
    "weeks8": [
@@ -215,11 +215,11 @@
      "key": "202651",
      "label": "12.14~(진행 중)",
      "done": false,
-     "views": 21,
-     "viewers": 15,
+     "views": 22,
+     "viewers": 16,
      "clicks": 3,
      "clickers": 3,
-     "site": 358
+     "site": 378
     }
    ],
    "clickSrc7": [
@@ -259,8 +259,8 @@
    "sources": [
     {
      "name": "m.search.naver.com / referral",
-     "sessions": 25,
-     "users": 23
+     "sessions": 26,
+     "users": 24
     },
     {
      "name": "naver / organic",
@@ -288,7 +288,7 @@
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "food-waste-disposer",
-     "sessions": 5
+     "sessions": 6
     },
     {
      "engine": "네이버",
