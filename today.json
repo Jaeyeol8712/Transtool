@@ -1,30 +1,30 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "reports": [
   {
    "type": "daily",
-   "file": "reports/daily-2026-12-14.html",
-   "title": "일간 보고서 · 2026-12-14(월)",
+   "file": "reports/daily-2026-12-15.html",
+   "title": "일간 보고서 · 2026-12-15(화)",
    "kpi": {
+    "views": 10,
+    "viewers": 6,
+    "clicks": 2,
+    "clickers": 2
+   },
+   "prev": {
     "views": 11,
     "viewers": 9,
     "clicks": 1,
     "clickers": 1
    },
-   "prev": {
-    "views": 8,
-    "viewers": 5,
-    "clicks": 2,
-    "clickers": 1
-   },
    "ai": {
-    "sessions": 15,
-    "users": 13,
+    "sessions": 16,
+    "users": 14,
     "sources": [
      {
       "name": "chatgpt.com",
-      "sessions": 12,
-      "users": 11
+      "sessions": 13,
+      "users": 12
      },
      {
       "name": "l.meta.ai",
@@ -39,11 +39,6 @@
     ]
    },
    "site": {
-    "20261208": {
-     "views": 119,
-     "users": 73,
-     "sessions": 76
-    },
     "20261209": {
      "views": 85,
      "users": 56,
@@ -73,18 +68,14 @@
      "views": 237,
      "users": 94,
      "sessions": 107
+    },
+    "20261215": {
+     "views": 121,
+     "users": 84,
+     "sessions": 96
     }
    },
    "days7": [
-    {
-     "key": "20261208",
-     "label": "12.8(화)",
-     "views": 8,
-     "viewers": 7,
-     "clicks": 1,
-     "clickers": 1,
-     "site": 119
-    },
     {
      "key": "20261209",
      "label": "12.9(수)",
@@ -138,6 +129,15 @@
      "clicks": 1,
      "clickers": 1,
      "site": 237
+    },
+    {
+     "key": "20261215",
+     "label": "12.15(화)",
+     "views": 10,
+     "viewers": 6,
+     "clicks": 2,
+     "clickers": 2,
+     "site": 121
     }
    ],
    "weeks8": [
@@ -215,18 +215,18 @@
      "key": "202651",
      "label": "12.14~(진행 중)",
      "done": false,
-     "views": 11,
-     "viewers": 9,
-     "clicks": 1,
-     "clickers": 1,
-     "site": 237
+     "views": 21,
+     "viewers": 15,
+     "clicks": 3,
+     "clickers": 3,
+     "site": 358
     }
    ],
    "clickSrc7": [
     {
      "channel": "Organic Search",
      "keyword": "(검색어 미전달)",
-     "clicks": 7
+     "clicks": 8
     },
     {
      "channel": "Organic Search",
@@ -242,7 +242,7 @@
    "topPosts": [
     {
      "post": "동유럽 3개국 여행 코스 추천 정리",
-     "views": 8,
+     "views": 6,
      "clicks": 2
     },
     {
@@ -251,7 +251,120 @@
      "clicks": 2
     },
     {
+     "post": "후쿠오카 3일 여행 추천 코스 2박3일 일정",
+     "views": 7,
+     "clicks": 1
+    }
+   ],
+   "sources": [
+    {
+     "name": "m.search.naver.com / referral",
+     "sessions": 25,
+     "users": 23
+    },
+    {
+     "name": "naver / organic",
+     "sessions": 13,
+     "users": 13
+    },
+    {
+     "name": "daum / organic",
+     "sessions": 2,
+     "users": 2
+    },
+    {
+     "name": "(direct) / (none)",
+     "sessions": 1,
+     "users": 1
+    },
+    {
+     "name": "m.facebook.com / referral",
+     "sessions": 1,
+     "users": 1
+    }
+   ],
+   "keywords": [
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "food-waste-disposer",
+     "sessions": 5
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "neck-traction",
+     "sessions": 5
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "east-europe-3countries",
+     "sessions": 4
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "queens-collagen-rg3",
+     "sessions": 4
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "fukuoka-3days",
+     "sessions": 3
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "navien-water-mat",
+     "sessions": 2
+    },
+    {
+     "engine": "다음",
+     "query": "거북목",
+     "post": "neck-traction",
+     "sessions": 1
+    },
+    {
+     "engine": "다음",
+     "query": "이탈리아 스위스",
+     "post": "italy-swiss-9days",
+     "sessions": 1
+    }
+   ],
+   "google": []
+  },
+  {
+   "type": "weekly",
+   "file": "reports/weekly-2026-12-07.html",
+   "title": "주간 보고서 · 12.7(월) ~ 12.13(일)",
+   "kpi": {
+    "views": 57,
+    "viewers": 43,
+    "clicks": 10,
+    "clickers": 9
+   },
+   "prev": {
+    "views": 51,
+    "viewers": 39,
+    "clicks": 10,
+    "clickers": 8
+   },
+   "site": null,
+   "topPosts": [
+    {
+     "post": "동유럽 3개국 여행 코스 추천 정리",
+     "views": 8,
+     "clicks": 2
+    },
+    {
      "post": "마장동 투풀 한우 선물 세트 고르는 법",
+     "views": 4,
+     "clicks": 2
+    },
+    {
+     "post": "경동나비엔 온수매트 추천 가격 고르는 법",
      "views": 4,
      "clicks": 2
     }
@@ -259,8 +372,8 @@
    "sources": [
     {
      "name": "m.search.naver.com / referral",
-     "sessions": 23,
-     "users": 22
+     "sessions": 21,
+     "users": 20
     },
     {
      "name": "naver / organic",
@@ -299,20 +412,14 @@
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "neck-traction",
+     "post": "food-waste-disposer",
      "sessions": 4
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "food-waste-disposer",
-     "sessions": 3
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
-     "post": "navien-water-mat",
-     "sessions": 2
+     "post": "neck-traction",
+     "sessions": 4
     },
     {
      "engine": "네이버",
@@ -321,15 +428,21 @@
      "sessions": 2
     },
     {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "wireless-gaming-keyboard",
+     "sessions": 2
+    },
+    {
      "engine": "다음",
-     "query": "거북목",
-     "post": "neck-traction",
+     "query": "비스포크 AI",
+     "post": "bespoke-ai-fridge-4door",
      "sessions": 1
     },
     {
      "engine": "다음",
-     "query": "이탈리아 스위스",
-     "post": "italy-swiss-9days",
+     "query": "갤럭시탭 S12",
+     "post": "galaxy-tab-s12-ultra",
      "sessions": 1
     }
    ],
