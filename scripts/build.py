@@ -655,6 +655,9 @@ for _f in ("travel-tokyo.html", "guide-interior-cost-by-pyeong.html", "wind_chil
 # 2026-12-14 간판 글 보강: 오키나와·강릉·나트랑 여행
 for _f in ("travel-okinawa.html", "travel-gangneung.html", "travel-nhatrang.html"):
     PAGES[_f]["updated"] = "2026-12-14"
+# 2026-12-15 간판 글 보강: 세부·무주·태백 여행 (블로그형)
+for _f in ("travel-cebu.html", "travel-muju.html", "travel-taebaek.html"):
+    PAGES[_f]["updated"] = "2026-12-15"
 
 FOOD = [p for p in PAGES.values() if p["section"] == "food"]
 FOOD_OK = [p for p in FOOD if not p["research"]]

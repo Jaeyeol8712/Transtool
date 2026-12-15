@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/food.html</loc>
@@ -2594,7 +2594,9 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-cebu.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1215s-cebusea.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1215s-cebuair.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-cb-santonino.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-cb-moalboal.jpg</image:loc></image:image>
   </url>
@@ -3084,7 +3086,9 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-muju.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1215s-deogyu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1215s-deogyu-path.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-nagasaki-champon.html</loc>
@@ -3363,7 +3367,9 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-taebaek.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1215s-taebaek.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1215s-hwangji.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-taichung-sun-moon-lake.html</loc>
