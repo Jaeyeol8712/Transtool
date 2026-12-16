@@ -3766,14 +3766,6 @@
   "Chiang Mai songthaew red",
   "Chiang Mai rot daeng"
  ],
- "b-1216s-cm-inthanon": [
-  "Doi Inthanon pagodas",
-  "Doi Inthanon morning mist"
- ],
- "b-1216s-week-planner": [
-  "weekly planner notebook open",
-  "weekly planner desk"
- ],
  "b-1216s-week-calendar": [
   "wall calendar dates",
   "desk calendar page"
@@ -3785,5 +3777,17 @@
  "b-1216s-gj-winter": [
   "Gyeongju Daereungwon tombs winter",
   "Gyeongju Cheomseongdae snow"
+ ],
+ "b-1216s-cm-moat": [
+  "Chiang Mai old city moat",
+  "Tha Phae Gate Chiang Mai"
+ ],
+ "b-1216s-week-agenda": [
+  "agenda book pen desk",
+  "personal organizer diary pages"
+ ],
+ "b-1216s-week-paper": [
+  "calendar 2026 paper desk",
+  "calendar numbers closeup"
  ]
 }
