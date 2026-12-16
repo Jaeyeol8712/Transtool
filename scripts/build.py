@@ -607,7 +607,9 @@ def register_misc():
         f = f"shop-{post['slug']}.html"
         PAGES[f] = dict(file=f, section="connect", name=post["product"], short=post.get("short") or post["product"],
                         title=post["title"], desc=post["desc"], date=post.get("date", TODAY),
-                        draft=post.get("draft", False), post=post)
+                        draft=post.get("draft", False), post=post,
+                        # 2026-12-16: 보강한 추천 글의 수정일을 article:modified_time 에도 반영(예전엔 작성일로 남음)
+                        **({"updated": post["updated"]} if post.get("updated") else {}))
 
 
 register_food()
