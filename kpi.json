@@ -233,7 +233,7 @@
    "position": null
   }
  ],
- "made": "2026-12-15T23:51:14.396Z",
+ "made": "2026-12-16T10:13:32.625Z",
  "range": "2026-12-09 ~ 2026-12-15",
  "prevRange": "2026-12-02 ~ 2026-12-08",
  "cur": {
@@ -257,7 +257,7 @@
    "Direct": 67,
    "AI Assistant": 10,
    "Referral": 9,
-   "Unassigned": 7
+   "Unassigned": 2
   },
   "prev": {
    "Organic Search": 383,
@@ -416,6 +416,10 @@
    "sessions": 63
   },
   {
+   "page": "(not set)",
+   "sessions": 26
+  },
+  {
    "page": "/travel-yeosu.html",
    "sessions": 23
   },
@@ -426,10 +430,6 @@
   {
    "page": "/travel-singapore.html",
    "sessions": 21
-  },
-  {
-   "page": "(not set)",
-   "sessions": 20
   },
   {
    "page": "/travel-tokyo.html",
@@ -448,7 +448,7 @@
    "sessions": 12
   },
   {
-   "page": "/percent_calculator.html",
+   "page": "/wind_chill_calculator.html",
    "sessions": 10
   }
  ],
@@ -639,8 +639,8 @@
     "bing": 2,
     "ai": 1,
     "direct": 16,
-    "other": 14,
-    "total": 115
+    "other": 9,
+    "total": 110
    }
   ],
   "monthly": [
@@ -696,8 +696,8 @@
     "bing": 10,
     "ai": 21,
     "direct": 134,
-    "other": 91,
-    "total": 1135
+    "other": 86,
+    "total": 1130
    }
   ],
   "note": "세션 기준. google·naver·daum·bing = 각 검색엔진(자연 검색), ai = ChatGPT·Perplexity 등, direct = 직접 방문, other = SNS·다른 사이트·광고"
@@ -776,21 +776,27 @@
     "impressions": 3,
     "clicks": 0,
     "position": 7.3
-   }
-  ],
-  "topDate": "2026-12-13",
-  "top": [
-   {
-    "page": "/spacing_checker.html",
-    "impressions": 2,
-    "clicks": 0,
-    "position": 9.5
    },
    {
-    "page": "/time_difference_calculator.html",
+    "date": "2026-12-14",
+    "impressions": 3,
+    "clicks": 0,
+    "position": 42.7
+   }
+  ],
+  "topDate": "2026-12-14",
+  "top": [
+   {
+    "page": "/travel-chiangmai.html",
+    "impressions": 2,
+    "clicks": 0,
+    "position": 56
+   },
+   {
+    "page": "/travel-hakodate.html",
     "impressions": 1,
     "clicks": 0,
-    "position": 3
+    "position": 16
    }
   ]
  },
@@ -804,7 +810,7 @@
     "users": 6
    },
    {
-    "page": "",
+    "page": "(not set)",
     "sessions": 6,
     "users": 6
    },
