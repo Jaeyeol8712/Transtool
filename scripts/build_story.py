@@ -9,6 +9,8 @@ t = open(os.path.join(R, "scripts/story_page.html"), encoding="utf-8").read()
 t = t.replace("/*REGIONS*/{}", json.dumps(reg, ensure_ascii=False))
 t = t.replace('<link rel="icon"', '<script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>\n'
               "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script>\n"
+              '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P78J66BB"></script>\n'
+              "<script>window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});</script>\n"
               '<link rel="icon"', 1)
 os.makedirs(os.path.join(R, "story"), exist_ok=True)
 open(os.path.join(R, "story/index.html"), "w", encoding="utf-8").write(t)
