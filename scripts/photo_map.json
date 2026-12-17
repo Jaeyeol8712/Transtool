@@ -434,7 +434,8 @@
   "t-calculator-3"
  ],
  "guide_2026_wage.html": [
-  "t-won-1"
+  "t-won-1",
+  "t-calculator-3"
  ],
  "airport_departure_time_calculator.html": [
   "c-departure-board"
@@ -746,5 +747,17 @@
  "travel-taebaek.html": [
   "b-1215s-taebaek",
   "b-1215s-hwangji"
+ ],
+ "travel-chuncheon.html": [
+  "b-chuncheon-soyangdam",
+  "b-1217-cc-itx"
+ ],
+ "travel-danyang.html": [
+  "b-1217-dy-dodam",
+  "m-danyang"
+ ],
+ "travel-paju-attractions.html": [
+  "b-1217-pj-gamaksan",
+  "b-1217-pj-mangbae"
  ]
 }

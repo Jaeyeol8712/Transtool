@@ -663,6 +663,9 @@ for _f in ("travel-cebu.html", "travel-muju.html", "travel-taebaek.html"):
 # 2026-12-16 간판 글 보강: 치앙마이 여행·몇 주차 계산기·경주 여행 (블로그형)
 for _f in ("travel-chiangmai.html", "week_number_calculator.html", "travel-gyeongju.html"):
     PAGES[_f]["updated"] = "2026-12-16"
+# 2026-12-17 간판 글 보강: 최저임금·춘천·단양·파주 가볼만한곳 (블로그형)
+for _f in ("guide_2026_wage.html", "travel-chuncheon.html", "travel-danyang.html", "travel-paju-attractions.html"):
+    PAGES[_f]["updated"] = "2026-12-17"
 
 FOOD = [p for p in PAGES.values() if p["section"] == "food"]
 FOOD_OK = [p for p in FOOD if not p["research"]]
