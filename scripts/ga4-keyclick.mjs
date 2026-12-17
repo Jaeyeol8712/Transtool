@@ -15,7 +15,7 @@ const KE = { metricFilter: { filter: { fieldName: "keyEvents", numericFilter: { 
 const out = {
   range: [S, E],
   byEvent: await run(["eventName"], ["keyEvents", "totalUsers"], KE),
-  detail: await run(["eventName", "pagePath", "linkId", "sessionSourceMedium", "deviceCategory", "city", "browser", "dateHour"], ["keyEvents", "totalUsers"], KE),
+  detail: await run(["eventName", "pagePath", "linkId", "sessionSourceMedium", "searchTerm", "deviceCategory", "city", "browser", "dateHour"], ["keyEvents", "totalUsers"], KE),
   people: await run(["eventName", "pagePath", "linkId"], ["keyEvents", "totalUsers"], KE),
 };
 fs.mkdirSync("_kc", { recursive: true });
