@@ -2102,6 +2102,77 @@ def inject_klink_course():
     return n
 
 
+def inject_klink_preview():
+    """2026-12-17 대표 지시(샘플 확인 후 '적용해'): 지역 여행 글 요약 상자 아래 'K링크로 본 코스·예상 경비' 상자.
+    K링크 추천 코스(첫 코스, #course-<지역>-0 과 같음)를 날짜별로 보이고, 국내는 입장료(places.json cost)와
+    식사(하루 2끼 또는 그날 맛집 수, 한 끼 기본 12,000원 = K링크 기본값)로 1인 예상 경비를 낸다. 해외는 금액 없이 코스만.
+    교통·숙박은 K링크에서. 제목·URL·기존 본문은 그대로. 여러 번 돌려도 같은 결과."""
+    P, _ = klink_places()
+    PBY = {x["id"]: x for x in P}
+    n = 0
+    for f in list(PAGES):
+        if not f.startswith("travel-") or not os.path.exists(f):
+            continue
+        s = read(f); s0 = s
+        s = re.sub(r"<!-- at:kprev -->.*?<!-- /at:kprev -->\n?", "", s, flags=re.S)
+        rid = f[len("travel-"):-5]
+        cs = [c for c in (klink_courses(rid, P) if rid in KLINK_REGIONS or rid in KLINK_OV else []) if not c.get("auto")]
+        if not cs:
+            if s != s0: open(f, "w", encoding="utf-8").write(s)
+            continue
+        c = cs[0]; ov = rid in KLINK_OV
+        name = KLINK_OV[rid]["name"] if ov else KLINK_REGIONS[rid][0]
+        def hrs(h):
+            if not h: return ""
+            m = int(round(h * 60)); return f"약 {m // 60}시간" + (f" {m % 60}분" if m % 60 else "") if m >= 60 else f"약 {m}분"
+        days_html, ticket, meals, meal_cost = [], 0, 0, 0
+        for d in c["days"]:
+            items, foods = [], []
+            for pid in d.get("ids", []):
+                pl = PBY.get(pid)
+                if not pl: continue
+                meta = [x for x in [hrs(pl.get("h"))] if x]
+                if pl["c"] == "food":
+                    foods.append(pl)
+                elif pl.get("cost") and not ov:
+                    ticket += pl["cost"]; meta.append(f"약 {pl['cost']:,}원")
+                items.append(f'<li>{esc(pl["n"]["ko"])} <span>{esc(" · ".join(meta))}</span></li>')
+            if not items: continue
+            k = max(2, len(foods)); meals += k
+            meal_cost += sum(x.get("cost") or 12000 for x in foods) + 12000 * (k - len(foods))
+            days_html.append(f'<div class="kx-day"><p class="kx-d">{esc(d.get("d", ""))}{" · " + esc(d["t"]) if d.get("t") else ""}</p><ol>{"".join(items)}</ol></div>')
+        if not days_html:
+            if s != s0: open(f, "w", encoding="utf-8").write(s)
+            continue
+        if ov:
+            cost = ('<div class="kx-cost"><p class="kx-note" style="margin:0">해외 일정은 K링크에서 입장료·식비·교통·숙박을 항목으로 정리하고, 금액은 직접 넣어 계산해요.</p></div>')
+        else:
+            tot = ticket + meal_cost
+            man = f"약 {tot // 10000}만" + (f" {tot % 10000 // 1000}천" if tot % 10000 >= 1000 else "") + " 원" if tot >= 10000 else f"약 {tot:,}원"
+            cost = (f'<div class="kx-cost"><div class="kx-row"><span>입장료·이용료</span><span>약 {ticket:,}원</span></div>'
+                    f'<div class="kx-row"><span>식사 {meals}끼 (한 끼 약 1.2만 원)</span><span>약 {meal_cost:,}원</span></div>'
+                    '<div class="kx-row"><span>교통 · 숙박</span><span>출발지·숙소에 따라 K링크에서</span></div>'
+                    f'<div class="kx-tot"><span>1인 예상<small style="display:block;font-weight:600;font-size:12px;color:#7a8394">교통·숙박 제외</small></span><b>{man}</b></div>'
+                    '<p class="kx-note">예상값이라 실제와 다를 수 있어요. 요금은 바뀔 수 있으니 떠나기 전에 다시 확인해 주세요.</p></div>')
+        slug = f[:-5]
+        blk = (f'<!-- at:kprev --><section class="b-card kx" id="b-klink"><h2>K링크로 본 {esc(name)} {esc(c["t"].split(" — ")[0])} 코스{"" if ov else "·예상 경비"}</h2>'
+               '<p class="kx-sub">아래 코스를 그대로 K링크에 담아 인원·예산에 맞게 바꿀 수 있어요.</p>'
+               + "".join(days_html) + cost +
+               f'<a class="kx-btn" href="/klink/#course-{rid}-0" data-klink-from="{slug}" data-klink-kind="preview">K링크에서 내 일정으로 바꾸기</a>'
+               f'<a class="kx-btn2" href="/klink/#{rid}" data-klink-from="{slug}" data-klink-kind="region">{esc(name)} 장소 직접 골라 보기 ›</a></section><!-- /at:kprev -->\n')
+        i = s.find("b-sum")
+        j = s.find("<section", i) if i >= 0 else s.find('<section class="b-card')
+        if j < 0:
+            if s != s0: open(f, "w", encoding="utf-8").write(s)
+            continue
+        s = s[:j] + blk + s[j:]
+        if s != s0:
+            open(f, "w", encoding="utf-8").write(s)
+        _GUIDE.pop(f, None); _PTXT.pop(f, None)
+        n += 1
+    return n
+
+
 def bottom_block(p):
     return (f"<!-- at:bottom -->\n{context_link_html(p)}{klink_cta_html(p)}\n{shop_promo_html(p)}\n{related_html(p)}\n{cross_html(p)}\n</div>\n{side_html()}\n</div>\n</div>\n{footer_html()}\n"
             f'<script src="/assets/site.js?v={JS_V}" defer></script>\n<!-- /at:bottom -->')
@@ -3652,6 +3723,7 @@ def main():
     inject_spots()
     build_klink_data()
     inject_klink_course()
+    inject_klink_preview()
     build_home()
     build_food_hub()
     build_tools_hub()

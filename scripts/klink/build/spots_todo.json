@@ -4392,7 +4392,7 @@
    {
     "id": "os_okonomi",
     "name": "오코노미야키 (오사카식)",
-    "guide": false
+    "guide": true
    },
    {
     "id": "os_nipponbashi",
