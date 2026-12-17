@@ -580,10 +580,10 @@ async function siteKpi() {
   let keyClicks = null;
   try {
     const CF = { filter: { fieldName: "eventName", stringFilter: { value: "cta_click" } } };
-    const det = await ga(y, y, ["pagePath", "linkId", "sessionSourceMedium", "deviceCategory", "city", "browser", "dateHour"], ["eventCount", "totalUsers"], CF, 500);
+    const det = await ga(y, y, ["pagePath", "linkId", "sessionSourceMedium", "searchTerm", "deviceCategory", "city", "browser", "dateHour"], ["eventCount", "totalUsers"], CF, 500);
     const tot = await ga(y, y, ["eventName"], ["eventCount", "totalUsers"], CF, 5);
     keyClicks = { date: iso(y), total: tot[0] ? { clicks: tot[0].m[0], users: tot[0].m[1] } : { clicks: 0, users: 0 },
-      rows: det.map((x) => ({ page: x.d[0], link: x.d[1], source: x.d[2], device: x.d[3], city: x.d[4], browser: x.d[5], hour: x.d[6].slice(8), clicks: x.m[0] }))
+      rows: det.map((x) => ({ page: x.d[0], link: x.d[1], source: x.d[2], keyword: (!x.d[3] || x.d[3] === "(not set)") ? "" : x.d[3], device: x.d[4], city: x.d[5], browser: x.d[6], hour: x.d[7].slice(8), clicks: x.m[0] }))
         .sort((a, b) => a.hour.localeCompare(b.hour)) };
   } catch (e) { keyClicks = { error: e.message }; }
   const g = {};
