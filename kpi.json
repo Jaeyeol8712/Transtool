@@ -233,7 +233,7 @@
    "position": 42.7
   }
  ],
- "made": "2026-12-16T23:51:18.623Z",
+ "made": "2026-12-17T03:15:21.662Z",
  "range": "2026-12-10 ~ 2026-12-16",
  "prevRange": "2026-12-03 ~ 2026-12-09",
  "cur": {
@@ -257,7 +257,7 @@
    "Direct": 90,
    "Referral": 12,
    "AI Assistant": 7,
-   "Unassigned": 7
+   "Unassigned": 2
   },
   "prev": {
    "Organic Search": 386,
@@ -416,12 +416,12 @@
    "sessions": 74
   },
   {
-   "page": "/travel-okinawa.html",
+   "page": "(not set)",
    "sessions": 26
   },
   {
-   "page": "(not set)",
-   "sessions": 23
+   "page": "/travel-okinawa.html",
+   "sessions": 26
   },
   {
    "page": "/travel-yeosu.html",
@@ -639,8 +639,8 @@
     "bing": 0,
     "ai": 3,
     "direct": 28,
-    "other": 21,
-    "total": 131
+    "other": 16,
+    "total": 126
    }
   ],
   "monthly": [
@@ -696,8 +696,8 @@
     "bing": 10,
     "ai": 24,
     "direct": 162,
-    "other": 107,
-    "total": 1261
+    "other": 102,
+    "total": 1256
    }
   ],
   "note": "세션 기준. google·naver·daum·bing = 각 검색엔진(자연 검색), ai = ChatGPT·Perplexity 등, direct = 직접 방문, other = SNS·다른 사이트·광고"
@@ -776,21 +776,75 @@
     "impressions": 3,
     "clicks": 0,
     "position": 42.7
-   }
-  ],
-  "topDate": "2026-12-14",
-  "top": [
-   {
-    "page": "/travel-chiangmai.html",
-    "impressions": 2,
-    "clicks": 0,
-    "position": 56
    },
    {
-    "page": "/travel-hakodate.html",
-    "impressions": 1,
+    "date": "2026-12-15",
+    "impressions": 21,
+    "clicks": 1,
+    "position": 7.4
+   }
+  ],
+  "topDate": "2026-12-15",
+  "top": [
+   {
+    "page": "/caffeine_intake_calculator.html",
+    "impressions": 9,
+    "clicks": 1,
+    "position": 1
+   },
+   {
+    "page": "/",
+    "impressions": 7,
     "clicks": 0,
-    "position": 16
+    "position": 1
+   },
+   {
+    "page": "/bmr_calculator",
+    "impressions": 7,
+    "clicks": 0,
+    "position": 9.1
+   },
+   {
+    "page": "/car_tax_calculator",
+    "impressions": 7,
+    "clicks": 0,
+    "position": 6.1
+   },
+   {
+    "page": "/freelancer_tax_calculator",
+    "impressions": 7,
+    "clicks": 0,
+    "position": 2.1
+   },
+   {
+    "page": "/fuel_economy_calculator",
+    "impressions": 7,
+    "clicks": 0,
+    "position": 7.1
+   },
+   {
+    "page": "/gas_bill_calculator",
+    "impressions": 7,
+    "clicks": 0,
+    "position": 8.1
+   },
+   {
+    "page": "/job_fortune_teller",
+    "impressions": 7,
+    "clicks": 0,
+    "position": 5.1
+   },
+   {
+    "page": "/klink/",
+    "impressions": 7,
+    "clicks": 0,
+    "position": 3.1
+   },
+   {
+    "page": "/lotto_generator",
+    "impressions": 7,
+    "clicks": 0,
+    "position": 4.1
    }
   ]
  },
@@ -829,7 +883,7 @@
     "users": 3
    },
    {
-    "page": "",
+    "page": "(not set)",
     "sessions": 2,
     "users": 2
    },
