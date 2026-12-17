@@ -1,0 +1,77 @@
+{
+ "range": [
+  "today",
+  "today"
+ ],
+ "byEvent": [
+  {
+   "eventName": "cta_click",
+   "keyEvents": 3,
+   "totalUsers": 2
+  }
+ ],
+ "detail": [
+  {
+   "eventName": "cta_click",
+   "pagePath": "/",
+   "linkId": "promo-west-europe-4-10days",
+   "sessionSourceMedium": "naver / organic",
+   "searchTerm": "(검색어 미전달)",
+   "deviceCategory": "desktop",
+   "city": "Icheon-si",
+   "browser": "Whale Browser",
+   "dateHour": "2026121714",
+   "keyEvents": 1,
+   "totalUsers": 1
+  },
+  {
+   "eventName": "cta_click",
+   "pagePath": "/shop-prael-thermashot-ultimate.html",
+   "linkId": "cta-prael-thermashot-ultimate-end",
+   "sessionSourceMedium": "m.search.naver.com / referral",
+   "searchTerm": "(검색어 미전달)",
+   "deviceCategory": "mobile",
+   "city": "Seoul",
+   "browser": "Safari",
+   "dateHour": "2026121710",
+   "keyEvents": 1,
+   "totalUsers": 1
+  },
+  {
+   "eventName": "cta_click",
+   "pagePath": "/shop-west-europe-4-10days.html",
+   "linkId": "cta-west-europe-4-10days-end",
+   "sessionSourceMedium": "naver / organic",
+   "searchTerm": "(검색어 미전달)",
+   "deviceCategory": "desktop",
+   "city": "Icheon-si",
+   "browser": "Whale Browser",
+   "dateHour": "2026121714",
+   "keyEvents": 1,
+   "totalUsers": 1
+  }
+ ],
+ "people": [
+  {
+   "eventName": "cta_click",
+   "pagePath": "/",
+   "linkId": "promo-west-europe-4-10days",
+   "keyEvents": 1,
+   "totalUsers": 1
+  },
+  {
+   "eventName": "cta_click",
+   "pagePath": "/shop-prael-thermashot-ultimate.html",
+   "linkId": "cta-prael-thermashot-ultimate-end",
+   "keyEvents": 1,
+   "totalUsers": 1
+  },
+  {
+   "eventName": "cta_click",
+   "pagePath": "/shop-west-europe-4-10days.html",
+   "linkId": "cta-west-europe-4-10days-end",
+   "keyEvents": 1,
+   "totalUsers": 1
+  }
+ ]
+}
