@@ -55,7 +55,7 @@ POSTS_1031 = [
 },
 # ───────── 2. 마장동 한우 선물 세트 ─────────
 {
- "slug": "majangdong-hanwoo-gift", "cta_photo": {"src": "/assets/shop/majangdong-hanwoo-gift/product.jpg", "alt": "검은 쟁반에 부위별로 담긴 한우 선물 세트", "caption": "마장동 투풀 한우 선물 세트 — 판매 페이지 이미지"}, "program": "shopping", "date": D, "kind": "product",
+ "slug": "majangdong-hanwoo-gift", "updated": "2026-12-17", "mag": True, "cta_photo": {"src": "/assets/shop/majangdong-hanwoo-gift/product.jpg", "alt": "검은 쟁반에 부위별로 담긴 한우 선물 세트", "caption": "마장동 투풀 한우 선물 세트 — 판매 페이지 이미지"}, "program": "shopping", "date": D, "kind": "product",
  "product": "마장동 투풀 한우 선물 세트", "short": "마장동 한우 선물 세트", "brand": None, "hands_on": False,
  "link": "https://naver.me/FaeKXWvZ",
  "direct": "https://brandconnect.naver.com/affiliates/1012164984602112?channelProductNo=5432307763",
@@ -71,6 +71,7 @@ POSTS_1031 = [
  "mid_photo": None,
  "body": [
    hero("🥩", "한우 선물 세트, 이름만 보고<br>고르면 아쉬워요", "마장동 투풀 한우 선물 세트, 라벨에서 이것만 보세요.", ["육질 등급", "이력번호", "부위 구성", "100g당 가격"]),
+   "마장동 투풀 한우 선물 세트를 고를 때는 1++ 등급이 근내지방도 7·8·9번(지방함량 15.6% 이상)으로 다시 나뉜다는 점부터 알아 두세요.",
    "명절이나 감사 인사에 한우만큼 무난한 선물도 드물죠. <b>마장동 투풀 한우 선물 세트</b>처럼 판매처 이름이 붙은 상품은 이름보다 상세페이지의 등급 표시와 구성표를 먼저 확인하는 게 좋아요. 마장동은 서울 성동구에 있는 축산물 시장으로 알려져 있는데, 상품이 실제로 어떤 경로로 오는지는 판매 페이지에서 확인하세요.",
    "{img1}",
    cards("한우 선물 세트 라벨, 이 4가지를 보세요", [
@@ -81,6 +82,7 @@ POSTS_1031 = [
    ]),
    callout("⚠️", "'투풀' 같은 판매처 표현은 공식 등급 표기가 아닐 수 있어요. 상세페이지의 " + hl("1++ 같은 공식 등급 표시") + "를 따로 확인하세요.", "amber"),
    "{cta}",
+   "<h2>한우 등급·이력번호·보관 온도 정리표</h2><p>농림축산식품부의 등급 기준과 식품 보존 온도 기준을 한 표로 모았어요. 보관 온도는 갈지 않은 소고기 기준이고, 갈은 고기는 냉장 온도가 더 낮아요.</p><div class='at-table'><table><thead><tr><th>한우 선물 세트</th><th>기준</th></tr></thead><tbody><tr><td>한우 1++ 지방</td><td>15.6% 이상</td></tr><tr><td>한우 1+ 지방</td><td>12.3~15.6%</td></tr><tr><td>소 이력번호</td><td>12자리</td></tr><tr><td>소고기 냉장</td><td>-2~10°C</td></tr><tr><td>소고기 냉동</td><td>-18°C 이하</td></tr></tbody></table></div><h2>라벨 번호로 확인하는 법</h2><p>1++ 등급은 팔 때 근내지방도 7·8·9번 중 어느 것인지 함께 표시하도록 2019년 12월부터 바뀌었어요. 같은 1++ 세트끼리 비교한다면 이 번호를 먼저 맞춰 보세요.</p><p>라벨의 12자리 이력번호는 <a href='https://www.mtrace.go.kr' rel='noopener' target='_blank'>축산물이력제</a>나 ‘축산물 이력정보’ 앱에 넣으면 등급, 출생일, 사육지 같은 정보가 나와요. 근거: <a href='https://www.mafra.go.kr/bbs/mafra/69/322199/artclView.do' rel='noopener' target='_blank'>농식품부 1++ 표시 안내</a>, <a href='https://www.mafra.go.kr/bbs/mafra/68/322105/artclView.do' rel='noopener' target='_blank'>농식품부 등급 기준 개편</a>, <a href='https://www.korea.kr/news/cardnewsView.do?newsId=148893687' rel='noopener' target='_blank'>식품별 보존 온도</a>(2026년 12월 17일 확인).</p>",
    "{img2}",
    versus("구이용 vs 불고기·국거리용", ("구이용", "coral", ["등심·채끝·안심·갈빗살·치마살 등", "굽는 요리에 맞는 부위", "100g당 가격이 높은 편"]),
           ("불고기·국거리용", "teal", ["불고기감·앞다리·사태·양지 등", "양념·조림·국물 요리에 적합", "양이 많고 가격 부담이 적은 편"])),
@@ -90,6 +92,7 @@ POSTS_1031 = [
      ("100g당 가격", "세트끼리 비교하는 가장 쉬운 기준"),
      ("배송", "냉장·냉동 여부와 도착일 지정이 되는지"),
      ("포장", "보냉 포장과 선물용 포장이 기본인지"),
+     ("이력 조회", "라벨의 12자리 번호가 조회되는지"),
    ], "amber"),
    tags("한눈에 보는 추천 대상", ["부모님·거래처 선물을 찾는 분", "구성표와 등급을 꼼꼼히 비교하려는 분", "구이용 부위를 선물하려는 분"],
         ["받는 분 일정에 맞춰 보관이 어려운 분 (냉장·냉동 확인)", "예산이 정해져 있는 분 (100g당 가격 비교)"]),
