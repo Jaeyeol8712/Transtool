@@ -576,6 +576,16 @@ async function siteKpi() {
     naverTop = { date: iso(y), note: "네이버는 노출수를 제공하는 API가 없어 GA4 네이버 유입 세션(클릭) 기준",
       top: rows.sort((a, b) => b.m[0] - a.m[0]).slice(0, 10).map((x) => ({ page: x.d[0], sessions: x.m[0], users: x.m[1] })) };
   } catch (e) { naverTop = { error: e.message }; }
+  // 2026-12-17 대표 지시: 어제 주요 클릭(cta_click) 상세 — 글·버튼·유입·기기·지역·시간, 같은 사람 추정용
+  let keyClicks = null;
+  try {
+    const CF = { filter: { fieldName: "eventName", stringFilter: { value: "cta_click" } } };
+    const det = await ga(y, y, ["pagePath", "linkId", "sessionSourceMedium", "deviceCategory", "city", "browser", "dateHour"], ["eventCount", "totalUsers"], CF, 500);
+    const tot = await ga(y, y, ["eventName"], ["eventCount", "totalUsers"], CF, 5);
+    keyClicks = { date: iso(y), total: tot[0] ? { clicks: tot[0].m[0], users: tot[0].m[1] } : { clicks: 0, users: 0 },
+      rows: det.map((x) => ({ page: x.d[0], link: x.d[1], source: x.d[2], device: x.d[3], city: x.d[4], browser: x.d[5], hour: x.d[6].slice(8), clicks: x.m[0] }))
+        .sort((a, b) => a.hour.localeCompare(b.hour)) };
+  } catch (e) { keyClicks = { error: e.message }; }
   const g = {};
   try {
     const last = add(kstToday(), -3), t = await token();
@@ -618,7 +628,7 @@ async function siteKpi() {
     organic: { cur: chCur["Organic Search"] || 0, prev: chPrev["Organic Search"] || 0 }, channels: { cur: chCur, prev: chPrev },
     daily: series.map((x) => ({ date: x.d[0], users: x.m[0], sessions: x.m[1] })).sort((a, b) => a.date.localeCompare(b.date)),
     landing: land.map((x) => ({ page: x.d[0], sessions: x.m[0] })), google: g,
-    ai: { cur: aiCur, prev: aiPrev }, klink, media, gscDaily, naverTop };
+    ai: { cur: aiCur, prev: aiPrev }, klink, media, gscDaily, naverTop, keyClicks };
 }
 
 // ───────── 실행 ─────────
