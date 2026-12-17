@@ -1,29 +1,29 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "reports": [
   {
    "type": "daily",
-   "file": "reports/daily-2026-12-16.html",
-   "title": "일간 보고서 · 2026-12-16(수)",
+   "file": "reports/daily-2026-12-17.html",
+   "title": "일간 보고서 · 2026-12-17(목)",
    "kpi": {
+    "views": 18,
+    "viewers": 18,
+    "clicks": 2,
+    "clickers": 2
+   },
+   "prev": {
     "views": 10,
     "viewers": 8,
     "clicks": 0,
     "clickers": 0
    },
-   "prev": {
-    "views": 11,
-    "viewers": 7,
-    "clicks": 2,
-    "clickers": 2
-   },
    "ai": {
-    "sessions": 16,
+    "sessions": 15,
     "users": 14,
     "sources": [
      {
       "name": "chatgpt.com",
-      "sessions": 13,
+      "sessions": 12,
       "users": 12
      },
      {
@@ -39,11 +39,6 @@
     ]
    },
    "site": {
-    "20261210": {
-     "views": 141,
-     "users": 89,
-     "sessions": 95
-    },
     "20261211": {
      "views": 87,
      "users": 66,
@@ -73,18 +68,14 @@
      "views": 152,
      "users": 118,
      "sessions": 126
+    },
+    "20261217": {
+     "views": 116,
+     "users": 101,
+     "sessions": 108
     }
    },
    "days7": [
-    {
-     "key": "20261210",
-     "label": "12.10(목)",
-     "views": 6,
-     "viewers": 5,
-     "clicks": 1,
-     "clickers": 1,
-     "site": 141
-    },
     {
      "key": "20261211",
      "label": "12.11(금)",
@@ -138,6 +129,15 @@
      "clicks": 0,
      "clickers": 0,
      "site": 152
+    },
+    {
+     "key": "20261217",
+     "label": "12.17(목)",
+     "views": 18,
+     "viewers": 18,
+     "clicks": 2,
+     "clickers": 2,
+     "site": 116
     }
    ],
    "weeks8": [
@@ -215,57 +215,52 @@
      "key": "202651",
      "label": "12.14~(진행 중)",
      "done": false,
-     "views": 32,
-     "viewers": 24,
-     "clicks": 3,
-     "clickers": 3,
-     "site": 530
+     "views": 50,
+     "viewers": 41,
+     "clicks": 5,
+     "clickers": 5,
+     "site": 646
     }
    ],
    "clickSrc7": [
     {
      "channel": "Organic Search",
      "keyword": "(검색어 미전달)",
-     "clicks": 6
+     "clicks": 8
     },
     {
      "channel": "Organic Search",
      "keyword": "한우 투풀  안심 가격",
-     "clicks": 1
-    },
-    {
-     "channel": "Unassigned",
-     "keyword": "(검색어 미전달)",
      "clicks": 1
     }
    ],
    "topPosts": [
     {
      "post": "경동나비엔 온수매트 추천 가격 고르는 법",
-     "views": 5,
+     "views": 7,
      "clicks": 2
     },
     {
-     "post": "동유럽 3개국 여행 코스 추천 정리",
-     "views": 9,
+     "post": "후쿠오카 3일 여행 추천 코스 2박3일 일정",
+     "views": 5,
      "clicks": 1
     },
     {
-     "post": "후쿠오카 3일 여행 추천 코스 2박3일 일정",
-     "views": 7,
+     "post": "미백 주름 탄력 화장품 추천 가격 고르는 법",
+     "views": 4,
      "clicks": 1
     }
    ],
    "sources": [
     {
      "name": "m.search.naver.com / referral",
-     "sessions": 26,
-     "users": 25
+     "sessions": 31,
+     "users": 29
     },
     {
      "name": "naver / organic",
-     "sessions": 11,
-     "users": 11
+     "sessions": 20,
+     "users": 20
     },
     {
      "name": "(direct) / (none)",
@@ -288,13 +283,19 @@
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "food-waste-disposer",
-     "sessions": 6
+     "sessions": 9
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "east-europe-3countries",
-     "sessions": 6
+     "sessions": 8
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "navien-water-mat",
+     "sessions": 4
     },
     {
      "engine": "네이버",
@@ -305,35 +306,37 @@
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "fukuoka-3days",
+     "post": "prael-thermashot-ultimate",
      "sessions": 3
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "calf-foot-air-massager",
+     "post": "queens-collagen-rg3",
+     "sessions": 3
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "fukuoka-3days",
      "sessions": 2
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "navien-water-mat",
+     "post": "c-type-65w-charger",
      "sessions": 2
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
-     "post": "prael-thermashot-ultimate",
-     "sessions": 2
-    },
-    {
-     "engine": "다음",
-     "query": "거북목",
-     "post": "neck-traction",
-     "sessions": 1
     }
    ],
-   "google": []
+   "google": [
+    {
+     "query": "디퓨저 패키지",
+     "post": "premium-diffuser-gift",
+     "clicks": 0,
+     "impressions": 1,
+     "position": 87
+    }
+   ]
   }
  ],
  "errors": []

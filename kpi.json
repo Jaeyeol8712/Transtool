@@ -1,17 +1,17 @@
 {
  "yday": {
+  "date": "2026-12-17",
+  "users": 101,
+  "sessions": 108,
+  "views": 116,
+  "organic": 85
+ },
+ "yday0": {
   "date": "2026-12-16",
   "users": 118,
   "sessions": 126,
   "views": 152,
   "organic": 79
- },
- "yday0": {
-  "date": "2026-12-15",
-  "users": 97,
-  "sessions": 110,
-  "views": 141,
-  "organic": 82
  },
  "weeks": [
   {
@@ -89,10 +89,10 @@
    "start": "2026-12-14",
    "end": "2026-12-20",
    "done": false,
-   "users": 308,
-   "sessions": 343,
-   "views": 530,
-   "organic": 238
+   "users": 408,
+   "sessions": 452,
+   "views": 646,
+   "organic": 323
   }
  ],
  "lastWeek": {
@@ -228,52 +228,47 @@
    "start": "2026-12-14",
    "end": "2026-12-20",
    "complete": false,
-   "clicks": 0,
-   "impressions": 3,
-   "position": 42.7
+   "clicks": 1,
+   "impressions": 24,
+   "position": 11.8
   }
  ],
- "made": "2026-12-17T08:09:45.744Z",
- "range": "2026-12-10 ~ 2026-12-16",
- "prevRange": "2026-12-03 ~ 2026-12-09",
+ "made": "2026-12-17T23:51:12.574Z",
+ "range": "2026-12-11 ~ 2026-12-17",
+ "prevRange": "2026-12-04 ~ 2026-12-10",
  "cur": {
-  "users": 614,
-  "sessions": 691,
-  "views": 1017
+  "users": 628,
+  "sessions": 704,
+  "views": 992
  },
  "prev": {
-  "users": 398,
-  "sessions": 469,
-  "views": 790
+  "users": 419,
+  "sessions": 483,
+  "views": 814
  },
  "organic": {
-  "cur": 485,
+  "cur": 507,
   "prev": 386
  },
  "channels": {
   "cur": {
-   "Organic Search": 485,
-   "Organic Social": 94,
-   "Direct": 90,
-   "Referral": 12,
-   "AI Assistant": 7,
-   "Unassigned": 2
+   "Organic Search": 507,
+   "Organic Social": 98,
+   "Direct": 80,
+   "Referral": 11,
+   "AI Assistant": 6,
+   "Unassigned": 4
   },
   "prev": {
    "Organic Search": 386,
-   "Direct": 61,
-   "AI Assistant": 8,
-   "Referral": 8,
-   "Organic Social": 4,
-   "Unassigned": 2
+   "Direct": 64,
+   "Organic Social": 14,
+   "AI Assistant": 9,
+   "Referral": 7,
+   "Unassigned": 3
   }
  },
  "daily": [
-  {
-   "date": "20261119",
-   "users": 34,
-   "sessions": 40
-  },
   {
    "date": "20261120",
    "users": 27,
@@ -408,43 +403,48 @@
    "date": "20261216",
    "users": 118,
    "sessions": 126
+  },
+  {
+   "date": "20261217",
+   "users": 101,
+   "sessions": 108
   }
  ],
  "landing": [
   {
    "page": "/",
-   "sessions": 74
+   "sessions": 60
   },
   {
    "page": "(not set)",
-   "sessions": 26
+   "sessions": 24
   },
   {
    "page": "/travel-okinawa.html",
-   "sessions": 26
-  },
-  {
-   "page": "/travel-yeosu.html",
-   "sessions": 23
+   "sessions": 24
   },
   {
    "page": "/travel-singapore.html",
-   "sessions": 21
+   "sessions": 22
   },
   {
-   "page": "/travel-chiangmai.html",
-   "sessions": 15
-  },
-  {
-   "page": "/travel-tokyo.html",
-   "sessions": 14
+   "page": "/travel-yeosu.html",
+   "sessions": 20
   },
   {
    "page": "/gas_bill_calculator.html",
+   "sessions": 15
+  },
+  {
+   "page": "/travel-taebaek.html",
+   "sessions": 14
+  },
+  {
+   "page": "/japan_travel_calculator.html",
    "sessions": 13
   },
   {
-   "page": "/travel-pyeongchang.html",
+   "page": "/travel-chiangmai.html",
    "sessions": 13
   },
   {
@@ -453,26 +453,26 @@
   }
  ],
  "google": {
-  "range": "2026-12-08 ~ 2026-12-14",
+  "range": "2026-12-09 ~ 2026-12-15",
   "cur": {
-   "clicks": 0,
-   "impressions": 24,
-   "position": 32.875
+   "clicks": 1,
+   "impressions": 40,
+   "position": 19.225
   },
   "prev": {
    "clicks": 0,
-   "impressions": 56,
-   "position": 38.732142857142854
+   "impressions": 54,
+   "position": 35.907407407407405
   }
  },
  "ai": {
   "cur": {
-   "sessions": 16,
+   "sessions": 15,
    "users": 14,
    "sources": [
     {
      "name": "chatgpt.com",
-     "sessions": 13,
+     "sessions": 12,
      "users": 12
     },
     {
@@ -488,18 +488,13 @@
    ]
   },
   "prev": {
-   "sessions": 9,
+   "sessions": 10,
    "users": 9,
    "sources": [
     {
      "name": "chatgpt.com",
-     "sessions": 7,
-     "users": 7
-    },
-    {
-     "name": "gemini.google.com",
-     "sessions": 1,
-     "users": 1
+     "sessions": 9,
+     "users": 8
     },
     {
      "name": "perplexity",
@@ -511,17 +506,17 @@
  },
  "klink": {
   "cur": {
-   "views": 122,
-   "users": 27,
-   "fromSite": 80,
-   "fromTravel": 1,
+   "views": 102,
+   "users": 17,
+   "fromSite": 67,
+   "fromTravel": 3,
    "events": {
-    "klink_save": 91,
-    "klink_course": 8,
-    "klink_plan": 20,
+    "klink_save": 95,
+    "klink_course": 5,
+    "klink_plan": 21,
     "klink_prep": 0,
-    "klink_out": 5,
-    "klink_from_travel": 0,
+    "klink_out": 4,
+    "klink_from_travel": 2,
     "klink_share_create": 0,
     "klink_share_copy": 0,
     "klink_share_native": 0,
@@ -532,17 +527,17 @@
    }
   },
   "prev": {
-   "views": 69,
-   "users": 16,
-   "fromSite": 63,
-   "fromTravel": 7,
+   "views": 87,
+   "users": 26,
+   "fromSite": 74,
+   "fromTravel": 5,
    "events": {
-    "klink_save": 29,
-    "klink_course": 6,
+    "klink_save": 31,
+    "klink_course": 8,
     "klink_plan": 12,
-    "klink_prep": 8,
+    "klink_prep": 7,
     "klink_out": 17,
-    "klink_from_travel": 4,
+    "klink_from_travel": 3,
     "klink_share_create": 1,
     "klink_share_copy": 0,
     "klink_share_native": 1,
@@ -565,17 +560,6 @@
    "other"
   ],
   "daily": [
-   {
-    "date": "2026-12-10",
-    "google": 1,
-    "naver": 59,
-    "daum": 3,
-    "bing": 1,
-    "ai": 3,
-    "direct": 17,
-    "other": 11,
-    "total": 95
-   },
    {
     "date": "2026-12-11",
     "google": 0,
@@ -641,6 +625,17 @@
     "direct": 28,
     "other": 16,
     "total": 126
+   },
+   {
+    "date": "2026-12-17",
+    "google": 0,
+    "naver": 83,
+    "daum": 2,
+    "bing": 0,
+    "ai": 2,
+    "direct": 7,
+    "other": 17,
+    "total": 111
    }
   ],
   "monthly": [
@@ -691,13 +686,13 @@
    {
     "month": "2026-12",
     "google": 3,
-    "naver": 875,
-    "daum": 80,
+    "naver": 959,
+    "daum": 82,
     "bing": 10,
-    "ai": 24,
-    "direct": 162,
-    "other": 102,
-    "total": 1256
+    "ai": 26,
+    "direct": 169,
+    "other": 119,
+    "total": 1368
    }
   ],
   "note": "세션 기준. google·naver·daum·bing = 각 검색엔진(자연 검색), ai = ChatGPT·Perplexity 등, direct = 직접 방문, other = SNS·다른 사이트·광고"
@@ -705,12 +700,6 @@
  "gscDaily": {
   "note": "서치콘솔은 2~3일 늦게 집계",
   "daily": [
-   {
-    "date": "2026-12-03",
-    "impressions": 4,
-    "clicks": 0,
-    "position": 13.3
-   },
    {
     "date": "2026-12-04",
     "impressions": 4,
@@ -849,67 +838,101 @@
   ]
  },
  "naverTop": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "note": "네이버는 노출수를 제공하는 API가 없어 GA4 네이버 유입 세션(클릭) 기준",
   "top": [
    {
-    "page": "/travel-okinawa.html",
+    "page": "/travel-taebaek.html",
     "sessions": 6,
+    "users": 6
+   },
+   {
+    "page": "/week_number_calculator.html",
+    "sessions": 5,
     "users": 5
    },
    {
-    "page": "/gpa_calculator.html",
+    "page": "",
     "sessions": 4,
     "users": 4
    },
    {
-    "page": "/shop-east-europe-3countries.html",
+    "page": "/guide-interior-cost-by-pyeong.html",
+    "sessions": 4,
+    "users": 3
+   },
+   {
+    "page": "/shop-food-waste-disposer.html",
     "sessions": 4,
     "users": 4
+   },
+   {
+    "page": "/travel-fukuoka.html",
+    "sessions": 4,
+    "users": 3
+   },
+   {
+    "page": "/wind_chill_calculator.html",
+    "sessions": 4,
+    "users": 4
+   },
+   {
+    "page": "/gas_bill_calculator.html",
+    "sessions": 3,
+    "users": 2
+   },
+   {
+    "page": "/shop-east-europe-3countries.html",
+    "sessions": 3,
+    "users": 3
    },
    {
     "page": "/travel-singapore.html",
     "sessions": 3,
     "users": 3
-   },
-   {
-    "page": "/travel-taebaek.html",
-    "sessions": 3,
-    "users": 3
-   },
-   {
-    "page": "/travel-yeosu.html",
-    "sessions": 3,
-    "users": 3
-   },
-   {
-    "page": "(not set)",
-    "sessions": 2,
-    "users": 2
-   },
-   {
-    "page": "/gas_bill_calculator.html",
-    "sessions": 2,
-    "users": 2
-   },
-   {
-    "page": "/increase_decrease_calculator",
-    "sessions": 2,
-    "users": 2
-   },
-   {
-    "page": "/japan_travel_calculator.html",
-    "sessions": 2,
-    "users": 2
    }
   ]
  },
  "keyClicks": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "total": {
-   "clicks": 0,
-   "users": 0
+   "clicks": 3,
+   "users": 2
   },
-  "rows": []
+  "rows": [
+   {
+    "page": "/shop-prael-thermashot-ultimate.html",
+    "link": "cta-prael-thermashot-ultimate-end",
+    "source": "m.search.naver.com / referral",
+    "keyword": "(검색어 미전달)",
+    "device": "mobile",
+    "city": "Seoul",
+    "browser": "Safari",
+    "hour": "10",
+    "clicks": 1
+   },
+   {
+    "page": "/",
+    "link": "promo-west-europe-4-10days",
+    "source": "naver / organic",
+    "keyword": "(검색어 미전달)",
+    "device": "desktop",
+    "city": "Icheon-si",
+    "browser": "Whale Browser",
+    "hour": "14",
+    "clicks": 1
+   },
+   {
+    "page": "/shop-west-europe-4-10days.html",
+    "link": "cta-west-europe-4-10days-end",
+    "source": "naver / organic",
+    "keyword": "(검색어 미전달)",
+    "device": "desktop",
+    "city": "Icheon-si",
+    "browser": "Whale Browser",
+    "hour": "14",
+    "clicks": 1
+   }
+  ]
  }
 }
