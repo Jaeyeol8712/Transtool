@@ -1,0 +1,49 @@
+name: 주요 이벤트 상세 (수동)
+
+# 주요 이벤트가 어떤 글·버튼·유입에서 났는지 ga4-keyclick 브랜치에 저장 (읽기 전용). 회원 이름·이메일 없음.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "시작(today, yesterday, 7daysAgo, YYYY-MM-DD)"
+        default: "today"
+      end:
+        description: "끝"
+        default: "today"
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  kc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 구글 인증
+        id: gauth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/analytics.readonly
+      - name: 뽑기
+        run: node scripts/ga4-keyclick.mjs
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          START: ${{ inputs.start || 'today' }}
+          END: ${{ inputs.end || 'today' }}
+      - name: 저장
+        run: |
+          cp -r _kc /tmp/_kc
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan ga4-keyclick
+          git rm -rq --cached . 2>/dev/null || true
+          rm -rf ./* && cp /tmp/_kc/* .
+          git add -f *.json && git commit -qm "주요 이벤트 $(date +%F) [skip ci]" && git push -q -f origin ga4-keyclick
