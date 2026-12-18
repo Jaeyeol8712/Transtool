@@ -103,6 +103,43 @@ export default {
       await cache.put(key, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=604800' } }));
       return json(req, out);
     }
+    // 2026-12-18 AI K링크: K링크가 보낸 후보 장소(id·이름·종류) 안에서만 AI가 날짜별 코스를 고른다. 후보 밖 id·숫자 섞인 이유는 버리고, 못 고르면 503 → K링크가 규칙 코스로 대신한다.
+    if (p === '/ai/course' && req.method === 'POST') {
+      const o = req.headers.get('Origin') || '';
+      if (o && !ORIGINS.includes(o) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return json(req, { error: 'origin' }, 403);
+      if (!env.AI) return json(req, { error: 'no_ai' }, 503);
+      const raw = await req.text(); if (raw.length > 8000) return json(req, { error: 'too_large' }, 413);
+      let b; try { b = JSON.parse(raw); } catch (e) { return json(req, { error: 'bad_json' }, 400); }
+      const s1 = (v, n) => (typeof v === 'string' ? v.replace(/[<>{}\[\]"\n\r]/g, ' ').trim().slice(0, n) : '');
+      const region = s1(b.region, 20), wish = s1(b.wish, 80), mbti = /^[EI][SN][TF][JP]$/.test(String(b.mbti || '')) ? b.mbti : '';
+      const nd = Math.max(1, Math.min(3, +b.days || 2)), per = Math.max(2, Math.min(5, +b.per || 4));
+      const cand = (Array.isArray(b.places) ? b.places : []).slice(0, 45).map(x => Array.isArray(x) ? [s1(x[0], 40), s1(x[1], 30), s1(x[2], 10)] : null).filter(x => x && /^[\w]+$/.test(x[0]) && x[1]);
+      if (!region || cand.length < 3) return json(req, { error: 'bad_input' }, 400);
+      const ids = new Set(cand.map(x => x[0]));
+      const key = new Request('https://ai-cache.aroundtool/course/' + await sha(JSON.stringify(['v1', region, wish, mbti, nd, per, cand.map(x => x[0])])));
+      const hit = await caches.default.match(key); if (hit) return json(req, await hit.json());
+      const CAT = { nature: '자연', palace: '역사·문화', food: '맛집', fun: '놀거리', shop: '쇼핑·거리', night: '야경', cafe: '카페' };
+      const list = cand.map(x => `${x[0]} | ${x[1]} | ${CAT[x[2]] || x[2]}`).join('\n');
+      const who = [mbti ? `MBTI ${mbti} 성향` : '', wish ? `요청: "${wish}"` : ''].filter(Boolean).join(', ') || '특별한 요청 없음';
+      const messages = [
+        { role: 'system', content: "너는 여행 사이트 어라운드툴 K링크의 여행 캐릭터 '떠몽이'야. 주어진 후보 장소 목록에서만 골라 날짜별 여행 코스를 만든다. 후보에 없는 장소는 절대 쓰지 않는다. 같은 장소를 두 번 쓰지 않는다. 하루에 맛집은 하나 이하로 넣는다. why 는 그 장소를 고른 까닭을 한국어 존댓말 한 문장(25자 안팎)으로, 숫자·가격·시간 없이 쓴다. note 는 코스 전체를 떠몽이 말투로 한 문장. 반드시 JSON 하나만 출력한다: {\"days\":[[{\"id\":\"후보 id\",\"why\":\"...\"}]],\"note\":\"...\"}" },
+        { role: 'user', content: `${region} ${nd}일 여행, 하루 ${per}곳 안팎. ${who}.\n후보 (id | 이름 | 종류):\n${list}` }
+      ];
+      let out = null;
+      for (const m of ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct']) {
+        try {
+          const r = await env.AI.run(m, { messages, max_tokens: 900, temperature: 0.4 });
+          let t = r && (r.response ?? r.result); if (typeof t !== 'string') t = JSON.stringify(t || '');
+          const j = JSON.parse((t.match(/\{[\s\S]*\}/) || ['{}'])[0]);
+          const used = new Set(), ok = s => typeof s === 'string' && !/[0-9０-９]/.test(s) && /[가-힣]/.test(s);
+          const days = (Array.isArray(j.days) ? j.days : []).slice(0, nd).map(d => (Array.isArray(d) ? d : []).filter(x => x && ids.has(x.id) && !used.has(x.id) && used.add(x.id)).slice(0, per + 1).map(x => ({ id: x.id, why: ok(x.why) ? String(x.why).slice(0, 60) : '' }))).filter(d => d.length);
+          if (days.length && days.flat().length >= Math.min(3, cand.length)) { out = { days, note: ok(j.note) ? String(j.note).slice(0, 120) : '', model: m }; break; }
+        } catch (e) {}
+      }
+      if (!out) return json(req, { error: 'ai_unavailable' }, 503);
+      await caches.default.put(key, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=86400' } }));
+      return json(req, out);
+    }
     const m = /^\/trips\/([A-Za-z0-9]{8})$/.exec(p);
     if (m && req.method === 'GET') {
       const r = await sb(env, 'rpc/trip_view', { method: 'POST', body: JSON.stringify({ p_id: m[1] }) });
