@@ -71,6 +71,38 @@ export default {
       return r.ok ? json(req, { ok: true }, 201) : json(req, { error: 'db', status: r.status }, 502);
     }
 
+    // 2026-12-18 MBTI 여행 성향 테스트: AI 떠몽이 한마디. 받은 장소 목록만 쓰게 하고, 금액·시간 숫자가 나오면 버린다(화면 숫자는 규칙 계산 값만).
+    if (p === '/ai/mong' && req.method === 'POST') {
+      const o = req.headers.get('Origin') || '';
+      if (o && !ORIGINS.includes(o) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return json(req, { error: 'origin' }, 403);
+      if (!env.AI) return json(req, { error: 'no_ai' }, 503);
+      const raw = await req.text(); if (raw.length > 3000) return json(req, { error: 'too_large' }, 413);
+      let b; try { b = JSON.parse(raw); } catch (e) { return json(req, { error: 'bad_json' }, 400); }
+      const s1 = (v, n) => (typeof v === 'string' ? v.replace(/[<>{}\n\r]/g, ' ').trim().slice(0, n) : '');
+      const mbti = String(b.mbti || '').toUpperCase(), duo = String(b.duo || '').toUpperCase();
+      if (!/^[EI][SN][TF][JP]$/.test(mbti) || (duo && !/^[EI][SN][TF][JP]$/.test(duo))) return json(req, { error: 'bad_mbti' }, 400);
+      const name = s1(b.name, 30), region = s1(b.region, 20);
+      const days = Array.isArray(b.days) ? b.days.slice(0, 3).map(d => (Array.isArray(d) ? d : []).slice(0, 8).map(x => s1(x, 30)).filter(Boolean)).filter(d => d.length) : [];
+      if (!name || !region || !days.length) return json(req, { error: 'bad_input' }, 400);
+      const key = new Request('https://ai-cache.aroundtool/mong/' + await sha(JSON.stringify([mbti, duo, name, region, days])));
+      const cache = caches.default, hit = await cache.match(key);
+      if (hit) { const j = await hit.json(); return json(req, j); }
+      const who = duo ? `${mbti}와 친구 ${duo}가 함께` : `MBTI ${mbti} '${name}' 성향의 여행자가`;
+      const plan = days.map((d, i) => `DAY ${i + 1}: ${d.join(' → ')}`).join('\n');
+      const messages = [
+        { role: 'system', content: "너는 여행 사이트 어라운드툴의 구름 캐릭터 '떠몽이'야. 한국어 존댓말(~해요)로 3문장, 180자 안으로 말해. 아래 일정에 나온 장소 이름만 쓰고, 새 장소·가격·운영 시간·거리·날씨 같은 사실은 절대 지어내지 마. 숫자는 쓰지 마. 이 성향에 이 일정이 왜 잘 맞는지와 하루를 즐기는 팁 하나를 말해." },
+        { role: 'user', content: `${who} ${region} 여행을 가요.\n${plan}` }
+      ];
+      let text = '', model = '';
+      for (const m of ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct']) {
+        try { const r = await env.AI.run(m, { messages, max_tokens: 220, temperature: 0.6 }); text = String((r && (r.response || r.result || '')) || '').trim(); model = m; if (text) break; } catch (e) { text = ''; }
+      }
+      text = text.replace(/\s+/g, ' ').trim();
+      if (!text || /[0-9０-９]/.test(text) || !/[가-힣]/.test(text) || text.length > 400) return json(req, { error: 'ai_unavailable' }, 503);
+      const out = { text, model };
+      await cache.put(key, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=604800' } }));
+      return json(req, out);
+    }
     const m = /^\/trips\/([A-Za-z0-9]{8})$/.exec(p);
     if (m && req.method === 'GET') {
       const r = await sb(env, 'rpc/trip_view', { method: 'POST', body: JSON.stringify({ p_id: m[1] }) });

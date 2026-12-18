@@ -3,3 +3,5 @@ name = "aroundtool-api"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
+
+# 2026-12-18 MBTI 테스트 AI
