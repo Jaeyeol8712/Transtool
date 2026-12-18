@@ -107,7 +107,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .dest{display:flex;flex-wrap:wrap;gap:8px}
 .dest button{border:2px solid var(--line);background:var(--sky2);border-radius:99px;padding:8px 14px;font-weight:700;font-size:15px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
-#savedNote[hidden]{display:none!important}
+.keep{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--card)}.keep .ok{font-weight:800;font-size:14.5px;color:var(--ink);white-space:nowrap}.ghost.sm{padding:9px 12px;font-size:13.5px;border-radius:12px;white-space:nowrap}
 .okb{border:0;border-radius:16px;padding:13px;font-weight:800;font-size:15px;background:var(--brand);color:#fff}.okb:disabled{opacity:.75}
 .kgo{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;gap:10px;margin:12px 0 0;padding:14px 12px 14px 20px;border-radius:20px;background:linear-gradient(100deg,#2443E8,#6B4CF0 60%,#A04BF0);color:#fff!important;text-decoration:none!important;box-shadow:0 6px 0 #1b2fa8,0 14px 26px rgba(60,50,200,.35);animation:kgo-pulse 2.4s ease-in-out infinite}
 .kgo::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:kgo-shine 3.2s ease-in-out infinite;pointer-events:none}
@@ -123,9 +123,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 <section class="view" id="v-res">
   <div class="res" id="resCard"></div>
   <a class="kgo" href="/klink/" id="toKlink"><span class="kgo-tx"><b>K링크로 여행 계획 세우기</b><small><span class="nw">떠몽이(A.I)가</span> 내 성향에 맞는 코스를 골라 줘요</small></span><span class="kgo-ar" aria-hidden="true">→</span></a>
-  <div class="sec keep"><h3>이게 나의 여행 성향인가요?</h3>
-    <div class="row2"><button class="okb" id="saveRes">맞아요, 저장</button><button class="ghost" id="again">다시 테스트</button></div>
-    <p class="note" id="savedNote" hidden></p><p class="note">저장한 성향은 <span class="nw">떠몽이(A.I)가</span> K링크 코스를 고를 때 참고해요</p></div>
+  <div class="keep"><span class="ok" id="savedNote">✓ 내 성향으로 저장했어요</span><button class="ghost sm" id="again">다르면 다시 테스트</button></div>
   <div class="sec"><h3>내 여행 성향</h3><div id="axes"></div></div>
   <div class="sec"><h3>이런 여행이 잘 맞아요</h3><ul class="fits" id="fits"></ul></div>
   <div class="sec"><h3>여행 궁합</h3><div class="pair" id="pair"></div></div>
@@ -205,15 +203,15 @@ let mbti='';function finish(){score={e:0,t:0,f:0,p:0};Q.forEach((q,i)=>{if(ans[i
  const key=(mbti[0]==='E'?'A':'R')+(mbti[1]==='S'?'C':'N')+(mbti[3]==='J'?'J':'F');type=TYPES[key];
  show('v-load');$('loadMong').innerHTML=mong(type);
  const msgs=['E/I 여행 에너지를 재는 중…','S/N 좋아하는 풍경을 고르는 중…','T/F·J/P 일정 스타일을 맞추는 중…'];let k=0;const iv=setInterval(()=>{$('loadTxt').textContent=msgs[k++%3]},500);
- setTimeout(()=>{clearInterval(iv);drawRes();show('v-res')},1600)}
+ setTimeout(()=>{clearInterval(iv);drawRes();show('v-res');saveType()},1600)}
 /* 2026-12-18: 결과는 이 기기에 저장(at_mbti)하고, 회원이면 계정에도 자동 저장 */
 function saveType(){try{localStorage.setItem('at_mbti',JSON.stringify({mbti,type:type.id,at:new Date().toISOString().slice(0,10)}))}catch(e){}
  let a=null;try{a=JSON.parse(localStorage.getItem('at_story_auth')||'null')}catch(e){}
- const n0=$('savedNote');n0.hidden=false;n0.textContent='이 기기에 저장했어요 · 로그인하면 내 정보에도 저장돼요';
+ const n0=$('savedNote');n0.textContent='✓ 내 성향으로 저장했어요';
  if(!a||!a.access_token)return;n0.textContent='저장하는 중…';
  fetch('https://aroundtool-api.aroundtool.workers.dev/me/travel-type',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.access_token},body:JSON.stringify({mbti})})
   .then(r=>r.ok?r.json():null).then(j=>{if(!j)return;try{const m=JSON.parse(localStorage.getItem('at_story_me')||'null');if(m){m.travel=j.travel_type;localStorage.setItem('at_story_me',JSON.stringify(m))}}catch(e){}
-   $('savedNote').textContent='내 정보에 여행 성향을 저장했어요'}).catch(()=>{$('savedNote').textContent='이 기기에 저장했어요'})}
+   $('savedNote').textContent='✓ 내 정보에 저장했어요'}).catch(()=>{})}
 function drawRes(){const t=type,flex=mbti[2]==='F';
  $('resCard').style.background=`radial-gradient(circle at 50% 30%,${t.c1},${t.c2})`;
  $('resCard').innerHTML=`<p class="mb">${mbti}</p><p class="kick">${mbti} 여행자의 떠몽이는</p><h2>${esc(t.name)}</h2><span class="tag">${flex?'감성 분위기형':'효율 가성비형'}</span><span class="tag">하루 ${t.pace}곳 페이스</span><div class="char">${mong(t)}</div><p class="one">${esc(t.one)}</p>`;
@@ -222,8 +220,7 @@ function drawRes(){const t=type,flex=mbti[2]==='F';
  $('fits').innerHTML=t.fits.map(x=>`<li>${esc(x)}</li>`).join('');
  const g=TYPES[t.good],h=TYPES[t.hard];
  $('pair').innerHTML=`<div>${mong(g,70)}<span>잘 맞아요 · ${g.mb[0].slice(0,2)}·${g.mb[0][3]}</span><b>${esc(g.name.replace(' 떠몽이',''))}</b></div><div>${mong(h,70)}<span>조율이 필요해요 · ${h.mb[0].slice(0,2)}·${h.mb[0][3]}</span><b>${esc(h.name.replace(' 떠몽이',''))}</b></div>`;}
-$('again').onclick=()=>{$('savedNote').hidden=true;$('saveRes').disabled=false;$('saveRes').textContent='맞아요, 저장';show('v-intro')};
-$('saveRes').onclick=()=>{saveType();$('saveRes').disabled=true;$('saveRes').textContent='저장했어요'};
+$('again').onclick=()=>show('v-intro');
 }
 </script>
 </body>
