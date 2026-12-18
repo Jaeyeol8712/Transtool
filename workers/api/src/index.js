@@ -103,6 +103,46 @@ export default {
       await cache.put(key, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=604800' } }));
       return json(req, out);
     }
+    // 2026-12-18 AI K링크 홈 '가고 싶은 여행지를 AI에게 물어보기': 질문을 읽고 K링크 지역 목록 안에서 한 곳을 고르고, 질문에 있는 날짜·기간·인원·동행을 뽑는다.
+    if (p === '/ai/ask' && req.method === 'POST') {
+      const o = req.headers.get('Origin') || '';
+      if (o && !ORIGINS.includes(o) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return json(req, { error: 'origin' }, 403);
+      if (!env.AI) return json(req, { error: 'no_ai' }, 503);
+      const raw = await req.text(); if (raw.length > 12000) return json(req, { error: 'too_large' }, 413);
+      let b; try { b = JSON.parse(raw); } catch (e) { return json(req, { error: 'bad_json' }, 400); }
+      const s1 = (v, n) => (typeof v === 'string' ? v.replace(/[<>{}\[\]"\n\r|]/g, ' ').trim().slice(0, n) : '');
+      const q = s1(b.q, 120), today = /^\d{4}-\d{2}-\d{2}$/.test(b.today || '') ? b.today : new Date().toISOString().slice(0, 10);
+      const mbti = /^[EI][SN][TF][JP]$/.test(String(b.mbti || '')) ? b.mbti : '';
+      const regs = (Array.isArray(b.regions) ? b.regions : []).slice(0, 260).map(x => Array.isArray(x) ? [s1(x[0], 30), s1(x[1], 20), s1(x[2], 20)] : null).filter(x => x && /^\w+$/.test(x[0]) && x[1]);
+      if (q.length < 2 || regs.length < 3) return json(req, { error: 'bad_input' }, 400);
+      const rid = new Set(regs.map(x => x[0]));
+      const key = new Request('https://ai-cache.aroundtool/ask/' + await sha(JSON.stringify(['v1', q, mbti, today, regs.length])));
+      const hit = await caches.default.match(key); if (hit) return json(req, await hit.json());
+      const T = mbti ? { E: '활기찬 곳', I: '한적한 곳', S: '검증된 대표 명소', N: '이색적인 곳', T: '효율적인 동선', F: '분위기·사진', J: '계획적인 일정', P: '여유 있는 일정' } : null;
+      const pref = T ? `여행 성향(MBTI ${mbti}): ${[...mbti].map(c => T[c]).join(', ')}를 좋아함` : '여행 성향 정보 없음';
+      const messages = [
+        { role: 'system', content: "너는 여행 사이트 어라운드툴 K링크의 여행 캐릭터 '떠몽이'야. 이용자의 질문을 읽고 후보 지역 목록에서 가장 잘 맞는 지역 하나를 고른다. 질문에 지역이 나오면 그 지역을 고른다. 후보에 없는 지역은 절대 고르지 않는다. 질문에 날짜·기간·인원·동행이 있으면 뽑고, 없으면 null. 날짜는 오늘을 기준으로 YYYY-MM-DD 로 바꾼다. wish 는 질문 속 하고 싶은 것을 30자 안으로 요약. why 는 이 지역을 추천하는 까닭을 떠몽이 말투(~해요) 한 문장 40자 안으로, 숫자 없이. JSON 하나만 출력: {\"region\":\"id\",\"start\":\"YYYY-MM-DD 또는 null\",\"nights\":숫자 또는 null,\"people\":숫자 또는 null,\"comp\":\"solo|friend|couple|family|kids 또는 null\",\"wish\":\"...\",\"why\":\"...\"}" },
+        { role: 'user', content: `오늘: ${today}\n${pref}\n질문: ${q}\n[후보 지역: id / 이름 / 나라]\n${regs.map(x => x.join(' / ')).join('\n')}` }
+      ];
+      let out = null;
+      for (const m of ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-4-scout-17b-16e-instruct']) {
+        try {
+          const r = await env.AI.run(m, { messages, max_tokens: 300, temperature: 0.3 });
+          let t = r && (r.response ?? r.result), j;
+          if (t && typeof t === 'object') j = t; else { t = String(t || ''); j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); }
+          if (!j || !rid.has(j.region)) continue;
+          const d = /^\d{4}-\d{2}-\d{2}$/.test(j.start || '') && j.start >= today && j.start <= new Date(Date.parse(today) + 400 * 864e5).toISOString().slice(0, 10) ? j.start : null;
+          const n = Number.isInteger(+j.nights) && +j.nights >= 0 && +j.nights <= 6 ? +j.nights : null;
+          const pp = Number.isInteger(+j.people) && +j.people >= 1 && +j.people <= 10 ? +j.people : null;
+          const ok = v => typeof v === 'string' && /[가-힣]/.test(v) && !/[0-9]/.test(v);
+          out = { region: j.region, start: d, nights: n, people: pp, comp: ['solo', 'friend', 'couple', 'family', 'kids'].includes(j.comp) ? j.comp : null, wish: typeof j.wish === 'string' ? s1(j.wish, 40) : '', why: ok(j.why) ? String(j.why).slice(0, 80) : '', model: m };
+          break;
+        } catch (e) {}
+      }
+      if (!out) return json(req, { error: 'ai_unavailable' }, 503);
+      await caches.default.put(key, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=86400' } }));
+      return json(req, out);
+    }
     // 2026-12-18 AI K링크: K링크가 보낸 후보 장소(어라운드툴 정보) 안에서만 AI가 날짜별 코스를 고른다.
     // MBTI 4글자를 그대로 넘기지 않고 지표별 '여행 규칙'으로 바꿔 넣는다(대표 참고 자료 12-18). 성향은 기본값일 뿐, 이용자가 고른 밀도·분위기·동행·요청이 우선.
     // 후보 밖 id·숫자 섞인 이유는 버리고, 못 고르면 503 → K링크가 규칙 코스로 대신한다.
