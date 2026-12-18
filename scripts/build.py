@@ -608,7 +608,8 @@ def register_misc():
     PAGES[MBTI_FILE] = dict(file=MBTI_FILE, section="test", name="MBTI 여행 성향 테스트", short="MBTI 여행 테스트",
                             title="MBTI 여행 성향 테스트 — 나에게 맞는 여행 스타일과 맞춤 일정",
                             desc="12문항으로 알아보는 MBTI 여행 성향 테스트. 16가지 MBTI를 8가지 여행 떠몽이 유형으로 나누고, 어울리는 여행지와 예상 경비가 담긴 맞춤 일정까지 무료로 보여 줍니다.",
-                            date="2026-12-18")
+                            date="2026-12-18", og="/assets/og/mbti-travel-test.png",
+                            og_alt="MBTI 여행 성향 테스트 — 털모자를 쓴 하늘색 구름 캐릭터 떠몽이와 E·N·F·P 글자 블록")
     for post in POSTS:
         f = f"shop-{post['slug']}.html"
         PAGES[f] = dict(file=f, section="connect", name=post["product"], short=post.get("short") or post["product"],
@@ -2237,6 +2238,8 @@ def head_block(p, robots=None):
         if og:
             img = SITE + og
             img_alt = (p["post"].get("cta_photo") or {}).get("alt") or p["title"]
+    if p.get("og"):   # 2026-12-18: 페이지 전용 대표 이미지(1200×630)
+        img, img_alt = SITE + p["og"], p.get("og_alt") or p["title"]
     if robots is None:
         robots = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" if indexable(p) else "noindex, follow"
     og_type = "article" if p["section"] in ("food", "trip", "guide", "connect") else "website"
