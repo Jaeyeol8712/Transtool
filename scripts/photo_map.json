@@ -335,7 +335,8 @@
   "t-coins-1"
  ],
  "prepayment_penalty_calculator.html": [
-  "t-calculator-3"
+  "t-apartment-3",
+  "t-coins-1"
  ],
  "pto_calculator.html": [
   "t-calendar-7"
@@ -759,5 +760,17 @@
  "travel-paju-attractions.html": [
   "b-1217-pj-gamaksan",
   "b-1217-pj-mangbae"
+ ],
+ "travel-shanghai.html": [
+  "b-shanghai-bund",
+  "b-shanghai-zhujiajiao"
+ ],
+ "travel-taichung.html": [
+  "b-1218-tc-rainbow",
+  "b-1218-tc-gaomei"
+ ],
+ "travel-kaohsiung.html": [
+  "b-1218-kh-loveriver",
+  "b-1218-kh-bridge"
  ]
 }
