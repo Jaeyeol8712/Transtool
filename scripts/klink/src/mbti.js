@@ -22,14 +22,27 @@ function myMbti() {
 const mbtiOn = r => S.lang === 'ko' && r ? myMbti() : null;   // 한국어 화면에서 (2026-12-18 해외도)
 const mbtiW = (t, p) => (t.w[p.c] || .5) - (p.far ? .8 : 0);
 /* 위쪽 칩: 내 여행 성향(있을 때만). 누르면 테스트 결과 다시 보기 */
-function mbtiChip() { const t = S.lang === 'ko' ? myMbti() : null; return t ? `<a class="v2-chip mb-chip" href="/mbti-travel-test.html" title="${esc(t.name)}" aria-label="내 여행 성향 ${esc(t.mbti)}">${esc(t.mbti)}</a>` : ''; }
+function mbtiChip() { if (S.lang !== 'ko') return ''; const t = myMbti(); return t ? `<button class="v2-chip mb-chip" data-act="mbtiMenu" aria-label="내 여행 성향 ${esc(t.mbti)} · 바꾸기">${esc(t.mbti)}</button>` : `<a class="v2-chip mb-chip off" href="/mbti-travel-test.html" aria-label="MBTI 여행 성향 테스트">MBTI ＋</a>`; }
+/* 내 여행 성향: 다시 테스트 / 지우기 (회원은 계정에서도 지움) */
+ACT.mbtiMenu = () => {
+  const t = myMbti(); if (!t) { location.href = '/mbti-travel-test.html'; return; }
+  openModal(`<p class="mb-m-k">${esc(t.mbti)}</p><h3 style="margin:0 0 14px;text-align:center">${esc(t.name)}</h3><a class="btn block" href="/mbti-travel-test.html" style="text-decoration:none">다시 테스트</a><button class="btn block ghost" style="margin-top:8px" id="mb-del">지우기</button><button class="btn block ghost" style="margin-top:8px" data-close>닫기</button>`, m => {
+    $('#mb-del', m).onclick = () => { mbtiClear(); closeModal(); renderChrome(); renderPanel(); toast('여행 성향을 지웠어요'); };
+  });
+};
+function mbtiClear() {
+  try { localStorage.removeItem('at_mbti'); } catch (e) {}
+  let a = null; try { const m = JSON.parse(localStorage.getItem('at_story_me') || 'null'); if (m) { m.travel = null; localStorage.setItem('at_story_me', JSON.stringify(m)); } a = JSON.parse(localStorage.getItem('at_story_auth') || 'null'); } catch (e) {}
+  if (a && a.access_token) fetch(AI_API + '/me/travel-type', { method: 'DELETE', headers: { Authorization: 'Bearer ' + a.access_token } }).catch(() => {});
+  track('klink_mbti_clear', {});
+}
 /* 홈: '가고 싶은 여행지를 AI에게 물어보고 추천 받으세요' — 질문 → AI가 K링크 지역 하나와 날짜·기간·인원을 뽑음 → 그 지역 AI 맞춤 코스(성향 = MBTI 테스트 결과) */
 function aiHomeCard() {
   if (S.lang !== 'ko') return '';
   const t = myMbti();
   return `<section class="ai-ask" aria-labelledby="ai-ask-h"><img class="ai-float" src="/klink/img/ttmong.webp" alt="떠몽이(A.I)" width="58" height="58" loading="lazy"><p class="ai-ask-h" id="ai-ask-h"><span class="ai-b">AI</span><span>가고 싶은 여행, AI에게 물어보세요</span></p>
     <form class="ai-ask-in" onsubmit="event.preventDefault();ACT.aiAsk()"><input id="ai-q" type="text" maxlength="100" autocomplete="off" enterkeyhint="send" placeholder="예: 주말에 바다 보며 쉬기" aria-label="AI에게 여행 물어보기"><button type="submit">추천</button></form>
-    <p class="ai-ask-s">MBTI 여행 성향 기반 추천 · ${t ? `<a href="/mbti-travel-test.html"><b>${esc(t.mbti)}</b> 적용 중</a>` : '<a href="/mbti-travel-test.html">테스트 하기 ›</a>'}</p></section>`;
+    <p class="ai-ask-s">MBTI 여행 성향 기반 추천 · ${t ? `<button class="ai-ask-mb" data-act="mbtiMenu"><b>${esc(t.mbti)}</b> 적용 중 ›</button>` : '<a href="/mbti-travel-test.html">테스트 하기 ›</a>'}</p></section>`;
 }
 ACT.aiAsk = async () => {
   const el = document.getElementById('ai-q'), q = el ? el.value.trim() : '';

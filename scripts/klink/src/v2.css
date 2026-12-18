@@ -355,3 +355,7 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 .ai-float{position:absolute;right:16px;top:-48px;width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 10px 22px rgba(40,30,140,.3);animation:ai-fly 3.4s ease-in-out infinite;pointer-events:none;z-index:1}
 @keyframes ai-fly{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.ai-float{animation:none}}
+.mb-chip{border:0;cursor:pointer;font:inherit;font-weight:900}
+.mb-chip.off{background:#fff!important;color:#5A4CF0!important;box-shadow:inset 0 0 0 1.5px #cfc8ff}
+.ai-ask-mb{background:none;border:0;padding:0;color:#fff;font:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.mb-m-k{margin:0 0 2px;text-align:center;font-size:34px;font-weight:900;letter-spacing:.06em;background:linear-gradient(90deg,#4B4CF0,#A04BF0);-webkit-background-clip:text;background-clip:text;color:transparent}

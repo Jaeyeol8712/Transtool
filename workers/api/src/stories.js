@@ -73,6 +73,15 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
     return json(req, { ok: true, nick });
   }
   // 2026-12-18 대표 지시: 회원의 MBTI 여행 성향 테스트 결과를 계정에 자동 저장(app_metadata.travel_type). 탈퇴하면 계정과 함께 지워진다.
+  if (p === '/me/travel-type' && req.method === 'DELETE') {   // 2026-12-18: 내 여행 성향 지우기
+    const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
+    const g = await fetch(base(env) + '/auth/v1/admin/users/' + u.id, { headers: hdr(env) });
+    if (!g.ok) return json(req, { error: 'auth', status: g.status }, 502);
+    const full = await g.json(), am = { ...(full.app_metadata || {}) }; delete am.travel_type;
+    const r = await fetch(base(env) + '/auth/v1/admin/users/' + u.id, { method: 'PUT', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ app_metadata: { ...am, travel_type: null } }) });
+    if (!r.ok) return json(req, { error: 'auth', status: r.status }, 502);
+    return json(req, { ok: true });
+  }
   if (p === '/me/travel-type' && req.method === 'POST') {
     const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
     let b = {}; try { b = await req.json(); } catch (e) {}
