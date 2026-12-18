@@ -1888,6 +1888,6 @@ html body.b .b-card.kx{border:2px solid var(--at-brand,#2443E8)!important;backgr
  .ah-bn-go{grid-column:1/-1;grid-row:2;justify-self:start;align-self:end;margin-top:4px}
 }
 /* 2026-12-18 새 로고(붓글씨) */
-.at-logo-img{display:block;width:128px;height:auto}
+.at-logo-img{display:block;width:124px;height:auto}
 .at-footer .at-logo-img{width:108px}
-@media (max-width:43.99rem){.at-logo-img{width:112px}}
+@media (max-width:43.99rem){.at-logo-img{width:106px}}
