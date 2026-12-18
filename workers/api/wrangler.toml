@@ -4,4 +4,6 @@ main = "src/index.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
 
-# 2026-12-18 MBTI 테스트 AI
+# 2026-12-18 MBTI 테스트 'AI 떠몽이 한마디' — Cloudflare Workers AI (무료 한도 안에서만, 넘으면 실패 → 화면은 AI 없이)
+[ai]
+binding = "AI"
