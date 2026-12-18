@@ -131,6 +131,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .stepper{display:flex;align-items:center;gap:10px}
 .stepper button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--sky2);font-size:20px}
 .stepper b{min-width:3em;text-align:center;font-size:18px}
+.friend[hidden],.duo[hidden],#savedNote[hidden]{display:none!important}
 .friend{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;margin:0 0 12px;box-shadow:0 0 0 2px #ffd3e2 inset}.friend svg{width:64px;height:auto;display:block}.friend b{display:block;font-size:16px;line-height:1.4}.friend small{display:block;color:var(--sub);font-size:13px;margin-top:2px;text-wrap:balance}
 .duo{margin-top:14px;background:linear-gradient(135deg,#fff3f8,#f1edff);border-radius:18px;padding:14px;text-align:center;color:#14213d}.duo .two{display:flex;justify-content:center;align-items:center;gap:6px}.duo .two svg{width:74px;height:auto}.duo .two i{font-style:normal;font-size:22px;color:#ff5a8a}.duo p{margin:6px 0 10px;font-size:14px;text-wrap:balance}
 .ai{margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#f3eeff,#eaf2ff);color:#14213d}.ai b{font-size:14px;color:#5a4cf0}.ai p{margin:4px 0 0;font-size:14.5px;line-height:1.6;text-wrap:pretty}.ai small{display:block;margin-top:6px;font-size:12px;color:#5a6080;text-wrap:balance}
@@ -311,7 +312,7 @@ $('make').onclick=()=>{
 let aiSeq=0;function aiMong(days){const n=++aiSeq,box=document.createElement('div');box.className='ai';box.innerHTML='<b>✨ AI 떠몽이 한마디</b><p class="ai-t">떠몽이가 일정을 살펴보고 있어요…</p>';
  const h=$('planOut').querySelector('.plan-h');if(h)h.after(box);
  fetch('https://aroundtool-api.aroundtool.workers.dev/ai/mong',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mbti,name:type.name,region:RNAME[st.region],days,duo:st.duo&&FR?FR:''})})
-  .then(r=>r.ok?r.json():null).then(j=>{if(n!==aiSeq)return;if(!j||!j.text){box.remove();return}box.querySelector('.ai-t').textContent=j.text;box.insertAdjacentHTML('beforeend','<small>AI가 쓴 설명이라 틀릴 수 있어요. 장소·비용은 아래 일정 기준이에요.</small>')}).catch(()=>box.remove())}
+  .then(r=>r.ok?r.json():null).then(j=>{if(n!==aiSeq)return;if(!j||!j.text){box.remove();return}box.querySelector('.ai-t').textContent=j.text;box.insertAdjacentHTML('beforeend','<small>AI가 쓴 설명이라 틀릴 수 있어요.<br>장소와 비용은 아래 일정을 기준으로 보세요.</small>')}).catch(()=>box.remove())}
 }
 </script>
 </body>

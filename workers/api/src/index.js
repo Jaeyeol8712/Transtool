@@ -84,7 +84,7 @@ export default {
       const name = s1(b.name, 30), region = s1(b.region, 20);
       const days = Array.isArray(b.days) ? b.days.slice(0, 3).map(d => (Array.isArray(d) ? d : []).slice(0, 8).map(x => s1(x, 30)).filter(Boolean)).filter(d => d.length) : [];
       if (!name || !region || !days.length) return json(req, { error: 'bad_input' }, 400);
-      const key = new Request('https://ai-cache.aroundtool/mong/' + await sha(JSON.stringify([mbti, duo, name, region, days])));
+      const key = new Request('https://ai-cache.aroundtool/mong/' + await sha(JSON.stringify(['v2', mbti, duo, name, region, days])));
       const cache = caches.default, hit = await cache.match(key);
       if (hit) { const j = await hit.json(); return json(req, j); }
       const who = duo ? `${mbti}와 친구 ${duo}가 함께` : `MBTI ${mbti} '${name}' 성향의 여행자가`;
