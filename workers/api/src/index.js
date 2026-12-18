@@ -94,7 +94,7 @@ export default {
         { role: 'user', content: `${who} ${region} 여행을 가요.\n${plan}` }
       ];
       let text = '', model = '';
-      for (const m of ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct']) {
+      for (const m of ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-4-scout-17b-16e-instruct']) {
         try { const r = await env.AI.run(m, { messages, max_tokens: 220, temperature: 0.6 }); text = String((r && (r.response || r.result || '')) || '').trim(); model = m; if (text) break; } catch (e) { text = ''; }
       }
       text = text.replace(/\s+/g, ' ').trim();
@@ -138,19 +138,19 @@ export default {
       const CAT = { nature: '자연', palace: '역사·문화', food: '맛집', fun: '놀거리', shop: '쇼핑·거리', night: '야경', cafe: '카페' };
       const list = cand.map(x => `${x[0]} / ${x[1]} / ${CAT[x[2]] || x[2]}${x[4] ? ' / ' + x[4] : ''}${x[3] ? ' / ' + x[3] : ''}`).join('\n');
       const messages = [
-        { role: 'system', content: "너는 여행 사이트 어라운드툴 K링크의 여행 캐릭터 '떠몽이'야. 이용자의 여행 규칙에 맞춰 후보 장소 목록에서만 골라 날짜별 코스를 만든다. 지킬 것: 후보에 없는 장소를 만들지 않는다. 같은 장소를 두 번 쓰지 않는다. 같은 구역끼리 같은 날에 묶는다. 맛집은 하루 하나 이하. why는 그 장소가 어떤 규칙에 맞는지 드러나는 한국어 존댓말 한 문장(30자 안팎), 후보 설명에 있는 내용만 근거로, 숫자·가격·시간 없이. note는 코스 전체가 규칙에 어떻게 맞는지 떠몽이 말투(~해요)로 한 문장. JSON 하나만 출력한다. 형식 예: {\"days\":[[{\"id\":\"후보id\",\"why\":\"...\"}]],\"note\":\"...\"}" },
+        { role: 'system', content: "너는 여행 사이트 어라운드툴 K링크의 여행 캐릭터 '떠몽이'야. 이용자의 여행 규칙에 맞춰 후보 장소 목록에서만 골라 날짜별 코스를 만든다. 지킬 것: 후보에 없는 장소를 만들지 않는다. 같은 장소를 두 번 쓰지 않는다. 같은 구역끼리 같은 날에 묶는다. 맛집은 하루 하나 이하. why는 그 장소가 어떤 규칙·요청에 맞는지 드러나는 한국어 존댓말 완성 문장(20~35자, ~해요로 끝남), 후보 설명에 있는 내용만 근거로, 숫자·가격·시간 없이. note는 코스 전체가 규칙에 어떻게 맞는지 떠몽이 말투(~해요)로 한 문장. JSON 하나만 출력한다. 형식 예: {\"days\":[[{\"id\":\"후보id\",\"why\":\"...\"}]],\"note\":\"...\"}" },
         { role: 'user', content: `${region} ${nd}일 여행.\n[여행 규칙]\n- ${rules.join('\n- ')}\n[후보 장소: id / 이름 / 종류 / 구역 / 어라운드툴 설명]\n${list}` }
       ];
       let out = null, dbg = [];
-      for (const m of ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct']) {
+      for (const m of ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-4-scout-17b-16e-instruct']) {
         try {
           const r = await env.AI.run(m, { messages, max_tokens: 1200, temperature: 0.4 });
-          let t = r && (r.response ?? r.result); if (typeof t !== 'string') t = JSON.stringify(t || '');
-          if (b.debug) dbg.push(String(t).slice(0, 600));
-          const a0 = t.indexOf('{'), a1 = t.lastIndexOf('}');
-          const j = JSON.parse(t.slice(a0, a1 + 1));
+          let t = r && (r.response ?? r.result), j;
+          if (b.debug) dbg.push(String(typeof t === 'string' ? t : JSON.stringify(t)).slice(0, 600));
+          if (t && typeof t === 'object') j = t; else { t = String(t || ''); const a0 = t.indexOf('{'), a1 = t.lastIndexOf('}'); j = JSON.parse(t.slice(a0, a1 + 1)); }
+          const asObj = x => { if (typeof x !== 'string') return x; try { const y = JSON.parse(x); return typeof y === 'object' ? y : { id: x }; } catch (e) { return { id: x }; } };
           const used = new Set(), ok = s => typeof s === 'string' && !/[0-9０-９]/.test(s) && /[가-힣]/.test(s);
-          const days = (Array.isArray(j.days) ? j.days : []).slice(0, nd).map(d => (Array.isArray(d) ? d : []).map(x => (typeof x === 'string' ? { id: x } : x)).filter(x => x && ids.has(x.id) && !used.has(x.id) && used.add(x.id)).slice(0, per + 1).map(x => ({ id: x.id, why: ok(x.why) ? String(x.why).slice(0, 60) : '' }))).filter(d => d.length);
+          const days = (Array.isArray(j.days) ? j.days : []).slice(0, nd).map(d => (Array.isArray(d) ? d : []).map(asObj).filter(x => x && ids.has(x.id) && !used.has(x.id) && used.add(x.id)).slice(0, per + 1).map(x => ({ id: x.id, why: ok(x.why) ? String(x.why).slice(0, 60) : '' }))).filter(d => d.length);
           if (days.length && days.flat().length >= Math.min(3, cand.length)) { out = { days, note: ok(j.note) ? String(j.note).slice(0, 120) : '', model: m }; break; }
         } catch (e) { if (b.debug) dbg.push('ERR ' + String(e && e.message || e).slice(0, 200)); }
       }
