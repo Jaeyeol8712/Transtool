@@ -1018,3 +1018,40 @@ from posts_1126 import POSTS_1126  # noqa: E402  (2026-11-26 대표 상품 6개,
 POSTS = POSTS_1126 + POSTS
 from posts_1204 import POSTS_1204  # noqa: E402  (2026-12-04 대표 상품: LG 세탁기·건조기·스타일러, 제목은 대표 지정)
 POSTS = POSTS_1204 + POSTS
+
+# 2026-12-18 추천 잡지형 고도화(블로그형) — 종아리 마사지기·차량용 청소기·프라엘 써마샷
+# 근거: 식약처 의료기기 안심책방 안내 카드뉴스(mfds.go.kr/brd/m_580/view.do?seq=143, 2025-05-27 게시),
+#       정책브리핑 리튬이온 배터리 안전 안내(korea.kr/news/policyNewsView.do?newsId=148931754, 2024-07-23 게시),
+#       LG생활건강 보도자료(lg.co.kr/media/release/29461, 2025-10-15). 모두 2026-12-18 확인.
+_MAG_1218 = {
+    "calf-foot-air-massager": dict(
+        first="종아리 마사지기는 사기 전에 상세페이지의 ‘의료기기’ 표시와 식약처 허가번호를 확인하고, 의료기기 안심책방에서 제품명이나 제조사로 조회할 수 있어요.",
+        table="<h2>종아리 마사지기 허가 확인표</h2><p>식약처 안내에서 구매할 때 확인하라고 한 순서만 모았어요.</p><div class='at-table'><table><thead><tr><th>확인할 것</th><th>방법</th></tr></thead><tbody><tr><td>의료기기 표시</td><td>상세페이지에서 확인</td></tr><tr><td>허가번호</td><td>상세페이지에서 확인</td></tr><tr><td>허가 조회</td><td>안심책방에서 검색</td></tr><tr><td>검색어</td><td>제품명 또는 제조사</td></tr></tbody></table></div>",
+        info="<h2>허가 조회는 이렇게 해요</h2><p>식약처 의료기기 안심책방(emedi.mfds.go.kr/portal)에서 제품명이나 제조사를 넣어 찾으면 됩니다. 상세페이지에 적힌 허가번호와 조회 결과가 맞는지 같이 보세요.</p><p>안내 원문은 <a href='https://www.mfds.go.kr/brd/m_580/view.do?seq=143' rel='noopener' target='_blank'>식약처 카드뉴스</a>(2025년 5월 27일 게시, 2026년 12월 18일 확인)에서 볼 수 있어요.</p>",
+        check=("허가 조회", "의료기기 표시가 있다면 허가번호를 안심책방에서"),
+        color="blue"),
+    "car-vacuum-air-duster": dict(
+        first="차량용 청소기 에어건 무선은 배터리 제품이라, 정부 안내대로 KC 인증 제품을 사고 충전기도 인증 제품을 쓰는 것이 기본이에요.",
+        table="<h2>차량용 무선 청소기 배터리 안전표</h2><p>정부 정책브리핑의 리튬이온 배터리 안내에서 청소기에도 적용되는 항목만 골랐어요.</p><div class='at-table'><table><thead><tr><th>상황</th><th>안내</th></tr></thead><tbody><tr><td>살 때</td><td>KC 인증 제품</td></tr><tr><td>충전기</td><td>인증 제품 사용</td></tr><tr><td>충전할 때</td><td>침대·소파 위 금지</td></tr><tr><td>충전 뒤</td><td>코드 뽑기</td></tr><tr><td>쓰고 둘 때</td><td>고온·충격 피하기</td></tr><tr><td>이상할 때</td><td>즉시 중단, 119 신고</td></tr></tbody></table></div>",
+        info="<h2>충전은 집에서, 이상하면 바로 멈추기</h2><p>배터리가 파손됐으면 쓰지 말고, 연기나 불꽃이 나거나 제품이 부풀면 사용을 멈추고 안전한 곳으로 대피한 뒤 119에 신고하라고 안내해요. 설명서에 적힌 충전 방법도 함께 따르세요.</p><p>안내 원문은 <a href='https://www.korea.kr/news/policyNewsView.do?newsId=148931754' rel='noopener' target='_blank'>정책브리핑</a>(2024년 7월 23일 게시, 2026년 12월 18일 확인)에서 볼 수 있어요.</p>",
+        check=("충전 습관", "인증 충전기 사용, 침대·소파 위 충전 금지"),
+        color="amber"),
+    "prael-thermashot-ultimate": dict(
+        first="LG 프라엘 써마샷 얼티밋은 2025년 10월 출시된 홈 디바이스로, 제조사는 고주파 16가지 주파수와 5가지 사용 모드를 발표했어요.",
+        table="<h2>LG 프라엘 써마샷 얼티밋 정리표</h2><p>LG생활건강 보도자료(2025년 10월 15일)에 적힌 내용만 옮겼어요.</p><div class='at-table'><table><thead><tr><th>항목</th><th>제조사 발표</th></tr></thead><tbody><tr><td>고주파 주파수</td><td>16가지</td></tr><tr><td>고주파와 EP</td><td>동시 출력</td></tr><tr><td>사용 모드</td><td>5가지</td></tr><tr><td>피부 접촉</td><td>밀착했을 때만 작동</td></tr><tr><td>센서</td><td>움직임·피부 온도</td></tr><tr><td>앱</td><td>사용 시간·배터리 잔량</td></tr></tbody></table></div>",
+        info="<h2>모드 이름과 사용 시간은 이렇게 확인해요</h2><p>사용 모드는 GLOW, FIRM, JAW, PORE, EYE 다섯 가지로 소개됐어요. 모드 이름이 있어도 효과는 개인차가 있으니 상세페이지 설명을 함께 보세요.</p><p>보도자료에는 권장 사용 주기와 시간이 나오지 않아서, 이 부분은 설명서에서 확인해야 해요. 안내 원문은 <a href='https://lg.co.kr/media/release/29461' rel='noopener' target='_blank'>LG 보도자료</a>(2026년 12월 18일 확인)에서 볼 수 있어요.</p>",
+        check=("사용 설명서", "권장 사용 주기와 시간은 설명서에서"),
+        color="violet"),
+}
+for _p in POSTS:
+    _m = _MAG_1218.get(_p["slug"])
+    if not _m:
+        continue
+    _p["updated"] = "2026-12-18"
+    _p["mag"] = True
+    _b = _p["body"]
+    _b.insert(1, _m["first"])
+    _b.insert(_b.index("{img2}"), _m["table"] + _m["info"])
+    for _i, _x in enumerate(_b):
+        if "vx-check" in _x:
+            _b[_i] = _x.replace("</li></ul></section>", "</li><li><b>%s</b><span>%s</span></li></ul></section>" % _m["check"])
