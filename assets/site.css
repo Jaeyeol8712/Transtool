@@ -1973,3 +1973,46 @@ body .ah-two{column-gap:10px!important}
  body .ah-regs li:has(.is-all){grid-column:span 2}
  body .ah-reg span{white-space:nowrap}
 }
+
+/* 2026-12-19 대표: 카테고리(여행·맛집·계산기·추천·가이드) 홈과 같은 통일 디자인 */
+/* 카테고리(hub) 통일 시안: 홈과 같은 원칙 */
+body:has(.hub){background:#F5F7FB!important}
+body .hub{--u-blue:#1D4ED8;--u-or:#FF5500;--u-ink:#0D1B3E;--u-sub:#5B6478;--u-tile:#F3F5FA;color:var(--u-ink)}
+body .hub h1{font-size:24px!important;font-weight:900!important;letter-spacing:-.02em;color:var(--u-ink)!important;margin:8px 0 12px!important}
+body .hub-q{background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:0 2px 10px rgba(13,27,62,.07)!important;height:50px!important;padding:0 16px!important;font-size:15px!important}
+body .hub h2{font-size:18px!important;font-weight:800!important;color:var(--u-ink)!important;margin:22px 2px 10px!important}
+/* 흰 카드 */
+body .hub-cards,body .hub-list,body .hub-tiles,body .hub-shop{background:#fff!important;border-radius:20px!important;padding:14px!important;box-shadow:0 2px 10px rgba(13,27,62,.06)!important;border:0!important}
+/* 사진 카드 */
+body .hub-cards a{text-decoration:none!important;color:var(--u-ink)!important}
+body .hub-cards .ph{border-radius:14px!important}
+body .hub-cards b{font-weight:800!important;font-size:13.5px!important;text-align:center}
+/* 탭: 알약 */
+body .hub-tabs{display:flex!important;gap:6px!important;margin:22px 0 10px!important;border:0!important;padding:4px!important;background:#E9EDF6!important;border-radius:14px!important;width:max-content;max-width:100%;overflow-x:auto}
+body .hub-tabs button{padding:8px 14px!important;border-radius:11px!important;border:0!important;background:transparent!important;color:var(--u-sub)!important;font-weight:700!important;font-size:14px!important;white-space:nowrap}
+body .hub-tabs button.on{background:#fff!important;color:var(--u-blue)!important;box-shadow:0 1px 4px rgba(13,27,62,.1)!important}
+body .hub-tabs button::after{display:none!important}
+/* 목록 = 타일 */
+body .hub-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+body .hub-list a{display:flex!important;align-items:center;gap:8px;padding:11px 12px!important;border:0!important;border-radius:14px!important;background:var(--u-tile)!important;font-size:14px!important;font-weight:700!important;color:var(--u-ink)!important;text-decoration:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body .hub-list a::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--u-blue)}
+body .hub-list a.x{display:none!important}
+body .hub-tiles a{background:var(--u-tile)!important;border:0!important;border-radius:14px!important;color:var(--u-ink)!important;text-decoration:none!important;word-break:keep-all}
+body .hub-tiles a small{color:var(--u-sub)!important}
+/* 더 보기 */
+body .hub-more{display:block!important;width:100%;margin:10px 0 0!important;padding:12px!important;border-radius:14px!important;background:#fff!important;border:1.5px solid #D9E2FB!important;color:var(--u-blue)!important;font-weight:800!important;text-align:center}
+/* 추천 */
+body .hub-shop a{background:var(--u-tile)!important;border-radius:16px!important;overflow:hidden;border:0!important;color:var(--u-ink)!important;text-decoration:none!important}
+body .hub-shop .ph{border-radius:0!important}
+body .hub-shop b{padding:0 10px!important;color:var(--u-ink)!important}
+body .hub-shop .bt{margin:0 10px 10px!important;background:transparent!important;color:var(--u-blue)!important;border:0!important;padding:0!important;font-weight:800!important}
+@media (max-width:43.99rem){body .hub{padding-left:16px!important;padding-right:16px!important}}
+@media (min-width:44rem){body .hub-list{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+body .hub-list.all a.x{display:flex!important}
+body:has(.hub) main article,body:has(.hub) .at-page{background:transparent!important;box-shadow:none!important;border:0!important}
+body .hub-list a{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;word-break:keep-all;text-wrap:balance;line-height:1.35}
+body .hub-tabs{flex-wrap:nowrap!important;scrollbar-width:none}
+@media (max-width:43.99rem){body:has(.hub) main article{padding-left:0!important;padding-right:0!important}}
+body.hub2 .at-content,body.hub2 main{background:transparent!important;box-shadow:none!important;border:0!important}
+@media (max-width:43.99rem){body.hub2 main{padding-left:16px!important;padding-right:16px!important}body.hub2 .at-content{padding-left:0!important;padding-right:0!important}body .hub{padding-left:0!important;padding-right:0!important}}
+body .hub-tiles a,body .hub-shop b{text-wrap:balance}
