@@ -345,6 +345,16 @@ function loadCourse(v) {
   S.course = { r, days }; S.plan = generatePlan(); S.ui.day = 0; persist(); track('klink_course', { region: r }); go('plan'); toast(T.courseLoaded(ids.length));
 }
 
+/* 2026-12-18 MBTI 여행 성향 테스트에서 받은 떠몽이 일정을 담고, K링크 일정 엔진으로 교통·숙소·경비까지 다시 계산한다 */
+function loadMbtiPlan(o) {
+  const ids = o.days.flat();
+  S.saved = [...S.saved.filter(id => PBY[id].r !== o.r), ...ids]; savedRegions();
+  if (S.order.length === 1) S.trip.end = addDays(S.trip.start, o.days.length - 1);
+  if (o.ppl >= 1 && o.ppl <= 8) S.trip.people = o.ppl;
+  S.course = { r: o.r, days: o.days }; S.plan = generatePlan(); S.ui.day = 0; S.seenIntro = true; persist();
+  track('klink_mbti', { region: o.r, mbti: o.mbti }); go('plan'); toast(`${o.mbti} 떠몽이 일정 ${ids.length}곳을 담았어요`);
+}
+
 /* ---------- 일정 텍스트 ---------- */
 function itineraryText() {
   const P = S.plan, L = [];

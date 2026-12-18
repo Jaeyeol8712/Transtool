@@ -271,20 +271,22 @@ $('make').onclick=()=>{
  const t=type,flex=mbti[2]==='F',P=PL[st.region].map(p=>({p,s:(t.w[p[1]]||.5)*(1+((p[0].length*7)%10)/40)+(!flex&&p[3]===0?.6:0)+(flex&&p[3]>0?.3:0)}));
  const sights=P.filter(x=>x.p[1]!=='food').sort((a,b)=>b.s-a.s).map(x=>x.p);
  const foods=P.filter(x=>x.p[1]==='food').sort((a,b)=>b.s-a.s).map(x=>x.p);
- const per=Math.max(2,t.pace-1),used=new Set();let ticket=0,meal=0,html='';
+ const per=Math.max(2,t.pace-1),used=new Set();let ticket=0,meal=0,html='';const dayIds=[];
  for(let d=0;d<st.days;d++){let pool=sights.filter(p=>!used.has(p[0])),day=[];let cur=pool[0];
   while(cur&&day.length<per){day.push(cur);used.add(cur[0]);pool=pool.filter(p=>!used.has(p[0]));cur=pool.sort((a,b)=>(dist(day[day.length-1],a)-dist(day[day.length-1],b))*(t.id[2]==='J'?1:.4))[0]}
   const lunch=foods.find(f=>!used.has(f[0]));if(lunch)used.add(lunch[0]);const dinner=foods.find(f=>!used.has(f[0]));if(dinner)used.add(dinner[0]);
   let h=st.days>1&&d===0?11:9.5;const stops=[];
   day.forEach((p,i)=>{if(i===Math.ceil(day.length/2)&&lunch)stops.push([h,lunch,'meal']),h+=1;stops.push([h,p]);h+=(p[2]||1)+.5});
   if(dinner)stops.push([Math.max(h,18),dinner,'meal']);
+  dayIds.push(stops.map(x=>x[1][6]).filter(Boolean));
   html+=`<div class="day"><h4>DAY ${d+1}${t.id[2]==='F'?' · 즉흥 시간 포함':''}</h4>`+stops.map(([hh,p,m])=>{const k=KC[p[1]]||['장소','#888'];let c='';
    if(m){const v=(p[3]||12000)*st.ppl;meal+=v;c=`약 ${(v).toLocaleString()}원`}else if(p[3]){const v=p[3]*st.ppl;ticket+=v;c=`약 ${v.toLocaleString()}원`}else c='무료';
    return `<div class="stop"><span class="t">${String(Math.floor(hh)).padStart(2,'0')}:${hh%1?'30':'00'}</span><span class="k" style="background:${k[1]}">${k[0]}</span><span class="n">${esc(p[0])}</span><span class="c">${c}</span></div>`}).join('')+`</div>`}
  const tot=ticket+meal,left=st.budget-tot;
  $('planOut').innerHTML=`<div class="plan-h"><div><h3 style="margin:0">${RNAME[st.region]} ${DAYS.find(x=>x[0]===st.days)[1]} · ${st.ppl}명</h3><span style="color:var(--sub);font-size:14px">${mbti} · ${esc(t.name)} 맞춤</span></div><b>${won(tot)}</b></div>${html}
  <div class="money"><div><span>입장료·이용료</span><span>약 ${ticket.toLocaleString()}원</span></div><div><span>식사</span><span>약 ${meal.toLocaleString()}원</span></div><div><span>교통·숙박</span><span>K링크에서 계산</span></div><div style="font-weight:800"><span>예산 ${(st.budget/10000)}만 원 중 남은 돈</span><span style="color:${left<0?'#d9436a':'var(--brand)'}">${left<0?'':'약 '}${Math.abs(left).toLocaleString()}원${left<0?' 초과':''}</span></div></div>
- <a class="go" style="margin-top:16px;text-align:center;text-decoration:none" href="/klink/#${st.region}" data-klink-kind="mbti">K링크에서 ${RNAME[st.region]} 코스 더 보기</a>
+ <a class="go" style="margin-top:16px;text-align:center;text-decoration:none" href="/klink/#mbti:${st.region}:${mbti}:${st.ppl}:${dayIds.map(d=>d.join(',')).join('~')}" data-klink-kind="mbti">K링크에서 이 일정 열기</a>
+ <p class="note" style="margin-top:8px">K링크에서 날짜를 고르면 교통·숙소 위치까지 이어서 짜 줘요</p>
  <p class="warn">⚠ 예상값이라 실제와 다를 수 있어요. 요금·운영 시간은 떠나기 전에 꼭 다시 확인해 주세요.</p>`;
  $('planOut').hidden=false;$('planOut').scrollIntoView({behavior:'smooth'})};
 }

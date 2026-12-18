@@ -4,7 +4,10 @@ function init() {
   let l = S.lang;
   if (!l || !I18N[l]) { const n = (navigator.language || 'en').toLowerCase(); l = n.startsWith('zh') ? 'zh' : n.startsWith('ja') ? 'ja' : n.startsWith('ko') ? 'ko' : 'en'; }
   let h = (location.hash || '').slice(1), course = null;
-  { const m = /^course-(.+)-(\d+)$/.exec(h); if (m && REGIONS[m[1]]) { h = m[1]; course = `${m[1]}:${m[2]}`; } }   // 여행 가이드 'K링크에서 이 코스 담기'(i261113-01)
+  { const m = /^course-(.+)-(\d+)$/.exec(h); if (m && REGIONS[m[1]]) { h = m[1]; course = `${m[1]}:${m[2]}`; } }
+  let mbtiPlan = null;   // 2026-12-18 MBTI 여행 성향 테스트 '떠몽이 일정'을 그대로 K링크 일정으로: #mbti:<지역>:<MBTI>:<인원>:<1일차 id,id~2일차 id,id>
+  { const m = /^mbti:([a-z_]+):([EI][SN][TF][JP]):(\d):([\w,~]+)$/.exec(h); if (m && REGIONS[m[1]]) { h = m[1]; mbtiPlan = { r: m[1], mbti: m[2], ppl: +m[3], days: m[4].split('~').map(d => d.split(',').filter(id => PBY[id] && PBY[id].r === m[1])).filter(d => d.length) }; if (!mbtiPlan.days.length) mbtiPlan = null; } }
+  if (mbtiPlan) { if (!S.lang) l = 'ko'; if (!S.trip.kind) S.trip.kind = 'kr'; }   // 여행 가이드 'K링크에서 이 코스 담기'(i261113-01)
   if (course) { if (!S.lang) l = 'ko'; if (!S.trip.kind && !isOv(h)) S.trip.kind = 'kr'; }   // 한국어 여행 가이드에서 왔으면 한국어 · 국내 여행으로 시작
   if ((REGIONS[h] && isOv(h)) || h === 'overseas' || (PBY[h] && isOv(PBY[h].r))) S.trip.kind = 'ov';
   if (REGIONS[h]) { S.seenIntro = true; S.ui.lvl = 'region'; S.ui.r = h; S.ui.scope = isOv(h) ? 'ov' : 'kr'; }
@@ -17,6 +20,7 @@ function init() {
   loadAround(() => { if (S.ui.tab !== 'saved') renderPanel(); try { renderStage(true); } catch (e) {} });
   renderChrome(); renderPanel(); safeStage();
   if (course) { try { loadCourse(course); } catch (e) { console.error(e); } try { history.replaceState(null, '', '#' + h); } catch (e) {} }
+  if (mbtiPlan) { try { loadMbtiPlan(mbtiPlan); } catch (e) { console.error(e); } try { history.replaceState(null, '', '#' + h); } catch (e) {} }
   v2Splash();   // 2026-12-07 리디자인: 첫 안내 창 대신 시작 화면 (2026-12-14: 열 때마다)
   if (RESTORED && S.saved.length) toast(KL_UX().resumed(S.saved.length));
   Share.boot();
