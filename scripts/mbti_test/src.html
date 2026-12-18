@@ -111,6 +111,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 </style>
 <section class="view" id="v-res">
   <div class="res" id="resCard"></div>
+  <p class="note" id="savedNote" hidden>내 정보에 여행 성향을 저장했어요</p>
   <div class="row2"><button class="ghost" id="copyRes">결과 링크 복사</button><button class="ghost" id="again">다시 하기</button></div>
   <div class="sec"><h3>내 여행 성향</h3><div id="axes"></div></div>
   <div class="sec"><h3>이런 여행이 잘 맞아요</h3><ul class="fits" id="fits"></ul></div>
@@ -230,7 +231,14 @@ let mbti='';function finish(){score={e:0,t:0,f:0,p:0};Q.forEach((q,i)=>{if(ans[i
  const key=(mbti[0]==='E'?'A':'R')+(mbti[1]==='S'?'C':'N')+(mbti[3]==='J'?'J':'F');type=TYPES[key];
  show('v-load');$('loadMong').innerHTML=mong(type);
  const msgs=['E/I 여행 에너지를 재는 중…','S/N 좋아하는 풍경을 고르는 중…','T/F·J/P 일정 스타일을 맞추는 중…'];let k=0;const iv=setInterval(()=>{$('loadTxt').textContent=msgs[k++%3]},500);
- setTimeout(()=>{clearInterval(iv);drawRes();show('v-res')},1600)}
+ setTimeout(()=>{clearInterval(iv);drawRes();show('v-res');saveType()},1600)}
+/* 2026-12-18: 결과는 이 기기에 저장(at_mbti)하고, 회원이면 계정에도 자동 저장 */
+function saveType(){try{localStorage.setItem('at_mbti',JSON.stringify({mbti,type:type.id,at:new Date().toISOString().slice(0,10)}))}catch(e){}
+ let a=null;try{a=JSON.parse(localStorage.getItem('at_story_auth')||'null')}catch(e){}
+ if(!a||!a.access_token)return;
+ fetch('https://aroundtool-api.aroundtool.workers.dev/me/travel-type',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.access_token},body:JSON.stringify({mbti})})
+  .then(r=>r.ok?r.json():null).then(j=>{if(!j)return;try{const m=JSON.parse(localStorage.getItem('at_story_me')||'null');if(m){m.travel=j.travel_type;localStorage.setItem('at_story_me',JSON.stringify(m))}}catch(e){}
+   const n=document.getElementById('savedNote');if(n)n.hidden=false}).catch(()=>{})}
 function drawRes(){const t=type,flex=mbti[2]==='F';
  $('resCard').style.background=`radial-gradient(circle at 50% 30%,${t.c1},${t.c2})`;
  $('resCard').innerHTML=`<p class="mb">${mbti}</p><p class="kick">${mbti} 여행자의 떠몽이는</p><h2>${esc(t.name)}</h2><span class="tag">${flex?'감성 분위기형':'효율 가성비형'}</span><span class="tag">하루 ${t.pace}곳 페이스</span><div class="char">${mong(t)}</div><p class="one">${esc(t.one)}</p>`;

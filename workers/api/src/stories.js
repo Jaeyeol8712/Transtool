@@ -25,7 +25,7 @@ async function me(req, env) {
   const p0 = String(m.avatar_url || m.picture || '').replace(/^http:\/\//, 'https://');
   const pic = /^https:\/\/[^\s"'<>]+$/.test(p0) ? p0.slice(0, 300) : null;
   const provider = am.provider || 'kakao';
-  return { id: u.id, name, pic, joined: u.created_at || null, provider, providers: am.providers || [provider], nick: !!am.nick, need_nick: provider !== 'kakao' && !am.nick, email: !!u.email, admin: am.story_admin === true };
+  return { id: u.id, name, pic, joined: u.created_at || null, provider, providers: am.providers || [provider], nick: !!am.nick, need_nick: provider !== 'kakao' && !am.nick, email: !!u.email, admin: am.story_admin === true, travel: am.travel_type || null };
 }
 
 const clean = (v, n) => (typeof v === 'string' ? v.replace(/\r\n/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, n) : '');
@@ -71,6 +71,21 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
     if (!r.ok) return json(req, { error: 'auth', status: r.status }, 502);
     await sb(env, `stories?user_id=eq.${u.id}`, { method: 'PATCH', body: JSON.stringify({ author: nick }) });
     return json(req, { ok: true, nick });
+  }
+  // 2026-12-18 대표 지시: 회원의 MBTI 여행 성향 테스트 결과를 계정에 자동 저장(app_metadata.travel_type). 탈퇴하면 계정과 함께 지워진다.
+  if (p === '/me/travel-type' && req.method === 'POST') {
+    const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
+    let b = {}; try { b = await req.json(); } catch (e) {}
+    const mbti = String(b.mbti || '').toUpperCase();
+    if (!/^[EI][SN][TF][JP]$/.test(mbti)) return json(req, { error: 'bad_mbti' }, 400);
+    const type = (mbti[0] === 'E' ? 'A' : 'R') + (mbti[1] === 'S' ? 'C' : 'N') + (mbti[3] === 'J' ? 'J' : 'F');
+    const g = await fetch(base(env) + '/auth/v1/admin/users/' + u.id, { headers: hdr(env) });
+    if (!g.ok) return json(req, { error: 'auth', status: g.status }, 502);
+    const full = await g.json();
+    const travel_type = { mbti, type, at: new Date().toISOString().slice(0, 10) };
+    const r = await fetch(base(env) + '/auth/v1/admin/users/' + u.id, { method: 'PUT', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ app_metadata: { ...(full.app_metadata || {}), travel_type } }) });
+    if (!r.ok) return json(req, { error: 'auth', status: r.status }, 502);
+    return json(req, { ok: true, travel_type });
   }
   // 2026-12-14 관리자: 회원 목록(가입 방식·가입일·마지막 로그인·관리자 여부). 이메일은 보내지 않는다.
   if (p === '/admin/members' && req.method === 'GET') {
