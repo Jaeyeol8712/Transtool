@@ -212,7 +212,7 @@ function panelPlan() {
   const allIds = new Set(ds.flatMap((_, k) => dayIds(k)));
   return `<section class="k-sum">
       <div class="k-sum-hd"><div><div class="eyebrow">${F.date(ds[0].date)} – ${F.date(ds[n - 1].date)}</div><h1 class="h1">${esc(PT.title(R.map(rn).join(' · '), F.nights(n)))}</h1></div></div>
-      ${S.course && S.course.ai ? `<p class="k-sum-ex ai-sum"><span class="ai-b">AI</span>AI 떠몽이가 고른 코스${S.aiFor && S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)} 성향` : ''}${S.aiFor && S.aiFor.wish ? ` · '${esc(S.aiFor.wish)}'` : ''}${S.aiNote ? `<br><span class="ai-note">${esc(S.aiNote)}</span>` : ''}</p>` : `<p class="k-sum-ex">${esc(PT.ex(allIds.size))}</p>`}
+      ${S.course && S.course.ai ? `<p class="k-sum-ex ai-sum"><span class="ai-b">AI</span>떠몽이(A.I)가 고른 코스${S.aiFor && S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)} 성향` : ''}${S.aiFor && S.aiFor.wish ? ` · '${esc(S.aiFor.wish)}'` : ''}${S.aiNote ? `<br><span class="ai-note">${esc(S.aiNote)}</span>` : ''}</p>` : `<p class="k-sum-ex">${esc(PT.ex(allIds.size))}</p>`}
       ${R.length > 1 ? `<div class="route">${route}</div>` : '<div class="route" hidden></div>'}
       <!--ksum-end--></section>
     ${budgetBox(P)}    ${stale ? `<div class="banner">${ICONS.info.replace('<svg ', '<svg width="20" height="20" style="flex-shrink:0" ')}<span class="grow">${T.stale}</span><button class="btn sm" data-act="genPlan">${T.replanShort}</button></div>` : ''}

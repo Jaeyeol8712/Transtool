@@ -111,6 +111,7 @@ function panelHome() {
       ${mbtiChip()}<button class="v2-chip" data-act="v2date" aria-label="${esc(t.date)}">${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</button></header>
     <h1 class="v2-h1">${esc(t.h1)}</h1><p class="v2-lede">${esc(t.lede)}</p>
     <label class="v2-search">${V2_IC.search}<span class="vh">${esc(t.ph)}</span><input id="v2q" type="search" placeholder="${esc(t.ph)}" autocomplete="off" enterkeyhint="search"></label>
+    ${aiHomeCard()}
     ${v2Ticket()}${v2Regions()}${v2Courses()}<a class="v2-back" href="/">← ${esc(t.site)}</a></div>`;
 }
 

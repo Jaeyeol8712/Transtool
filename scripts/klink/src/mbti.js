@@ -22,8 +22,42 @@ function myMbti() {
 const mbtiOn = r => S.lang === 'ko' && r ? myMbti() : null;   // 한국어 화면에서 (2026-12-18 해외도)
 const mbtiW = (t, p) => (t.w[p.c] || .5) - (p.far ? .8 : 0);
 /* 위쪽 칩: 내 여행 성향(있을 때만). 누르면 테스트 결과 다시 보기 */
-function mbtiChip() { const t = S.lang === 'ko' ? myMbti() : null; return t ? `<a class="v2-chip mb-chip" href="/mbti-travel-test.html" title="${esc(t.name)}">${esc(t.mbti)}</a>` : ''; }
-function mbtiCard() { return ''; }
+function mbtiChip() { const t = S.lang === 'ko' ? myMbti() : null; return t ? `<a class="v2-chip mb-chip" href="/mbti-travel-test.html" title="${esc(t.name)}" aria-label="내 여행 성향 ${esc(t.mbti)}">${esc(t.mbti)}</a>` : ''; }
+/* 홈: '가고 싶은 여행지를 AI에게 물어보고 추천 받으세요' — 질문 → AI가 K링크 지역 하나와 날짜·기간·인원을 뽑음 → 그 지역 AI 맞춤 코스(성향 = MBTI 테스트 결과) */
+function aiHomeCard() {
+  if (S.lang !== 'ko') return '';
+  const t = myMbti();
+  return `<section class="ai-ask" aria-labelledby="ai-ask-h"><img class="ai-float" src="/klink/img/ttmong.webp" alt="떠몽이(A.I)" width="58" height="58" loading="lazy"><p class="ai-ask-h" id="ai-ask-h"><span class="ai-b">AI</span><span>가고 싶은 여행, AI에게 물어보세요</span></p>
+    <form class="ai-ask-in" onsubmit="event.preventDefault();ACT.aiAsk()"><input id="ai-q" type="text" maxlength="100" autocomplete="off" enterkeyhint="send" placeholder="예: 주말에 바다 보며 쉬기" aria-label="AI에게 여행 물어보기"><button type="submit">추천</button></form>
+    <p class="ai-ask-s">MBTI 여행 성향 기반 추천 · ${t ? `<a href="/mbti-travel-test.html"><b>${esc(t.mbti)}</b> 적용 중</a>` : '<a href="/mbti-travel-test.html">테스트 하기 ›</a>'}</p></section>`;
+}
+ACT.aiAsk = async () => {
+  const el = document.getElementById('ai-q'), q = el ? el.value.trim() : '';
+  if (q.length < 2) { if (el) el.focus(); toast('가고 싶은 곳이나 하고 싶은 것을 적어 주세요'); return; }
+  const t = myMbti(), regs = REGION_IDS.filter(r => REGIONS[r]).map(r => [r, rn(r), isOv(r) ? countryName(REGIONS[r].cc) : '한국']);
+  toast('떠몽이(A.I)가 질문을 읽고 있어요…'); track('klink_ai_ask', { mbti: t ? t.mbti : '' });
+  let j = null;
+  try { const res = await fetch(AI_API + '/ai/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, mbti: t ? t.mbti : '', today: ymd(new Date()), regions: regs }) }); j = res.ok ? await res.json() : null; } catch (e) {}
+  if (!j || !REGIONS[j.region]) { toast('AI가 지금 바빠요. 지역을 직접 골라 주세요'); return; }
+  const r = j.region, ov = isOv(r);
+  // 날짜: 질문에 있으면 그대로, 기간만 있으면 지금 시작일에 맞춰, 없으면 지금 K링크 날짜 그대로(위쪽 날짜 칩에서 바꿀 수 있음)
+  if (j.start) S.trip.start = j.start;
+  const len = tripDates().length - 1;
+  if (j.start || j.nights != null) S.trip.end = addDays(S.trip.start, j.nights != null ? Math.min(2, j.nights) : Math.min(2, Math.max(0, len)));
+  if (j.people) S.trip.people = j.people;
+  S.trip.kind = ov ? 'ov' : 'kr'; setKindTimes(S.trip, S.trip.kind); S.ui.scope = ov ? 'ov' : 'kr';
+  const A = { pace: t ? (t.mbti[3] === 'J' ? 'normal' : 'relax') : 'normal', crowd: t ? (t.mbti[0] === 'E' ? 'hot' : 'quiet') : 'mix', comp: j.comp || '', wish: j.wish || q.slice(0, 60) };
+  S.aiAsk = A; S.aiAskWhy = j.why || '';
+  const go2 = () => aiCourse(r, A);
+  if (ov && !ovLoad(go2)) return; go2();
+};
+ACT.aiPickRegion = () => {
+  const ov = S.ui.scope === 'ov', rs = (ov ? OV_IDS : REGION_IDS.filter(r => !isOv(r))).filter(r => PLACES.some(p => p.r === r));
+  const top = (ov ? ['tokyo', 'osaka', 'fukuoka', 'danang', 'bangkok', 'taipei'] : ['jeju', 'busan', 'seoul', 'gangneung', 'gyeongju', 'yeosu']).filter(r => rs.includes(r));
+  openModal(`<h3 style="margin:0 0 10px">어디로 갈까요?</h3><div class="ai-pick">${[...top, ...rs.filter(r => !top.includes(r)).sort((a, b) => rn(a).localeCompare(rn(b), 'ko'))].map(r => `<button data-r="${r}">${esc(rn(r))}</button>`).join('')}</div><button class="btn block ghost" style="margin-top:12px" data-close>닫기</button>`, m => {
+    $$('.ai-pick button', m).forEach(b => b.onclick = () => { closeModal(); ACT.aiCourseAsk(b.dataset.r); });
+  });
+};
 /* 지역 화면: 기존 '추천 코스 바로 담기' 옆 'AI 맞춤 코스' — 어라운드툴 장소·소개 + 내 성향 + (선택) 하고 싶은 것 */
 function mbtiCourseBtn(r) { return ''; }
 function aiCourseBtn(r) { return S.lang === 'ko' && r ? `<button class="btn block rh-ai" data-act="aiCourseAsk" data-v="${r}"><span class="ai-b">AI</span>AI 맞춤 코스 받기</button>` : ''; }
@@ -33,7 +67,7 @@ ACT.aiCourseAsk = r => {
   // 성향은 기본값(프리셋)일 뿐: E/I → 분위기, J/P → 일정 밀도. 이용자가 바꾸면 그 선택이 우선
   const A = S.aiAsk || {}, pace = A.pace || (t ? (t.mbti[3] === 'J' ? 'normal' : 'relax') : 'normal'), crowd = A.crowd || (t ? (t.mbti[0] === 'E' ? 'hot' : 'quiet') : 'mix'), comp = A.comp || '';
   const seg = (k, v, opts) => `<div class="ai-seg" data-k="${k}">${opts.map(([x, l]) => `<button type="button" data-v="${x}" class="${x === v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
-  openModal(`<h3 style="margin:0 0 4px">${esc(rn(r))} AI 맞춤 코스</h3><p style="margin:0 0 10px;color:#4b5563;font-size:14px;text-wrap:balance">어라운드툴 장소 정보${t ? `와 내 성향(${esc(t.mbti)})` : ''}을 보고 AI 떠몽이가 골라요</p>
+  openModal(`<h3 style="margin:0 0 4px">${esc(rn(r))} AI 맞춤 코스</h3><p style="margin:0 0 10px;color:#4b5563;font-size:14px;text-wrap:balance">어라운드툴 장소 정보${t ? `와 내 성향(${esc(t.mbti)})` : ''}을 보고 떠몽이(A.I)가 골라요</p>
     ${t ? `<p class="ai-pre"><span class="ai-b sm">${esc(t.mbti)}</span>성향으로 미리 맞춰 뒀어요 · 바꿀 수 있어요</p>` : `<p class="ai-pre">내 여행 성향을 알면 더 잘 골라요 · <a href="/mbti-travel-test.html">12문항 테스트</a></p>`}
     <label class="ai-l">일정</label>${seg('pace', pace, [['relax', '여유롭게'], ['normal', '보통'], ['full', '알차게']])}
     <label class="ai-l">분위기</label>${seg('crowd', crowd, [['quiet', '한적한 곳'], ['mix', '반반'], ['hot', '활기찬 곳']])}
@@ -67,7 +101,7 @@ async function aiCourse(r, A) {
   try { await loadSpots([r]); } catch (e) {}   // 명소 안내(어라운드툴이 공식 안내로 확인해 쓴 요약)를 AI 근거로
   const per = { relax: 3, normal: 4, full: 5 }[A.pace] || 4, caps = aiDayCaps(r, nd, per);
   const info = p => { const o = (spotOf(p.id).s || {}).one; return String(o || (p.d && p.d.ko) || '').replace(/\s+/g, ' ').slice(0, 90); };
-  toast('AI 떠몽이가 어라운드툴 장소를 살펴보고 있어요…'); track('klink_ai_course', { region: r, wish: A.wish ? 1 : 0, mbti: t ? t.mbti : '', pace: A.pace, crowd: A.crowd });
+  toast('떠몽이(A.I)가 어라운드툴 장소를 살펴보고 있어요…'); track('klink_ai_course', { region: r, wish: A.wish ? 1 : 0, mbti: t ? t.mbti : '', pace: A.pace, crowd: A.crowd });
   let j = null;
   try {
     const res = await fetch(AI_API + '/ai/course', { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -77,9 +111,9 @@ async function aiCourse(r, A) {
   } catch (e) {}
   if (j && j.days && j.days.length) {
     S.aiWhy = {}; j.days.flat().forEach(x => { if (x.why) S.aiWhy[x.id] = x.why; });
-    S.aiNote = j.note || ''; S.aiFor = { r, wish: A.wish, mbti: t ? t.mbti : '' };
+    S.aiNote = S.aiAskWhy || j.note || ''; S.aiAskWhy = ''; S.aiFor = { r, wish: A.wish, mbti: t ? t.mbti : '' };
     loadMbtiPlan({ r, mbti: t ? t.mbti : 'AI', ppl: S.trip.people, days: j.days.map(d => d.map(x => x.id)) });
-    S.course.ai = true; persist(); renderPanel(); toast('AI 떠몽이가 고른 코스로 일정을 짰어요');
+    S.course.ai = true; persist(); renderPanel(); toast('떠몽이(A.I)가 고른 코스로 일정을 짰어요');
   } else if (t) { S.aiWhy = null; S.aiNote = ''; ACT.mbtiCourse(r); toast('AI가 바빠서 내 성향 기준으로 골랐어요'); }
   else toast('AI가 지금 바빠요. 잠시 뒤 다시 눌러 주세요');
 }

@@ -1225,7 +1225,7 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 .v2-chip{height:36px;padding:0 12px;border-radius:18px;background:#fff;box-shadow:var(--sh2);font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap}
 .v2-h1{margin:22px 0 0;font-size:32px;font-weight:900;letter-spacing:-.8px;line-height:1.18}
 .v2-h1.sm{margin-top:6px;font-size:26px}
-.v2-lede{margin:8px 0 0;font-size:15px;color:var(--mute);line-height:1.5}
+.v2-lede{margin:8px 0 0;font-size:15px;color:var(--mute);line-height:1.5;text-wrap:balance;word-break:keep-all}
 .v2-search{margin-top:16px;height:52px;border-radius:26px;background:#fff;box-shadow:var(--sh2);display:flex;align-items:center;gap:10px;padding:0 18px;cursor:text}
 .v2-search svg{width:20px;height:20px;flex:none;color:var(--ink)}
 .v2-search input{border:0;outline:0;font-size:16px;flex:1;min-width:0;background:transparent;color:var(--ink)}
@@ -1507,6 +1507,22 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 .ai-pre{margin:0 0 4px;font-size:13px;color:#4b5563}.ai-pre a{color:#4B3FE0;font-weight:800}
 .ai-seg{display:flex;flex-wrap:wrap;gap:6px}.ai-seg button{flex:1 1 auto;min-height:38px;padding:0 10px;border-radius:11px;background:#F3F4F8;color:#14172b;font-size:13.5px;font-weight:700}.ai-seg button.on{background:#4B3FE0;color:#fff}
 .ai-l{margin-top:12px!important}
+.mb-chip{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#5B5CFF,#A44BF0)!important;color:#fff!important;letter-spacing:.03em}
+.ai-ask{position:relative;margin-top:50px;padding:14px;border-radius:22px;background:linear-gradient(135deg,#2443E8,#6B4CF0 65%,#9A4BF0);color:#fff;box-shadow:0 10px 24px rgba(60,50,200,.22)}
+.ai-ask *{word-break:keep-all}
+.ai-ask-h img{width:28px;height:28px;border-radius:9px;object-fit:cover;margin-right:6px;border:2px solid rgba(255,255,255,.5)}
+.ai-ask-h span:last-child{white-space:nowrap}
+.ai-ask-h{position:relative;display:flex;align-items:center;gap:2px;margin:0 0 10px;font-size:clamp(14.5px,4.3vw,16px);font-weight:800;line-height:1.4;text-wrap:balance}.ai-ask .ai-b{background:#fff;color:#4B3FE0;margin-top:1px;flex:none}
+.ai-ask-in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin:0;min-height:64px;padding:8px 8px 8px 16px;border-radius:18px;background:#fff}
+.ai-ask-in img{width:40px;height:40px;border-radius:12px;object-fit:cover}
+.ai-ask-in input{min-width:0;height:44px;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:#14172b}
+.ai-ask-in input::placeholder{color:#8a90ad}
+.ai-ask-in button{height:48px;padding:0 16px;border-radius:14px;font-size:15px!important;background:#4B3FE0;color:#fff;font-weight:800;font-size:14px}
+.ai-ask-s{margin:9px 2px 0;font-size:12.5px;line-height:1.45;opacity:.92;text-wrap:balance}.ai-ask-s a{color:#fff!important;text-decoration:underline;text-underline-offset:2px}.ai-ask-s b{font-weight:900}
+.ai-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:52vh;overflow:auto}.ai-pick button{min-height:42px;border-radius:12px;background:#F1EEFF;color:#3a33b8;font-weight:800;font-size:14px}
+.ai-float{position:absolute;right:16px;top:-48px;width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 10px 22px rgba(40,30,140,.3);animation:ai-fly 3.4s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes ai-fly{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.ai-float{animation:none}}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -4566,7 +4582,7 @@ function panelPlan() {
   const allIds = new Set(ds.flatMap((_, k) => dayIds(k)));
   return `<section class="k-sum">
       <div class="k-sum-hd"><div><div class="eyebrow">${F.date(ds[0].date)} – ${F.date(ds[n - 1].date)}</div><h1 class="h1">${esc(PT.title(R.map(rn).join(' · '), F.nights(n)))}</h1></div></div>
-      ${S.course && S.course.ai ? `<p class="k-sum-ex ai-sum"><span class="ai-b">AI</span>AI 떠몽이가 고른 코스${S.aiFor && S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)} 성향` : ''}${S.aiFor && S.aiFor.wish ? ` · '${esc(S.aiFor.wish)}'` : ''}${S.aiNote ? `<br><span class="ai-note">${esc(S.aiNote)}</span>` : ''}</p>` : `<p class="k-sum-ex">${esc(PT.ex(allIds.size))}</p>`}
+      ${S.course && S.course.ai ? `<p class="k-sum-ex ai-sum"><span class="ai-b">AI</span>떠몽이(A.I)가 고른 코스${S.aiFor && S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)} 성향` : ''}${S.aiFor && S.aiFor.wish ? ` · '${esc(S.aiFor.wish)}'` : ''}${S.aiNote ? `<br><span class="ai-note">${esc(S.aiNote)}</span>` : ''}</p>` : `<p class="k-sum-ex">${esc(PT.ex(allIds.size))}</p>`}
       ${R.length > 1 ? `<div class="route">${route}</div>` : '<div class="route" hidden></div>'}
       <!--ksum-end--></section>
     ${budgetBox(P)}    ${stale ? `<div class="banner">${ICONS.info.replace('<svg ', '<svg width="20" height="20" style="flex-shrink:0" ')}<span class="grow">${T.stale}</span><button class="btn sm" data-act="genPlan">${T.replanShort}</button></div>` : ''}
@@ -5718,6 +5734,7 @@ function panelHome() {
       ${mbtiChip()}<button class="v2-chip" data-act="v2date" aria-label="${esc(t.date)}">${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</button></header>
     <h1 class="v2-h1">${esc(t.h1)}</h1><p class="v2-lede">${esc(t.lede)}</p>
     <label class="v2-search">${V2_IC.search}<span class="vh">${esc(t.ph)}</span><input id="v2q" type="search" placeholder="${esc(t.ph)}" autocomplete="off" enterkeyhint="search"></label>
+    ${aiHomeCard()}
     ${v2Ticket()}${v2Regions()}${v2Courses()}<a class="v2-back" href="/">← ${esc(t.site)}</a></div>`;
 }
 
@@ -5988,8 +6005,42 @@ function myMbti() {
 const mbtiOn = r => S.lang === 'ko' && r ? myMbti() : null;   // 한국어 화면에서 (2026-12-18 해외도)
 const mbtiW = (t, p) => (t.w[p.c] || .5) - (p.far ? .8 : 0);
 /* 위쪽 칩: 내 여행 성향(있을 때만). 누르면 테스트 결과 다시 보기 */
-function mbtiChip() { const t = S.lang === 'ko' ? myMbti() : null; return t ? `<a class="v2-chip mb-chip" href="/mbti-travel-test.html" title="${esc(t.name)}">${esc(t.mbti)}</a>` : ''; }
-function mbtiCard() { return ''; }
+function mbtiChip() { const t = S.lang === 'ko' ? myMbti() : null; return t ? `<a class="v2-chip mb-chip" href="/mbti-travel-test.html" title="${esc(t.name)}" aria-label="내 여행 성향 ${esc(t.mbti)}">${esc(t.mbti)}</a>` : ''; }
+/* 홈: '가고 싶은 여행지를 AI에게 물어보고 추천 받으세요' — 질문 → AI가 K링크 지역 하나와 날짜·기간·인원을 뽑음 → 그 지역 AI 맞춤 코스(성향 = MBTI 테스트 결과) */
+function aiHomeCard() {
+  if (S.lang !== 'ko') return '';
+  const t = myMbti();
+  return `<section class="ai-ask" aria-labelledby="ai-ask-h"><img class="ai-float" src="/klink/img/ttmong.webp" alt="떠몽이(A.I)" width="58" height="58" loading="lazy"><p class="ai-ask-h" id="ai-ask-h"><span class="ai-b">AI</span><span>가고 싶은 여행, AI에게 물어보세요</span></p>
+    <form class="ai-ask-in" onsubmit="event.preventDefault();ACT.aiAsk()"><input id="ai-q" type="text" maxlength="100" autocomplete="off" enterkeyhint="send" placeholder="예: 주말에 바다 보며 쉬기" aria-label="AI에게 여행 물어보기"><button type="submit">추천</button></form>
+    <p class="ai-ask-s">MBTI 여행 성향 기반 추천 · ${t ? `<a href="/mbti-travel-test.html"><b>${esc(t.mbti)}</b> 적용 중</a>` : '<a href="/mbti-travel-test.html">테스트 하기 ›</a>'}</p></section>`;
+}
+ACT.aiAsk = async () => {
+  const el = document.getElementById('ai-q'), q = el ? el.value.trim() : '';
+  if (q.length < 2) { if (el) el.focus(); toast('가고 싶은 곳이나 하고 싶은 것을 적어 주세요'); return; }
+  const t = myMbti(), regs = REGION_IDS.filter(r => REGIONS[r]).map(r => [r, rn(r), isOv(r) ? countryName(REGIONS[r].cc) : '한국']);
+  toast('떠몽이(A.I)가 질문을 읽고 있어요…'); track('klink_ai_ask', { mbti: t ? t.mbti : '' });
+  let j = null;
+  try { const res = await fetch(AI_API + '/ai/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, mbti: t ? t.mbti : '', today: ymd(new Date()), regions: regs }) }); j = res.ok ? await res.json() : null; } catch (e) {}
+  if (!j || !REGIONS[j.region]) { toast('AI가 지금 바빠요. 지역을 직접 골라 주세요'); return; }
+  const r = j.region, ov = isOv(r);
+  // 날짜: 질문에 있으면 그대로, 기간만 있으면 지금 시작일에 맞춰, 없으면 지금 K링크 날짜 그대로(위쪽 날짜 칩에서 바꿀 수 있음)
+  if (j.start) S.trip.start = j.start;
+  const len = tripDates().length - 1;
+  if (j.start || j.nights != null) S.trip.end = addDays(S.trip.start, j.nights != null ? Math.min(2, j.nights) : Math.min(2, Math.max(0, len)));
+  if (j.people) S.trip.people = j.people;
+  S.trip.kind = ov ? 'ov' : 'kr'; setKindTimes(S.trip, S.trip.kind); S.ui.scope = ov ? 'ov' : 'kr';
+  const A = { pace: t ? (t.mbti[3] === 'J' ? 'normal' : 'relax') : 'normal', crowd: t ? (t.mbti[0] === 'E' ? 'hot' : 'quiet') : 'mix', comp: j.comp || '', wish: j.wish || q.slice(0, 60) };
+  S.aiAsk = A; S.aiAskWhy = j.why || '';
+  const go2 = () => aiCourse(r, A);
+  if (ov && !ovLoad(go2)) return; go2();
+};
+ACT.aiPickRegion = () => {
+  const ov = S.ui.scope === 'ov', rs = (ov ? OV_IDS : REGION_IDS.filter(r => !isOv(r))).filter(r => PLACES.some(p => p.r === r));
+  const top = (ov ? ['tokyo', 'osaka', 'fukuoka', 'danang', 'bangkok', 'taipei'] : ['jeju', 'busan', 'seoul', 'gangneung', 'gyeongju', 'yeosu']).filter(r => rs.includes(r));
+  openModal(`<h3 style="margin:0 0 10px">어디로 갈까요?</h3><div class="ai-pick">${[...top, ...rs.filter(r => !top.includes(r)).sort((a, b) => rn(a).localeCompare(rn(b), 'ko'))].map(r => `<button data-r="${r}">${esc(rn(r))}</button>`).join('')}</div><button class="btn block ghost" style="margin-top:12px" data-close>닫기</button>`, m => {
+    $$('.ai-pick button', m).forEach(b => b.onclick = () => { closeModal(); ACT.aiCourseAsk(b.dataset.r); });
+  });
+};
 /* 지역 화면: 기존 '추천 코스 바로 담기' 옆 'AI 맞춤 코스' — 어라운드툴 장소·소개 + 내 성향 + (선택) 하고 싶은 것 */
 function mbtiCourseBtn(r) { return ''; }
 function aiCourseBtn(r) { return S.lang === 'ko' && r ? `<button class="btn block rh-ai" data-act="aiCourseAsk" data-v="${r}"><span class="ai-b">AI</span>AI 맞춤 코스 받기</button>` : ''; }
@@ -5999,7 +6050,7 @@ ACT.aiCourseAsk = r => {
   // 성향은 기본값(프리셋)일 뿐: E/I → 분위기, J/P → 일정 밀도. 이용자가 바꾸면 그 선택이 우선
   const A = S.aiAsk || {}, pace = A.pace || (t ? (t.mbti[3] === 'J' ? 'normal' : 'relax') : 'normal'), crowd = A.crowd || (t ? (t.mbti[0] === 'E' ? 'hot' : 'quiet') : 'mix'), comp = A.comp || '';
   const seg = (k, v, opts) => `<div class="ai-seg" data-k="${k}">${opts.map(([x, l]) => `<button type="button" data-v="${x}" class="${x === v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
-  openModal(`<h3 style="margin:0 0 4px">${esc(rn(r))} AI 맞춤 코스</h3><p style="margin:0 0 10px;color:#4b5563;font-size:14px;text-wrap:balance">어라운드툴 장소 정보${t ? `와 내 성향(${esc(t.mbti)})` : ''}을 보고 AI 떠몽이가 골라요</p>
+  openModal(`<h3 style="margin:0 0 4px">${esc(rn(r))} AI 맞춤 코스</h3><p style="margin:0 0 10px;color:#4b5563;font-size:14px;text-wrap:balance">어라운드툴 장소 정보${t ? `와 내 성향(${esc(t.mbti)})` : ''}을 보고 떠몽이(A.I)가 골라요</p>
     ${t ? `<p class="ai-pre"><span class="ai-b sm">${esc(t.mbti)}</span>성향으로 미리 맞춰 뒀어요 · 바꿀 수 있어요</p>` : `<p class="ai-pre">내 여행 성향을 알면 더 잘 골라요 · <a href="/mbti-travel-test.html">12문항 테스트</a></p>`}
     <label class="ai-l">일정</label>${seg('pace', pace, [['relax', '여유롭게'], ['normal', '보통'], ['full', '알차게']])}
     <label class="ai-l">분위기</label>${seg('crowd', crowd, [['quiet', '한적한 곳'], ['mix', '반반'], ['hot', '활기찬 곳']])}
@@ -6033,7 +6084,7 @@ async function aiCourse(r, A) {
   try { await loadSpots([r]); } catch (e) {}   // 명소 안내(어라운드툴이 공식 안내로 확인해 쓴 요약)를 AI 근거로
   const per = { relax: 3, normal: 4, full: 5 }[A.pace] || 4, caps = aiDayCaps(r, nd, per);
   const info = p => { const o = (spotOf(p.id).s || {}).one; return String(o || (p.d && p.d.ko) || '').replace(/\s+/g, ' ').slice(0, 90); };
-  toast('AI 떠몽이가 어라운드툴 장소를 살펴보고 있어요…'); track('klink_ai_course', { region: r, wish: A.wish ? 1 : 0, mbti: t ? t.mbti : '', pace: A.pace, crowd: A.crowd });
+  toast('떠몽이(A.I)가 어라운드툴 장소를 살펴보고 있어요…'); track('klink_ai_course', { region: r, wish: A.wish ? 1 : 0, mbti: t ? t.mbti : '', pace: A.pace, crowd: A.crowd });
   let j = null;
   try {
     const res = await fetch(AI_API + '/ai/course', { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -6043,9 +6094,9 @@ async function aiCourse(r, A) {
   } catch (e) {}
   if (j && j.days && j.days.length) {
     S.aiWhy = {}; j.days.flat().forEach(x => { if (x.why) S.aiWhy[x.id] = x.why; });
-    S.aiNote = j.note || ''; S.aiFor = { r, wish: A.wish, mbti: t ? t.mbti : '' };
+    S.aiNote = S.aiAskWhy || j.note || ''; S.aiAskWhy = ''; S.aiFor = { r, wish: A.wish, mbti: t ? t.mbti : '' };
     loadMbtiPlan({ r, mbti: t ? t.mbti : 'AI', ppl: S.trip.people, days: j.days.map(d => d.map(x => x.id)) });
-    S.course.ai = true; persist(); renderPanel(); toast('AI 떠몽이가 고른 코스로 일정을 짰어요');
+    S.course.ai = true; persist(); renderPanel(); toast('떠몽이(A.I)가 고른 코스로 일정을 짰어요');
   } else if (t) { S.aiWhy = null; S.aiNote = ''; ACT.mbtiCourse(r); toast('AI가 바빠서 내 성향 기준으로 골랐어요'); }
   else toast('AI가 지금 바빠요. 잠시 뒤 다시 눌러 주세요');
 }
