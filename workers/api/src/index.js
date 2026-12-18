@@ -123,7 +123,7 @@ export default {
       const cand = (Array.isArray(b.places) ? b.places : []).slice(0, 45).map(x => Array.isArray(x) ? [s1(x[0], 40), s1(x[1], 30), s1(x[2], 10), s1(x[3], 50), s1(x[4], 20)] : null).filter(x => x && /^\w+$/.test(x[0]) && x[1]);
       if (!region || cand.length < 3) return json(req, { error: 'bad_input' }, 400);
       const ids = new Set(cand.map(x => x[0]));
-      const key = new Request('https://ai-cache.aroundtool/course/' + await sha(JSON.stringify(['v3', region, wish, mbti, nd, pace, crowd, comp, mon, cand.map(x => x[0])])));
+      const key = new Request('https://ai-cache.aroundtool/course/' + await sha(JSON.stringify(['v4', region, wish, mbti, nd, pace, crowd, comp, mon, cand.map(x => x[0])])));
       if (!b.debug) { const hit = await caches.default.match(key); if (hit) return json(req, await hit.json()); }
       const R = mbti ? [
         mbti[0] === 'E' ? '공간: 시장·야시장·체험·활기찬 거리 같은 곳 비중을 높인다' : '공간: 한적한 카페·숲길·공원·작은 전시처럼 붐비지 않는 곳을 우선한다',
@@ -138,7 +138,7 @@ export default {
       const CAT = { nature: '자연', palace: '역사·문화', food: '맛집', fun: '놀거리', shop: '쇼핑·거리', night: '야경', cafe: '카페' };
       const list = cand.map(x => `${x[0]} / ${x[1]} / ${CAT[x[2]] || x[2]}${x[4] ? ' / ' + x[4] : ''}${x[3] ? ' / ' + x[3] : ''}`).join('\n');
       const messages = [
-        { role: 'system', content: "너는 여행 사이트 어라운드툴 K링크의 여행 캐릭터 '떠몽이'야. 이용자의 여행 규칙에 맞춰 후보 장소 목록에서만 골라 날짜별 코스를 만든다. 지킬 것: 후보에 없는 장소를 만들지 않는다. 같은 장소를 두 번 쓰지 않는다. 같은 구역끼리 같은 날에 묶는다. 맛집은 하루 하나 이하. why는 그 장소가 어떤 규칙·요청에 맞는지 드러나는 한국어 존댓말 완성 문장(20~35자, ~해요로 끝남), 후보 설명에 있는 내용만 근거로, 숫자·가격·시간 없이. note는 코스 전체가 규칙에 어떻게 맞는지 떠몽이 말투(~해요)로 한 문장. JSON 하나만 출력한다. 형식 예: {\"days\":[[{\"id\":\"후보id\",\"why\":\"...\"}]],\"note\":\"...\"}" },
+        { role: 'system', content: "너는 여행 사이트 어라운드툴 K링크의 여행 캐릭터 '떠몽이'야. 이용자의 여행 규칙에 맞춰 후보 장소 목록에서만 골라 날짜별 코스를 만든다. 지킬 것: 후보에 없는 장소를 만들지 않는다. 같은 장소를 두 번 쓰지 않는다. 같은 구역끼리 같은 날에 묶는다. 맛집은 하루 하나 이하. why는 그 장소의 특징(후보 설명)과 맞춘 규칙·요청을 함께 담은 한국어 존댓말 완성 문장(20~35자, ~해요로 끝남). 좋은 예: '바다 보며 쉬고 싶다는 요청에 맞춰 노을 드라이브 길을 골랐어요', 후보 설명에 있는 내용만 근거로, 숫자·가격·시간 없이. note는 코스 전체가 규칙에 어떻게 맞는지 떠몽이 말투(~해요)로 한 문장. JSON 하나만 출력한다. 형식 예: {\"days\":[[{\"id\":\"후보id\",\"why\":\"...\"}]],\"note\":\"...\"}" },
         { role: 'user', content: `${region} ${nd}일 여행.\n[여행 규칙]\n- ${rules.join('\n- ')}\n[후보 장소: id / 이름 / 종류 / 구역 / 어라운드툴 설명]\n${list}` }
       ];
       let out = null, dbg = [];
