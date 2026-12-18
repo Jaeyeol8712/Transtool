@@ -133,6 +133,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .stepper b{min-width:3em;text-align:center;font-size:18px}
 .friend{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;margin:0 0 12px;box-shadow:0 0 0 2px #ffd3e2 inset}.friend svg{width:64px;height:auto;display:block}.friend b{display:block;font-size:16px;line-height:1.4}.friend small{display:block;color:var(--sub);font-size:13px;margin-top:2px;text-wrap:balance}
 .duo{margin-top:14px;background:linear-gradient(135deg,#fff3f8,#f1edff);border-radius:18px;padding:14px;text-align:center;color:#14213d}.duo .two{display:flex;justify-content:center;align-items:center;gap:6px}.duo .two svg{width:74px;height:auto}.duo .two i{font-style:normal;font-size:22px;color:#ff5a8a}.duo p{margin:6px 0 10px;font-size:14px;text-wrap:balance}
+.ai{margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#f3eeff,#eaf2ff);color:#14213d}.ai b{font-size:14px;color:#5a4cf0}.ai p{margin:4px 0 0;font-size:14.5px;line-height:1.6;text-wrap:pretty}.ai small{display:block;margin-top:6px;font-size:12px;color:#5a6080;text-wrap:balance}
 .plan-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:4px 10px}.plan-h>div{min-width:0;flex:1 1 12em}
 .plan-h b{font-family:Jua;font-weight:400;font-size:clamp(24px,7vw,30px);color:var(--brand);white-space:nowrap}
 .day{border-left:4px solid var(--brand);padding:2px 0 2px 14px;margin:16px 0 0}
@@ -288,14 +289,14 @@ $('make').onclick=()=>{
  const t=st.duo&&FR&&TYPES[keyOf(FR)]?mixType(type,TYPES[keyOf(FR)]):type,flex=mbti[2]==='F',P=PL[st.region].map(p=>({p,s:(t.w[p[1]]||.5)*(1+((p[0].length*7)%10)/40)+(!flex&&p[3]===0?.6:0)+(flex&&p[3]>0?.3:0)}));
  const sights=P.filter(x=>x.p[1]!=='food').sort((a,b)=>b.s-a.s).map(x=>x.p);
  const foods=P.filter(x=>x.p[1]==='food').sort((a,b)=>b.s-a.s).map(x=>x.p);
- const per=Math.max(2,t.pace-1),used=new Set();let ticket=0,meal=0,html='';const dayIds=[];
+ const per=Math.max(2,t.pace-1),used=new Set();let ticket=0,meal=0,html='';const dayIds=[],dayNames=[];
  for(let d=0;d<st.days;d++){let pool=sights.filter(p=>!used.has(p[0])),day=[];let cur=pool[0];
   while(cur&&day.length<per){day.push(cur);used.add(cur[0]);pool=pool.filter(p=>!used.has(p[0]));cur=pool.sort((a,b)=>(dist(day[day.length-1],a)-dist(day[day.length-1],b))*(t.id[2]==='J'?1:.4))[0]}
   const lunch=foods.find(f=>!used.has(f[0]));if(lunch)used.add(lunch[0]);const dinner=foods.find(f=>!used.has(f[0]));if(dinner)used.add(dinner[0]);
   let h=st.days>1&&d===0?11:9.5;const stops=[];
   day.forEach((p,i)=>{if(i===Math.ceil(day.length/2)&&lunch)stops.push([h,lunch,'meal']),h+=1;stops.push([h,p]);h+=(p[2]||1)+.5});
   if(dinner)stops.push([Math.max(h,18),dinner,'meal']);
-  dayIds.push(stops.map(x=>x[1][6]).filter(Boolean));
+  dayIds.push(stops.map(x=>x[1][6]).filter(Boolean));dayNames.push(stops.map(x=>x[1][0]));
   html+=`<div class="day"><h4>DAY ${d+1}${t.id[2]==='F'?' · 즉흥 시간 포함':''}</h4>`+stops.map(([hh,p,m])=>{const k=KC[p[1]]||['장소','#888'];let c='';
    if(m){const v=(p[3]||12000)*st.ppl;meal+=v;c=`약 ${(v).toLocaleString()}원`}else if(p[3]){const v=p[3]*st.ppl;ticket+=v;c=`약 ${v.toLocaleString()}원`}else c='무료';
    return `<div class="stop"><span class="t">${String(Math.floor(hh)).padStart(2,'0')}:${hh%1?'30':'00'}</span><span class="k" style="background:${k[1]}">${k[0]}</span><span class="n">${esc(p[0])}</span><span class="c">${c}</span></div>`}).join('')+`</div>`}
@@ -305,7 +306,12 @@ $('make').onclick=()=>{
  <a class="go" style="margin-top:16px;text-align:center;text-decoration:none" href="/klink/#mbti:${st.region}:${mbti}:${st.ppl}:${dayIds.map(d=>d.join(',')).join('~')}" data-klink-kind="mbti">K링크에서 이 일정 열기</a>
  <p class="note" style="margin-top:8px">K링크에서 날짜를 고르면<br>교통과 숙소 위치까지 이어서 짜 줘요</p>
  <p class="warn">⚠ 예상값이라 실제와 다를 수 있어요. 요금·운영 시간은 떠나기 전에 꼭 다시 확인해 주세요.</p>`;
- $('planOut').hidden=false;$('planOut').scrollIntoView({behavior:'smooth'})};
+ $('planOut').hidden=false;$('planOut').scrollIntoView({behavior:'smooth'});aiMong(dayNames)};
+/* 2026-12-18 AI 떠몽이 한마디: Cloudflare Workers AI. 일정에 든 장소 이름만 보내고, 안 되면 상자를 숨긴다(일정·금액은 규칙 계산 그대로) */
+let aiSeq=0;function aiMong(days){const n=++aiSeq,box=document.createElement('div');box.className='ai';box.innerHTML='<b>✨ AI 떠몽이 한마디</b><p class="ai-t">떠몽이가 일정을 살펴보고 있어요…</p>';
+ const h=$('planOut').querySelector('.plan-h');if(h)h.after(box);
+ fetch('https://aroundtool-api.aroundtool.workers.dev/ai/mong',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mbti,name:type.name,region:RNAME[st.region],days,duo:st.duo&&FR?FR:''})})
+  .then(r=>r.ok?r.json():null).then(j=>{if(n!==aiSeq)return;if(!j||!j.text){box.remove();return}box.querySelector('.ai-t').textContent=j.text;box.insertAdjacentHTML('beforeend','<small>AI가 쓴 설명이라 틀릴 수 있어요. 장소·비용은 아래 일정 기준이에요.</small>')}).catch(()=>box.remove())}
 }
 </script>
 </body>
