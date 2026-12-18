@@ -103,40 +103,58 @@ export default {
       await cache.put(key, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=604800' } }));
       return json(req, out);
     }
-    // 2026-12-18 AI K링크: K링크가 보낸 후보 장소(id·이름·종류) 안에서만 AI가 날짜별 코스를 고른다. 후보 밖 id·숫자 섞인 이유는 버리고, 못 고르면 503 → K링크가 규칙 코스로 대신한다.
+    // 2026-12-18 AI K링크: K링크가 보낸 후보 장소(어라운드툴 정보) 안에서만 AI가 날짜별 코스를 고른다.
+    // MBTI 4글자를 그대로 넘기지 않고 지표별 '여행 규칙'으로 바꿔 넣는다(대표 참고 자료 12-18). 성향은 기본값일 뿐, 이용자가 고른 밀도·분위기·동행·요청이 우선.
+    // 후보 밖 id·숫자 섞인 이유는 버리고, 못 고르면 503 → K링크가 규칙 코스로 대신한다.
     if (p === '/ai/course' && req.method === 'POST') {
       const o = req.headers.get('Origin') || '';
       if (o && !ORIGINS.includes(o) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return json(req, { error: 'origin' }, 403);
       if (!env.AI) return json(req, { error: 'no_ai' }, 503);
-      const raw = await req.text(); if (raw.length > 8000) return json(req, { error: 'too_large' }, 413);
+      const raw = await req.text(); if (raw.length > 9000) return json(req, { error: 'too_large' }, 413);
       let b; try { b = JSON.parse(raw); } catch (e) { return json(req, { error: 'bad_json' }, 400); }
-      const s1 = (v, n) => (typeof v === 'string' ? v.replace(/[<>{}\[\]"\n\r]/g, ' ').trim().slice(0, n) : '');
+      const s1 = (v, n) => (typeof v === 'string' ? v.replace(/[<>{}\[\]"\n\r|]/g, ' ').trim().slice(0, n) : '');
       const region = s1(b.region, 20), wish = s1(b.wish, 80), mbti = /^[EI][SN][TF][JP]$/.test(String(b.mbti || '')) ? b.mbti : '';
-      const nd = Math.max(1, Math.min(3, +b.days || 2)), per = Math.max(2, Math.min(5, +b.per || 4));
-      const cand = (Array.isArray(b.places) ? b.places : []).slice(0, 45).map(x => Array.isArray(x) ? [s1(x[0], 40), s1(x[1], 30), s1(x[2], 10), s1(x[3], 50)] : null).filter(x => x && /^[\w]+$/.test(x[0]) && x[1]);
+      const nd = Math.max(1, Math.min(3, +b.days || 2));
+      const pace = ['relax', 'normal', 'full'].includes(b.pace) ? b.pace : 'normal', crowd = ['quiet', 'mix', 'hot'].includes(b.crowd) ? b.crowd : 'mix';
+      const comp = { solo: '혼자', friend: '친구', couple: '연인', family: '가족', kids: '아이와 함께' }[b.comp] || '';
+      const mon = Math.max(1, Math.min(12, +b.month || (new Date().getUTCMonth() + 1)));
+      const season = [12, 1, 2].includes(mon) ? '겨울: 실내·따뜻한 곳 비중을 조금 높이고 야외는 낮 시간에' : [6, 7, 8].includes(mon) ? '여름: 한낮엔 그늘·실내, 바다·물가는 아침저녁' : '봄·가을: 야외 걷기 좋은 곳 비중 높게';
+      const per = { relax: 3, normal: 4, full: 5 }[pace];
+      const cand = (Array.isArray(b.places) ? b.places : []).slice(0, 45).map(x => Array.isArray(x) ? [s1(x[0], 40), s1(x[1], 30), s1(x[2], 10), s1(x[3], 50), s1(x[4], 20)] : null).filter(x => x && /^\w+$/.test(x[0]) && x[1]);
       if (!region || cand.length < 3) return json(req, { error: 'bad_input' }, 400);
       const ids = new Set(cand.map(x => x[0]));
-      const key = new Request('https://ai-cache.aroundtool/course/' + await sha(JSON.stringify(['v2', region, wish, mbti, nd, per, cand.map(x => x[0])])));
-      const hit = await caches.default.match(key); if (hit) return json(req, await hit.json());
+      const key = new Request('https://ai-cache.aroundtool/course/' + await sha(JSON.stringify(['v3', region, wish, mbti, nd, pace, crowd, comp, mon, cand.map(x => x[0])])));
+      if (!b.debug) { const hit = await caches.default.match(key); if (hit) return json(req, await hit.json()); }
+      const R = mbti ? [
+        mbti[0] === 'E' ? '공간: 시장·야시장·체험·활기찬 거리 같은 곳 비중을 높인다' : '공간: 한적한 카페·숲길·공원·작은 전시처럼 붐비지 않는 곳을 우선한다',
+        mbti[1] === 'S' ? '콘텐츠: 검증된 대표 명소 위주. 이유는 무엇을 보고 하는지 구체적으로' : '콘텐츠: 이색 공간·숨은 골목·이야기가 있는 곳 위주. 이유는 분위기 중심으로',
+        mbti[2] === 'T' ? '판단: 이동을 짧게, 같은 구역끼리 묶고 효율을 챙긴다. 이유는 담백하게' : '판단: 사진 잘 나오는 곳·분위기·추억 포인트를 챙긴다. 이유는 따뜻한 말투로',
+        mbti[3] === 'J' ? '일정: 날마다 정해진 순서로 빈틈없이' : '일정: 날마다 핵심 장소 위주로 여유 있게, 즉흥으로 들를 틈을 남긴다'
+      ] : [];
+      const rules = [...R,
+        `밀도: 하루 ${per}곳 안팎 (${{ relax: '여유롭게', normal: '보통', full: '빡빡하게' }[pace]})`,
+        `분위기: ${{ quiet: '한적한 곳 위주', mix: '한적한 곳과 활기찬 곳을 섞어', hot: '활기찬 핫플 위주' }[crowd]} (성향보다 이 선택을 우선)`,
+        comp ? `동행: ${comp}` : '', `계절: ${season}`, wish ? `요청(가장 우선): ${wish}` : ''].filter(Boolean);
       const CAT = { nature: '자연', palace: '역사·문화', food: '맛집', fun: '놀거리', shop: '쇼핑·거리', night: '야경', cafe: '카페' };
-      const list = cand.map(x => `${x[0]} | ${x[1]} | ${CAT[x[2]] || x[2]}${x[3] ? ' | ' + x[3] : ''}`).join('\n');
-      const who = [mbti ? `MBTI ${mbti} 성향` : '', wish ? `요청: "${wish}"` : ''].filter(Boolean).join(', ') || '특별한 요청 없음';
+      const list = cand.map(x => `${x[0]} / ${x[1]} / ${CAT[x[2]] || x[2]}${x[4] ? ' / ' + x[4] : ''}${x[3] ? ' / ' + x[3] : ''}`).join('\n');
       const messages = [
-        { role: 'system', content: "너는 여행 사이트 어라운드툴 K링크의 여행 캐릭터 '떠몽이'야. 주어진 후보 장소 목록에서만 골라 날짜별 여행 코스를 만든다. 후보에 없는 장소는 절대 쓰지 않는다. 같은 장소를 두 번 쓰지 않는다. 하루에 맛집은 하나 이하로 넣는다. why 는 그 장소를 고른 까닭을 한국어 존댓말 한 문장(25자 안팎)으로 쓴다. 요청과 성향 중 무엇에 맞췄는지 드러나게, 후보의 어라운드툴 소개에 있는 내용만 근거로 쓰고 숫자·가격·시간은 쓰지 않는다. note 는 코스 전체가 요청·성향에 어떻게 맞는지 떠몽이 말투(~해요)로 한 문장. 반드시 JSON 하나만 출력한다: {\"days\":[[{\"id\":\"후보 id\",\"why\":\"...\"}]],\"note\":\"...\"}" },
-        { role: 'user', content: `${region} ${nd}일 여행, 하루 ${per}곳 안팎. ${who}.\n후보 (id | 이름 | 종류 | 어라운드툴 소개):\n${list}` }
+        { role: 'system', content: "너는 여행 사이트 어라운드툴 K링크의 여행 캐릭터 '떠몽이'야. 이용자의 여행 규칙에 맞춰 후보 장소 목록에서만 골라 날짜별 코스를 만든다. 지킬 것: 후보에 없는 장소를 만들지 않는다. 같은 장소를 두 번 쓰지 않는다. 같은 구역끼리 같은 날에 묶는다. 맛집은 하루 하나 이하. why는 그 장소가 어떤 규칙에 맞는지 드러나는 한국어 존댓말 한 문장(30자 안팎), 후보 설명에 있는 내용만 근거로, 숫자·가격·시간 없이. note는 코스 전체가 규칙에 어떻게 맞는지 떠몽이 말투(~해요)로 한 문장. JSON 하나만 출력한다. 형식 예: {\"days\":[[{\"id\":\"후보id\",\"why\":\"...\"}]],\"note\":\"...\"}" },
+        { role: 'user', content: `${region} ${nd}일 여행.\n[여행 규칙]\n- ${rules.join('\n- ')}\n[후보 장소: id / 이름 / 종류 / 구역 / 어라운드툴 설명]\n${list}` }
       ];
-      let out = null;
+      let out = null, dbg = [];
       for (const m of ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct']) {
         try {
-          const r = await env.AI.run(m, { messages, max_tokens: 900, temperature: 0.4 });
+          const r = await env.AI.run(m, { messages, max_tokens: 1200, temperature: 0.4 });
           let t = r && (r.response ?? r.result); if (typeof t !== 'string') t = JSON.stringify(t || '');
-          const j = JSON.parse((t.match(/\{[\s\S]*\}/) || ['{}'])[0]);
+          if (b.debug) dbg.push(String(t).slice(0, 600));
+          const a0 = t.indexOf('{'), a1 = t.lastIndexOf('}');
+          const j = JSON.parse(t.slice(a0, a1 + 1));
           const used = new Set(), ok = s => typeof s === 'string' && !/[0-9０-９]/.test(s) && /[가-힣]/.test(s);
-          const days = (Array.isArray(j.days) ? j.days : []).slice(0, nd).map(d => (Array.isArray(d) ? d : []).filter(x => x && ids.has(x.id) && !used.has(x.id) && used.add(x.id)).slice(0, per + 1).map(x => ({ id: x.id, why: ok(x.why) ? String(x.why).slice(0, 60) : '' }))).filter(d => d.length);
+          const days = (Array.isArray(j.days) ? j.days : []).slice(0, nd).map(d => (Array.isArray(d) ? d : []).map(x => (typeof x === 'string' ? { id: x } : x)).filter(x => x && ids.has(x.id) && !used.has(x.id) && used.add(x.id)).slice(0, per + 1).map(x => ({ id: x.id, why: ok(x.why) ? String(x.why).slice(0, 60) : '' }))).filter(d => d.length);
           if (days.length && days.flat().length >= Math.min(3, cand.length)) { out = { days, note: ok(j.note) ? String(j.note).slice(0, 120) : '', model: m }; break; }
-        } catch (e) {}
+        } catch (e) { if (b.debug) dbg.push('ERR ' + String(e && e.message || e).slice(0, 200)); }
       }
-      if (!out) return json(req, { error: 'ai_unavailable' }, 503);
+      if (!out) return json(req, b.debug ? { error: 'ai_unavailable', dbg } : { error: 'ai_unavailable' }, 503);
       await caches.default.put(key, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=86400' } }));
       return json(req, out);
     }
