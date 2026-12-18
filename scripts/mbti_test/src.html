@@ -37,6 +37,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 </style>
 <section class="view on" id="v-intro">
   <div class="top"><a href="/" style="text-decoration:none"><b>어라운드툴</b></a><span>MBTI 여행 성향 테스트</span></div>
+  <div class="friend" id="friendBox" hidden></div>
   <div class="hero">
     <i class="cl" style="width:110px;height:34px;top:-10px;left:-40px"></i><i class="cl" style="width:80px;height:26px;top:-6px;right:-30px"></i><i class="cl" style="width:120px;height:36px;bottom:-14px;left:-30px"></i>
     <p class="jua" style="font-size:17px;opacity:.9">나는 어떤 여행 떠몽이? · 12문항</p>
@@ -112,10 +113,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 <section class="view" id="v-res">
   <div class="res" id="resCard"></div>
   <p class="note" id="savedNote" hidden>내 정보에 여행 성향을 저장했어요</p>
-  <div class="row2"><button class="ghost" id="copyRes">결과 링크 복사</button><button class="ghost" id="again">다시 하기</button></div>
+  <div class="row2"><button class="ghost" id="copyRes">결과 공유하기</button><button class="ghost" id="again">다시 하기</button></div>
   <div class="sec"><h3>내 여행 성향</h3><div id="axes"></div></div>
   <div class="sec"><h3>이런 여행이 잘 맞아요</h3><ul class="fits" id="fits"></ul></div>
-  <div class="sec"><h3>여행 궁합</h3><div class="pair" id="pair"></div></div>
+  <div class="sec"><h3>여행 궁합</h3><div class="pair" id="pair"></div><div class="duo" id="duo" hidden></div></div>
   <div class="sec"><h3>추천 여행지</h3><div class="dest" id="dest"></div></div>
   <button class="go" id="toPlan" style="margin-top:14px">내 성향으로 일정 짜기</button>
   <p class="note">공식 MBTI 검사가 아니라 재미로 보는 여행 성향이에요.</p>
@@ -130,6 +131,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .stepper{display:flex;align-items:center;gap:10px}
 .stepper button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--sky2);font-size:20px}
 .stepper b{min-width:3em;text-align:center;font-size:18px}
+.friend{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;margin:0 0 12px;box-shadow:0 0 0 2px #ffd3e2 inset}.friend svg{width:64px;height:auto;display:block}.friend b{display:block;font-size:16px;line-height:1.4}.friend small{display:block;color:var(--sub);font-size:13px;margin-top:2px;text-wrap:balance}
+.duo{margin-top:14px;background:linear-gradient(135deg,#fff3f8,#f1edff);border-radius:18px;padding:14px;text-align:center;color:#14213d}.duo .two{display:flex;justify-content:center;align-items:center;gap:6px}.duo .two svg{width:74px;height:auto}.duo .two i{font-style:normal;font-size:22px;color:#ff5a8a}.duo p{margin:6px 0 10px;font-size:14px;text-wrap:balance}
 .plan-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:4px 10px}.plan-h>div{min-width:0;flex:1 1 12em}
 .plan-h b{font-family:Jua;font-weight:400;font-size:clamp(24px,7vw,30px);color:var(--brand);white-space:nowrap}
 .day{border-left:4px solid var(--brand);padding:2px 0 2px 14px;margin:16px 0 0}
@@ -167,6 +170,9 @@ const PL=__PLACES__;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 $('mongImg').src=IMG;
+/* 2026-12-18 결과 공유 링크(#r=MBTI): 친구 결과를 보여 주고, 내 결과가 나오면 '둘이 같이 가는 코스'를 짜 준다. # 뒤라 검색엔진에는 같은 페이지 */
+const FR=(/^#r=([EI][SN][TF][JP])$/.exec(location.hash)||[])[1]||null;
+const keyOf=m=>(m[0]==='E'?'A':'R')+(m[1]==='S'?'C':'N')+(m[3]==='J'?'J':'F');
 
 /* 떠몽이 캐릭터 (SVG) */
 let GID=0;function mong(t,size){const a=ACC[t.acc]||'',gi='g'+(GID++);return `<svg viewBox="0 0 200 180" width="${size||''}" aria-hidden="true"><defs><radialGradient id="${gi}" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe6ff"/></radialGradient></defs>
@@ -233,7 +239,7 @@ let mbti='';function finish(){score={e:0,t:0,f:0,p:0};Q.forEach((q,i)=>{if(ans[i
  const key=(mbti[0]==='E'?'A':'R')+(mbti[1]==='S'?'C':'N')+(mbti[3]==='J'?'J':'F');type=TYPES[key];
  show('v-load');$('loadMong').innerHTML=mong(type);
  const msgs=['E/I 여행 에너지를 재는 중…','S/N 좋아하는 풍경을 고르는 중…','T/F·J/P 일정 스타일을 맞추는 중…'];let k=0;const iv=setInterval(()=>{$('loadTxt').textContent=msgs[k++%3]},500);
- setTimeout(()=>{clearInterval(iv);drawRes();show('v-res');saveType()},1600)}
+ setTimeout(()=>{clearInterval(iv);drawRes();duoBox();show('v-res');saveType()},1600)}
 /* 2026-12-18: 결과는 이 기기에 저장(at_mbti)하고, 회원이면 계정에도 자동 저장 */
 function saveType(){try{localStorage.setItem('at_mbti',JSON.stringify({mbti,type:type.id,at:new Date().toISOString().slice(0,10)}))}catch(e){}
  let a=null;try{a=JSON.parse(localStorage.getItem('at_story_auth')||'null')}catch(e){}
@@ -250,9 +256,16 @@ function drawRes(){const t=type,flex=mbti[2]==='F';
  const g=TYPES[t.good],h=TYPES[t.hard];
  $('pair').innerHTML=`<div>${mong(g,70)}<span>잘 맞아요 · ${g.mb[0].slice(0,2)}·${g.mb[0][3]}</span><b>${esc(g.name.replace(' 떠몽이',''))}</b></div><div>${mong(h,70)}<span>조율이 필요해요 · ${h.mb[0].slice(0,2)}·${h.mb[0][3]}</span><b>${esc(h.name.replace(' 떠몽이',''))}</b></div>`;
  $('dest').innerHTML=t.dest.map(r=>`<button data-r="${r}">${RNAME[r]}</button>`).join('')}
-$('dest').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.region=b.dataset.r;openPlan()};
+$('dest').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.region=b.dataset.r;st.duo=false;openPlan()};
 $('again').onclick=()=>show('v-intro');
-$('copyRes').onclick=async e=>{try{await navigator.clipboard.writeText(`${mbti} 나는 '${type.name}'! 어라운드툴 MBTI 여행 성향 테스트 https://aroundtool.com/mbti-travel-test.html`);e.target.textContent='복사했어요'}catch(x){e.target.textContent='복사할 수 없어요'}};
+function duoBox(){const FT=FR&&TYPES[keyOf(FR)];if(!FT)return;$('duo').hidden=false;
+ $('duo').innerHTML=`<div class="two">${mong(type,74)}<i>♥</i>${mong(FT,74)}</div><p><b>${mbti} ${esc(type.name.replace(' 떠몽이',''))}</b> + <b>친구 ${FR} ${esc(FT.name.replace(' 떠몽이',''))}</b><br>둘의 성향을 섞은 코스를 짜 드려요</p><button class="go" id="toDuo">둘이 같이 가는 코스 받기</button>`;
+ $('toDuo').onclick=()=>{st.duo=true;openPlan()}}
+function mixType(a,b){const w={};for(const k of new Set([...Object.keys(a.w),...Object.keys(b.w)]))w[k]=((a.w[k]||.5)+(b.w[k]||.5))/2;return Object.assign({},a,{w,pace:Math.round((a.pace+b.pace)/2),name:`${mbti}+${FR} 같이 가는`})}
+if(FR&&TYPES[keyOf(FR)]){const FT=TYPES[keyOf(FR)];$('friendBox').hidden=false;$('friendBox').innerHTML=`${mong(FT,64)}<div><b>친구는 ${FR} ${esc(FT.name)}예요</b><small>나도 테스트하면 둘이 같이 가는 여행 코스를 짜 드려요</small></div>`}
+$('copyRes').onclick=async e=>{const url='https://www.aroundtool.com/mbti-travel-test.html#r='+mbti,txt=`나는 ${mbti} '${type.name}'! 너는 어떤 여행 떠몽이야? 같이 가는 여행 코스도 받아 보자`;
+ if(navigator.share){try{await navigator.share({title:'MBTI 여행 성향 테스트',text:txt,url});return}catch(x){if(x&&x.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(txt+' '+url);e.target.textContent='링크를 복사했어요'}catch(x){e.target.textContent='복사할 수 없어요'}};
 
 /* 일정 짜기 */
 const st={region:'jeju',days:2,ppl:2,budget:400000};
@@ -267,12 +280,12 @@ $('fMore').onchange=e=>{if(e.target.value){st.region=e.target.value;segs()}};
 $('fDays').onclick=e=>{const b=e.target.closest('button');if(b){st.days=+b.dataset.v;segs()}};
 $('fBudget').onclick=e=>{const b=e.target.closest('button');if(b){st.budget=+b.dataset.v;segs()}};
 $('pm').onclick=()=>{st.ppl=Math.max(1,st.ppl-1);segs()};$('pp').onclick=()=>{st.ppl=Math.min(8,st.ppl+1);segs()};
-function openPlan(){$('planTitle').textContent=`${mbti} ${type.name} 맞춤 일정`;segs();$('planOut').hidden=true;show('v-plan')}
-$('toPlan').onclick=openPlan;$('backRes').onclick=()=>show('v-res');
+function openPlan(){$('planTitle').textContent=st.duo&&FR?`${mbti} + 친구 ${FR} 같이 가는 일정`:`${mbti} ${type.name} 맞춤 일정`;segs();$('planOut').hidden=true;show('v-plan')}
+$('toPlan').onclick=()=>{st.duo=false;openPlan()};$('backRes').onclick=()=>show('v-res');
 const won=v=>{const m=Math.floor(v/10000),c=Math.round(v%10000/1000);return '약 '+(m?m+'만'+(c?' '+c+'천':''):c+'천')+' 원'};
 const dist=(a,b)=>Math.hypot(a[4]-b[4],(a[5]-b[5])*.8);
 $('make').onclick=()=>{
- const t=type,flex=mbti[2]==='F',P=PL[st.region].map(p=>({p,s:(t.w[p[1]]||.5)*(1+((p[0].length*7)%10)/40)+(!flex&&p[3]===0?.6:0)+(flex&&p[3]>0?.3:0)}));
+ const t=st.duo&&FR&&TYPES[keyOf(FR)]?mixType(type,TYPES[keyOf(FR)]):type,flex=mbti[2]==='F',P=PL[st.region].map(p=>({p,s:(t.w[p[1]]||.5)*(1+((p[0].length*7)%10)/40)+(!flex&&p[3]===0?.6:0)+(flex&&p[3]>0?.3:0)}));
  const sights=P.filter(x=>x.p[1]!=='food').sort((a,b)=>b.s-a.s).map(x=>x.p);
  const foods=P.filter(x=>x.p[1]==='food').sort((a,b)=>b.s-a.s).map(x=>x.p);
  const per=Math.max(2,t.pace-1),used=new Set();let ticket=0,meal=0,html='';const dayIds=[];
@@ -287,7 +300,7 @@ $('make').onclick=()=>{
    if(m){const v=(p[3]||12000)*st.ppl;meal+=v;c=`약 ${(v).toLocaleString()}원`}else if(p[3]){const v=p[3]*st.ppl;ticket+=v;c=`약 ${v.toLocaleString()}원`}else c='무료';
    return `<div class="stop"><span class="t">${String(Math.floor(hh)).padStart(2,'0')}:${hh%1?'30':'00'}</span><span class="k" style="background:${k[1]}">${k[0]}</span><span class="n">${esc(p[0])}</span><span class="c">${c}</span></div>`}).join('')+`</div>`}
  const tot=ticket+meal,left=st.budget-tot;
- $('planOut').innerHTML=`<div class="plan-h"><div><h3 style="margin:0">${RNAME[st.region]} ${DAYS.find(x=>x[0]===st.days)[1]} · ${st.ppl}명</h3><span style="color:var(--sub);font-size:14px">${mbti} · ${esc(t.name)} 맞춤</span></div><b>${won(tot)}</b></div>${html}
+ $('planOut').innerHTML=`<div class="plan-h"><div><h3 style="margin:0">${RNAME[st.region]} ${DAYS.find(x=>x[0]===st.days)[1]} · ${st.ppl}명</h3><span style="color:var(--sub);font-size:14px">${st.duo&&FR?`${mbti} + ${FR} · 둘이 같이 가는 코스`:`${mbti} · ${esc(t.name)} 맞춤`}</span></div><b>${won(tot)}</b></div>${html}
  <div class="money"><div><span>입장료·이용료</span><span>약 ${ticket.toLocaleString()}원</span></div><div><span>식사</span><span>약 ${meal.toLocaleString()}원</span></div><div><span>교통·숙박</span><span>K링크에서 계산</span></div><div style="font-weight:800"><span>예산 ${(st.budget/10000)}만 원 중 남은 돈</span><span style="color:${left<0?'#d9436a':'var(--brand)'}">${left<0?'':'약 '}${Math.abs(left).toLocaleString()}원${left<0?' 초과':''}</span></div></div>
  <a class="go" style="margin-top:16px;text-align:center;text-decoration:none" href="/klink/#mbti:${st.region}:${mbti}:${st.ppl}:${dayIds.map(d=>d.join(',')).join('~')}" data-klink-kind="mbti">K링크에서 이 일정 열기</a>
  <p class="note" style="margin-top:8px">K링크에서 날짜를 고르면<br>교통과 숙소 위치까지 이어서 짜 줘요</p>
