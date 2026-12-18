@@ -3378,12 +3378,13 @@ def build_search():
     write("search.html", page_shell(p, content, board=False, robots="noindex, follow"))
 
 
+MBTI_N = [0]
 MBTI_FAQ = [
     ("MBTI 여행 성향 테스트는 무료인가요?", "네. 가입이나 결제 없이 바로 할 수 있어요. 12문항에 답하면 결과와 맞춤 일정이 나와요."),
     ("공식 MBTI 검사인가요?", "아니요. MBTI의 4가지 성향 축을 여행 상황에 빗대 본 재미용 테스트예요. 정확한 성격 유형은 공식 검사로 확인하세요."),
     ("결과는 몇 가지로 나오나요?", "16가지 MBTI 코드가 나오고, 비슷한 여행 스타일끼리 묶어 8가지 여행 떠몽이 유형으로 보여 줘요."),
     ("맞춤 일정과 경비는 어떻게 계산하나요?", "K링크의 장소 데이터(머무는 시간·입장료)로 유형에 맞는 장소를 고르고, 식사는 한 끼 약 1만 2천 원 기본값으로 더해요. 예상값이라 실제와 다를 수 있어요."),
-    ("어떤 여행지 일정을 받을 수 있나요?", "지금은 서울·부산·제주·경주·강릉 5곳이에요. 다른 지역은 K링크에서 직접 코스를 짤 수 있어요."),
+    ("어떤 여행지 일정을 받을 수 있나요?", "K링크에 장소가 정리된 국내 여행지라면 대부분 받을 수 있어요. 서울·부산·제주·경주·강릉은 바로 고르고, 다른 곳은 '다른 여행지'에서 골라요."),
 ]
 
 
@@ -3395,7 +3396,22 @@ def build_mbti_test():
         return
     p = PAGES[MBTI_FILE]
     src = open(src_p, encoding="utf-8").read()
-    places = open(os.path.join(ROOT, "scripts/mbti_test/places.json"), encoding="utf-8").read().strip()
+    # 2026-12-18: 일정 받기 여행지를 K링크 국내 전체로(명소 6곳 이상인 지역). 장소 = [이름, 종류, 머무는 시간, 입장료, 위도, 경도, K링크 id]
+    kp, _ = klink_places()
+    ovr = set()
+    try:
+        ovr = set(json.load(open(os.path.join(KLINK_DIR, "overseas.json"), encoding="utf-8"))["regions"])
+    except Exception:
+        pass
+    pl = {}
+    for q in kp:
+        if q["r"] in ovr or q["r"] not in KLINK_REGIONS:
+            continue
+        pl.setdefault(q["r"], []).append([q["n"]["ko"], q["c"], q.get("h") or 1, q.get("cost") or 0, round(q["lat"], 4), round(q["lng"], 4), q["id"]])
+    pl = {r: v for r, v in pl.items() if sum(1 for x in v if x[1] != "food") >= 6}
+    places = json.dumps(pl, ensure_ascii=False, separators=(",", ":"))
+    rname = json.dumps({r: KLINK_REGIONS[r][0] for r in pl}, ensure_ascii=False, separators=(",", ":"))
+    MBTI_N[0] = len(pl)
     types = re.findall(r"(\w{3}):\{id:'\w{3}',mb:\['(\w{4})', '(\w{4})'\],name:'([^']+)'.*?one:'([^']+)'", src)
     rows = "".join(f"<tr><th>{a} · {b}</th><td>{esc(n)}</td><td>{esc(o)}</td></tr>" for _, a, b, n, o in types)
     seo = f"""<section class="seo" aria-labelledby="seo-h">
@@ -3414,7 +3430,7 @@ def build_mbti_test():
 <p class="tm">이 테스트는 공식 MBTI 검사가 아니며, MBTI는 해당 상표권자의 등록 상표예요. 어라운드툴은 상표권자와 관련이 없어요. 일정의 경비는 예상값이라 실제와 다를 수 있어요.</p>
 <p class="tm"><a href="/klink/">K링크 여행 일정 플래너</a> · <a href="/travel.html">여행 코스 가이드</a> · <a href="/">어라운드툴 홈</a></p>
 </section>"""
-    src = src.replace("__PLACES__", places).replace("<!-- at:mbti-seo -->", seo)
+    src = src.replace("__PLACES__", places).replace("__RNAME__", rname).replace("<!-- at:mbti-seo -->", seo)
     app = {"@type": "WebApplication", "name": p["name"], "url": url_of(MBTI_FILE), "applicationCategory": "EntertainmentApplication",
            "operatingSystem": "All", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}
     assets = assets_block(p, page_ld(p, [app, faq_ld(MBTI_FAQ)]))

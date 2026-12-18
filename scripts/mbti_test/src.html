@@ -9,7 +9,7 @@ body{word-break:keep-all;overflow-wrap:break-word}h1,h2,h3,h4{text-wrap:balance}
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .wrap{max-width:560px;margin:0 auto;padding:16px 16px 48px}
-.note{font-size:13px;color:var(--sub);text-align:center;margin:10px 0 0}
+.note{font-size:13px;color:var(--sub);text-align:center;margin:10px 0 0;text-wrap:balance}
 .view{display:none}.view.on{display:block;animation:in .45s ease both}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes bob{50%{transform:translateY(-8px)}}
@@ -126,19 +126,20 @@ button{font:inherit;cursor:pointer;color:inherit}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{flex:1 1 auto;border:2px solid var(--line);background:var(--sky2);border-radius:14px;padding:11px 10px;font-weight:700;font-size:15px;min-height:44px}
 .seg button.on{border-color:var(--brand);background:var(--brand);color:#fff}
+.more{display:block;width:100%;margin-top:8px;border:2px solid var(--line);background:var(--sky2);color:var(--ink);border-radius:14px;padding:11px 12px;font:inherit;font-weight:700;font-size:15px;min-height:44px}.more.on{border-color:var(--brand);color:var(--brand)}
 .stepper{display:flex;align-items:center;gap:10px}
 .stepper button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--sky2);font-size:20px}
 .stepper b{min-width:3em;text-align:center;font-size:18px}
-.plan-h{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
-.plan-h b{font-family:Jua;font-weight:400;font-size:30px;color:var(--brand);white-space:nowrap}
+.plan-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:4px 10px}.plan-h>div{min-width:0;flex:1 1 12em}
+.plan-h b{font-family:Jua;font-weight:400;font-size:clamp(24px,7vw,30px);color:var(--brand);white-space:nowrap}
 .day{border-left:4px solid var(--brand);padding:2px 0 2px 14px;margin:16px 0 0}
 .day h4{margin:0 0 6px;font-family:Jua;font-weight:400;font-size:19px}
-.stop{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.stop{display:grid;grid-template-columns:46px auto minmax(0,1fr);column-gap:10px;align-items:start;padding:8px 0;border-bottom:1px dashed var(--line)}
 .stop:last-child{border:0}
-.stop .t{flex:none;width:50px;color:var(--sub);font-size:14px;padding-top:2px}
+.stop .t{color:var(--sub);font-size:14px;padding-top:2px}
 .stop .k{flex:none;font-size:12px;border-radius:99px;padding:2px 8px;color:#fff;margin-top:3px}
 .stop .n{flex:1;font-weight:700}
-.stop .c{flex:none;color:var(--sub);font-size:14px;white-space:nowrap}
+.stop .c{grid-column:3;color:var(--sub);font-size:13px;white-space:nowrap}
 .money{display:grid;gap:6px;margin-top:14px;font-size:15px}
 .money div{display:flex;justify-content:space-between}
 .warn{font-size:13px;color:var(--sub);margin:10px 0 0;line-height:1.6}
@@ -147,6 +148,7 @@ button{font:inherit;cursor:pointer;color:inherit}
   <div class="sec form" style="margin-top:0">
     <h3 id="planTitle">내 성향으로 일정 짜기</h3>
     <label>여행지</label><div class="seg" id="fRegion"></div>
+    <select id="fMore" class="more" aria-label="다른 여행지 고르기"></select>
     <label>일정</label><div class="seg" id="fDays"></div>
     <label>인원</label><div class="stepper"><button id="pm" aria-label="인원 줄이기">−</button><b id="pv">2명</b><button id="pp" aria-label="인원 늘리기">+</button></div>
     <label>예산 (전체)</label><div class="seg" id="fBudget"></div>
@@ -196,7 +198,7 @@ const TYPES={
  RCJ:{id:'RCJ',mb:['ISTJ', 'ISFJ'],name:'감성 카페 큐레이터 떠몽이',c1:'#b48a65',c2:'#8a6142',acc:'cup',one:'분위기 좋은 카페와 전시를 미리 골라 두는 게 여행 준비의 반이에요.',fits:['카페·전시·한옥을 엮은 하루 3곳 코스','예약해 둔 맛집과 디저트','사람이 적은 시간대에 맞춘 동선'],dest:['gyeongju','seoul','gangneung'],good:'ACJ',hard:'ANF',pace:3,w:{cafe:3,palace:2,shop:1.2,food:1.2,night:1,nature:.8,fun:.4}},
  RCF:{id:'RCF',mb:['ISTP', 'ISFP'],name:'느긋한 미식가 떠몽이',c1:'#ff8a5c',c2:'#e0603a',acc:'fork',one:'여행의 중심은 먹는 것! 맛집 사이사이에 산책하는 느긋한 여행이 좋아요.',fits:['끼니마다 지역 대표 음식','시장 먹거리와 야시장','배부르면 쉬어 가는 여유 동선'],dest:['busan','gyeongju','seoul'],good:'ACF',hard:'ANJ',pace:3,w:{food:3,night:1.6,shop:1.4,cafe:1.4,palace:.8,nature:.7,fun:.6}}
 };
-const RNAME={seoul:'서울',busan:'부산',jeju:'제주',gyeongju:'경주',gangneung:'강릉'};
+const RNAME=__RNAME__,QUICK=['seoul','busan','jeju','gyeongju','gangneung'];
 
 /* 질문 12개: MBTI 4가지 축 — e(E 외향/I 내향), t(S 감각/N 직관), f(T 사고/F 감정), p(J 판단/P 인식). 각 3문항, A가 앞 글자 */
 const Q=[
@@ -256,10 +258,12 @@ $('copyRes').onclick=async e=>{try{await navigator.clipboard.writeText(`${mbti} 
 const st={region:'jeju',days:2,ppl:2,budget:400000};
 const DAYS=[[1,'당일'],[2,'1박 2일'],[3,'2박 3일']],BUD=[[200000,'20만'],[400000,'40만'],[700000,'70만'],[1000000,'100만']];
 const KC={nature:['자연','#2fa36b'],palace:['역사·문화','#4f6bff'],food:['맛집','#ff8a5c'],fun:['놀거리','#ff9f43'],shop:['쇼핑·거리','#ff6b8b'],night:['야경','#5b4bd6'],cafe:['카페','#b48a65']};
-function segs(){$('fRegion').innerHTML=Object.keys(RNAME).map(r=>`<button class="${st.region===r?'on':''}" data-v="${r}">${RNAME[r]}</button>`).join('');
+function segs(){$('fRegion').innerHTML=QUICK.map(r=>`<button class="${st.region===r?'on':''}" data-v="${r}">${RNAME[r]}</button>`).join('');
+ $('fMore').innerHTML=`<option value="">다른 여행지 (전국 ${Object.keys(RNAME).length}곳)</option>`+Object.keys(RNAME).filter(r=>!QUICK.includes(r)).sort((a,b)=>RNAME[a].localeCompare(RNAME[b],'ko')).map(r=>`<option value="${r}"${st.region===r?' selected':''}>${RNAME[r]}</option>`).join('');$('fMore').classList.toggle('on',!QUICK.includes(st.region));
  $('fDays').innerHTML=DAYS.map(([v,l])=>`<button class="${st.days===v?'on':''}" data-v="${v}">${l}</button>`).join('');
  $('fBudget').innerHTML=BUD.map(([v,l])=>`<button class="${st.budget===v?'on':''}" data-v="${v}">${l}</button>`).join('');$('pv').textContent=st.ppl+'명'}
 $('fRegion').onclick=e=>{const b=e.target.closest('button');if(b){st.region=b.dataset.v;segs()}};
+$('fMore').onchange=e=>{if(e.target.value){st.region=e.target.value;segs()}};
 $('fDays').onclick=e=>{const b=e.target.closest('button');if(b){st.days=+b.dataset.v;segs()}};
 $('fBudget').onclick=e=>{const b=e.target.closest('button');if(b){st.budget=+b.dataset.v;segs()}};
 $('pm').onclick=()=>{st.ppl=Math.max(1,st.ppl-1);segs()};$('pp').onclick=()=>{st.ppl=Math.min(8,st.ppl+1);segs()};
@@ -286,7 +290,7 @@ $('make').onclick=()=>{
  $('planOut').innerHTML=`<div class="plan-h"><div><h3 style="margin:0">${RNAME[st.region]} ${DAYS.find(x=>x[0]===st.days)[1]} · ${st.ppl}명</h3><span style="color:var(--sub);font-size:14px">${mbti} · ${esc(t.name)} 맞춤</span></div><b>${won(tot)}</b></div>${html}
  <div class="money"><div><span>입장료·이용료</span><span>약 ${ticket.toLocaleString()}원</span></div><div><span>식사</span><span>약 ${meal.toLocaleString()}원</span></div><div><span>교통·숙박</span><span>K링크에서 계산</span></div><div style="font-weight:800"><span>예산 ${(st.budget/10000)}만 원 중 남은 돈</span><span style="color:${left<0?'#d9436a':'var(--brand)'}">${left<0?'':'약 '}${Math.abs(left).toLocaleString()}원${left<0?' 초과':''}</span></div></div>
  <a class="go" style="margin-top:16px;text-align:center;text-decoration:none" href="/klink/#mbti:${st.region}:${mbti}:${st.ppl}:${dayIds.map(d=>d.join(',')).join('~')}" data-klink-kind="mbti">K링크에서 이 일정 열기</a>
- <p class="note" style="margin-top:8px">K링크에서 날짜를 고르면 교통·숙소 위치까지 이어서 짜 줘요</p>
+ <p class="note" style="margin-top:8px">K링크에서 날짜를 고르면<br>교통과 숙소 위치까지 이어서 짜 줘요</p>
  <p class="warn">⚠ 예상값이라 실제와 다를 수 있어요. 요금·운영 시간은 떠나기 전에 꼭 다시 확인해 주세요.</p>`;
  $('planOut').hidden=false;$('planOut').scrollIntoView({behavior:'smooth'})};
 }

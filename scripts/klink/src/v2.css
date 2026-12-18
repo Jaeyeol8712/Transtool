@@ -315,3 +315,13 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 @media (max-height:700px){.v2-splash.mongv .mbg{width:220px;top:calc(50% - 250px)}.v2-splash.mongv .all{margin-top:min(250px,40vh)}.v2-splash.mongv .say{top:calc(50% - 282px)}}
 @media (min-width:700px){.v2-splash.mongv .mbg{left:50%;right:auto;width:300px;height:auto;top:calc(50% - 310px);margin-left:0;border-radius:44px}.v2-splash.mongv .all{margin-top:340px}.v2-splash.mongv .say{right:auto;top:calc(50% - 346px)}}
 .v2-splash.mongv .all{margin-top:min(250px,34vh)}
+/* 2026-12-18 MBTI 여행 성향 연결 */
+.mb-card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;margin:14px 0 4px;padding:12px 14px 12px 12px;border-radius:16px;background:linear-gradient(100deg,#4B4CF0,#A04BF0);color:#fff;text-decoration:none}
+.mb-card *{word-break:keep-all}
+.mb-k{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.22);font-weight:900;font-size:13px;letter-spacing:.02em;color:#fff}
+.mb-k.sm{width:auto;height:24px;padding:0 7px;border-radius:7px;font-size:12px;background:rgba(255,255,255,.25);margin-right:6px}
+.mb-card.is-new .mb-k{font-size:20px}
+.mb-tx{min-width:0}.mb-tx b{display:block;font-size:15px;font-weight:800;line-height:1.35}
+.mb-tx small{display:block;font-size:12.5px;line-height:1.4;opacity:.92;margin-top:1px;text-wrap:balance}
+.mb-go{flex:0 0 auto;padding:7px 11px;border-radius:99px;background:#fff;color:#5A4CF0;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+.btn.mb-btn{margin:12px 0 4px;background:linear-gradient(100deg,#4B4CF0,#A04BF0)}

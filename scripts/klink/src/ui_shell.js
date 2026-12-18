@@ -250,12 +250,14 @@ function panelMap0() {
     const pool = {}; for (const p of list) (pool[p.c] = pool[p.c] || []).push(p);
     for (const c in pool) pool[c].sort((a, b) => (a.far ? 1 : 0) - (b.far ? 1 : 0));
     top = []; const cs = CAT_ORDER.filter(c => pool[c]);
+    const mt = !inD && mbtiOn(r); if (mt) { cs.sort((a, b) => (mt.w[b] || .5) - (mt.w[a] || .5)); for (const c in pool) pool[c].sort((a, b) => mbtiW(mt, b) - mbtiW(mt, a)); }   // 2026-12-18 MBTI 성향 순서
     for (let k = 0; top.length < 8 && k < 8; k++) for (const c of cs) { if (top.length < 8 && pool[c][k]) top.push(pool[c][k]); }
     const ids = new Set(top.map(p => p.id)); rest = list.filter(p => !ids.has(p.id));
     if (S.ui.sel && rest.some(p => p.id === S.ui.sel)) { top = list; rest = []; }
   }
   return `${head}
-    <div class="sec"><h3>${rest.length ? '대표 장소' : (inD ? T.inDistrict : T.allPlaces)}</h3><small>${rest.length ? `${top.length} / ${list.length}` : list.length}</small></div>
+    ${inD ? '' : mbtiCourseBtn(r)}
+    <div class="sec"><h3>${rest.length ? (!inD && mbtiOn(r) && S.ui.filter === 'all' ? `${mbtiOn(r).mbti} 떠몽이 추천 장소` : '대표 장소') : (inD ? T.inDistrict : T.allPlaces)}</h3><small>${rest.length ? `${top.length} / ${list.length}` : list.length}</small></div>
     <div class="chips scroll k-fchips" style="margin-bottom:12px"><button class="chip ${S.ui.filter === 'all' ? 'on' : ''}" data-act="filter" data-v="all">${T.all}<span class="k-fn">${base.length}</span></button>${cats.map(c => `<button class="chip ${S.ui.filter === c ? 'on' : ''}" data-act="filter" data-v="${c}"><span class="ci" style="background:${CATS[c].col}">${catIcon(c)}</span>${T.cats[c]}<span class="k-fn">${cnt(c)}</span></button>`).join('')}</div>
     <div class="list k-short">${top.map(p => placeRow(p, { sub: ' ' })).join('') || `<div class="empty">${T.noneFilter}</div>`}</div>
     ${rest.length ? `<details class="k-pmore2"><summary>장소 ${rest.length}곳 더 보기</summary><div class="list k-short">${rest.map(p => placeRow(p, { sub: ' ' })).join('')}</div></details>` : ''}`;
