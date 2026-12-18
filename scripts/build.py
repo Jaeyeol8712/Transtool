@@ -838,6 +838,10 @@ LOGO_SVG = ('<span class="at-logo-mark" aria-hidden="true"><svg width="17" heigh
             'stroke-width="2.4" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 13h2M14 13h2M8 17h2M14 17h2"/></svg></span>')
 
 
+# 2026-12-18 대표: 새 로고(aroundtool 붓글씨, 주황→파랑)로 교체. 메뉴는 그대로(시안 1번). 한글 이름은 alt·aria-label·구조화 데이터에 남긴다
+LOGO_IMG = '<picture><source srcset="/assets/brand/aroundtool-logo.webp" type="image/webp"><img class="at-logo-img" src="/assets/brand/aroundtool-logo.png" alt="어라운드툴 aroundtool" width="128" height="35"></picture>'
+
+
 def gnb_key(p):
     s = p["section"]
     return {"home": "home", "food": "food", "hub-food": "food", "gu": "food", "tools": "tools", "hub-tools": "tools",
@@ -856,7 +860,7 @@ def header_html(p):
         items.append(f'<li><a class="{cls}{" is-on" if on else ""}" href="/{f}"{cur}>{tx}</a></li>')
     return f"""<a class="at-skip" href="#at-main">본문 바로가기</a>
 <header class="at-header{" is-search" if p["section"] == "home" else ""}"><div class="at-in">
-  <a class="at-logo" href="/" aria-label="{NAME} 홈">{LOGO_SVG}<span class="at-logo-tx"><span>어라운드<b>툴</b></span><small class="at-slogan">어딜 가나 가볍게, 여행을 엽니다.</small></span></a>
+  <a class="at-logo" href="/" aria-label="{NAME} 홈">{LOGO_IMG}</a>
   <nav class="at-gnb" aria-label="주 메뉴"><ul>{"".join(items)}</ul></nav>
   <a class="at-search-open" href="/search.html" aria-label="검색 열기"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
   <form class="at-search" action="/search.html" method="get" role="search">
@@ -1218,7 +1222,7 @@ def footer_html():
     trips = "".join(f'<li><a href="/{slug}.html">{esc(name)}</a></li>' for slug, name, _ in TRIP_PAGES[::-1][:5])  # 최근 5개
     shop_links = "".join(f'<li><a href="/{q["file"]}">{esc(q["post"]["keyword"])}</a></li>' for q in SHOP_LIVE[:5])
     return f"""<footer class="at-footer"><div class="at-in">
-  <div class="at-footer-brand"><a class="at-logo" href="/">{LOGO_SVG}<span>어라운드<b>툴</b></span></a>
+  <div class="at-footer-brand"><a class="at-logo" href="/" aria-label="{NAME} 홈">{LOGO_IMG}</a>
     <p>어딜 가나 가볍게, 여행을 엽니다. 여행 일정 플래너 K링크와 여행 코스, 대가 없이 근거를 밝힌 맛집 기록, 여행·생활 계산기. 회원가입 없이 모든 페이지를 볼 수 있습니다.</p></div>
   <div class="at-footer-cols">
     <div><p>여행</p><ul><li><a href="/klink/">K링크 여행 일정 짜기</a></li>{trips}<li><a href="/travel.html">여행 전체</a></li></ul></div>
