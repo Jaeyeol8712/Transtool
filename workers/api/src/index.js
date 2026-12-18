@@ -120,10 +120,11 @@ export default {
       const mon = Math.max(1, Math.min(12, +b.month || (new Date().getUTCMonth() + 1)));
       const season = [12, 1, 2].includes(mon) ? '겨울: 실내·따뜻한 곳 비중을 조금 높이고 야외는 낮 시간에' : [6, 7, 8].includes(mon) ? '여름: 한낮엔 그늘·실내, 바다·물가는 아침저녁' : '봄·가을: 야외 걷기 좋은 곳 비중 높게';
       const per = { relax: 3, normal: 4, full: 5 }[pace];
-      const cand = (Array.isArray(b.places) ? b.places : []).slice(0, 45).map(x => Array.isArray(x) ? [s1(x[0], 40), s1(x[1], 30), s1(x[2], 10), s1(x[3], 50), s1(x[4], 20)] : null).filter(x => x && /^\w+$/.test(x[0]) && x[1]);
+      const caps = Array.from({ length: nd }, (_, i) => Math.max(1, Math.min(per, Math.round(+((Array.isArray(b.caps) ? b.caps : [])[i]) || per))));   // K링크가 도착·출발·이동 시간으로 계산한 날별 장소 수
+      const cand = (Array.isArray(b.places) ? b.places : []).slice(0, 45).map(x => Array.isArray(x) ? [s1(x[0], 40), s1(x[1], 30), s1(x[2], 10), s1(x[3], 90), s1(x[4], 20)] : null).filter(x => x && /^\w+$/.test(x[0]) && x[1]);
       if (!region || cand.length < 3) return json(req, { error: 'bad_input' }, 400);
       const ids = new Set(cand.map(x => x[0]));
-      const key = new Request('https://ai-cache.aroundtool/course/' + await sha(JSON.stringify(['v4', region, wish, mbti, nd, pace, crowd, comp, mon, cand.map(x => x[0])])));
+      const key = new Request('https://ai-cache.aroundtool/course/' + await sha(JSON.stringify(['v5', region, wish, mbti, nd, caps.join(''), pace, crowd, comp, mon, cand.map(x => x[0])])));
       if (!b.debug) { const hit = await caches.default.match(key); if (hit) return json(req, await hit.json()); }
       const R = mbti ? [
         mbti[0] === 'E' ? '공간: 시장·야시장·체험·활기찬 거리 같은 곳 비중을 높인다' : '공간: 한적한 카페·숲길·공원·작은 전시처럼 붐비지 않는 곳을 우선한다',
@@ -132,7 +133,7 @@ export default {
         mbti[3] === 'J' ? '일정: 날마다 정해진 순서로 빈틈없이' : '일정: 날마다 핵심 장소 위주로 여유 있게, 즉흥으로 들를 틈을 남긴다'
       ] : [];
       const rules = [...R,
-        `밀도: 하루 ${per}곳 안팎 (${{ relax: '여유롭게', normal: '보통', full: '빡빡하게' }[pace]})`,
+        `밀도: ${{ relax: '여유롭게', normal: '보통', full: '빡빡하게' }[pace]} · 날짜별 장소 수를 꼭 지킨다: ${caps.map((c, i) => `${i + 1}일차 ${c}곳`).join(', ')} (맛집 제외, 맛집은 하루 하나 더 넣어도 된다)`,
         `분위기: ${{ quiet: '한적한 곳 위주', mix: '한적한 곳과 활기찬 곳을 섞어', hot: '활기찬 핫플 위주' }[crowd]} (성향보다 이 선택을 우선)`,
         comp ? `동행: ${comp}` : '', `계절: ${season}`, wish ? `요청(가장 우선): ${wish}` : ''].filter(Boolean);
       const CAT = { nature: '자연', palace: '역사·문화', food: '맛집', fun: '놀거리', shop: '쇼핑·거리', night: '야경', cafe: '카페' };
@@ -150,7 +151,8 @@ export default {
           if (t && typeof t === 'object') j = t; else { t = String(t || ''); const a0 = t.indexOf('{'), a1 = t.lastIndexOf('}'); j = JSON.parse(t.slice(a0, a1 + 1)); }
           const asObj = x => { if (typeof x !== 'string') return x; try { const y = JSON.parse(x); return typeof y === 'object' ? y : { id: x }; } catch (e) { return { id: x }; } };
           const used = new Set(), ok = s => typeof s === 'string' && !/[0-9０-９]/.test(s) && /[가-힣]/.test(s);
-          const days = (Array.isArray(j.days) ? j.days : []).slice(0, nd).map(d => (Array.isArray(d) ? d : []).map(asObj).filter(x => x && ids.has(x.id) && !used.has(x.id) && used.add(x.id)).slice(0, per + 1).map(x => ({ id: x.id, why: ok(x.why) ? String(x.why).slice(0, 60) : '' }))).filter(d => d.length);
+          const FOOD = new Set(cand.filter(x => x[2] === 'food').map(x => x[0]));
+          const days = (Array.isArray(j.days) ? j.days : []).slice(0, nd).map((d, di) => { let n = 0, f = 0; return (Array.isArray(d) ? d : []).map(asObj).filter(x => x && ids.has(x.id) && !used.has(x.id)).filter(x => FOOD.has(x.id) ? (f++ < 1) : (n++ < caps[di])).filter(x => used.add(x.id)); }).map(d => d.map(x => ({ id: x.id, why: ok(x.why) ? String(x.why).slice(0, 60) : '' }))).filter(d => d.length);
           if (days.length && days.flat().length >= Math.min(3, cand.length)) { out = { days, note: ok(j.note) && j.note.length <= 90 ? String(j.note) : '', model: m }; break; }
         } catch (e) { if (b.debug) dbg.push('ERR ' + String(e && e.message || e).slice(0, 200)); }
       }

@@ -6013,15 +6013,32 @@ ACT.aiCourseAsk = r => {
     $('#ai-go', m).onclick = () => { S.aiAsk = { ...st, wish: $('#ai-wish', m).value.trim() }; closeModal(); aiCourse(r, S.aiAsk); };
   });
 };
+/* 날마다 실제로 넣을 수 있는 장소 수: 규칙 코스를 넉넉히 넣어 K링크 일정 엔진을 한 번 돌려 보고(도착·출발·이동 시간 반영) 원래 상태로 되돌린다 */
+function aiDayCaps(r, nd, per) {
+  const keep = { saved: S.saved.slice(), order: S.order.slice(), course: S.course, plan: S.plan, end: S.trip.end };
+  try {
+    const sights = PLACES.filter(p => p.r === r && p.c !== 'food' && !p.far), days = [];
+    for (let d = 0; d < nd; d++) days.push(sights.slice(d * 6, d * 6 + 6).map(p => p.id));
+    const ids = days.flat(); if (!ids.length) return null;
+    S.saved = [...S.saved.filter(id => PBY[id].r !== r), ...ids]; savedRegions();
+    if (S.order.length === 1) S.trip.end = addDays(S.trip.start, nd - 1);
+    S.course = { r, days }; const P = generatePlan();
+    return P.days.filter(d => d.r === r).slice(0, nd).map(d => Math.max(1, Math.min(per, d.stops.filter(x => x.k === 'place').length)));
+  } catch (e) { return null; }
+  finally { S.saved = keep.saved; S.order = keep.order; S.course = keep.course; S.plan = keep.plan; S.trip.end = keep.end; }
+}
 async function aiCourse(r, A) {
   const t = myMbti(), nd = Math.max(1, Math.min(3, tripDates().length || 2));
   const all = PLACES.filter(p => p.r === r && !p.far).sort((a, b) => (t ? mbtiW(t, b) - mbtiW(t, a) : 0)).slice(0, 40);
+  try { await loadSpots([r]); } catch (e) {}   // 명소 안내(어라운드툴이 공식 안내로 확인해 쓴 요약)를 AI 근거로
+  const per = { relax: 3, normal: 4, full: 5 }[A.pace] || 4, caps = aiDayCaps(r, nd, per);
+  const info = p => { const o = (spotOf(p.id).s || {}).one; return String(o || (p.d && p.d.ko) || '').replace(/\s+/g, ' ').slice(0, 90); };
   toast('AI 떠몽이가 어라운드툴 장소를 살펴보고 있어요…'); track('klink_ai_course', { region: r, wish: A.wish ? 1 : 0, mbti: t ? t.mbti : '', pace: A.pace, crowd: A.crowd });
   let j = null;
   try {
     const res = await fetch(AI_API + '/ai/course', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ region: rn(r), wish: A.wish, mbti: t ? t.mbti : '', days: nd, pace: A.pace, crowd: A.crowd, comp: A.comp, month: +String(S.trip.start).slice(5, 7) || 0,
-        places: all.map(p => [p.id, pn(p.id), p.c, String((p.d && p.d.ko) || '').slice(0, 50), p.dist ? dn(p.dist) : '']) }) });
+      body: JSON.stringify({ region: rn(r), wish: A.wish, mbti: t ? t.mbti : '', days: nd, caps, pace: A.pace, crowd: A.crowd, comp: A.comp, month: +String(S.trip.start).slice(5, 7) || 0,
+        places: all.map(p => [p.id, pn(p.id), p.c, info(p), p.dist ? dn(p.dist) : '']) }) });
     j = res.ok ? await res.json() : null;
   } catch (e) {}
   if (j && j.days && j.days.length) {
