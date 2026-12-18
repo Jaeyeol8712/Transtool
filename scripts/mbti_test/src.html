@@ -83,12 +83,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 <section class="view" id="v-load"><div class="load"><div class="big" id="loadMong"></div><h2>떠몽이가 성향을 분석하고 있어요</h2><p style="color:var(--sub);margin:0" id="loadTxt">답변 12개를 살펴보는 중…</p><div class="dots"><i></i><i></i><i></i></div></div></section>
 
 <style>
-.res{border-radius:30px;overflow:hidden;color:#fff;position:relative;padding:22px 20px 22px;text-align:center}
-.res .kick{font-family:Jua;font-size:17px;opacity:.9;margin:0}.res .mb{font-family:Jua;font-size:56px;line-height:1;margin:2px 0 6px;letter-spacing:.06em;text-shadow:0 4px 0 rgba(0,0,0,.12)}
-.res h2{font-size:38px;line-height:1.1;margin:4px 0 6px}
+.res{border-radius:28px;overflow:hidden;color:#fff;position:relative;padding:16px 18px 16px;text-align:center}
+.res .kick{font-family:Jua;font-size:17px;opacity:.9;margin:0}.res .mb{font-family:Jua;font-size:46px;line-height:1;margin:0 0 4px;letter-spacing:.06em;text-shadow:0 4px 0 rgba(0,0,0,.12)}
+.res h2{font-size:clamp(28px,8vw,34px);line-height:1.1;margin:2px 0 6px}
 .res .tag{display:inline-block;background:rgba(255,255,255,.22);border-radius:99px;padding:3px 12px;font-size:13px;margin:0 3px 6px}
-.res .char{width:min(70%,260px);margin:6px auto 0;animation:bob 3s ease-in-out infinite}
-.res .one{font-size:17px;margin:10px auto 0;max-width:28em}
+.res .char{width:min(44%,170px);margin:0 auto;animation:bob 3s ease-in-out infinite}
+.res .one{font-size:15.5px;line-height:1.55;margin:6px auto 0;max-width:28em}
 .sec{background:var(--card);border-radius:24px;padding:18px;margin-top:12px}
 .sec h3{font-size:21px;margin:0 0 10px}
 .axis{margin:0 0 12px}
@@ -109,16 +109,23 @@ button{font:inherit;cursor:pointer;color:inherit}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
 #savedNote[hidden]{display:none!important}
 .okb{border:0;border-radius:16px;padding:13px;font-weight:800;font-size:15px;background:var(--brand);color:#fff}.okb:disabled{opacity:.75}
-.go.klink{display:block;text-align:center;text-decoration:none!important;color:#1b1b1b!important;margin-top:14px}
+.kgo{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;gap:10px;margin:12px 0 0;padding:14px 12px 14px 20px;border-radius:20px;background:linear-gradient(100deg,#2443E8,#6B4CF0 60%,#A04BF0);color:#fff!important;text-decoration:none!important;box-shadow:0 6px 0 #1b2fa8,0 14px 26px rgba(60,50,200,.35);animation:kgo-pulse 2.4s ease-in-out infinite}
+.kgo::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:kgo-shine 3.2s ease-in-out infinite;pointer-events:none}
+.kgo-tx b{display:block;font-family:Jua;font-weight:400;font-size:clamp(19px,5.6vw,22px);line-height:1.25}
+.kgo-tx small{display:block;margin-top:2px;font-size:13px;font-weight:700;color:#E3E4FF;text-wrap:balance}
+.nw{white-space:nowrap}
+.kgo-ar{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#FFE14D;color:#14172b;font-size:22px;font-weight:900}
+.kgo:active{transform:translateY(3px);box-shadow:0 3px 0 #1b2fa8}
+@keyframes kgo-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+@keyframes kgo-shine{0%,60%{left:-40%}100%{left:130%}}
 .ghost{border:2px solid var(--brand);background:transparent;color:var(--brand);border-radius:16px;padding:13px;font-weight:800;font-size:15px}
 </style>
 <section class="view" id="v-res">
   <div class="res" id="resCard"></div>
+  <a class="kgo" href="/klink/" id="toKlink"><span class="kgo-tx"><b>K링크로 여행 계획 세우기</b><small><span class="nw">떠몽이(A.I)가</span> 내 성향에 맞는 코스를 골라 줘요</small></span><span class="kgo-ar" aria-hidden="true">→</span></a>
   <div class="sec keep"><h3>이게 나의 여행 성향인가요?</h3>
-    <div class="row2"><button class="okb" id="saveRes">맞아요, 저장할게요</button><button class="ghost" id="again">다시 테스트</button></div>
-    <p class="note" id="savedNote" hidden></p></div>
-  <a class="go klink" href="/klink/" id="toKlink">K링크로 여행 계획 세우기</a>
-  <p class="note">저장한 성향은 떠몽이(A.I)가 K링크 코스를 고를 때 참고해요</p>
+    <div class="row2"><button class="okb" id="saveRes">맞아요, 저장</button><button class="ghost" id="again">다시 테스트</button></div>
+    <p class="note" id="savedNote" hidden></p><p class="note">저장한 성향은 <span class="nw">떠몽이(A.I)가</span> K링크 코스를 고를 때 참고해요</p></div>
   <div class="sec"><h3>내 여행 성향</h3><div id="axes"></div></div>
   <div class="sec"><h3>이런 여행이 잘 맞아요</h3><ul class="fits" id="fits"></ul></div>
   <div class="sec"><h3>여행 궁합</h3><div class="pair" id="pair"></div></div>
@@ -215,7 +222,7 @@ function drawRes(){const t=type,flex=mbti[2]==='F';
  $('fits').innerHTML=t.fits.map(x=>`<li>${esc(x)}</li>`).join('');
  const g=TYPES[t.good],h=TYPES[t.hard];
  $('pair').innerHTML=`<div>${mong(g,70)}<span>잘 맞아요 · ${g.mb[0].slice(0,2)}·${g.mb[0][3]}</span><b>${esc(g.name.replace(' 떠몽이',''))}</b></div><div>${mong(h,70)}<span>조율이 필요해요 · ${h.mb[0].slice(0,2)}·${h.mb[0][3]}</span><b>${esc(h.name.replace(' 떠몽이',''))}</b></div>`;}
-$('again').onclick=()=>{$('savedNote').hidden=true;$('saveRes').disabled=false;$('saveRes').textContent='맞아요, 저장할게요';show('v-intro')};
+$('again').onclick=()=>{$('savedNote').hidden=true;$('saveRes').disabled=false;$('saveRes').textContent='맞아요, 저장';show('v-intro')};
 $('saveRes').onclick=()=>{saveType();$('saveRes').disabled=true;$('saveRes').textContent='저장했어요'};
 }
 </script>
