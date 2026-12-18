@@ -839,7 +839,8 @@ LOGO_SVG = ('<span class="at-logo-mark" aria-hidden="true"><svg width="17" heigh
 
 
 # 2026-12-18 대표: 새 로고(aroundtool 붓글씨, 주황→파랑)로 교체. 메뉴는 그대로(시안 1번). 한글 이름은 alt·aria-label·구조화 데이터에 남긴다
-LOGO_IMG = '<picture><source srcset="/assets/brand/aroundtool-logo.webp" type="image/webp"><img class="at-logo-img" src="/assets/brand/aroundtool-logo.png" alt="어라운드툴 aroundtool" width="124" height="39"></picture>'
+LOGO_IMG = ('<picture><source srcset="/assets/brand/aroundtool-logo.webp" type="image/webp"><img class="at-logo-img" src="/assets/brand/aroundtool-logo.png" alt="어라운드툴 aroundtool" width="124" height="39"></picture>'
+            '<span class="at-logo-tag" aria-hidden="true">TRAVEL PLANNER · EVERYDAY TOOLS</span>')   # 2026-12-19 대표: 아래 문구까지 있는 로고로. 문구는 작아져도 또렷하게 글자로
 
 
 def gnb_key(p):
