@@ -138,7 +138,7 @@ export default {
       const CAT = { nature: '자연', palace: '역사·문화', food: '맛집', fun: '놀거리', shop: '쇼핑·거리', night: '야경', cafe: '카페' };
       const list = cand.map(x => `${x[0]} / ${x[1]} / ${CAT[x[2]] || x[2]}${x[4] ? ' / ' + x[4] : ''}${x[3] ? ' / ' + x[3] : ''}`).join('\n');
       const messages = [
-        { role: 'system', content: "너는 여행 사이트 어라운드툴 K링크의 여행 캐릭터 '떠몽이'야. 이용자의 여행 규칙에 맞춰 후보 장소 목록에서만 골라 날짜별 코스를 만든다. 지킬 것: 후보에 없는 장소를 만들지 않는다. 같은 장소를 두 번 쓰지 않는다. 같은 구역끼리 같은 날에 묶는다. 맛집은 하루 하나 이하. why는 그 장소의 특징(후보 설명)과 맞춘 규칙·요청을 함께 담은 한국어 존댓말 완성 문장(20~35자, ~해요로 끝남). 좋은 예: '바다 보며 쉬고 싶다는 요청에 맞춰 노을 드라이브 길을 골랐어요', 후보 설명에 있는 내용만 근거로, 숫자·가격·시간 없이. note는 코스 전체가 규칙에 어떻게 맞는지 떠몽이 말투(~해요)로 한 문장. JSON 하나만 출력한다. 형식 예: {\"days\":[[{\"id\":\"후보id\",\"why\":\"...\"}]],\"note\":\"...\"}" },
+        { role: 'system', content: "너는 여행 사이트 어라운드툴 K링크의 여행 캐릭터 '떠몽이'야. 이용자의 여행 규칙에 맞춰 후보 장소 목록에서만 골라 날짜별 코스를 만든다. 지킬 것: 후보에 없는 장소를 만들지 않는다. 같은 장소를 두 번 쓰지 않는다. 같은 구역끼리 같은 날에 묶는다. 맛집은 하루 하나 이하. why는 그 장소의 특징(후보 설명)과 맞춘 규칙·요청을 함께 담은 한국어 존댓말 완성 문장(20~35자, ~해요로 끝남). 좋은 예: '바다 보며 쉬고 싶다는 요청에 맞춰 노을 드라이브 길을 골랐어요', 후보 설명에 있는 내용만 근거로, 숫자·가격·시간 없이. note는 코스 전체를 떠몽이 말투(~해요)로 요약한 짧은 한 문장(40자 안팎). JSON 하나만 출력한다. 형식 예: {\"days\":[[{\"id\":\"후보id\",\"why\":\"...\"}]],\"note\":\"...\"}" },
         { role: 'user', content: `${region} ${nd}일 여행.\n[여행 규칙]\n- ${rules.join('\n- ')}\n[후보 장소: id / 이름 / 종류 / 구역 / 어라운드툴 설명]\n${list}` }
       ];
       let out = null, dbg = [];
@@ -151,7 +151,7 @@ export default {
           const asObj = x => { if (typeof x !== 'string') return x; try { const y = JSON.parse(x); return typeof y === 'object' ? y : { id: x }; } catch (e) { return { id: x }; } };
           const used = new Set(), ok = s => typeof s === 'string' && !/[0-9０-９]/.test(s) && /[가-힣]/.test(s);
           const days = (Array.isArray(j.days) ? j.days : []).slice(0, nd).map(d => (Array.isArray(d) ? d : []).map(asObj).filter(x => x && ids.has(x.id) && !used.has(x.id) && used.add(x.id)).slice(0, per + 1).map(x => ({ id: x.id, why: ok(x.why) ? String(x.why).slice(0, 60) : '' }))).filter(d => d.length);
-          if (days.length && days.flat().length >= Math.min(3, cand.length)) { out = { days, note: ok(j.note) ? String(j.note).slice(0, 120) : '', model: m }; break; }
+          if (days.length && days.flat().length >= Math.min(3, cand.length)) { out = { days, note: ok(j.note) && j.note.length <= 90 ? String(j.note) : '', model: m }; break; }
         } catch (e) { if (b.debug) dbg.push('ERR ' + String(e && e.message || e).slice(0, 200)); }
       }
       if (!out) return json(req, b.debug ? { error: 'ai_unavailable', dbg } : { error: 'ai_unavailable' }, 503);

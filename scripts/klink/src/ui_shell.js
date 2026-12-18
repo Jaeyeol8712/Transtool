@@ -277,7 +277,7 @@ function regionHero(r) {
   return `<div class="rh">${ph ? `<figure class="rh-ph"><img src="${esc(ph.src)}" alt="${esc(ph.alt || rn(r))}" decoding="async"><figcaption>${photoCredit(ph)}</figcaption></figure>` : ''}
     <h1 class="h1 rh-name">${esc(rn(r))}</h1>${one ? `<p class="rh-one">${esc(one)}</p>` : ''}
     <div class="rh-stats"><span><b>${n}</b>${esc(t[0])}</span>${cs.length ? `<span><b>${cs.length}</b>${esc(t[1])}</span>` : ''}${ar.food ? `<span><b>${ar.food.count}</b>${S.lang === 'ko' ? '맛집 기록' : 'food spots'}</span>` : ''}</div>
-    ${cs.length ? `<button class="btn block rh-go" data-act="loadCourse" data-v="${r}:0">${ICONS.magic}${esc(t[2])}</button>` : ''}</div>`;
+    ${cs.length || aiCourseBtn(r) ? `<div class="rh-btns">${cs.length ? `<button class="btn block rh-go" data-act="loadCourse" data-v="${r}:0">${ICONS.magic}${esc(t[2])}</button>` : ''}${aiCourseBtn(r)}</div>` : ''}</div>`;
 }
 /* ---------- 어라운드툴 연결 ---------- */
 const ext = (url, inner, cls = '') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`;

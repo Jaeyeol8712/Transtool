@@ -202,7 +202,7 @@ function panelPlan() {
     const icon = sp ? ({ arrive: tripAir().home ? 'rail' : 'plane', depart: tripAir().home ? 'rail' : 'plane', transfer: (o.leg && o.leg.mode === 'flight') ? 'plane' : 'rail', checkout: 'house', stay: 'house', start: 'house', end: 'house' }[e.k]) : null;
     tl += `<div class="ent ${sp ? 'sp' : ''} ${e.k === 'meal' ? 'meal' : ''} ${k === 0 ? 'first' : ''} ${k === last ? 'last' : ''}">
       <div class="tm">${slotLbl(o, rows[k - 1])}</div><div class="rl"><i>${sp ? ICONS[icon] : (o.num || '')}</i></div>
-      <div class="bx">${p ? `<button class="tx" style="text-align:left" data-act="openPlace" data-v="${p.id}">` : '<div class="tx">'}<div class="nm">${esc(entryName(o))}</div>${sub ? `<div class="sub">${sub}</div>` : ''}${tags ? `<div class="tags">${tags}</div>` : ''}${p ? '</button>' : '</div>'}
+      <div class="bx">${p ? `<button class="tx" style="text-align:left" data-act="openPlace" data-v="${p.id}">` : '<div class="tx">'}<div class="nm">${esc(entryName(o))}</div>${sub ? `<div class="sub">${sub}</div>` : ''}${p && S.course && S.course.ai && S.aiWhy && S.aiWhy[p.id] ? `<div class="ai-why"><span class="ai-b sm">AI</span>${esc(S.aiWhy[p.id])}</div>` : ''}${tags ? `<div class="tags">${tags}</div>` : ''}${p ? '</button>' : '</div>'}
       ${!sp ? `<button class="more" data-act="stopMenu" data-v="${e.si}" aria-label="${T.more}">${ICONS.more}</button>` : ''}</div></div>`;
   });
   const uns = P.unsched.filter(u => PBY[u.id]);
@@ -212,7 +212,7 @@ function panelPlan() {
   const allIds = new Set(ds.flatMap((_, k) => dayIds(k)));
   return `<section class="k-sum">
       <div class="k-sum-hd"><div><div class="eyebrow">${F.date(ds[0].date)} – ${F.date(ds[n - 1].date)}</div><h1 class="h1">${esc(PT.title(R.map(rn).join(' · '), F.nights(n)))}</h1></div></div>
-      <p class="k-sum-ex">${esc(PT.ex(allIds.size))}</p>
+      ${S.course && S.course.ai ? `<p class="k-sum-ex ai-sum"><span class="ai-b">AI</span>AI 떠몽이가 고른 코스${S.aiFor && S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)} 성향` : ''}${S.aiFor && S.aiFor.wish ? ` · '${esc(S.aiFor.wish)}'` : ''}${S.aiNote ? `<br><span class="ai-note">${esc(S.aiNote)}</span>` : ''}</p>` : `<p class="k-sum-ex">${esc(PT.ex(allIds.size))}</p>`}
       ${R.length > 1 ? `<div class="route">${route}</div>` : '<div class="route" hidden></div>'}
       <!--ksum-end--></section>
     ${budgetBox(P)}    ${stale ? `<div class="banner">${ICONS.info.replace('<svg ', '<svg width="20" height="20" style="flex-shrink:0" ')}<span class="grow">${T.stale}</span><button class="btn sm" data-act="genPlan">${T.replanShort}</button></div>` : ''}
@@ -352,7 +352,7 @@ function loadMbtiPlan(o) {
   if (S.order.length === 1) S.trip.end = addDays(S.trip.start, o.days.length - 1);
   if (o.ppl >= 1 && o.ppl <= 8) S.trip.people = o.ppl;
   S.course = { r: o.r, days: o.days }; S.plan = generatePlan(); S.ui.day = 0; S.seenIntro = true; persist();
-  track('klink_mbti', { region: o.r, mbti: o.mbti }); go('plan'); toast(`${o.mbti} 떠몽이 일정 ${ids.length}곳을 담았어요`);
+  track('klink_mbti', { region: o.r, mbti: o.mbti }); go('plan'); toast(`일정 ${ids.length}곳을 담았어요`);
 }
 
 /* ---------- 일정 텍스트 ---------- */

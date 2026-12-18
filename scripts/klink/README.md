@@ -32,3 +32,16 @@
 - 사진: `scripts/photo_queries.json`에 `k-<지역>-<이름>` 검색어 추가 → 푸시하면 후보 모음이 `photo-candidates` 브랜치에 올라옴 → 보고 골라 `scripts/photos.json`에 적고 푸시 → `assets/photos/`에 저장됨 → `SPOTS[...]["photo"]`에 이름.
 - 가이드에서 장소 이름으로 못 찾는 곳은 `spots_data.py`의 `ALIASES`에 다른 이름을 넣는다.
 - 여행 가이드 URL로 바로 열기: `/klink/#<장소 id>` (예: `/klink/#gj_bulguksa`).
+
+## AI 맞춤 코스 · MBTI 여행 성향 (2026-12-18 추가)
+
+- 코드는 `src/mbti.js` 한 파일에 모았다. 기존 화면에 붙인 곳(고칠 때 같이 확인):
+  - `ui_shell.js` `regionHero()` — '추천 코스 바로 담기' 아래 `aiCourseBtn(r)`
+  - `ui_shell.js` `panelMap0()` — 성향 순 정렬(`mbtiOn`, `mbtiW`), 제목 'ENTP 떠몽이 추천 장소'
+  - `ui_views.js` 일정 요약 줄(`S.course.ai`)·장소 줄 아래 이유(`S.aiWhy`), `loadMbtiPlan()`
+  - `v2.js` 위쪽 칩 `mbtiChip()`, `main.js` `#mbti:` 주소 처리
+- 서버: `workers/api` `POST /ai/course`(코스 고르기), `POST /ai/mong`(지금 안 씀). Cloudflare Workers AI 무료 한도, 실패하면 K링크가 규칙 코스(`ACT.mbtiCourse`)로 대신한다.
+- AI에 보내는 것: 그 지역 장소 최대 40곳의 `[id, 이름, 종류, 설명(d.ko 50자), 구역]`. AI는 이 id 안에서만 고르고, 서버가 목록 밖 id·숫자 섞인 이유를 버린다. 화면은 `PBY`에 없는 id를 다시 걸러낸다.
+  → 장소를 추가·삭제·이름 변경해도 충돌하지 않는다(캐시 키에 후보 id가 들어가 새 데이터면 새로 고른다). 단, **장소 id를 바꾸면** 예전에 저장된 AI 코스의 그 장소는 빠진다.
+  → 종류(c) 이름을 새로 만들면 서버 `CAT`와 `MBTI_T.w`(가중치)에도 넣는다.
+- 성향 저장 형식(바꾸지 말 것): localStorage `at_mbti` = `{mbti, type, at}`, 회원은 계정 `app_metadata.travel_type` 같은 형식. 유형 가중치는 테스트 페이지(`scripts/mbti_test/src.html` TYPES)와 `mbti.js` MBTI_T 두 곳에 있으니 같이 고친다.

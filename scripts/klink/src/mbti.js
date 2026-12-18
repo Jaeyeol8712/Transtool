@@ -21,18 +21,50 @@ function myMbti() {
 }
 const mbtiOn = r => S.lang === 'ko' && r && !isOv(r) ? myMbti() : null;   // 국내 지역·한국어 화면에서만
 const mbtiW = (t, p) => (t.w[p.c] || .5) - (p.far ? .8 : 0);
-/* 홈: 결과가 있으면 '내 떠몽이', 없으면 테스트 입구 */
-function mbtiCard() {
-  if (S.lang !== 'ko') return '';
-  const t = myMbti();
-  return t
-    ? `<div class="mb-card"><span class="mb-k">${esc(t.mbti)}</span><span class="mb-tx"><b>${esc(t.name)}</b><small>여행지를 고르면 내 성향에 맞는 장소부터 보여 줘요</small></span><a class="mb-go" href="/mbti-travel-test.html">다시 하기</a></div>`
-    : `<a class="mb-card is-new" href="/mbti-travel-test.html"><span class="mb-k">?</span><span class="mb-tx"><b>MBTI 여행 성향 테스트</b><small>12문항이면 내 성향 맞춤 코스를 짜 줘요</small></span><span class="mb-go">시작 ›</span></a>`;
-}
-/* 지역 화면: 성향 맞춤 코스 바로 짜기 */
-function mbtiCourseBtn(r) {
-  const t = mbtiOn(r); if (!t) return '';
-  return `<button class="btn block mb-btn" data-act="mbtiCourse" data-v="${r}"><span class="mb-k sm">${esc(t.mbti)}</span>${esc(t.name.replace(/ 떠몽이$/, ''))} 맞춤 코스 바로 짜기</button>`;
+/* 위쪽 칩: 내 여행 성향(있을 때만). 누르면 테스트 결과 다시 보기 */
+function mbtiChip() { const t = S.lang === 'ko' ? myMbti() : null; return t ? `<a class="v2-chip mb-chip" href="/mbti-travel-test.html" title="${esc(t.name)}">${esc(t.mbti)}</a>` : ''; }
+function mbtiCard() { return ''; }
+/* 지역 화면: 기존 '추천 코스 바로 담기' 옆 'AI 맞춤 코스' — 어라운드툴 장소·소개 + 내 성향 + (선택) 하고 싶은 것 */
+function mbtiCourseBtn(r) { return ''; }
+function aiCourseBtn(r) { return S.lang === 'ko' && r && !isOv(r) ? `<button class="btn block rh-ai" data-act="aiCourseAsk" data-v="${r}"><span class="ai-b">AI</span>AI 맞춤 코스 받기</button>` : ''; }
+const AI_API = 'https://aroundtool-api.aroundtool.workers.dev';
+ACT.aiCourseAsk = r => {
+  const t = myMbti(), tags = ['바다 보며 쉬기', '맛집 위주', '덜 걷기', '사진 명소', '비 오는 날'];
+  // 성향은 기본값(프리셋)일 뿐: E/I → 분위기, J/P → 일정 밀도. 이용자가 바꾸면 그 선택이 우선
+  const A = S.aiAsk || {}, pace = A.pace || (t ? (t.mbti[3] === 'J' ? 'normal' : 'relax') : 'normal'), crowd = A.crowd || (t ? (t.mbti[0] === 'E' ? 'hot' : 'quiet') : 'mix'), comp = A.comp || '';
+  const seg = (k, v, opts) => `<div class="ai-seg" data-k="${k}">${opts.map(([x, l]) => `<button type="button" data-v="${x}" class="${x === v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  openModal(`<h3 style="margin:0 0 4px">${esc(rn(r))} AI 맞춤 코스</h3><p style="margin:0 0 10px;color:#4b5563;font-size:14px;text-wrap:balance">어라운드툴 장소 정보${t ? `와 내 성향(${esc(t.mbti)})` : ''}을 보고 AI 떠몽이가 골라요</p>
+    ${t ? `<p class="ai-pre"><span class="ai-b sm">${esc(t.mbti)}</span>성향으로 미리 맞춰 뒀어요 · 바꿀 수 있어요</p>` : `<p class="ai-pre">내 여행 성향을 알면 더 잘 골라요 · <a href="/mbti-travel-test.html">12문항 테스트</a></p>`}
+    <label class="ai-l">일정</label>${seg('pace', pace, [['relax', '여유롭게'], ['normal', '보통'], ['full', '알차게']])}
+    <label class="ai-l">분위기</label>${seg('crowd', crowd, [['quiet', '한적한 곳'], ['mix', '반반'], ['hot', '활기찬 곳']])}
+    <label class="ai-l">누구랑 <small>(선택)</small></label>${seg('comp', comp, [['solo', '혼자'], ['friend', '친구'], ['couple', '연인'], ['family', '가족'], ['kids', '아이랑']])}
+    <label class="ai-l">하고 싶은 것 <small>(선택)</small></label><input class="txtin" id="ai-wish" maxlength="60" placeholder="예: 바다 보면서 쉬고 싶어요" value="${esc(A.wish || '')}" style="width:100%;font-size:15px">
+    <div class="ai-tags">${tags.map(x => `<button type="button" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    <button class="btn block" id="ai-go" style="margin-top:14px"><span class="ai-b">AI</span>코스 받기</button><button class="btn block ghost" style="margin-top:8px" data-close>닫기</button>`, m => {
+    const st = { pace, crowd, comp };
+    $$('.ai-seg', m).forEach(g => g.onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = g.dataset.k; st[k] = st[k] === b.dataset.v && k === 'comp' ? '' : b.dataset.v; $$('button', g).forEach(x => x.classList.toggle('on', x.dataset.v === st[k])); });
+    $$('.ai-tags button', m).forEach(b => b.onclick = () => { const i = $('#ai-wish', m); i.value = (i.value ? i.value + ', ' : '') + b.dataset.t; });
+    $('#ai-go', m).onclick = () => { S.aiAsk = { ...st, wish: $('#ai-wish', m).value.trim() }; closeModal(); aiCourse(r, S.aiAsk); };
+  });
+};
+async function aiCourse(r, A) {
+  const t = myMbti(), nd = Math.max(1, Math.min(3, tripDates().length || 2));
+  const all = PLACES.filter(p => p.r === r && !p.far).sort((a, b) => (t ? mbtiW(t, b) - mbtiW(t, a) : 0)).slice(0, 40);
+  toast('AI 떠몽이가 어라운드툴 장소를 살펴보고 있어요…'); track('klink_ai_course', { region: r, wish: A.wish ? 1 : 0, mbti: t ? t.mbti : '', pace: A.pace, crowd: A.crowd });
+  let j = null;
+  try {
+    const res = await fetch(AI_API + '/ai/course', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ region: rn(r), wish: A.wish, mbti: t ? t.mbti : '', days: nd, pace: A.pace, crowd: A.crowd, comp: A.comp, month: +String(S.trip.start).slice(5, 7) || 0,
+        places: all.map(p => [p.id, pn(p.id), p.c, String((p.d && p.d.ko) || '').slice(0, 50), p.dist ? dn(p.dist) : '']) }) });
+    j = res.ok ? await res.json() : null;
+  } catch (e) {}
+  if (j && j.days && j.days.length) {
+    S.aiWhy = {}; j.days.flat().forEach(x => { if (x.why) S.aiWhy[x.id] = x.why; });
+    S.aiNote = j.note || ''; S.aiFor = { r, wish: A.wish, mbti: t ? t.mbti : '' };
+    loadMbtiPlan({ r, mbti: t ? t.mbti : 'AI', ppl: S.trip.people, days: j.days.map(d => d.map(x => x.id)) });
+    S.course.ai = true; persist(); renderPanel(); toast('AI 떠몽이가 고른 코스로 일정을 짰어요');
+  } else if (t) { S.aiWhy = null; S.aiNote = ''; ACT.mbtiCourse(r); toast('AI가 바빠서 내 성향 기준으로 골랐어요'); }
+  else toast('AI가 지금 바빠요. 잠시 뒤 다시 눌러 주세요');
 }
 ACT.mbtiCourse = r => {
   const t = mbtiOn(r); if (!t) return;
@@ -47,5 +79,5 @@ ACT.mbtiCourse = r => {
     if (day.length) days.push(day.map(p => p.id));
   }
   if (!days.length) return;
-  loadMbtiPlan({ r, mbti: t.mbti, ppl: S.trip.people, days });
+  S.aiWhy = null; S.aiNote = ''; loadMbtiPlan({ r, mbti: t.mbti, ppl: S.trip.people, days });
 };
