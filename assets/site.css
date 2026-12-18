@@ -1877,3 +1877,13 @@ html body.b .b-card.kx{border:2px solid var(--at-brand,#2443E8)!important;backgr
 @media (max-width:43.99rem){.ah-bns{margin:12px 16px 0}}
 @media (min-width:44rem){.ah-bn-m{display:none}.ah-bn-go{width:auto;height:38px;padding:0 16px;border-radius:99px;font-size:14px}.ah-bn-go em{display:inline}.ah-bn-go i{display:none}.ah-bn-tx b{font-size:18px}.ah-bn-tx>span,.ah-bn-tx h1{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.ah-bn{transition:none}.ah-bn:hover{transform:none}}
+/* 2026-12-18 대표 "PC가 보기 안좋다": 넓은 화면에서는 배너 3개를 가로 3칸 카드로 */
+@media (min-width:60rem){
+ .ah-bns{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .ah-bn{grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:12px 14px;min-height:0;padding:18px 18px 16px;border-radius:20px}
+ .ah-bn-ic{width:48px;height:48px;grid-row:1}
+ .ah-bn-tx{grid-row:1;align-self:center}
+ .ah-bn-tx b{font-size:17px}
+ .ah-bn-tx>span,.ah-bn-tx h1{font-size:13.5px;white-space:normal;text-wrap:balance}
+ .ah-bn-go{grid-column:1/-1;grid-row:2;justify-self:start;align-self:end;margin-top:4px}
+}
