@@ -1897,3 +1897,79 @@ html body.b .b-card.kx{border:2px solid var(--at-brand,#2443E8)!important;backgr
 @media (min-width:44rem){.at-header .at-logo-img{width:164px}}
 @media (max-width:43.99rem){.at-logo-tag{font-size:6.6px;letter-spacing:.07em}}
 .at-footer .at-logo-tag{font-size:7px}
+
+/* 2026-12-19 대표 "메인 통일감": 로고 3색, 모든 구역 같은 흰 카드, 타일 한 모양, 계산기+상황 합침 */
+/* 홈 통일 시안: 로고 3색(파랑 #1D4ED8 · 주황 #FF5500 · 남색 #0D1B3E), 모든 구역 같은 흰 카드, 모든 타일 같은 모양 */
+body:has(.ah-bns){--u-blue:#1D4ED8;--u-or:#FF5500;--u-ink:#0D1B3E;--u-sub:#5B6478;--u-tile:#F3F5FA;--u-line:#E6E9F2;background:#F5F7FB!important}
+body:has(.ah-bns) main{color:var(--u-ink)}
+/* 배너 3색 */
+body .ah-bn.is-kl{background:linear-gradient(100deg,#1D4ED8,#3E74F5)!important}
+body .ah-bn.is-mt{background:linear-gradient(100deg,#0D1B3E,#25408F)!important}
+body .ah-bn.is-mt .ah-bn-go{color:#0D1B3E!important}
+body .ah-bn.is-tj{background:linear-gradient(100deg,#FF5500,#FF8A3D)!important}
+body .ah-bn.is-tj .ah-bn-go{color:#E04B00!important}
+body .ah-bn{box-shadow:0 6px 16px rgba(13,27,62,.12)!important}
+/* 구역 = 같은 흰 카드 */
+body .ah-row{gap:14px!important;margin-top:14px!important}
+body .ah-card,body .ah-sec{background:#fff!important;border:0!important;border-radius:20px!important;padding:18px 16px!important;box-shadow:0 2px 10px rgba(13,27,62,.06)!important;margin:0!important}
+body .ah-sec{margin:14px 0 0!important}
+body .ah-head{margin:0 0 4px!important;align-items:baseline!important}
+body .ah-head h2{font-size:19px!important;font-weight:800!important;letter-spacing:-.02em;color:var(--u-ink)!important;margin:0!important}
+body .ah-head a{font-size:13.5px!important;font-weight:700!important;color:var(--u-blue)!important;text-decoration:none!important;white-space:nowrap}
+body .ah-head a::after{content:" ›"}
+body .ah-note{margin:0 0 12px!important;font-size:13.5px!important;color:var(--u-sub)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 타일 한 모양: 연한 회색 바탕 · 왼쪽 동그란 아이콘 · 이름 · 보조 글자 */
+body .ah-two h3{font-size:13px!important;color:var(--u-sub)!important;margin:4px 0 8px!important;font-weight:700}
+body .ah-two h3 span{color:var(--u-or)!important}
+body .ah-links{display:grid!important;grid-template-columns:1fr;gap:6px;border:0!important;margin:0!important;padding:0!important}
+body .ah-links li{border:0!important;margin:0!important;padding:0!important}
+body .ah-links a{display:flex!important;align-items:center;gap:10px;padding:10px 12px!important;border:0!important;border-radius:14px!important;background:var(--u-tile)!important;font-size:14.5px!important;font-weight:700!important;color:var(--u-ink)!important;text-decoration:none!important}
+body .ah-links a::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--u-blue)}
+body .ah-links a::after{content:"›";margin-left:auto;color:#9AA3B8;font-weight:700}
+body .ah-reg,body .ah-tile{background:var(--u-tile)!important;border:0!important;border-radius:14px!important;box-shadow:none!important;color:var(--u-ink)!important}
+body .ah-reg b,body .ah-tile b{color:var(--u-ink)!important;font-size:14.5px!important;word-break:keep-all}
+body .ah-reg span,body .ah-sub{color:var(--u-sub)!important}
+body .ah-reg.is-all{background:#EAF0FF!important}body .ah-reg.is-all b{color:var(--u-blue)!important}
+body .ah-ico{background:#fff!important;color:var(--u-blue)!important;border-radius:50%!important;box-shadow:inset 0 0 0 1.5px #D9E2FB}
+/* 상황 칩: 계산기 구역 안으로 */
+body .ah-sit{border-top:1px solid var(--u-line)!important}
+body .ah-sit p{color:var(--u-sub)!important;font-weight:700!important;font-size:13px!important}
+body .ah-sit a{background:#fff!important;border:1.5px solid #D9E2FB!important;color:var(--u-ink)!important;font-weight:600!important}
+body .ah-subh{margin:16px 0 6px;font-size:14px;font-weight:800;color:var(--u-ink)}
+/* 여행 추천 */
+body .ah-picks{gap:10px!important}
+body .ah-pick{background:var(--u-tile)!important;border:0!important;border-radius:16px!important;overflow:hidden;box-shadow:none!important}
+body .ah-pick-k{color:var(--u-or)!important;font-weight:800!important}
+body .ah-pick-go{color:var(--u-blue)!important}
+body .ah-pick-t{color:var(--u-ink)!important;text-decoration:none!important}
+@media (max-width:43.99rem){
+ body .ah-row,body .ah-sec{margin-left:16px!important;margin-right:16px!important}
+ body .ah-sec{margin-top:14px!important}
+}
+@media (min-width:44rem){
+ body .ah-links{grid-template-columns:1fr}
+ body .ah-card,body .ah-sec{padding:22px 22px!important}
+}
+@media (max-width:43.99rem){ body main > .ah-card{margin:14px 16px 0!important} }
+body main > .ah-card{margin-top:14px!important}
+
+/* 휴대폰 글자 넘침 정리 */
+body .ah-sub,body .ah-reg b,body .ah-reg span,body .ah-tile b{text-wrap:balance}
+body .ah-two{column-gap:10px!important}
+@media (max-width:43.99rem){
+ body .ah-links a{font-size:14px!important;padding:10px!important;gap:8px}
+ body .ah-links a::after{display:none}
+ body .ah-links a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body .ah-reg.is-all{grid-column:span 2}
+ body .ah-reg b{font-size:14px!important}
+ body .ah-tile b{font-size:13.5px!important;line-height:1.3!important}
+ body .ah-pick-t{text-wrap:balance}
+ body .ah-head h2{font-size:18px!important}
+}
+@media (max-width:43.99rem){
+ body .ah-links a{justify-content:flex-start!important;text-align:left!important}
+ body .ah-regs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body .ah-reg.is-all{grid-column:auto}
+ body .ah-regs li:has(.is-all){grid-column:span 2}
+ body .ah-reg span{white-space:nowrap}
+}

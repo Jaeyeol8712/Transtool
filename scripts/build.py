@@ -3050,7 +3050,7 @@ def shop_card_a(q, heading="h3"):
             f'<span class="ah-pick-img">{img}</span><span class="ah-pick-b">'
             f'<span class="ah-pick-k">{"여행" if travel else "제품"}</span><{heading} class="ah-pick-t">{esc(q["title"])}</{heading}>'
             f'<span class="ah-pick-x">{esc(shop_points(post))}</span>'
-            f'<span class="ah-pick-go">{"코스" if travel else "제품"} 자세히 보기</span></span></a></li>')
+            f'<span class="ah-pick-go">자세히</span></span></a></li>')
 
 
 def build_home():
@@ -3131,7 +3131,7 @@ def build_home():
 <div class="ah-row">
   <section class="ah-card" aria-labelledby="ah-trip">
     <div class="ah-head"><h2 id="ah-trip">여행 코스 가이드</h2><a href="/travel.html">전체 {len(TRIP_PAGES)}곳</a></div>
-    <p class="ah-note">일정별 코스·이동 시간·예산을 정리했어요. K링크 일정의 바탕이 되는 글이에요.</p>
+    <p class="ah-note">일정별 코스·이동 시간·예산 정리</p>
     <div class="ah-two">
       <div><h3>국내 <span>{n_kr}곳</span></h3><ul class="ah-links">{"".join(trip_li(sl, n) for sl, n in kr_list)}</ul></div>
       <div><h3>해외 <span>{n_ov}곳</span></h3><ul class="ah-links">{"".join(trip_li(sl, n) for sl, n in ov_list)}</ul></div>
@@ -3139,21 +3139,19 @@ def build_home():
   </section>
   <section class="ah-card" aria-labelledby="ah-reg">
     <div class="ah-head"><h2 id="ah-reg">여행지 맛집·제철 음식</h2><a href="/food.html">전체 보기</a></div>
-    <p class="ah-note">광고·협찬 글을 빼고 재방문 언급과 공식 지정 근거로 골랐어요.</p>
+    <p class="ah-note">광고·협찬 빼고 근거로 고른 맛집</p>
     <ul class="ah-regs">{"".join(regions)}</ul>
   </section>
 </div>
 <section class="ah-card ah-prep" aria-labelledby="ah-prep">
   <div class="ah-head"><h2 id="ah-prep">여행 준비 계산기</h2><a href="/tools.html#g-trip">여행 도구 전체</a></div>
-  <p class="ah-note">환전·경비·시차처럼 떠나기 전에 필요한 계산을 모았어요.</p>
+  <p class="ah-note">환전·경비·시차, 떠나기 전 계산</p>
   <ul class="ah-tiles">{trip_tiles}</ul>
-</section>
-<section class="ah-card ah-tsit" aria-labelledby="ah-tsit">
-  <div class="ah-head"><h2 id="ah-tsit">여행 상황으로 찾기</h2><a href="/tools.html#g-trip">여행 도구 전체</a></div>
+  <h3 class="ah-subh" id="ah-tsit">상황으로 찾기</h3>
   {tsits}
 </section>
 <section class="ah-sec" aria-labelledby="ah-picks">
-  <div class="ah-head"><h2 id="ah-picks">여행 추천</h2><a href="/connect.html">추천 모음 전체 {len(SHOP_LIVE)}개</a></div>
+  <div class="ah-head"><h2 id="ah-picks">여행 추천</h2><a href="/connect.html">전체 {len(SHOP_LIVE)}개</a></div>
   <ul class="ah-picks">{picks}</ul>
 </section>
 <div class="ah-row">
