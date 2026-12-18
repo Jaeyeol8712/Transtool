@@ -113,17 +113,17 @@ export default {
       const s1 = (v, n) => (typeof v === 'string' ? v.replace(/[<>{}\[\]"\n\r]/g, ' ').trim().slice(0, n) : '');
       const region = s1(b.region, 20), wish = s1(b.wish, 80), mbti = /^[EI][SN][TF][JP]$/.test(String(b.mbti || '')) ? b.mbti : '';
       const nd = Math.max(1, Math.min(3, +b.days || 2)), per = Math.max(2, Math.min(5, +b.per || 4));
-      const cand = (Array.isArray(b.places) ? b.places : []).slice(0, 45).map(x => Array.isArray(x) ? [s1(x[0], 40), s1(x[1], 30), s1(x[2], 10)] : null).filter(x => x && /^[\w]+$/.test(x[0]) && x[1]);
+      const cand = (Array.isArray(b.places) ? b.places : []).slice(0, 45).map(x => Array.isArray(x) ? [s1(x[0], 40), s1(x[1], 30), s1(x[2], 10), s1(x[3], 50)] : null).filter(x => x && /^[\w]+$/.test(x[0]) && x[1]);
       if (!region || cand.length < 3) return json(req, { error: 'bad_input' }, 400);
       const ids = new Set(cand.map(x => x[0]));
-      const key = new Request('https://ai-cache.aroundtool/course/' + await sha(JSON.stringify(['v1', region, wish, mbti, nd, per, cand.map(x => x[0])])));
+      const key = new Request('https://ai-cache.aroundtool/course/' + await sha(JSON.stringify(['v2', region, wish, mbti, nd, per, cand.map(x => x[0])])));
       const hit = await caches.default.match(key); if (hit) return json(req, await hit.json());
       const CAT = { nature: '자연', palace: '역사·문화', food: '맛집', fun: '놀거리', shop: '쇼핑·거리', night: '야경', cafe: '카페' };
-      const list = cand.map(x => `${x[0]} | ${x[1]} | ${CAT[x[2]] || x[2]}`).join('\n');
+      const list = cand.map(x => `${x[0]} | ${x[1]} | ${CAT[x[2]] || x[2]}${x[3] ? ' | ' + x[3] : ''}`).join('\n');
       const who = [mbti ? `MBTI ${mbti} 성향` : '', wish ? `요청: "${wish}"` : ''].filter(Boolean).join(', ') || '특별한 요청 없음';
       const messages = [
-        { role: 'system', content: "너는 여행 사이트 어라운드툴 K링크의 여행 캐릭터 '떠몽이'야. 주어진 후보 장소 목록에서만 골라 날짜별 여행 코스를 만든다. 후보에 없는 장소는 절대 쓰지 않는다. 같은 장소를 두 번 쓰지 않는다. 하루에 맛집은 하나 이하로 넣는다. why 는 그 장소를 고른 까닭을 한국어 존댓말 한 문장(25자 안팎)으로, 숫자·가격·시간 없이 쓴다. note 는 코스 전체를 떠몽이 말투로 한 문장. 반드시 JSON 하나만 출력한다: {\"days\":[[{\"id\":\"후보 id\",\"why\":\"...\"}]],\"note\":\"...\"}" },
-        { role: 'user', content: `${region} ${nd}일 여행, 하루 ${per}곳 안팎. ${who}.\n후보 (id | 이름 | 종류):\n${list}` }
+        { role: 'system', content: "너는 여행 사이트 어라운드툴 K링크의 여행 캐릭터 '떠몽이'야. 주어진 후보 장소 목록에서만 골라 날짜별 여행 코스를 만든다. 후보에 없는 장소는 절대 쓰지 않는다. 같은 장소를 두 번 쓰지 않는다. 하루에 맛집은 하나 이하로 넣는다. why 는 그 장소를 고른 까닭을 한국어 존댓말 한 문장(25자 안팎)으로 쓴다. 요청과 성향 중 무엇에 맞췄는지 드러나게, 후보의 어라운드툴 소개에 있는 내용만 근거로 쓰고 숫자·가격·시간은 쓰지 않는다. note 는 코스 전체가 요청·성향에 어떻게 맞는지 떠몽이 말투(~해요)로 한 문장. 반드시 JSON 하나만 출력한다: {\"days\":[[{\"id\":\"후보 id\",\"why\":\"...\"}]],\"note\":\"...\"}" },
+        { role: 'user', content: `${region} ${nd}일 여행, 하루 ${per}곳 안팎. ${who}.\n후보 (id | 이름 | 종류 | 어라운드툴 소개):\n${list}` }
       ];
       let out = null;
       for (const m of ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct']) {
