@@ -342,6 +342,7 @@ LEGACY_REDIRECTS = {
     "sul-anju.html": "yeonsu-sul-anju.html", "cafe.html": "yeonsu-cafe.html",
     "hambak.html": "yeonsu-hambak.html", "daily_calorie_calculator.html": "calorie_calculator.html",
 }
+MBTI_FILE = "mbti-travel-test.html"
 UNTOUCHED = {"portfolio.html", "po.html", "Portfolio.dc.html", "stats.html", "categories-section.html"}
 
 UPDATES = [  # (날짜, 말머리, 제목, 링크)
@@ -603,6 +604,11 @@ def register_misc():
         title, desc = head_info(f) if os.path.exists(f) else ("", "")
         PAGES[f] = dict(file=f, section=sec, name=name, short=name, desc=desc, date=TODAY, old_title=title)
     PAGES["sitemap.html"]["date"] = TODAY
+    # 2026-12-18 대표 지시: MBTI 여행 성향 테스트 (독립 페이지, scripts/mbti_test/src.html)
+    PAGES[MBTI_FILE] = dict(file=MBTI_FILE, section="test", name="MBTI 여행 성향 테스트", short="MBTI 여행 테스트",
+                            title="MBTI 여행 성향 테스트 — 나에게 맞는 여행 스타일과 맞춤 일정",
+                            desc="12문항으로 알아보는 MBTI 여행 성향 테스트. 16가지 MBTI를 8가지 여행 떠몽이 유형으로 나누고, 어울리는 여행지와 예상 경비가 담긴 맞춤 일정까지 무료로 보여 줍니다.",
+                            date="2026-12-18")
     for post in POSTS:
         f = f"shop-{post['slug']}.html"
         PAGES[f] = dict(file=f, section="connect", name=post["product"], short=post.get("short") or post["product"],
@@ -875,6 +881,8 @@ def crumbs_for(p):
     elif s == "connect":
         k = kind_of(p)
         c += [("추천 모음", "/connect.html"), (KINDS[k], f"/connect.html#{k}"), (p["name"], None)]
+    elif s == "test":
+        c += [("여행", "/travel.html"), (p["name"], None)]
     elif s in ("info",):
         c += [(p["name"], None)]
     elif s.startswith("hub-") or s == "util":
@@ -1271,7 +1279,7 @@ SHOP_TOPIC_BY_SECTION = {
 SHOP_TOPIC_BY_GUIDE = {
     "guide-annual-leave-rules": ["fukuoka-3days", "danang-5days", "west-europe-3-10days"],
 }
-SHOP_PROMO_SKIP = {"connect", "hub-connect", "info", "util", "home"}
+SHOP_PROMO_SKIP = {"connect", "hub-connect", "info", "util", "home", "test"}
 
 
 def shop_og(post):
@@ -3103,17 +3111,12 @@ def build_home():
     prep_guides = "".join(f'<li><a href="/guide-{g["slug"]}.html">{esc(PAGES["guide-" + g["slug"] + ".html"]["name"])}</a></li>' for g in travel_guides()[:6])
     tsits = "".join(f'<div class="ah-sit"><p>{esc(t)}</p><ul>' + "".join(f'<li><a href="/{x}.html">{esc(tool_name(x))}</a></li>' for x in xs if x + ".html" in PAGES) + "</ul></div>"
                     for t, xs in HOME_TRIP_SITUATIONS)
-    content = f"""<section class="ah-khero" aria-labelledby="ah-h1">
-  <div class="ah-khero-tx">
-    <p class="ah-khero-eb"><span class="ah-klink-mark">{K_MARK}</span><span><b>K링크</b> 여행 일정 플래너</span></p>
-    <h1 id="ah-h1">가고 싶은 곳만 고르면 <br>여행 일정이 나와요</h1>
-    <p class="ah-khero-lead">지도에서 장소만 저장하면 날짜별 코스와 입장료·식비·교통 예상 경비, 숙소 위치까지 자동으로 짜 드려요.</p>
-    <ol class="ah-kauto" aria-label="K링크로 여행 준비하는 순서"><li><i>1</i>장소 고르기</li><li><i>2</i>코스 자동</li><li><i>3</i>경비 자동 계산</li></ol>
-    <a class="ah-khero-cta ah-kgo" href="/klink/"><span class="ah-kgo-t">K링크 이용하기</span><span class="ah-kgo-s">코스부터 경비까지 한 번에</span><span class="ah-kgo-ar" aria-hidden="true">→</span></a>
-  </div>
-  <div class="ah-kbox" aria-label="K링크 여행지 바로 가기">{dest}</div>
-</section>
-<a class="ah-banner" href="/tojeong_bigyeol_2027.html"><span class="ah-banner-ic" aria-hidden="true">🐑</span><span class="ah-banner-tx"><b>2027 토정비결 무료로 보기</b><span>정미년 붉은 양의 해, 음력 생일만 넣으면 나의 괘가 나와요</span></span><span class="ah-banner-go">운세 보기 ›</span></a>
+    # ── 2026-12-18 대표 지시: 홈 맨 위는 같은 크기 배너 3개(K링크 → MBTI 여행 성향 테스트 → 2027 토정비결). 홈 h1 문구는 그대로 K링크 배너 설명 자리에 ──
+    content = f"""<div class="ah-bns">
+<a class="ah-bn is-kl" href="/klink/"><span class="ah-bn-ic" aria-hidden="true">{K_MARK}</span><span class="ah-bn-tx"><b>K링크 여행 일정 플래너</b><h1 id="ah-h1">가고 싶은 곳만 고르면<br class="ah-bn-m"> 여행 일정이 나와요</h1></span><span class="ah-bn-go" aria-hidden="true"><i>›</i><em>일정 짜기 ›</em></span></a>
+<a class="ah-bn is-mt" href="/{MBTI_FILE}"><span class="ah-bn-ic" aria-hidden="true"><img src="/klink/img/ttmong.webp" alt="떠몽이 캐릭터" width="52" height="52" loading="eager"></span><span class="ah-bn-tx"><b>MBTI 여행 성향 테스트</b><span>12문항, 나는 어떤 여행 떠몽이?</span></span><span class="ah-bn-go" aria-hidden="true"><i>›</i><em>테스트 하기 ›</em></span></a>
+<a class="ah-bn is-tj" href="/tojeong_bigyeol_2027.html"><span class="ah-bn-ic" aria-hidden="true">🐑</span><span class="ah-bn-tx"><b>2027 토정비결</b><span>음력 생일만 넣으면 무료로</span></span><span class="ah-bn-go" aria-hidden="true"><i>›</i><em>운세 보기 ›</em></span></a>
+</div>
 <div class="ah-row">
   <section class="ah-card" aria-labelledby="ah-trip">
     <div class="ah-head"><h2 id="ah-trip">여행 코스 가이드</h2><a href="/travel.html">전체 {len(TRIP_PAGES)}곳</a></div>
@@ -3370,6 +3373,52 @@ def build_search():
 </header>
 <div class="at-page"><ul class="at-results" id="at-search-results"></ul></div>"""
     write("search.html", page_shell(p, content, board=False, robots="noindex, follow"))
+
+
+MBTI_FAQ = [
+    ("MBTI 여행 성향 테스트는 무료인가요?", "네. 가입이나 결제 없이 바로 할 수 있어요. 12문항에 답하면 결과와 맞춤 일정이 나와요."),
+    ("공식 MBTI 검사인가요?", "아니요. MBTI의 4가지 성향 축을 여행 상황에 빗대 본 재미용 테스트예요. 정확한 성격 유형은 공식 검사로 확인하세요."),
+    ("결과는 몇 가지로 나오나요?", "16가지 MBTI 코드가 나오고, 비슷한 여행 스타일끼리 묶어 8가지 여행 떠몽이 유형으로 보여 줘요."),
+    ("맞춤 일정과 경비는 어떻게 계산하나요?", "K링크의 장소 데이터(머무는 시간·입장료)로 유형에 맞는 장소를 고르고, 식사는 한 끼 약 1만 2천 원 기본값으로 더해요. 예상값이라 실제와 다를 수 있어요."),
+    ("어떤 여행지 일정을 받을 수 있나요?", "지금은 서울·부산·제주·경주·강릉 5곳이에요. 다른 지역은 K링크에서 직접 코스를 짤 수 있어요."),
+]
+
+
+def build_mbti_test():
+    """2026-12-18 대표 지시: MBTI 여행 성향 테스트 독립 페이지. 사이트 CSS와 섞이지 않게 테스트 자체 스타일로 만들고,
+    머리말(SEO 메타·구조화 데이터·GA·GTM)만 사이트 공통을 쓴다."""
+    src_p = os.path.join(ROOT, "scripts/mbti_test/src.html")
+    if not os.path.exists(src_p):
+        return
+    p = PAGES[MBTI_FILE]
+    src = open(src_p, encoding="utf-8").read()
+    places = open(os.path.join(ROOT, "scripts/mbti_test/places.json"), encoding="utf-8").read().strip()
+    types = re.findall(r"(\w{3}):\{id:'\w{3}',mb:\['(\w{4})', '(\w{4})'\],name:'([^']+)'.*?one:'([^']+)'", src)
+    rows = "".join(f"<tr><th>{a} · {b}</th><td>{esc(n)}</td><td>{esc(o)}</td></tr>" for _, a, b, n, o in types)
+    seo = f"""<section class="seo" aria-labelledby="seo-h">
+<style>.seo{{margin-top:28px;background:var(--card);border-radius:24px;padding:22px 18px;font-size:15px;line-height:1.7}}.seo h2{{font-size:22px;margin:22px 0 8px}}.seo h2:first-child{{margin-top:0}}
+.seo table{{width:100%;border-collapse:collapse;font-size:14px}}.seo th,.seo td{{text-align:left;vertical-align:top;padding:8px 6px;border-top:1px solid var(--line)}}.seo th{{white-space:nowrap;color:var(--brand)}}
+.seo ul{{padding-left:1.1em;margin:0}}.seo details{{border-top:1px solid var(--line);padding:10px 0}}.seo summary{{font-weight:700;cursor:pointer}}.seo .tm{{font-size:13px;color:var(--sub);margin-top:16px}}
+.wrap:has(#v-intro:not(.on)) .seo{{display:none}}</style>
+<h2 id="seo-h">MBTI 여행 성향 테스트는 이렇게 진행돼요</h2>
+<p>12개 질문에 두 가지 중 하나를 고르면 끝나요. 질문은 MBTI의 4가지 축마다 3문항씩이고, 답에 따라 <b>16가지 MBTI 코드</b>와 <b>8가지 여행 떠몽이</b> 유형이 나와요. 결과 화면에서 여행지·날짜·인원·예산을 고르면 성향에 맞춘 일정과 예상 경비도 받아 볼 수 있어요.</p>
+<h2>4가지 축이 여행에서 뜻하는 것</h2>
+<ul><li><b>E · I</b> — 북적이는 핫플을 도는 액티브형인지, 조용히 쉬는 힐링형인지</li><li><b>S · N</b> — 검증된 인기 명소를 고르는지, 새로운 풍경을 찾는지</li><li><b>T · F</b> — 시간과 가성비를 따지는지, 분위기와 감성을 따지는지</li><li><b>J · P</b> — 일정표를 미리 짜는지, 그날 기분대로 움직이는지</li></ul>
+<h2>MBTI별 여행 떠몽이 8가지</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>MBTI</th><th>떠몽이</th><th>여행 스타일</th></tr></thead><tbody>{rows}</tbody></table></div>
+<h2>자주 묻는 질문</h2>
+{"".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in MBTI_FAQ)}
+<p class="tm">이 테스트는 공식 MBTI 검사가 아니며, MBTI는 해당 상표권자의 등록 상표예요. 어라운드툴은 상표권자와 관련이 없어요. 일정의 경비는 예상값이라 실제와 다를 수 있어요.</p>
+<p class="tm"><a href="/klink/">K링크 여행 일정 플래너</a> · <a href="/travel.html">여행 코스 가이드</a> · <a href="/">어라운드툴 홈</a></p>
+</section>"""
+    src = src.replace("__PLACES__", places).replace("<!-- at:mbti-seo -->", seo)
+    app = {"@type": "WebApplication", "name": p["name"], "url": url_of(MBTI_FILE), "applicationCategory": "EntertainmentApplication",
+           "operatingSystem": "All", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}
+    assets = assets_block(p, page_ld(p, [app, faq_ld(MBTI_FAQ)]))
+    assets = re.sub(r'<link rel="stylesheet" href="/assets/site\.css[^"]*">\n', "", assets)
+    head = (head_block(p) + '\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">\n' + assets)
+    html = '<!DOCTYPE html>\n<html lang="ko">\n<head>\n' + head + "\n" + src.replace("<!-- at:mbti-head -->", "", 1)
+    write(MBTI_FILE, html)
 
 
 def build_404():
@@ -3715,7 +3764,7 @@ def main():
     for _, _, _, gus in FOOD_AREAS:
         for pre, _ in gus:
             build_gu_hub(PAGES[pre + ".html"])
-    generated = {pre + ".html" for _, _, _, gus in FOOD_AREAS for pre, _ in gus} | {"index.html", "food.html", "tools.html", "search.html", "404.html", "sitemap.html", "connect.html"} | {s + ".html" for s in CALCS} | {q["file"] for q in SHOP} | {f"guide-{g['slug']}.html" for g in GUIDES}
+    generated = {pre + ".html" for _, _, _, gus in FOOD_AREAS for pre, _ in gus} | {"index.html", "food.html", "tools.html", "search.html", "404.html", "sitemap.html", "connect.html"} | {s + ".html" for s in CALCS} | {q["file"] for q in SHOP} | {f"guide-{g['slug']}.html" for g in GUIDES} | {MBTI_FILE}
     for f, p in PAGES.items():
         if f in generated or f in UNTOUCHED:
             continue
@@ -3729,6 +3778,7 @@ def main():
     build_tools_hub()
     build_search()
     build_404()
+    build_mbti_test()
     build_sitemap_html()
     build_redirects()
     mark_untouched_noindex()
