@@ -124,7 +124,7 @@ export default {
       const cand = (Array.isArray(b.places) ? b.places : []).slice(0, 45).map(x => Array.isArray(x) ? [s1(x[0], 40), s1(x[1], 30), s1(x[2], 10), s1(x[3], 90), s1(x[4], 20)] : null).filter(x => x && /^\w+$/.test(x[0]) && x[1]);
       if (!region || cand.length < 3) return json(req, { error: 'bad_input' }, 400);
       const ids = new Set(cand.map(x => x[0]));
-      const key = new Request('https://ai-cache.aroundtool/course/' + await sha(JSON.stringify(['v5', region, wish, mbti, nd, caps.join(''), pace, crowd, comp, mon, cand.map(x => x[0])])));
+      const key = new Request('https://ai-cache.aroundtool/course/' + await sha(JSON.stringify(['v6', !!b.ov, region, wish, mbti, nd, caps.join(''), pace, crowd, comp, mon, cand.map(x => x[0])])));
       if (!b.debug) { const hit = await caches.default.match(key); if (hit) return json(req, await hit.json()); }
       const R = mbti ? [
         mbti[0] === 'E' ? '공간: 시장·야시장·체험·활기찬 거리 같은 곳 비중을 높인다' : '공간: 한적한 카페·숲길·공원·작은 전시처럼 붐비지 않는 곳을 우선한다',
@@ -135,7 +135,7 @@ export default {
       const rules = [...R,
         `밀도: ${{ relax: '여유롭게', normal: '보통', full: '빡빡하게' }[pace]} · 날짜별 장소 수를 꼭 지킨다: ${caps.map((c, i) => `${i + 1}일차 ${c}곳`).join(', ')} (맛집 제외, 맛집은 하루 하나 더 넣어도 된다)`,
         `분위기: ${{ quiet: '한적한 곳 위주', mix: '한적한 곳과 활기찬 곳을 섞어', hot: '활기찬 핫플 위주' }[crowd]} (성향보다 이 선택을 우선)`,
-        comp ? `동행: ${comp}` : '', `계절: ${season}`, wish ? `요청(가장 우선): ${wish}` : ''].filter(Boolean);
+        comp ? `동행: ${comp}` : '', b.ov ? '' : `계절: ${season}`, wish ? `요청(가장 우선): ${wish}` : ''].filter(Boolean);
       const CAT = { nature: '자연', palace: '역사·문화', food: '맛집', fun: '놀거리', shop: '쇼핑·거리', night: '야경', cafe: '카페' };
       const list = cand.map(x => `${x[0]} / ${x[1]} / ${CAT[x[2]] || x[2]}${x[4] ? ' / ' + x[4] : ''}${x[3] ? ' / ' + x[3] : ''}`).join('\n');
       const messages = [

@@ -19,14 +19,14 @@ function myMbti() {
   const id = (v.mbti[0] === 'E' ? 'A' : 'R') + (v.mbti[1] === 'S' ? 'C' : 'N') + (v.mbti[3] === 'J' ? 'J' : 'F');
   return Object.assign({ mbti: v.mbti, id }, MBTI_T[id]);
 }
-const mbtiOn = r => S.lang === 'ko' && r && !isOv(r) ? myMbti() : null;   // 국내 지역·한국어 화면에서만
+const mbtiOn = r => S.lang === 'ko' && r ? myMbti() : null;   // 한국어 화면에서 (2026-12-18 해외도)
 const mbtiW = (t, p) => (t.w[p.c] || .5) - (p.far ? .8 : 0);
 /* 위쪽 칩: 내 여행 성향(있을 때만). 누르면 테스트 결과 다시 보기 */
 function mbtiChip() { const t = S.lang === 'ko' ? myMbti() : null; return t ? `<a class="v2-chip mb-chip" href="/mbti-travel-test.html" title="${esc(t.name)}">${esc(t.mbti)}</a>` : ''; }
 function mbtiCard() { return ''; }
 /* 지역 화면: 기존 '추천 코스 바로 담기' 옆 'AI 맞춤 코스' — 어라운드툴 장소·소개 + 내 성향 + (선택) 하고 싶은 것 */
 function mbtiCourseBtn(r) { return ''; }
-function aiCourseBtn(r) { return S.lang === 'ko' && r && !isOv(r) ? `<button class="btn block rh-ai" data-act="aiCourseAsk" data-v="${r}"><span class="ai-b">AI</span>AI 맞춤 코스 받기</button>` : ''; }
+function aiCourseBtn(r) { return S.lang === 'ko' && r ? `<button class="btn block rh-ai" data-act="aiCourseAsk" data-v="${r}"><span class="ai-b">AI</span>AI 맞춤 코스 받기</button>` : ''; }
 const AI_API = 'https://aroundtool-api.aroundtool.workers.dev';
 ACT.aiCourseAsk = r => {
   const t = myMbti(), tags = ['바다 보며 쉬기', '맛집 위주', '덜 걷기', '사진 명소', '비 오는 날'];
@@ -71,7 +71,7 @@ async function aiCourse(r, A) {
   let j = null;
   try {
     const res = await fetch(AI_API + '/ai/course', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ region: rn(r), wish: A.wish, mbti: t ? t.mbti : '', days: nd, caps, pace: A.pace, crowd: A.crowd, comp: A.comp, month: +String(S.trip.start).slice(5, 7) || 0,
+      body: JSON.stringify({ region: (isOv(r) ? countryName(REGIONS[r].cc) + ' ' : '') + rn(r), ov: isOv(r) ? 1 : 0, wish: A.wish, mbti: t ? t.mbti : '', days: nd, caps, pace: A.pace, crowd: A.crowd, comp: A.comp, month: +String(S.trip.start).slice(5, 7) || 0,
         places: all.map(p => [p.id, pn(p.id), p.c, info(p), p.dist ? dn(p.dist) : '']) }) });
     j = res.ok ? await res.json() : null;
   } catch (e) {}
