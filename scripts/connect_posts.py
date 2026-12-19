@@ -1055,3 +1055,37 @@ for _p in POSTS:
     for _i, _x in enumerate(_b):
         if "vx-check" in _x:
             _b[_i] = _x.replace("</li></ul></section>", "</li><li><b>%s</b><span>%s</span></li></ul></section>" % _m["check"])
+
+# 2026-12-19 추천 잡지형 고도화(블로그형) — 갤럭시 Z폴드8·건전지 AA 10입·메쉬 의자
+# 근거: 삼성전자 뉴스룸 보도자료(news.samsung.com/kr, 2026-07-22 게시)·뉴스룸 기사(2026-09-09 게시),
+#       정책브리핑 정책기자단 기사(korea.kr newsId=148973278, 2026-10-13 게시),
+#       한국산업안전보건공단 기술지원규정 E-G-3-2025(2025-03-26 공표). 모두 2026-12-19 확인.
+_MAG_1219 = {
+    "galaxy-z-fold8-256": dict(
+        first="갤럭시 Z폴드8은 삼성전자 발표 기준 201g, 메인 화면 7.6형 4:3, 배터리 4,800mAh이고, 같은 날 나온 폴드8 울트라(215g, 8.0형, 5,000mAh)와 사양이 달라요.",
+        table="<h2>갤럭시 Z폴드8 vs 폴드8 울트라 사양표</h2><p>삼성전자 뉴스룸 보도자료(2026년 7월 22일)에 적힌 수치만 옮겼어요.</p><div class='at-table'><table><thead><tr><th>항목</th><th>폴드8</th><th>폴드8 울트라</th></tr></thead><tbody><tr><td>메인 화면</td><td>7.6형 4:3</td><td>8.0형 20:18</td></tr><tr><td>커버 화면</td><td>5.5형 10:16</td><td>6.5형 21:9</td></tr><tr><td>무게</td><td>201g</td><td>215g</td></tr><tr><td>배터리</td><td>4,800mAh</td><td>5,000mAh</td></tr><tr><td>후면 카메라</td><td>5천만·5천만</td><td>2억·5천만·1천만</td></tr></tbody></table></div>",
+        info="<h2>무게는 이렇게 측정한 값이에요</h2><p>삼성전자는 폴드8의 201g이 보호 케이스와 액세서리를 뺀 무게이고 2026년 7월 22일 기준 내부 조사 결과라고 밝혔어요. 케이스를 씌우면 그보다 무거워져요.</p><h2>모델 이름 확인이 먼저예요</h2><p>폴드8과 폴드8 울트라는 화면 크기·비율과 카메라 구성이 달라서, 상품 이름에 ‘울트라’가 붙었는지부터 보세요. 국내 출시는 2026년 8월 7일부터 순차적으로 시작됐다고 안내됐어요.</p><p>사양 원문은 <a href='https://news.samsung.com/kr/삼성전자-갤럭시-z-폴드8-울트라·폴드8·플립8-등-폴더' rel='noopener' target='_blank'>삼성전자 뉴스룸 보도자료</a>와 <a href='https://news.samsung.com/kr/201g의-비밀-갤럭시-z-폴드8이-세상에서-가장-가벼운-폴' rel='noopener' target='_blank'>무게 설명 기사</a>(2026년 12월 19일 확인)에서 볼 수 있어요.</p>",
+        check=("화면 크기", "7.6형 폴드8인지 8.0형 울트라인지")),
+    "aa-battery-10pack": dict(
+        first="건전지 AA 10입은 다 쓴 뒤 종량제 봉투가 아니라 건전지 수거함이나 폐가전 수거함에 버려야 하고, 알카라인·망간은 1.5V, 충전지는 1.2V로 전압이 달라요.",
+        table="<h2>AA 건전지 종류별 전압 정리표</h2><p>이 글 그림에서 정리한 종류를 한 표로 모았어요.</p><div class='at-table'><table><thead><tr><th>종류</th><th>전압</th><th>맞는 곳</th></tr></thead><tbody><tr><td>알카라인</td><td>1.5V</td><td>생활 기기</td></tr><tr><td>망간</td><td>1.5V</td><td>전력 적은 기기</td></tr><tr><td>니켈수소 충전지</td><td>1.2V</td><td>여러 번 충전</td></tr><tr><td>리튬 1차</td><td>1.5V</td><td>추위에 강한 편</td></tr></tbody></table></div>",
+        info="<h2>다 쓴 건전지는 이렇게 버려요</h2><p>정책브리핑에 실린 정책기자단 기사(2026년 10월 13일)는 폐건전지를 전지 수거함이나 폐가전 수거함에 버리라고 안내해요. 종량제 봉투나 플라스틱·비닐 수거함에 버리면 압축·파손 과정에서 폭발과 화재 위험이 크다고 해요.</p><p>보조배터리처럼 배터리가 들어 있는 제품은 무리하게 분리하지 말고 통째로 전용 수거함에 버리세요. 가까운 수거함은 기사에서 안내한 분리배출 누리집에서 위치로 찾을 수 있어요. 원문은 <a href='https://www.korea.kr/news/policyNewsView.do?newsId=148973278' rel='noopener' target='_blank'>정책브리핑</a>(2026년 12월 19일 확인)에서 볼 수 있어요.</p>",
+        check=("배출 장소", "건전지·폐가전 수거함에, 종량제 봉투는 안 돼요")),
+    "mesh-office-chair": dict(
+        first="사무용 메쉬 책상 의자는 한국산업안전보건공단 기준으로 앉는 면이 바닥에서 35~52cm 사이로 조절되고, 등받이와 팔걸이도 조절되는 것이 좋아요.",
+        table="<h2>사무용 의자 기준표</h2><p>한국산업안전보건공단 기술지원규정(2025년 3월 26일 공표)에 적힌 의자 기준만 옮겼어요.</p><div class='at-table'><table><thead><tr><th>항목</th><th>공단 기준</th></tr></thead><tbody><tr><td>좌판 높이</td><td>35~52cm 조절</td></tr><tr><td>좌판 깊이</td><td>38~42cm</td></tr><tr><td>좌판 너비</td><td>43cm보다 넓게</td></tr><tr><td>등받이</td><td>높이·각도 조절</td></tr><tr><td>팔걸이</td><td>높이·위치 조절</td></tr></tbody></table></div>",
+        info="<h2>앉았을 때는 이렇게 맞춰요</h2><p>같은 규정은 발바닥 전체가 바닥에 닿게 하고, 무릎은 약 90도로 맞추라고 해요. 의자 앞부분과 종아리 사이에는 손가락이 들어갈 만한 틈을 두라고 안내해요.</p><p>연속 작업은 1시간을 넘기지 않게 하고, 1시간마다 5~10분 쉬기를 권장해요. 원문은 <a href='https://portal.kosha.or.kr/openapi/v1/file/down/FL000213802147603167899/3' rel='noopener' target='_blank'>한국산업안전보건공단 기술지원규정</a>(2026년 12월 19일 확인)에서 볼 수 있어요.</p>",
+        check=("좌판 치수", "높이 35~52cm 조절, 깊이 38~42cm인지")),
+}
+for _p in POSTS:
+    _m = _MAG_1219.get(_p["slug"])
+    if not _m:
+        continue
+    _p["updated"] = "2026-12-19"
+    _p["mag"] = True
+    _b = _p["body"]
+    _b.insert(1, _m["first"])
+    _b.insert(_b.index("{img2}"), _m["table"] + _m["info"])
+    for _i, _x in enumerate(_b):
+        if "vx-check" in _x:
+            _b[_i] = _x.replace("</li></ul></section>", "</li><li><b>%s</b><span>%s</span></li></ul></section>" % _m["check"])
