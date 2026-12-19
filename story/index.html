@@ -185,7 +185,7 @@ function regionSelect(id,val,allLabel){
 }
 function card(p){
   var cover=p.photos&&p.photos[0];
-  var txt=h('div',null,[h('h2',{text:p.title}),h('div',{class:'meta'},[rname(p.region)?h('span',{class:'chip',text:rname(p.region)}):null,isOp(p)?h('span',{class:'chip op',text:'운영자 추천'}):null,p.author_pic?h('img',{class:'av',src:p.author_pic,alt:''}):null,h('span',{text:p.author||'여행자'}),h('span',{text:'· '+ago(p.created_at)+' · 조회 '+p.views})])]);
+  var txt=h('div',null,[h('h2',{text:p.title}),h('div',{class:'meta'},[rname(p.region)?h('span',{class:'chip',text:rname(p.region)}):null,isOp(p)?h('span',{class:'chip op',text:'최근 인기 여행지'}):null,p.author_pic?h('img',{class:'av',src:p.author_pic,alt:''}):null,h('span',{text:p.author||'여행자'}),h('span',{text:'· '+ago(p.created_at)+' · 조회 '+p.views})])]);
   return link('/story/?id='+p.id,'card'+(cover?'':' np'),[txt,cover?h('img',{class:'th',src:cover,alt:'',loading:'lazy'}):null]);
 }
 function viewList(q){
@@ -248,7 +248,7 @@ function viewPost(id){
     var art=h('article',{class:'post'});
     art.appendChild(h('h1',{text:p.title}));
     art.appendChild(h('div',{class:'meta'},[rname(p.region)?(RN[p.region]?link('/story/?region='+p.region,'chip',[RN[p.region]]):h('span',{class:'chip',text:rname(p.region)})):null,p.author_pic?h('img',{class:'av',src:p.author_pic,alt:''}):null,h('span',{text:p.author||'여행자'}),h('span',{text:'· '+ago(p.created_at)+' · 조회 '+p.views}),stBadge(p.status)]));
-    if(isOp(p))art.appendChild(h('p',{class:'opnote',text:'운영자 추천 · 직접 다녀온 후기가 아니라, 공식 관광 안내를 바탕으로 고른 추천 여행 코스예요.'}));
+    if(isOp(p))art.appendChild(h('p',{class:'opnote',text:'최근 인기 여행지 · 어라운드툴 운영자가 공식 관광 안내를 바탕으로 고른 추천 코스예요. 직접 다녀온 후기가 아니에요.'}));
     var ph=h('div',{class:'ph'});(p.photos||[]).forEach(function(u,i){ph.appendChild(h('img',{src:u,alt:p.title+' 사진 '+(i+1),loading:i?'lazy':'eager'}))});
     if(p.photos&&p.photos.length)art.appendChild(ph);
     art.appendChild(h('div',{class:'body',text:p.body}));
