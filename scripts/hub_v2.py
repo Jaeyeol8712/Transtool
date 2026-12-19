@@ -239,9 +239,10 @@ def shop():
         return f'<a href="/shop-{e(s)}.html" class="{"x" if i >= 6 else ""}"><span class="ph"{st} role="img" aria-label="{e(p.get("product") or p["title"])}"></span><b>{e(p["title"])}</b><span class="bt">{bt}</span></a>'
     prod = [p for p in live if p.get('kind', 'product') != 'travel']
     trv = [p for p in live if p.get('kind') == 'travel']
-    body = '<div class="hub-tabs" role="tablist">' + f'<button type="button" class="on" data-t="g0">제품 추천 {len(prod)}</button><button type="button" data-t="g1">여행 추천 {len(trv)}</button></div>'
-    body += '<div class="hub-shop hub-g" data-k="g0">' + ''.join(card(p, i) for i, p in enumerate(prod)) + '</div>'
-    body += '<div class="hub-shop hub-g" data-k="g1" hidden>' + ''.join(card(p, i) for i, p in enumerate(trv)) + '</div><button type="button" class="hub-more">더 보기</button>'
+    # 2026-12-19 대표: 여행 추천을 왼쪽·먼저 보이게
+    body = '<div class="hub-tabs" role="tablist">' + f'<button type="button" class="on" data-t="g0">여행 추천 {len(trv)}</button><button type="button" data-t="g1">제품 추천 {len(prod)}</button></div>'
+    body += '<div class="hub-shop hub-g" data-k="g0">' + ''.join(card(p, i) for i, p in enumerate(trv)) + '</div>'
+    body += '<div class="hub-shop hub-g" data-k="g1" hidden>' + ''.join(card(p, i) for i, p in enumerate(prod)) + '</div><button type="button" class="hub-more">더 보기</button>'
     return body
 
 
