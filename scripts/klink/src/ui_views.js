@@ -61,13 +61,13 @@ function flagPill(f) {
 /* 2026-12-14 일정 화면 개선(대표 확인 샘플): 여행 제목 문장 + 한 줄 설명, 날짜 카드(그날 갈 곳 미리보기) 누르면 상세 열림, 다음 할 일 3개, '다시 짜기'는 확인 후 */
 const PL_T = {
   ko: { title: (r, nt) => `${r} ${nt} 여행`, ex: n => `장소 ${n}곳을 가까운 곳끼리 날짜별로 나눴어요`, tap: '날짜를 누르면 그날 동선이 열려요', free: '자유 일정',
-    move: d => `이동 ${d}`, color: '번호 색은 지도 위 동선 색과 같아요', send: '지도 앱으로', share: '공유하기', img: '이미지 저장', replan: '자동으로 다시 나누기', replanQ: '자동으로 다시 나누면 직접 바꾼 순서가 처음 자동 일정으로 돌아가요. 계속할까요?' },
+    move: d => `이동 ${d}`, far: d => `오가는 길 ${d} 따로`, color: '번호 색은 지도 위 동선 색과 같아요', send: '지도 앱으로', share: '공유하기', img: '이미지 저장', replan: '자동으로 다시 나누기', replanQ: '자동으로 다시 나누면 직접 바꾼 순서가 처음 자동 일정으로 돌아가요. 계속할까요?' },
   en: { title: (r, nt) => `${r} · ${nt}`, ex: n => `${n} places grouped by distance, split by day`, tap: 'Tap a day to open its route', free: 'Free time',
-    move: d => `${d} moving`, color: 'Number colors match the route colors on the map', send: 'Map app', share: 'Share', img: 'Save image', replan: 'Re-split automatically', replanQ: 'Re-splitting resets any order you changed by hand. Continue?' },
+    move: d => `${d} moving`, far: d => `+${d} getting there`, color: 'Number colors match the route colors on the map', send: 'Map app', share: 'Share', img: 'Save image', replan: 'Re-split automatically', replanQ: 'Re-splitting resets any order you changed by hand. Continue?' },
   zh: { title: (r, nt) => `${r} ${nt}`, ex: n => `${n} 个地点已按距离分配到每天`, tap: '点击日期查看当天路线', free: '自由活动',
-    move: d => `交通 ${d}`, color: '编号颜色与地图上的路线颜色相同', send: '地图应用', share: '分享', img: '保存图片', replan: '自动重新分配', replanQ: '重新分配后，手动调整的顺序会恢复为自动行程。继续吗？' },
+    move: d => `交通 ${d}`, far: d => `往返另计 ${d}`, color: '编号颜色与地图上的路线颜色相同', send: '地图应用', share: '分享', img: '保存图片', replan: '自动重新分配', replanQ: '重新分配后，手动调整的顺序会恢复为自动行程。继续吗？' },
   ja: { title: (r, nt) => `${r} ${nt}の旅`, ex: n => `${n}か所を近い場所ごとに日別に分けました`, tap: '日付をタップするとその日のルートが開きます', free: '自由行動',
-    move: d => `移動 ${d}`, color: '番号の色は地図上のルートの色と同じです', send: '地図アプリへ', share: '共有', img: '画像を保存', replan: '自動で分け直す', replanQ: '分け直すと手動で変えた順番が自動の日程に戻ります。続けますか？' }
+    move: d => `移動 ${d}`, far: d => `往復 ${d} 別`, color: '番号の色は地図上のルートの色と同じです', send: '地図アプリへ', share: '共有', img: '画像を保存', replan: '自動で分け直す', replanQ: '分け直すと手動で変えた順番が自動の日程に戻ります。続けますか？' }
 };
 /* ---------- 2026-12-14 대표: 여행 예산 — 처음에 예산(전체 인원 합계)을 정하고, 일정의 예상 경비와 직접 적은 지출(교통·식비·커피 등)을 빼서 남은 경비를 보여 준다.
    남은 경비로 숙소 1박에 쓸 수 있는 금액을 알려 준다(나중에 아고다 연결 자리). 예상 경비는 국내 일정의 입장료·식사·현지 교통 '약' 값(1인) × 인원. ---------- */
@@ -106,6 +106,13 @@ function budgetCalc(P) {
   const money = +S.trip.money || 0; return { L, by, used, blank, money, left: money - used };
 }
 function daySpend(P, k) { return expList().filter(e => e.d === k && e.amt != null).reduce((a, e) => a + e.amt, 0); }
+/* 2026-12-19 대표(사용성 1단계): 일정 화면은 날짜별 일정을 먼저, 예산은 한 줄로 접어 두고 누르면 펼친다 */
+function budgetFold(P) {
+  const b = budgetCalc(P), over = b.money && b.left < 0;
+  const line = b.money ? `예산 ${esc(manShort(b.money))} · ${over ? `${esc(manShort(Math.abs(b.left)))} 넘어요` : `남은 돈 ${esc(manShort(b.left))}`}` : `${ppl()}명 예상 경비 약 ${esc(manShort(b.used))}`;
+  return `<details class="k-bud-d"${S.ui.budOpen ? ' open' : ''}><summary><span class="t"><b>${line}</b><small>예상값이라 실제와 다를 수 있어요</small></span><span class="go">자세히</span></summary>${budgetBox(P)}</details>`;
+}
+document.addEventListener('toggle', e => { const d = e.target; if (d && d.classList && d.classList.contains('k-bud-d')) { S.ui.budOpen = d.open; } }, true);
 function budgetBox(P) {
   const b = budgetCalc(P);
   const blankTxt = b.blank ? `<span class="blank">금액 비어 있는 항목 ${b.blank}개 (숙소 등)</span>` : '';
@@ -215,7 +222,7 @@ function panelPlan() {
       ${S.course && S.course.ai ? `<p class="k-sum-ex ai-sum"><span class="ai-b">AI</span>떠몽이(A.I)가 고른 코스${S.aiFor && S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)} 성향` : ''}${S.aiFor && S.aiFor.wish ? ` · '${esc(S.aiFor.wish)}'` : ''}${S.aiNote ? `<br><span class="ai-note">${esc(S.aiNote)}</span>` : ''}</p>` : `<p class="k-sum-ex">${esc(PT.ex(allIds.size))}</p>`}
       ${R.length > 1 ? `<div class="route">${route}</div>` : '<div class="route" hidden></div>'}
       <!--ksum-end--></section>
-    ${budgetBox(P)}    ${stale ? `<div class="banner">${ICONS.info.replace('<svg ', '<svg width="20" height="20" style="flex-shrink:0" ')}<span class="grow">${T.stale}</span><button class="btn sm" data-act="genPlan">${T.replanShort}</button></div>` : ''}
+    ${stale ? `<div class="banner">${ICONS.info.replace('<svg ', '<svg width="20" height="20" style="flex-shrink:0" ')}<span class="grow">${T.stale}</span><button class="btn sm" data-act="genPlan">${T.replanShort}</button></div>` : ''}
     ${P.warn && P.warn.k === 'farDep' ? `<div class="banner">${ICONS.warn.replace('<svg ', '<svg width="20" height="20" style="flex-shrink:0" ')}<span class="grow">${T.farDep(rn(P.warn.r), F.dur(P.warn.min))}</span><button class="btn sm ghost" data-act="trip">${T.editTrip}</button></div>` : ''}
     <div class="k-dlist-h">${esc(PT.tap)}</div>
     <div class="k-dlist">${ds.map((d, k) => { const s2 = scheduleDay(P, k), on = k === i && open;
@@ -228,6 +235,7 @@ function panelPlan() {
       <div class="dayacts"><button class="btn sm ghost" data-act="optDay" data-v="${i}">${ICONS.magic}${T.optimize}</button><button class="btn sm ghost" data-act="addStop" data-v="${i}">${ICONS.plus}${T.addStop}</button><button class="btn sm ghost" data-act="expDay" data-v="${i}">+ 이 날 경비 추가</button></div>
     </div>` : ''); }).join('')}</div>
     <p class="k-dlist-note">${esc(PT.color)}</p>
+    ${budgetFold(P)}
     <div class="k-nexts"><button data-act="goSend">${ICONS.pin}<span>${esc(PT.send)}</span></button><button data-act="shareTrip">${ICONS.copy}<span>${esc(PT.share)}</span></button><button data-act="planImage">${ICONS.cal || ''}<span>${esc(PT.img)}</span></button></div>
     <div class="k-replan"><button data-act="replanAsk">${esc(PT.replan)}</button></div>
     ${uns.length ? `<div class="sec"><h3>${T.unsched}</h3><small>${T.unschedSub}</small></div><div class="list">${uns.map(u => { const p = PBY[u.id]; const can = ds.some(d => d.r === p.r);

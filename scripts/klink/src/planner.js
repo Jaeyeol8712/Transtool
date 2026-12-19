@@ -342,7 +342,7 @@ function entriesOf(plan, i) {
 }
 function scheduleDay(plan, i) {
   const day = plan.days[i], r = day.r, pace = PACE[S.trip.pace], L = entriesOf(plan, i), out = [];
-  let t, pos, n = 0, cost = 0, moveMin = 0;
+  let t, pos, n = 0, cost = 0, moveMin = 0, airMin = 0;
   const people = Math.max(1, S.trip.people);
   for (let k = 0; k < L.length; k++) {
     const e = L[k], o = { e, flags: [] };
@@ -358,7 +358,9 @@ function scheduleDay(plan, i) {
     else if (e.k === 'stay' && L[k - 1].k === 'transfer') leg = { mode: REGIONS[r].sub ? 'subway' : 'taxi', min: 15, cost: isOv(r) ? 0 : REGIONS[r].sub ? 1500 : 6000, group: !REGIONS[r].sub, ov: isOv(r) };
     else if (e.k === 'depart') leg = airportLeg(e.ap, pos, r);
     else { const tgt = e.id ? PBY[e.id] : (e.stay || null); leg = tgt ? legBetween(pos, tgt, r) : null; }
-    if (leg && leg.min) { o.leg = leg; moveMin += leg.min; cost += leg.group ? leg.cost / people : leg.cost; }
+    if (leg && leg.min) { o.leg = leg; moveMin += leg.min; cost += leg.group ? leg.cost / people : leg.cost;
+      /* 2026-12-19 대표: 공항·역 오가기와 지역 사이 이동은 '여행지 안 이동'과 나눠 보여 준다 */
+      if (e.k === 'depart' || e.k === 'transfer' || (e.k === 'stay' && (L[k - 1].k === 'arrive' || L[k - 1].k === 'transfer'))) { o.leg.far = true; airMin += leg.min; } }
     const a = t + (leg ? leg.min / 60 : 0);
     if (e.k === 'place' || e.k === 'meal') {
       const p = e.id ? PBY[e.id] : null, dur = p ? p.h : 1;
@@ -384,7 +386,7 @@ function scheduleDay(plan, i) {
     else { o.start = a; o.end = a; pos = e.stay; }
     t = o.end; out.push(o);
   }
-  return { rows: out, cost: Math.round(cost / 100) * 100, moveMin, places: n };
+  return { rows: out, cost: Math.round(cost / 100) * 100, moveMin, airMin, inMin: moveMin - airMin, places: n };
 }
 
 /* ---------- editing ---------- */
