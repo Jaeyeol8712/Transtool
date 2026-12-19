@@ -16,7 +16,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 .top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;min-height:56px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;letter-spacing:-.01em}
-.logo img{width:26px;height:26px;border-radius:7px}.logo span{color:var(--sub);font-weight:600}
+.logo img{width:auto;height:26px;border-radius:0;display:block}.logo span{color:var(--sub);font-weight:600}
 .sp{flex:1}
 .who{text-decoration:none;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
 .av{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--tint);flex:none}
@@ -86,7 +86,7 @@ textarea{min-height:240px;resize:vertical;line-height:1.7}
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="logo" href="/"><img src="/assets/logo-512.png" alt="">어라운드툴 <span>여행 이야기</span></a>
+  <a class="logo" href="/" aria-label="어라운드툴 홈"><img src="/assets/brand/aroundtool-logo.webp" alt="어라운드툴" width="83" height="26"><span>여행 이야기</span></a>
   <div class="sp"></div>
   <div id="who" class="who"></div>
 </div></header>

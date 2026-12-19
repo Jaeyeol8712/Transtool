@@ -169,7 +169,7 @@ function panelMine() {
   const list = MEMBER ? `<section class="my-list"><div class="h"><b>${esc(m.trips(others.length + (n ? 1 : 0)))}</b><button data-act="myNew">${esc(m.newTrip)}</button></div>
       ${others.slice(0, 4).map(x => { const L = tripLabel(x), past = x.trip && x.trip.end < ymd(new Date()); return `<button class="row ${past ? 'past' : ''}" data-act="trips"><span>${esc(L.name)}</span><small>${esc(L.date)}</small></button>`; }).join('')}</section>`
     : `<button class="my-lock" data-act="myLock">${V2_LOCK}${esc(m.lock)}</button>`;
-  return `<div class="v2-mine"><h1 class="v2-h1 sm">${esc(t.mine)}</h1>${acct}${card}${inner ? `<div class="v2-mine-in">${inner}</div>` : ''}${list}
+  return `<div class="v2-mine"><h1 class="v2-h1 sm">${esc(t.mine)}</h1>${!n && !MEMBER ? card + acct : acct + card}${inner ? `<div class="v2-mine-in">${inner}</div>` : ''}${list}
     <div class="v2-reset"><button class="v2-link danger" data-act="v2reset">${esc((RESET_T[S.lang] || RESET_T.en).btn)}</button><small>${esc((RESET_T[S.lang] || RESET_T.en).sub)}</small></div></div>`;
 }
 const V2_G = '<svg viewBox="0 0 48 48" width="16" height="16" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
@@ -381,3 +381,41 @@ setTimeout(() => { try { if (sessionStorage.getItem('klink-reset')) { sessionSto
 
 /* 2026-12-19 지역 화면 '장소 보기' → 장소 목록으로 */
 ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
+
+/* 2026-12-19 대표(3단계): PC 넓은 화면(1280px~)은 목록 · 지도 · 내 일정 3단 — 담는 순간 오른쪽 일정이 늘어나는 게 보이게 */
+{
+  const ST = { ko: { h: '내 일정', empty: '아직 담은 곳이 없어요', emptyS: '왼쪽 목록이나 지도에서 마음에 드는 곳을 담아 보세요', quick: '추천 코스로 시작', n: n => `담은 곳 ${n}`, make: '일정 만들기', view: '일정 자세히 보기', prep: '떠나기 전 준비 · 공유', days: '날짜별', free: '아직 비어 있어요', stale: '담은 곳이 바뀌었어요 · 다시 짜기', est: '예상값이라 실제와 다를 수 있어요', saved: '담은 곳', more: n => `외 ${n}곳` },
+    en: { h: 'My trip', empty: 'Nothing saved yet', emptyS: 'Add places from the list or the map', quick: 'Start with a route', n: n => `${n} saved`, make: 'Make plan', view: 'Open plan', prep: 'Before you go · Share', days: 'By day', free: 'Empty', stale: 'Saved places changed · Re-plan', est: 'Estimates may differ', saved: 'Saved', more: n => `+${n}` } };
+  const sideHtml = () => {
+    const t = ST[S.lang] || ST.en, n = S.saved.filter(id => PBY[id]).length, ds = tripDates();
+    const head = `<div class="ks-hd"><div><small>${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</small><h2>${esc(t.h)}</h2></div>${n ? `<span class="ks-n">${esc(t.n(n))}</span>` : ''}</div>`;
+    if (!n) return head + `<div class="ks-empty"><b>${esc(t.empty)}</b><p>${esc(t.emptyS)}</p><button class="btn soft" data-act="toMap">${esc(t.quick)}</button></div>`;
+    const P = S.plan, fresh = P && P.sig === planSig();
+    let body = '';
+    if (P) {
+      body = `<div class="ks-days">${P.days.map((d, k) => { const ids = [...new Set(scheduleDay(P, k).rows.map(o => o.e && o.e.id && PBY[o.e.id] ? o.e.id : null).filter(Boolean))];
+        return `<button class="ks-day" data-act="ksDay" data-v="${k}" style="--c:${LINE[k % LINE.length]}"><span class="i">${k + 1}</span><span class="tx"><b>${esc(F.date(d.date))} · ${esc(rn(d.r))}</b><small>${ids.length ? ids.map(pn).map(esc).join(' → ') : esc(t.free)}</small></span></button>`; }).join('')}</div>`;
+      if (!fresh) body += `<button class="ks-stale" data-act="genPlan">${esc(t.stale)}</button>`;
+      try { const b = budgetCalc(P); body += `<p class="ks-bud"><b>${ppl()}명 예상 경비 약 ${esc(manShort(b.used))}</b><small>${esc(t.est)}</small></p>`; } catch (e) {}
+    } else {
+      const ids = S.saved.filter(id => PBY[id]);
+      body = `<div class="ks-saved"><small>${esc(t.saved)}</small>${ids.slice(0, 6).map(id => `<button class="ks-pl" data-act="ksPlace" data-v="${id}">${cicon(PBY[id].c, 'sm')}<span>${esc(pn(id))}</span></button>`).join('')}${ids.length > 6 ? `<small>${esc(t.more(ids.length - 6))}</small>` : ''}</div>`;
+    }
+    const acts = P && fresh ? `<button class="btn block" data-act="toPlanTab">${esc(t.view)}</button><button class="btn ghost block" data-act="toPrep">${esc(t.prep)}</button>` : `<button class="btn block ks-make" data-act="genPlan">${esc(t.make)}</button>`;
+    return head + body + `<div class="ks-acts">${acts}</div>`;
+  };
+  const sideUpdate = () => {
+    const main = document.querySelector('.main'); if (!main) return;
+    let el = document.getElementById('k-side');
+    if (!el) { el = document.createElement('aside'); el.id = 'k-side'; el.className = 'k-side'; el.setAttribute('aria-label', (ST[S.lang] || ST.en).h); main.appendChild(el); }
+    if (!matchMedia('(min-width:1280px)').matches) { el.innerHTML = ''; return; }
+    el.innerHTML = sideHtml();
+    el.querySelectorAll('[data-act]').forEach(b => b.onclick = ev => { ev.stopPropagation(); ACT[b.dataset.act] && ACT[b.dataset.act](b.dataset.v, b, ev); });
+  };
+  ACT.ksDay = v => { S.ui.day = +v; S.ui.dayOpen = true; persist(); go('plan'); };
+  ACT.ksPlace = v => { const p = PBY[v]; if (!p) return; S.ui.tab = 'map'; S.ui.r = p.r; S.ui.lvl = 'region'; S.ui.sel = v; persist(); renderAll(); };
+  const _rc3 = renderChrome; renderChrome = function () { const r = _rc3.apply(this, arguments); try { sideUpdate(); } catch (e) {} return r; };
+  const _rp3 = renderPanel; renderPanel = function () { const r = _rp3.apply(this, arguments); try { sideUpdate(); } catch (e) {} return r; };
+  let wasWide = matchMedia('(min-width:1280px)').matches;
+  window.addEventListener('resize', () => { const w = matchMedia('(min-width:1280px)').matches; if (w !== wasWide) { wasWide = w; try { sideUpdate(); } catch (e) {} } });
+}
