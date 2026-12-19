@@ -213,3 +213,19 @@ ACT.v3Unfix = () => { if (!S.plan) return; S.plan.fixed = false; persist(); rend
     return h.replace(/<\/div>\s*$/, tiles + '</div>');
   };
 }
+
+/* ---------- 위쪽 줄(모든 K링크 화면 같은 자리): 로고 › K링크 · 로그인/닉네임 · 언어 (2026-12-19 대표) ---------- */
+const K3_LOGIN = { ko: '로그인 · 가입', en: 'Log in · Sign up', zh: '登录 · 注册', ja: 'ログイン · 登録' };
+function k3Top() {
+  const kl = document.getElementById('k3kl'); if (kl) kl.textContent = (VT().brand || T.brand);
+  const ac = document.getElementById('k3acct');
+  if (ac) {
+    const me = MEMBER ? (myMe() || {}) : null;
+    ac.innerHTML = me
+      ? `<a class="k3-me" href="/story/?me=1" aria-label="마이페이지">${me.pic ? `<img src="${esc(me.pic)}" alt="">` : `<span class="av">${esc(String(me.name || '·').slice(0, 1))}</span>`}<span class="nm">${esc(me.name || (V3T[S.lang] || V3T.en).mine)}</span></a>`
+      : `<a class="k3-login" href="/story/?login=1" data-guest-login>${esc(K3_LOGIN[S.lang] || K3_LOGIN.en)}</a>`;
+  }
+  const lb = document.getElementById('k3lang');
+  if (lb) { lb.textContent = V2_CODE[S.lang] || 'EN'; lb.onclick = () => ACT.v2lang(null, lb); }
+}
+{ const _rc5 = renderChrome; renderChrome = function () { const r = _rc5.apply(this, arguments); try { k3Top(); } catch (e) {} return r; }; }

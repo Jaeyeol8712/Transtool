@@ -147,7 +147,7 @@ function panelMine() {
   const rs = tripOrder().filter(Boolean), ds = tripDates(), n = S.saved.filter(id => PBY[id]).length;
   const login = p => `<a class="my-lg ${p}" href="/story/?login=1" data-guest-login>${p === 'k' ? esc(m.kakao) : V2_G + esc(m.google)}</a>`;
   const acct = MEMBER ? (() => { const me = myMe() || {}; return `<a class="my-acct" href="/story/?me=1">${me.pic ? `<img src="${esc(me.pic)}" alt="">` : `<span class="av">${esc(String(me.name || '·').slice(0, 1))}</span>`}<span class="tx"><b>${esc(me.name || m.mH)}</b><small>${V2_CLOUD}${esc(m.synced)}</small></span><span class="go">${esc(m.mypage)} ›</span></a>`; })()
-    : `<div class="my-guest"><b>${esc(m.gH)}</b><p>${esc(m.gS)}</p><div class="row">${login('k')}${login('g')}</div></div>`;
+    : '';   // 2026-12-19 대표: 큰 로그인 상자 대신 위쪽 줄의 작은 '로그인 · 가입'
   let card;
   if (!n) card = `<div class="v2-plan empty"><b>${esc(t.noTrip)}</b><p>${esc(t.noTripSub)}</p><button class="v2-btn" data-act="v2go" data-v="map">${esc(t.openMap)}</button></div>`;
   else {

@@ -36,8 +36,8 @@ const heartBtn = id => `<button class="heart ${isSaved(id) ? 'on' : ''}" data-sa
 let app, panel, pin, stage;
 function buildShell() {
   document.body.innerHTML = `<div class="app" id="app">
-    <header class="appbar"><a class="brand at-home" href="/" aria-label="어라운드툴 홈으로"><img class="at-logo-k" src="/assets/brand/aroundtool-logo.webp" alt="어라운드툴" width="83" height="26"><span id="brandt" hidden></span></a><span class="sp"></span>
-      <button class="tripbtn" id="tripbtn">${ICONS.cal}<span id="tript"></span></button><div class="langs" id="langs" role="radiogroup" aria-label="Language"></div></header>
+    <header class="appbar"><a class="brand at-home" href="/" aria-label="어라운드툴 홈으로"><img class="at-logo-k" src="/assets/brand/aroundtool-logo.webp" alt="어라운드툴" width="83" height="26"><span id="brandt" hidden></span></a><span class="k3-crumb" aria-hidden="true">›</span><b class="k3-kl" id="k3kl">K링크</b><span class="sp"></span>
+      <button class="tripbtn" id="tripbtn">${ICONS.cal}<span id="tript"></span></button><div class="langs" id="langs" role="radiogroup" aria-label="Language"></div><span class="k3-acct" id="k3acct"></span><button type="button" class="k3-lang" id="k3lang" aria-label="Language">KO</button></header>
     <div class="main"><section class="panel" id="panel"><div class="grab" id="grab" role="button" aria-label="sheet"><i></i></div><div class="tabtop" id="tabtop"></div><div class="panel-in" id="pin"></div></section>
       <section class="stage" id="stage"><div id="mapbox"></div><div id="worldbox" style="display:none"></div><div id="ovl"></div></section></div>
     <nav class="tabbar" id="tabbar"></nav></div>`;

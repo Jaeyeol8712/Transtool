@@ -549,3 +549,27 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 @media (min-width:980px){#tabtop{gap:2px!important}#tabtop button{white-space:nowrap;padding-left:9px!important;padding-right:9px!important}#tabtop button svg{display:none}}
 .v3-fly{position:fixed;z-index:10000;object-fit:cover;object-position:50% 30%;border:4px solid #fff;box-shadow:0 12px 30px rgba(13,27,62,.3);transition:left .75s cubic-bezier(.2,.8,.2,1),top .75s cubic-bezier(.2,.8,.2,1),width .75s cubic-bezier(.2,.8,.2,1),height .75s cubic-bezier(.2,.8,.2,1),border-radius .75s ease;pointer-events:none}
 .v2-splash.mongv.out .mbg{opacity:0;transition:opacity .2s}
+/* ===== 2026-12-19 대표: K링크 위쪽 줄 하나로 통일 (모든 화면 같은 자리·같은 높이) ===== */
+.k3-crumb{color:#9AA3B6;font-size:13px;margin:0 2px 0 6px}
+.k3-kl{font-size:15px;font-weight:900;color:#1D4ED8;white-space:nowrap}
+.k3-acct{display:flex;align-items:center}
+.k3-login{height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:#fff;color:var(--ink)!important;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none}
+.k3-me{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 4px;border-radius:17px;background:#EAF0FF;color:#1D4ED8!important;font-size:13px;font-weight:800;text-decoration:none;max-width:140px}
+.k3-me img,.k3-me .av{width:26px;height:26px;border-radius:13px;object-fit:cover;flex:none}
+.k3-me .av{background:#1D4ED8;color:#fff;display:grid;place-items:center;font-size:12px}
+.k3-me .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k3-lang{height:34px;min-width:44px;padding:0 10px;border-radius:17px;border:1px solid var(--line);background:#fff;font:inherit;font-size:12.5px;font-weight:800;color:var(--ink);margin-left:6px}
+/* 패널 안 머리글은 없애고 위쪽 줄 하나만 */
+.v2-hd,.v2-hd-sm{display:none!important}
+@media (max-width:979px){
+  .app .appbar,.app.t-home .appbar,.app.t-mine .appbar,.app.k-hidebar .appbar{visibility:visible!important;display:flex!important;align-items:center;gap:0;height:56px;min-height:56px;padding:0 14px!important;border:0!important;border-bottom:1px solid var(--line)!important;background:#fff;overflow:visible}
+  .appbar .tripbtn,.appbar .langs,.appbar .langsel{display:none!important}
+  .appbar .at-logo-k{height:22px}
+  .k3-me .nm{max-width:84px}
+}
+@media (min-width:980px){
+  .k3-lang{display:none}
+  .k3-acct{margin-left:10px}
+}
+@media (max-width:360px){.appbar .at-logo-k{height:20px}.k3-login{padding:0 9px;font-size:12px}.k3-crumb{margin:0 1px 0 4px}}
+.appbar .brand{display:flex;align-items:center}.k3-crumb,.k3-kl{line-height:1;display:inline-flex;align-items:center}.k3-crumb{margin:0 4px 0 8px;font-size:14px}
