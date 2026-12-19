@@ -1783,6 +1783,15 @@ section.v3-day{display:block;cursor:default}
 .v3-mine .v3-use b{font-size:22px;font-weight:800}.v3-mine .v3-use span{color:#667085;font-size:13px;white-space:nowrap}
 .tabbar button.on svg.o,.tabbar button[data-tab="plan"].on svg.o{fill:none!important;stroke:currentColor}.tabtop svg.o{fill:none;stroke:currentColor}
 @media (max-width:979px){.app:not(.t-map) #panel.panel{padding-top:56px;scroll-padding-top:56px}.app .appbar{position:relative;z-index:30;background:#fff}}
+/* 12/19 대표: 화면마다 제목 크기·굵기·위치 같게 (제목 26px/900, 왼쪽 18px, 위쪽 줄 아래 12px) */
+@media (max-width:979px){.app.t-map .ov-top{top:66px!important}}
+#pin .v2-h1.sm,#pin .v3-phd h1,#pin h1.h1{font-size:26px!important;font-weight:900!important;letter-spacing:-.8px!important;line-height:1.2!important;margin:6px 0 0!important}
+#pin .v3-phd{margin-top:0}
+#pin .v2-mine.v3-mine{padding:0}
+#pin .v3-h2,#pin .v3-use h2,#pin .v3-th h2{font-size:18px;font-weight:800;letter-spacing:-.3px}
+#pin .v2-top:empty{display:none}#pin .v2-top{min-height:0}
+@media (max-width:979px){#pin .v2-top{padding-top:0!important}}
+.tabbar button.on svg,.tabbar button[data-tab="plan"].on svg{fill:none!important}.tabbar button.on svg .ln{stroke:currentColor!important}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
