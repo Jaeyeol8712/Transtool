@@ -284,17 +284,18 @@ function v2Splash() {
   el.classList.add('mongv'); el.insertAdjacentHTML('afterbegin', `<span class="mblur" aria-hidden="true" style="background-image:url(/klink/img/ttmong.webp?v=4)"></span><span class="mbg" aria-hidden="true"><img src="/klink/img/ttmong.webp?v=4" alt="" decoding="async"></span><span class="say">${esc(MONG_T[S.lang] || MONG_T.ko)}</span>`);
   const done = () => { if (!el.isConnected) return; el.classList.add('out'); setTimeout(() => el.remove(), 300); };
   el.onclick = done; document.body.appendChild(el);
+  // 2026-12-19 대표 '15% 줄여': (2350→1950, 1950→1660, 애니 1.85s→1.57s, 사라짐 0.3초 포함 4.6초→3.9초)
   // 2026-12-13 대표: 등장(약 1.85초) → 0.5초 멈춤 → 문구가 '국내·해외 여행지·명소 수'로 바뀜(데이터에서 바로 셈 → 장소가 늘면 자동 반영) → 읽을 시간 뒤 사라짐
   // 2026-12-14: 해외 장소는 따로 받으므로(places-ov.json) 받은 뒤에 센다 — 먼저 세면 '해외 총 0곳'으로 보였음
   const tg = el.querySelector('.tag');
   if (tg) {
     setTimeout(() => { if (!el.isConnected) return;
       const show = () => { if (!el.isConnected) return; const st = v2SplashStats(); if (!st) { done(); return; }
-        tg.classList.add('swap'); setTimeout(() => { tg.innerHTML = st; tg.classList.remove('swap'); tg.classList.add('stats'); }, 180); setTimeout(done, 1950); };
+        tg.classList.add('swap'); setTimeout(() => { tg.innerHTML = st; tg.classList.remove('swap'); tg.classList.add('stats'); }, 150); setTimeout(done, 1660); };
       if (typeof OV_READY !== 'undefined' && !OV_READY) { let fired = false; const go = () => { if (!fired) { fired = true; show(); } }; ovLoad(go); setTimeout(() => { if (!fired) { fired = true; done(); } }, 2500); }
       else show();
-    }, 2350);
-  } else setTimeout(done, 2350);
+    }, 1950);
+  } else setTimeout(done, 1950);
   track('klink_splash');
 }
 function v2SplashStats() {
