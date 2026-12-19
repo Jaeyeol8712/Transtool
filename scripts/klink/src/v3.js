@@ -19,14 +19,36 @@ V2_IC.theme = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="c
 
 /* ---------- 인트로(A안) ---------- */
 function v3Splash() {
+  /* 2026-12-19 14:08 대표: 그날 처음 열었을 때, 또는 창을 닫고 다시 왔을 때(새 세션) 나온다. 이야기에서 '가져오기'로 온 때와 같은 창 안에서 오갈 때는 안 나옴 */
   try {
     if (/^#story=/.test(location.hash) || /[?&]from=/.test(location.search)) return false;
-    const ref = document.referrer ? new URL(document.referrer) : null;
-    if (ref && ref.host === location.host) return false;            // 어라운드툴 안에서 넘어옴
-    if (localStorage.getItem('klink-splash')) return false;           // 이 기기에서 이미 봄
+    const today = ymd(new Date()), seen = sessionStorage.getItem('klink-ses');
+    sessionStorage.setItem('klink-ses', '1');
+    if (seen && localStorage.getItem('klink-splash') === today) return false;
   } catch (e) {}
   return true;
 }
+/* 인트로가 끝날 때 떠몽이가 작아지며 홈의 떠몽이 자리로 들어간다 (움직임 줄이기면 그냥 사라짐) */
+(function () {
+  const mo = new MutationObserver(() => {
+    const sp = document.querySelector('.v2-splash.out:not([data-v3])'); if (!sp) return;
+    sp.setAttribute('data-v3', '1');
+    const src = sp.querySelector('.mbg img'), dst = document.querySelector('.v3-av img');
+    if (!src || !dst || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const a = src.getBoundingClientRect(), b = dst.getBoundingClientRect();
+    if (!a.width || !b.width) return;
+    const size = Math.min(a.width, a.height), cx = a.left + a.width / 2, cy = a.top + a.height * 0.38;
+    const c = document.createElement('img'); c.src = src.currentSrc || src.src; c.alt = ''; c.className = 'v3-fly';
+    Object.assign(c.style, { left: (cx - size / 2) + 'px', top: (cy - size / 2) + 'px', width: size + 'px', height: size + 'px', borderRadius: '24%' });
+    document.body.appendChild(c); dst.style.visibility = 'hidden';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      Object.assign(c.style, { left: b.left + 'px', top: b.top + 'px', width: b.width + 'px', height: b.height + 'px', borderRadius: '50%' });
+    }));
+    const end = () => { dst.style.visibility = ''; c.remove(); };
+    c.addEventListener('transitionend', e => { if (e.propertyName === 'width') end(); }); setTimeout(end, 1200);
+  });
+  mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
+})();
 
 /* ---------- 탭 이동: 옛 이름 정리 ---------- */
 {

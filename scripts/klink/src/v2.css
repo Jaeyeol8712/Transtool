@@ -547,3 +547,5 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 .v2-hd .mb-chip,.v2-hd-sm .mb-chip,.v2-hd [data-act=v2date],.v2-hd-sm [data-act=v2date]{display:none!important}
 .v2-hd,.v2-hd-sm{justify-content:space-between}
 @media (min-width:980px){#tabtop{gap:2px!important}#tabtop button{white-space:nowrap;padding-left:9px!important;padding-right:9px!important}#tabtop button svg{display:none}}
+.v3-fly{position:fixed;z-index:10000;object-fit:cover;object-position:50% 30%;border:4px solid #fff;box-shadow:0 12px 30px rgba(13,27,62,.3);transition:left .75s cubic-bezier(.2,.8,.2,1),top .75s cubic-bezier(.2,.8,.2,1),width .75s cubic-bezier(.2,.8,.2,1),height .75s cubic-bezier(.2,.8,.2,1),border-radius .75s ease;pointer-events:none}
+.v2-splash.mongv.out .mbg{opacity:0;transition:opacity .2s}
