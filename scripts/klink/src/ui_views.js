@@ -226,9 +226,9 @@ function panelPlan() {
     ${P.warn && P.warn.k === 'farDep' ? `<div class="banner">${ICONS.warn.replace('<svg ', '<svg width="20" height="20" style="flex-shrink:0" ')}<span class="grow">${T.farDep(rn(P.warn.r), F.dur(P.warn.min))}</span><button class="btn sm ghost" data-act="trip">${T.editTrip}</button></div>` : ''}
     <div class="k-dlist-h">${esc(PT.tap)}</div>
     <div class="k-dlist">${ds.map((d, k) => { const s2 = scheduleDay(P, k), on = k === i && open;
-      return `<button class="k-dcard ${on ? 'on' : ''}" style="--c:${LINE[k % LINE.length]}" data-act="dayCard" data-v="${k}" aria-expanded="${on}"><span class="n">${k + 1}</span><span class="tx"><b>${F.date(d.date)} · ${esc(T.spots(dayIds(k).length))}${R.length > 1 ? ` · ${esc(rn(d.r))}` : ''}</b><small>${esc(prev(k))}</small></span><span class="mv">${s2.moveMin ? esc(PT.move(F.dur(s2.moveMin))) : ''}${(() => { const m = daySpend(P, k); return m ? `<em>−${esc(manShort(m))}</em>` : ''; })()}</span><span class="ch" aria-hidden="true">›</span></button>`
+      return `<button class="k-dcard ${on ? 'on' : ''}" style="--c:${LINE[k % LINE.length]}" data-act="dayCard" data-v="${k}" aria-expanded="${on}"><span class="n">${k + 1}</span><span class="tx"><b>${F.date(d.date)} · ${esc(T.spots(dayIds(k).length))}${R.length > 1 ? ` · ${esc(rn(d.r))}` : ''}</b><small>${esc(prev(k))}</small>${s2.airMin ? `<small class="far">${esc(PT.far(F.dur(s2.airMin)))}</small>` : ''}</span><span class="mv">${s2.inMin ? esc(PT.move(F.dur(s2.inMin))) : ''}${(() => { const m = daySpend(P, k); return m ? `<em>−${esc(manShort(m))}</em>` : ''; })()}</span><span class="ch" aria-hidden="true">›</span></button>`
         + (on ? `<div class="k-dopen" style="--c:${LINE[k % LINE.length]}">
-      <div class="dhead"><div><h2>${T.day(i + 1)} · ${esc(rn(day.r))}</h2><small>${F.date(day.date, true)} · ${T.daySumOv(dayIds(i).length, F.dur(sc.moveMin))}</small></div></div>
+      <div class="dhead"><div><h2>${T.day(i + 1)} · ${esc(rn(day.r))}</h2><small>${F.date(day.date, true)} · ${T.daySumOv(dayIds(i).length, F.dur(sc.inMin))}${sc.airMin ? ` · ${esc(PT.far(F.dur(sc.airMin)))}` : ''}</small></div></div>
       <div class="routebox inline" id="rbox"></div>
       <div class="tl">${tl}</div>
       ${sendBox(rows, day)}
@@ -236,6 +236,7 @@ function panelPlan() {
     </div>` : ''); }).join('')}</div>
     <p class="k-dlist-note">${esc(PT.color)}</p>
     ${budgetFold(P)}
+    ${guestLine()}
     <div class="k-nexts"><button data-act="goSend">${ICONS.pin}<span>${esc(PT.send)}</span></button><button data-act="shareTrip">${ICONS.copy}<span>${esc(PT.share)}</span></button><button data-act="planImage">${ICONS.cal || ''}<span>${esc(PT.img)}</span></button></div>
     <div class="k-replan"><button data-act="replanAsk">${esc(PT.replan)}</button></div>
     ${uns.length ? `<div class="sec"><h3>${T.unsched}</h3><small>${T.unschedSub}</small></div><div class="list">${uns.map(u => { const p = PBY[u.id]; const can = ds.some(d => d.r === p.r);

@@ -11,7 +11,7 @@ I18N.ko = {
   nights: n => n <= 1 ? '당일치기' : `${n - 1}박 ${n}일`, nightsOnly: n => `${n}박`, ppl: n => `${n}명`, day: n => `${n}일차`, daysN: n => `${n}일`, spots: n => `${n}곳`, districtsN: n => `${n}개 구역`,
   always: '24시간', nextDay: '(다음 날)', closedOn: s => `${s}요일 휴무`, openDaily: '연중무휴', usually: d => `보통 ${d}`, perPerson: m => `1인 ${m}`, perGroup: m => `일행 ${m}`, free: '무료', aboutH: h => `약 ${h}시간`,
   tab_map: '지도', tab_saved: '저장', tab_plan: '일정', tab_book: '예약',
-  save: '저장하기', unsave: '저장 취소', saved1: '저장했어요', unsaved1: '저장에서 뺐어요', savedBtn: '저장됨', saveBtn: '저장하기',
+  save: '저장하기', unsave: '저장 취소', saved1: '일정에 담았어요', unsaved1: '담은 곳에서 뺐어요', savedBtn: '담았어요', saveBtn: '일정에 담기',
   korea: '대한민국', searchPh: '장소·지역 검색', close: '닫기', cancel: '취소', more: '더보기', up: '위로', down: '아래로',
   loading3d: '3D 거리를 불러오는 중', no3d: '이 기기에서는 3D를 열 수 없어 2D 지도로 보여드려요', resetView: '처음 시점', view2d: '2D 지도로 보기', view3d: '3D 거리로 보기',
   hint3d: '건물을 누르면 캐릭터가 걸어가요 · 두 손가락으로 돌리기', noResult: q => `'${q}'에 맞는 곳이 없어요.`,

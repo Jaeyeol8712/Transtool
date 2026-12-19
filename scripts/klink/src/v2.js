@@ -110,8 +110,8 @@ function panelHome() {
       <button class="v2-chip" data-act="v2lang" aria-label="${esc(t.lang)}">${V2_CODE[S.lang] || 'EN'}</button>
       ${mbtiChip()}<button class="v2-chip" data-act="v2date" aria-label="${esc(t.date)}">${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</button></header>
     <h1 class="v2-h1">${esc(t.h1)}</h1><p class="v2-lede">${esc(t.lede)}</p>
-    <label class="v2-search">${V2_IC.search}<span class="vh">${esc(t.ph)}</span><input id="v2q" type="search" placeholder="${esc(t.ph)}" autocomplete="off" enterkeyhint="search"></label>
     ${aiHomeCard()}
+    <label class="v2-search">${V2_IC.search}<span class="vh">${esc(t.ph)}</span><input id="v2q" type="search" placeholder="${esc(t.ph)}" autocomplete="off" enterkeyhint="search"></label>
     ${v2Ticket()}${v2Regions()}${v2Courses()}<a class="v2-back" href="/">← ${esc(t.site)}</a></div>`;
 }
 
@@ -355,3 +355,29 @@ function v2Head() {
 
 /* 지운 직후 한 번 알림 */
 setTimeout(() => { try { if (sessionStorage.getItem('klink-reset')) { sessionStorage.removeItem('klink-reset'); toast((RESET_T[S.lang] || RESET_T.en).done); } } catch (e) {} }, 2600);
+
+/* 2026-12-19 대표(사용성 1번): 휴대폰 화면 아래 '담은 곳 N · 일정 만들기' 바 — 홈·지도에서 늘 보이게 (장소 상세·일정·내 여행에서는 숨김) */
+{
+  const TR = { ko: { n: n => `담은 곳 ${n}`, make: '일정 만들기', view: '일정 보기', more: n => ` 외 ${n}` }, en: { n: n => `${n} saved`, make: 'Make plan', view: 'See plan', more: n => ` +${n}` },
+    zh: { n: n => `已选 ${n} 处`, make: '生成行程', view: '查看行程', more: n => ` 等${n}处` }, ja: { n: n => `${n}か所`, make: '日程を作る', view: '日程を見る', more: n => ` ほか${n}` } };
+  const trayUpdate = () => {
+    const main = document.querySelector('.main'); if (!main) return;
+    let el = document.getElementById('k-tray');
+    const n = S.saved.length, show = n > 0 && !isDesk() && (S.ui.tab === 'home' || (S.ui.tab === 'map' && !S.ui.sel));
+    app && app.classList.toggle('has-tray', show);
+    if (!show) { if (el) el.hidden = true; return; }
+    if (!el) { el = document.createElement('div'); el.id = 'k-tray'; el.className = 'k-tray'; main.appendChild(el); }
+    const t = TR[S.lang] || TR.en, fresh = S.plan && S.plan.sig === planSig();
+    const rs = [...new Set(S.saved.map(id => PBY[id] && PBY[id].r).filter(Boolean))];
+    const names = S.saved.slice(0, 2).map(id => PBY[id] ? pn(id) : '').filter(Boolean).join(' · ') + (n > 2 ? t.more(n - 2) : '');
+    el.hidden = false;
+    el.innerHTML = `<div class="tx"><b>${esc(rs.slice(0, 2).map(rn).join(' · '))}${rs.length ? ' · ' : ''}${esc(t.n(n))}</b><small>${esc(names)}</small></div><button type="button" class="go">${esc(fresh ? t.view : t.make)}</button>`;
+    el.querySelector('.go').onclick = () => { if (fresh) go('plan'); else ACT.genPlan(); };
+  };
+  const _rc2 = renderChrome; renderChrome = function () { const r = _rc2.apply(this, arguments); try { trayUpdate(); } catch (e) {} return r; };
+  const _rp2 = renderPanel; renderPanel = function () { const r = _rp2.apply(this, arguments); try { trayUpdate(); } catch (e) {} return r; };
+  window.addEventListener('resize', () => { try { trayUpdate(); } catch (e) {} });
+}
+
+/* 2026-12-19 지역 화면 '장소 보기' → 장소 목록으로 */
+ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };

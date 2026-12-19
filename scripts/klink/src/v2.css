@@ -23,7 +23,7 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 @media (max-width:979px){
   .app{grid-template-rows:calc(var(--appbar) + var(--safe-t)) minmax(0,1fr) calc(var(--tabbar) + var(--safe-b))!important}
   .main{grid-row:2!important}
-  .tabbar{grid-row:3!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 0 var(--safe-b)!important;gap:0!important;background:#fff!important;border-top:0!important;border-bottom:0!important;box-shadow:0 -1px 0 #ECEEF2;z-index:40}
+  .tabbar{grid-row:3!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 0 var(--safe-b)!important;gap:0!important;background:#fff!important;border-top:0!important;border-bottom:0!important;box-shadow:0 -1px 0 #ECEEF2;z-index:40}
   .tabbar button{flex-direction:column!important;gap:3px!important;height:auto!important;font-size:12px!important;font-weight:600!important;color:var(--faint)!important;background:none!important;border-radius:0!important}
   .tabbar button svg{width:24px!important;height:24px!important;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
   .tabbar button.on{color:var(--cobalt)!important;font-weight:800!important;background:none!important}
@@ -373,3 +373,60 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 .k-bud-d>summary .go::after{content:" ›"}
 .k-bud-d[open]>summary .go::after{content:" ˄"}
 .k-bud-d .k-bud{margin:0;box-shadow:none;border-top:1px solid var(--line);border-radius:0 0 16px 16px}
+/* 2026-12-19 대표: 장소 화면 아래 — 길찾기(보조) · 일정에 담기(주), 사진 위 하트는 숨김(하나로) */
+@media (max-width:979px){.k-hasdock .p2-hsave{display:none!important}}
+.p2-dock.k-dock2 .k-nav{flex:0 0 auto;padding:0 16px;background:#fff!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--line)!important;border:0!important;font-weight:700}
+.p2-dock.k-dock2 .k-add{flex:1;background:#1D4ED8!important;color:#fff!important;box-shadow:none!important;font-weight:800;font-size:16px}
+.p2-dock.k-dock2 .k-add svg{stroke:#fff;fill:none}
+.p2-dock.k-dock2 .k-add.on{background:#EAF0FF!important;color:#1D4ED8!important}
+.p2-dock.k-dock2 .k-add.on svg{stroke:#1D4ED8;fill:none;color:#1D4ED8}
+/* 2026-12-19 대표(사용성 4번): 비회원 안내는 일정 화면 안 한 줄로 */
+.k-gline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:10px 12px 10px 14px;border-radius:14px;background:#EAF0FF}
+.k-gline span{font-size:13px;line-height:1.4;color:var(--ink);word-break:keep-all}
+.k-gline a{flex:none;height:36px;padding:0 12px;border-radius:10px;background:#1D4ED8;color:#fff!important;font-size:13px;font-weight:800;display:flex;align-items:center;text-decoration:none}
+/* 2026-12-19 대표(사용성 1번): 아래 '담은 곳' 바 */
+.k-tray{display:none}
+@media (max-width:979px){
+  .k-tray{position:absolute;left:10px;right:10px;bottom:10px;z-index:35;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 8px 8px 16px;border-radius:18px;background:#0D1B3E;color:#fff;box-shadow:0 10px 24px rgba(13,27,62,.28)}
+  .k-tray[hidden]{display:none}
+  .k-tray .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .k-tray .tx b{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .k-tray .tx small{font-size:12px;color:#B9C3DA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .k-tray .go{flex:none;height:44px;padding:0 16px;border:0;border-radius:12px;background:#FF5500;color:#fff;font-size:15px;font-weight:800;font-family:inherit}
+  .app.has-tray .panel-in{padding-bottom:84px}
+}
+/* 2026-12-19 대표(2단계): 홈 떠몽이(A.I) 카드 — 브랜드 파랑, 성향 반영 표시, 예시 질문, 날짜·인원 */
+.ai-ask.ai2{margin-top:16px;padding:16px;background:#1D4ED8;box-shadow:0 10px 26px rgba(29,78,216,.28)}
+.ai2-hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ai2-av{width:56px;height:56px;flex:none;border-radius:50%;object-fit:cover;border:3px solid #fff;animation:aiBob 2.4s ease-in-out infinite alternate}
+@keyframes aiBob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.ai2-tt{min-width:0;flex:1}
+.ai2-tag{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#DCE6FF}
+.ai2-tag .ai-b{background:#FF5500;color:#fff}
+.ai2-tag a,.ai2-tag .ai-ask-mb{color:#DCE6FF!important;background:none;border:0;padding:0;font:inherit;text-decoration:none}
+.ai2-tag .ai-ask-mb b{color:#fff}
+.ai-ask.ai2 .ai-ask-h{margin:3px 0 0;font-size:clamp(16px,4.8vw,18px);font-weight:900;line-height:1.35}
+.ai-ask.ai2 .ai-ask-in{min-height:56px;padding:6px 6px 6px 14px;border-radius:14px}
+.ai-ask.ai2 .ai-ask-in button{height:44px;border-radius:11px;background:#FF5500}
+.ai2-ex{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.ai2-ex::-webkit-scrollbar{display:none}
+.ai2-ex button{flex:none;height:34px;padding:0 11px;border-radius:17px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:600;font-family:inherit;white-space:nowrap}
+.ai2-opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.ai2-opt button{height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;font-size:13.5px;font-weight:700;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px}
+.ai2-opt button svg{width:16px;height:16px;stroke:#fff}
+.ai-ask.ai2 + .v2-search{margin-top:12px}
+@media (prefers-reduced-motion:reduce){.ai2-av{animation:none}}
+/* 2026-12-19 대표(2단계): 지역 화면 — 사진 얇게, 세 갈래(추천 코스·장소·떠몽이 AI) */
+@media (max-width:979px){.rh-ph{aspect-ratio:auto;height:128px}}
+.rh-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.rh-t{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:82px;padding:11px 10px;border:0;border-radius:14px;background:#fff;box-shadow:var(--sh2);text-align:left;font-family:inherit;color:var(--ink)}
+.rh-t svg{width:18px;height:18px;color:#1D4ED8;stroke:#1D4ED8}
+.rh-t b{font-size:13.5px;font-weight:800;line-height:1.3;word-break:keep-all;text-wrap:balance}
+.rh-t small{font-size:11.5px;color:var(--mute)}
+.rh-t.ai{background:#1D4ED8;color:#fff}
+.rh-t.ai small{color:#DCE6FF}
+.rh-t.ai .ai-b{background:#FF5500;color:#fff}
+@media (max-width:979px){.app.has-tray .v2-home .v2-ticket{display:none}}  /* 아래 담은 곳 바와 겹치는 이어 보기 카드는 휴대폰에서 숨김 */
+.k-dcard .tx small.far{display:block;margin-top:2px;font-size:11.5px;color:#8A93A8;white-space:normal}
+.k-gline span{text-wrap:balance}
+@media (max-width:380px){.ai2-ex button{padding:0 9px;font-size:12.5px}.ai2-ex{gap:5px}}

@@ -33,6 +33,7 @@ ACT.quickCourse = r => {
   const _pm = panelMap;
   panelMap = function () {
     const h = _pm.apply(this, arguments), n = S.saved.length;
+    if (!isDesk()) return h;   // 2026-12-19 대표(사용성 1번): 지도 탭 고정 버튼 → 화면 아래 '담은 곳' 바(k-tray)로 바뀜
     if (n < 3 || S.ui.sel) return h;
     const fresh = S.plan && S.plan.sig === planSig(), t = KL_UX();
     return h + `<div class="stickycta k-mapcta"><button class="btn block" data-act="${fresh ? 'toPlanTab' : 'genPlan'}">${ICONS.magic}${esc(fresh ? t.view : t.make(n))}</button></div>`;

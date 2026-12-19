@@ -1191,7 +1191,7 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 @media (max-width:979px){
   .app{grid-template-rows:calc(var(--appbar) + var(--safe-t)) minmax(0,1fr) calc(var(--tabbar) + var(--safe-b))!important}
   .main{grid-row:2!important}
-  .tabbar{grid-row:3!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 0 var(--safe-b)!important;gap:0!important;background:#fff!important;border-top:0!important;border-bottom:0!important;box-shadow:0 -1px 0 #ECEEF2;z-index:40}
+  .tabbar{grid-row:3!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 0 var(--safe-b)!important;gap:0!important;background:#fff!important;border-top:0!important;border-bottom:0!important;box-shadow:0 -1px 0 #ECEEF2;z-index:40}
   .tabbar button{flex-direction:column!important;gap:3px!important;height:auto!important;font-size:12px!important;font-weight:600!important;color:var(--faint)!important;background:none!important;border-radius:0!important}
   .tabbar button svg{width:24px!important;height:24px!important;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
   .tabbar button.on{color:var(--cobalt)!important;font-weight:800!important;background:none!important}
@@ -1541,6 +1541,63 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 .k-bud-d>summary .go::after{content:" ›"}
 .k-bud-d[open]>summary .go::after{content:" ˄"}
 .k-bud-d .k-bud{margin:0;box-shadow:none;border-top:1px solid var(--line);border-radius:0 0 16px 16px}
+/* 2026-12-19 대표: 장소 화면 아래 — 길찾기(보조) · 일정에 담기(주), 사진 위 하트는 숨김(하나로) */
+@media (max-width:979px){.k-hasdock .p2-hsave{display:none!important}}
+.p2-dock.k-dock2 .k-nav{flex:0 0 auto;padding:0 16px;background:#fff!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--line)!important;border:0!important;font-weight:700}
+.p2-dock.k-dock2 .k-add{flex:1;background:#1D4ED8!important;color:#fff!important;box-shadow:none!important;font-weight:800;font-size:16px}
+.p2-dock.k-dock2 .k-add svg{stroke:#fff;fill:none}
+.p2-dock.k-dock2 .k-add.on{background:#EAF0FF!important;color:#1D4ED8!important}
+.p2-dock.k-dock2 .k-add.on svg{stroke:#1D4ED8;fill:none;color:#1D4ED8}
+/* 2026-12-19 대표(사용성 4번): 비회원 안내는 일정 화면 안 한 줄로 */
+.k-gline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:10px 12px 10px 14px;border-radius:14px;background:#EAF0FF}
+.k-gline span{font-size:13px;line-height:1.4;color:var(--ink);word-break:keep-all}
+.k-gline a{flex:none;height:36px;padding:0 12px;border-radius:10px;background:#1D4ED8;color:#fff!important;font-size:13px;font-weight:800;display:flex;align-items:center;text-decoration:none}
+/* 2026-12-19 대표(사용성 1번): 아래 '담은 곳' 바 */
+.k-tray{display:none}
+@media (max-width:979px){
+  .k-tray{position:absolute;left:10px;right:10px;bottom:10px;z-index:35;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 8px 8px 16px;border-radius:18px;background:#0D1B3E;color:#fff;box-shadow:0 10px 24px rgba(13,27,62,.28)}
+  .k-tray[hidden]{display:none}
+  .k-tray .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .k-tray .tx b{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .k-tray .tx small{font-size:12px;color:#B9C3DA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .k-tray .go{flex:none;height:44px;padding:0 16px;border:0;border-radius:12px;background:#FF5500;color:#fff;font-size:15px;font-weight:800;font-family:inherit}
+  .app.has-tray .panel-in{padding-bottom:84px}
+}
+/* 2026-12-19 대표(2단계): 홈 떠몽이(A.I) 카드 — 브랜드 파랑, 성향 반영 표시, 예시 질문, 날짜·인원 */
+.ai-ask.ai2{margin-top:16px;padding:16px;background:#1D4ED8;box-shadow:0 10px 26px rgba(29,78,216,.28)}
+.ai2-hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ai2-av{width:56px;height:56px;flex:none;border-radius:50%;object-fit:cover;border:3px solid #fff;animation:aiBob 2.4s ease-in-out infinite alternate}
+@keyframes aiBob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.ai2-tt{min-width:0;flex:1}
+.ai2-tag{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#DCE6FF}
+.ai2-tag .ai-b{background:#FF5500;color:#fff}
+.ai2-tag a,.ai2-tag .ai-ask-mb{color:#DCE6FF!important;background:none;border:0;padding:0;font:inherit;text-decoration:none}
+.ai2-tag .ai-ask-mb b{color:#fff}
+.ai-ask.ai2 .ai-ask-h{margin:3px 0 0;font-size:clamp(16px,4.8vw,18px);font-weight:900;line-height:1.35}
+.ai-ask.ai2 .ai-ask-in{min-height:56px;padding:6px 6px 6px 14px;border-radius:14px}
+.ai-ask.ai2 .ai-ask-in button{height:44px;border-radius:11px;background:#FF5500}
+.ai2-ex{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.ai2-ex::-webkit-scrollbar{display:none}
+.ai2-ex button{flex:none;height:34px;padding:0 11px;border-radius:17px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:600;font-family:inherit;white-space:nowrap}
+.ai2-opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.ai2-opt button{height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;font-size:13.5px;font-weight:700;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px}
+.ai2-opt button svg{width:16px;height:16px;stroke:#fff}
+.ai-ask.ai2 + .v2-search{margin-top:12px}
+@media (prefers-reduced-motion:reduce){.ai2-av{animation:none}}
+/* 2026-12-19 대표(2단계): 지역 화면 — 사진 얇게, 세 갈래(추천 코스·장소·떠몽이 AI) */
+@media (max-width:979px){.rh-ph{aspect-ratio:auto;height:128px}}
+.rh-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.rh-t{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:82px;padding:11px 10px;border:0;border-radius:14px;background:#fff;box-shadow:var(--sh2);text-align:left;font-family:inherit;color:var(--ink)}
+.rh-t svg{width:18px;height:18px;color:#1D4ED8;stroke:#1D4ED8}
+.rh-t b{font-size:13.5px;font-weight:800;line-height:1.3;word-break:keep-all;text-wrap:balance}
+.rh-t small{font-size:11.5px;color:var(--mute)}
+.rh-t.ai{background:#1D4ED8;color:#fff}
+.rh-t.ai small{color:#DCE6FF}
+.rh-t.ai .ai-b{background:#FF5500;color:#fff}
+@media (max-width:979px){.app.has-tray .v2-home .v2-ticket{display:none}}  /* 아래 담은 곳 바와 겹치는 이어 보기 카드는 휴대폰에서 숨김 */
+.k-dcard .tx small.far{display:block;margin-top:2px;font-size:11.5px;color:#8A93A8;white-space:normal}
+.k-gline span{text-wrap:balance}
+@media (max-width:380px){.ai2-ex button{padding:0 9px;font-size:12.5px}.ai2-ex{gap:5px}}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -1631,7 +1688,7 @@ I18N.ko = {
   nights: n => n <= 1 ? '당일치기' : `${n - 1}박 ${n}일`, nightsOnly: n => `${n}박`, ppl: n => `${n}명`, day: n => `${n}일차`, daysN: n => `${n}일`, spots: n => `${n}곳`, districtsN: n => `${n}개 구역`,
   always: '24시간', nextDay: '(다음 날)', closedOn: s => `${s}요일 휴무`, openDaily: '연중무휴', usually: d => `보통 ${d}`, perPerson: m => `1인 ${m}`, perGroup: m => `일행 ${m}`, free: '무료', aboutH: h => `약 ${h}시간`,
   tab_map: '지도', tab_saved: '저장', tab_plan: '일정', tab_book: '예약',
-  save: '저장하기', unsave: '저장 취소', saved1: '저장했어요', unsaved1: '저장에서 뺐어요', savedBtn: '저장됨', saveBtn: '저장하기',
+  save: '저장하기', unsave: '저장 취소', saved1: '일정에 담았어요', unsaved1: '담은 곳에서 뺐어요', savedBtn: '담았어요', saveBtn: '일정에 담기',
   korea: '대한민국', searchPh: '장소·지역 검색', close: '닫기', cancel: '취소', more: '더보기', up: '위로', down: '아래로',
   loading3d: '3D 거리를 불러오는 중', no3d: '이 기기에서는 3D를 열 수 없어 2D 지도로 보여드려요', resetView: '처음 시점', view2d: '2D 지도로 보기', view3d: '3D 거리로 보기',
   hint3d: '건물을 누르면 캐릭터가 걸어가요 · 두 손가락으로 돌리기', noResult: q => `'${q}'에 맞는 곳이 없어요.`,
@@ -2766,7 +2823,11 @@ const GUEST_T = {
   ja: ['ゲストはこのタブを閉じると旅行の記録が消えます。保存するにはログインしてください。', 'ログインして保存']
 };
 let LEAVING_OK = false;
+function guestLine() { if (MEMBER) return ''; try { if (!sessionStorage.getItem('klink-guest-line')) { sessionStorage.setItem('klink-guest-line', '1'); setTimeout(() => track('klink_guest_note', { where: 'plan' }), 0); } } catch (e) {}
+  const t = { ko: ['로그인하면 어디서든 이어 볼 수 있어요', '저장하기'], en: ['Sign in to keep this trip on any device', 'Save'], zh: ['登录后可在手机和电脑上继续查看', '保存'], ja: ['ログインするとスマホ・PCで続きを見られます', '保存'] }[S.lang] || ['로그인하면 어디서든 이어 볼 수 있어요', '저장하기'];
+  return `<div class="k-gline"><span>${t[0]}</span><a href="/story/?login=1" data-guest-login>${t[1]}</a></div>`; }
 function guestNote() {
+  return;   /* 2026-12-19 대표(사용성 4번): 떠 있는 안내 상자는 알림과 겹쳐서 끔 → 일정 화면 안 한 줄(guestLine)로 */
   if (MEMBER || !(S.saved.length || S.plan)) return;
   try { if (sessionStorage.getItem('klink-guest-note')) return; sessionStorage.setItem('klink-guest-note', '1'); } catch (e) { return; }
   const t = GUEST_T[S.lang] || GUEST_T.ko, el = document.createElement('div');
@@ -3814,7 +3875,7 @@ function afterSaveChange(id) {
   else renderPanel();
   if (isDesk() && S.ui.tab !== 'map') renderStage();
 }
-const TABS = [['home', 'home'], ['map', 'map'], ['plan', 'plan'], ['mine', 'mine']];   // 2026-12-07 리디자인: 홈·지도·일정·내 여행
+const TABS = [['home', 'home'], ['map', 'map'], ['mine', 'mine']];   // 2026-12-07 리디자인 → 2026-12-19 대표: 탭 3개(홈·지도·내 여행), 일정은 내 여행 안에서
 function renderChrome() {
   $('#brandt').textContent = T.brand;
   const ds = tripDates();
@@ -3826,8 +3887,9 @@ function renderChrome() {
   $$('#langs [data-lang]').forEach(b => b.onclick = () => { if (b.dataset.lang !== S.lang) { setLang(b.dataset.lang); renderAll(true); } });
   const badge = n => n ? `<span class="badge">${n}</span>` : '';
   const items = TABS.map(([k, ic]) => ({ k, ic, label: T['tab_' + k], b: k === 'mine' ? badge(S.saved.length) : '' }));
-  $('#tabbar').innerHTML = items.map(t => `<button class="${S.ui.tab === t.k ? 'on' : ''}" data-tab="${t.k}" aria-current="${S.ui.tab === t.k ? 'page' : 'false'}">${V2_IC[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
-  $('#tabtop').innerHTML = items.map(t => `<button class="${S.ui.tab === t.k ? 'on' : ''}" data-tab="${t.k}" aria-current="${S.ui.tab === t.k ? 'page' : 'false'}">${V2_IC[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
+  const onT = k => S.ui.tab === k || (k === 'mine' && ['plan', 'prep', 'saved'].includes(S.ui.tab));
+  $('#tabbar').innerHTML = items.map(t => `<button class="${onT(t.k) ? 'on' : ''}" data-tab="${t.k}" aria-current="${onT(t.k) ? 'page' : 'false'}">${V2_IC[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
+  $('#tabtop').innerHTML = items.map(t => `<button class="${onT(t.k) ? 'on' : ''}" data-tab="${t.k}" aria-current="${onT(t.k) ? 'page' : 'false'}">${V2_IC[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
   $$('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
   app.classList.toggle('t-map', S.ui.tab === 'map'); ['home', 'mine', 'plan', 'saved', 'prep'].forEach(t => app.classList.toggle('t-' + t, S.ui.tab === t || (t === 'saved' && S.ui.tab === 'mine' && S.ui.mineSeg !== 'prep') || (t === 'prep' && S.ui.tab === 'mine' && S.ui.mineSeg === 'prep')));
 }
@@ -4032,8 +4094,9 @@ function regionHero(r) {
   const t = { ko: ['곳', '추천 코스', '추천 코스 바로 담기'], en: ['places', 'routes', 'Load a ready-made route'], zh: ['个地点', '推荐路线', '直接载入推荐路线'], ja: ['か所', 'おすすめコース', 'おすすめコースを入れる'] }[S.lang] || ['places', 'routes', 'Load a route'];
   return `<div class="rh">${ph ? `<figure class="rh-ph"><img src="${esc(ph.src)}" alt="${esc(ph.alt || rn(r))}" decoding="async"><figcaption>${photoCredit(ph)}</figcaption></figure>` : ''}
     <h1 class="h1 rh-name">${esc(rn(r))}</h1>${one ? `<p class="rh-one">${esc(one)}</p>` : ''}
-    <div class="rh-stats"><span><b>${n}</b>${esc(t[0])}</span>${cs.length ? `<span><b>${cs.length}</b>${esc(t[1])}</span>` : ''}${ar.food ? `<span><b>${ar.food.count}</b>${S.lang === 'ko' ? '맛집 기록' : 'food spots'}</span>` : ''}</div>
-    ${cs.length || aiCourseBtn(r) ? `<div class="rh-btns">${cs.length ? `<button class="btn block rh-go" data-act="loadCourse" data-v="${r}:0">${ICONS.magic}${esc(t[2])}</button>` : ''}${aiCourseBtn(r)}</div>` : ''}</div>`;
+    ${(() => { /* 2026-12-19 대표(2단계): 숫자 대신 '추천 코스 | 장소 | 떠몽이 AI 맞춤' 세 갈래를 바로 보이게 */
+      const L = { ko: ['추천 코스 담기', '장소 보기', '떠몽이(A.I) 맞춤'], en: ['Ready route', 'See places', 'AI route'], zh: ['推荐路线', '查看地点', 'AI 定制'], ja: ['おすすめコース', 'スポット', 'AIおまかせ'] }[S.lang] || ['Ready route', 'See places', 'AI route'];
+      return `<div class="rh-tri">${cs.length ? `<button class="rh-t" data-act="loadCourse" data-v="${r}:0">${ICONS.magic}<b>${esc(L[0])}</b><small>${cs.length}${esc(S.lang === 'ko' ? '개' : '')}</small></button>` : ''}<button class="rh-t" data-act="rhList">${ICONS.pin}<b>${esc(L[1])}</b><small>${n}${esc(t[0])}</small></button>${S.lang === 'ko' ? `<button class="rh-t ai" data-act="aiCourseAsk" data-v="${r}"><span class="ai-b">AI</span><b>${esc(L[2])}</b><small>내 성향으로</small></button>` : ''}</div>`; })()}</div>`;
 }
 /* ---------- 어라운드툴 연결 ---------- */
 const ext = (url, inner, cls = '') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`;
@@ -4616,9 +4679,9 @@ function panelPlan() {
     ${P.warn && P.warn.k === 'farDep' ? `<div class="banner">${ICONS.warn.replace('<svg ', '<svg width="20" height="20" style="flex-shrink:0" ')}<span class="grow">${T.farDep(rn(P.warn.r), F.dur(P.warn.min))}</span><button class="btn sm ghost" data-act="trip">${T.editTrip}</button></div>` : ''}
     <div class="k-dlist-h">${esc(PT.tap)}</div>
     <div class="k-dlist">${ds.map((d, k) => { const s2 = scheduleDay(P, k), on = k === i && open;
-      return `<button class="k-dcard ${on ? 'on' : ''}" style="--c:${LINE[k % LINE.length]}" data-act="dayCard" data-v="${k}" aria-expanded="${on}"><span class="n">${k + 1}</span><span class="tx"><b>${F.date(d.date)} · ${esc(T.spots(dayIds(k).length))}${R.length > 1 ? ` · ${esc(rn(d.r))}` : ''}</b><small>${esc(prev(k))}</small></span><span class="mv">${s2.moveMin ? esc(PT.move(F.dur(s2.moveMin))) : ''}${(() => { const m = daySpend(P, k); return m ? `<em>−${esc(manShort(m))}</em>` : ''; })()}</span><span class="ch" aria-hidden="true">›</span></button>`
+      return `<button class="k-dcard ${on ? 'on' : ''}" style="--c:${LINE[k % LINE.length]}" data-act="dayCard" data-v="${k}" aria-expanded="${on}"><span class="n">${k + 1}</span><span class="tx"><b>${F.date(d.date)} · ${esc(T.spots(dayIds(k).length))}${R.length > 1 ? ` · ${esc(rn(d.r))}` : ''}</b><small>${esc(prev(k))}</small>${s2.airMin ? `<small class="far">${esc(PT.far(F.dur(s2.airMin)))}</small>` : ''}</span><span class="mv">${s2.inMin ? esc(PT.move(F.dur(s2.inMin))) : ''}${(() => { const m = daySpend(P, k); return m ? `<em>−${esc(manShort(m))}</em>` : ''; })()}</span><span class="ch" aria-hidden="true">›</span></button>`
         + (on ? `<div class="k-dopen" style="--c:${LINE[k % LINE.length]}">
-      <div class="dhead"><div><h2>${T.day(i + 1)} · ${esc(rn(day.r))}</h2><small>${F.date(day.date, true)} · ${T.daySumOv(dayIds(i).length, F.dur(sc.moveMin))}</small></div></div>
+      <div class="dhead"><div><h2>${T.day(i + 1)} · ${esc(rn(day.r))}</h2><small>${F.date(day.date, true)} · ${T.daySumOv(dayIds(i).length, F.dur(sc.inMin))}${sc.airMin ? ` · ${esc(PT.far(F.dur(sc.airMin)))}` : ''}</small></div></div>
       <div class="routebox inline" id="rbox"></div>
       <div class="tl">${tl}</div>
       ${sendBox(rows, day)}
@@ -4626,6 +4689,7 @@ function panelPlan() {
     </div>` : ''); }).join('')}</div>
     <p class="k-dlist-note">${esc(PT.color)}</p>
     ${budgetFold(P)}
+    ${guestLine()}
     <div class="k-nexts"><button data-act="goSend">${ICONS.pin}<span>${esc(PT.send)}</span></button><button data-act="shareTrip">${ICONS.copy}<span>${esc(PT.share)}</span></button><button data-act="planImage">${ICONS.cal || ''}<span>${esc(PT.img)}</span></button></div>
     <div class="k-replan"><button data-act="replanAsk">${esc(PT.replan)}</button></div>
     ${uns.length ? `<div class="sec"><h3>${T.unsched}</h3><small>${T.unschedSub}</small></div><div class="list">${uns.map(u => { const p = PBY[u.id]; const can = ds.some(d => d.r === p.r);
@@ -4915,6 +4979,7 @@ ACT.quickCourse = r => {
   const _pm = panelMap;
   panelMap = function () {
     const h = _pm.apply(this, arguments), n = S.saved.length;
+    if (!isDesk()) return h;   // 2026-12-19 대표(사용성 1번): 지도 탭 고정 버튼 → 화면 아래 '담은 곳' 바(k-tray)로 바뀜
     if (n < 3 || S.ui.sel) return h;
     const fresh = S.plan && S.plan.sig === planSig(), t = KL_UX();
     return h + `<div class="stickycta k-mapcta"><button class="btn block" data-act="${fresh ? 'toPlanTab' : 'genPlan'}">${ICONS.magic}${esc(fresh ? t.view : t.make(n))}</button></div>`;
@@ -5362,7 +5427,7 @@ function planDrag() {
 /* ---------- 2026-12-05 휴대폰 개선 (대표 승인 "다 해") ----------
    M1 일정 좌우 밀기 · M7 앱바 접기 · M8 누름 효과 · M10 장소 상세 아래 고정 버튼  (M4 공유창은 share.js) */
 const isPhone = () => !isDesk();
-const MOB_T = { ko: { save: '저장', saved: '저장됨', nav: '길찾기' }, en: { save: 'Save', saved: 'Saved', nav: 'Directions' }, zh: { save: '收藏', saved: '已收藏', nav: '导航' }, ja: { save: '保存', saved: '保存済み', nav: '道案内' } };
+const MOB_T = { ko: { save: '일정에 담기', saved: '담았어요', nav: '길찾기' }, en: { save: 'Add to trip', saved: 'Added', nav: 'Directions' }, zh: { save: '加入行程', saved: '已加入', nav: '导航' }, ja: { save: '旅程に追加', saved: '追加済み', nav: '道案内' } };   // 2026-12-19 대표: 장소 화면 주 버튼은 '일정에 담기', 길찾기는 보조
 const MT = () => MOB_T[S.lang] || MOB_T.en;
 
 /* M1 일정 탭: 좌우로 밀면 앞뒤 날짜 */
@@ -5407,8 +5472,8 @@ const MT = () => MOB_T[S.lang] || MOB_T.en;
     const h = _pd.apply(this, arguments), p = PBY[id]; if (!p) return h;
     const t = MT(), on = isSaved(id), nm = (p.n && (p.n.ko || p.n.en)) || '', ll = `${p.lat},${p.lng}`;
     const u = isOv(p.r) ? `https://www.google.com/maps/dir/?api=1&destination=${ll}` : `https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`;
-    const dock = `<div class="p2-dock"><button class="btn ${on ? 'ghost on' : ''} k-save" data-save="${id}" aria-pressed="${on}">${on ? ICONS.heartF : ICONS.heart}<span>${esc(on ? t.saved : t.save)}</span></button>
-      <a class="btn" href="${esc(u)}" target="_blank" rel="noopener" onclick="track('klink_nav',{app:'${isOv(p.r) ? 'google' : 'kakao'}',from:'dock'})">${ICONS.pin}<span>${esc(t.nav)}</span></a></div>`;
+    const dock = `<div class="p2-dock k-dock2"><a class="btn ghost k-nav" href="${esc(u)}" target="_blank" rel="noopener" onclick="track('klink_nav',{app:'${isOv(p.r) ? 'google' : 'kakao'}',from:'dock'})">${ICONS.pin}<span>${esc(t.nav)}</span></a>
+      <button class="btn ${on ? 'ghost on' : ''} k-save k-add" data-save="${id}" aria-pressed="${on}">${on ? ICONS.check || ICONS.heartF : ICONS.plus}<span>${esc(on ? t.saved : t.save)}</span></button></div>`;
     return h.replace('<div class="p2">', '<div class="p2 k-hasdock">').replace(/<\/div>\s*$/, dock + '</div>');
   };
 }
@@ -5761,8 +5826,8 @@ function panelHome() {
       <button class="v2-chip" data-act="v2lang" aria-label="${esc(t.lang)}">${V2_CODE[S.lang] || 'EN'}</button>
       ${mbtiChip()}<button class="v2-chip" data-act="v2date" aria-label="${esc(t.date)}">${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</button></header>
     <h1 class="v2-h1">${esc(t.h1)}</h1><p class="v2-lede">${esc(t.lede)}</p>
-    <label class="v2-search">${V2_IC.search}<span class="vh">${esc(t.ph)}</span><input id="v2q" type="search" placeholder="${esc(t.ph)}" autocomplete="off" enterkeyhint="search"></label>
     ${aiHomeCard()}
+    <label class="v2-search">${V2_IC.search}<span class="vh">${esc(t.ph)}</span><input id="v2q" type="search" placeholder="${esc(t.ph)}" autocomplete="off" enterkeyhint="search"></label>
     ${v2Ticket()}${v2Regions()}${v2Courses()}<a class="v2-back" href="/">← ${esc(t.site)}</a></div>`;
 }
 
@@ -6007,6 +6072,32 @@ function v2Head() {
 /* 지운 직후 한 번 알림 */
 setTimeout(() => { try { if (sessionStorage.getItem('klink-reset')) { sessionStorage.removeItem('klink-reset'); toast((RESET_T[S.lang] || RESET_T.en).done); } } catch (e) {} }, 2600);
 
+/* 2026-12-19 대표(사용성 1번): 휴대폰 화면 아래 '담은 곳 N · 일정 만들기' 바 — 홈·지도에서 늘 보이게 (장소 상세·일정·내 여행에서는 숨김) */
+{
+  const TR = { ko: { n: n => `담은 곳 ${n}`, make: '일정 만들기', view: '일정 보기', more: n => ` 외 ${n}` }, en: { n: n => `${n} saved`, make: 'Make plan', view: 'See plan', more: n => ` +${n}` },
+    zh: { n: n => `已选 ${n} 处`, make: '生成行程', view: '查看行程', more: n => ` 等${n}处` }, ja: { n: n => `${n}か所`, make: '日程を作る', view: '日程を見る', more: n => ` ほか${n}` } };
+  const trayUpdate = () => {
+    const main = document.querySelector('.main'); if (!main) return;
+    let el = document.getElementById('k-tray');
+    const n = S.saved.length, show = n > 0 && !isDesk() && (S.ui.tab === 'home' || (S.ui.tab === 'map' && !S.ui.sel));
+    app && app.classList.toggle('has-tray', show);
+    if (!show) { if (el) el.hidden = true; return; }
+    if (!el) { el = document.createElement('div'); el.id = 'k-tray'; el.className = 'k-tray'; main.appendChild(el); }
+    const t = TR[S.lang] || TR.en, fresh = S.plan && S.plan.sig === planSig();
+    const rs = [...new Set(S.saved.map(id => PBY[id] && PBY[id].r).filter(Boolean))];
+    const names = S.saved.slice(0, 2).map(id => PBY[id] ? pn(id) : '').filter(Boolean).join(' · ') + (n > 2 ? t.more(n - 2) : '');
+    el.hidden = false;
+    el.innerHTML = `<div class="tx"><b>${esc(rs.slice(0, 2).map(rn).join(' · '))}${rs.length ? ' · ' : ''}${esc(t.n(n))}</b><small>${esc(names)}</small></div><button type="button" class="go">${esc(fresh ? t.view : t.make)}</button>`;
+    el.querySelector('.go').onclick = () => { if (fresh) go('plan'); else ACT.genPlan(); };
+  };
+  const _rc2 = renderChrome; renderChrome = function () { const r = _rc2.apply(this, arguments); try { trayUpdate(); } catch (e) {} return r; };
+  const _rp2 = renderPanel; renderPanel = function () { const r = _rp2.apply(this, arguments); try { trayUpdate(); } catch (e) {} return r; };
+  window.addEventListener('resize', () => { try { trayUpdate(); } catch (e) {} });
+}
+
+/* 2026-12-19 지역 화면 '장소 보기' → 장소 목록으로 */
+ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
+
 </script>
 <script>
 /* 2026-12-18 대표 지시: MBTI 여행 성향 테스트(/mbti-travel-test.html)와 K링크 연결.
@@ -6049,12 +6140,19 @@ function mbtiClear() {
 }
 /* 홈: '가고 싶은 여행지를 AI에게 물어보고 추천 받으세요' — 질문 → AI가 K링크 지역 하나와 날짜·기간·인원을 뽑음 → 그 지역 AI 맞춤 코스(성향 = MBTI 테스트 결과) */
 function aiHomeCard() {
+  /* 2026-12-19 대표: 홈 첫 화면의 주인공은 떠몽이(A.I) — 파란 카드, 성향 반영 표시, 예시 질문, 날짜·인원 */
   if (S.lang !== 'ko') return '';
-  const t = myMbti();
-  return `<section class="ai-ask" aria-labelledby="ai-ask-h"><img class="ai-float" src="/klink/img/ttmong.webp" alt="떠몽이(A.I)" width="58" height="58" loading="lazy"><p class="ai-ask-h" id="ai-ask-h"><span class="ai-b">AI</span><span>가고 싶은 여행, AI에게 물어보세요</span></p>
-    <form class="ai-ask-in" onsubmit="event.preventDefault();ACT.aiAsk()"><input id="ai-q" type="text" maxlength="100" autocomplete="off" enterkeyhint="send" placeholder="예: 주말에 바다 보며 쉬기" aria-label="AI에게 여행 물어보기"><button type="submit">추천</button></form>
-    <p class="ai-ask-s">MBTI 여행 성향 기반 추천 · ${t ? `<button class="ai-ask-mb" data-act="mbtiMenu"><b>${esc(t.mbti)}</b> 적용 중 ›</button>` : '<a href="/mbti-travel-test.html">테스트 하기 ›</a>'}</p></section>`;
+  const t = myMbti(), ds = tripDates();
+  const ex = ['부모님과 2박', '비 오는 날', '조용한 바다'];
+  return `<section class="ai-ask ai2" aria-labelledby="ai-ask-h">
+    <div class="ai2-hd"><img class="ai2-av" src="/klink/img/ttmong.webp" alt="떠몽이" width="56" height="56" loading="lazy">
+      <div class="ai2-tt"><div class="ai2-tag"><span class="ai-b">AI</span>${t ? `<button class="ai-ask-mb" data-act="mbtiMenu"><b>${esc(t.mbti)}</b> 성향 반영 중</button>` : '<a href="/mbti-travel-test.html">MBTI 성향 넣으면 더 잘 맞아요 ›</a>'}</div>
+      <p class="ai-ask-h" id="ai-ask-h">떠몽이(A.I)에게 여행을 물어보세요</p></div></div>
+    <form class="ai-ask-in" onsubmit="event.preventDefault();ACT.aiAsk()"><input id="ai-q" type="text" maxlength="100" autocomplete="off" enterkeyhint="send" placeholder="예: 주말에 바다 보며 쉬기" aria-label="떠몽이(A.I)에게 여행 물어보기"><button type="submit">코스 받기</button></form>
+    <div class="ai2-ex">${ex.map(x => `<button type="button" data-act="aiEx" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    <div class="ai2-opt"><button type="button" data-act="v2date">${ICONS.cal}${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</button><button type="button" data-act="trip">${esc(S.trip.people || 2)}명</button></div></section>`;
 }
+ACT.aiEx = v => { const el = document.getElementById('ai-q'); if (el) { el.value = v; } ACT.aiAsk(); };
 ACT.aiAsk = async () => {
   const el = document.getElementById('ai-q'), q = el ? el.value.trim() : '';
   if (q.length < 2) { if (el) el.focus(); toast('가고 싶은 곳이나 하고 싶은 것을 적어 주세요'); return; }

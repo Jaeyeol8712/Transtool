@@ -58,7 +58,7 @@ function afterSaveChange(id) {
   else renderPanel();
   if (isDesk() && S.ui.tab !== 'map') renderStage();
 }
-const TABS = [['home', 'home'], ['map', 'map'], ['plan', 'plan'], ['mine', 'mine']];   // 2026-12-07 리디자인: 홈·지도·일정·내 여행
+const TABS = [['home', 'home'], ['map', 'map'], ['mine', 'mine']];   // 2026-12-07 리디자인 → 2026-12-19 대표: 탭 3개(홈·지도·내 여행), 일정은 내 여행 안에서
 function renderChrome() {
   $('#brandt').textContent = T.brand;
   const ds = tripDates();
@@ -70,8 +70,9 @@ function renderChrome() {
   $$('#langs [data-lang]').forEach(b => b.onclick = () => { if (b.dataset.lang !== S.lang) { setLang(b.dataset.lang); renderAll(true); } });
   const badge = n => n ? `<span class="badge">${n}</span>` : '';
   const items = TABS.map(([k, ic]) => ({ k, ic, label: T['tab_' + k], b: k === 'mine' ? badge(S.saved.length) : '' }));
-  $('#tabbar').innerHTML = items.map(t => `<button class="${S.ui.tab === t.k ? 'on' : ''}" data-tab="${t.k}" aria-current="${S.ui.tab === t.k ? 'page' : 'false'}">${V2_IC[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
-  $('#tabtop').innerHTML = items.map(t => `<button class="${S.ui.tab === t.k ? 'on' : ''}" data-tab="${t.k}" aria-current="${S.ui.tab === t.k ? 'page' : 'false'}">${V2_IC[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
+  const onT = k => S.ui.tab === k || (k === 'mine' && ['plan', 'prep', 'saved'].includes(S.ui.tab));
+  $('#tabbar').innerHTML = items.map(t => `<button class="${onT(t.k) ? 'on' : ''}" data-tab="${t.k}" aria-current="${onT(t.k) ? 'page' : 'false'}">${V2_IC[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
+  $('#tabtop').innerHTML = items.map(t => `<button class="${onT(t.k) ? 'on' : ''}" data-tab="${t.k}" aria-current="${onT(t.k) ? 'page' : 'false'}">${V2_IC[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
   $$('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
   app.classList.toggle('t-map', S.ui.tab === 'map'); ['home', 'mine', 'plan', 'saved', 'prep'].forEach(t => app.classList.toggle('t-' + t, S.ui.tab === t || (t === 'saved' && S.ui.tab === 'mine' && S.ui.mineSeg !== 'prep') || (t === 'prep' && S.ui.tab === 'mine' && S.ui.mineSeg === 'prep')));
 }
@@ -276,8 +277,9 @@ function regionHero(r) {
   const t = { ko: ['곳', '추천 코스', '추천 코스 바로 담기'], en: ['places', 'routes', 'Load a ready-made route'], zh: ['个地点', '推荐路线', '直接载入推荐路线'], ja: ['か所', 'おすすめコース', 'おすすめコースを入れる'] }[S.lang] || ['places', 'routes', 'Load a route'];
   return `<div class="rh">${ph ? `<figure class="rh-ph"><img src="${esc(ph.src)}" alt="${esc(ph.alt || rn(r))}" decoding="async"><figcaption>${photoCredit(ph)}</figcaption></figure>` : ''}
     <h1 class="h1 rh-name">${esc(rn(r))}</h1>${one ? `<p class="rh-one">${esc(one)}</p>` : ''}
-    <div class="rh-stats"><span><b>${n}</b>${esc(t[0])}</span>${cs.length ? `<span><b>${cs.length}</b>${esc(t[1])}</span>` : ''}${ar.food ? `<span><b>${ar.food.count}</b>${S.lang === 'ko' ? '맛집 기록' : 'food spots'}</span>` : ''}</div>
-    ${cs.length || aiCourseBtn(r) ? `<div class="rh-btns">${cs.length ? `<button class="btn block rh-go" data-act="loadCourse" data-v="${r}:0">${ICONS.magic}${esc(t[2])}</button>` : ''}${aiCourseBtn(r)}</div>` : ''}</div>`;
+    ${(() => { /* 2026-12-19 대표(2단계): 숫자 대신 '추천 코스 | 장소 | 떠몽이 AI 맞춤' 세 갈래를 바로 보이게 */
+      const L = { ko: ['추천 코스 담기', '장소 보기', '떠몽이(A.I) 맞춤'], en: ['Ready route', 'See places', 'AI route'], zh: ['推荐路线', '查看地点', 'AI 定制'], ja: ['おすすめコース', 'スポット', 'AIおまかせ'] }[S.lang] || ['Ready route', 'See places', 'AI route'];
+      return `<div class="rh-tri">${cs.length ? `<button class="rh-t" data-act="loadCourse" data-v="${r}:0">${ICONS.magic}<b>${esc(L[0])}</b><small>${cs.length}${esc(S.lang === 'ko' ? '개' : '')}</small></button>` : ''}<button class="rh-t" data-act="rhList">${ICONS.pin}<b>${esc(L[1])}</b><small>${n}${esc(t[0])}</small></button>${S.lang === 'ko' ? `<button class="rh-t ai" data-act="aiCourseAsk" data-v="${r}"><span class="ai-b">AI</span><b>${esc(L[2])}</b><small>내 성향으로</small></button>` : ''}</div>`; })()}</div>`;
 }
 /* ---------- 어라운드툴 연결 ---------- */
 const ext = (url, inner, cls = '') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`;

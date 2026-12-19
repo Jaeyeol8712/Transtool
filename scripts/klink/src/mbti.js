@@ -38,12 +38,19 @@ function mbtiClear() {
 }
 /* 홈: '가고 싶은 여행지를 AI에게 물어보고 추천 받으세요' — 질문 → AI가 K링크 지역 하나와 날짜·기간·인원을 뽑음 → 그 지역 AI 맞춤 코스(성향 = MBTI 테스트 결과) */
 function aiHomeCard() {
+  /* 2026-12-19 대표: 홈 첫 화면의 주인공은 떠몽이(A.I) — 파란 카드, 성향 반영 표시, 예시 질문, 날짜·인원 */
   if (S.lang !== 'ko') return '';
-  const t = myMbti();
-  return `<section class="ai-ask" aria-labelledby="ai-ask-h"><img class="ai-float" src="/klink/img/ttmong.webp" alt="떠몽이(A.I)" width="58" height="58" loading="lazy"><p class="ai-ask-h" id="ai-ask-h"><span class="ai-b">AI</span><span>가고 싶은 여행, AI에게 물어보세요</span></p>
-    <form class="ai-ask-in" onsubmit="event.preventDefault();ACT.aiAsk()"><input id="ai-q" type="text" maxlength="100" autocomplete="off" enterkeyhint="send" placeholder="예: 주말에 바다 보며 쉬기" aria-label="AI에게 여행 물어보기"><button type="submit">추천</button></form>
-    <p class="ai-ask-s">MBTI 여행 성향 기반 추천 · ${t ? `<button class="ai-ask-mb" data-act="mbtiMenu"><b>${esc(t.mbti)}</b> 적용 중 ›</button>` : '<a href="/mbti-travel-test.html">테스트 하기 ›</a>'}</p></section>`;
+  const t = myMbti(), ds = tripDates();
+  const ex = ['부모님과 2박', '비 오는 날', '조용한 바다'];
+  return `<section class="ai-ask ai2" aria-labelledby="ai-ask-h">
+    <div class="ai2-hd"><img class="ai2-av" src="/klink/img/ttmong.webp" alt="떠몽이" width="56" height="56" loading="lazy">
+      <div class="ai2-tt"><div class="ai2-tag"><span class="ai-b">AI</span>${t ? `<button class="ai-ask-mb" data-act="mbtiMenu"><b>${esc(t.mbti)}</b> 성향 반영 중</button>` : '<a href="/mbti-travel-test.html">MBTI 성향 넣으면 더 잘 맞아요 ›</a>'}</div>
+      <p class="ai-ask-h" id="ai-ask-h">떠몽이(A.I)에게 여행을 물어보세요</p></div></div>
+    <form class="ai-ask-in" onsubmit="event.preventDefault();ACT.aiAsk()"><input id="ai-q" type="text" maxlength="100" autocomplete="off" enterkeyhint="send" placeholder="예: 주말에 바다 보며 쉬기" aria-label="떠몽이(A.I)에게 여행 물어보기"><button type="submit">코스 받기</button></form>
+    <div class="ai2-ex">${ex.map(x => `<button type="button" data-act="aiEx" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    <div class="ai2-opt"><button type="button" data-act="v2date">${ICONS.cal}${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</button><button type="button" data-act="trip">${esc(S.trip.people || 2)}명</button></div></section>`;
 }
+ACT.aiEx = v => { const el = document.getElementById('ai-q'); if (el) { el.value = v; } ACT.aiAsk(); };
 ACT.aiAsk = async () => {
   const el = document.getElementById('ai-q'), q = el ? el.value.trim() : '';
   if (q.length < 2) { if (el) el.focus(); toast('가고 싶은 곳이나 하고 싶은 것을 적어 주세요'); return; }

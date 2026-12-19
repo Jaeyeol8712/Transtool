@@ -2,7 +2,7 @@
 /* ---------- 2026-12-05 휴대폰 개선 (대표 승인 "다 해") ----------
    M1 일정 좌우 밀기 · M7 앱바 접기 · M8 누름 효과 · M10 장소 상세 아래 고정 버튼  (M4 공유창은 share.js) */
 const isPhone = () => !isDesk();
-const MOB_T = { ko: { save: '저장', saved: '저장됨', nav: '길찾기' }, en: { save: 'Save', saved: 'Saved', nav: 'Directions' }, zh: { save: '收藏', saved: '已收藏', nav: '导航' }, ja: { save: '保存', saved: '保存済み', nav: '道案内' } };
+const MOB_T = { ko: { save: '일정에 담기', saved: '담았어요', nav: '길찾기' }, en: { save: 'Add to trip', saved: 'Added', nav: 'Directions' }, zh: { save: '加入行程', saved: '已加入', nav: '导航' }, ja: { save: '旅程に追加', saved: '追加済み', nav: '道案内' } };   // 2026-12-19 대표: 장소 화면 주 버튼은 '일정에 담기', 길찾기는 보조
 const MT = () => MOB_T[S.lang] || MOB_T.en;
 
 /* M1 일정 탭: 좌우로 밀면 앞뒤 날짜 */
@@ -47,8 +47,8 @@ const MT = () => MOB_T[S.lang] || MOB_T.en;
     const h = _pd.apply(this, arguments), p = PBY[id]; if (!p) return h;
     const t = MT(), on = isSaved(id), nm = (p.n && (p.n.ko || p.n.en)) || '', ll = `${p.lat},${p.lng}`;
     const u = isOv(p.r) ? `https://www.google.com/maps/dir/?api=1&destination=${ll}` : `https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`;
-    const dock = `<div class="p2-dock"><button class="btn ${on ? 'ghost on' : ''} k-save" data-save="${id}" aria-pressed="${on}">${on ? ICONS.heartF : ICONS.heart}<span>${esc(on ? t.saved : t.save)}</span></button>
-      <a class="btn" href="${esc(u)}" target="_blank" rel="noopener" onclick="track('klink_nav',{app:'${isOv(p.r) ? 'google' : 'kakao'}',from:'dock'})">${ICONS.pin}<span>${esc(t.nav)}</span></a></div>`;
+    const dock = `<div class="p2-dock k-dock2"><a class="btn ghost k-nav" href="${esc(u)}" target="_blank" rel="noopener" onclick="track('klink_nav',{app:'${isOv(p.r) ? 'google' : 'kakao'}',from:'dock'})">${ICONS.pin}<span>${esc(t.nav)}</span></a>
+      <button class="btn ${on ? 'ghost on' : ''} k-save k-add" data-save="${id}" aria-pressed="${on}">${on ? ICONS.check || ICONS.heartF : ICONS.plus}<span>${esc(on ? t.saved : t.save)}</span></button></div>`;
     return h.replace('<div class="p2">', '<div class="p2 k-hasdock">').replace(/<\/div>\s*$/, dock + '</div>');
   };
 }

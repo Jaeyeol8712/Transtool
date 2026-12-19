@@ -776,7 +776,11 @@ const GUEST_T = {
   ja: ['ゲストはこのタブを閉じると旅行の記録が消えます。保存するにはログインしてください。', 'ログインして保存']
 };
 let LEAVING_OK = false;
+function guestLine() { if (MEMBER) return ''; try { if (!sessionStorage.getItem('klink-guest-line')) { sessionStorage.setItem('klink-guest-line', '1'); setTimeout(() => track('klink_guest_note', { where: 'plan' }), 0); } } catch (e) {}
+  const t = { ko: ['로그인하면 어디서든 이어 볼 수 있어요', '저장하기'], en: ['Sign in to keep this trip on any device', 'Save'], zh: ['登录后可在手机和电脑上继续查看', '保存'], ja: ['ログインするとスマホ・PCで続きを見られます', '保存'] }[S.lang] || ['로그인하면 어디서든 이어 볼 수 있어요', '저장하기'];
+  return `<div class="k-gline"><span>${t[0]}</span><a href="/story/?login=1" data-guest-login>${t[1]}</a></div>`; }
 function guestNote() {
+  return;   /* 2026-12-19 대표(사용성 4번): 떠 있는 안내 상자는 알림과 겹쳐서 끔 → 일정 화면 안 한 줄(guestLine)로 */
   if (MEMBER || !(S.saved.length || S.plan)) return;
   try { if (sessionStorage.getItem('klink-guest-note')) return; sessionStorage.setItem('klink-guest-note', '1'); } catch (e) { return; }
   const t = GUEST_T[S.lang] || GUEST_T.ko, el = document.createElement('div');
