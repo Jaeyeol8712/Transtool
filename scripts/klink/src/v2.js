@@ -106,7 +106,7 @@ function v2Courses() {
 function panelHome() {
   const t = VT(), ds = tripDates();
   return `<div class="v2-home">
-    <header class="v2-hd"><a class="v2-brand" href="/" aria-label="어라운드툴 홈으로"><img class="v2-logo" src="/assets/brand/aroundtool-logo.webp" alt="어라운드툴" width="83" height="26"></a><span class="sp"></span>
+    <header class="v2-hd"><a class="v2-brand" href="/" aria-label="어라운드툴 홈으로"><img class="v2-logo" src="/assets/brand/aroundtool-logo.webp" alt="어라운드툴" width="83" height="26"></a><span class="v3-crumb" aria-hidden="true">›</span><b class="v3-kl">K링크</b><span class="sp"></span>
       <button class="v2-chip" data-act="v2lang" aria-label="${esc(t.lang)}">${V2_CODE[S.lang] || 'EN'}</button>
       ${mbtiChip()}<button class="v2-chip" data-act="v2date" aria-label="${esc(t.date)}">${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</button></header>
     <h1 class="v2-h1">${esc(t.h1)}</h1><p class="v2-lede">${esc(t.lede)}</p>
@@ -332,7 +332,7 @@ function v2Prep() {
 /* 5. 위쪽 막대 통일: 휴대폰에서는 예전 막대를 숨기고, 일정·내 여행 위에 홈과 같은 작은 머리말을 둔다 */
 function v2Head() {
   const t = VT(), ds = tripDates();
-  return `<header class="v2-hd v2-hd-sm"><a class="v2-brand" href="/" aria-label="어라운드툴 홈으로"><img class="v2-logo" src="/assets/brand/aroundtool-logo.webp" alt="어라운드툴" width="83" height="26"></a><span class="sp"></span>
+  return `<header class="v2-hd v2-hd-sm"><a class="v2-brand" href="/" aria-label="어라운드툴 홈으로"><img class="v2-logo" src="/assets/brand/aroundtool-logo.webp" alt="어라운드툴" width="83" height="26"></a><span class="v3-crumb" aria-hidden="true">›</span><b class="v3-kl">K링크</b><span class="sp"></span>
     <button class="v2-chip" data-act="v2lang" aria-label="${esc(t.lang)}">${V2_CODE[S.lang] || 'EN'}</button>
     ${mbtiChip()}<button class="v2-chip" data-act="v2date" aria-label="${esc(t.date)}">${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</button></header>`;
 }

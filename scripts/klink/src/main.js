@@ -21,7 +21,7 @@ function init() {
   renderChrome(); renderPanel(); safeStage();
   if (course) { try { loadCourse(course); } catch (e) { console.error(e); } try { history.replaceState(null, '', '#' + h); } catch (e) {} }
   if (mbtiPlan) { try { loadMbtiPlan(mbtiPlan); } catch (e) { console.error(e); } try { history.replaceState(null, '', '#' + h); } catch (e) {} }
-  v2Splash();   // 2026-12-07 리디자인: 첫 안내 창 대신 시작 화면 (2026-12-14: 열 때마다)
+  if (v3Splash()) v2Splash();   // 2026-12-19 대표: 인트로는 이 기기에서 처음 한 번만, 사이트 안에서 오가면 안 나옴 (2026-12-07 리디자인: 첫 안내 창 대신 시작 화면 (2026-12-14: 열 때마다)
   if (RESTORED && S.saved.length) toast(KL_UX().resumed(S.saved.length));
   Share.boot();
 }

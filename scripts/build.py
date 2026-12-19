@@ -3779,6 +3779,10 @@ def hub_v2_data():
 
 
 def main():
+    try:   # 2026-12-19: K링크 테마 탭 데이터(이야기 최근 인기 여행지)
+        import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'klink_themes.py')], check=False)
+    except Exception as ex:
+        print('klink_themes 실패', ex)
     for slug in CALCS:
         build_calc(slug)
     for q in SHOP:

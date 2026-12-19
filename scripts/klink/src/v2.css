@@ -475,3 +475,75 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 .k-rmore[open]>summary::after{content:" ˄"}
 @media (min-width:980px){.app.lvl-korea .ov-top .search{display:none}}
 .k-psres .k-pin{width:32px;height:32px;flex:none;border-radius:10px;background:#EAF0FF;display:grid;place-items:center}.k-psres .k-pin svg{width:18px;height:18px;color:#1D4ED8}
+
+/* ================= 2026-12-19 대표: K링크 5탭 개편 (v3) ================= */
+.v3-crumb{color:#9AA3B6;font-size:13px;margin:0 2px 0 6px}
+.v3-kl{font-size:15px;font-weight:900;color:#1D4ED8;white-space:nowrap}
+.v2-hd .v2-brand,.v2-hd-sm .v2-brand{flex:none}
+.v2-hd,.v2-hd-sm{align-items:center}
+.v3-home{display:flex;flex-direction:column}
+.v3-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 0 0}
+.v3-av{position:relative;width:92px;height:92px}
+.v3-av img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 8px 20px rgba(29,78,216,.25);display:block}
+.v3-plus{position:absolute;right:-4px;top:0;width:32px;height:32px;border-radius:16px;background:#FF5500;color:#fff!important;font-size:22px;font-weight:800;display:grid;place-items:center;border:3px solid #fff;line-height:1;text-decoration:none}
+.v3-mb{margin-top:10px;height:30px;padding:0 13px;border:0;border-radius:15px;background:#EAF0FF;color:#1D4ED8;font-family:inherit;font-size:13.5px;font-weight:800}
+.v3-mbt{margin-top:10px;font-size:13px;font-weight:700;color:#1D4ED8!important;text-decoration:none}
+.v3-h1{margin:14px 0 0;font-size:clamp(23px,6.6vw,27px);font-weight:900;line-height:1.35;color:var(--ink);letter-spacing:-.02em}
+.v3-ask{margin:24px 0 0;background:#fff;border:2px solid #1D4ED8;border-radius:20px;padding:14px 14px 12px;box-shadow:0 10px 26px rgba(29,78,216,.16);display:flex;flex-direction:column;gap:10px}
+.v3-ask input{width:100%;min-width:0;height:44px;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);padding:0 4px}
+.v3-ask input::placeholder{color:#8A93A8}
+.v3-go{height:50px;border:0;border-radius:14px;background:#FF5500;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.v3-hint{margin:12px 0 0;text-align:center;font-size:12.5px;color:var(--mute)}
+.v3-cont{margin:18px 0 0;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 16px;border:0;border-radius:16px;background:#fff;box-shadow:var(--sh2);font-family:inherit;color:var(--ink);text-align:left}
+.v3-cont span{font-size:12.5px;color:var(--mute);flex:none}.v3-cont b{flex:1;min-width:0;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v3-cont i{font-style:normal;color:#1D4ED8;font-weight:800}
+.v3-res{margin:20px 0 0}
+.v3-q{margin:0 0 10px;padding:10px 14px;border-radius:14px;background:#EAF0FF;font-size:14px;color:var(--ink);word-break:keep-all}
+.v3-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sh2)}
+.v3-card .ph{position:relative;height:150px;background:#DCE6F7 center/cover}
+.v3-card .ph.none{height:44px}
+.v3-card .bdg,.v3-tc .bdg{position:absolute;left:12px;top:12px;background:#FF5500;color:#fff;font-size:12px;font-weight:800;border-radius:8px;padding:3px 8px}
+.v3-card .tx{padding:14px 16px 16px}
+.v3-card .tt{font-size:18px;font-weight:900}
+.v3-card .mt{margin:4px 0 10px;font-size:13px;color:var(--mute)}
+.v3-card .dl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14px;line-height:1.5;word-break:keep-all}
+.v3-card .dl b{color:#1D4ED8;margin-right:6px}
+.v3-card .why{margin:12px 0 0;padding:9px 11px;border-radius:11px;background:#F3F5FA;font-size:13px;line-height:1.5;word-break:keep-all}
+.v3-card .why .ai-b{margin-right:6px}
+.v3-card .est{margin:8px 0 0;font-size:12px;color:#8A93A8}
+.v3-acts{display:flex;gap:8px;margin-top:12px}.v3-acts .btn{height:48px}.v3-acts .btn.ghost{flex:0 0 112px}.v3-acts .btn:not(.ghost){flex:1}
+.v3-theme .v3-load,.v3-src{font-size:12.5px;color:var(--mute);line-height:1.5;word-break:keep-all}
+.v3-src{margin:14px 2px 0}
+.v3-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px 0 14px}
+.v3-chips::-webkit-scrollbar{display:none}
+.v3-chips button{flex:none;height:36px;padding:0 13px;border-radius:18px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink)}
+.v3-chips button.on{background:#0D1B3E;border-color:#0D1B3E;color:#fff}
+.v3-tc{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sh2);margin-bottom:12px}
+.v3-tc .ph{position:relative;height:170px;background:#DCE6F7 center/cover}
+.v3-tc .tx{padding:12px 16px 14px}
+.v3-tc h2{margin:0;font-size:17px;font-weight:900;color:var(--ink)}
+.v3-tc .sub{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
+.v3-tc .ln{margin:8px 0 12px;font-size:13.5px;line-height:1.55;color:#334;word-break:keep-all}
+.v3-tc .ac{display:flex;gap:8px}.v3-tc .ac .btn{flex:1;height:44px;font-size:14px;text-decoration:none}
+.v3-tc.sm{display:grid;grid-template-columns:116px 1fr}
+.v3-tc.sm .ph{height:auto;min-height:150px}.v3-tc.sm .bdg{display:none}
+.v3-tc.sm h2{font-size:15.5px}.v3-tc.sm .ac{flex-wrap:wrap}.v3-tc.sm .ac .btn{height:38px;font-size:13px;flex:1 1 auto}
+.v3-pseg{margin:12px 0 0;height:44px;border-radius:13px;background:#E8ECF5;padding:4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.v3-pseg button{border:0;border-radius:10px;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--mute);white-space:nowrap}
+.v3-pseg button.on{background:#fff;color:var(--ink);font-weight:800;box-shadow:0 1px 3px rgba(13,27,62,.08)}
+.v3-fix{margin:12px 0 0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 14px;border-radius:14px;background:#FFF4EC}
+.v3-fix span{font-size:12.5px;line-height:1.45;color:#7A3A12;word-break:keep-all}
+.v3-fix .btn{flex:none;height:38px;padding:0 14px;font-size:13.5px;background:#FF5500;color:#fff}
+.v3-fix.on{background:#EAF0FF}.v3-fix.on span{color:#1D4ED8;font-size:13.5px}.v3-fix.on .btn{background:#fff;color:#1D4ED8;box-shadow:inset 0 0 0 1.5px #C9D6F5}
+.v3-prep{margin-top:12px}
+.v3-use{margin:20px 0 6px}.v3-use h2{font-size:15px;font-weight:800;margin:0 0 8px;color:var(--ink)}
+.v3-use .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.v3-use .g>*{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border:0;border-radius:16px;background:#fff;box-shadow:var(--sh2);font-family:inherit;color:var(--ink);text-decoration:none}
+.v3-use b{font-size:19px;font-weight:900}.v3-use span{font-size:12px;color:var(--mute)}
+#tabbar{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+#tabbar button span{font-size:11.5px;white-space:nowrap}
+@media (max-width:360px){#tabbar button span{font-size:10.5px}}
+@media (prefers-reduced-motion:reduce){.v3-av img{transition:none}}
+/* v3 머리글: 로고 › K링크 + 언어만 (MBTI는 홈 떠몽이, 날짜는 플래너에서) */
+.v2-hd .mb-chip,.v2-hd-sm .mb-chip,.v2-hd [data-act=v2date],.v2-hd-sm [data-act=v2date]{display:none!important}
+.v2-hd,.v2-hd-sm{justify-content:space-between}
+@media (min-width:980px){#tabtop{gap:2px!important}#tabtop button{white-space:nowrap;padding-left:9px!important;padding-right:9px!important}#tabtop button svg{display:none}}

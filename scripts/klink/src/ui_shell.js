@@ -58,7 +58,8 @@ function afterSaveChange(id) {
   else renderPanel();
   if (isDesk() && S.ui.tab !== 'map') renderStage();
 }
-const TABS = [['home', 'home'], ['map', 'map'], ['mine', 'mine']];   // 2026-12-07 리디자인 → 2026-12-19 대표: 탭 3개(홈·지도·내 여행), 일정은 내 여행 안에서
+const TABS = [['home', 'home'], ['map', 'map'], ['theme', 'theme'], ['plan', 'plan'], ['mine', 'mine']];   // 2026-12-19 대표 개편: 홈(AI)·지도·테마·플래너·마이 여행
+// (이전)    // 2026-12-07 리디자인 → 2026-12-19 대표: 탭 3개(홈·지도·내 여행), 일정은 내 여행 안에서
 function renderChrome() {
   $('#brandt').textContent = T.brand;
   const ds = tripDates();
@@ -69,8 +70,8 @@ function renderChrome() {
   $('#langs').innerHTML = LANGS.map(([k, , s]) => `<button role="radio" aria-checked="${k === S.lang}" class="${k === S.lang ? 'on' : ''}" data-lang="${k}" lang="${HTML_LANG[k]}">${s}</button>`).join('');
   $$('#langs [data-lang]').forEach(b => b.onclick = () => { if (b.dataset.lang !== S.lang) { setLang(b.dataset.lang); renderAll(true); } });
   const badge = n => n ? `<span class="badge">${n}</span>` : '';
-  const items = TABS.map(([k, ic]) => ({ k, ic, label: T['tab_' + k], b: k === 'mine' ? badge(S.saved.length) : '' }));
-  const onT = k => S.ui.tab === k || (k === 'mine' && ['plan', 'prep', 'saved'].includes(S.ui.tab));
+  const items = TABS.map(([k, ic]) => ({ k, ic, label: T['tab_' + k], b: k === 'plan' ? badge(S.saved.length) : '' }));
+  const onT = k => S.ui.tab === k || (k === 'mine' && S.ui.tab === 'saved') || (k === 'plan' && S.ui.tab === 'prep');
   $('#tabbar').innerHTML = items.map(t => `<button class="${onT(t.k) ? 'on' : ''}" data-tab="${t.k}" aria-current="${onT(t.k) ? 'page' : 'false'}">${V2_IC[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
   $('#tabtop').innerHTML = items.map(t => `<button class="${onT(t.k) ? 'on' : ''}" data-tab="${t.k}" aria-current="${onT(t.k) ? 'page' : 'false'}">${V2_IC[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
   $$('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
@@ -83,10 +84,10 @@ function go(tab) {
 }
 function renderAll(keepStage) { renderChrome(); renderPanel(); renderStage(!keepStage ? false : true); }
 function renderPanel() {
-  const fn = ({ home: panelHome, mine: panelMine, map: panelMap, saved: panelSaved, plan: panelPlan, prep: panelPrep }[S.ui.tab] || panelHome);
+  const fn = ({ home: panelHome, theme: panelTheme, mine: panelMine, map: panelMap, saved: panelSaved, plan: panelPlan, prep: panelPrep }[S.ui.tab] || panelHome);
   pin.innerHTML = fn(); bindPanel();
   const rs = spotRegions();
-  if (rs.some(r => r && !SPOT_DONE[r] && (window.__SPOTREG__ || []).includes(r))) loadSpots(rs).then(ch => { if (ch) { const y = pin.scrollTop; pin.innerHTML = ({ home: panelHome, mine: panelMine, map: panelMap, saved: panelSaved, plan: panelPlan, prep: panelPrep }[S.ui.tab] || panelHome)(); bindPanel(); pin.scrollTop = y; } });
+  if (rs.some(r => r && !SPOT_DONE[r] && (window.__SPOTREG__ || []).includes(r))) loadSpots(rs).then(ch => { if (ch) { const y = pin.scrollTop; pin.innerHTML = ({ home: panelHome, theme: panelTheme, mine: panelMine, map: panelMap, saved: panelSaved, plan: panelPlan, prep: panelPrep }[S.ui.tab] || panelHome)(); bindPanel(); pin.scrollTop = y; } });
 }
 function bindPanel() {
   $$('[data-act]', pin).forEach(el => { el.onclick = ev => { ev.stopPropagation(); ACT[el.dataset.act] && ACT[el.dataset.act](el.dataset.v, el, ev); }; });

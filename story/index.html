@@ -53,6 +53,10 @@ select,input[type=text],textarea{font:inherit;font-size:16px;color:var(--ink);ba
 .post{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:18px}
 .post h1{font-size:24px}
 .post .meta{margin:8px 0 14px}
+.kl-take{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;height:52px;border-radius:14px;background:#1D4ED8;color:#fff!important;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 24px rgba(29,78,216,.35)}
+body.has-kl{padding-bottom:80px}
+@media(min-width:900px){.kl-take{left:auto;right:24px;bottom:24px;width:320px}}
+.kl-back{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:#0D1B3E;color:#fff!important;text-decoration:none;font-size:13.5px}.kl-back span{color:#B9C3DA;font-size:12.5px}
 .chip.op{background:#FFF0E8;color:#E04B00}
 .opnote{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#FFF0E8;color:#8A3A10;font-size:13.5px;line-height:1.5;word-break:keep-all}
 .body.op{white-space:normal}.body.op p{margin:0 0 14px;white-space:pre-wrap}.body.op h2{font-size:19px;font-weight:800;margin:26px 0 10px;padding-left:10px;border-left:4px solid #1D4ED8;line-height:1.4}.body.op h3{font-size:16px;font-weight:800;margin:18px 0 6px;color:#0D1B3E}
@@ -167,6 +171,10 @@ function opBody(p){var box=h('div',{class:'body op'}),ul=null,para=[];
     if(l.indexOf('· ')===0){flush();if(!ul){ul=h('ul');box.appendChild(ul)}ul.appendChild(h('li',{text:l.slice(2)}));return}
     ul=null;para.push(l)});
   flush();return box}
+/* 2026-12-19 대표: 이야기 → K링크 — 코스가 있는 운영자 글은 'K링크로 이 코스 가져오기', K링크에서 왔으면 '돌아가기' 띠 */
+function klinkBtn(p){try{fetch('/klink/themes.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{items:[]}}).then(function(j){var x=(j.items||[]).filter(function(y){return y.id===p.id})[0];if(!x||!x.days||document.getElementById('kl-take'))return;
+  var b=h('a',{id:'kl-take',class:'kl-take',href:'/klink/#story='+p.id,onclick:function(){track('story_klink_take',{id:p.id})}},['K링크로 이 코스 가져오기 ›']);document.body.appendChild(b);document.body.classList.add('has-kl')})}catch(e){}}
+(function(){if(!/[?&]from=klink/.test(location.search))return;var bar=h('a',{class:'kl-back',href:'/klink/#theme'},[h('b',{text:'‹ K링크로 돌아가기'}),h('span',{text:'테마에서 왔어요'})]);document.addEventListener('DOMContentLoaded',function(){document.body.insertBefore(bar,document.body.firstChild)})})();
 function isOp(p){return p&&p.author==='어라운드툴 운영자'}   /* 2026-12-19 운영자 추천 글(직접 다녀온 후기 아님) */
 function rname(v){return v?(RN[v]||(v.indexOf('t:')===0?v.slice(2):'')):''}
 /* 2026-12-14 대표: 지역이 너무 많아 찾기 어려움 → 검색해서 고르기, 목록에 없으면 입력한 그대로(t:이름) 저장 */
@@ -261,6 +269,7 @@ function viewPost(id){
     var art=h('article',{class:'post'});
     art.appendChild(h('h1',{text:p.title}));
     art.appendChild(h('div',{class:'meta'},[rname(p.region)?(RN[p.region]?link('/story/?region='+p.region,'chip',[RN[p.region]]):h('span',{class:'chip',text:rname(p.region)})):null,p.author_pic?h('img',{class:'av',src:p.author_pic,alt:''}):null,h('span',{text:p.author||'여행자'}),h('span',{text:'· '+ago(p.created_at)+' · 조회 '+p.views}),stBadge(p.status)]));
+    if(isOp(p))klinkBtn(p);
     if(isOp(p))art.appendChild(h('p',{class:'opnote',text:'최근 인기 여행지 · 어라운드툴 운영자가 공식 관광 안내를 바탕으로 고른 추천 코스예요. 직접 다녀온 후기가 아니에요.'}));
     var rich=isOp(p)&&/\[\[사진\d/.test(p.body||'');
     if(rich){if(p.photos&&p.photos[0])art.appendChild(h('div',{class:'ph'},[h('img',{src:p.photos[0],alt:p.title,loading:'eager'})]));art.appendChild(opBody(p))}
