@@ -1,0 +1,19 @@
+name: 운영자 추천 이야기 올리기
+
+# 2026-12-19 대표 지시: 이야기 카테고리를 운영자 이름(어라운드툴 운영자)으로 추천 여행 코스로 채운다. 직접 다녀온 후기가 아님을 글 첫 줄에 밝힌다.
+# /story/ 는 noindex 라 검색에 반영되지 않는다(어느 정도 채운 뒤 대표가 정함).
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/story_admin/**"]
+  workflow_dispatch:
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python3 scripts/story_admin_post.py
