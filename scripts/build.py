@@ -1009,7 +1009,8 @@ def row(href, title, tag=None, tagcls="", cnt=None, cntcls="", date=None, new=Fa
     n = '<span class="n" aria-label="새 글">N</span>' if new else ""
     d = f'<time class="d" datetime="{date}">{short_date(date)}</time>' if date else ""
     x = f'<span class="x">{esc(extra)}</span>' if extra else ""
-    return f'<li><a href="{href}">{t}<span class="t">{esc(title)}{c}{n}{x}</span>{d}</a></li>'
+    inner = f'{n}{esc(title)}{c}{x}' if tagcls.startswith("shop") else f'{esc(title)}{c}{n}{x}'   # 2026-12-19 추천 새 글: N 표시를 제목 앞에(줄 끝에 혼자 남지 않게)
+    return f'<li><a href="{href}">{t}<span class="t">{inner}</span>{d}</a></li>'
 
 
 def is_new(date):
@@ -1192,7 +1193,7 @@ def related_html(p):
 
 def side_html():
     key = "".join(row("/" + PAGES[s + ".html"]["file"], PAGES[s + ".html"]["name"], None, "", None, "", None) for s in KEY_TOOLS[:8])
-    shops = "".join(row("/" + q["file"], q["title"], KINDS[kind_of(q)][:2], "shop", None, "", q["date"], is_new(q["date"])) for q in SHOP_LIVE[:5])
+    shops = "".join(row("/" + q["file"], q["title"], KINDS[kind_of(q)][:2], "shop is-trip" if kind_of(q) == "travel" else "shop", None, "", q["date"], is_new(q["date"])) for q in SHOP_LIVE[:5])
     regions = "".join(f'<a href="/food.html#r-{rid}">{esc(rshort)} <span>{region_count(rid)}</span></a>'
                       for rid, _, rshort, _ in FOOD_AREAS)
     trips_new = "".join(row("/" + sl + ".html", n, k, "trip", None, "", None) for sl, n, k in TRIP_PAGES[::-1][:5])
@@ -1212,7 +1213,7 @@ def side_html():
     <div><b>{N_PLACES}</b><span>맛집 기록</span></div>
     <div><b>{N_GU}</b><span>수록 지역</span></div>
   </div>
-  <div class="at-visitors" data-visitors hidden><span>오늘 <b data-v="today">-</b></span><span>어제 <b data-v="yesterday">-</b></span><span>전체 <b data-v="total">-</b></span></div></section>
+</section>
   <p class="at-side-note">계산기는 계산 기준과 공식을 화면에 밝힙니다. 맛집은 광고·협찬 글을 근거에서 빼고 단점도 적습니다. <a href="/editorial.html">편집 방침 읽기</a></p>
 </aside>"""
 
@@ -1234,7 +1235,6 @@ def footer_html():
   </div>
   <div class="at-footer-legal">
     <nav aria-label="정책"><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관</a><a href="/about.html">사이트 소개</a><a href="/editorial.html">편집 방침</a><a href="/contact.html">문의하기</a><a href="/sitemap.html">사이트맵</a></nav>
-    <small class="at-foot-visitors" data-visitors hidden>방문자 오늘 <b data-v="today">-</b> · 어제 <b data-v="yesterday">-</b> · 전체 <b data-v="total">-</b></small>
     <small>© 2026 {NAME}. 계산 결과와 지역 정보는 참고용이며 법적 효력이 없습니다.</small>
   </div>
 </div></footer>"""
