@@ -38,6 +38,6 @@ for fn in sorted(glob.glob("scripts/story_admin/*.json")):
     if d.get("skip"):
         continue
     row = {"id": sid(d["slug"]), "user_id": uid, "author": AUTHOR, "author_pic": None, "title": d["title"][:60], "region": d.get("region"),
-           "body": d["body"][:8000], "photos": d.get("photos", [])[:5], "status": d.get("status", "public")}
+           "body": d["body"][:8000], "photos": d.get("photos", [])[:8], "status": d.get("status", "public")}
     st, _ = req("POST", "/rest/v1/stories?on_conflict=id", row, {"Prefer": "resolution=merge-duplicates,return=minimal"})
     print(f"{d['slug']} → https://www.aroundtool.com/story/?id={row['id']} : {st}")

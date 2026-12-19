@@ -51,6 +51,8 @@ select,input[type=text],textarea{font:inherit;font-size:16px;color:var(--ink);ba
 .post .meta{margin:8px 0 14px}
 .chip.op{background:#FFF0E8;color:#E04B00}
 .opnote{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#FFF0E8;color:#8A3A10;font-size:13.5px;line-height:1.5;word-break:keep-all}
+.body.op{white-space:normal}.body.op p{margin:0 0 14px;white-space:pre-wrap}.body.op h2{font-size:19px;font-weight:800;margin:26px 0 10px;padding-left:10px;border-left:4px solid #1D4ED8;line-height:1.4}.body.op h3{font-size:16px;font-weight:800;margin:18px 0 6px;color:#0D1B3E}
+.body.op ul{margin:0 0 14px;padding-left:18px}.body.op li{margin:4px 0}.body.op figure{margin:14px 0 18px}.body.op figure img{width:100%;border-radius:14px;display:block}.body.op figcaption{font-size:12px;color:#6B7389;margin-top:6px;line-height:1.45}
 .post .body{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-size:16px;line-height:1.75;margin:14px 0}
 .ph{display:grid;gap:10px;margin:12px 0}
 .ph img{width:100%;border-radius:12px;background:var(--tint);display:block}
@@ -150,6 +152,17 @@ function loadMe(){if(!loadAuth()){ME=null;drawWho();return Promise.resolve()}ret
 /* ── 화면 ── */
 function go(u){history.pushState(null,'',u);route();window.scrollTo(0,0)}
 function link(u,cls,kids,label){var a=h('a',{href:u,class:cls||''},kids);if(label)a.setAttribute('aria-label',label);a.onclick=function(e){if(e.metaKey||e.ctrlKey)return;e.preventDefault();go(u)};return a}
+/* 2026-12-19 대표: 운영자 추천 글은 소제목·목록·사진을 본문 흐름에 맞춰 보여 준다 (■ 소제목, ▸ 작은 제목, · 목록, [[사진N|설명]]) — 모두 textContent 로만 넣는다 */
+function opBody(p){var box=h('div',{class:'body op'}),ul=null,para=[];
+  function flush(){if(para.length){box.appendChild(h('p',{text:para.join('\n')}));para=[]}}
+  (p.body||'').split('\n').forEach(function(l){var m;
+    if(/^\s*$/.test(l)){flush();ul=null;return}
+    if((m=/^\[\[사진(\d)(?:\|(.*))?\]\]$/.exec(l.trim()))){flush();ul=null;var u=(p.photos||[])[+m[1]-1];if(u)box.appendChild(h('figure',null,[h('img',{src:u,alt:(m[2]||p.title).split(' — ')[0],loading:'lazy'}),m[2]?h('figcaption',{text:m[2]}):null]));return}
+    if(l.indexOf('■ ')===0){flush();ul=null;box.appendChild(h('h2',{text:l.slice(2)}));return}
+    if(l.indexOf('▸ ')===0){flush();ul=null;box.appendChild(h('h3',{text:l.slice(2)}));return}
+    if(l.indexOf('· ')===0){flush();if(!ul){ul=h('ul');box.appendChild(ul)}ul.appendChild(h('li',{text:l.slice(2)}));return}
+    ul=null;para.push(l)});
+  flush();return box}
 function isOp(p){return p&&p.author==='어라운드툴 운영자'}   /* 2026-12-19 운영자 추천 글(직접 다녀온 후기 아님) */
 function rname(v){return v?(RN[v]||(v.indexOf('t:')===0?v.slice(2):'')):''}
 /* 2026-12-14 대표: 지역이 너무 많아 찾기 어려움 → 검색해서 고르기, 목록에 없으면 입력한 그대로(t:이름) 저장 */
@@ -245,9 +258,11 @@ function viewPost(id){
     art.appendChild(h('h1',{text:p.title}));
     art.appendChild(h('div',{class:'meta'},[rname(p.region)?(RN[p.region]?link('/story/?region='+p.region,'chip',[RN[p.region]]):h('span',{class:'chip',text:rname(p.region)})):null,p.author_pic?h('img',{class:'av',src:p.author_pic,alt:''}):null,h('span',{text:p.author||'여행자'}),h('span',{text:'· '+ago(p.created_at)+' · 조회 '+p.views}),stBadge(p.status)]));
     if(isOp(p))art.appendChild(h('p',{class:'opnote',text:'최근 인기 여행지 · 어라운드툴 운영자가 공식 관광 안내를 바탕으로 고른 추천 코스예요. 직접 다녀온 후기가 아니에요.'}));
-    var ph=h('div',{class:'ph'});(p.photos||[]).forEach(function(u,i){ph.appendChild(h('img',{src:u,alt:p.title+' 사진 '+(i+1),loading:i?'lazy':'eager'}))});
+    var rich=isOp(p)&&/\[\[사진\d/.test(p.body||'');
+    if(rich){if(p.photos&&p.photos[0])art.appendChild(h('div',{class:'ph'},[h('img',{src:p.photos[0],alt:p.title,loading:'eager'})]));art.appendChild(opBody(p))}
+    else{var ph=h('div',{class:'ph'});(p.photos||[]).forEach(function(u,i){ph.appendChild(h('img',{src:u,alt:p.title+' 사진 '+(i+1),loading:i?'lazy':'eager'}))});
     if(p.photos&&p.photos.length)art.appendChild(ph);
-    art.appendChild(h('div',{class:'body',text:p.body}));
+    art.appendChild(h('div',{class:'body',text:p.body}));}
     var acts=h('div',{class:'acts'});
     if(p.can_review&&p.status!=='public')acts.appendChild(h('button',{class:'btn brand',onclick:function(){review(p.id,'approve')}},['공개하기']));
     if(p.can_review&&p.status!=='rejected')acts.appendChild(h('button',{class:'btn ghost danger',onclick:function(){review(p.id,'reject')}},[p.status==='public'?'공개 내리기':'반려']));
