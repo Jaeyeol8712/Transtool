@@ -1628,6 +1628,21 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 .brand.at-home .at-logo-k{display:block;height:26px;width:auto}  /* 2026-12-19 대표: PC 위쪽 바도 어라운드툴 로고 */
 @media (min-width:980px){.v2-home .v2-hd .v2-brand{display:none}}  /* PC는 위쪽 바에 로고가 있어 홈 머리글 로고는 숨김 */
 .v2-mine .v2-plan.empty + .my-guest{margin-top:12px}
+/* 2026-12-19 대표: PC 지도 탭 — 검색창은 목록 위, 지역 칩 일부만 + 더 보기 */
+.k-psearch{display:flex;align-items:center;gap:8px;height:48px;margin:12px 0 4px;padding:0 14px;border-radius:14px;background:#fff;box-shadow:var(--sh2);border:1.5px solid transparent}
+.k-psearch:focus-within{border-color:#1D4ED8}
+.k-psearch svg{width:18px;height:18px;color:var(--mute);flex:none}
+.k-psearch input{flex:1;min-width:0;height:44px;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:var(--ink)}
+.k-psres{margin:6px 0 10px;background:#fff;border-radius:14px;box-shadow:var(--sh2);padding:4px;max-height:360px;overflow:auto}
+.k-psres .prow{width:100%;text-align:left}
+.k-rmore{margin-top:8px}
+.k-rmore>summary{list-style:none;display:flex;align-items:center;justify-content:center;height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:700;color:#1D4ED8;cursor:pointer}
+.k-rmore>summary::-webkit-details-marker{display:none}
+.k-rmore>summary::after{content:" ›";margin-left:4px}
+.k-rmore[open]>summary{margin-bottom:8px}
+.k-rmore[open]>summary::after{content:" ˄"}
+@media (min-width:980px){.app.lvl-korea .ov-top .search{display:none}}
+.k-psres .k-pin{width:32px;height:32px;flex:none;border-radius:10px;background:#EAF0FF;display:grid;place-items:center}.k-psres .k-pin svg{width:18px;height:18px;color:#1D4ED8}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -4077,9 +4092,14 @@ function panelMap0() {
       return `<button class="k-pc" data-act="region" data-v="${r}">${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy" decoding="async">` : ''}<span class="k-pc-t"><b>${esc(rn(r))}</b><small>${n}${ptxt}${f ? ` · ♥${f}` : ''}</small></span></button>`; };
     const chip = r => { const f = PLACES.filter(p => p.r === r && isSaved(p.id)).length; return `<button class="k-rc" data-act="region" data-v="${r}">${ov ? '' : `<span class="k-rc-s">${Map2D.thumb(r)}</span>`}<b>${esc(rn(r))}</b>${f ? `<span class="hrt">♥${f}</span>` : ''}</button>`; };
     const topHtml = `<div class="k-pcs">${TOPR.map(pcard).join('')}</div>`;
-    if (!ov) return `<h1 class="h1">${T.where}</h1>${seg}${topHtml}
-      <div class="k-rcs">${KR_IDS.filter(r => !TOPR.includes(r)).map(chip).join('')}</div>`;
-    return `<h1 class="h1">${T.where}</h1>${seg}${topHtml}
+    /* 2026-12-19 대표: PC는 지도 검색창을 목록 위로, 지역 칩은 몇 개만 보이고 나머지는 '더 보기' (휴대폰은 검색창이 지도 위에 그대로) */
+    const psearch = isDesk() ? `<label class="k-psearch">${ICONS.search}<input id="pq" type="search" placeholder="${esc(T.searchPh)}" autocomplete="off" enterkeyhint="search"></label><div class="k-psres" id="psres" hidden></div>` : '';
+    const restR = KR_IDS.filter(r => !TOPR.includes(r)), SHOW = 6;
+    const moreTxt = { ko: n => `지역 ${n}곳 더 보기`, en: n => `${n} more regions`, zh: n => `更多 ${n} 个地区`, ja: n => `ほか ${n} 地域` }[S.lang] || (n => `${n} more`);
+    if (!ov) return `<h1 class="h1">${T.where}</h1>${psearch}${seg}${topHtml}
+      <div class="k-rcs">${restR.slice(0, SHOW).map(chip).join('')}</div>
+      ${restR.length > SHOW ? `<details class="k-rmore"><summary>${esc(moreTxt(restR.length - SHOW))}</summary><div class="k-rcs">${restR.slice(SHOW).map(chip).join('')}</div></details>` : ''}`;
+    return `<h1 class="h1">${T.where}</h1>${psearch}${seg}${topHtml}
       ${OVD.order.map(cc => { const rs = OV_IDS.filter(r => REGIONS[r].cc === cc); return rs.length ? `<details class="k-cc"><summary><b>${esc(countryName(cc))}</b><span>${rs.length}</span></summary><div class="k-rcs">${rs.map(chip).join('')}</div></details>` : ''; }).join('')}`;
   }
   const r = S.ui.r, inD = lvl === 'district', ds = GEO.regions[r].districts;
@@ -6165,6 +6185,26 @@ ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el
   let wasWide = matchMedia('(min-width:1280px)').matches;
   window.addEventListener('resize', () => { const w = matchMedia('(min-width:1280px)').matches; if (w !== wasWide) { wasWide = w; try { sideUpdate(); } catch (e) {} } });
 }
+
+/* 2026-12-19 대표: PC 지도 탭 목록 위 검색 — 지역 이름이면 지역으로, 장소면 장소로 */
+{
+  const nrm = s => String(s).toLowerCase().replace(/[\s·・\-'’]/g, '');
+  const run = v => {
+    const box = document.getElementById('psres'); if (!box) return;
+    const q = nrm(v.trim()); if (!q) { box.hidden = true; box.innerHTML = ''; return; }
+    const regs = REGION_IDS.filter(r => REGIONS[r] && nrm([rn(r), ...(REGIONS[r].t || [])].join('|')).includes(q)).slice(0, 4);
+    const hits = PLACES.map(p => ({ p, s: nrm(Object.values(p.n).join('|')).includes(q) ? 2 : nrm([...REGIONS[p.r].t, DISTRICTS[p.dist] ? DISTRICTS[p.dist].n.join('') : ''].join('|')).includes(q) ? 1 : 0 })).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 8);
+    box.hidden = false;
+    box.innerHTML = (regs.map(r => `<button class="prow" data-preg="${r}"><span class="k-pin">${ICONS.pin}</span><span class="tx"><span class="nm">${esc(rn(r))}</span><span class="ds">${esc(isOv(r) ? countryName(REGIONS[r].cc) : T.korea)}</span></span></button>`).join('')
+      + hits.map(({ p }) => `<button class="prow" data-phit="${p.id}">${cicon(p.c, 'sm')}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc(rn(p.r))} · ${esc(dn(p.dist))}</span></span></button>`).join(''))
+      || `<div class="empty" style="padding:14px">${esc(T.noResult(v.trim()))}</div>`;
+    box.querySelectorAll('[data-preg]').forEach(b => b.onclick = () => openRegion(b.dataset.preg));
+    box.querySelectorAll('[data-phit]').forEach(b => b.onclick = () => selectPlace(b.dataset.phit));
+  };
+  document.addEventListener('input', e => { if (e.target && e.target.id === 'pq') run(e.target.value); });
+  document.addEventListener('keydown', e => { if (e.target && e.target.id === 'pq' && e.key === 'Enter') { const f = document.querySelector('#psres [data-preg], #psres [data-phit]'); if (f) f.click(); } });
+}
+{ const _rc4 = renderChrome; renderChrome = function () { const r = _rc4.apply(this, arguments); try { app.classList.toggle('lvl-korea', S.ui.tab === 'map' && S.ui.lvl === 'korea' && !S.ui.sel); } catch (e) {} return r; }; }
 
 </script>
 <script>

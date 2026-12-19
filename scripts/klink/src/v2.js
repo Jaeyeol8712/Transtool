@@ -419,3 +419,23 @@ ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el
   let wasWide = matchMedia('(min-width:1280px)').matches;
   window.addEventListener('resize', () => { const w = matchMedia('(min-width:1280px)').matches; if (w !== wasWide) { wasWide = w; try { sideUpdate(); } catch (e) {} } });
 }
+
+/* 2026-12-19 대표: PC 지도 탭 목록 위 검색 — 지역 이름이면 지역으로, 장소면 장소로 */
+{
+  const nrm = s => String(s).toLowerCase().replace(/[\s·・\-'’]/g, '');
+  const run = v => {
+    const box = document.getElementById('psres'); if (!box) return;
+    const q = nrm(v.trim()); if (!q) { box.hidden = true; box.innerHTML = ''; return; }
+    const regs = REGION_IDS.filter(r => REGIONS[r] && nrm([rn(r), ...(REGIONS[r].t || [])].join('|')).includes(q)).slice(0, 4);
+    const hits = PLACES.map(p => ({ p, s: nrm(Object.values(p.n).join('|')).includes(q) ? 2 : nrm([...REGIONS[p.r].t, DISTRICTS[p.dist] ? DISTRICTS[p.dist].n.join('') : ''].join('|')).includes(q) ? 1 : 0 })).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 8);
+    box.hidden = false;
+    box.innerHTML = (regs.map(r => `<button class="prow" data-preg="${r}"><span class="k-pin">${ICONS.pin}</span><span class="tx"><span class="nm">${esc(rn(r))}</span><span class="ds">${esc(isOv(r) ? countryName(REGIONS[r].cc) : T.korea)}</span></span></button>`).join('')
+      + hits.map(({ p }) => `<button class="prow" data-phit="${p.id}">${cicon(p.c, 'sm')}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc(rn(p.r))} · ${esc(dn(p.dist))}</span></span></button>`).join(''))
+      || `<div class="empty" style="padding:14px">${esc(T.noResult(v.trim()))}</div>`;
+    box.querySelectorAll('[data-preg]').forEach(b => b.onclick = () => openRegion(b.dataset.preg));
+    box.querySelectorAll('[data-phit]').forEach(b => b.onclick = () => selectPlace(b.dataset.phit));
+  };
+  document.addEventListener('input', e => { if (e.target && e.target.id === 'pq') run(e.target.value); });
+  document.addEventListener('keydown', e => { if (e.target && e.target.id === 'pq' && e.key === 'Enter') { const f = document.querySelector('#psres [data-preg], #psres [data-phit]'); if (f) f.click(); } });
+}
+{ const _rc4 = renderChrome; renderChrome = function () { const r = _rc4.apply(this, arguments); try { app.classList.toggle('lvl-korea', S.ui.tab === 'map' && S.ui.lvl === 'korea' && !S.ui.sel); } catch (e) {} return r; }; }

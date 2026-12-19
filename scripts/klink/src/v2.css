@@ -460,3 +460,18 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 .brand.at-home .at-logo-k{display:block;height:26px;width:auto}  /* 2026-12-19 대표: PC 위쪽 바도 어라운드툴 로고 */
 @media (min-width:980px){.v2-home .v2-hd .v2-brand{display:none}}  /* PC는 위쪽 바에 로고가 있어 홈 머리글 로고는 숨김 */
 .v2-mine .v2-plan.empty + .my-guest{margin-top:12px}
+/* 2026-12-19 대표: PC 지도 탭 — 검색창은 목록 위, 지역 칩 일부만 + 더 보기 */
+.k-psearch{display:flex;align-items:center;gap:8px;height:48px;margin:12px 0 4px;padding:0 14px;border-radius:14px;background:#fff;box-shadow:var(--sh2);border:1.5px solid transparent}
+.k-psearch:focus-within{border-color:#1D4ED8}
+.k-psearch svg{width:18px;height:18px;color:var(--mute);flex:none}
+.k-psearch input{flex:1;min-width:0;height:44px;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:var(--ink)}
+.k-psres{margin:6px 0 10px;background:#fff;border-radius:14px;box-shadow:var(--sh2);padding:4px;max-height:360px;overflow:auto}
+.k-psres .prow{width:100%;text-align:left}
+.k-rmore{margin-top:8px}
+.k-rmore>summary{list-style:none;display:flex;align-items:center;justify-content:center;height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:700;color:#1D4ED8;cursor:pointer}
+.k-rmore>summary::-webkit-details-marker{display:none}
+.k-rmore>summary::after{content:" ›";margin-left:4px}
+.k-rmore[open]>summary{margin-bottom:8px}
+.k-rmore[open]>summary::after{content:" ˄"}
+@media (min-width:980px){.app.lvl-korea .ov-top .search{display:none}}
+.k-psres .k-pin{width:32px;height:32px;flex:none;border-radius:10px;background:#EAF0FF;display:grid;place-items:center}.k-psres .k-pin svg{width:18px;height:18px;color:#1D4ED8}

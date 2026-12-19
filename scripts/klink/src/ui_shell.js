@@ -230,9 +230,14 @@ function panelMap0() {
       return `<button class="k-pc" data-act="region" data-v="${r}">${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy" decoding="async">` : ''}<span class="k-pc-t"><b>${esc(rn(r))}</b><small>${n}${ptxt}${f ? ` · ♥${f}` : ''}</small></span></button>`; };
     const chip = r => { const f = PLACES.filter(p => p.r === r && isSaved(p.id)).length; return `<button class="k-rc" data-act="region" data-v="${r}">${ov ? '' : `<span class="k-rc-s">${Map2D.thumb(r)}</span>`}<b>${esc(rn(r))}</b>${f ? `<span class="hrt">♥${f}</span>` : ''}</button>`; };
     const topHtml = `<div class="k-pcs">${TOPR.map(pcard).join('')}</div>`;
-    if (!ov) return `<h1 class="h1">${T.where}</h1>${seg}${topHtml}
-      <div class="k-rcs">${KR_IDS.filter(r => !TOPR.includes(r)).map(chip).join('')}</div>`;
-    return `<h1 class="h1">${T.where}</h1>${seg}${topHtml}
+    /* 2026-12-19 대표: PC는 지도 검색창을 목록 위로, 지역 칩은 몇 개만 보이고 나머지는 '더 보기' (휴대폰은 검색창이 지도 위에 그대로) */
+    const psearch = isDesk() ? `<label class="k-psearch">${ICONS.search}<input id="pq" type="search" placeholder="${esc(T.searchPh)}" autocomplete="off" enterkeyhint="search"></label><div class="k-psres" id="psres" hidden></div>` : '';
+    const restR = KR_IDS.filter(r => !TOPR.includes(r)), SHOW = 6;
+    const moreTxt = { ko: n => `지역 ${n}곳 더 보기`, en: n => `${n} more regions`, zh: n => `更多 ${n} 个地区`, ja: n => `ほか ${n} 地域` }[S.lang] || (n => `${n} more`);
+    if (!ov) return `<h1 class="h1">${T.where}</h1>${psearch}${seg}${topHtml}
+      <div class="k-rcs">${restR.slice(0, SHOW).map(chip).join('')}</div>
+      ${restR.length > SHOW ? `<details class="k-rmore"><summary>${esc(moreTxt(restR.length - SHOW))}</summary><div class="k-rcs">${restR.slice(SHOW).map(chip).join('')}</div></details>` : ''}`;
+    return `<h1 class="h1">${T.where}</h1>${psearch}${seg}${topHtml}
       ${OVD.order.map(cc => { const rs = OV_IDS.filter(r => REGIONS[r].cc === cc); return rs.length ? `<details class="k-cc"><summary><b>${esc(countryName(cc))}</b><span>${rs.length}</span></summary><div class="k-rcs">${rs.map(chip).join('')}</div></details>` : ''; }).join('')}`;
   }
   const r = S.ui.r, inD = lvl === 'district', ds = GEO.regions[r].districts;
