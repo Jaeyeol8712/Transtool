@@ -1527,6 +1527,8 @@ h1,h2,h3{font-family:var(--sans);letter-spacing:-.4px}
 .mb-chip.off{background:#fff!important;color:#5A4CF0!important;box-shadow:inset 0 0 0 1.5px #cfc8ff}
 .ai-ask-mb{background:none;border:0;padding:0;color:#fff;font:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .mb-m-k{margin:0 0 2px;text-align:center;font-size:34px;font-weight:900;letter-spacing:.06em;background:linear-gradient(90deg,#4B4CF0,#A04BF0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.v2-brand .v2-logo{display:block;height:26px;width:auto}  /* 2026-12-19 대표: K링크 머리글 아이콘 → 어라운드툴 로고 */
+@media (max-width:380px){.v2-hd{gap:4px}.v2-hd .v2-chip{padding-left:10px;padding-right:10px;font-size:13px}.v2-brand .v2-logo{height:22px}}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -5733,7 +5735,7 @@ function v2Courses() {
 function panelHome() {
   const t = VT(), ds = tripDates();
   return `<div class="v2-home">
-    <header class="v2-hd"><span class="v2-brand"><span class="mk">${V2_PIN}</span>${esc(t.brand)}</span><span class="sp"></span>
+    <header class="v2-hd"><a class="v2-brand" href="/" aria-label="어라운드툴 홈으로"><img class="v2-logo" src="/assets/brand/aroundtool-logo.webp" alt="어라운드툴" width="83" height="26"></a><span class="sp"></span>
       <button class="v2-chip" data-act="v2lang" aria-label="${esc(t.lang)}">${V2_CODE[S.lang] || 'EN'}</button>
       ${mbtiChip()}<button class="v2-chip" data-act="v2date" aria-label="${esc(t.date)}">${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</button></header>
     <h1 class="v2-h1">${esc(t.h1)}</h1><p class="v2-lede">${esc(t.lede)}</p>
@@ -5959,7 +5961,7 @@ function v2Prep() {
 /* 5. 위쪽 막대 통일: 휴대폰에서는 예전 막대를 숨기고, 일정·내 여행 위에 홈과 같은 작은 머리말을 둔다 */
 function v2Head() {
   const t = VT(), ds = tripDates();
-  return `<header class="v2-hd v2-hd-sm"><a class="v2-brand" href="/" aria-label="어라운드툴 홈으로"><span class="mk">${V2_PIN}</span>${esc(t.brand)}</a><span class="sp"></span>
+  return `<header class="v2-hd v2-hd-sm"><a class="v2-brand" href="/" aria-label="어라운드툴 홈으로"><img class="v2-logo" src="/assets/brand/aroundtool-logo.webp" alt="어라운드툴" width="83" height="26"></a><span class="sp"></span>
     <button class="v2-chip" data-act="v2lang" aria-label="${esc(t.lang)}">${V2_CODE[S.lang] || 'EN'}</button>
     ${mbtiChip()}<button class="v2-chip" data-act="v2date" aria-label="${esc(t.date)}">${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</button></header>`;
 }
