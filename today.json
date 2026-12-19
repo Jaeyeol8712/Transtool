@@ -1,44 +1,39 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "reports": [
   {
    "type": "daily",
-   "file": "reports/daily-2026-12-18.html",
-   "title": "일간 보고서 · 2026-12-18(금)",
+   "file": "reports/daily-2026-12-19.html",
+   "title": "일간 보고서 · 2026-12-19(토)",
    "kpi": {
+    "views": 6,
+    "viewers": 6,
+    "clicks": 0,
+    "clickers": 0
+   },
+   "prev": {
     "views": 8,
     "viewers": 6,
     "clicks": 1,
     "clickers": 1
    },
-   "prev": {
-    "views": 18,
-    "viewers": 18,
-    "clicks": 2,
-    "clickers": 2
-   },
    "ai": {
-    "sessions": 13,
-    "users": 13,
+    "sessions": 16,
+    "users": 16,
     "sources": [
      {
       "name": "chatgpt.com",
-      "sessions": 11,
-      "users": 11
+      "sessions": 13,
+      "users": 13
      },
      {
       "name": "perplexity",
-      "sessions": 2,
-      "users": 2
+      "sessions": 3,
+      "users": 3
      }
     ]
    },
    "site": {
-    "20261212": {
-     "views": 106,
-     "users": 74,
-     "sessions": 80
-    },
     "20261213": {
      "views": 153,
      "users": 86,
@@ -68,18 +63,14 @@
      "views": 205,
      "users": 97,
      "sessions": 109
+    },
+    "20261219": {
+     "views": 287,
+     "users": 80,
+     "sessions": 88
     }
    },
    "days7": [
-    {
-     "key": "20261212",
-     "label": "12.12(토)",
-     "views": 11,
-     "viewers": 7,
-     "clicks": 2,
-     "clickers": 2,
-     "site": 106
-    },
     {
      "key": "20261213",
      "label": "12.13(일)",
@@ -133,6 +124,15 @@
      "clicks": 1,
      "clickers": 1,
      "site": 205
+    },
+    {
+     "key": "20261219",
+     "label": "12.19(토)",
+     "views": 6,
+     "viewers": 6,
+     "clicks": 0,
+     "clickers": 0,
+     "site": 287
     }
    ],
    "weeks8": [
@@ -210,23 +210,18 @@
      "key": "202651",
      "label": "12.14~(진행 중)",
      "done": false,
-     "views": 58,
-     "viewers": 46,
+     "views": 64,
+     "viewers": 51,
      "clicks": 6,
      "clickers": 6,
-     "site": 851
+     "site": 1138
     }
    ],
    "clickSrc7": [
     {
      "channel": "Organic Search",
      "keyword": "(검색어 미전달)",
-     "clicks": 9
-    },
-    {
-     "channel": "Organic Search",
-     "keyword": "한우 투풀  안심 가격",
-     "clicks": 1
+     "clicks": 8
     }
    ],
    "topPosts": [
@@ -241,21 +236,21 @@
      "clicks": 1
     },
     {
-     "post": "미백 주름 탄력 화장품 추천 가격 고르는 법",
-     "views": 4,
+     "post": "종아리 마사지기 공기압 추천 가격 총정리",
+     "views": 3,
      "clicks": 1
     }
    ],
    "sources": [
     {
      "name": "m.search.naver.com / referral",
-     "sessions": 33,
-     "users": 29
+     "sessions": 35,
+     "users": 30
     },
     {
      "name": "naver / organic",
-     "sessions": 21,
-     "users": 21
+     "sessions": 18,
+     "users": 18
     },
     {
      "name": "(direct) / (none)",
@@ -263,12 +258,12 @@
      "users": 2
     },
     {
-     "name": "daum / organic",
-     "sessions": 2,
-     "users": 2
+     "name": "(not set)",
+     "sessions": 1,
+     "users": 1
     },
     {
-     "name": "m.facebook.com / referral",
+     "name": "daum / organic",
      "sessions": 1,
      "users": 1
     }
@@ -277,14 +272,14 @@
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "food-waste-disposer",
-     "sessions": 12
+     "post": "east-europe-3countries",
+     "sessions": 13
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "east-europe-3countries",
-     "sessions": 10
+     "post": "food-waste-disposer",
+     "sessions": 11
     },
     {
      "engine": "네이버",
@@ -295,19 +290,7 @@
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "neck-traction",
-     "sessions": 4
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
      "post": "prael-thermashot-ultimate",
-     "sessions": 3
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
-     "post": "queens-collagen-rg3",
      "sessions": 3
     },
     {
@@ -320,6 +303,18 @@
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "fukuoka-3days",
+     "sessions": 2
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "neck-traction",
+     "sessions": 2
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "c-type-65w-charger",
      "sessions": 2
     }
    ],
