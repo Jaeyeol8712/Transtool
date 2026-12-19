@@ -624,3 +624,29 @@ section.v3-day{display:block;cursor:default}
 #pin .v2-top:empty{display:none}#pin .v2-top{min-height:0}
 @media (max-width:979px){#pin .v2-top{padding-top:0!important}}
 .tabbar button.on svg,.tabbar button[data-tab="plan"].on svg{fill:none!important}.tabbar button.on svg .ln{stroke:currentColor!important}
+/* 12-19 플래너 여러 개 · 여행 달력 */
+.v3-phd .dd.tmp{border-color:#d0d5dd;color:#667085}
+.v3-saved{font-size:13px;color:#667085;text-align:center;margin:8px 0 0}
+.v3-sub{color:#667085;font-size:14px;margin:4px 0 0}
+.v3-start{text-align:center;padding:26px 6px 18px}
+.v3-start .ic{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:#e8efff;color:#1d4ed8;margin:0 auto 14px}.v3-start .ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2}
+.v3-start b{font-size:17px}.v3-start p{color:#667085;font-size:14px;margin:6px 0 16px;line-height:1.55}
+.v3-start .btn{width:100%;height:52px;border-radius:16px;font-size:16px;font-weight:800;justify-content:center;margin-bottom:10px}
+.v3-start .v3-blue{background:#1d4ed8;color:#fff;border:0}
+.v3-start .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}.v3-start .chips button{border:1px solid #d6dbe4;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.v3-trip{margin-bottom:8px;min-height:84px}.v3-trip .ph{width:84px;flex:none}.v3-trip .tx{flex:1}.v3-trip .bd.tmp{color:#667085}.v3-trip .go{align-self:center;padding-right:14px;color:#98a2b3}
+.v3-trip b{font-size:16px}.v3-trip small{font-size:13px}
+.v3-newtrip{width:100%;height:52px;border:1.5px dashed #9db4f0;color:#1d4ed8;border-radius:18px;background:#f3f6ff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;margin-top:4px}
+.v3-cal{background:#fff;border-radius:22px;padding:12px 10px 12px;box-shadow:0 2px 10px rgba(20,40,90,.06)}
+.v3-cal .m{display:flex;justify-content:space-between;align-items:center;padding:0 4px 8px}.v3-cal .m b{font-size:16px}.v3-cal .m button{border:0;background:none;font-size:22px;color:#667085;width:36px;height:32px;cursor:pointer}
+.v3-cal .g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px;text-align:center;font-size:13px}
+.v3-cal .w{color:#98a2b3;font-size:12px;padding-bottom:4px}.v3-cal .su{color:#e5484d}.v3-cal .x{color:#c9ced8}
+.v3-cal .d{height:44px;position:relative;padding-top:4px}.v3-cal .d span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:12px}
+.v3-cal .td span{border:1.5px solid #1d4ed8;color:#1d4ed8;font-weight:800}
+.v3-cal .bd{position:absolute;left:0;right:0;height:7px;cursor:pointer}.v3-cal .bd.fix{background:#ff5a00}.v3-cal .bd.tmp{background:repeating-linear-gradient(45deg,#98a2b3 0 4px,#cfd5df 4px 8px)}
+.v3-cal .bd.s{left:4px;border-top-left-radius:4px;border-bottom-left-radius:4px}.v3-cal .bd.e{right:4px;border-top-right-radius:4px;border-bottom-right-radius:4px}
+.v3-cal .lg{display:flex;gap:6px;flex-wrap:wrap;padding:8px 4px 0}.v3-cal .lg button{border:0;background:#f3f4f6;border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;color:#475467;cursor:pointer}
+.v3-cal .lg button::before{content:'';display:inline-block;width:10px;height:6px;border-radius:3px;margin-right:5px;vertical-align:middle;background:#ff5a00}.v3-cal .lg button.tmp::before{background:#98a2b3}
+.v3-cal .v3-none{padding:8px 4px 0}
+.v3-done{background:#111827;color:#fff;border-radius:16px;padding:13px 16px;font-size:14px;margin:12px 0 0;display:flex;gap:8px}.v3-done b{color:#7dd3fc}
+.v3-note{font-size:13px;color:#667085;margin:12px 2px 0;line-height:1.55}
