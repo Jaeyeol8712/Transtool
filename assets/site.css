@@ -2029,3 +2029,12 @@ body .hub-tiles a,body .hub-shop b{text-wrap:balance}
 .at-box.is-shop .at-list .n{display:inline-block!important;width:auto!important;height:auto!important;margin:0 5px 0 0;padding:0 5px!important;border-radius:6px!important;background:#FF5500!important;color:#fff!important;font-size:10px!important;font-weight:900!important;letter-spacing:0!important;line-height:16px;vertical-align:2px}
 .at-box.is-shop .at-list .d{font-size:12px!important;color:#8A93A8!important;white-space:nowrap}
 @media (max-width:43.99rem){body.hub2 .at-side{padding-left:16px!important;padding-right:16px!important}}
+
+/* 2026-12-19 대표: K링크 배너 우측 상단 책갈피(★ AI) + '떠몽이(A.I)와 함께' 표시 (A안) */
+.ah-bn.is-kl{position:relative;overflow:visible}
+.ah-bn.is-kl .ah-bn-go{align-self:end;margin-bottom:2px}
+.ah-rib{position:absolute;top:-6px;right:18px;z-index:2;width:36px;padding:9px 0 14px;background:#FF5500;color:#fff;font-weight:900;font-size:12px;line-height:1;text-align:center;letter-spacing:.02em;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);filter:drop-shadow(0 3px 4px rgba(120,30,0,.35));pointer-events:none}
+.ah-rib i{display:block;font-style:normal;font-size:10px;margin-bottom:3px}
+.ah-bn-tx>.ah-ai{display:inline-flex;align-items:center;gap:5px;width:auto;overflow:visible;opacity:1;margin-top:6px;height:24px;padding:0 9px 0 3px;border-radius:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);font-size:12px;font-weight:800;color:#fff;white-space:nowrap}
+.ah-ai img{width:18px;height:18px;border-radius:9px;object-fit:cover;border:1.5px solid #fff;display:block}
+@media (min-width:60rem){.ah-bn.is-kl .ah-bn-go{align-self:end}}
