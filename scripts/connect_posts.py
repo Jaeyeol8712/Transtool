@@ -1089,3 +1089,38 @@ for _p in POSTS:
     for _i, _x in enumerate(_b):
         if "vx-check" in _x:
             _b[_i] = _x.replace("</li></ul></section>", "</li><li><b>%s</b><span>%s</span></li></ul></section>" % _m["check"])
+
+# 2026-12-20 추천 잡지형 고도화(블로그형) — 설화수 탄력 3종 기획세트·코지마 4D 아르코·갤럭시 S26 울트라
+# 근거: 식약처 보도자료(정책브리핑 korea.kr newsId=148939385, 2025-02-07 게시)·식약처 화장품의 기재·표시 사항(mfds.go.kr m_645),
+#       한국소비자원 안마의자 렌탈 조사(서울시 mediahub 2021-12-21 게시)·식약처 의료기기 소비자 안전사용(mfds.go.kr m_529),
+#       삼성닷컴 갤럭시 S26 울트라 스펙 페이지. 모두 2026-12-20 확인.
+_MAG_1220 = {
+    "sulwhasoo-firming-set": dict(
+        first="설화수 탄력 3종 기획세트처럼 화장품을 한 포장에 담은 세트는 식약처 기준으로 구성품 중 사용기한이 가장 빨리 오는 제품 1개의 기한만 겉면에 표시해요.",
+        table="<h2>화장품 세트 포장 표시 정리표</h2><p>식약처 보도자료(2025년 2월 7일 게시)와 화장품 기재·표시 사항 안내에 나온 내용만 옮겼어요.</p><div class='at-table'><table><thead><tr><th>확인 항목</th><th>세트 포장 기준</th></tr></thead><tbody><tr><td>세트 사용기한</td><td>가장 빠른 1개만 표시</td></tr><tr><td>개봉 후 사용기간</td><td>가장 오랜 제조일 기준</td></tr><tr><td>제조연월일</td><td>개봉 후 기간과 병기</td></tr><tr><td>기능성화장품</td><td>해당 시 글자 표시</td></tr></tbody></table></div>",
+        info="<h2>겉면 사용기한은 3종 중 가장 빠른 날짜일 수 있어요</h2><p>식약처는 두 개 이상의 화장품을 한 포장에 담은 세트에 각 제품 중 사용기한이 가장 빨리 이르는 제품의 사용기한만 표시하도록 했다고 알렸어요. 그래서 겉면 날짜가 3종 모두의 기한이라고 단정하기 어려워요. 낱개로 오래 두고 쓸 제품은 용기에 따로 적힌 표시가 있는지도 같이 보세요.</p><h2>개봉 후 사용기간 표시 제품이 있다면</h2><p>개봉 후 사용기간을 표시하는 제품이 있으면, 세트 포장에는 가장 오래된 제조일자를 가진 제품의 개봉 후 사용기간을 제조연월일과 함께 적어요. 화장품 기재·표시 사항 안내에는 사용기한 또는 개봉 후 사용기간, 해당하는 경우 ‘기능성화장품’이라는 글자가 기재사항으로 들어 있어요.</p><p>원문은 <a href='https://www.korea.kr/news/policyNewsView.do?newsId=148939385' rel='noopener' target='_blank'>정책브리핑 식약처 보도자료</a>와 <a href='https://www.mfds.go.kr/wpge/m_645/de050601l0024.do' rel='noopener' target='_blank'>식약처 화장품의 기재·표시 사항</a>(2026년 12월 20일 확인)에서 볼 수 있어요.</p>",
+        check=("세트 기한", "겉면 사용기한이 구성 3종 중 가장 빠른 날짜 기준인지")),
+    "cozima-4d-arco": dict(
+        first="코지마 4D 아르코 안마의자를 렌탈로 고른다면, 한국소비자원 조사에서 피해 경험자의 45.1%가 품질불량·하자, 43.1%가 A/S 불량을 꼽았다는 점부터 보세요.",
+        table="<h2>안마의자 렌탈 피해유형 정리표</h2><p>한국소비자원이 안마의자 상위 4개 업체 서비스 이용 경험자를 조사해 2021년 12월에 발표한 결과예요. 피해 경험자 153명의 복수응답이고, 코지마 제품만의 수치는 아니에요.</p><div class='at-table'><table><thead><tr><th>피해유형</th><th>비율</th><th>계약 전 확인</th></tr></thead><tbody><tr><td>품질불량·하자</td><td>45.1%</td><td>보증 기간</td></tr><tr><td>A/S 불량</td><td>43.1%</td><td>방문 수리 범위</td></tr><tr><td>설명서 정보 미흡</td><td>36.6%</td><td>사용 주의 사항</td></tr><tr><td>중도해지 어려움</td><td>21.6%</td><td>위약금 조건</td></tr></tbody></table></div>",
+        info="<h2>의료기기 허가 정보는 이렇게 찾아요</h2><p>식약처는 의료기기 소비자 안전사용 안내에서 허가 여부, 사용설명서와 주의사항, 건강 상태에 따른 의사 상담을 확인하라고 해요. 의료기기로 허가된 제품이라면 식약처 의료기기 안심책방에서 정보를 확인하라고 안내하고 있어요.</p><h2>렌탈이라면 계약서에서 이 세 가지를 보세요</h2><p>위 조사에서 중도 계약 해지가 어렵다는 응답이 21.6%였어요. 약정 기간, 중도해지 위약금, 관리 서비스 범위는 계약서에 적힌 문구로 확인해 두세요.</p><p>원문은 <a href='https://mediahub.seoul.go.kr/archives/2003530' rel='noopener' target='_blank'>서울시 미디어허브에 실린 한국소비자원 조사 소개</a>와 <a href='https://www.mfds.go.kr/wpge/m_529/de050901l001.do' rel='noopener' target='_blank'>식약처 의료기기 소비자 안전사용</a>(2026년 12월 20일 확인)에서 볼 수 있어요.</p>",
+        check=("계약서", "보증 기간·방문 수리 범위·중도해지 위약금이 적혀 있는지")),
+    "galaxy-s26-ultra": dict(
+        first="갤럭시 S26 울트라는 삼성닷컴 스펙 기준 무게 214g, 배터리 5,000mAh(일반 값), 후면 카메라 4개이고, 저장 용량은 256GB·512GB·1TB 중에서 골라요.",
+        table="<h2>갤럭시 S26 울트라 사양표</h2><p>삼성닷컴 스펙 페이지에 적힌 값만 옮겼어요.</p><div class='at-table'><table><thead><tr><th>항목</th><th>표기 값</th></tr></thead><tbody><tr><td>화면 종류</td><td>Dynamic AMOLED 2X</td></tr><tr><td>화면 대각</td><td>174.9mm</td></tr><tr><td>후면 카메라</td><td>2억+5천만×2+1천만</td></tr><tr><td>조리개</td><td>F1.4·2.9·1.9·2.4</td></tr><tr><td>배터리</td><td>5,000mAh(일반)</td></tr><tr><td>무게</td><td>214g</td></tr><tr><td>저장 용량</td><td>256GB·512GB·1TB</td></tr><tr><td>S펜</td><td>지원</td></tr></tbody></table></div>",
+        info="<h2>배터리 5,000mAh는 일반 값이에요</h2><p>삼성닷컴은 배터리를 5,000mAh(Typical)로 적고, 정격 용량은 4,855mAh라고 함께 적어 두었어요. 광고 문구의 5,000mAh와 정격 값은 측정 기준이 다르니, 비교할 때는 같은 기준끼리 보세요.</p><h2>모델 용량을 먼저 정하세요</h2><p>스펙 페이지에는 256GB, 512GB, 1TB 모델이 있어요. 이 글은 512GB 자급제 기준이라, 상품 이름의 용량이 맞는지 결제 전에 한 번 더 확인하세요.</p><p>사양 원문은 <a href='https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/specs/' rel='noopener' target='_blank'>삼성닷컴 갤럭시 S26 울트라 스펙</a>(2026년 12월 20일 확인)에서 볼 수 있어요.</p>",
+        check=None),
+}
+for _p in POSTS:
+    _m = _MAG_1220.get(_p["slug"])
+    if not _m:
+        continue
+    _p["updated"] = "2026-12-20"
+    _p["mag"] = True
+    _b = _p["body"]
+    _b.insert(1, _m["first"])
+    _b.insert(_b.index("{img2}"), _m["table"] + _m["info"])
+    if _m["check"]:
+        for _i, _x in enumerate(_b):
+            if "vx-check" in _x:
+                _b[_i] = _x.replace("</li></ul></section>", "</li><li><b>%s</b><span>%s</span></li></ul></section>" % _m["check"])
