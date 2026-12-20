@@ -225,11 +225,10 @@
  "yongsan-usadan.html": [
   "f-mosque-1"
  ],
- "acquisition_tax_calculator.html": [
-  "t-apartment-3"
- ],
  "age_calculator.html": [
-  "t-cake-1"
+  "t-cake-1",
+  "t-calendar-7",
+  "t-babyshoes-5"
  ],
  "bmi_calculator.html": [
   "t-salad-4"
@@ -772,5 +771,9 @@
  "travel-kaohsiung.html": [
   "b-1218-kh-loveriver",
   "b-1218-kh-bridge"
+ ],
+ "unit_converter.html": [
+  "b-1209s-scale-digital",
+  "t-salad-4"
  ]
 }

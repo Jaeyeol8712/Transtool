@@ -93,16 +93,45 @@ add("unit_converter", date=D, name="단위 변환",
     title="단위 변환기 — 길이·무게·온도 (cm·인치·kg·파운드·근·℃·℉)",
     desc="길이(mm·cm·m·km·인치·피트·야드·마일), 무게(g·kg·톤·파운드·온스·근), 온도(섭씨·화씨)를 한 번에 변환합니다. 고기 한 근 600g, 채소 한 근 375g 기준도 넣었습니다.",
     h1="단위 변환기", lede="길이·무게·온도 단위를 한 번에 바꿔 줍니다.",
-    answer="1인치는 <b>2.54cm</b>, 1피트는 <b>30.48cm</b>, 1마일은 <b>약 1.609km</b>입니다. 1파운드는 <b>약 453.6g</b>, 1온스는 약 28.35g이고, 한 근은 고기 <b>600g</b>, 채소·과일 375g으로 셉니다. 섭씨를 화씨로 바꾸려면 <b>℃ × 9/5 + 32</b>입니다.",
+    answer="1인치는 <b>2.54cm</b>, 1피트는 <b>30.48cm</b>, 1마일은 <b>1.609344km</b>(약 1.609km)이고, 이 세 값은 정확하게 정해진 값입니다. 1파운드는 약 <b>453.6g</b>이고, 섭씨를 화씨로 바꾸려면 <b>℃ × 9/5 + 32</b>입니다.</p>"
+           "<ul class='b-facts'><li><span>1인치</span><b>2.54cm (정확한 값)</b></li><li><span>1마일</span><b>1.609344km (정확한 값)</b></li>"
+           "<li><span>1파운드</span><b>약 453.6g</b></li><li><span>고기 한 근 · 채소 한 근</span><b>600g · 375g</b></li><li><span>섭씨 → 화씨</span><b>℃ × 9/5 + 32</b></li></ul>"
+           "<p>인치·피트·마일·파운드·근은 국내 상거래 표기에 쓰는 법정 단위가 아니라서, 해외 직구 치수나 레시피를 볼 때 이 값으로 바꿔 읽으면 됩니다.",
     steps=["길이·무게·온도 중 종류를 고릅니다.", "값과 현재 단위를 넣습니다.", "다른 단위로 바꾼 값이 한꺼번에 나옵니다."],
     formula="1 in = 2.54 cm · 1 ft = 30.48 cm · 1 yd = 0.9144 m · 1 mi = 1,609.344 m<br>1 lb = 453.59237 g · 1 oz = 28.3495 g · 고기 1근 = 600 g · 채소 1근 = 375 g<br>℉ = ℃ × 9/5 + 32 · ℃ = (℉ − 32) × 5/9",
-    body="<h2>자주 찾는 변환</h2><div class='at-table'><table><tbody>"
-         "<tr><th>키 5피트 9인치</th><td class='r'>약 175.3cm</td></tr><tr><th>허리 32인치</th><td class='r'>약 81.3cm</td></tr>"
-         "<tr><th>체중 150파운드</th><td class='r'>약 68.0kg</td></tr><tr><th>오븐 350℉</th><td class='r'>약 176.7℃</td></tr></tbody></table></div>",
-    faq=[("1인치는 몇 cm인가요?", "2.54cm입니다."),
-         ("1파운드는 몇 kg인가요?", "약 0.4536kg(453.59g)입니다."),
-         ("고기 한 근은 몇 g인가요?", "고기는 600g, 채소·과일은 375g으로 셉니다."),
-         ("섭씨 화씨 변환 공식은?", "℉ = ℃ × 9/5 + 32, ℃ = (℉ − 32) × 5/9입니다."),
+    body="""<h2>길이·무게 단위 한눈에</h2>
+<div class="at-table"><table><thead><tr><th>단위</th><th>바꾼 값</th><th>자주 쓰는 곳</th></tr></thead><tbody>
+<tr><th scope="row">1인치(in)</th><td class="r">2.54cm</td><td>허리둘레·화면 크기</td></tr>
+<tr><th scope="row">1피트(ft)</th><td class="r">30.48cm</td><td>키·비행 고도</td></tr>
+<tr><th scope="row">1야드(yd)</th><td class="r">0.9144m</td><td>골프·원단</td></tr>
+<tr><th scope="row">1마일(mi)</th><td class="r">1.609344km</td><td>달리기·도로 표지</td></tr>
+<tr><th scope="row">1파운드(lb)</th><td class="r">약 453.6g</td><td>체중·택배</td></tr>
+<tr><th scope="row">1온스(oz)</th><td class="r">약 28.35g</td><td>레시피·화장품</td></tr>
+</tbody></table></div>
+<p>인치·피트·마일은 미국 NIST가 정확한 값(2.54cm·30.48cm·1,609.344m)으로 공시한 환산계수입니다. 1야드는 3피트라 0.9144m입니다. 파운드와 온스는 반올림한 값입니다. 근거: SRC1 (2026-12-20 확인)</p>
+<!--PHOTO1-->
+<h2>섭씨·화씨 대응표</h2>
+<div class="at-table"><table><thead><tr><th>섭씨(℃)</th><th>화씨(℉)</th><th>어떤 온도</th></tr></thead><tbody>
+<tr><th scope="row">0℃</th><td class="r">32℉</td><td>물이 어는 점</td></tr>
+<tr><th scope="row">20℃</th><td class="r">68℉</td><td>실내 적정 온도</td></tr>
+<tr><th scope="row">36.5℃</th><td class="r">97.7℉</td><td>평균 체온</td></tr>
+<tr><th scope="row">100℃</th><td class="r">212℉</td><td>물이 끓는 점</td></tr>
+</tbody></table></div>
+<h2>계산 예시 3가지</h2>
+<h3>1. 해외 쇼핑몰의 허리 32인치와 키 5피트 9인치</h3>
+<p>허리는 32 × 2.54 = <b>81.28cm</b>, 키는 5 × 30.48 + 9 × 2.54 = 152.4 + 22.86 = <b>175.26cm</b>입니다. 사이즈표가 cm라면 소수 첫째 자리인 81.3cm와 175.3cm로 보면 됩니다.</p>
+<h3>2. 체중 150파운드는 몇 kg인가</h3>
+<p>150 × 0.45359237 = 68.04이므로 약 <b>68.0kg</b>입니다. 반대로 70kg은 70 ÷ 0.45359237 = 154.3이라 약 <b>154.3파운드</b>입니다.</p>
+<h3>3. 레시피의 오븐 350℉와 고기 두 근</h3>
+<p>(350 − 32) × 5 ÷ 9 = 176.67이라 오븐은 약 <b>177℃</b>로 맞추면 됩니다. 고기 두 근은 600 × 2 = <b>1,200g(1.2kg)</b>, 채소 두 근은 375 × 2 = 750g입니다.</p>
+<h2>근·평은 왜 따로 알아 둘까</h2>
+<p>국가기술표준원은 길이의 피트·인치·마일·야드, 무게의 근·관·파운드·온스, 넓이의 평을 법정 단위가 아닌 단위로 분류하고, 표기에는 m·cm·km·g·kg·㎡를 쓰는 것을 원칙으로 안내합니다. 수출용 물품 등 예외가 있습니다. 2013년 정부(기술표준원)는 인터넷·부동산 광고의 ‘평’·‘돈’ 표기 단속을 넓힌다고 발표했습니다. 면적은 <a href="/pyeong_calculator.html">평수 계산기</a>에서 ㎡로 바꿀 수 있습니다. 근거: SRC2 · SRC3 (2026-12-20 확인)</p>""".replace("SRC1", "<a href='https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8' target='_blank' rel='nofollow noopener'>NIST Guide to the SI 부록 B.8</a>").replace("SRC2", "<a href='https://www.kats.go.kr/content.do?cmsid=78' target='_blank' rel='nofollow noopener'>국가기술표준원 법정단위 FAQ</a>").replace("SRC3", "<a href='https://www.korea.kr/news/interviewView.do?newsId=148755047' target='_blank' rel='nofollow noopener'>정책브리핑 2013-01-22</a>"),
+    faq=[("1인치는 몇 cm인가요?", "2.54cm입니다. 반올림한 값이 아니라 정확하게 정해진 값이라 32인치는 81.28cm, 27인치 모니터는 68.58cm입니다."),
+         ("1파운드는 몇 kg인가요?", "약 0.4536kg(453.6g)입니다. 150파운드는 약 68.0kg, 200파운드는 약 90.7kg입니다."),
+         ("고기 한 근은 몇 g인가요?", "고기는 600g, 채소·과일은 375g으로 셉니다. 법정 단위가 아닌 관행 표기라 포장에는 g·kg으로 적는 것이 원칙입니다."),
+         ("1마일은 몇 km인가요?", "1.609344km입니다. 5마일은 약 8.05km, 마라톤 42.195km는 약 26.2마일입니다."),
+         ("섭씨 화씨 변환 공식은?", "℉ = ℃ × 9/5 + 32, ℃ = (℉ − 32) × 5/9입니다. 36.5℃는 97.7℉, 350℉는 약 176.7℃입니다."),
+         ("키 5피트 9인치는 몇 cm인가요?", "5 × 30.48 + 9 × 2.54 = 175.26cm로, 약 175.3cm입니다."),
          ("평은 어떻게 바꾸나요?", "면적은 평수 계산기에서 평과 ㎡를 바꿀 수 있습니다.")],
     related=["pyeong_calculator", "percent_calculator", "exchange_rate_calculator"], cat="UtilitiesApplication")
 
