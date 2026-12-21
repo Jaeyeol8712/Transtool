@@ -123,30 +123,50 @@ function v3Result() {
 
 /* ---------- 테마 ---------- */
 let THEMES = null, THEMES_P = null;
+let THEMES_RAW = [];
+function v3ThemeSet() { THEMES = THEMES_RAW.filter(x => x.days && x.days.length ? x.days.flat().every(id => PBY[id]) : true); }
 function loadThemes() {
   if (THEMES) return Promise.resolve(THEMES);
-  if (!THEMES_P) THEMES_P = fetch('/klink/themes.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { items: [] }).then(j => (THEMES = (j.items || []).filter(x => x.days ? x.days.flat().every(id => PBY[id]) : true))).catch(() => (THEMES = []));
+  if (!THEMES_P) THEMES_P = fetch('/klink/themes.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { items: [] }).then(j => { THEMES_RAW = j.items || []; v3ThemeSet(); /* 해외 장소는 늦게 오므로 온 뒤 다시 거른다 — 전에는 도쿄·오사카 글이 빠졌음(12-22) */
+    return new Promise(ok => { let d = 0; const fin = () => { if (!d) { d = 1; ok(THEMES); } }; if (typeof OV_READY !== 'undefined' && !OV_READY && typeof ovLoad === 'function') { ovLoad(() => { v3ThemeSet(); fin(); if (S.ui.tab === 'theme') renderPanel(); }); setTimeout(fin, 4000); } else fin(); }); }).catch(() => (THEMES = []));
   return THEMES_P;
 }
 function panelTheme() {
   const head = (typeof v2Head === 'function' ? v2Head() : '');
   if (!THEMES) { loadThemes().then(() => { if (S.ui.tab === 'theme') renderPanel(); }); return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">테마로 떠나기</h1><p class="v3-load">불러오는 중…</p></div>`; }
-  const cnt = {}; THEMES.forEach(x => (x.tags || []).forEach(g => { cnt[g] = (cnt[g] || 0) + 1; }));
-  const tags = Object.keys(cnt).filter(g => cnt[g] >= 2).sort((a, b) => cnt[b] - cnt[a]).slice(0, 6), cur = tags.includes(S.ui.themeTag) ? S.ui.themeTag : '';
-  const list = THEMES.filter(x => !cur || (x.tags || []).includes(cur));
-  const chips = `<div class="v3-chips" role="tablist">${['', ...tags].map(g => `<button type="button" role="tab" aria-selected="${g === cur}" class="${g === cur ? 'on' : ''}" data-act="v3Tag" data-v="${esc(g)}">${esc(g || '최근 인기')}</button>`).join('')}</div>`;
-  const line = x => x.days ? x.days.map((d, k) => `${k + 1}일 ${d.map(pn).join(' → ')}`).join(' · ') : (x.picks || []).map(([r, id]) => PBY[id] ? `${rn(r)} ${pn(id)}` : rn(r)).join(' · ');
-  const card = (x, i) => `<article class="v3-tc ${i ? 'sm' : ''}">
+  /* 2026-12-22 대표: 인기 카드 하나는 크게, 그 아래는 늘어지지 않게 — 전체·국내·해외 + 테마로 나누고 작은 사진 타일 6개씩 */
+  const side = x => x.region ? (isOv(x.region) ? 'abr' : 'dom') : (/국내/.test(x.title) ? 'dom' : '');
+  const g = ['dom', 'abr'].includes(S.ui.themeG) ? S.ui.themeG : '', base = THEMES.filter(x => !g || side(x) === g);
+  const inT = (x, k) => { const m = V3_THM.find(y => y[0] === k); return !!m && m[1].test((x.tags || []).join(' ') + ' ' + x.title); };
+  const tags = V3_THM.map(y => y[0]).filter(k => base.some(x => inT(x, k))), cur = tags.includes(S.ui.themeTag) ? S.ui.themeTag : '';
+  const list = base.filter(x => !cur || inT(x, cur));
+  const seg = `<div class="v3-gseg" role="tablist" aria-label="국내·해외">${[['', '전체'], ['dom', '국내'], ['abr', '해외']].map(([k, n]) => `<button type="button" role="tab" aria-selected="${k === g}" class="${k === g ? 'on' : ''}" data-act="v3ThemeG" data-v="${k}">${n} ${THEMES.filter(x => !k || side(x) === k).length}</button>`).join('')}</div>`;
+  const chips = `<div class="v3-chips" role="group" aria-label="테마">${['', ...tags].map(k => `<button type="button" aria-pressed="${k === cur}" class="${k === cur ? 'on' : ''}" data-act="v3Tag" data-v="${esc(k)}">${esc(k || '최근 인기')}</button>`).join('')}</div>`;
+  const line = x => x.days && x.days.length ? x.days.map((d, k) => `<span><b>${k + 1}일</b><em>${esc(d.map(pn).join(' → '))}</em></span>`).join('') : `<span><em>${esc((x.picks || []).map(([r, id]) => PBY[id] ? `${rn(r)} ${pn(id)}` : rn(r)).join(' · '))}</em></span>`;
+  const top = list.find(x => x.id === S.ui.themeSel) || list[0], rest = list.filter(x => x !== top);
+  const card = x => `<article class="v3-tc" id="v3-top">
     <div class="ph" style="${x.photo ? `background-image:url('${esc(x.photo)}')` : ''}" role="img" aria-label="${esc(x.title)}"><span class="bdg">최근 인기 여행지</span></div>
-    <div class="tx"><h2>${esc(x.title)}</h2>${x.sub ? `<p class="sub">${esc(x.sub)}</p>` : ''}<p class="ln">${esc(line(x))}</p>
-    <div class="ac">${x.days ? `<button type="button" class="btn" data-act="v3ThemeTake" data-v="${x.id}">＋ 코스 담기</button>` : ''}<a class="btn ghost" href="/story/?id=${encodeURIComponent(x.id)}&amp;from=klink">여행일기 보기 ›</a></div></div></article>`;
-  return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">테마로 떠나기</h1>${chips}
-    ${list.length ? list.map(card).join('') : '<p class="v3-load">아직 이 테마 글이 없어요</p>'}
+    <div class="tx"><h2>${esc(x.title)}</h2>${x.sub ? `<p class="sub">${esc(x.sub)}</p>` : ''}<p class="ln dl">${line(x)}</p>
+    <div class="ac">${x.days && x.days.length ? `<button type="button" class="btn" data-act="v3ThemeTake" data-v="${x.id}">＋ 코스 담기</button>` : ''}<a class="btn ghost" href="/story/?id=${encodeURIComponent(x.id)}&amp;from=klink">여행일기 보기 ›</a></div></div></article>`;
+  const P = Math.max(1, Math.ceil(rest.length / 6)), p = Math.min(P, Math.max(1, S.ui.themeP || 1));
+  const short = x => { const t = x.title.replace(/\s*여행\s*코스\s*추천\s*$/, '').replace(/\s*추천\s*$/, ''), n = x.nights, m = /\d+박 ?\d+일/.exec(x.sub || '');   // 글에 적힌 일수(예: 다낭 3박 5일)가 먼저
+    return /박|겨울 여행지/.test(t) ? t : m ? `${t} ${m[0]}` : n != null ? `${t} ${n ? `${n}박 ${n + 1}일` : '하루'}` : t; };
+  const tile = x => `<button type="button" class="v3-tile" data-act="v3ThemeSel" data-v="${x.id}"><span class="ph" style="${x.photo ? `background-image:url('${esc(x.photo)}')` : ''}"></span><b>${esc(short(x))}</b><small>${esc(x.sub || '')}</small></button>`;
+  const a0 = Math.max(1, Math.min(p - 2, P - 4)), nums = []; for (let i = a0; i <= Math.min(P, a0 + 4); i++) nums.push(i);
+  const pager = P > 1 ? `<nav class="v3-pg" aria-label="쪽 이동"><button type="button" data-act="v3ThemeP" data-v="${p - 1}" aria-label="이전 쪽" ${p <= 1 ? 'disabled' : ''}>‹</button>${nums.map(i => `<button type="button" data-act="v3ThemeP" data-v="${i}" class="${i === p ? 'on' : ''}" ${i === p ? 'aria-current="page"' : ''}>${i}</button>`).join('')}<button type="button" data-act="v3ThemeP" data-v="${p + 1}" aria-label="다음 쪽" ${p >= P ? 'disabled' : ''}>›</button></nav>` : '';
+  return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">테마로 떠나기</h1>${seg}${chips}
+    ${top ? card(top) : '<p class="v3-load">아직 이 테마 글이 없어요</p>'}
+    ${rest.length ? `<h2 class="v3-h2">다른 코스 ${rest.length}개</h2><div class="v3-tiles">${rest.slice((p - 1) * 6, p * 6).map(tile).join('')}</div>${pager}` : ''}
     <p class="v3-src">어라운드툴 '여행 이야기'의 최근 인기 여행지 글이에요. 운영자가 공식 관광 안내를 바탕으로 고른 추천 코스이고, 직접 다녀온 후기가 아니에요.</p></div>`;
 }
-ACT.v3Tag = v => { S.ui.themeTag = v || ''; renderPanel(); };
+/* 이야기 목록(scripts/story_page.html THM)과 같은 묶음 — 바꿀 때 함께 */
+const V3_THM = [['바다·섬', /바다|해변|해안|섬|오동도|갯배|동해/], ['야경·밤', /야경|밤바다|야시장/], ['해돋이·노을', /해돋이|일출|노을/], ['시장·먹거리', /시장|먹거리|제철|과메기|커피/], ['역사·한옥', /궁궐|한옥|신라|역사|근대|아사쿠사|호이안/], ['겨울', /겨울|감귤|연말/], ['뚜벅이', /KTX|지하철|도보|고속버스/], ['드라이브', /렌터카|드라이브/]];
+ACT.v3Tag = v => { S.ui.themeTag = v || ''; S.ui.themeP = 1; S.ui.themeSel = null; renderPanel(); };
+ACT.v3ThemeG = v => { S.ui.themeG = v || ''; S.ui.themeP = 1; S.ui.themeSel = null; renderPanel(); };
+ACT.v3ThemeP = v => { S.ui.themeP = +v; renderPanel(); };
+ACT.v3ThemeSel = id => { S.ui.themeSel = id; renderPanel(); const e = document.getElementById('v3-top'); if (e) e.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); track('klink_theme_view', { story: id }); };
 function v3TakeTheme(x, fromStory) {
-  if (!x || !x.days) return false;
+  if (!x || !x.days || !x.days.length) return false;
   S.ui.planSeg = 'route'; S.aiRes = null;
   loadMbtiPlan({ r: x.region, mbti: 'THEME', ppl: S.trip.people, days: x.days });
   track('klink_theme_take', { story: x.id, from: fromStory ? 'story' : 'theme' });
