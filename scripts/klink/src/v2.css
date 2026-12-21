@@ -660,3 +660,4 @@ section.v3-day{display:block;cursor:default}
 .v3-theme .v3-src{margin-top:14px}
 .v3-gseg button:focus-visible,.v3-tile:focus-visible,.v3-pg button:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
 .v3-tc .ln.dl{display:grid;gap:4px}.v3-tc .dl span{display:flex;gap:8px}.v3-tc .dl b{flex:none;color:#1D4ED8;font-weight:800}.v3-tc .dl em{font-style:normal;min-width:0;text-wrap:pretty}
+.v3-day .v3-fl{display:block;color:#D14900;font-size:13px;font-weight:600;line-height:1.35}

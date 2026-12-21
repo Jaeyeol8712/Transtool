@@ -2557,19 +2557,19 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-busan-gamcheon.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-busan-taejongdae.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-busan-yonggungsa.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-busan.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/busan-haeundae-night.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-bs-haeundae.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-bs-gamcheon.jpg</image:loc></image:image>
@@ -2582,6 +2582,7 @@
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-bs-taejongdae.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-bs-gukje.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-bs-songdo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/g-haeundae-1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-buyeo-baekje-land.html</loc>
@@ -2944,7 +2945,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-jeju.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/jeju-seongsan-coast.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-jj-seongsan.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-jj-halla.jpg</image:loc></image:image>
@@ -3124,7 +3125,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-namhae.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-namwon.html</loc>
@@ -3238,7 +3239,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-pohang.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-pyeongchang.html</loc>

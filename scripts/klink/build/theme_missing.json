@@ -1,40 +1,4 @@
 {
  "note": "이야기 코스에 나오지만 K링크에 없는 장소. scripts/story_admin/README.md '순환 구조' 순서로 K링크에 넣고, 그 글의 klink.days 에 넣은 뒤 missing 에서 뺀다.",
- "items": [
-  {
-   "story": "busan-2n3d",
-   "name": "동백섬",
-   "region": "busan"
-  },
-  {
-   "story": "busan-2n3d",
-   "name": "달맞이길",
-   "region": "busan"
-  },
-  {
-   "story": "jeju-east",
-   "name": "함덕해수욕장",
-   "region": "jeju"
-  },
-  {
-   "story": "jeju-east",
-   "name": "월정리해변",
-   "region": "jeju"
-  },
-  {
-   "story": "jeju-east",
-   "name": "비자림",
-   "region": "jeju"
-  },
-  {
-   "story": "jeju-winter",
-   "name": "서귀포감귤박물관",
-   "region": "jeju"
-  },
-  {
-   "story": "korea-winter",
-   "name": "서귀포감귤박물관",
-   "region": "jeju"
-  }
- ]
+ "items": []
 }

@@ -165,10 +165,23 @@ ACT.v3Tag = v => { S.ui.themeTag = v || ''; S.ui.themeP = 1; S.ui.themeSel = nul
 ACT.v3ThemeG = v => { S.ui.themeG = v || ''; S.ui.themeP = 1; S.ui.themeSel = null; renderPanel(); };
 ACT.v3ThemeP = v => { S.ui.themeP = +v; renderPanel(); };
 ACT.v3ThemeSel = id => { S.ui.themeSel = id; renderPanel(); const e = document.getElementById('v3-top'); if (e) e.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); track('klink_theme_view', { story: id }); };
+/* 2026-12-22 대표: '코스 담기'는 글에 적힌 코스 그대로 — 전에는 자동 일정기가 순서를 다시 짜며 한라산·독일마을 등을 빼거나 글에 없는 곳을 넣었음.
+   날짜를 바꿔도 유지. 뺀 곳은 빠지고, 더한 곳은 가장 가벼운 날 끝에. 일수나 지역이 바뀌면 자동 일정기로 돌아간다 */
+{ const _gp = generatePlan;
+  generatePlan = function () {
+    const P = _gp.apply(this, arguments), C = S.course;
+    if (!P || !C || !C.exact || C.days.length !== P.days.length || P.days.some(d => d.r !== C.r)) return P;
+    const D = C.days.map(d => d.filter(id => S.saved.includes(id) && PBY[id])), has = new Set(D.flat());
+    if (!has.size) return P;
+    S.saved.forEach(id => { if (!has.has(id) && PBY[id] && PBY[id].r === C.r) D.reduce((a, d) => d.length < a.length ? d : a).push(id); });
+    P.days.forEach((d, i) => { let m = 0; d.stops = D[i].map(id => isFood(PBY[id]) ? { k: 'meal', id, slot: PBY[id].meal === 'dinner' || m++ ? 'dinner' : 'lunch' } : { k: 'place', id }); });
+    P.unsched = []; return P;
+  }; }
 function v3TakeTheme(x, fromStory) {
   if (!x || !x.days || !x.days.length) return false;
   S.ui.planSeg = 'route'; S.aiRes = null;
   loadMbtiPlan({ r: x.region, mbti: 'THEME', ppl: S.trip.people, days: x.days });
+  if (S.course) { S.course.exact = true; S.plan = generatePlan(); persist(); renderAll(); }
   track('klink_theme_take', { story: x.id, from: fromStory ? 'story' : 'theme' });
   if (fromStory) setTimeout(() => { toast('날짜를 고르면 일정이 그 날짜로 바뀌어요'); try { openTrip(); } catch (e) {} }, 400);
   return true;
@@ -275,6 +288,10 @@ function k3Top() {
 /* ---------- 플래너 동선 (시안 ④): 제목·D-day, 날짜 카드(펼친 날은 장소 목록), 아래 [공유][일정 확정하기] ---------- */
 ACT.v3Day = v => { S.ui.day = +v; S.ui.dayOpen = true; persist(); renderPanel(); if (isDesk()) renderStage(); };
 ACT.v3Detail = () => { S.ui.planDetail = !S.ui.planDetail; persist(); renderPanel(); };
+/* 그 날짜에 쉬거나 도착이 닫는 시간 뒤면 장소 옆에 알려 준다 (12-22) */
+function v3Flag(sc, id) { const o = sc.rows.find(q => q.e.id === id), f = o ? o.flags.map(z => z[0]) : [], ko = S.lang === 'ko';
+  const t = f.includes('closed') ? (ko ? '쉬는 날이에요' : 'Closed that day') : f.includes('shut') ? (ko ? '닫는 시간 뒤예요' : 'After closing') : f.includes('late') ? (ko ? '시간이 빠듯해요' : 'Tight on time') : '';
+  return t ? `<small class="v3-fl">${t}</small>` : ''; }
 function v3Route() {
   const P = S.plan, ds = P.days, n = ds.length, i = clamp(S.ui.day, 0, n - 1), R = [...new Set(ds.map(d => d.r))];
   const dd = Math.round((toDate(ds[0].date) - toDate(ymd(new Date()))) / 864e5), [a, b] = v3Prep();
@@ -304,7 +321,7 @@ function v3Route() {
       const mv = sc.inMin ? `${ko ? '이동 약 ' : ''}${F.dur(sc.inMin)}` : '';
       if (k !== i) return `<button type="button" class="v3-day" data-act="v3Day" data-v="${k}" style="--c:${LINE[k % LINE.length]}"><b>${k + 1}${ko ? '일' : ''} · ${esc(F.date(d.date))}</b><span>${esc(stops.slice(0, 2).map(o => pn(o.s.id)).join(' → ') || (ko ? '자유 일정' : 'Free'))}${stops.length > 2 ? ' …' : ''} ›</span></button>`;
       return `<section class="v3-day on" style="--c:${LINE[k % LINE.length]}"><div class="h"><b>${k + 1}${ko ? '일' : ''} · ${esc(F.date(d.date))}</b>${mv ? `<small> · ${esc(mv)}</small>` : ''}${R1(d)}</div>
-        <ol>${stops.map((o, j) => `<li><span class="n">${j + 1}</span><button type="button" class="nm" data-act="openPlace" data-v="${o.s.id}">${esc(pn(o.s.id))}</button><button type="button" class="hd" data-act="stopMenu" data-v="${o.si}" aria-label="${ko ? '순서 바꾸기·빼기' : 'Reorder or remove'}">≡</button></li>`).join('') || `<li class="none">${ko ? '아직 장소가 없어요' : 'No places yet'}</li>`}</ol>
+        <ol>${stops.map((o, j) => `<li><span class="n">${j + 1}</span><button type="button" class="nm" data-act="openPlace" data-v="${o.s.id}">${esc(pn(o.s.id))}${v3Flag(sc, o.s.id)}</button><button type="button" class="hd" data-act="stopMenu" data-v="${o.si}" aria-label="${ko ? '순서 바꾸기·빼기' : 'Reorder or remove'}">≡</button></li>`).join('') || `<li class="none">${ko ? '아직 장소가 없어요' : 'No places yet'}</li>`}</ol>
         ${sc.airMin ? `<p class="far">${esc((PL_T[S.lang] || PL_T.ko).far(F.dur(sc.airMin)))}</p>` : ''}
         <div class="ac"><button type="button" class="btn ghost sm" data-act="addStop" data-v="${k}">＋ ${ko ? '장소 더하기' : 'Add place'}</button><button type="button" class="btn ghost sm" data-act="v3Detail">${ko ? '시간표 보기' : 'Timetable'}</button></div></section>`;
     }).join('');
@@ -317,8 +334,22 @@ function v3Route() {
   function R1(d) { return ''; }
 }
 
-/* 확정한 여행 위에 새 코스를 담으면 덮어쓰지 않고 새 여행으로 (12-19) */
-function v3Fresh() { if (!(S.plan && S.plan.fixed)) return; if (!tripStash()) return; const base = DEFAULT();
-  TRIP_KEYS.forEach(k => { S[k] = base[k] !== undefined ? base[k] : (k === 'orderManual' ? false : undefined); }); S.check = undefined; S.tripId = null; tripId(); S.ui.day = 0; S.ui.sel = null; }
-{ const _t = ACT.v3Take; ACT.v3Take = function () { if (S.aiRes) v3Fresh(); return _t.apply(this, arguments); };
-  const _tt = v3TakeTheme; v3TakeTheme = function (x) { if (x) v3Fresh(); return _tt.apply(this, arguments); }; }
+/* 새 코스는 늘 새 여행으로 (12-19 확정한 여행 → 12-22 임시저장 여행도): 전에는 담아 둔 여행과 한 일정으로 섞였음. 지금 여행은 마이 여행에 남는다 */
+if (!TRIP_KEYS.includes('course')) TRIP_KEYS.push('course');
+function v3Fresh(old) {
+  if (!S.saved.length && !S.plan) return 1;
+  const full = () => { toast(S.lang === 'ko' ? (MEMBER ? '여행은 10개까지 보관돼요. 마이 여행에서 하나를 지워 주세요' : '로그인 없이는 여행 5개까지 보관돼요. 마이 여행에서 정리하거나 로그인해 주세요') : 'Trip limit reached'); return 0; };
+  if (!MEMBER && tripList().filter(t => t.id !== tripId()).length >= 4) return full();
+  const now = JSON.parse(JSON.stringify(S.trip)); if (old) S.trip = old;
+  if (!tripStash()) { S.trip = now; return full(); }
+  const base = DEFAULT(); TRIP_KEYS.forEach(k => { S[k] = base[k] !== undefined ? base[k] : (k === 'orderManual' ? false : undefined); });
+  S.trip = now; S.course = null; S.check = undefined; S.tripId = null; tripId(); S.ui.day = 0; S.ui.sel = null; return 2; }
+const v3Kept = r => { if (r === 2 && S.lang === 'ko') setTimeout(() => toast('새 여행으로 담았어요 · 전에 짜던 여행은 마이 여행에 있어요'), 0); };
+{ const _aq = ACT.aiAsk; ACT.aiAsk = function () { window.__v3trip0 = JSON.parse(JSON.stringify(S.trip)); return _aq.apply(this, arguments); };
+  const _t = ACT.v3Take; ACT.v3Take = function () { if (!S.aiRes) return; const r = v3Fresh(window.__v3trip0); window.__v3trip0 = null; if (!r) return; const o = _t.apply(this, arguments); v3Kept(r); return o; };
+  const _tt = v3TakeTheme; v3TakeTheme = function (x) {
+    if (!x || !x.days || !x.days.length) return false;
+    if (S.plan && S.course && S.course.story === x.id) { S.ui.planSeg = 'route'; go('plan'); return true; }
+    const had = tripList().find(t => t.id !== tripId() && t.course && t.course.story === x.id); if (had) { ACT.tripOpen(had.id); return true; }
+    const r = v3Fresh(); if (!r) return true;
+    const o = _tt.apply(this, arguments); if (S.course) { S.course.story = x.id; persist(); } v3Kept(r); return o; }; }

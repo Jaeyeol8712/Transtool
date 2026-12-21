@@ -819,4 +819,7 @@ ALIASES = {
     "ty_tongjeyoung": ["삼도수군통제영", "세병관"], "ty_yisunsin": ["이순신공원"],
     "br_whitebeach": ["화이트 비치", "화이트비치"], "br_dmall": ["디몰"], "br_puka": ["푸카 비치", "푸카셸 비치"], "br_luho": ["루호 산", "루호산"], "br_crystalcove": ["크리스탈 코브"],
     "pt_kohlarn": ["꼬란", "산호섬"], "pt_nongnooch": ["농눅 빌리지", "농눅빌리지"], "pt_walking": ["파타야 워킹스트리트"], "pt_viewpoint": ["파타야 뷰포인트"],
+    # 이야기 코스에서 빠졌던 곳 (2026-12-22)
+    "bs_dongbaek": ["동백공원", "누리마루"], "bs_dalmaji": ["달맞이고개", "문탠로드", "문텐로드"], "jj_hamdeok": ["함덕서우봉해변", "함덕해변"],
+    "jj_woljeong": ["월정리해수욕장", "월정리"], "jj_gamgyul": ["감귤박물관"], "ph_lighthouse": ["등대박물관"],
 }
