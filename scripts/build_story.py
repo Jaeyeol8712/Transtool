@@ -12,6 +12,33 @@ t = t.replace('<link rel="icon"', '<script async src="https://www.googletagmanag
               '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P78J66BB"></script>\n'
               "<script>window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});</script>\n"
               '<link rel="icon"', 1)
+# 2026-12-22 위쪽 메뉴는 다른 카테고리와 같은 것을 쓴다: travel.html 의 헤더 + site.css 에서 헤더 규칙만 골라 넣음(다른 규칙은 섞이지 않게)
+_tv = open(os.path.join(R, "travel.html"), encoding="utf-8").read()
+_h = re.search(r'<header class="at-header".*?</header>', _tv, re.S).group(0)
+_h = _h.replace(' is-on"', '"').replace(' aria-current="page"', '').replace('class="g-story"', 'class="g-story is-on" aria-current="page"')
+_h = re.sub(r'<div class="at-auth" id="at-auth">.*?</div>', '<div class="at-auth"><div id="who" class="who"></div></div>', _h, flags=re.S)
+_h += '\n<nav class="at-crumb" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><span aria-current="page">이야기</span></li></ol></nav>'
+_ok = re.compile(r"\.at-(header|logo|gnb|search|auth|in|sr|crumb)\b")
+def _pick(c):
+    out, i = [], 0
+    while True:
+        a = c.find("{", i)
+        if a < 0: break
+        d, j = 1, a + 1
+        while d and j < len(c):
+            d += {"{": 1, "}": -1}.get(c[j], 0); j += 1
+        sel, body = c[i:a].split(";")[-1].strip(), c[a + 1:j - 1]
+        if sel.startswith("@media"):
+            x = _pick(body)
+            if x and "print" not in sel: out.append(sel + "{" + x + "}")
+        elif sel == ":root" and "--at-" in body: out.append(":root{" + body + "}")
+        elif not sel.startswith("@"):
+            k = [y.strip() for y in re.split(r",(?![^(]*\))", sel) if _ok.search(y) and "footer" not in y and not re.search(r"body\.\w", y)]
+            if k: out.append(",".join(k) + "{" + body + "}")
+        i = j
+    return "".join(out)
+_css = re.sub(r"/\*.*?\*/", "", open(os.path.join(R, "assets/site.css"), encoding="utf-8").read(), flags=re.S)
+t = t.replace("<!--AT_HEADER-->", _h).replace("/*AT_HEADER_CSS*/", _pick(_css))
 os.makedirs(os.path.join(R, "story"), exist_ok=True)
 open(os.path.join(R, "story/index.html"), "w", encoding="utf-8").write(t)
 print("story/index.html", len(t))

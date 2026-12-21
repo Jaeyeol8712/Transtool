@@ -9,8 +9,9 @@
 <link rel="canonical" href="https://www.aroundtool.com/story/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>/*AT_HEADER_CSS*/</style>
 <style>
-:root{--bg:#F3F5F9;--sf:#fff;--ink:#141A2E;--ink2:#2B3350;--sub:#4E5872;--line:#E6E9F0;--line2:#D3D9E4;--brand:#2443E8;--brand-ink:#1B34C4;--tint:#EDF0FF;--hot:#D92632;--kakao:#FEE500}
+:root{--bg:#F3F5F9;--sf:#fff;--ink:#0D1B3E;--ink2:#2B3350;--sub:#4E5872;--line:#E6E9F0;--line2:#D3D9E4;--brand:#1D4ED8;--brand-ink:#1D4ED8;--tint:#EDF0FF;--hot:#D92632;--kakao:#FEE500}
 *{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0}body{font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}button{font:inherit;cursor:pointer}
 .top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -101,14 +102,20 @@ textarea{min-height:240px;resize:vertical;line-height:1.7}
 .sk{height:96px;border-radius:16px;background:linear-gradient(90deg,#eef1f6,#f7f8fb,#eef1f6);background-size:200% 100%;animation:sk 1.2s infinite}
 @keyframes sk{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}.toast{transition:none}}
+/* 2026-12-22 대표: 다른 카테고리(여행·맛집·추천·계산기)와 톤앤매너 같게 — 위쪽 메뉴 공통, 흰 바탕, 24px 굵은 제목, 그림자 카드, 파랑 #1D4ED8. 값은 .hub 계열에서 잰 것 */
+html body{background:#fff}main{padding:12px 20px 80px}
+html body .at-header,html body .at-header *{letter-spacing:-.005em!important}html body nav.at-crumb{max-width:76rem;margin:24px auto 0!important}@media(min-width:900px){html body nav.at-crumb{margin-top:18px!important;font-size:14px!important;padding:0!important;width:calc(100% - 96px);max-width:1184px}main:has(.gt){max-width:1184px;padding-left:20px;padding-right:20px}main:not(:has(.gt)){max-width:760px}}@media(min-width:1100px){.list{grid-template-columns:repeat(3,1fr)!important}}#app h1{font-size:24px;font-weight:900;margin:8px 0 6px;letter-spacing:-.02em}.lead{font-size:14px;margin:0 0 14px}
+.who .btn.brand{background:var(--at-brand,#2443E8);min-height:38px;padding:0 14px;font-size:14px}.who a{font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:6px;min-height:38px;max-width:130px}.who a span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sq{height:50px;border:0!important;border-radius:16px!important;padding:0 42px 0 16px!important;box-shadow:0 2px 10px rgba(13,27,62,.07);font-size:16px}.fb{height:50px;border:0!important;border-radius:16px;box-shadow:0 2px 10px rgba(13,27,62,.07);font-size:14px}.fb.on{box-shadow:inset 0 0 0 1.5px var(--brand)}
+.gt{display:inline-flex;gap:4px;background:#E9EDF6;margin:6px 0 10px;max-width:100%}.gt button{min-height:40px;padding:8px 14px;font-size:14px;color:#5B6478}.gt button.on{box-shadow:0 1px 4px rgba(13,27,62,.1)}.gt small{font-size:14px;font-weight:700;margin-left:4px;opacity:1}
+.fpan,.card,.post,.sec,.login{border:0;border-radius:20px;box-shadow:0 2px 12px rgba(13,27,62,.08)}
+.fo button{border:0;border-radius:12px;background:#F3F5FB;font-weight:600}.fo button.on{background:#E3EAFE;box-shadow:inset 0 0 0 1.5px var(--brand)}.fo .mr{background:#fff;box-shadow:inset 0 0 0 1px #D9E2FB}
+.card h2{font-weight:800}.bh .btn.ghost{border-color:#D9E2FB;color:var(--brand);font-weight:800;border-radius:12px}.fcnt{font-size:13.5px}.empty{border:0;background:#F3F5FB;border-radius:20px}
+@media(min-width:900px){.list{grid-template-columns:1fr 1fr;gap:14px}.list .empty{grid-column:1/-1}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in">
-  <a class="logo" href="/" aria-label="어라운드툴 홈"><img src="/assets/brand/aroundtool-logo.webp" alt="어라운드툴" width="83" height="26"><span>여행 이야기</span></a>
-  <div class="sp"></div>
-  <div id="who" class="who"></div>
-</div></header>
+<!--AT_HEADER-->
 <main id="app"><div class="list"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -249,13 +256,13 @@ function viewBrowse(q){
   var wu='/story/?write=1'+(F.region.length===1?'&region='+F.region[0]:'');
   app.appendChild(h('div',{class:'bh'},[h('h1',{text:'여행 이야기'}),ME?link(wu,'btn ghost sm',['이야기 쓰기']):h('button',{class:'btn ghost sm',onclick:function(){login(wu)}},['이야기 쓰기'])]));
   app.appendChild(h('p',{class:'lead',text:'추천 여행 코스와 회원이 다녀온 이야기를 모았어요.'}));
-  var tabs=h('div',{class:'gt',role:'tablist','aria-label':'국내·해외'});app.appendChild(tabs);
+  var tabs=h('div',{class:'gt',role:'tablist','aria-label':'국내·해외'});
   var inp=h('input',{type:'text',class:'sq',placeholder:'지역·제목·테마로 찾기','aria-label':'이야기 검색',autocomplete:'off',enterkeyhint:'search',maxlength:'40'});inp.value=F.q;
   var clr=h('button',{type:'button',class:'sx','aria-label':'검색어 지우기',onclick:function(){inp.value='';F.q='';F.p=1;draw();inp.focus()}},['×']);
   var fb=h('button',{type:'button',class:'btn ghost fb','aria-expanded':'false','aria-controls':'fpan',onclick:function(){open=!open;draw()}});
   app.appendChild(h('div',{class:'sr',role:'search'},[h('div',{class:'sw'},[inp,clr]),fb]));
   var pan=h('div',{class:'fpan',id:'fpan',hidden:''}),on=h('div',{class:'fon'}),cnt=h('p',{class:'fcnt','aria-live':'polite'}),list=h('div',{class:'list'},[h('div',{class:'sk'}),h('div',{class:'sk'})]),pg=h('nav',{class:'pg','aria-label':'쪽 이동'});
-  [pan,on,cnt,list,pg].forEach(function(x){app.appendChild(x)});
+  [pan,tabs,on,cnt,list,pg].forEach(function(x){app.appendChild(x)});
   var tm;inp.oninput=function(){F.q=inp.value;F.p=1;clearTimeout(tm);tm=setTimeout(function(){draw();if(F.q.trim())track('story_search',{})},180)};
   inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();inp.blur()}};
   function has(p,x){  /* x 조건은 빼고 거른다 — 선택지 옆 개수를 셀 때 */
