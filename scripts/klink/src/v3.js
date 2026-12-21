@@ -258,7 +258,8 @@ function k3Top() {
     const dleft = x => x.trip ? Math.round((toDate(x.trip.start) - toDate(today)) / 864e5) : null;
     const card = x => { const d = dleft(x), f = st(x) === 'fix', ph = phOf(x), pk = x.cur ? `준비물 ${a}/${b}` : f ? '확정한 일정' : '이어서 짜기';
       const bd = (d != null && d >= 0 ? `D-${d === 0 ? 'DAY' : d} · ` : d != null && x.trip.end >= today ? '여행 중 · ' : '') + (f ? '확정' : '임시저장');
-      return `<button type="button" class="v3-trip" data-act="v3Open" data-v="${esc(x.id)}"><span class="ph" style="${ph ? `background-image:url('${esc(ph)}')` : ''}"></span><span class="tx"><span class="bd ${f ? '' : 'tmp'}">${esc(bd)}</span><b>${esc(nm(x))}</b><small>${x.trip ? esc(F.date(x.trip.start)) + ' – ' + esc(F.date(x.trip.end)) + ' · ' : ''}${esc(pk)}</small></span><span class="go">›</span></button>`; };
+      const ask = S.ui.delAsk === x.id;
+      return `<div class="v3-tw"><button type="button" class="v3-trip" data-act="v3Open" data-v="${esc(x.id)}"><span class="ph" style="${ph ? `background-image:url('${esc(ph)}')` : ''}"></span><span class="tx"><span class="bd ${f ? '' : 'tmp'}">${esc(bd)}</span><b>${esc(nm(x))}</b><small>${x.trip ? esc(F.date(x.trip.start)) + ' – ' + esc(F.date(x.trip.end)) + ' · ' : ''}${esc(pk)}</small></span><span class="go">›</span></button><button type="button" class="v3-del${ask ? ' ask' : ''}" data-act="v3Del" data-v="${esc(x.id)}" aria-label="${esc(nm(x))} 삭제">${ask ? '정말 삭제' : '삭제'}</button></div>`; };
     /* 여행 달력 */
     const base = new Date(); base.setDate(1); base.setMonth(base.getMonth() + (S.ui.calM || 0));
     const Y = base.getFullYear(), M = base.getMonth(), first = new Date(Y, M, 1).getDay(), days = new Date(Y, M + 1, 0).getDate();
@@ -338,7 +339,7 @@ function v3Route() {
 if (!TRIP_KEYS.includes('course')) TRIP_KEYS.push('course');
 function v3Fresh(old) {
   if (!S.saved.length && !S.plan) return 1;
-  const full = () => { toast(S.lang === 'ko' ? (MEMBER ? '여행은 10개까지 보관돼요. 마이 여행에서 하나를 지워 주세요' : '로그인 없이는 여행 5개까지 보관돼요. 마이 여행에서 정리하거나 로그인해 주세요') : 'Trip limit reached'); return 0; };
+  const full = () => { toast(S.lang === 'ko' ? (MEMBER ? '여행은 10개까지 보관돼요. 마이 여행에서 하나를 지워 주세요' : '여행이 5개 찼어요. 마이 여행에서 하나를 지워 주세요') : 'Trip limit reached'); return 0; };
   if (!MEMBER && tripList().filter(t => t.id !== tripId()).length >= 4) return full();
   const now = JSON.parse(JSON.stringify(S.trip)); if (old) S.trip = old;
   if (!tripStash()) { S.trip = now; return full(); }
@@ -353,3 +354,10 @@ const v3Kept = r => { if (r === 2 && S.lang === 'ko') setTimeout(() => toast('�
     const had = tripList().find(t => t.id !== tripId() && t.course && t.course.story === x.id); if (had) { ACT.tripOpen(had.id); return true; }
     const r = v3Fresh(); if (!r) return true;
     const o = _tt.apply(this, arguments); if (S.course) { S.course.story = x.id; persist(); } v3Kept(r); return o; }; }
+
+/* 여행 지우기 (12-22): 두 번 눌러야 지워진다. 로그인 없이는 5개까지라 정리할 길이 필요 */
+ACT.v3Del = id => {
+  if (S.ui.delAsk !== id) { S.ui.delAsk = id; renderPanel(); clearTimeout(ACT.v3Del.t); ACT.v3Del.t = setTimeout(() => { if (S.ui.delAsk === id) { S.ui.delAsk = null; if (S.ui.tab === 'mine') renderPanel(); } }, 4000); return; }
+  S.ui.delAsk = null; S.trips = tripList().filter(t => t.id !== id);
+  if (id === tripId()) { const base = DEFAULT(); TRIP_KEYS.forEach(k => { S[k] = base[k] !== undefined ? base[k] : (k === 'orderManual' ? false : undefined); }); S.course = null; S.check = undefined; S.tripId = null; tripId(); S.ui.day = 0; S.ui.sel = null; }
+  persist(); renderAll(); toast('여행을 지웠어요'); };
