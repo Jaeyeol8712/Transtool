@@ -44,6 +44,7 @@ jobs:
             echo "AI 기록: $L / 담음: $(curl -s -X POST $B/ai/log/take -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d "{\"id\":\"$LI\"}")"
             [ -n "$LI" ] && echo "AI 기록 확인(시험 줄): $(curl -s "${SUPABASE_URL%/}/rest/v1/ai_searches?id=eq.$LI&select=q,region,days,src,taken" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY")"
             [ -n "$LI" ] && curl -s -o /dev/null -X DELETE "${SUPABASE_URL%/}/rest/v1/ai_searches?id=eq.$LI" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY"
+            echo "AI 시험 줄 남은 수: $(curl -s "${SUPABASE_URL%/}/rest/v1/ai_searches?q=like.__test__*&select=id" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY" | jq length) / 요약 보기: $(curl -s -o /dev/null -w '%{http_code}' "${SUPABASE_URL%/}/rest/v1/ai_search_summary?limit=1" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY")"
             D=$(curl -s -o /dev/null -w '%{http_code}' -X DELETE "${SUPABASE_URL%/}/rest/v1/trips?id=eq.$ID" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY")
             echo "시험 데이터 삭제: $D"
             echo "AI 떠몽이: $(curl -s -X POST $B/ai/mong -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d '{"mbti":"ENTP","name":"바람 따라 탐험가 떠몽이","region":"제주","days":[["협재해변","애월 카페거리","새별오름"],["성산일출봉","우도"]]}')"
