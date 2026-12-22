@@ -1,29 +1,19 @@
 {
  "yday": {
-  "date": "2026-12-20",
-  "users": 101,
-  "sessions": 110,
-  "views": 147,
-  "organic": 82
+  "date": "2026-12-21",
+  "users": 125,
+  "sessions": 131,
+  "views": 145,
+  "organic": 96
  },
  "yday0": {
-  "date": "2026-12-19",
-  "users": 80,
-  "sessions": 88,
-  "views": 287,
-  "organic": 57
+  "date": "2026-12-20",
+  "users": 101,
+  "sessions": 111,
+  "views": 147,
+  "organic": 83
  },
  "weeks": [
-  {
-   "key": "202644",
-   "start": "2026-10-26",
-   "end": "2026-11-01",
-   "done": true,
-   "users": 91,
-   "sessions": 146,
-   "views": 518,
-   "organic": 57
-  },
   {
    "key": "202645",
    "start": "2026-11-02",
@@ -90,9 +80,19 @@
    "end": "2026-12-20",
    "done": true,
    "users": 676,
-   "sessions": 758,
+   "sessions": 759,
    "views": 1285,
-   "organic": 530
+   "organic": 531
+  },
+  {
+   "key": "202652",
+   "start": "2026-12-21",
+   "end": "2026-12-27",
+   "done": false,
+   "users": 125,
+   "sessions": 131,
+   "views": 145,
+   "organic": 96
   }
  ],
  "lastWeek": {
@@ -109,7 +109,7 @@
    },
    {
     "page": "(not set)",
-    "sessions": 26
+    "sessions": 29
    },
    {
     "page": "/travel-nhatrang.html",
@@ -142,12 +142,12 @@
   ],
   "channels": {
    "cur": {
-    "Organic Search": 530,
+    "Organic Search": 531,
     "Direct": 126,
     "Organic Social": 83,
-    "Unassigned": 11,
     "Referral": 8,
-    "AI Assistant": 6
+    "AI Assistant": 6,
+    "Unassigned": 4
    },
    "prev": {
     "Organic Search": 434,
@@ -160,15 +160,6 @@
   }
  },
  "googleWeeks": [
-  {
-   "key": "202644",
-   "start": "2026-10-26",
-   "end": "2026-11-01",
-   "complete": true,
-   "clicks": 2,
-   "impressions": 2126,
-   "position": 8.9
-  },
   {
    "key": "202645",
    "start": "2026-11-02",
@@ -229,51 +220,55 @@
    "end": "2026-12-20",
    "complete": false,
    "clicks": 1,
-   "impressions": 75,
-   "position": 10.1
+   "impressions": 84,
+   "position": 12.8
+  },
+  {
+   "key": "202652",
+   "start": "2026-12-21",
+   "end": "2026-12-27",
+   "complete": false,
+   "clicks": 0,
+   "impressions": 0,
+   "position": null
   }
  ],
- "made": "2026-12-21T02:02:32.106Z",
- "range": "2026-12-14 ~ 2026-12-20",
- "prevRange": "2026-12-07 ~ 2026-12-13",
+ "made": "2026-12-22T03:56:02.121Z",
+ "range": "2026-12-15 ~ 2026-12-21",
+ "prevRange": "2026-12-08 ~ 2026-12-14",
  "cur": {
-  "users": 676,
-  "sessions": 758,
-  "views": 1285
+  "users": 705,
+  "sessions": 785,
+  "views": 1193
  },
  "prev": {
-  "users": 507,
-  "sessions": 572,
-  "views": 889
+  "users": 528,
+  "sessions": 592,
+  "views": 928
  },
  "organic": {
-  "cur": 530,
-  "prev": 434
+  "cur": 552,
+  "prev": 443
  },
  "channels": {
   "cur": {
-   "Organic Search": 530,
-   "Direct": 126,
-   "Organic Social": 83,
-   "Unassigned": 11,
-   "Referral": 8,
-   "AI Assistant": 6
+   "Organic Search": 552,
+   "Direct": 130,
+   "Organic Social": 82,
+   "AI Assistant": 9,
+   "Referral": 7,
+   "Unassigned": 7
   },
   "prev": {
-   "Organic Search": 434,
-   "Organic Social": 61,
-   "Direct": 56,
-   "AI Assistant": 10,
-   "Referral": 9,
+   "Organic Search": 443,
+   "Organic Social": 70,
+   "Direct": 61,
+   "AI Assistant": 9,
+   "Referral": 7,
    "Unassigned": 2
   }
  },
  "daily": [
-  {
-   "date": "20261123",
-   "users": 47,
-   "sessions": 53
-  },
   {
    "date": "20261124",
    "users": 32,
@@ -407,13 +402,18 @@
   {
    "date": "20261220",
    "users": 101,
-   "sessions": 110
+   "sessions": 111
+  },
+  {
+   "date": "20261221",
+   "users": 125,
+   "sessions": 131
   }
  ],
  "landing": [
   {
    "page": "/",
-   "sessions": 77
+   "sessions": 73
   },
   {
    "page": "/travel-okinawa.html",
@@ -421,59 +421,59 @@
   },
   {
    "page": "(not set)",
-   "sessions": 26
+   "sessions": 24
+  },
+  {
+   "page": "/week_number_calculator.html",
+   "sessions": 23
+  },
+  {
+   "page": "/shop-east-europe-3countries.html",
+   "sessions": 18
+  },
+  {
+   "page": "/travel-gyeongju.html",
+   "sessions": 18
   },
   {
    "page": "/travel-nhatrang.html",
    "sessions": 18
   },
   {
-   "page": "/travel-yeosu.html",
-   "sessions": 18
-  },
-  {
-   "page": "/week_number_calculator.html",
-   "sessions": 18
-  },
-  {
-   "page": "/wind_chill_calculator.html",
-   "sessions": 18
-  },
-  {
-   "page": "/gas_bill_calculator.html",
-   "sessions": 16
-  },
-  {
    "page": "/travel-taebaek.html",
-   "sessions": 16
+   "sessions": 18
   },
   {
-   "page": "/shop-east-europe-3countries.html",
-   "sessions": 15
+   "page": "/travel-yeosu.html",
+   "sessions": 17
+  },
+  {
+   "page": "/kerosene_heating_cost_calculator.html",
+   "sessions": 16
   }
  ],
  "google": {
-  "range": "2026-12-12 ~ 2026-12-18",
+  "range": "2026-12-13 ~ 2026-12-19",
   "cur": {
    "clicks": 1,
-   "impressions": 82,
-   "position": 11.012195121951219
+   "impressions": 87,
+   "position": 12.64367816091954
   },
   "prev": {
    "clicks": 0,
-   "impressions": 44,
-   "position": 41.02272727272727
+   "impressions": 42,
+   "position": 38.88095238095238
   }
  },
  "ai": {
   "cur": {
-   "sessions": 14,
-   "users": 14,
+   "sessions": 16,
+   "users": 15,
    "sources": [
     {
      "name": "chatgpt.com",
-     "sessions": 11,
-     "users": 11
+     "sessions": 13,
+     "users": 12
     },
     {
      "name": "perplexity",
@@ -506,44 +506,44 @@
  },
  "klink": {
   "cur": {
-   "views": 174,
-   "users": 26,
-   "fromSite": 137,
-   "fromTravel": 8,
+   "views": 128,
+   "users": 25,
+   "fromSite": 107,
+   "fromTravel": 9,
    "events": {
-    "klink_save": 80,
-    "klink_course": 4,
-    "klink_plan": 18,
+    "klink_save": 27,
+    "klink_course": 3,
+    "klink_plan": 6,
     "klink_prep": 0,
-    "klink_out": 28,
-    "klink_from_travel": 4,
-    "klink_share_create": 0,
-    "klink_share_copy": 0,
-    "klink_share_native": 0,
-    "klink_plan_image": 0,
-    "klink_send": 4,
-    "klink_nav": 1,
-    "klink_req_send": 0
-   }
-  },
-  "prev": {
-   "views": 88,
-   "users": 26,
-   "fromSite": 61,
-   "fromTravel": 1,
-   "events": {
-    "klink_save": 24,
-    "klink_course": 6,
-    "klink_plan": 8,
-    "klink_prep": 1,
-    "klink_out": 5,
-    "klink_from_travel": 1,
+    "klink_out": 26,
+    "klink_from_travel": 6,
     "klink_share_create": 0,
     "klink_share_copy": 0,
     "klink_share_native": 0,
     "klink_plan_image": 0,
     "klink_send": 0,
-    "klink_nav": 1,
+    "klink_nav": 0,
+    "klink_req_send": 0
+   }
+  },
+  "prev": {
+   "views": 108,
+   "users": 23,
+   "fromSite": 69,
+   "fromTravel": 0,
+   "events": {
+    "klink_save": 72,
+    "klink_course": 6,
+    "klink_plan": 16,
+    "klink_prep": 0,
+    "klink_out": 4,
+    "klink_from_travel": 0,
+    "klink_share_create": 0,
+    "klink_share_copy": 0,
+    "klink_share_native": 0,
+    "klink_plan_image": 0,
+    "klink_send": 4,
+    "klink_nav": 2,
     "klink_req_send": 0
    }
   },
@@ -560,17 +560,6 @@
    "other"
   ],
   "daily": [
-   {
-    "date": "2026-12-14",
-    "google": 0,
-    "naver": 70,
-    "daum": 5,
-    "bing": 1,
-    "ai": 2,
-    "direct": 17,
-    "other": 12,
-    "total": 107
-   },
    {
     "date": "2026-12-15",
     "google": 0,
@@ -634,8 +623,19 @@
     "bing": 1,
     "ai": 1,
     "direct": 18,
-    "other": 16,
-    "total": 118
+    "other": 9,
+    "total": 111
+   },
+   {
+    "date": "2026-12-21",
+    "google": 0,
+    "naver": 92,
+    "daum": 3,
+    "bing": 1,
+    "ai": 4,
+    "direct": 21,
+    "other": 14,
+    "total": 135
    }
   ],
   "monthly": [
@@ -686,13 +686,13 @@
    {
     "month": "2026-12",
     "google": 3,
-    "naver": 1154,
-    "daum": 92,
-    "bing": 11,
-    "ai": 32,
-    "direct": 227,
-    "other": 158,
-    "total": 1677
+    "naver": 1248,
+    "daum": 95,
+    "bing": 12,
+    "ai": 36,
+    "direct": 248,
+    "other": 165,
+    "total": 1807
    }
   ],
   "note": "세션 기준. google·naver·daum·bing = 각 검색엔진(자연 검색), ai = ChatGPT·Perplexity 등, direct = 직접 방문, other = SNS·다른 사이트·광고"
@@ -700,12 +700,6 @@
  "gscDaily": {
   "note": "서치콘솔은 2~3일 늦게 집계",
   "daily": [
-   {
-    "date": "2026-12-07",
-    "impressions": 18,
-    "clicks": 0,
-    "position": 42.7
-   },
    {
     "date": "2026-12-08",
     "impressions": 5,
@@ -777,105 +771,111 @@
     "impressions": 9,
     "clicks": 0,
     "position": 35.6
+   },
+   {
+    "date": "2026-12-20",
+    "impressions": 13,
+    "clicks": 0,
+    "position": 1
    }
   ],
-  "topDate": "2026-12-19",
+  "topDate": "2026-12-20",
   "top": [
    {
-    "page": "/sitemap.html",
-    "impressions": 2,
+    "page": "/travel.html",
+    "impressions": 8,
     "clicks": 0,
-    "position": 5
-   },
-   {
-    "page": "/spacing_checker.html",
-    "impressions": 2,
-    "clicks": 0,
-    "position": 20.5
-   },
-   {
-    "page": "/travel-taebaek.html",
-    "impressions": 2,
-    "clicks": 0,
-    "position": 51
+    "position": 3
    },
    {
     "page": "/",
-    "impressions": 1,
+    "impressions": 7,
     "clicks": 0,
     "position": 1
    },
    {
-    "page": "/accommodation_cost_compare_calculator.html",
-    "impressions": 1,
+    "page": "/tojeong_bigyeol_2027.html",
+    "impressions": 7,
+    "clicks": 0,
+    "position": 4.7
+   },
+   {
+    "page": "/about.html",
+    "impressions": 5,
     "clicks": 0,
     "position": 6
    },
    {
+    "page": "/caffeine_intake_calculator.html",
+    "impressions": 5,
+    "clicks": 0,
+    "position": 2.6
+   },
+   {
+    "page": "/airport_departure_time_calculator.html",
+    "impressions": 4,
+    "clicks": 0,
+    "position": 4
+   },
+   {
     "page": "/airport_transport_compare_calculator.html",
-    "impressions": 1,
+    "impressions": 4,
     "clicks": 0,
-    "position": 5
+    "position": 3
    },
    {
-    "page": "/duty_free_limit_calculator.html",
-    "impressions": 1,
+    "page": "/chuncheon_skywalk_cable_ticket_calculator.html",
+    "impressions": 4,
     "clicks": 0,
-    "position": 8
+    "position": 6
    },
    {
-    "page": "/guide-carbon-monoxide-poisoning-prevention.html",
-    "impressions": 1,
+    "page": "/damyang_ticket_family_calculator.html",
+    "impressions": 4,
     "clicks": 0,
     "position": 2
    },
    {
-    "page": "/hkd_hongkong_budget_calculator.html",
-    "impressions": 1,
+    "page": "/klink/",
+    "impressions": 4,
     "clicks": 0,
-    "position": 7
-   },
-   {
-    "page": "/japan_travel_calculator.html",
-    "impressions": 1,
-    "clicks": 0,
-    "position": 4
+    "position": 7.8
    }
   ]
  },
  "naverTop": {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "note": "네이버는 노출수를 제공하는 API가 없어 GA4 네이버 유입 세션(클릭) 기준",
   "top": [
+   {
+    "page": "/week_number_calculator.html",
+    "sessions": 7,
+    "users": 7
+   },
    {
     "page": "/travel-okinawa.html",
     "sessions": 6,
     "users": 6
    },
    {
-    "page": "/travel-gyeongju.html",
+    "page": "/kerosene_heating_cost_calculator.html",
     "sessions": 5,
     "users": 5
    },
    {
-    "page": "/travel-nhatrang.html",
-    "sessions": 5,
-    "users": 5
+    "page": "/travel-cebu.html",
+    "sessions": 4,
+    "users": 3
    },
    {
-    "page": "/week_number_calculator.html",
-    "sessions": 5,
-    "users": 5
-   },
-   {
-    "page": "/travel-yeosu.html",
+    "page": "/travel-fukuoka.html",
     "sessions": 4,
     "users": 4
    },
    {
-    "page": "",
-    "sessions": 3,
-    "users": 3
+    "page": "/travel-muju.html",
+    "sessions": 4,
+    "users": 4
    },
    {
     "page": "/gpa_calculator.html",
@@ -883,40 +883,28 @@
     "users": 3
    },
    {
-    "page": "/kerosene_heating_cost_calculator.html",
+    "page": "/percent_calculator.html",
     "sessions": 3,
     "users": 3
    },
    {
-    "page": "/travel-asan.html",
+    "page": "/shop-east-europe-3countries.html",
     "sessions": 3,
     "users": 3
    },
    {
-    "page": "/travel-chiangmai.html",
+    "page": "/travel-gyeongju.html",
     "sessions": 3,
-    "users": 2
+    "users": 3
    }
   ]
  },
  "keyClicks": {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "total": {
-   "clicks": 1,
-   "users": 1
+   "clicks": 0,
+   "users": 0
   },
-  "rows": [
-   {
-    "page": "/shop-italy-swiss-9days.html",
-    "link": "cta-italy-swiss-9days-pop",
-    "source": "m.search.naver.com / referral",
-    "keyword": "(검색어 미전달)",
-    "device": "mobile",
-    "city": "Seoul",
-    "browser": "Whale Browser",
-    "hour": "21",
-    "clicks": 1
-   }
-  ]
+  "rows": []
  }
 }

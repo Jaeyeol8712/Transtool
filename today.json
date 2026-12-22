@@ -1,30 +1,30 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "reports": [
   {
    "type": "daily",
-   "file": "reports/daily-2026-12-20.html",
-   "title": "일간 보고서 · 2026-12-20(일)",
+   "file": "reports/daily-2026-12-21.html",
+   "title": "일간 보고서 · 2026-12-21(월)",
    "kpi": {
+    "views": 8,
+    "viewers": 8,
+    "clicks": 0,
+    "clickers": 0
+   },
+   "prev": {
     "views": 12,
     "viewers": 9,
     "clicks": 1,
     "clickers": 1
    },
-   "prev": {
-    "views": 6,
-    "viewers": 6,
-    "clicks": 0,
-    "clickers": 0
-   },
    "ai": {
-    "sessions": 14,
-    "users": 14,
+    "sessions": 16,
+    "users": 15,
     "sources": [
      {
       "name": "chatgpt.com",
-      "sessions": 11,
-      "users": 11
+      "sessions": 13,
+      "users": 12
      },
      {
       "name": "perplexity",
@@ -34,11 +34,6 @@
     ]
    },
    "site": {
-    "20261214": {
-     "views": 237,
-     "users": 94,
-     "sessions": 107
-    },
     "20261215": {
      "views": 141,
      "users": 97,
@@ -67,19 +62,15 @@
     "20261220": {
      "views": 147,
      "users": 101,
-     "sessions": 110
+     "sessions": 111
+    },
+    "20261221": {
+     "views": 145,
+     "users": 125,
+     "sessions": 131
     }
    },
    "days7": [
-    {
-     "key": "20261214",
-     "label": "12.14(월)",
-     "views": 11,
-     "viewers": 9,
-     "clicks": 1,
-     "clickers": 1,
-     "site": 237
-    },
     {
      "key": "20261215",
      "label": "12.15(화)",
@@ -133,19 +124,18 @@
      "clicks": 1,
      "clickers": 1,
      "site": 147
+    },
+    {
+     "key": "20261221",
+     "label": "12.21(월)",
+     "views": 8,
+     "viewers": 8,
+     "clicks": 0,
+     "clickers": 0,
+     "site": 145
     }
    ],
    "weeks8": [
-    {
-     "key": "202644",
-     "label": "10.26~11.1",
-     "done": true,
-     "views": 70,
-     "viewers": 24,
-     "clicks": 3,
-     "clickers": 3,
-     "site": 518
-    },
     {
      "key": "202645",
      "label": "11.2~11.8",
@@ -215,24 +205,34 @@
      "clicks": 7,
      "clickers": 7,
      "site": 1285
+    },
+    {
+     "key": "202652",
+     "label": "12.21~(진행 중)",
+     "done": false,
+     "views": 8,
+     "viewers": 8,
+     "clicks": 0,
+     "clickers": 0,
+     "site": 145
     }
    ],
    "clickSrc7": [
     {
      "channel": "Organic Search",
      "keyword": "(검색어 미전달)",
-     "clicks": 7
+     "clicks": 6
     }
    ],
    "topPosts": [
     {
      "post": "후쿠오카 3일 여행 추천 코스 2박3일 일정",
-     "views": 5,
+     "views": 4,
      "clicks": 1
     },
     {
      "post": "이탈리아 스위스 9일 여행 코스 추천",
-     "views": 5,
+     "views": 4,
      "clicks": 1
     },
     {
@@ -254,16 +254,11 @@
     },
     {
      "name": "(direct) / (none)",
-     "sessions": 3,
-     "users": 3
+     "sessions": 4,
+     "users": 4
     },
     {
      "name": "daum / organic",
-     "sessions": 2,
-     "users": 2
-    },
-    {
-     "name": "naver_cafe / organic",
      "sessions": 1,
      "users": 1
     }
@@ -273,7 +268,7 @@
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "east-europe-3countries",
-     "sessions": 15
+     "sessions": 18
     },
     {
      "engine": "네이버",
@@ -285,12 +280,12 @@
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "navien-water-mat",
-     "sessions": 4
+     "sessions": 3
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "prael-thermashot-ultimate",
+     "post": "queens-collagen-rg3",
      "sessions": 3
     },
     {
@@ -314,7 +309,7 @@
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "neck-traction",
+     "post": "prael-thermashot-ultimate",
      "sessions": 2
     }
    ],
