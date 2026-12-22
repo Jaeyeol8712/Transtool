@@ -243,6 +243,10 @@ def shop():
     body = '<div class="hub-tabs" role="tablist">' + f'<button type="button" class="on" data-t="g0">여행 추천 {len(trv)}</button><button type="button" data-t="g1">제품 추천 {len(prod)}</button></div>'
     body += '<div class="hub-shop hub-g" data-k="g0">' + ''.join(card(p, i) for i, p in enumerate(trv)) + '</div>'
     body += '<div class="hub-shop hub-g" data-k="g1" hidden>' + ''.join(card(p, i) for i, p in enumerate(prod)) + '</div><button type="button" class="hub-more">더 보기</button>'
+    # 2026-12-23 대표: 자매 블로그 '픽 감별사' 안내 (일반 링크, 제휴 링크 아님)
+    body += ('<section class="at-box" style="margin-top:1.5rem"><div class="at-box-head"><h2 style="margin:0;font-size:1rem">더 많은 제품 추천은 자매 블로그에서</h2></div>'
+             '<div style="padding:.9rem 1.1rem"><p style="margin:0 0 .5rem">전자제품·생활용품·건강 제품을 공식 사양 기준으로 정리한 자매 블로그 <b>픽 감별사</b>에서 더 많은 추천 글을 볼 수 있습니다.</p>'
+             '<a href="https://jaeyeol8712.github.io/blog/" style="font-weight:700">픽 감별사 바로가기 ›</a></div></section>')
     return body
 
 
