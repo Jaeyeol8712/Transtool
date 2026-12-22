@@ -200,6 +200,33 @@ export default {
       await caches.default.put(key, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=86400' } }));
       return json(req, out);
     }
+    // 2026-12-23 대표: 떠몽이에게 물은 말과 보여 준 코스를 쌓는다. 이름·계정·IP·MBTI 는 저장하지 않고, 전화번호·메일은 지우고 넣는다. 표: sql/ai_searches.sql
+    if ((p === '/ai/log' || p === '/ai/log/take') && req.method === 'POST') {
+      const o = req.headers.get('Origin') || '';
+      if (!ORIGINS.includes(o)) return json(req, { error: 'origin' }, 403);
+      const raw = await req.text(); if (raw.length > 4000) return json(req, { error: 'too_large' }, 413);
+      let b; try { b = JSON.parse(raw); } catch (e) { return json(req, { error: 'bad_json' }, 400); }
+      if (!b || typeof b !== 'object') return json(req, { error: 'bad_json' }, 400);
+      // 개인정보처리방침이 '중요한 변경은 7일 전 공지'라서 2026-12-30 0시(한국)부터 저장한다. 그 전에는 배포 시험 줄만 받는다
+      if (p === '/ai/log' && Date.now() < Date.parse('2026-12-30T00:00:00+09:00') && !String(b.q || '').startsWith('__test__')) return json(req, { ok: false, from: '2026-12-30' }, 202);
+      if (p === '/ai/log/take') {
+        if (!/^[A-Za-z0-9]{8}$/.test(String(b.id || ''))) return json(req, { error: 'bad_id' }, 400);
+        const r = await sb(env, `ai_searches?id=eq.${b.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: '{"taken":true}' });
+        return r.ok ? json(req, { ok: true }) : json(req, { error: 'db', status: r.status }, 502);
+      }
+      // 남용 막기: 하루 60번. 횟수는 캐시에만 두고 DB 에는 남기지 않는다
+      const ck = new Request('https://ai-cache.aroundtool/log/' + await sha((req.headers.get('CF-Connecting-IP') || 'none') + '|' + new Date().toISOString().slice(0, 10)));
+      const hit = await caches.default.match(ck), n = hit ? +(await hit.text()) || 0 : 0;
+      if (n >= 60) return json(req, { error: 'rate_limited' }, 429);
+      await caches.default.put(ck, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=86400' } }));
+      const clean = (v, k) => (typeof v === 'string' ? v.replace(/[^\s@]+@[^\s@]+/g, '(메일)').replace(/\d[\d\s().-]{6,}\d/g, '(번호)').replace(/[<>\n\r]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, k) : '');
+      const int = (v, a, z) => (Number.isInteger(v) && v >= a && v <= z ? v : null);
+      const q = clean(b.q, 120); if (q.length < 2) return json(req, { error: 'empty' }, 400);
+      const days = (Array.isArray(b.days) ? b.days : []).slice(0, 7).map(d => (Array.isArray(d) ? d : []).filter(x => typeof x === 'string' && /^\w{1,40}$/.test(x)).slice(0, 10));
+      const row = { id: newId(), q, region: /^\w{1,30}$/.test(b.region || '') ? b.region : null, nights: int(b.nights, 0, 10), people: int(b.people, 1, 20), comp: ['solo', 'friend', 'couple', 'family', 'kids'].includes(b.comp) ? b.comp : null, wish: clean(b.wish, 60) || null, days, src: ['ai', 'rule', 'fail'].includes(b.src) ? b.src : 'ai', taken: b.taken === true };
+      const r = await sb(env, 'ai_searches', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(row) });
+      return r.ok ? json(req, { id: row.id }, 201) : json(req, { error: 'db', status: r.status }, 502);
+    }
     const m = /^\/trips\/([A-Za-z0-9]{8})$/.exec(p);
     if (m && req.method === 'GET') {
       const r = await sb(env, 'rpc/trip_view', { method: 'POST', body: JSON.stringify({ p_id: m[1] }) });

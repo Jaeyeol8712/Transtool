@@ -2,6 +2,7 @@
 """2026-12-19 대표: K링크 '테마' 탭 · 이야기→K링크 가져오기 · 떠몽이 AI 참고 코스용 데이터.
 scripts/story_admin/*.json (이야기 '최근 인기 여행지') → klink/themes.json"""
 import glob, hashlib, json, os, re, string
+from story_gate import held
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AL = string.ascii_letters + string.digits
 
@@ -12,10 +13,10 @@ def sid(slug):
 
 
 def main():
-    out = []
+    out, hold = [], held()   # 보류 글은 테마에도 넣지 않는다
     for fn in sorted(glob.glob(os.path.join(ROOT, "scripts/story_admin/*.json"))):
         d = json.load(open(fn, encoding="utf-8"))
-        if d.get("skip") or d.get("status", "public") != "public":
+        if d.get("skip") or d.get("status", "public") != "public" or d["slug"] in hold:
             continue
         k = d.get("klink") or {}
         out.append({"id": sid(d["slug"]), "slug": d["slug"], "rank": d.get("rank", 99), "title": d["title"].split(" — ")[0],

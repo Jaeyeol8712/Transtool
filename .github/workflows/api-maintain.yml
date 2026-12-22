@@ -21,6 +21,8 @@ jobs:
           echo "백업 $(jq length trips-backup.json)건"
           curl -s -o /dev/null -w "오래된 일정 삭제: %{http_code}\n" -X DELETE "${H[@]}" \
             "$U?or=(and(last_viewed_at.is.null,created_at.lt.$Y),last_viewed_at.lt.$Y)"
+          # 떠몽이 질문 기록은 1년 뒤 지운다(내용은 로그에 찍지 않음)
+          curl -s -o /dev/null -w "오래된 AI 질문 삭제: %{http_code}\n" -X DELETE "${H[@]}" "${SUPABASE_URL%/}/rest/v1/ai_searches?created_at=lt.$Y"
       - uses: actions/upload-artifact@v4
         with:
           name: trips-backup

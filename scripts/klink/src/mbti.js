@@ -58,7 +58,7 @@ ACT.aiAsk = async () => {
   toast('떠몽이(A.I)가 질문을 읽고 있어요…'); track('klink_ai_ask', { mbti: t ? t.mbti : '' });
   let j = null;
   try { const res = await fetch(AI_API + '/ai/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, mbti: t ? t.mbti : '', today: ymd(new Date()), regions: regs }) }); j = res.ok ? await res.json() : null; } catch (e) {}
-  if (!j || !REGIONS[j.region]) { toast('AI가 지금 바빠요. 지역을 직접 골라 주세요'); return; }
+  if (!j || !REGIONS[j.region]) { aiLog({ q, src: 'fail' }); toast('AI가 지금 바빠요. 지역을 직접 골라 주세요'); return; }
   const r = j.region, ov = isOv(r);
   // 날짜: 질문에 있으면 그대로, 기간만 있으면 지금 시작일에 맞춰, 없으면 지금 K링크 날짜 그대로(위쪽 날짜 칩에서 바꿀 수 있음)
   if (j.start) S.trip.start = j.start;
@@ -66,10 +66,10 @@ ACT.aiAsk = async () => {
   if (j.start || j.nights != null) S.trip.end = addDays(S.trip.start, j.nights != null ? Math.min(2, j.nights) : Math.min(2, Math.max(0, len)));
   if (j.people) S.trip.people = j.people;
   S.trip.kind = ov ? 'ov' : 'kr'; setKindTimes(S.trip, S.trip.kind); S.ui.scope = ov ? 'ov' : 'kr';
-  const A = { pace: t ? (t.mbti[3] === 'J' ? 'normal' : 'relax') : 'normal', crowd: t ? (t.mbti[0] === 'E' ? 'hot' : 'quiet') : 'mix', comp: j.comp || '', wish: j.wish || q.slice(0, 60) };
+  const A = { pace: t ? (t.mbti[3] === 'J' ? 'normal' : 'relax') : 'normal', crowd: t ? (t.mbti[0] === 'E' ? 'hot' : 'quiet') : 'mix', comp: j.comp || '', wish: j.wish || q.slice(0, 60), q };
   S.aiAsk = A; S.aiAskWhy = j.why || '';
   const go2 = () => aiCourse(r, A);
-  if (ov && !ovLoad(go2)) return; go2();
+  if (ov) ovLoad(go2); else go2();   // ovLoad 는 이미 받아 둔 상태면 바로 go2 를 부른다. 두 번 부르면 카드 없이 플래너로 들어가 버림(12-23 고침)
 };
 ACT.aiPickRegion = () => {
   const ov = S.ui.scope === 'ov', rs = (ov ? OV_IDS : REGION_IDS.filter(r => !isOv(r))).filter(r => PLACES.some(p => p.r === r));
@@ -82,6 +82,14 @@ ACT.aiPickRegion = () => {
 function mbtiCourseBtn(r) { return ''; }
 function aiCourseBtn(r) { return S.lang === 'ko' && r ? `<button class="btn block rh-ai" data-act="aiCourseAsk" data-v="${r}"><span class="ai-b">AI</span>AI 맞춤 코스 받기</button>` : ''; }
 const AI_API = 'https://aroundtool-api.aroundtool.workers.dev';
+/* 2026-12-23 대표: 떠몽이에게 물은 말 → 보여 준 코스 → 담았는지를 쌓는다(이름·계정·MBTI 는 보내지 않음). 실패해도 화면에는 영향 없음 */
+const AI_LOG_ON = Date.now() >= Date.parse('2026-12-30T00:00:00+09:00');   // 개인정보처리방침 7일 전 공지(12-23) → 12-30 시행
+let AI_LOG = null;
+function aiLog(o) {
+  if (!AI_LOG_ON) return;
+  AI_LOG = fetch(AI_API + '/ai/log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) }).then(r => r.ok ? r.json() : null).then(j => j && j.id).catch(() => null);
+}
+function aiLogTake() { const p = AI_LOG; AI_LOG = null; if (p) p.then(id => { if (id) fetch(AI_API + '/ai/log/take', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }), keepalive: true }).catch(() => {}); }); }
 ACT.aiCourseAsk = r => {
   const t = myMbti(), tags = ['바다 보며 쉬기', '맛집 위주', '덜 걷기', '사진 명소', '비 오는 날'];
   // 성향은 기본값(프리셋)일 뿐: E/I → 분위기, J/P → 일정 밀도. 이용자가 바꾸면 그 선택이 우선
@@ -116,6 +124,7 @@ function aiDayCaps(r, nd, per) {
   finally { S.saved = keep.saved; S.order = keep.order; S.course = keep.course; S.plan = keep.plan; S.trip.end = keep.end; }
 }
 async function aiCourse(r, A) {
+  const log = src => { const q = A.q || A.wish; if (!q) return; const c = S.aiRes ? S.aiRes.o : S.course; aiLog({ q, region: r, nights: nd - 1, people: +S.trip.people || null, comp: A.comp, wish: A.wish, days: src === 'fail' || !c ? [] : c.days, src, taken: src !== 'fail' && !S.aiRes }); };
   const t = myMbti(), nd = Math.max(1, Math.min(3, tripDates().length || 2));
   const all = PLACES.filter(p => p.r === r && !p.far).sort((a, b) => (t ? mbtiW(t, b) - mbtiW(t, a) : 0)).slice(0, 40);
   try { await loadSpots([r]); } catch (e) {}   // 명소 안내(어라운드툴이 공식 안내로 확인해 쓴 요약)를 AI 근거로
@@ -132,10 +141,10 @@ async function aiCourse(r, A) {
   if (j && j.days && j.days.length) {
     S.aiWhy = {}; j.days.flat().forEach(x => { if (x.why) S.aiWhy[x.id] = x.why; });
     S.aiNote = S.aiAskWhy || j.note || ''; S.aiAskWhy = ''; S.aiFor = { r, wish: A.wish, mbti: t ? t.mbti : '' };
-    loadMbtiPlan({ r, mbti: t ? t.mbti : 'AI', ppl: S.trip.people, days: j.days.map(d => d.map(x => x.id)) });
+    loadMbtiPlan({ r, mbti: t ? t.mbti : 'AI', ppl: S.trip.people, days: j.days.map(d => d.map(x => x.id)) }); log('ai');
     S.course.ai = true; persist(); renderPanel(); toast('떠몽이(A.I)가 고른 코스로 일정을 짰어요');
-  } else if (t) { S.aiWhy = null; S.aiNote = ''; ACT.mbtiCourse(r); toast('AI가 바빠서 내 성향 기준으로 골랐어요'); }
-  else toast('AI가 지금 바빠요. 잠시 뒤 다시 눌러 주세요');
+  } else if (t) { S.aiWhy = null; S.aiNote = ''; ACT.mbtiCourse(r); log('rule'); toast('AI가 바빠서 내 성향 기준으로 골랐어요'); }
+  else { log('fail'); toast('AI가 지금 바빠요. 잠시 뒤 다시 눌러 주세요'); }
 }
 ACT.mbtiCourse = r => {
   const t = mbtiOn(r); if (!t) return;

@@ -7024,3 +7024,7 @@ SPOTS.update({
         src=[("K-TRIP TIPS — 남해대교", "https://www.ktriptips.com/kor/tourspot/249950")],
         checked="2026-12-22"),
 })
+
+# 2026-12-23 사진 (비자림은 쓸 수 있는 무료 사진이 없어 비워 둠)
+for _i in ["bs_dalmaji", "jj_hamdeok", "jj_woljeong", "jj_gamgyul", "ph_lighthouse", "nh_bridge"]:
+    SPOTS[_i]["photo"] = "k-" + _i.replace("_", "-")

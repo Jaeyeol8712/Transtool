@@ -7,10 +7,10 @@
 - /story/ 는 noindex. 검색 반영은 대표가 정한다.
 
 ## 순환 구조 — 이야기 ↔ K링크 (2026-12-19 대표: "이야기 콘텐츠가 발행되면 그 여행코스 중 K링크에 없는 게 있을 수 있잖아? 잘 녹여들게 해주는 순환구조 기억해")
-1. **글 쓸 때**: 코스에 나오는 장소를 scripts/klink/build/places.json 에서 찾는다. 있으면 klink.days 에 id, **없으면 klink.missing 에 [이름, 지역 id]** 로 적는다(글은 그대로 올린다).
-2. **빌드 때**: `scripts/klink_themes.py` 가 missing 과 잘못된 id 를 `scripts/klink/build/theme_missing.json` 으로 모은다(빌드·워크플로가 자동 실행).
-3. **K링크에 넣기**(매일 K링크 UX 점검 예약 작업이 목록을 보고 진행, 하루 최대 3곳):
-   - 공식 출처(지자체·한국관광공사·K-TRIP TIPS·공식 홈페이지)로 좌표·운영 시간·요금·소요 시간을 확인한다. 확인 못 하면 넣지 않고 사유를 적는다.
-   - `scripts/klink/tools/places_master.py` TABLE(좌표·시간)과 상세 튜플(분류·지역·요금·이름 4개 언어·가는 법·한 줄 소개), 별칭 맵에 추가 → `scripts/spots_data.py` SPOTS 에 명소 안내(출처·확인일·사진) → `python3 scripts/build.py` → K링크 묶기.
-4. **되먹임**: 넣은 장소 id 를 그 글의 klink.days 에 넣고 missing 에서 뺀다 → 테마 '코스 담기'와 떠몽이 AI 참고 코스에 그 장소가 들어간다. 그 지역 여행 가이드에도 같은 안내가 이어진다.
-5. 반대 방향: K링크 일정·AI에서 자주 담기는데 이야기에 없는 코스는 다음 이야기 후보로 콘텐츠/이야기_운영자추천.md 에 올린다.
+**2026-12-23 대표: K링크에 코스를 먼저 넣고, 그다음 글을 발행한다.** 없는 장소가 하나라도 있으면 글은 자동으로 보류된다.
+1. **코스 정하기**: 글에 쓸 장소를 scripts/klink/build/places.json 에서 찾는다. 모두 있으면 4번으로.
+2. **없는 장소 확인**: 공식 출처(지자체·한국관광공사·해외 관광청·공식 홈페이지)로 좌표·운영 시간·요금·소요 시간을 확인한다. 확인 못 하면 그 장소를 글과 코스에서 모두 빼거나 다른 장소로 바꾼다. 대신할 곳도 없으면 글을 올리지 않는다.
+3. **K링크에 먼저 넣기**: 국내는 `scripts/klink/tools/places_master.py`(좌표·시간 표, 상세 튜플, 별칭)와 places.json, 해외는 `scripts/klink/tools/overseas_data.py` 와 places.json. 명소 안내는 `scripts/spots_data.py` SPOTS(출처·확인일·사진). `python3 scripts/build.py`(약 2분, 시간 제한 10분) → `python3 scripts/klink/tools/build.py scripts/klink klink/index.html klink/around.json` → title_guard → main 푸시. 본보기: 커밋 ef6eaf7ff (장소 8곳).
+4. **글 쓰기**: klink.days 에 날짜별 장소 id(본문 순서와 똑같이), missing 은 빈 배열. `python3 scripts/story_gate.py` 가 '모두 통과'일 때만 푸시한다.
+5. **자동 검사**: '운영자 추천 이야기 올리기'가 다시 검사해 통과한 글만 테마에 넣고 → 글을 올린다. 보류 글이 있으면 실행이 실패로 표시되고 이유가 로그에 남는다.
+6. 반대 방향: K링크 일정·AI에서 자주 담기는데 이야기에 없는 코스는 다음 이야기 후보로 콘텐츠/이야기_운영자추천.md 에 올린다.

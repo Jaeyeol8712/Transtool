@@ -360,7 +360,7 @@ function loadMbtiPlan(o) {
   S.saved = [...S.saved.filter(id => PBY[id].r !== o.r), ...ids]; savedRegions();
   if (S.order.length === 1) S.trip.end = addDays(S.trip.start, o.days.length - 1);
   if (o.ppl >= 1 && o.ppl <= 8) S.trip.people = o.ppl;
-  S.course = { r: o.r, days: o.days }; S.plan = generatePlan(); S.ui.day = 0; S.seenIntro = true; persist();
+  S.course = { r: o.r, days: o.days, exact: true }; S.plan = generatePlan();   /* exact: 카드·테스트 결과에 보인 코스 그대로 담는다 (12-23) */ S.ui.day = 0; S.seenIntro = true; persist();
   track('klink_mbti', { region: o.r, mbti: o.mbti }); go('plan'); toast(`일정 ${ids.length}곳을 담았어요`);
 }
 

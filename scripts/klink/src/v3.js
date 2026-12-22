@@ -77,7 +77,7 @@ const AI_N = () => { try { return +localStorage.getItem('klink-ai-n') || 0; } ca
       <label for="ai-q" class="vh">떠몽이에게 물어볼 여행</label>
       <input id="ai-q" type="text" maxlength="100" autocomplete="off" enterkeyhint="send" placeholder="예: 주말에 혼자 바다여행 가기 좋은 곳" value="${esc(S.ui.aiQ || '')}">
       <button type="submit" class="v3-go">떠몽이에게 코스 받기</button></form>
-      <p class="v3-hint">${t ? `${esc(t.mbti)} 성향과 ` : ''}최근 인기 코스를 참고해요</p>`;
+      <p class="v3-hint">${t ? `${esc(t.mbti)} 성향과 ` : ''}최근 인기 코스를 참고해요${AI_LOG_ON ? '<br>물어본 말은 이름 없이 저장해 추천을 다듬는 데 써요' : ''}</p>`;
     const cont = !S.aiRes && S.plan ? `<button type="button" class="v3-cont" data-act="toPlanTab"><span>이어서 보기</span><b>${esc([...new Set(S.plan.days.map(d => rn(d.r)))].join(' · '))} ${esc(F.nights(S.plan.days.length))}</b><i aria-hidden="true">›</i></button>` : '';
     return `<div class="v3-home">${head}${hero}${body}${cont}</div>`;
   };
@@ -116,7 +116,7 @@ function v3Result() {
     }
     return _lmp3.apply(this, arguments);
   };
-  ACT.v3Take = () => { const R = S.aiRes; if (!R) return; S.aiRes = null; S.ui.planSeg = 'route'; _lmp3(R.o); if (S.course) { S.course.ai = true; persist(); renderPanel(); } track('klink_ai_take', { region: R.o.r }); };
+  ACT.v3Take = () => { const R = S.aiRes; if (!R) return; S.aiRes = null; S.ui.planSeg = 'route'; _lmp3(R.o); if (S.course) { S.course.ai = true; persist(); renderPanel(); } aiLogTake(); track('klink_ai_take', { region: R.o.r }); };
   const _toast3 = toast; toast = function () { if (window.__v3mute && Date.now() - window.__v3mute < 200) return; return _toast3.apply(this, arguments); };
   ACT.v3Retry = () => { S.aiRes = null; renderPanel(); setTimeout(() => { const el = document.getElementById('ai-q'); if (el) el.focus(); }, 50); };
 }
