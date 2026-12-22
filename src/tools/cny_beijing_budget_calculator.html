@@ -1,0 +1,67 @@
+<label for="cy1">환율 (1위안당 원)</label>
+<input id="cy1" type="number" inputmode="decimal" value="198.33" placeholder="예: 198.33"/>
+<label for="cy2">인원 (명)</label>
+<input id="cy2" type="number" inputmode="numeric" value="2" placeholder="예: 2"/>
+<label for="cy3">숙박 수 (박)</label>
+<input id="cy3" type="number" inputmode="numeric" value="3" placeholder="예: 3"/>
+<label for="cy4">자금성</label>
+<select id="cy4"><option value="y" selected>들어간다</option><option value="n">안 간다</option></select>
+<label for="cy5">자금성 1인 요금 (위안, 11~3월 40)</label>
+<input id="cy5" type="number" inputmode="decimal" value="40" placeholder="예: 40"/>
+<label for="cy6">천단공원</label>
+<select id="cy6"><option value="y" selected>들어간다</option><option value="n">안 간다</option></select>
+<label for="cy7">천단공원 1인 요금 (위안, 11~3월 통합권 28 · 공원만 10)</label>
+<input id="cy7" type="number" inputmode="decimal" value="28" placeholder="예: 28"/>
+<label for="cy8">만리장성 팔달령</label>
+<select id="cy8"><option value="y" selected>간다</option><option value="n">안 간다</option></select>
+<label for="cy9">팔달령 1인 요금 (위안, 11~3월 35)</label>
+<input id="cy9" type="number" inputmode="decimal" value="35" placeholder="예: 35"/>
+<label for="cy10">팔달령 무료 대상 (명, 18세 미만·60세 이상, 방문 전 확인)</label>
+<input id="cy10" type="number" inputmode="numeric" value="0" placeholder="예: 0"/>
+<label for="cy11">팔달령 왕복 교통 (1인, 위안, 877번 버스 편도 약 12)</label>
+<input id="cy11" type="number" inputmode="decimal" value="24" placeholder="예: 24"/>
+<label for="cy12">공항 왕복 (1인, 위안, 서우두 공항철도 편도 약 25)</label>
+<input id="cy12" type="number" inputmode="decimal" value="50" placeholder="예: 50"/>
+<label for="cy13">시내 교통 (1인 하루, 위안, 가정값)</label>
+<input id="cy13" type="number" inputmode="decimal" value="20" placeholder="예: 20"/>
+<label for="cy14">숙박 (일행 전체 1박, 위안, 가정값)</label>
+<input id="cy14" type="number" inputmode="decimal" value="500" placeholder="예: 500"/>
+<label for="cy15">식비 (1인 하루, 위안, 가정값)</label>
+<input id="cy15" type="number" inputmode="decimal" value="200" placeholder="예: 200"/>
+<label for="cy16">쇼핑·기타 (일행 전체, 위안, 가정값)</label>
+<input id="cy16" type="number" inputmode="decimal" value="300" placeholder="예: 300"/>
+<label for="cy17">카드 수수료율 (%, 가정값, 현금 환전이면 0)</label>
+<input id="cy17" type="number" inputmode="decimal" value="1.5" placeholder="예: 1.5"/>
+<button onclick="calc_cny_budget()">베이징 경비 계산</button>
+<div class="result" id="result">
+<div class="result-row"><span class="result-label">원화 총액</span><span class="result-value" id="cnT">-</span></div>
+<div class="result-row"><span class="result-label">위안 합계</span><span class="result-value" id="cnS" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">1인당</span><span class="result-value" id="cnP" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">입장 · 교통</span><span class="result-value" id="cnE" style="font-size:1.1rem;color:var(--text);">-</span></div>
+<div class="result-row"><span class="result-label">숙박 · 식비 · 기타</span><span class="result-value" id="cnB" style="font-size:1.1rem;color:var(--text);">-</span></div>
+</div>
+<script>
+function cn_v(i){var x=parseFloat(document.getElementById(i).value);return isNaN(x)||x<0?0:x;}
+function cn_y(i){return document.getElementById(i).value==='y';}
+function cn_s(i,t){document.getElementById(i).textContent=t;}
+function cn_w(x){return Math.round(x).toLocaleString('ko-KR')+'원';}
+function cn_d(x){return (Math.round(x*100)/100).toLocaleString('en-US')+'위안';}
+function calc_cny_budget(){
+ var fx=cn_v('cy1'),n=Math.floor(cn_v('cy2')),nt=Math.floor(cn_v('cy3'));
+ if(n<1||fx<=0) return alert('환율과 인원을 입력해주세요.');
+ var fc=cn_y('cy4')?n*cn_v('cy5'):0;
+ var tt=cn_y('cy6')?n*cn_v('cy7'):0;
+ var free=Math.min(Math.floor(cn_v('cy10')),n);
+ var bd=cn_y('cy8')?(n-free)*cn_v('cy9'):0;
+ var tk=fc+tt+bd;
+ var mv=(cn_y('cy8')?n*cn_v('cy11'):0)+n*cn_v('cy12')+n*cn_v('cy13')*(nt+1);
+ var hot=cn_v('cy14')*nt,food=cn_v('cy15')*n*(nt+1),etc=cn_v('cy16'),cny=tk+mv+hot+food+etc;
+ var base=cny*fx,fee=base*Math.min(cn_v('cy17'),100)/100,tot=base+fee;
+ cn_s('cnT',cn_w(tot)+' ('+nt+'박 '+(nt+1)+'일, 수수료 '+cn_w(fee)+')');
+ cn_s('cnS',cn_d(cny)+' = '+cn_w(base));
+ cn_s('cnP',cn_w(tot/n));
+ cn_s('cnE','자금성 '+cn_d(fc)+' · 천단공원 '+cn_d(tt)+' · 팔달령 '+cn_d(bd)+' · 교통 '+cn_d(mv));
+ cn_s('cnB','숙박 '+cn_d(hot)+' · 식비 '+cn_d(food)+' · 기타 '+cn_d(etc));
+ document.getElementById('result').classList.add('show');
+}
+</script>

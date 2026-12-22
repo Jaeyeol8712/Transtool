@@ -1,0 +1,1514 @@
+[
+{
+"id": "seoul",
+"name": "서울",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "busan",
+"name": "부산",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "jeju",
+"name": "제주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gyeongju",
+"name": "경주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gangneung",
+"name": "강릉",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "jeonju",
+"name": "전주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeosu",
+"name": "여수",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gunsan",
+"name": "군산",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "mokpo",
+"name": "목포",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "danyang",
+"name": "단양",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "pohang",
+"name": "포항",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "sokcho",
+"name": "속초",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "daegu",
+"name": "대구",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "chuncheon",
+"name": "춘천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "tongyeong",
+"name": "통영",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "ulsan",
+"name": "울산",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "damyang",
+"name": "담양",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gapyeong",
+"name": "가평",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "incheon",
+"name": "인천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "andong",
+"name": "안동",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "namhae",
+"name": "남해",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "daejeon",
+"name": "대전",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "wonju",
+"name": "원주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "cheongju",
+"name": "청주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "paju",
+"name": "파주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "suncheon",
+"name": "순천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "suwon",
+"name": "수원",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "jecheon",
+"name": "제천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "pocheon",
+"name": "포천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "buyeo",
+"name": "부여",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "asan",
+"name": "아산",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "namwon",
+"name": "남원",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "geoje",
+"name": "거제",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yangyang",
+"name": "양양",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "pyeongchang",
+"name": "평창",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "jeongseon",
+"name": "정선",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "taean",
+"name": "태안",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "boryeong",
+"name": "보령",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gongju",
+"name": "공주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "ganghwa",
+"name": "강화",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "jinju",
+"name": "진주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "samcheok",
+"name": "삼척",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeongwol",
+"name": "영월",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "hadong",
+"name": "하동",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "boseong",
+"name": "보성",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yangpyeong",
+"name": "양평",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "donghae",
+"name": "동해",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gurye",
+"name": "구례",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "goseong",
+"name": "고성",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "inje",
+"name": "인제",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "hongcheon",
+"name": "홍천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gangjin",
+"name": "강진",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "haenam",
+"name": "해남",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "wando",
+"name": "완도",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "jindo",
+"name": "진도",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gochang",
+"name": "고창",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "buan",
+"name": "부안",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "muju",
+"name": "무주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "iksan",
+"name": "익산",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeongju",
+"name": "영주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "mungyeong",
+"name": "문경",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeongdeok",
+"name": "영덕",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "uljin",
+"name": "울진",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "miryang",
+"name": "밀양",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "seosan",
+"name": "서산",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeoju",
+"name": "여주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "icheon",
+"name": "이천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "cheongsong",
+"name": "청송",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "ulleungdo",
+"name": "울릉도",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "sancheong",
+"name": "산청",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "hapcheon",
+"name": "합천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "jinan",
+"name": "진안",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gokseong",
+"name": "곡성",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "sinan",
+"name": "신안",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gimhae",
+"name": "김해",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "geochang",
+"name": "거창",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "hamyang",
+"name": "함양",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "goryeong",
+"name": "고령",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeongcheon",
+"name": "영천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "cheongdo",
+"name": "청도",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "bonghwa",
+"name": "봉화",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yecheon",
+"name": "예천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "sangju",
+"name": "상주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gimcheon",
+"name": "김천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "uiseong",
+"name": "의성",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "goesan",
+"name": "괴산",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "chungju",
+"name": "충주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "boeun",
+"name": "보은",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeongdong",
+"name": "영동",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "okcheon",
+"name": "옥천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "nonsan",
+"name": "논산",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "seocheon",
+"name": "서천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yesan",
+"name": "예산",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "dangjin",
+"name": "당진",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "hongseong",
+"name": "홍성",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "wanju",
+"name": "완주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "jeongeup",
+"name": "정읍",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gimje",
+"name": "김제",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "imsil",
+"name": "임실",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "sunchang",
+"name": "순창",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeonggwang",
+"name": "영광",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "naju",
+"name": "나주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "yeongam",
+"name": "영암",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "jangheung",
+"name": "장흥",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "goheung",
+"name": "고흥",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "gwangyang",
+"name": "광양",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "hwasun",
+"name": "화순",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "cheorwon",
+"name": "철원",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "hwacheon",
+"name": "화천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "taebaek",
+"name": "태백",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "sacheon",
+"name": "사천",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "changnyeong",
+"name": "창녕",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
+"id": "tokyo",
+"name": "도쿄",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "osaka",
+"name": "오사카",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "kyoto",
+"name": "교토",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "fukuoka",
+"name": "후쿠오카",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "sapporo",
+"name": "삿포로",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "okinawa",
+"name": "오키나와",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "nagoya",
+"name": "나고야",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "hakodate",
+"name": "하코다테",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "beppu",
+"name": "벳푸",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "matsuyama",
+"name": "마쓰야마",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "kagoshima",
+"name": "가고시마",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "shizuoka",
+"name": "시즈오카",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "takamatsu",
+"name": "다카마쓰",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "nagasaki",
+"name": "나가사키",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "hiroshima",
+"name": "히로시마",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "kobe",
+"name": "고베",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "hakone",
+"name": "하코네",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "nara",
+"name": "나라",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "kanazawa",
+"name": "가나자와",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "kumamoto",
+"name": "구마모토",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "yokohama",
+"name": "요코하마",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "miyakojima",
+"name": "미야코지마",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "sendai",
+"name": "센다이",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "yufuin",
+"name": "유후인",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "takayama",
+"name": "다카야마·시라카와고",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "miyazaki",
+"name": "미야자키",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "shimonoseki",
+"name": "시모노세키",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "karuizawa",
+"name": "가루이자와",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "kitakyushu",
+"name": "기타큐슈",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "aomori",
+"name": "아오모리",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "shirahama",
+"name": "시라하마",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "tokushima",
+"name": "도쿠시마",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "kochi",
+"name": "고치",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "matsumoto",
+"name": "마쓰모토",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "okayama",
+"name": "오카야마",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "toyama",
+"name": "도야마",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "niigata",
+"name": "니가타",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "ise",
+"name": "이세",
+"cc": "jp",
+"country": "일본",
+"ov": true
+},
+{
+"id": "taipei",
+"name": "타이베이",
+"cc": "tw",
+"country": "대만",
+"ov": true
+},
+{
+"id": "kaohsiung",
+"name": "가오슝",
+"cc": "tw",
+"country": "대만",
+"ov": true
+},
+{
+"id": "taichung",
+"name": "타이중",
+"cc": "tw",
+"country": "대만",
+"ov": true
+},
+{
+"id": "hualien",
+"name": "화롄",
+"cc": "tw",
+"country": "대만",
+"ov": true
+},
+{
+"id": "tainan",
+"name": "타이난",
+"cc": "tw",
+"country": "대만",
+"ov": true
+},
+{
+"id": "yilan",
+"name": "이란",
+"cc": "tw",
+"country": "대만",
+"ov": true
+},
+{
+"id": "kenting",
+"name": "컨딩",
+"cc": "tw",
+"country": "대만",
+"ov": true
+},
+{
+"id": "hongkong",
+"name": "홍콩",
+"cc": "hk",
+"country": "홍콩",
+"ov": true
+},
+{
+"id": "macau",
+"name": "마카오",
+"cc": "mo",
+"country": "마카오",
+"ov": true
+},
+{
+"id": "shanghai",
+"name": "상하이",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "qingdao",
+"name": "칭다오",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "zhangjiajie",
+"name": "장가계",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "beijing",
+"name": "베이징",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "xian",
+"name": "시안",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "hangzhou",
+"name": "항저우",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "chengdu",
+"name": "청두",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "harbin",
+"name": "하얼빈",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "kunming",
+"name": "쿤밍",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "guilin",
+"name": "구이린",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "xiamen",
+"name": "샤먼",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "dalian",
+"name": "다롄",
+"cc": "cn",
+"country": "중국",
+"ov": true
+},
+{
+"id": "danang",
+"name": "다낭",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
+"id": "nhatrang",
+"name": "나트랑",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
+"id": "hanoi",
+"name": "하노이",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
+"id": "hochiminh",
+"name": "호치민",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
+"id": "phuquoc",
+"name": "푸꾸옥",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
+"id": "dalat",
+"name": "달랏",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
+"id": "sapa",
+"name": "사파",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
+"id": "hue",
+"name": "후에",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
+"id": "quynhon",
+"name": "꾸이년",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
+"id": "muine",
+"name": "무이네",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
+"id": "hagiang",
+"name": "하장",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
+"id": "condao",
+"name": "꼰다오",
+"cc": "vn",
+"country": "베트남",
+"ov": true
+},
+{
+"id": "bangkok",
+"name": "방콕",
+"cc": "th",
+"country": "태국",
+"ov": true
+},
+{
+"id": "chiangmai",
+"name": "치앙마이",
+"cc": "th",
+"country": "태국",
+"ov": true
+},
+{
+"id": "phuket",
+"name": "푸켓",
+"cc": "th",
+"country": "태국",
+"ov": true
+},
+{
+"id": "pattaya",
+"name": "파타야",
+"cc": "th",
+"country": "태국",
+"ov": true
+},
+{
+"id": "samui",
+"name": "코사무이",
+"cc": "th",
+"country": "태국",
+"ov": true
+},
+{
+"id": "krabi",
+"name": "끄라비",
+"cc": "th",
+"country": "태국",
+"ov": true
+},
+{
+"id": "chiangrai",
+"name": "치앙라이",
+"cc": "th",
+"country": "태국",
+"ov": true
+},
+{
+"id": "huahin",
+"name": "후아힌",
+"cc": "th",
+"country": "태국",
+"ov": true
+},
+{
+"id": "kanchanaburi",
+"name": "깐짜나부리",
+"cc": "th",
+"country": "태국",
+"ov": true
+},
+{
+"id": "sukhothai",
+"name": "수코타이",
+"cc": "th",
+"country": "태국",
+"ov": true
+},
+{
+"id": "siemreap",
+"name": "씨엠립",
+"cc": "kh",
+"country": "캄보디아",
+"ov": true
+},
+{
+"id": "luangprabang",
+"name": "루앙프라방",
+"cc": "la",
+"country": "라오스",
+"ov": true
+},
+{
+"id": "cebu",
+"name": "세부",
+"cc": "ph",
+"country": "필리핀",
+"ov": true
+},
+{
+"id": "bohol",
+"name": "보홀",
+"cc": "ph",
+"country": "필리핀",
+"ov": true
+},
+{
+"id": "clark",
+"name": "클락",
+"cc": "ph",
+"country": "필리핀",
+"ov": true
+},
+{
+"id": "boracay",
+"name": "보라카이",
+"cc": "ph",
+"country": "필리핀",
+"ov": true
+},
+{
+"id": "manila",
+"name": "마닐라",
+"cc": "ph",
+"country": "필리핀",
+"ov": true
+},
+{
+"id": "elnido",
+"name": "엘니도",
+"cc": "ph",
+"country": "필리핀",
+"ov": true
+},
+{
+"id": "siargao",
+"name": "시아르가오",
+"cc": "ph",
+"country": "필리핀",
+"ov": true
+},
+{
+"id": "puertoprincesa",
+"name": "푸에르토프린세사",
+"cc": "ph",
+"country": "필리핀",
+"ov": true
+},
+{
+"id": "singapore",
+"name": "싱가포르",
+"cc": "sg",
+"country": "싱가포르",
+"ov": true
+},
+{
+"id": "kualalumpur",
+"name": "쿠알라룸푸르",
+"cc": "my",
+"country": "말레이시아",
+"ov": true
+},
+{
+"id": "kotakinabalu",
+"name": "코타키나발루",
+"cc": "my",
+"country": "말레이시아",
+"ov": true
+},
+{
+"id": "penang",
+"name": "페낭",
+"cc": "my",
+"country": "말레이시아",
+"ov": true
+},
+{
+"id": "langkawi",
+"name": "랑카위",
+"cc": "my",
+"country": "말레이시아",
+"ov": true
+},
+{
+"id": "malacca",
+"name": "말라카",
+"cc": "my",
+"country": "말레이시아",
+"ov": true
+},
+{
+"id": "ipoh",
+"name": "이포",
+"cc": "my",
+"country": "말레이시아",
+"ov": true
+},
+{
+"id": "bali",
+"name": "발리",
+"cc": "id",
+"country": "인도네시아",
+"ov": true
+},
+{
+"id": "yogyakarta",
+"name": "족자카르타",
+"cc": "id",
+"country": "인도네시아",
+"ov": true
+},
+{
+"id": "lombok",
+"name": "롬복",
+"cc": "id",
+"country": "인도네시아",
+"ov": true
+},
+{
+"id": "labuanbajo",
+"name": "라부안바조",
+"cc": "id",
+"country": "인도네시아",
+"ov": true
+},
+{
+"id": "guam",
+"name": "괌",
+"cc": "gu",
+"country": "괌",
+"ov": true
+},
+{
+"id": "saipan",
+"name": "사이판",
+"cc": "mp",
+"country": "사이판",
+"ov": true
+}
+]

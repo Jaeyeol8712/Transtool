@@ -1,0 +1,178 @@
+import json, sys, os
+root = sys.argv[1]; out = sys.argv[2]
+src = lambda f: open(os.path.join(root, 'src', f), encoding='utf-8').read()
+import json as _jm, hashlib
+# 2026-12-13 대표 '사이트가 무거워지지 않게': 데이터는 빈칸 없이 압축해 싣는다
+# 2026-12-13 언어 나눠 받기: 본문에는 한국어(+영어 이름, 해외는 현지어 이름)만 싣고, 영어·중국어·일본어 설명/이름은 klink/i18n/<언어>.js 로 나눠
+#   그 언어로 볼 때만 받는다(main 앞의 작은 스크립트가 미리 붙이고, 도중에 언어를 바꾸면 core.js plLoad 가 받아 다시 그린다).
+_P = _jm.load(open(os.path.join(root, 'build', 'places.json'), encoding='utf-8'))
+# 2026-12-14 해외 장소 중국어·일본어 설명: build_overseas.py 가 places.json 을 다시 만들어도 남도록 따로 두고 여기서 채운다
+_DI = os.path.join(root, 'build', 'desc_i18n.json')
+if os.path.exists(_DI):
+    _DIJ = _jm.load(open(_DI, encoding='utf-8'))
+    for _p in _P:
+        _t = _DIJ.get(_p['id'])
+        if _t:
+            _p.setdefault('d', {})
+            if not _p['d'].get('zh'): _p['d']['zh'] = _t[0]
+            if not _p['d'].get('ja'): _p['d']['ja'] = _t[1]
+_ovr = (_jm.load(open(os.path.join(root, 'build', 'overseas.json'), encoding='utf-8')) or {}).get('regions', {}) if os.path.exists(os.path.join(root, 'build', 'overseas.json')) else {}
+_LOCAL = {'jp': 'ja', 'tw': 'zh', 'hk': 'zh', 'mo': 'zh', 'cn': 'zh'}
+_packs = {'en': {}, 'zh': {}, 'ja': {}}
+for _p in _P:
+    _n, _d = _p.get('n', {}), _p.get('d', {})
+    _loc = _LOCAL.get((_ovr.get(_p['r']) or {}).get('cc'))
+    _keepn = {'ko', 'en'} | ({_loc} if _loc else set())
+    for _l in _packs:
+        _nn = _n.get(_l) if _l not in _keepn else None
+        _dd = _d.get(_l) or (_d.get('en') if _l != 'en' else None)
+        if _nn or _dd: _packs[_l][_p['id']] = [_nn or 0, _dd or 0]
+    _p['n'] = {k: v for k, v in _n.items() if k in _keepn}
+    _p['d'] = {k: v for k, v in _d.items() if k == 'ko'} or {k: v for k, v in _d.items() if k == 'en'}
+_DEF = {'rsv': False, 'prem': False, 'closed': [], 'cost': None, 'meal': None, 'st': '', 'est': None}   # 2026-12-13 가볍게: 기본값은 빼고 core.js 가 채운다
+_P = [{k: v for k, v in p.items() if not (k in _DEF and v == _DEF[k])} for p in _P]
+# 2026-12-14 가볍게: 해외 장소는 페이지에 싣지 않고 klink/places-ov.json 으로 나눠, 시작 직후(또는 해외가 필요할 때) 받는다
+_POV = [p for p in _P if p['r'] in _ovr]
+places_all = _jm.dumps(_P, ensure_ascii=False, separators=(',', ':'))   # 명소 안내 파일·검색용 정적 목록은 해외까지 모두
+_P = [p for p in _P if p['r'] not in _ovr]
+places = _jm.dumps(_P, ensure_ascii=False, separators=(',', ':'))
+_ovtxt = _jm.dumps(_POV, ensure_ascii=False, separators=(',', ':'))
+open(os.path.join(os.path.dirname(os.path.abspath(out)), 'places-ov.json'), 'w', encoding='utf-8').write(_ovtxt)
+plov = hashlib.md5(_ovtxt.encode()).hexdigest()[:8]
+_idir = os.path.join(os.path.dirname(os.path.abspath(out)), 'i18n'); os.makedirs(_idir, exist_ok=True)
+_iv = {}
+for _l, _pk in _packs.items():
+    _js = 'window.__PL_I18N__=window.__PL_I18N__||{};window.__PL_I18N__.' + _l + '=' + _jm.dumps(_pk, ensure_ascii=False, separators=(',', ':')) + ';'
+    open(os.path.join(_idir, _l + '.js'), 'w', encoding='utf-8').write(_js)
+    _iv[_l] = hashlib.md5(_js.encode()).hexdigest()[:8] if 'hashlib' in dir() else ''
+
+_g = json.loads(open(os.path.join(root, 'build', 'geo.json'), encoding='utf-8').read()); _g.pop('diorama', None)   # 3D 거리 모형은 더 쓰지 않는다
+# 2026-12-05 속도 개선 2단계: 지역 경계선(munis·neigh·water·구역 g)은 klink/geo/<지역>.json 으로 나누고, 목록 카드용 작은 윤곽(thumbs)만 미리 만들어 넣는다
+import math, hashlib
+import re as _re
+_regs = {m.group(1): {'lat': float(m.group(2))} for m in _re.finditer(r"^\s*'?([a-z0-9_]+)'?\s*:\s*\{\s*lat:\s*([0-9.]+)", src('core.js'), _re.M)}
+_gdir = os.path.join(os.path.dirname(os.path.abspath(out)), 'geo'); os.makedirs(_gdir, exist_ok=True)
+for _f in os.listdir(_gdir):
+    if _f.endswith('.json'): os.remove(os.path.join(_gdir, _f))
+# 2026-12-14 가볍게: 주변 땅(neigh)은 배경일 뿐이라 약 250m 단위로 단순화하고 아주 작은 섬은 뺀다 (섬 지역 파일이 크게 줄어듦)
+def _slim_neigh(neigh, tol=0.0025):
+    from shapely.geometry import Polygon as _P2
+    out = []
+    for poly in neigh:
+        try:
+            g = _P2(poly[0], [h for h in poly[1:] if len(h) > 3]).buffer(0)
+        except Exception:
+            out.append(poly); continue
+        if g.is_empty or g.area < (tol * 2) ** 2: continue
+        g = g.simplify(tol, preserve_topology=True)
+        for q in getattr(g, 'geoms', [g]):
+            if q.is_empty or q.geom_type != 'Polygon' or q.area < (tol * 2) ** 2: continue
+            out.append([[[round(x, 3), round(y, 3)] for x, y in r.coords] for r in [q.exterior] + list(q.interiors) if len(r.coords) > 3])
+    return out
+_thumbs, _gh = {}, hashlib.md5()
+for _r, _reg in _g.get('regions', {}).items():
+    _part = {'munis': _reg.get('munis', []), 'neigh': _slim_neigh(_reg.get('neigh', [])), 'water': _reg.get('water', []), 'dg': {d['id']: d.get('g', []) for d in _reg.get('districts', [])}}
+    _txt = json.dumps(_part, ensure_ascii=False, separators=(',', ':')); _gh.update(_txt.encode())
+    open(os.path.join(_gdir, _r + '.json'), 'w', encoding='utf-8').write(_txt)
+    _lat = (_regs.get(_r) or {}).get('lat')
+    if _lat is not None and _reg.get('munis'):   # map2d.js thumb() 와 같은 계산
+        _k = math.cos(_lat * math.pi / 180); _rings = [[(x * _k, -y) for x, y in poly[0]] for m in _reg['munis'] for poly in m['g']]
+        _xs = [q[0] for rg in _rings for q in rg]; _ys = [q[1] for rg in _rings for q in rg]
+        if _xs:
+            _x0, _x1, _y0, _y1 = min(_xs), max(_xs), min(_ys), max(_ys); _sc = 40 / max(_x1 - _x0, _y1 - _y0)
+            _ox, _oy = (48 - (_x1 - _x0) * _sc) / 2, (48 - (_y1 - _y0) * _sc) / 2
+            # 2026-12-13 가볍게: 읍면 경계를 합쳐 바깥 윤곽만, 44px 그림에 맞게 단순화(정수 좌표)
+            from shapely.geometry import Polygon as _Pg
+            from shapely.ops import unary_union as _uu
+            _sh = _uu([_Pg([((x - _x0) * _sc + _ox, (y - _y0) * _sc + _oy) for x, y in rg]).buffer(0) for rg in _rings if len(rg) > 2]).buffer(0.3).buffer(-0.3).simplify(0.45)
+            _parts = [g for g in getattr(_sh, 'geoms', [_sh]) if g.area > 0.8]
+            _thumbs[_r] = ''.join('M' + 'L'.join(f'{x:.0f} {y:.0f}' for x, y in list(g.exterior.coords)[:-1]) + 'Z' for g in _parts)
+    _reg['munis'], _reg['neigh'], _reg['water'], _reg['_lazy'] = [], [], [], 1
+    for d in _reg.get('districts', []): d.pop('g', None); d.pop('ids', None)   # 2026-12-13: ids 는 pd 로 페이지에서 다시 만든다(가볍게)
+_g['thumbs'] = _thumbs
+geov = _gh.hexdigest()[:8]
+# 2026-12-05 디자인: 명소 사진이 없는 지역의 커버 사진 — scripts/photos.json 에서 지역 이름이 들어간 무료 사진(로컬 파일 있는 것)
+_covers = {}
+_pj = os.path.join(root, '..', 'photos.json')
+if os.path.exists(_pj):
+    _ph = json.load(open(_pj, encoding='utf-8'))
+    _site = os.path.dirname(os.path.dirname(os.path.abspath(out)))
+    for _r in _g.get('regions', {}).keys():
+        for _k in sorted(_ph, key=lambda k: (not k.startswith(_r + '-'), not k.startswith('c-' + _r + '-'), k)):
+            if not (_k.startswith(_r + '-') or _k.startswith('c-' + _r + '-') or _k.startswith('d-' + _r + '-')): continue
+            _f = f'assets/photos/{_k}.jpg'
+            if not os.path.exists(os.path.join(_site, _f)) or _k.endswith('airport'): continue
+            _v = _ph[_k]
+            _covers[_r] = {'src': '/' + _f, 'alt': _v.get('alt') or _v.get('caption') or '', 'by': _v.get('creator') or '', 'lic': ((lambda L: L if L.startswith(('CC', 'PD')) else 'CC ' + L)(str(_v.get('license', '')).upper()) + ' ' + str(_v.get('license_version') or '')).strip(), 'link': _v.get('foreign_landing_url')}
+            break
+_g['covers'] = _covers
+geo = json.dumps(_g, ensure_ascii=False, separators=(',', ':'))
+ovp = os.path.join(root, 'build', 'overseas.json')
+ov = _jm.dumps(_jm.load(open(ovp, encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) if os.path.exists(ovp) else 'null'
+ap = sys.argv[3] if len(sys.argv) > 3 else ''
+around = open(ap, encoding='utf-8').read() if ap and os.path.exists(ap) else 'null'
+# 2026-12-05 속도 개선: 명소 안내(spots, 약 1.1MB)는 지역별 파일(klink/spots/<지역>.json)로 나누고, 페이지에는 첫 화면 사진만 남긴다
+spotreg, spotv = [], '0'
+if around != 'null':
+    import hashlib
+    _A = json.loads(around); _sp = _A.get('spots') or {}
+    _reg = {p['id']: p['r'] for p in json.loads(places_all)}
+    _by = {}
+    for _id, _v in _sp.items(): _by.setdefault(_reg.get(_id, '_etc'), {})[_id] = _v
+    _dir = os.path.join(os.path.dirname(os.path.abspath(out)), 'spots'); os.makedirs(_dir, exist_ok=True)
+    for _f in os.listdir(_dir):
+        if _f.endswith('.json'): os.remove(os.path.join(_dir, _f))
+    for _r, _d in _by.items():
+        open(os.path.join(_dir, _r + '.json'), 'w', encoding='utf-8').write(json.dumps(_d, ensure_ascii=False, separators=(',', ':')))
+    spotreg = sorted(_by)
+    spotv = hashlib.md5(json.dumps(_sp, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:8]
+    _A['spots'] = {_id: {'s': {'photo': _v['s']['photo']}} for _id, _v in _sp.items() if (_v.get('s') or {}).get('photo')}
+    around = json.dumps(_A, ensure_ascii=False, separators=(',', ':'))
+js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
+import json as _j
+_P = _j.loads(places_all); _R = {}
+for _p in _P: _R.setdefault(_p['r'], []).append(_p['n']['ko'])
+_ov = _j.loads(open(os.path.join(root, 'build', 'regions.json'), encoding='utf-8').read()) if os.path.exists(os.path.join(root, 'build', 'regions.json')) else []
+_li = ''.join(f"<li><a href=\"#{r['id']}\">{r['name']}</a> — {' · '.join(_R.get(r['id'], [])[:6])}</li>" for r in _ov)
+static = (f'<main id="seo"><h1>K링크 — 여행 일정 플래너</h1><p>지도에서 가고 싶은 관광지·맛집을 저장하면 거리와 운영 시간을 따져 날짜별 동선과 숙소 위치를 추천합니다. '
+          f'국내 {sum(1 for r in _ov if not r.get("ov"))}곳과 해외 {sum(1 for r in _ov if r.get("ov"))}개 도시를 실제 지도(OpenStreetMap)에서 고르고, 국내 여행·해외 여행·한국 방문에 맞춰 일정을 짭니다. 정보는 어라운드툴 여행 가이드·맛집 기록·명소 안내에서 옵니다.</p>'
+          f'<h2>여행지</h2><ul>{_li}</ul><p><a href="/travel.html">어라운드툴 여행 가이드 전체</a></p></main>')
+_ivj = _jm.dumps(_iv)
+html = f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K링크 — 여행 일정 플래너 (국내·해외 지도로 동선·숙소 추천) | 어라운드툴</title>
+<meta name="description" content="K링크 — 국내·해외 지도에서 가고 싶은 곳을 저장하면 날짜별 동선과 숙소 위치를 추천하는 여행 일정 플래너. 어라운드툴의 여행 가이드·맛집 기록·계산기와 연결됩니다.">
+<link rel="canonical" href="https://www.aroundtool.com/klink/">
+<meta property="og:title" content="K링크 — 여행 일정 플래너 | 어라운드툴">
+<meta property="og:description" content="가고 싶은 곳만 저장하면 날짜별 동선과 숙소 위치를 짜 드려요. 국내 {sum(1 for r in _ov if not r.get("ov"))}곳·해외 {sum(1 for r in _ov if r.get("ov"))}개 도시 지도, 일정 링크 공유.">
+<meta property="og:url" content="https://www.aroundtool.com/klink/">
+<meta property="og:image" content="https://www.aroundtool.com/assets/og/og-klink.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta property="og:site_name" content="어라운드툴"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/klink/manifest.webmanifest"><meta name="theme-color" content="#2443E8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171C27" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/klink/icon-192.png"><meta name="apple-mobile-web-app-title" content="K링크"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+{src('style.css')}
+{src('v2.css')}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script><script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","zj3h69kfyh");</script>
+<!-- 2026-12-16 대표 지시: 구글 태그 관리자 GTM-P78J66BB -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P78J66BB"></script>
+<script>window.dataLayer=window.dataLayer||[];dataLayer.push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="preload" href="around-lite.json" as="fetch" crossorigin>
+<script>document.documentElement.className+=' js'</script><style>.js #seo{{display:none}}</style>
+</head>
+<body>
+{static}
+<script>(function(){{try{{var l=null;try{{l=(JSON.parse(localStorage.getItem('klink-v3')||'{{}}')||{{}}).lang}}catch(e){{}}if(!l&&!/^#course-/.test(location.hash)){{var n=(navigator.language||'en').toLowerCase();l=n.indexOf('zh')==0?'zh':n.indexOf('ja')==0?'ja':n.indexOf('ko')==0?'ko':'en'}}if(l&&l!=='ko'&&{_ivj}[l])document.write('<script src="/klink/i18n/'+l+'.js?v='+{_ivj}[l]+'"><\\/script>')}}catch(e){{}}}})();window.__PL_IV__={_ivj};</script>
+<script>window.__PLACES__={places};window.__GEO__={geo};window.__OV__={ov};window.__AROUND__=null;window.__SPOTREG__={json.dumps(spotreg)};window.__SPOTV__='{spotv}';window.__GEOV__='{geov}';window.__PLOV__='{plov}';</script>
+''' + '\n'.join(f'<script>\n{src(f)}\n</script>' for f in js) + '\n</body>\n</html>\n'
+open(out, 'w', encoding='utf-8').write(html)
+print('bytes', len(html.encode('utf-8')))

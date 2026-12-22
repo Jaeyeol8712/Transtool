@@ -1,0 +1,45 @@
+name: 검색 유입 랜딩 페이지 (수동)
+
+# 보강한 글의 네이버·구글 유입을 글별·날짜별로 뽑아 ga4-landing 브랜치에 저장합니다 (읽기 전용).
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "기간(일)"
+        default: "45"
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  land:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 구글 인증
+        id: gauth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/analytics.readonly
+      - name: 뽑기
+        run: node scripts/ga4-landing.mjs
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          DAYS: ${{ inputs.days || '45' }}
+      - name: 저장
+        run: |
+          cp -r _land /tmp/_land
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan ga4-landing
+          git rm -rq --cached . 2>/dev/null || true
+          rm -rf ./* && cp /tmp/_land/* .
+          git add -f *.json && git commit -qm "랜딩 $(date +%F) [skip ci]" && git push -q -f origin ga4-landing

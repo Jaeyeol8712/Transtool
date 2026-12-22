@@ -1,0 +1,38 @@
+name: K링크 자동 점검 (주 1회)
+
+# 매주 월요일 07:57(한국) + 수동. 모든 지역을 열어 지도·안내·코스·오류를 확인하고 결과를 klink-check 브랜치에 남긴다.
+on:
+  schedule:
+    - cron: "57 22 * * 0"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/klink/check/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: 준비
+        run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: 점검
+        id: c
+        run: |
+          python3 -m http.server 8080 >/dev/null 2>&1 &
+          sleep 2
+          set +e; node scripts/klink/check/check.mjs http://localhost:8080; echo "code=$?" >> $GITHUB_OUTPUT
+      - name: 결과 저장
+        run: |
+          cp klink-check.json /tmp/k.json
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan klink-check; git rm -rq --cached .; cp /tmp/k.json klink-check.json; git add -f klink-check.json
+          git commit -qm "K링크 점검 결과 [skip ci]"; git push -q -f origin klink-check
+      - name: 문제 있으면 실패 표시
+        if: steps.c.outputs.code != '0'
+        run: exit 1

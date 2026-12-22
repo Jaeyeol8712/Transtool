@@ -1,0 +1,17 @@
+name: K링크 새 장소 자료 확인 (작업 브랜치)
+on:
+  push:
+    branches: [klink-tour]
+    paths: ["run.py", "queue.json"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 run.py
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f out && git commit -qm "결과" && git push -q origin HEAD:klink-tour

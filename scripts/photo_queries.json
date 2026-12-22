@@ -1,0 +1,3901 @@
+{
+ "f-bapjip": [
+  "korean banchan meal",
+  "korean home cooking table"
+ ],
+ "f-cafe": [
+  "cafe latte art",
+  "bakery bread pastry"
+ ],
+ "f-gogi": [
+  "samgyeopsal korean bbq",
+  "galbi grill"
+ ],
+ "f-naengmyeon": [
+  "naengmyeon",
+  "milmyeon"
+ ],
+ "f-kalguksu": [
+  "kalguksu",
+  "makguksu"
+ ],
+ "f-gukbap": [
+  "dwaeji gukbap",
+  "seolleongtang"
+ ],
+ "f-gamjatang": [
+  "gamjatang",
+  "sundaeguk"
+ ],
+ "f-iguk": [
+  "pho noodle soup",
+  "thai curry"
+ ],
+ "f-sushi": [
+  "sushi omakase",
+  "japanese set meal"
+ ],
+ "f-pocha": [
+  "pojangmacha",
+  "soju anju"
+ ],
+ "f-nopo": [
+  "old restaurant seoul alley",
+  "korean traditional restaurant"
+ ],
+ "f-duruchigi": [
+  "spicy tofu stir fry korean",
+  "dubu jorim"
+ ],
+ "f-oritang": [
+  "duck soup korean",
+  "oritang"
+ ],
+ "f-tteokgalbi": [
+  "tteokgalbi",
+  "grilled short rib patties"
+ ],
+ "f-galchi": [
+  "galchi jorim",
+  "grilled hairtail"
+ ],
+ "f-jejuguk": [
+  "jeju gogi guksu",
+  "jeju black pork"
+ ],
+ "f-abai": [
+  "abai village sokcho",
+  "ojingeo sundae"
+ ],
+ "f-mulhoe": [
+  "mulhoe",
+  "korean raw fish hoe"
+ ],
+ "f-crab": [
+  "red snow crab",
+  "crab seafood korea"
+ ],
+ "f-centralasia": [
+  "uzbek plov",
+  "samsa bread"
+ ],
+ "f-mosque": [
+  "Seoul Central Mosque",
+  "halal food street"
+ ],
+ "f-finedining": [
+  "fine dining plating",
+  "tasting menu dish"
+ ],
+ "f-hanjeongsik": [
+  "hanjeongsik",
+  "korean table d'hote"
+ ],
+ "f-makchang": [
+  "makchang",
+  "yeontan bulgogi"
+ ],
+ "f-fishgrill": [
+  "saengseon gui grilled fish",
+  "grilled mackerel"
+ ],
+ "f-coffee": [
+  "specialty coffee roastery",
+  "hand drip coffee"
+ ],
+ "g-gangnam": [
+  "Gangnam Seoul skyline",
+  "COEX Seoul"
+ ],
+ "g-yongsan": [
+  "N Seoul Tower",
+  "Itaewon"
+ ],
+ "g-yeonsu": [
+  "Songdo Central Park",
+  "Songdo Incheon"
+ ],
+ "g-haeundae": [
+  "Dongbaekseom",
+  "Marine City Busan"
+ ],
+ "g-sokcho": [
+  "Yeonggeumjeong Sokcho",
+  "Sokcho port"
+ ],
+ "g-jejusi": [
+  "Yongduam Jeju",
+  "Jeju city"
+ ],
+ "g-seogwipo": [
+  "Jeongbang waterfall",
+  "Cheonjiyeon waterfall"
+ ],
+ "g-dj-daedeok": [
+  "Daecheong lake",
+  "Daecheongho"
+ ],
+ "g-dj-donggu": [
+  "Daejeon station",
+  "Daejeon"
+ ],
+ "g-dj-junggu": [
+  "Daejeon Eunhaeng-dong",
+  "Daejeon downtown"
+ ],
+ "g-dj-seogu": [
+  "Daejeon government complex",
+  "Daejeon Dunsan"
+ ],
+ "g-dj-yuseong": [
+  "Hanbit Tower Daejeon Expo",
+  "KAIST campus"
+ ],
+ "g-gj-bukgu": [
+  "Mudeungsan",
+  "Mudeung mountain Gwangju"
+ ],
+ "g-gj-donggu": [
+  "Asia Culture Center Gwangju",
+  "Gwangju downtown"
+ ],
+ "g-gj-gwangsan": [
+  "Gwangju Songjeong",
+  "Gwangju airport"
+ ],
+ "g-gj-namgu": [
+  "Yangnim-dong Gwangju",
+  "Penguin village Gwangju"
+ ],
+ "g-gj-seogu": [
+  "Gwangju World Cup Stadium",
+  "Gwangju city hall"
+ ],
+ "g-jn-dongbu": [
+  "Suncheon bay",
+  "Suncheonman wetland"
+ ],
+ "g-jn-jungbu": [
+  "Damyang bamboo",
+  "Juknokwon"
+ ],
+ "g-jn-nambu": [
+  "Wando island",
+  "Bogildo"
+ ],
+ "g-jn-seobu": [
+  "Mokpo",
+  "Mokpo Yudalsan"
+ ],
+ "t-calculator": [
+  "calculator money",
+  "calculator desk"
+ ],
+ "t-won": [
+  "korean won banknotes",
+  "korean won coins"
+ ],
+ "t-tax": [
+  "tax documents",
+  "tax form"
+ ],
+ "t-apartment": [
+  "seoul apartment buildings",
+  "apartment complex korea"
+ ],
+ "t-keys": [
+  "house keys",
+  "real estate contract"
+ ],
+ "t-scale": [
+  "bathroom scale",
+  "weighing scale"
+ ],
+ "t-running": [
+  "running shoes",
+  "jogging"
+ ],
+ "t-salad": [
+  "healthy salad bowl",
+  "vegetables healthy food"
+ ],
+ "t-calendar": [
+  "calendar planner",
+  "wall calendar"
+ ],
+ "t-cake": [
+  "birthday cake candles"
+ ],
+ "t-babyshoes": [
+  "baby shoes",
+  "newborn baby feet"
+ ],
+ "t-stroller": [
+  "baby stroller park",
+  "baby toys"
+ ],
+ "t-car": [
+  "car on highway",
+  "car dashboard"
+ ],
+ "t-tire": [
+  "car tire tread",
+  "tire sidewall"
+ ],
+ "t-fuel": [
+  "gas station pump",
+  "fuel nozzle"
+ ],
+ "t-meter": [
+  "electric meter",
+  "electricity meter"
+ ],
+ "t-gas": [
+  "gas stove flame",
+  "gas burner"
+ ],
+ "t-yen": [
+  "japanese yen",
+  "yen banknotes"
+ ],
+ "t-dollar": [
+  "us dollar euro banknotes",
+  "foreign currency"
+ ],
+ "t-coins": [
+  "coins jar savings",
+  "piggy bank"
+ ],
+ "t-chart": [
+  "stock chart growth",
+  "growth graph"
+ ],
+ "t-tent": [
+  "tent camping",
+  "car camping"
+ ],
+ "t-lawn": [
+  "grass trimming",
+  "lawn mower"
+ ],
+ "t-interior": [
+  "living room interior",
+  "apartment interior design"
+ ],
+ "t-writing": [
+  "typing on keyboard",
+  "writing notebook pen"
+ ],
+ "t-book": [
+  "books reading",
+  "dictionary"
+ ],
+ "t-qr": [
+  "qr code"
+ ],
+ "t-lotto": [
+  "lottery balls",
+  "lotto"
+ ],
+ "t-clover": [
+  "four leaf clover"
+ ],
+ "t-office": [
+  "office desk work",
+  "office building"
+ ],
+ "t-dinner": [
+  "friends dinner table",
+  "restaurant bill"
+ ],
+ "t-sale": [
+  "sale discount tag",
+  "shopping sale"
+ ],
+ "t-retire": [
+  "senior couple walking",
+  "retirement"
+ ],
+ "t-job": [
+  "job interview",
+  "resume"
+ ],
+ "s-desk": [
+  "computer monitor desk setup",
+  "ergonomic office chair"
+ ],
+ "s-feet": [
+  "walking shoes legs",
+  "foot spa"
+ ],
+ "s-laptop": [
+  "laptop on desk",
+  "notebook computer"
+ ],
+ "s-speaker": [
+  "bookshelf speakers",
+  "hifi speaker living room"
+ ],
+ "b-kimjang": [
+  "kimjang kimchi making",
+  "napa cabbage kimchi"
+ ],
+ "b-flu": [
+  "flu vaccine shot",
+  "influenza vaccination"
+ ],
+ "b-yearend": [
+  "tax form calculator",
+  "receipts paperwork"
+ ],
+ "b-coldwave": [
+  "snowy street winter cold",
+  "frozen icicles winter"
+ ],
+ "b-snow": [
+  "heavy snowfall street",
+  "snow shovel removal"
+ ],
+ "b-gwamegi": [
+  "gwamegi",
+  "dried herring korea"
+ ],
+ "b-oyster": [
+  "grilled oysters korea",
+  "fresh oysters shucked"
+ ],
+ "b-tangerine": [
+  "tangerine orchard jeju",
+  "mandarin oranges tree"
+ ],
+ "k-gj-bulguksa": [
+  "Bulguksa",
+  "Bulguksa temple Gyeongju"
+ ],
+ "k-gj-seokguram": [
+  "Seokguram",
+  "Seokguram grotto"
+ ],
+ "k-gj-daereung": [
+  "Daereungwon",
+  "Cheomseongdae"
+ ],
+ "k-gj-wolji": [
+  "Donggung Palace and Wolji Pond",
+  "Anapji"
+ ],
+ "k-gj-gyochon": [
+  "Woljeonggyo",
+  "Gyochon Gyeongju"
+ ],
+ "k-gj-hwangni": [
+  "Hwangnidan-gil",
+  "Gyeongju hanok"
+ ],
+ "k-gj-ssambap": [
+  "ssambap",
+  "Korean ssam lettuce wrap"
+ ],
+ "k-gj-bomun": [
+  "Bomun Lake",
+  "Bomun lake Gyeongju"
+ ],
+ "k-ok-kokusai": [
+  "Kokusai-dori Naha",
+  "Kokusai Street Naha"
+ ],
+ "k-ok-shuri": [
+  "Shuri Castle",
+  "Shurijo Park"
+ ],
+ "k-ok-american": [
+  "American Village Chatan",
+  "Mihama American Village"
+ ],
+ "k-ok-manzamo": [
+  "Cape Manzamo",
+  "Manzamo Onna"
+ ],
+ "k-ok-churaumi": [
+  "Okinawa Churaumi Aquarium",
+  "Churaumi Aquarium Kuroshio"
+ ],
+ "k-ok-kouri": [
+  "Kouri Bridge",
+  "Kouri Ohashi"
+ ],
+ "k-ng-noritake": [
+  "Noritake Garden Nagoya",
+  "Noritake no Mori"
+ ],
+ "k-ng-sakae": [
+  "Sakae Nagoya",
+  "Oasis 21 Nagoya"
+ ],
+ "k-ng-osu": [
+  "Osu shopping street Nagoya",
+  "Osu Kannon"
+ ],
+ "k-ng-castle": [
+  "Nagoya Castle",
+  "Nagoya Castle Honmaru Palace"
+ ],
+ "k-ng-nabana": [
+  "Nabana no Sato",
+  "Nabana no Sato illumination"
+ ],
+ "k-hd-asaichi": [
+  "Hakodate Morning Market",
+  "Hakodate Asaichi"
+ ],
+ "k-hd-brick": [
+  "Kanemori Red Brick Warehouse",
+  "Hakodate red brick warehouses"
+ ],
+ "k-hd-motomachi": [
+  "Motomachi Hakodate",
+  "Hachiman-zaka Hakodate"
+ ],
+ "k-hd-ropeway": [
+  "Mount Hakodate night view",
+  "Mount Hakodate Ropeway"
+ ],
+ "k-hd-goryokaku": [
+  "Goryokaku",
+  "Goryokaku Tower"
+ ],
+ "k-hd-yunokawa": [
+  "Yunokawa Onsen Hakodate",
+  "Yunokawa Hakodate"
+ ],
+ "k-bp-jigoku": [
+  "Umi Jigoku Beppu",
+  "Beppu hells"
+ ],
+ "k-bp-kannawa": [
+  "Kannawa Onsen",
+  "Kannawa Beppu steam"
+ ],
+ "k-bp-takegawara": [
+  "Takegawara Onsen",
+  "Beppu station street"
+ ],
+ "k-bp-kinrin": [
+  "Lake Kinrin Yufuin",
+  "Kinrinko Yufuin"
+ ],
+ "k-bp-yunotsubo": [
+  "Yunotsubo street Yufuin",
+  "Yufuin street"
+ ],
+ "k-my-dogo": [
+  "Dogo Onsen Honkan",
+  "Dogo Onsen"
+ ],
+ "k-my-haikara": [
+  "Dogo Haikara Street",
+  "Dogo shopping arcade"
+ ],
+ "k-my-castle": [
+  "Matsuyama Castle",
+  "Matsuyama Castle Iyo"
+ ],
+ "k-my-okaido": [
+  "Okaido Matsuyama",
+  "Matsuyama Okaido arcade"
+ ],
+ "k-my-shimonada": [
+  "Shimonada Station",
+  "Shimonada"
+ ],
+ "k-bs-haeundae": [
+  "Haeundae Beach",
+  "Haeundae beach Busan"
+ ],
+ "k-bs-gamcheon": [
+  "Gamcheon Culture Village"
+ ],
+ "k-bs-jagalchi": [
+  "Jagalchi Market",
+  "Jagalchi fish market Busan"
+ ],
+ "k-bs-gwangan": [
+  "Gwangan Bridge night",
+  "Gwangalli beach bridge"
+ ],
+ "k-bs-yonggung": [
+  "Haedong Yonggungsa"
+ ],
+ "k-bs-huinyeoul": [
+  "Huinnyeoul Culture Village",
+  "Yeongdo Busan coast"
+ ],
+ "k-bs-centum": [
+  "Shinsegae Centum City"
+ ],
+ "k-bs-blueline": [
+  "Haeundae Blueline Park",
+  "Cheongsapo sky capsule",
+  "Haeundae Beach Train"
+ ],
+ "k-bs-taejongdae": [
+  "Taejongdae"
+ ],
+ "k-bs-gukje": [
+  "Gukje Market",
+  "BIFF Square Busan"
+ ],
+ "k-bs-songdo": [
+  "Songdo Marine Cable Car",
+  "Songdo beach Busan"
+ ],
+ "k-sg-mbs": [
+  "Marina Bay Sands",
+  "Marina Bay Sands Singapore"
+ ],
+ "k-sg-merlion": [
+  "Merlion Park Singapore",
+  "Merlion statue"
+ ],
+ "k-sg-gardens": [
+  "Gardens by the Bay Supertree",
+  "Gardens by the Bay"
+ ],
+ "k-sg-chinatown": [
+  "Chinatown Singapore",
+  "Singapore Chinatown street"
+ ],
+ "k-sg-india": [
+  "Little India Singapore",
+  "Serangoon Road Little India"
+ ],
+ "k-sg-orchard": [
+  "Orchard Road Singapore",
+  "Orchard Road"
+ ],
+ "k-sg-sentosa": [
+  "Sentosa island",
+  "Sentosa beach Singapore"
+ ],
+ "k-kl-twin": [
+  "Petronas Twin Towers",
+  "KLCC Park Petronas"
+ ],
+ "k-kl-bintang": [
+  "Bukit Bintang Kuala Lumpur",
+  "Bukit Bintang"
+ ],
+ "k-kl-alor": [
+  "Jalan Alor Kuala Lumpur",
+  "Jalan Alor food street"
+ ],
+ "k-kl-merdeka": [
+  "Merdeka Square Kuala Lumpur",
+  "Sultan Abdul Samad Building"
+ ],
+ "k-kl-chinatown": [
+  "Petaling Street Kuala Lumpur",
+  "Petaling Street"
+ ],
+ "k-kl-batu": [
+  "Batu Caves",
+  "Batu Caves stairs"
+ ],
+ "k-kk-waterfront": [
+  "Kota Kinabalu waterfront",
+  "Kota Kinabalu night market"
+ ],
+ "k-kk-aru": [
+  "Tanjung Aru beach sunset",
+  "Tanjung Aru Kota Kinabalu"
+ ],
+ "k-kk-sapi": [
+  "Sapi Island Sabah",
+  "Pulau Sapi"
+ ],
+ "k-kk-manukan": [
+  "Manukan Island",
+  "Pulau Manukan"
+ ],
+ "k-kk-kinabalu": [
+  "Kinabalu Park",
+  "Mount Kinabalu"
+ ],
+ "k-gm-beach": [
+  "Tumon Bay Guam",
+  "Tumon Beach"
+ ],
+ "k-gm-shop": [
+  "Tumon Guam shopping",
+  "Tumon Guam Pale San Vitores Road"
+ ],
+ "k-gm-lovers": [
+  "Two Lovers Point Guam",
+  "Puntan Dos Amantes"
+ ],
+ "k-gm-chamorro": [
+  "Chamorro Village Hagatna",
+  "Chamorro Village Guam"
+ ],
+ "k-gm-inarajan": [
+  "Inarajan natural pool",
+  "Inarajan pools Guam"
+ ],
+ "k-sn-micro": [
+  "Micro Beach Saipan",
+  "Saipan Micro Beach"
+ ],
+ "k-sn-garapan": [
+  "Garapan Saipan",
+  "Garapan"
+ ],
+ "k-sn-managaha": [
+  "Managaha Island",
+  "Managaha Saipan"
+ ],
+ "k-sn-north": [
+  "Banzai Cliff Saipan",
+  "Bird Island Saipan"
+ ],
+ "k-jj-seongsan": [
+  "Seongsan Ilchulbong",
+  "Seongsan Ilchul-bong peak Jeju"
+ ],
+ "k-jj-halla": [
+  "Hallasan Yeongsil trail",
+  "Yeongsil Hallasan"
+ ],
+ "k-jj-pork": [
+  "Jeju black pork",
+  "Jeju black pork barbecue"
+ ],
+ "k-jj-dongmun": [
+  "Dongmun market Jeju",
+  "Dongmun traditional market Jeju"
+ ],
+ "k-jj-aewol": [
+  "Aewol coast Jeju",
+  "Aewol cafe street Jeju"
+ ],
+ "k-jj-jusang": [
+  "Jungmun Daepo Jusangjeolli",
+  "Jusangjeolli cliff Jeju"
+ ],
+ "k-jj-sunset": [
+  "Aewol coastal road sunset",
+  "Jeju Aewol sunset"
+ ],
+ "k-jj-udo": [
+  "Udo island Jeju",
+  "Udo Jeju"
+ ],
+ "k-jj-hyeopjae": [
+  "Hyeopjae beach",
+  "Hyeopjae beach Biyangdo"
+ ],
+ "k-jj-osulloc": [
+  "Osulloc tea museum",
+  "O'sulloc green tea field Jeju"
+ ],
+ "k-jj-cheonjiyeon": [
+  "Cheonjiyeon waterfall",
+  "Cheonjiyeon falls Seogwipo"
+ ],
+ "k-jj-seopji": [
+  "Seopjikoji",
+  "Seopjikoji Jeju"
+ ],
+ "k-gn-anmok": [
+  "Anmok coffee street Gangneung",
+  "Anmok beach Gangneung"
+ ],
+ "k-gn-gyeongpo": [
+  "Gyeongpodae",
+  "Gyeongpo beach Gangneung"
+ ],
+ "k-gn-jumunjin": [
+  "Jumunjin fish market",
+  "Jumunjin port"
+ ],
+ "k-gn-sundubu": [
+  "Chodang sundubu",
+  "Chodang tofu village Gangneung"
+ ],
+ "k-gn-ojukheon": [
+  "Ojukheon",
+  "Ojukheon Gangneung"
+ ],
+ "k-gn-jungang": [
+  "Gangneung Jungang market",
+  "Gangneung central market"
+ ],
+ "k-jn-hanok": [
+  "Jeonju Hanok Village",
+  "Jeonju hanok village rooftops"
+ ],
+ "k-jn-night": [
+  "Jeonju Nambu market",
+  "Nambu market Jeonju"
+ ],
+ "k-jn-gyeonggi": [
+  "Gyeonggijeon",
+  "Gyeonggijeon shrine Jeonju"
+ ],
+ "k-jn-jeondong": [
+  "Jeondong Cathedral",
+  "Jeondong Catholic Church Jeonju"
+ ],
+ "k-ys-cable": [
+  "Yeosu maritime cable car",
+  "Yeosu cable car"
+ ],
+ "k-ys-night": [
+  "Yeosu night sea",
+  "Yeosu Dolsan bridge night"
+ ],
+ "k-ys-odong": [
+  "Odongdo",
+  "Odongdo Yeosu"
+ ],
+ "k-ys-hyangil": [
+  "Hyangiram",
+  "Hyangilam hermitage Yeosu"
+ ],
+ "k-ys-aqua": [
+  "Aqua Planet Yeosu",
+  "Hanwha Aqua Planet Yeosu"
+ ],
+ "k-ys-dolsanpark": [
+  "Dolsan bridge night",
+  "Dolsan park Yeosu"
+ ],
+ "k-tk-sensoji": [
+  "Senso-ji Kaminarimon",
+  "Sensoji Hondo"
+ ],
+ "k-tk-nakamise": [
+  "Nakamise-dori Asakusa",
+  "Nakamise shopping street"
+ ],
+ "k-tk-ueno": [
+  "Ueno Park Tokyo",
+  "Ueno Park cherry blossoms"
+ ],
+ "k-tk-shibuya": [
+  "Shibuya Crossing",
+  "Shibuya scramble crossing"
+ ],
+ "k-tk-meiji": [
+  "Meiji Jingu",
+  "Meiji Shrine torii"
+ ],
+ "k-tk-takeshita": [
+  "Takeshita Street Harajuku",
+  "Takeshita-dori"
+ ],
+ "k-tk-tocho": [
+  "Tokyo Metropolitan Government Building",
+  "Tokyo Metropolitan Government Building observatory"
+ ],
+ "k-tk-omoide": [
+  "Omoide Yokocho",
+  "Omoide Yokocho Shinjuku"
+ ],
+ "k-tk-odaiba": [
+  "Odaiba Seaside Park",
+  "Odaiba Marine Park Rainbow Bridge"
+ ],
+ "k-tk-kamakura": [
+  "Kamakura Daibutsu",
+  "Great Buddha of Kamakura"
+ ],
+ "k-tk-hakone": [
+  "Lake Ashi Hakone",
+  "Hakone Owakudani"
+ ],
+ "b-airport-parking": [
+  "Incheon International Airport parking",
+  "airport parking lot cars"
+ ],
+ "b-dutyfree": [
+  "Incheon Airport duty free shop",
+  "airport duty free store"
+ ],
+ "b-bubblewrap": [
+  "bubble wrap",
+  "bubble wrap window insulation"
+ ],
+ "b-cardpay": [
+  "credit card payment terminal",
+  "contactless card payment"
+ ],
+ "b-humidifier": [
+  "ultrasonic humidifier",
+  "humidifier mist"
+ ],
+ "k-dn-mykhe": [
+  "My Khe beach Da Nang",
+  "Da Nang beach"
+ ],
+ "k-dn-han": [
+  "Han Market Da Nang",
+  "Cho Han Da Nang"
+ ],
+ "k-dn-dragon": [
+  "Dragon Bridge Da Nang",
+  "Cau Rong Da Nang"
+ ],
+ "k-dn-marble": [
+  "Marble Mountains Da Nang",
+  "Ngu Hanh Son"
+ ],
+ "k-dn-bana": [
+  "Golden Bridge Ba Na Hills",
+  "Ba Na Hills"
+ ],
+ "k-dn-hoian": [
+  "Hoi An ancient town",
+  "Hoi An Japanese bridge"
+ ],
+ "k-hn-hoankiem": [
+  "Hoan Kiem Lake",
+  "Huc bridge Hanoi"
+ ],
+ "k-hn-36": [
+  "Hanoi Old Quarter street",
+  "Hang Ma street Hanoi"
+ ],
+ "k-hn-temple": [
+  "Temple of Literature Hanoi",
+  "Van Mieu Hanoi"
+ ],
+ "k-hn-hcm": [
+  "Ho Chi Minh Mausoleum",
+  "Ba Dinh Square Hanoi"
+ ],
+ "k-hn-trangan": [
+  "Trang An Ninh Binh",
+  "Trang An boat"
+ ],
+ "k-hn-halong": [
+  "Ha Long Bay",
+  "Halong Bay karst"
+ ],
+ "b-esim": [
+  "SIM card smartphone",
+  "eSIM smartphone travel"
+ ],
+ "b-baggage": [
+  "airport check-in baggage",
+  "luggage scale suitcase"
+ ],
+ "b-rentalcar": [
+  "rental car counter",
+  "car rental parking lot"
+ ],
+ "b-catfood": [
+  "cat eating food bowl",
+  "dry cat food"
+ ],
+ "b-dewpoint": [
+  "window condensation",
+  "condensation on glass"
+ ],
+ "k-bk-palace": [
+  "Grand Palace Bangkok",
+  "Wat Phra Kaew"
+ ],
+ "k-bk-watpho": [
+  "Wat Pho reclining Buddha",
+  "Wat Pho Bangkok"
+ ],
+ "k-bk-watarun": [
+  "Wat Arun Bangkok",
+  "Temple of Dawn Bangkok"
+ ],
+ "k-bk-khaosan": [
+  "Khao San Road",
+  "Khaosan Road Bangkok"
+ ],
+ "k-bk-siam": [
+  "Siam Paragon Bangkok",
+  "Siam Square Bangkok"
+ ],
+ "k-bk-chatuchak": [
+  "Chatuchak weekend market",
+  "Chatuchak market Bangkok"
+ ],
+ "k-bk-ayutthaya": [
+  "Ayutthaya historical park",
+  "Wat Mahathat Ayutthaya"
+ ],
+ "k-cm-phrasingh": [
+  "Wat Phra Singh Chiang Mai",
+  "Wat Phra Singh"
+ ],
+ "k-cm-chediluang": [
+  "Wat Chedi Luang Chiang Mai",
+  "Wat Chedi Luang"
+ ],
+ "k-cm-sunday": [
+  "Chiang Mai Sunday walking street",
+  "Chiang Mai night market"
+ ],
+ "k-cm-nimman": [
+  "Nimmanhaemin Chiang Mai",
+  "Nimman road Chiang Mai"
+ ],
+ "k-cm-doisuthep": [
+  "Wat Phra That Doi Suthep",
+  "Doi Suthep temple"
+ ],
+ "k-cb-mactan": [
+  "Mactan island boat",
+  "island hopping Cebu"
+ ],
+ "k-cb-santonino": [
+  "Basilica del Santo Nino Cebu",
+  "Santo Nino Cebu"
+ ],
+ "k-cb-moalboal": [
+  "Moalboal Cebu",
+  "Moalboal sardine run"
+ ],
+ "k-bh-alona": [
+  "Alona Beach Panglao",
+  "Panglao Bohol beach"
+ ],
+ "k-bh-balicasag": [
+  "Balicasag island",
+  "Balicasag Bohol"
+ ],
+ "k-bh-loboc": [
+  "Loboc River Bohol",
+  "Loboc river cruise"
+ ],
+ "k-bh-tarsier": [
+  "Philippine tarsier",
+  "tarsier Bohol"
+ ],
+ "k-bh-chocolate": [
+  "Chocolate Hills Bohol",
+  "Chocolate Hills"
+ ],
+ "k-cl-freeport": [
+  "Clark Freeport Zone",
+  "Clark Pampanga"
+ ],
+ "k-cl-angeles": [
+  "Angeles City Pampanga",
+  "Holy Rosary Parish Church Angeles"
+ ],
+ "k-cl-pinatubo": [
+  "Mount Pinatubo crater lake",
+  "Pinatubo crater"
+ ],
+ "k-cl-subic": [
+  "Subic Bay",
+  "Subic Bay Freeport"
+ ],
+ "c-seoul-gyeongbok": [
+  "Gyeongbokgung Palace Geunjeongjeon",
+  "Gyeongbokgung Gwanghwamun"
+ ],
+ "c-seoul-bukchon": [
+  "Bukchon Hanok Village",
+  "Bukchon hanok alley Seoul"
+ ],
+ "c-seoul-namsan": [
+  "N Seoul Tower night",
+  "Namsan Seoul Tower city view"
+ ],
+ "c-seoul-hangang": [
+  "Han River Seoul night bridge",
+  "Banpo Bridge Moonlight Rainbow Fountain"
+ ],
+ "c-jeju-udo": [
+  "Udo island Jeju",
+  "Udo Jeju beach"
+ ],
+ "c-jeju-woljeongri": [
+  "Woljeongri beach Jeju",
+  "Gimnyeong beach Jeju"
+ ],
+ "c-hakone-ropeway": [
+  "Hakone Ropeway Owakudani",
+  "Owakudani Hakone"
+ ],
+ "c-kamakura-enoden": [
+  "Enoden Kamakura",
+  "Enoshima Electric Railway"
+ ],
+ "c-yufuin-kinrinko": [
+  "Lake Kinrin Yufuin",
+  "Yufuin Kinrinko"
+ ],
+ "c-yufuin-street": [
+  "Yufuin Yunotsubo street",
+  "Yufuin town Mount Yufu"
+ ],
+ "c-beppu-jigoku": [
+  "Umi Jigoku Beppu",
+  "Beppu hells"
+ ],
+ "c-taipei-jiufen": [
+  "Jiufen old street night",
+  "Jiufen Taiwan"
+ ],
+ "c-taipei-shifen": [
+  "Shifen sky lantern",
+  "Shifen old street railway"
+ ],
+ "c-taipei-yehliu": [
+  "Yehliu Geopark Queen Head",
+  "Yehliu Geopark"
+ ],
+ "c-gwangjang-bindae": [
+  "Gwangjang Market bindaetteok",
+  "Gwangjang Market food stall"
+ ],
+ "c-gwangjang-market": [
+  "Gwangjang Market Seoul",
+  "Gwangjang Market interior"
+ ],
+ "c-jagalchi-hoe": [
+  "Jagalchi Market fish",
+  "Jagalchi fish market Busan"
+ ],
+ "c-dongmun-night": [
+  "Dongmun Market Jeju night market",
+  "Dongmun traditional market Jeju"
+ ],
+ "c-jeonju-nambu-night": [
+  "Jeonju Nambu Market night market",
+  "Nambu Market Jeonju"
+ ],
+ "c-chodang-sundubu": [
+  "Chodang sundubu",
+  "sundubu tofu Gangneung"
+ ],
+ "c-icn-t1-departure": [
+  "Incheon International Airport Terminal 1 departure hall",
+  "Incheon Airport check-in counters"
+ ],
+ "c-icn-t2": [
+  "Incheon Airport Terminal 2",
+  "Incheon Airport terminal 2 interior"
+ ],
+ "c-arex-train": [
+  "AREX express train",
+  "Airport Railroad Express Seoul"
+ ],
+ "c-airport-limousine": [
+  "Korea airport limousine bus",
+  "Incheon airport bus stop"
+ ],
+ "c-power-bank": [
+  "power bank charging",
+  "portable battery charger"
+ ],
+ "c-airport-security": [
+  "airport security check tray",
+  "airport security screening"
+ ],
+ "c-japan-immigration": [
+  "Narita Airport arrival immigration",
+  "Kansai Airport arrival hall"
+ ],
+ "c-travel-insurance": [
+  "airport departure board",
+  "travel suitcase airport"
+ ],
+ "c-departure-board": [
+  "airport departure board flights",
+  "flight information display"
+ ],
+ "c-currency-exchange": [
+  "currency exchange booth",
+  "foreign currency banknotes"
+ ],
+ "c-travel-budget": [
+  "travel planning map notebook",
+  "travel budget planning"
+ ],
+ "c-ktx-train": [
+  "KTX train Korea",
+  "Korail KTX station"
+ ],
+ "c-ic-card": [
+  "Suica card",
+  "Japanese IC card ticket gate"
+ ],
+ "c-japan-taxfree": [
+  "Japan tax free shop sign",
+  "tax-free counter Japan store"
+ ],
+ "c-daegu-seomun": [
+  "Seomun Market Daegu"
+ ],
+ "c-daegu-kimkwangseok": [
+  "Kim Kwang-seok Street Daegu"
+ ],
+ "c-incheon-chinatown": [
+  "Incheon Chinatown"
+ ],
+ "c-incheon-songdo": [
+  "Songdo Central Park"
+ ],
+ "c-kobe-harborland": [
+  "Kobe Harborland night",
+  "Meriken Park Kobe"
+ ],
+ "c-kobe-kitano": [
+  "Kitano Ijinkan Kobe"
+ ],
+ "d-driving-permit": [
+  "international driving permit"
+ ],
+ "d-passport-control": [
+  "automated border control gate airport"
+ ],
+ "d-baggage-claim": [
+  "baggage claim carousel airport"
+ ],
+ "d-flight-delay": [
+  "airport departure board delayed cancelled"
+ ],
+ "d-quarantine-dog": [
+  "airport quarantine detector dog"
+ ],
+ "d-ktx-ticket": [
+  "Korail ticket machine"
+ ],
+ "d-bangkok-airport": [
+  "Suvarnabhumi Airport immigration"
+ ],
+ "d-hanoi-airport": [
+  "Noi Bai International Airport"
+ ],
+ "d-hotel-room": [
+  "hotel room twin beds"
+ ],
+ "d-atm-overseas": [
+  "ATM machine Japan 7-Eleven"
+ ],
+ "d-highway-rest": [
+  "Korea highway rest area"
+ ],
+ "d-airplane-window": [
+  "airplane window wing sky"
+ ],
+ "m-mangwon": [
+  "Mangwon Market Seoul"
+ ],
+ "m-tongin": [
+  "Tongin Market Seoul"
+ ],
+ "m-namdaemun": [
+  "Namdaemun Market"
+ ],
+ "m-bupyeong-kkangtong": [
+  "Bupyeong Kkangtong Market"
+ ],
+ "m-sokcho-market": [
+  "Sokcho Jungang Market",
+  "Sokcho tourist fish market"
+ ],
+ "m-gangneung-market": [
+  "Gangneung Jungang Market"
+ ],
+ "m-suwon-chicken": [
+  "Suwon fried chicken street",
+  "Korean fried chicken"
+ ],
+ "m-chuncheon-dakgalbi": [
+  "dakgalbi Chuncheon"
+ ],
+ "m-andong-jjimdak": [
+  "Andong jjimdak"
+ ],
+ "m-jukdo-market": [
+  "Jukdo Market Pohang"
+ ],
+ "t-suwon-hwaseong": [
+  "Hwaseong Fortress Suwon"
+ ],
+ "t-daejeon": [
+  "Daejeon Expo Bridge",
+  "Hanbit Tower Daejeon"
+ ],
+ "t-gwangju": [
+  "Asia Culture Center Gwangju",
+  "Yangnim-dong Gwangju"
+ ],
+ "t-ulsan": [
+  "Taehwagang National Garden",
+  "Ganjeolgot Ulsan"
+ ],
+ "t-ulleungdo": [
+  "Ulleungdo island"
+ ],
+ "t-hiroshima": [
+  "Itsukushima Shrine torii",
+  "Hiroshima Peace Memorial"
+ ],
+ "t-kanazawa": [
+  "Kenrokuen garden Kanazawa",
+  "Higashi Chaya district"
+ ],
+ "t-nagasaki": [
+  "Nagasaki Glover Garden",
+  "Nagasaki night view Mount Inasa"
+ ],
+ "t-qingdao": [
+  "Qingdao Zhanqiao pier",
+  "Qingdao old town"
+ ],
+ "t-bali": [
+  "Bali rice terrace Tegallalang",
+  "Uluwatu temple Bali"
+ ],
+ "d-duty-free": [
+  "Incheon airport duty free shop",
+  "airport duty free liquor"
+ ],
+ "d-liquids": [
+  "airport security liquids bag",
+  "clear plastic bag toiletries travel"
+ ],
+ "d-passport-lost": [
+  "Korean passport",
+  "passport on table travel"
+ ],
+ "d-china-border": [
+  "Shanghai Bund skyline",
+  "Beijing Forbidden City"
+ ],
+ "d-taiwan": [
+  "Taipei 101 skyline",
+  "Taoyuan airport"
+ ],
+ "d-philippines": [
+  "Manila skyline",
+  "Ninoy Aquino International Airport"
+ ],
+ "d-singapore": [
+  "Singapore Marina Bay Sands",
+  "Changi Airport Jewel"
+ ],
+ "d-malaysia": [
+  "Kuala Lumpur Petronas Towers",
+  "Kota Kinabalu waterfront"
+ ],
+ "d-uk": [
+  "London Tower Bridge",
+  "Heathrow airport terminal"
+ ],
+ "d-japan-taxfree": [
+  "Japan tax free shop sign",
+  "Narita airport departure"
+ ],
+ "m-seomun": [
+  "Seomun Market Daegu",
+  "Daegu night market"
+ ],
+ "m-sinpo": [
+  "Sinpo International Market Incheon",
+  "Sinpo market dakgangjeong"
+ ],
+ "m-gijang": [
+  "Gijang market Busan",
+  "Daebyeon port Gijang"
+ ],
+ "m-olle": [
+  "Seogwipo Maeil Olle Market",
+  "Seogwipo market Jeju"
+ ],
+ "m-tongyeong-jungang": [
+  "Tongyeong Jungang Market",
+  "Gangguan Tongyeong"
+ ],
+ "m-jeongseon": [
+  "Jeongseon Arirang Market",
+  "Jeongseon five day market"
+ ],
+ "m-danyang": [
+  "Danyang Gugyeong Market",
+  "Danyang garlic"
+ ],
+ "m-gyeongdong": [
+  "Gyeongdong Market Seoul",
+  "Seoul Yangnyeongsi herbal medicine market"
+ ],
+ "m-yangdong": [
+  "Yangdong Market Gwangju",
+  "Gwangju traditional market"
+ ],
+ "m-haeundae-market": [
+  "Haeundae Traditional Market",
+  "Haeundae market Busan"
+ ],
+ "t-yangyang": [
+  "Naksansa temple Yangyang",
+  "Hajodae Yangyang"
+ ],
+ "t-jinju": [
+  "Jinjuseong fortress Chokseokru",
+  "Namgang river Jinju lantern"
+ ],
+ "t-yangpyeong": [
+  "Dumulmeori Yangpyeong",
+  "Semiwon Yangpyeong"
+ ],
+ "t-paju": [
+  "Imjingak Paju",
+  "Heyri art valley"
+ ],
+ "t-wonju": [
+  "Sogeumsan suspension bridge Wonju",
+  "Museum SAN Wonju"
+ ],
+ "t-phuket": [
+  "Phuket Patong beach",
+  "Phuket old town"
+ ],
+ "t-pattaya": [
+  "Pattaya beach",
+  "Sanctuary of Truth Pattaya"
+ ],
+ "t-dalat": [
+  "Da Lat Xuan Huong lake",
+  "Da Lat Crazy House"
+ ],
+ "t-boracay": [
+  "Boracay White Beach",
+  "Boracay sunset paraw"
+ ],
+ "t-nara": [
+  "Nara Park deer",
+  "Todaiji Nara"
+ ],
+ "k-gs-museum": [
+  "Gunsan Modern History Museum"
+ ],
+ "k-gs-chowon": [
+  "Chowon Photo Studio Gunsan"
+ ],
+ "k-gs-dongguksa": [
+  "Dongguksa Gunsan temple"
+ ],
+ "k-gs-rail": [
+  "Gyeongam-dong railroad village Gunsan"
+ ],
+ "k-gs-eunpa": [
+  "Eunpa Lake Gunsan"
+ ],
+ "k-gs-market": [
+  "Gunsan public market"
+ ],
+ "k-gs-seonyudo": [
+  "Seonyudo Gunsan",
+  "Gogunsan Islands"
+ ],
+ "k-mp-cable": [
+  "Mokpo Marine Cable Car"
+ ],
+ "k-mp-gohado": [
+  "Gohado Mokpo"
+ ],
+ "k-mp-yudal": [
+  "Yudalsan Mokpo"
+ ],
+ "k-mp-modern": [
+  "Mokpo Modern History Museum former Japanese consulate"
+ ],
+ "k-mp-gatbawi": [
+  "Gatbawi Mokpo"
+ ],
+ "k-mp-peace": [
+  "Peace Plaza Mokpo fountain"
+ ],
+ "k-mp-market": [
+  "Mokpo fish market"
+ ],
+ "k-bl-monkey": [
+  "Ubud Monkey Forest"
+ ],
+ "k-bl-tegallalang": [
+  "Tegallalang rice terraces"
+ ],
+ "k-bl-uluwatu": [
+  "Uluwatu Temple"
+ ],
+ "k-qd-beer": [
+  "Tsingtao Beer Museum"
+ ],
+ "k-qd-zhanqiao": [
+  "Zhanqiao Qingdao"
+ ],
+ "k-qd-badaguan": [
+  "Badaguan Qingdao"
+ ],
+ "k-qd-pichaiyuan": [
+  "Pichaiyuan Qingdao"
+ ],
+ "k-deoksugung": [
+  "Deoksugung Palace"
+ ],
+ "k-museum": [
+  "National Museum of Korea"
+ ],
+ "k-seoulforest": [
+  "Seoul Forest park"
+ ],
+ "k-os-dotonbori": [
+  "Dotonbori Osaka"
+ ],
+ "k-ky-fushimi": [
+  "Fushimi Inari Taisha torii"
+ ],
+ "k-fk-dazaifu": [
+  "Dazaifu Tenmangu"
+ ],
+ "k-tp-jiufen": [
+  "Jiufen Old Street"
+ ],
+ "k-hk-peak": [
+  "Peak Tram Hong Kong"
+ ],
+ "k-nt-vin": [
+  "VinWonders Nha Trang"
+ ],
+ "k-hc-cuchi": [
+  "Cu Chi tunnels"
+ ],
+ "k-kh-liuhe": [
+  "Liuhe Night Market Kaohsiung"
+ ],
+ "k-dy-dodam": [
+  "Dodamsambong Danyang"
+ ],
+ "k-dy-manchunha": [
+  "Mancheonha Skywalk Danyang"
+ ],
+ "k-dy-jando": [
+  "Danyang riverside cliff walkway"
+ ],
+ "k-dy-gosu": [
+  "Gosu Cave Danyang"
+ ],
+ "k-dy-market": [
+  "Danyang market Korea"
+ ],
+ "k-dy-sainam": [
+  "Sainam rock Danyang"
+ ],
+ "k-dy-ondal": [
+  "Ondal tourist site Danyang"
+ ],
+ "k-ph-spacewalk": [
+  "Space Walk Pohang Hwanho park"
+ ],
+ "k-ph-homigot": [
+  "Homigot Hand of Harmony Pohang"
+ ],
+ "k-ph-yeongildae": [
+  "Yeongildae beach Pohang"
+ ],
+ "k-ph-guryongpo": [
+  "Guryongpo Japanese houses street"
+ ],
+ "k-ph-jukdo": [
+  "Jukdo market Pohang"
+ ],
+ "k-ph-igari": [
+  "Igari anchor observatory Pohang"
+ ],
+ "k-ph-canal": [
+  "Pohang canal"
+ ],
+ "k-pk-patong": [
+  "Patong Beach Phuket"
+ ],
+ "k-pk-oldtown": [
+  "Phuket Old Town Thalang Road"
+ ],
+ "k-pk-bigbuddha": [
+  "Big Buddha Phuket"
+ ],
+ "k-pk-promthep": [
+  "Promthep Cape Phuket"
+ ],
+ "k-pk-karon": [
+  "Karon Beach Phuket"
+ ],
+ "k-pk-phiphi": [
+  "Phi Phi islands Maya Bay"
+ ],
+ "k-pk-phangnga": [
+  "Phang Nga Bay limestone"
+ ],
+ "k-nk-glover": [
+  "Glover Garden Nagasaki"
+ ],
+ "k-nk-oura": [
+  "Oura Church Nagasaki"
+ ],
+ "k-nk-inasa": [
+  "Mount Inasa night view Nagasaki"
+ ],
+ "k-nk-peace": [
+  "Nagasaki Peace Statue"
+ ],
+ "k-nk-dejima": [
+  "Dejima Nagasaki"
+ ],
+ "k-nk-chinatown": [
+  "Nagasaki Shinchi Chinatown"
+ ],
+ "k-nk-gunkanjima": [
+  "Hashima Island Gunkanjima"
+ ],
+ "k-sc-seorak-cable": [
+  "Seorak Cable Car Sokcho"
+ ],
+ "k-sc-youngkeum": [
+  "Yeonggeumjeong Sokcho"
+ ],
+ "k-sc-beach": [
+  "Sokcho Beach"
+ ],
+ "k-sc-abai": [
+  "Abai Village Gaetbae Ferry Sokcho"
+ ],
+ "k-sc-market": [
+  "Sokcho Tourist & Fishery Market"
+ ],
+ "k-sc-yeongnang": [
+  "Yeongnangho Lake Sokcho"
+ ],
+ "k-sc-daepo": [
+  "Daepo Port Sokcho"
+ ],
+ "k-dg-eworld": [
+  "E-World & 83 Tower Daegu"
+ ],
+ "k-dg-suseong": [
+  "Suseongmot Lake Daegu"
+ ],
+ "k-dg-kimkwangseok": [
+  "Kim Kwang-seok Street Daegu"
+ ],
+ "k-dg-modern": [
+  "Modern History Alleys & Cheongna Hill Daegu"
+ ],
+ "k-dg-seomun": [
+  "Seomun Market Daegu"
+ ],
+ "k-dg-dongseongno": [
+  "Dongseong-ro Daegu"
+ ],
+ "k-dg-palgong": [
+  "Palgongsan Cable Car Daegu"
+ ],
+ "k-dg-apsan": [
+  "Apsan Observatory Daegu"
+ ],
+ "k-hs-peace": [
+  "Peace Memorial Park Hiroshima"
+ ],
+ "k-hs-castle": [
+  "Hiroshima Castle"
+ ],
+ "k-hs-shukkeien": [
+  "Shukkeien Garden Hiroshima"
+ ],
+ "k-hs-okonomimura": [
+  "Okonomimura Hiroshima"
+ ],
+ "k-hs-itsukushima": [
+  "Itsukushima Shrine Hiroshima"
+ ],
+ "k-hs-misen": [
+  "Miyajima Ropeway (Mt. Misen) Hiroshima"
+ ],
+ "k-kb-nankinmachi": [
+  "Nankinmachi (Chinatown) Kobe"
+ ],
+ "k-kb-motomachi": [
+  "Motomachi Shopping Street Kobe"
+ ],
+ "k-kb-ijinkan": [
+  "Kitano Ijinkan Kobe"
+ ],
+ "k-kb-meriken": [
+  "Meriken Park & Port Tower Kobe"
+ ],
+ "k-kb-harborland": [
+  "Kobe Harborland"
+ ],
+ "k-kb-rokko": [
+  "Mt. Rokko Kobe"
+ ],
+ "k-kb-arima": [
+  "Arima Onsen Kobe"
+ ],
+ "k-cc-skywalk": [
+  "Soyanggang Skywalk Chuncheon",
+  "Soyanggang Skywalk"
+ ],
+ "k-cc-samak-cable": [
+  "Samaksan Lake Cable Car Chuncheon",
+  "Samaksan Lake Cable Car"
+ ],
+ "k-cc-gongjicheon": [
+  "Gongjicheon Recreation Area Chuncheon",
+  "Gongjicheon Recreation Area"
+ ],
+ "k-cc-dakgalbi": [
+  "Chuncheon Myeongdong Dakgalbi Street",
+  "Chuncheon Myeongdong Dakgalbi Street"
+ ],
+ "k-cc-kimyujeong": [
+  "Kim Yu-jeong Literary Village Chuncheon",
+  "Kim Yu-jeong Literary Village"
+ ],
+ "k-cc-soyang-dam": [
+  "Soyanggang Dam Chuncheon",
+  "Soyanggang Dam"
+ ],
+ "k-cc-makguksu": [
+  "Chuncheon Makguksu Museum",
+  "Chuncheon Makguksu Museum"
+ ],
+ "k-ty-cablecar": [
+  "Tongyeong Cable Car",
+  "Tongyeong Cable Car"
+ ],
+ "k-ty-luge": [
+  "Skyline Luge Tongyeong",
+  "Skyline Luge Tongyeong"
+ ],
+ "k-ty-dongpirang": [
+  "Dongpirang Mural Village Tongyeong",
+  "Dongpirang Mural Village"
+ ],
+ "k-ty-jungang": [
+  "Tongyeong Jungang Market",
+  "Tongyeong Jungang Market"
+ ],
+ "k-ty-tongjeyoung": [
+  "Samdo Sugun Tongjeyeong Tongyeong",
+  "Samdo Sugun Tongjeyeong"
+ ],
+ "k-ty-dipirang": [
+  "Dpirang Tongyeong",
+  "Dpirang"
+ ],
+ "k-ty-dala": [
+  "Dala Park Tongyeong",
+  "Dala Park"
+ ],
+ "k-ty-yisunsin": [
+  "Yi Sun-sin Park Tongyeong",
+  "Yi Sun-sin Park Tongyeong"
+ ],
+ "k-br-whitebeach": [
+  "Boracay White Beach",
+  "Boracay White Beach"
+ ],
+ "k-br-dmall": [
+  "D'Mall Boracay",
+  "D'Mall Boracay"
+ ],
+ "k-br-puka": [
+  "Puka Shell Beach Boracay",
+  "Puka Shell Beach"
+ ],
+ "k-br-bulabog": [
+  "Bulabog Beach Boracay",
+  "Bulabog Beach"
+ ],
+ "k-br-luho": [
+  "Mt. Luho View Deck Boracay",
+  "Mt. Luho View Deck"
+ ],
+ "k-br-crystalcove": [
+  "Crystal Cove Island Boracay",
+  "Crystal Cove Island"
+ ],
+ "k-pt-kohlarn": [
+  "Koh Larn (Coral Island) Pattaya",
+  "Koh Larn (Coral Island)"
+ ],
+ "k-pt-sanctuary": [
+  "Sanctuary of Truth Pattaya",
+  "Sanctuary of Truth"
+ ],
+ "k-pt-viewpoint": [
+  "Pattaya Viewpoint (Pratumnak Hill)",
+  "Pattaya Viewpoint (Pratumnak Hill)"
+ ],
+ "k-pt-walking": [
+  "Pattaya Walking Street",
+  "Pattaya Walking Street"
+ ],
+ "k-pt-nongnooch": [
+  "Nong Nooch Tropical Garden Pattaya",
+  "Nong Nooch Tropical Garden"
+ ],
+ "k-pt-jomtien": [
+  "Jomtien Beach Pattaya",
+  "Jomtien Beach"
+ ],
+ "k-pt-beach": [
+  "Pattaya Beach",
+  "Pattaya Beach"
+ ],
+ "k-ul-taehwagang": [
+  "Taehwagang National Garden Ulsan",
+  "Taehwagang National Garden"
+ ],
+ "k-ul-daewangam": [
+  "Daewangam Park Ulsan",
+  "Daewangam Park"
+ ],
+ "k-ul-ganjeolgot": [
+  "Ganjeolgot Cape Ulsan",
+  "Ganjeolgot Cape"
+ ],
+ "k-ul-jangsaengpo": [
+  "Jangsaengpo Whale Culture Village Ulsan",
+  "Jangsaengpo Whale Culture Village"
+ ],
+ "k-ul-bridge_view": [
+  "Ulsandaegyo Observatory",
+  "Ulsandaegyo Observatory"
+ ],
+ "k-ul-alps": [
+  "Yeongnam Alps Complex Welcome Center Ulsan",
+  "Yeongnam Alps Complex Welcome Center"
+ ],
+ "k-ul-eonyang_bulgogi": [
+  "Eonyang Bulgogi Special Zone Ulsan",
+  "Eonyang Bulgogi Special Zone"
+ ],
+ "k-ul-bangeojin": [
+  "Bangeojin Live Fish Center Ulsan",
+  "Bangeojin Live Fish Center"
+ ],
+ "k-dm-juknokwon": [
+  "Juknokwon Bamboo Garden Damyang",
+  "Juknokwon Bamboo Garden"
+ ],
+ "k-dm-gwanbang": [
+  "Gwanbangjerim Forest Damyang",
+  "Gwanbangjerim Forest"
+ ],
+ "k-dm-noodle": [
+  "Damyang Noodle Street",
+  "Damyang Noodle Street"
+ ],
+ "k-dm-metasequoia": [
+  "Damyang Metasequoia-lined Road",
+  "Damyang Metasequoia-lined Road"
+ ],
+ "k-dm-metaprovence": [
+  "Damyang Meta Provence",
+  "Damyang Meta Provence"
+ ],
+ "k-dm-soswaewon": [
+  "Soswaewon Garden Damyang",
+  "Soswaewon Garden"
+ ],
+ "k-dm-gasa": [
+  "Korea Gasa Literature Museum Damyang",
+  "Korea Gasa Literature Museum"
+ ],
+ "k-dl-xuanhuong": [
+  "Xuan Huong Lake Da Lat",
+  "Xuan Huong Lake"
+ ],
+ "k-dl-nightmarket": [
+  "Da Lat Night Market",
+  "Da Lat Night Market"
+ ],
+ "k-dl-cathedral": [
+  "Da Lat Cathedral (Chicken Church)",
+  "Da Lat Cathedral (Chicken Church)"
+ ],
+ "k-dl-crazyhouse": [
+  "Crazy House (Hang Nga Villa) Da Lat",
+  "Crazy House (Hang Nga Villa)"
+ ],
+ "k-dl-datanla": [
+  "Datanla Waterfall Da Lat",
+  "Datanla Waterfall"
+ ],
+ "k-dl-truclam": [
+  "Truc Lam Monastery & Robin Hill Cable Car Da Lat",
+  "Truc Lam Monastery & Robin Hill Cable Car"
+ ],
+ "k-dl-tuyenlam": [
+  "Tuyen Lam Lake Da Lat",
+  "Tuyen Lam Lake"
+ ],
+ "k-dl-langbiang": [
+  "Lang Biang Mountain Da Lat",
+  "Lang Biang Mountain"
+ ],
+ "k-ha-yumoto": [
+  "Hakone-Yumoto Onsen Street",
+  "Hakone-Yumoto Onsen Street"
+ ],
+ "k-ha-tozan": [
+  "Hakone Tozan Train",
+  "Hakone Tozan Train"
+ ],
+ "k-ha-cablecar": [
+  "Hakone Tozan Cable Car",
+  "Hakone Tozan Cable Car"
+ ],
+ "k-ha-ropeway": [
+  "Hakone Ropeway",
+  "Hakone Ropeway"
+ ],
+ "k-ha-owakudani": [
+  "Owakudani Hakone",
+  "Owakudani"
+ ],
+ "k-ha-cruise": [
+  "Lake Ashi Pirate Ship Hakone",
+  "Lake Ashi Pirate Ship"
+ ],
+ "k-ha-shrine": [
+  "Hakone Shrine",
+  "Hakone Shrine"
+ ],
+ "b-hallasan": [
+  "Hallasan Yeongsil",
+  "Hallasan Jeju mountain"
+ ],
+ "k-gp-nami": [
+  "Nami Island",
+  "Nami Island Gapyeong Korea"
+ ],
+ "k-gp-morningcalm": [
+  "The Garden of Morning Calm",
+  "The Garden of Morning Calm Gapyeong Korea"
+ ],
+ "k-gp-jarasum": [
+  "Jarasum Island",
+  "Jarasum Island Gapyeong Korea"
+ ],
+ "k-gp-petitefrance": [
+  "Petite France",
+  "Petite France Gapyeong Korea"
+ ],
+ "k-gp-railbike": [
+  "Gapyeong Rail Bike",
+  "Gapyeong Rail Bike Gapyeong Korea"
+ ],
+ "k-gp-jat-forest": [
+  "Jatyanggi Purunsup Forest",
+  "Jatyanggi Purunsup Forest Gapyeong Korea"
+ ],
+ "k-gp-jat-market": [
+  "Gapyeong Jatgoeul Traditional Market",
+  "Gapyeong Jatgoeul Traditional Market Gapyeong Korea"
+ ],
+ "k-ic-chinatown": [
+  "Incheon Chinatown",
+  "Incheon Chinatown Incheon Korea"
+ ],
+ "k-ic-jjajang-museum": [
+  "Jajangmyeon Museum",
+  "Jajangmyeon Museum Incheon Korea"
+ ],
+ "k-ic-fairytale": [
+  "Songwol-dong Fairy Tale Village",
+  "Songwol-dong Fairy Tale Village Incheon Korea"
+ ],
+ "k-ic-gaehangjang": [
+  "Gaehangjang Open Port Street",
+  "Gaehangjang Open Port Street Incheon Korea"
+ ],
+ "k-ic-wolmi-train": [
+  "Wolmi Sea Train",
+  "Wolmi Sea Train Incheon Korea"
+ ],
+ "k-ic-sinpo-market": [
+  "Sinpo International Market",
+  "Sinpo International Market Incheon Korea"
+ ],
+ "k-ic-songdo-park": [
+  "Songdo Central Park",
+  "Songdo Central Park Incheon Korea"
+ ],
+ "k-ic-sorae": [
+  "Sorae Port",
+  "Sorae Port Incheon Korea"
+ ],
+ "k-nr-park": [
+  "Nara Park",
+  "Nara Park Nara Japan"
+ ],
+ "k-nr-kofukuji": [
+  "Kofuku-ji Temple",
+  "Kofuku-ji Temple Nara Japan"
+ ],
+ "k-nr-museum": [
+  "Nara National Museum",
+  "Nara National Museum Nara Japan"
+ ],
+ "k-nr-isuien": [
+  "Isui-en Garden",
+  "Isui-en Garden Nara Japan"
+ ],
+ "k-nr-todaiji": [
+  "Todai-ji Temple",
+  "Todai-ji Temple Nara Japan"
+ ],
+ "k-nr-kasuga": [
+  "Kasuga Taisha Shrine",
+  "Kasuga Taisha Shrine Nara Japan"
+ ],
+ "k-nr-wakakusa": [
+  "Mt. Wakakusa",
+  "Mt. Wakakusa Nara Japan"
+ ],
+ "k-nr-naramachi": [
+  "Naramachi",
+  "Naramachi Nara Japan"
+ ],
+ "k-kz-station": [
+  "Kanazawa Stn Tsuzumi-mon Gate",
+  "Kanazawa Stn Tsuzumi-mon Gate Kanazawa Japan"
+ ],
+ "k-kz-omicho": [
+  "Omicho Market",
+  "Omicho Market Kanazawa Japan"
+ ],
+ "k-kz-kenrokuen": [
+  "Kenrokuen Garden",
+  "Kenrokuen Garden Kanazawa Japan"
+ ],
+ "k-kz-castle": [
+  "Kanazawa Castle Park",
+  "Kanazawa Castle Park Kanazawa Japan"
+ ],
+ "k-kz-21museum": [
+  "21st Century Museum of Contemporary Art",
+  "21st Century Museum of Contemporary Art Kanazawa Japan"
+ ],
+ "k-kz-nagamachi": [
+  "Nagamachi Samurai District",
+  "Nagamachi Samurai District Kanazawa Japan"
+ ],
+ "k-kz-higashichaya": [
+  "Higashi Chaya District",
+  "Higashi Chaya District Kanazawa Japan"
+ ],
+ "k-ad-hahoe": [
+  "Andong Hahoe Village",
+  "Andong Hahoe Village Andong Korea"
+ ],
+ "k-ad-woryeong": [
+  "Andong Woryeonggyo Bridge",
+  "Andong Woryeonggyo Bridge Andong Korea"
+ ],
+ "k-ad-dosan": [
+  "Andong Dosanseowon",
+  "Andong Dosanseowon Andong Korea"
+ ],
+ "k-ad-byeongsan": [
+  "Andong Byeongsanseowon",
+  "Andong Byeongsanseowon Andong Korea"
+ ],
+ "k-ad-jjimdak": [
+  "Andong Old Market Jjimdak Alley",
+  "Andong Old Market Jjimdak Alley Andong Korea"
+ ],
+ "k-ad-bongjeong": [
+  "Andong Bongjeongsa Temple",
+  "Andong Bongjeongsa Temple Andong Korea"
+ ],
+ "k-ad-manhyu": [
+  "Andong Manhyujeong Pavilion",
+  "Andong Manhyujeong Pavilion Andong Korea"
+ ],
+ "k-ad-folk": [
+  "Andong Folk Village",
+  "Andong Folk Village Andong Korea"
+ ],
+ "k-nh-german": [
+  "Namhae German Village",
+  "Namhae German Village Namhae Korea"
+ ],
+ "k-nh-darangi": [
+  "Namhae Gacheon Darangi Village",
+  "Namhae Gacheon Darangi Village Namhae Korea"
+ ],
+ "k-nh-boriam": [
+  "Namhae Geumsan Boriam Hermitage",
+  "Namhae Geumsan Boriam Hermitage Namhae Korea"
+ ],
+ "k-nh-sangju": [
+  "Namhae Sangju Eunmorae Beach",
+  "Namhae Sangju Eunmorae Beach Namhae Korea"
+ ],
+ "k-nh-garden": [
+  "Namhae House N Garden",
+  "Namhae House N Garden Namhae Korea"
+ ],
+ "k-nh-market": [
+  "Namhae Traditional Market",
+  "Namhae Traditional Market Namhae Korea"
+ ],
+ "k-nh-jukbang": [
+  "Jijok Strait Jukbangnyeom Weirs",
+  "Jijok Strait Jukbangnyeom Weirs Namhae Korea"
+ ],
+ "k-nh-seolli": [
+  "Namhae Seolli Skywalk",
+  "Namhae Seolli Skywalk Namhae Korea"
+ ],
+ "k-km-castle": [
+  "Kumamoto Castle",
+  "Kumamoto Castle Kumamoto Japan"
+ ],
+ "k-km-josaien": [
+  "Sakuranobaba Josaien",
+  "Sakuranobaba Josaien Kumamoto Japan"
+ ],
+ "k-km-arcade": [
+  "Shimotori & Kamitori Arcades",
+  "Shimotori & Kamitori Arcades Kumamoto Japan"
+ ],
+ "k-km-kumamon": [
+  "Kumamon Square",
+  "Kumamon Square Kumamoto Japan"
+ ],
+ "k-km-station": [
+  "Kumamoto Station",
+  "Kumamoto Station Kumamoto Japan"
+ ],
+ "k-km-suizenji": [
+  "Suizenji Jojuen Garden",
+  "Suizenji Jojuen Garden Kumamoto Japan"
+ ],
+ "k-km-kusasenri": [
+  "Aso Kusasenri-ga-hama",
+  "Aso Kusasenri-ga-hama Kumamoto Japan"
+ ],
+ "k-km-kurokawa": [
+  "Kurokawa Onsen",
+  "Kurokawa Onsen Kumamoto Japan"
+ ],
+ "k-yk-mm21": [
+  "Minato Mirai 21",
+  "Minato Mirai 21 Yokohama Japan"
+ ],
+ "k-yk-aircabin": [
+  "Yokohama Air Cabin",
+  "Yokohama Air Cabin Yokohama Japan"
+ ],
+ "k-yk-cupnoodle": [
+  "CUPNOODLES Museum Yokohama",
+  "CUPNOODLES Museum Yokohama Yokohama Japan"
+ ],
+ "k-yk-akarenga": [
+  "Yokohama Red Brick Warehouse",
+  "Yokohama Red Brick Warehouse Yokohama Japan"
+ ],
+ "k-yk-osanbashi": [
+  "Osanbashi Pier",
+  "Osanbashi Pier Yokohama Japan"
+ ],
+ "k-yk-yamashita": [
+  "Yamashita Park",
+  "Yamashita Park Yokohama Japan"
+ ],
+ "k-yk-chinatown": [
+  "Yokohama Chinatown",
+  "Yokohama Chinatown Yokohama Japan"
+ ],
+ "k-yk-sankeien": [
+  "Sankeien Garden",
+  "Sankeien Garden Yokohama Japan"
+ ],
+ "k-dj-hanbat": [
+  "Daejeon Hanbat Arboretum",
+  "Daejeon Hanbat Arboretum Korea"
+ ],
+ "k-dj-hanbit": [
+  "Daejeon Expo Hanbit Tower",
+  "Daejeon Expo Hanbit Tower Korea"
+ ],
+ "k-dj-science": [
+  "National Science Museum",
+  "National Science Museum Korea"
+ ],
+ "k-dj-jangtae": [
+  "Daejeon Jangtaesan Forest",
+  "Daejeon Jangtaesan Forest Korea"
+ ],
+ "k-dj-daecheong": [
+  "Daejeon Daecheong Dam",
+  "Daejeon Daecheong Dam Korea"
+ ],
+ "k-dj-gyejok": [
+  "Daejeon Gyejoksan Red Clay Trail",
+  "Daejeon Gyejoksan Red Clay Trail Korea"
+ ],
+ "k-dj-footbath": [
+  "Yuseong Hot Spring Foot Spa",
+  "Yuseong Hot Spring Foot Spa Korea"
+ ],
+ "k-dj-jungang": [
+  "Daejeon Jungang Market",
+  "Daejeon Jungang Market Korea"
+ ],
+ "k-wj-museumsan": [
+  "Wonju Museum SAN",
+  "Wonju Museum SAN Korea"
+ ],
+ "k-wj-sogeumsan": [
+  "Wonju Sogeumsan Grand Valley",
+  "Wonju Sogeumsan Grand Valley Korea"
+ ],
+ "k-wj-guryongsa": [
+  "Chiaksan Guryongsa Temple",
+  "Chiaksan Guryongsa Temple Korea"
+ ],
+ "k-wj-gamyeong": [
+  "Wonju Gangwon Gamyeong",
+  "Wonju Gangwon Gamyeong Korea"
+ ],
+ "k-wj-market": [
+  "Wonju Jungang Market",
+  "Wonju Jungang Market Korea"
+ ],
+ "k-wj-bangye": [
+  "Wonju Bangye-ri Ginkgo Tree",
+  "Wonju Bangye-ri Ginkgo Tree Korea"
+ ],
+ "k-wj-hanji": [
+  "Wonju Hanji Theme Park",
+  "Wonju Hanji Theme Park Korea"
+ ],
+ "k-mk-irabu": [
+  "Irabu Bridge",
+  "Irabu Bridge Japan"
+ ],
+ "k-mk-17end": [
+  "Shimoji 17END",
+  "Shimoji 17END Japan"
+ ],
+ "k-mk-tooriike": [
+  "Tooriike Ponds",
+  "Tooriike Ponds Japan"
+ ],
+ "k-mk-maehama": [
+  "Yonaha Maehama Beach",
+  "Yonaha Maehama Beach Japan"
+ ],
+ "k-mk-kurima": [
+  "Kurima Bridge",
+  "Kurima Bridge Japan"
+ ],
+ "k-mk-hennazaki": [
+  "Cape Higashi-Hennazaki",
+  "Cape Higashi-Hennazaki Japan"
+ ],
+ "k-mk-sunayama": [
+  "Sunayama Beach",
+  "Sunayama Beach Japan"
+ ],
+ "k-mk-ikema": [
+  "Ikema Bridge",
+  "Ikema Bridge Japan"
+ ],
+ "k-zj-tianmen": [
+  "Tianmen Mountain",
+  "Tianmen Mountain China"
+ ],
+ "k-zj-jinbian": [
+  "Golden Whip Stream",
+  "Golden Whip Stream China"
+ ],
+ "k-zj-yuanjiajie": [
+  "Yuanjiajie & Bailong Elevator",
+  "Yuanjiajie & Bailong Elevator China"
+ ],
+ "k-zj-huangshizhai": [
+  "Huangshi Village",
+  "Huangshi Village China"
+ ],
+ "k-zj-tianzi": [
+  "Tianzi Mountain",
+  "Tianzi Mountain China"
+ ],
+ "k-zj-shili": [
+  "Ten-Mile Gallery",
+  "Ten-Mile Gallery China"
+ ],
+ "k-zj-canyon": [
+  "Grand Canyon Glass Bridge",
+  "Grand Canyon Glass Bridge China"
+ ],
+ "k-cj-cheongnamdae": [
+  "Cheongnamdae",
+  "Cheongnamdae Korea"
+ ],
+ "k-cj-munui": [
+  "Cheongju Munui Cultural Heritage Complex",
+  "Cheongju Munui Cultural Heritage Complex Korea"
+ ],
+ "k-cj-sangdang": [
+  "Cheongju Sangdangsanseong Fortress",
+  "Cheongju Sangdangsanseong Fortress Korea"
+ ],
+ "k-cj-suamgol": [
+  "Suamgol Mural Village",
+  "Suamgol Mural Village Korea"
+ ],
+ "k-cj-mmca": [
+  "MMCA Cheongju",
+  "MMCA Cheongju Korea"
+ ],
+ "k-cj-seongan": [
+  "Cheongju Seongan-gil",
+  "Cheongju Seongan-gil Korea"
+ ],
+ "k-cj-yukgeori": [
+  "Cheongju Yukgeori Market",
+  "Cheongju Yukgeori Market Korea"
+ ],
+ "k-cj-seomun": [
+  "Cheongju Seomun Market Samgyeopsal Street",
+  "Cheongju Seomun Market Samgyeopsal Street Korea"
+ ],
+ "k-pj-majang": [
+  "Paju Majang Lake Suspension Bridge",
+  "Paju Majang Lake Suspension Bridge Korea"
+ ],
+ "k-pj-imjingak": [
+  "Paju Imjingak Peace Nuri",
+  "Paju Imjingak Peace Nuri Korea"
+ ],
+ "k-pj-gondola": [
+  "Paju Imjingak Peace Gondola",
+  "Paju Imjingak Peace Gondola Korea"
+ ],
+ "k-pj-dmz": [
+  "Paju DMZ 3rd Tunnel",
+  "Paju DMZ 3rd Tunnel Korea"
+ ],
+ "k-pj-gamak": [
+  "Paju Gamaksan Suspension Bridge",
+  "Paju Gamaksan Suspension Bridge Korea"
+ ],
+ "k-pj-heyri": [
+  "Paju Heyri Art Valley",
+  "Paju Heyri Art Valley Korea"
+ ],
+ "k-pj-wisdom": [
+  "Paju Book City Forest of Wisdom",
+  "Paju Book City Forest of Wisdom Korea"
+ ],
+ "k-sd-zuihoden": [
+  "Zuihoden Mausoleum",
+  "Zuihoden Mausoleum Japan"
+ ],
+ "k-sd-castle": [
+  "Sendai Castle Ruins",
+  "Sendai Castle Ruins Japan"
+ ],
+ "k-sd-jozenji": [
+  "Jozenji-dori Avenue",
+  "Jozenji-dori Avenue Japan"
+ ],
+ "k-sd-gyutan": [
+  "Sendai Stn Gyutan Street",
+  "Sendai Stn Gyutan Street Japan"
+ ],
+ "k-sd-zuiganji": [
+  "Zuiganji Temple",
+  "Zuiganji Temple Japan"
+ ],
+ "k-sd-godaido": [
+  "Matsushima Godaido",
+  "Matsushima Godaido Japan"
+ ],
+ "k-sd-oshima": [
+  "Ojima Island",
+  "Ojima Island Japan"
+ ],
+ "k-sd-akiu": [
+  "Akiu Onsen",
+  "Akiu Onsen Japan"
+ ],
+ "k-ml-intramuros": [
+  "Intramuros",
+  "Intramuros Philippines"
+ ],
+ "k-ml-fortsantiago": [
+  "Fort Santiago",
+  "Fort Santiago Philippines"
+ ],
+ "k-ml-sanagustin": [
+  "San Agustin Church",
+  "San Agustin Church Philippines"
+ ],
+ "k-ml-rizal": [
+  "Rizal Park (Luneta)",
+  "Rizal Park (Luneta) Philippines"
+ ],
+ "k-ml-baywalk": [
+  "Manila Bay Baywalk",
+  "Manila Bay Baywalk Philippines"
+ ],
+ "k-ml-binondo": [
+  "Binondo Chinatown",
+  "Binondo Chinatown Philippines"
+ ],
+ "k-ml-ayala": [
+  "Ayala Triangle Gardens",
+  "Ayala Triangle Gardens Philippines"
+ ],
+ "k-ml-bgc": [
+  "Bonifacio High Street",
+  "Bonifacio High Street Philippines"
+ ],
+ "k-sc-garden": [
+  "Suncheonman National Garden",
+  "Suncheonman National Garden Korea"
+ ],
+ "k-sc-wetland": [
+  "Suncheonman Bay Wetland",
+  "Suncheonman Bay Wetland Korea"
+ ],
+ "k-sc-naganeupseong": [
+  "Suncheon Naganeupseong Folk Village",
+  "Suncheon Naganeupseong Folk Village Korea"
+ ],
+ "k-sc-utjang": [
+  "Suncheon Utjang Market",
+  "Suncheon Utjang Market Korea"
+ ],
+ "k-sc-seonamsa": [
+  "Suncheon Seonamsa Temple",
+  "Suncheon Seonamsa Temple Korea"
+ ],
+ "k-sc-openset": [
+  "Suncheon Open Set",
+  "Suncheon Open Set Korea"
+ ],
+ "k-sw-haenggung": [
+  "Hwaseong Haenggung Palace",
+  "Hwaseong Haenggung Palace Korea"
+ ],
+ "k-sw-hwaseong": [
+  "Suwon Hwaseong Fortress Wall Walk",
+  "Suwon Hwaseong Fortress Wall Walk Korea"
+ ],
+ "k-sw-haenggungdong": [
+  "Suwon Haenggung-dong Mural Village",
+  "Suwon Haenggung-dong Mural Village Korea"
+ ],
+ "k-sw-tongdak": [
+  "Suwon Fried Chicken Street",
+  "Suwon Fried Chicken Street Korea"
+ ],
+ "k-sw-paldal": [
+  "Suwon Paldalmun Market",
+  "Suwon Paldalmun Market Korea"
+ ],
+ "k-sw-jidong": [
+  "Suwon Jidong Market Sundae Alley",
+  "Suwon Jidong Market Sundae Alley Korea"
+ ],
+ "k-sw-hwaryeong": [
+  "Suwon Hwaryeongjeon Shrine",
+  "Suwon Hwaryeongjeon Shrine Korea"
+ ],
+ "k-yf-station": [
+  "Yufuin Station",
+  "Yufuin Station Japan"
+ ],
+ "k-yf-bus": [
+  "Yufuin Bus Center",
+  "Yufuin Bus Center Japan"
+ ],
+ "k-yf-yunotsubo": [
+  "Yunotsubo Street",
+  "Yunotsubo Street Japan"
+ ],
+ "k-yf-kinrinko": [
+  "Lake Kinrin",
+  "Lake Kinrin Japan"
+ ],
+ "k-yf-unagi": [
+  "Unagihime Shrine",
+  "Unagihime Shrine Japan"
+ ],
+ "k-yf-yufudake": [
+  "Mt. Yufu",
+  "Mt. Yufu Japan"
+ ],
+ "k-sm-bigbuddha": [
+  "Big Buddha (Wat Phra Yai)",
+  "Big Buddha (Wat Phra Yai) Thailand"
+ ],
+ "k-sm-namuang": [
+  "Na Muang Waterfall",
+  "Na Muang Waterfall Thailand"
+ ],
+ "k-sm-safari": [
+  "Namuang Safari Park",
+  "Namuang Safari Park Thailand"
+ ],
+ "k-sm-hintahinyai": [
+  "Hin Ta Hin Yai",
+  "Hin Ta Hin Yai Thailand"
+ ],
+ "k-sm-khunaram": [
+  "Wat Khunaram",
+  "Wat Khunaram Thailand"
+ ],
+ "k-sm-angthong": [
+  "Ang Thong Marine Park",
+  "Ang Thong Marine Park Thailand"
+ ],
+ "k-bj-forbidden": [
+  "Forbidden City",
+  "Forbidden City Beijing"
+ ],
+ "k-bj-tiananmen": [
+  "Tiananmen Square",
+  "Tiananmen Square Beijing"
+ ],
+ "k-bj-shichahai": [
+  "Shichahai",
+  "Shichahai Beijing"
+ ],
+ "k-bj-tiantan": [
+  "Temple of Heaven",
+  "Temple of Heaven Beijing"
+ ],
+ "k-bj-summerpalace": [
+  "Summer Palace",
+  "Summer Palace Beijing"
+ ],
+ "k-bj-badaling": [
+  "Badaling Great Wall",
+  "Badaling Great Wall Beijing"
+ ],
+ "k-sa-church": [
+  "Sa Pa Stone Church",
+  "Sa Pa Stone Church Sapa Vietnam"
+ ],
+ "k-sa-hamrong": [
+  "Ham Rong Mountain",
+  "Ham Rong Mountain Sapa Vietnam"
+ ],
+ "k-sa-fansipan": [
+  "Fansipan",
+  "Fansipan Sapa Vietnam"
+ ],
+ "k-sa-catcat": [
+  "Cat Cat Village",
+  "Cat Cat Village Sapa Vietnam"
+ ],
+ "k-sa-tavan": [
+  "Ta Van Village",
+  "Ta Van Village Sapa Vietnam"
+ ],
+ "k-sa-silverfall": [
+  "Silver Waterfall (Thac Bac)",
+  "Silver Waterfall (Thac Bac) Sapa Vietnam"
+ ],
+ "k-sa-oquyho": [
+  "O Quy Ho Pass",
+  "O Quy Ho Pass Sapa Vietnam"
+ ],
+ "k-jc-uirimji": [
+  "Uirimji Reservoir",
+  "Uirimji Reservoir Jecheon Korea"
+ ],
+ "k-jc-museum": [
+  "Uirimji History Museum",
+  "Uirimji History Museum Jecheon Korea"
+ ],
+ "k-jc-cablecar": [
+  "Cheongpung Lake Cable Car",
+  "Cheongpung Lake Cable Car Jecheon Korea"
+ ],
+ "k-jc-cheongpung": [
+  "Cheongpung Cultural Heritage Complex",
+  "Cheongpung Cultural Heritage Complex Jecheon Korea"
+ ],
+ "k-jc-oksunbong": [
+  "Oksunbong Suspension Bridge",
+  "Oksunbong Suspension Bridge Jecheon Korea"
+ ],
+ "k-jc-baeron": [
+  "Baeron Holy Site",
+  "Baeron Holy Site Jecheon Korea"
+ ],
+ "k-jc-jungang": [
+  "Jungang Market",
+  "Jungang Market Jecheon Korea"
+ ],
+ "k-pc-sanjeong": [
+  "Sanjeong Lake",
+  "Sanjeong Lake Pocheon Korea"
+ ],
+ "k-pc-artvalley": [
+  "Art Valley",
+  "Art Valley Pocheon Korea"
+ ],
+ "k-pc-herbisland": [
+  "Herb Island",
+  "Herb Island Pocheon Korea"
+ ],
+ "k-pc-arboretum": [
+  "Korea National Arboretum",
+  "Korea National Arboretum Pocheon Korea"
+ ],
+ "k-pc-bidulgi": [
+  "Bidulginang Falls",
+  "Bidulginang Falls Pocheon Korea"
+ ],
+ "k-pc-skybridge": [
+  "Hantangang Sky Bridge",
+  "Hantangang Sky Bridge Pocheon Korea"
+ ],
+ "k-pc-galbi": [
+  "Idong Galbi Village",
+  "Idong Galbi Village Pocheon Korea"
+ ],
+ "k-pc-sansawon": [
+  "Sansawon",
+  "Sansawon Pocheon Korea"
+ ],
+ "b-phuquoc": [
+  "Phu Quoc beach",
+  "Sao beach Phu Quoc"
+ ],
+ "b-phuquoc2": [
+  "Phu Quoc cable car",
+  "Duong Dong night market"
+ ],
+ "b-yufuin": [
+  "Yufuin no Mori train"
+ ],
+ "b-yufuin2": [
+  "Lake Kinrin Yufuin",
+  "Yufuin Mount Yufu"
+ ],
+ "b-shanghai": [
+  "Shanghai Bund night"
+ ],
+ "b-shanghai2": [
+  "Zhujiajiao ancient town",
+  "Zhujiajiao canal"
+ ],
+ "b-guam": [
+  "Guam road car",
+  "Guam Two Lovers Point"
+ ],
+ "b-guam2": [
+  "Inarajan natural pool Guam",
+  "Tumon bay Guam"
+ ],
+ "b-1204-buyeo": [
+  "Baekje Cultural Land Buyeo",
+  "Baekje Cultural Complex",
+  "백제문화단지"
+ ],
+ "b-1204-shirakawago": [
+  "Shirakawa-go winter snow gassho",
+  "Ogimachi village snow",
+  "Shirakawa-go"
+ ],
+ "b-1204-yufuin-food": [
+  "Yufuin food",
+  "Yunotsubo street Yufuin",
+  "toriten Oita",
+  "dango jiru Oita"
+ ],
+ "b-1204-cny": [
+  "Renminbi banknotes",
+  "Chinese yuan banknotes",
+  "100 yuan note"
+ ],
+ "b-1204-miyako": [
+  "Irabu Ohashi bridge",
+  "Miyako island road",
+  "Kurima bridge Miyakojima"
+ ],
+ "k-by-land": [
+  "Sabigung Baekje Cultural Land",
+  "백제문화단지 사비궁"
+ ],
+ "k-by-busosan": [
+  "Busosanseong Buyeo",
+  "Nakhwaam Buyeo",
+  "낙화암"
+ ],
+ "k-by-jeongnimsa": [
+  "Jeongnimsa pagoda Buyeo",
+  "정림사지"
+ ],
+ "k-by-gungnamji": [
+  "Gungnamji pond Buyeo",
+  "궁남지"
+ ],
+ "k-by-museum": [
+  "Buyeo National Museum",
+  "국립부여박물관"
+ ],
+ "k-by-tombs": [
+  "Neungsan-ri tombs Buyeo",
+  "부여 왕릉원"
+ ],
+ "k-tky-ogimachi": [
+  "Ogimachi Shirakawa village",
+  "Shirakawa-go gassho houses"
+ ],
+ "k-tky-sanmachi": [
+  "Sanmachi Suji Takayama",
+  "Takayama old town"
+ ],
+ "k-tky-jinya": [
+  "Takayama Jinya"
+ ],
+ "k-tky-morningmarket": [
+  "Takayama morning market Miyagawa"
+ ],
+ "k-tky-hidanosato": [
+  "Hida Folk Village Takayama"
+ ],
+ "k-tky-viewpoint": [
+  "Shirakawa-go observation deck view",
+  "Shiroyama viewpoint Shirakawa"
+ ],
+ "b-1205-paju-food": [
+  "두부전골",
+  "dubu jeongol",
+  "dubu gui tofu Korea"
+ ],
+ "b-1205-paju-heyri": [
+  "Heyri Art Valley",
+  "헤이리"
+ ],
+ "b-1205-jecheon-uirim": [
+  "Uirimji Jecheon",
+  "의림지"
+ ],
+ "b-1205-jecheon-lake": [
+  "Cheongpung lake Jecheon",
+  "청풍호",
+  "Cheongpung cable car"
+ ],
+ "b-1205-cheongnamdae": [
+  "Cheongnamdae",
+  "청남대"
+ ],
+ "b-1205-daecheong": [
+  "Daecheong Lake Cheongju",
+  "대청호"
+ ],
+ "b-1205-forbidden": [
+  "Forbidden City Meridian Gate",
+  "Forbidden City Beijing winter"
+ ],
+ "b-1205-dalat-crazy": [
+  "Crazy House Da Lat",
+  "Hang Nga guesthouse"
+ ],
+ "d1205-onyang": [
+  "Onyang hot spring",
+  "온양온천",
+  "Onyang Oncheon station"
+ ],
+ "d1205-hyeonchung": [
+  "Hyeonchungsa Asan",
+  "현충사"
+ ],
+ "d1205-oeam": [
+  "Oeam Folk Village",
+  "외암마을",
+  "Oeam village Asan winter"
+ ],
+ "d1205-gongseri": [
+  "Gongseri Catholic Church",
+  "공세리성당"
+ ],
+ "d1205-sinjeong": [
+  "Sinjeong lake Asan",
+  "신정호"
+ ],
+ "d1205-ginkgo": [
+  "Asan ginkgo tree road",
+  "아산 은행나무길",
+  "Gokgyocheon Asan"
+ ],
+ "d1205-onyang-museum": [
+  "Onyang Folk Museum",
+  "온양민속박물관"
+ ],
+ "d1205-jijunghae": [
+  "아산 지중해마을",
+  "Tangjeong Mediterranean village"
+ ],
+ "d1205-onyang-market": [
+  "온양온천시장",
+  "Onyang market Asan"
+ ],
+ "d1205-kake": [
+  "kake udon Sanuki",
+  "かけうどん 讃岐"
+ ],
+ "d1205-bukkake": [
+  "bukkake udon",
+  "ぶっかけうどん"
+ ],
+ "d1205-kamaage": [
+  "kamaage udon Kagawa",
+  "釜揚げうどん",
+  "kamatama udon"
+ ],
+ "d1205-udonshop": [
+  "Sanuki udon shop Kagawa",
+  "讃岐うどん 製麺所",
+  "udon self service Takamatsu"
+ ],
+ "d1205-takamatsu": [
+  "Takamatsu station Kagawa",
+  "Takamatsu Marugamemachi shopping street"
+ ],
+ "d1205-stpaul": [
+  "Ruins of St. Paul's Macau",
+  "Ruinas de Sao Paulo Macau"
+ ],
+ "d1205-senado": [
+  "Senado Square Macau",
+  "Largo do Senado"
+ ],
+ "d1205-mtower": [
+  "Macau Tower",
+  "Torre de Macau"
+ ],
+ "d1205-taipa": [
+  "Taipa Village Macau",
+  "Rua do Cunha"
+ ],
+ "d1205-pataca": [
+  "Macau street currency exchange",
+  "Macau Guia Fortress lighthouse"
+ ],
+ "b-1205-miyako2": [
+  "Higashi-hennazaki Miyakojima",
+  "Kurima Bridge Miyako",
+  "Miyakojima beach Yonaha Maehama"
+ ],
+ "b-1206-taehwagang": [
+  "Taehwagang bamboo forest Ulsan",
+  "Simnidaebat Ulsan",
+  "태화강 십리대숲"
+ ],
+ "b-1206-basashi": [
+  "basashi Kumamoto",
+  "馬刺し"
+ ],
+ "b-1206-kramen": [
+  "Kumamoto ramen",
+  "熊本ラーメン",
+  "Taipien Kumamoto"
+ ],
+ "b-1206-shimotori": [
+  "Shimotori arcade Kumamoto",
+  "Josaien Kumamoto"
+ ],
+ "d1206-mz-aoshima": [
+  "Aoshima Shrine Miyazaki",
+  "青島神社 宮崎"
+ ],
+ "d1206-mz-washboard": [
+  "Aoshima Devil's Washboard Miyazaki",
+  "鬼の洗濯板"
+ ],
+ "d1206-mz-udo": [
+  "Udo Shrine Nichinan",
+  "鵜戸神宮"
+ ],
+ "d1206-mz-obi": [
+  "Obi castle Otemon Nichinan",
+  "飫肥城"
+ ],
+ "d1206-mz-takachiho": [
+  "Takachiho Gorge Manai Falls",
+  "高千穂峡"
+ ],
+ "d1206-mz-horikiri": [
+  "Horikiri Pass Miyazaki",
+  "堀切峠"
+ ],
+ "d1206-mz-jingu": [
+  "Miyazaki Jingu shrine",
+  "宮崎神宮"
+ ],
+ "d1206-mz-sunmesse": [
+  "Sun Messe Nichinan moai",
+  "サンメッセ日南"
+ ],
+ "d1206-by-yeonnip": [
+  "Yeonnipbap lotus leaf rice",
+  "연잎밥"
+ ],
+ "d1206-by-ssambap": [
+  "Ssambap Korean",
+  "Korean leaf wrap rice table"
+ ],
+ "d1206-by-makguksu": [
+  "Makguksu",
+  "막국수"
+ ],
+ "d1206-by-gungnamji": [
+  "Gungnamji Pond Buyeo",
+  "궁남지"
+ ],
+ "d1206-by-jeongnimsa": [
+  "Jeongnimsa five-story stone pagoda",
+  "정림사지 오층석탑"
+ ],
+ "d1206-by-busosan": [
+  "Busosanseong Nakhwaam Baengma River",
+  "부소산성"
+ ],
+ "d1206-cn-daxing": [
+  "Beijing Daxing International Airport terminal",
+  "北京大兴国际机场"
+ ],
+ "d1206-cn-capital": [
+  "Beijing Capital Airport Terminal 3",
+  "Beijing Capital International Airport T3 interior"
+ ],
+ "d1206-cn-pudong": [
+  "Shanghai Pudong International Airport terminal",
+  "浦东机场 航站楼"
+ ],
+ "d1206-cn-qingdao": [
+  "Qingdao Jiaodong International Airport",
+  "青岛胶东国际机场"
+ ],
+ "d1206-cn-forbidden": [
+  "Forbidden City Meridian Gate",
+  "故宫午门"
+ ],
+ "d1207-nw-chueotang": [
+  "Chueotang Korean loach soup",
+  "추어탕"
+ ],
+ "d1207-nw-gwanghanlu": [
+  "Gwanghalluwon Namwon",
+  "광한루"
+ ],
+ "d1207-nw-ojakgyo": [
+  "Ojakgyo bridge Gwanghalluwon",
+  "광한루원 오작교"
+ ],
+ "d1207-nw-themepark": [
+  "Chunhyang Theme Park Namwon",
+  "춘향테마파크"
+ ],
+ "d1207-nw-museum": [
+  "Namwon Kim Byung-jong Art Museum",
+  "김병종미술관"
+ ],
+ "d1207-nw-manin": [
+  "Maninuichong Namwon",
+  "만인의총"
+ ],
+ "d1207-nw-silsang": [
+  "Silsangsa temple Namwon",
+  "실상사"
+ ],
+ "d1207-nw-seodo": [
+  "Seodo station Namwon",
+  "서도역"
+ ],
+ "d1207-nw-honbul": [
+  "Honbul Literature Museum Namwon",
+  "혼불문학관"
+ ],
+ "d1207-nw-yocheon": [
+  "Yocheon river Namwon",
+  "남원 요천"
+ ],
+ "d1207-nw-chueostreet": [
+  "Namwon city street",
+  "남원시 거리"
+ ],
+ "d1207-pc-artvalley": [
+  "Pocheon Art Valley",
+  "포천아트밸리"
+ ],
+ "d1207-pc-cheonjuho": [
+  "Cheonjuho lake Pocheon quarry",
+  "천주호"
+ ],
+ "d1207-pc-quarry": [
+  "Pocheon granite quarry",
+  "포천 아트밸리 채석장"
+ ],
+ "d1207-pc-observatory": [
+  "Pocheon Art Valley observatory",
+  "포천 천문과학관"
+ ],
+ "d1207-bp-umi": [
+  "Umi Jigoku Beppu",
+  "海地獄"
+ ],
+ "d1207-bp-chinoike": [
+  "Chinoike Jigoku Beppu",
+  "血の池地獄"
+ ],
+ "d1207-bp-tatsumaki": [
+  "Tatsumaki Jigoku Beppu geyser",
+  "龍巻地獄"
+ ],
+ "d1207-bp-oniishi": [
+  "Oniishibozu Jigoku Beppu",
+  "鬼石坊主地獄"
+ ],
+ "d1207-bp-kannawa": [
+  "Kannawa onsen steam Beppu",
+  "鉄輪温泉 湯けむり"
+ ],
+ "b-1207b-galbi": [
+  "LA galbi charcoal grill",
+  "갈비 숯불",
+  "Idong galbi"
+ ],
+ "b-1207b-sanjeong": [
+  "Sanjeong Lake Pocheon",
+  "산정호수"
+ ],
+ "b-1207b-akarenga": [
+  "Yokohama Red Brick Warehouse",
+  "横浜赤レンガ倉庫"
+ ],
+ "b-1207b-aircabin": [
+  "Yokohama Air Cabin ropeway",
+  "横浜エアキャビン"
+ ],
+ "b-1207b-chukagai": [
+  "Yokohama Chinatown gate",
+  "横浜中華街 善隣門"
+ ],
+ "b-1207-hambak-shashlik": [
+  "shashlik skewers grilled lamb",
+  "shashlik uzbekistan"
+ ],
+ "b-1207-hambak-samsa": [
+  "samsa pastry uzbek",
+  "samsa tandoor baked"
+ ],
+ "b-1207-hambak-lagman": [
+  "lagman noodles uzbek",
+  "uzbek flatbread tandoor lepyoshka"
+ ],
+ "b-1208-smn-ferry": [
+  "関釜フェリー はまゆう",
+  "Kampu Ferry ship",
+  "星希 フェリー 下関"
+ ],
+ "b-1208-smn-terminal": [
+  "下関港国際ターミナル",
+  "Shimonoseki port international terminal",
+  "Busan Port International Passenger Terminal"
+ ],
+ "b-1208-smn-karato": [
+  "唐戸市場",
+  "Karato Market Shimonoseki"
+ ],
+ "b-1208-smn-akama": [
+  "赤間神宮 水天門",
+  "Akama Shrine Shimonoseki"
+ ],
+ "b-1208-smn-kaikyo": [
+  "海響館",
+  "Kaikyokan Shimonoseki aquarium"
+ ],
+ "b-1208-smn-tower": [
+  "海峡ゆめタワー",
+  "Kaikyo Yume Tower"
+ ],
+ "b-1208-smn-tunnel": [
+  "関門トンネル人道",
+  "Kanmon pedestrian tunnel"
+ ],
+ "b-1208-smn-chofu": [
+  "長府 城下町 土塀",
+  "Chofu Shimonoseki street"
+ ],
+ "b-1208-smn-hinoyama": [
+  "関門橋 火の山",
+  "Kanmon Bridge from Hinoyama"
+ ],
+ "b-1208-smn-ganryu": [
+  "巌流島",
+  "Ganryujima island"
+ ],
+ "b-1208-tky-miyagawa": [
+  "宮川朝市",
+  "Miyagawa morning market Takayama"
+ ],
+ "b-1208-tky-jinya": [
+  "高山陣屋",
+  "Takayama Jinya"
+ ],
+ "b-1208-tky-sanmachi": [
+  "高山 上三之町",
+  "Sanmachi Takayama old street"
+ ],
+ "b-1208-tky-sato": [
+  "飛騨の里 雪",
+  "Hida no Sato winter",
+  "Hida Folk Village"
+ ],
+ "b-1208-tky-hida": [
+  "特急ひだ HC85",
+  "HC85 series Hida"
+ ],
+ "b-1208-as-market": [
+  "온양온천시장",
+  "Onyang Oncheon market Asan"
+ ],
+ "b-1208-as-station": [
+  "온양온천역",
+  "Onyangoncheon station"
+ ],
+ "b-1208-as-oeam": [
+  "외암민속마을",
+  "Oeam Folk Village"
+ ],
+ "b-1208-as-sinjeong": [
+  "신정호 아산",
+  "Sinjeongho lake Asan"
+ ],
+ "b-1208-as-kalguksu": [
+  "칼국수",
+  "Kalguksu"
+ ],
+ "b-1208-as-cheonggukjang": [
+  "청국장",
+  "Cheonggukjang"
+ ],
+ "b-1208-as-jangeo": [
+  "장어구이",
+  "jangeo gui grilled eel Korean"
+ ],
+ "b-1208s-won": [
+  "South Korean won banknotes",
+  "Korean 50000 won bill"
+ ],
+ "b-1208s-keys": [
+  "house keys keyring",
+  "house model keys table"
+ ],
+ "b-1208s-bok": [
+  "Bank of Korea headquarters building",
+  "Bank of Korea Money Museum building"
+ ],
+ "b-1208s-price": [
+  "price tags market stall vegetables",
+  "market price sign Korea"
+ ],
+ "b-1208s-chart": [
+  "line graph on paper",
+  "stock chart screen"
+ ],
+ "b-1208s2-price": [
+  "supermarket price labels shelf",
+  "fruit stall price signs"
+ ],
+ "b-1208s2-chart": [
+  "bar chart",
+  "ruled paper graph pencil"
+ ],
+ "b-1208g-tsuzumi": [
+  "Tsuzumimon Kanazawa Station",
+  "Kanazawa Station drum gate"
+ ],
+ "b-1208g-shinkansen": [
+  "Hokuriku Shinkansen W7 series",
+  "E7 series Shinkansen Kagayaki"
+ ],
+ "b-1208g-sapa": [
+  "Sa Pa stone church",
+  "Sapa town Vietnam"
+ ],
+ "b-1208g-fansipan": [
+  "Fansipan cable car",
+  "Muong Hoa valley Sapa rice terraces"
+ ],
+ "b-1209s-scale": [
+  "bathroom weighing scale",
+  "body weight scale"
+ ],
+ "b-1209s-gym": [
+  "dumbbells rack gym",
+  "dumbbells on floor"
+ ],
+ "b-1209s-shoes": [
+  "running shoes pair",
+  "walking shoes trail"
+ ],
+ "b-1209s-dict": [
+  "Korean dictionary book",
+  "국어사전"
+ ],
+ "b-1209s-manuscript": [
+  "원고지",
+  "Korean manuscript paper"
+ ],
+ "b-1209s-hunmin": [
+  "Hunminjeongeum",
+  "National Hangeul Museum Korea"
+ ],
+ "b-1209s-ganggu": [
+  "Ganggu port Yeongdeok",
+  "강구항"
+ ],
+ "b-1209s-snowcrab": [
+  "Chionoecetes opilio",
+  "영덕 대게"
+ ],
+ "b-1209s-steamed": [
+  "steamed snow crab dish",
+  "Chionoecetes crab food Korea"
+ ],
+ "b-1210s-yeonsustn": [
+  "Yeonsu station Incheon",
+  "연수역"
+ ],
+ "b-1210s-sundaeguk": [
+  "sundaeguk",
+  "순대국밥"
+ ],
+ "b-1210s-bajirak": [
+  "bajirak kalguksu",
+  "바지락칼국수"
+ ],
+ "b-1210s-merlion": [
+  "Merlion Park Singapore skyline",
+  "Marina Bay Sands night"
+ ],
+ "b-1210s-hawker": [
+  "Maxwell Food Centre Singapore",
+  "Lau Pa Sat hawker centre"
+ ],
+ "b-1210s-sentosaex": [
+  "Sentosa Express monorail",
+  "Sentosa monorail VivoCity"
+ ],
+ "b-1210s-library": [
+  "university library reading room Korea",
+  "library reading room desks empty"
+ ],
+ "b-1210s-campus": [
+  "university campus building Korea",
+  "Ewha Womans University campus building"
+ ],
+ "b-1210s-notes": [
+  "notebook pen textbook desk study",
+  "lecture hall empty seats university"
+ ],
+ "b-1211s-oysterfarm": [
+  "oyster farm Tongyeong",
+  "굴 양식장 통영",
+  "oyster farming buoys Korea sea"
+ ],
+ "b-1211s-oystershucked": [
+  "shucked fresh oysters bowl",
+  "생굴",
+  "raw oysters Korea"
+ ],
+ "b-1211s-gulgukbap": [
+  "gul gukbap oyster soup",
+  "굴국밥",
+  "oyster jeon Korean"
+ ],
+ "b-1211s-calendar": [
+  "wall calendar dates page",
+  "desk calendar office"
+ ],
+ "b-1211s-officedesk": [
+  "empty office desks computers",
+  "office workspace empty chairs"
+ ],
+ "b-1211s-kitchenscale": [
+  "kitchen food scale weighing",
+  "food scale grams"
+ ],
+ "b-1211s-koreanmeal": [
+  "Korean home meal rice soup side dishes",
+  "hansik baekban"
+ ],
+ "b-1211s-protein": [
+  "boiled eggs chicken breast salad meal",
+  "grilled chicken breast plate"
+ ],
+ "b-1212s-oiltank": [
+  "heating oil tank house",
+  "home heating oil tank",
+  "fuel oil delivery truck house"
+ ],
+ "b-1212s-oilboiler": [
+  "oil boiler burner",
+  "oil fired central heating boiler",
+  "boiler oil burner flame"
+ ],
+ "b-1212s-gasmeter": [
+  "residential gas meter",
+  "gas meter wall",
+  "gas meter dial"
+ ],
+ "b-1212s-thermostat": [
+  "ondol boiler thermostat",
+  "room thermostat wall heating",
+  "wall mounted gas boiler"
+ ],
+ "b-1212s-camellia": [
+  "Camellia japonica Odongdo",
+  "Yeosu camellia",
+  "Camellia japonica flower winter"
+ ],
+ "b-1212s-yeosu": [
+  "Hyangiram Yeosu",
+  "Odongdo lighthouse",
+  "Hyangiram sunrise",
+  "Yeosu Dolsan bridge"
+ ],
+ "b-1213s-skyliner": [
+  "Keisei Skyliner AE",
+  "Skyliner train Narita"
+ ],
+ "b-1213s-metro": [
+  "Tokyo Metro Ginza Line 1000 series train",
+  "Tokyo Metro train station platform"
+ ],
+ "b-1213s-blizzard": [
+  "blowing snow wind Korea",
+  "snowstorm wind trees",
+  "drifting snow strong wind landscape"
+ ],
+ "b-1214s-naha": [
+  "Kokusai Dori Naha street",
+  "Naha monorail Yui Rail"
+ ],
+ "b-1214s-kouri": [
+  "Kouri Bridge Okinawa",
+  "Manzamo cape Okinawa"
+ ],
+ "b-1214s-ktx": [
+  "Gangneung station KTX",
+  "KTX Eum train Gangneung line"
+ ],
+ "b-1214s-jeongdong": [
+  "Jeongdongjin beach sunrise",
+  "Jeongdongjin station sea",
+  "Gangneung Gyeongpo beach winter"
+ ],
+ "b-1214s-ponagar": [
+  "Po Nagar towers Nha Trang",
+  "Thap Ba Ponagar"
+ ],
+ "b-1214s-nhabeach": [
+  "Nha Trang beach",
+  "Nha Trang cable car Vinpearl sea"
+ ],
+ "seoul-gbg": [
+  "Gyeongbokgung Palace",
+  "경복궁"
+ ],
+ "gunsan-gs-museum": [
+  "Gunsan Modern History Museum",
+  "군산근대역사박물관"
+ ],
+ "mokpo-mp-cable": [
+  "Mokpo Marine Cable Car",
+  "목포해상케이블카"
+ ],
+ "danyang-dy-dodam": [
+  "Dodamsambong Peaks",
+  "도담삼봉"
+ ],
+ "pohang-ph-spacewalk": [
+  "Space Walk",
+  "스페이스워크"
+ ],
+ "sokcho-sc-seorak-cable": [
+  "Seorak Cable Car",
+  "설악산 케이블카"
+ ],
+ "daegu-dg-eworld": [
+  "E-World & 83 Tower",
+  "이월드·83타워"
+ ],
+ "chuncheon-cc-skywalk": [
+  "Soyanggang Skywalk",
+  "소양강 스카이워크"
+ ],
+ "tongyeong-ty-cablecar": [
+  "Tongyeong Cable Car",
+  "통영케이블카"
+ ],
+ "ulsan-ul-taehwagang": [
+  "Taehwagang National Garden",
+  "태화강 국가정원"
+ ],
+ "damyang-dm-juknokwon": [
+  "Juknokwon Bamboo Garden",
+  "죽녹원"
+ ],
+ "gapyeong-gp-nami": [
+  "Nami Island",
+  "남이섬"
+ ],
+ "incheon-ic-jjajang-museum": [
+  "Jajangmyeon Museum",
+  "짜장면박물관"
+ ],
+ "andong-ad-hahoe": [
+  "Andong Hahoe Village",
+  "안동 하회마을"
+ ],
+ "namhae-nh-german": [
+  "Namhae German Village",
+  "남해 독일마을"
+ ],
+ "daejeon-dj-hanbat": [
+  "Daejeon Hanbat Arboretum",
+  "대전 한밭수목원"
+ ],
+ "wonju-wj-museumsan": [
+  "Wonju Museum SAN",
+  "원주 뮤지엄 산"
+ ],
+ "cheongju-cj-cheongnamdae": [
+  "Cheongnamdae",
+  "청남대"
+ ],
+ "paju-pj-majang": [
+  "Paju Majang Lake Suspension Bridge",
+  "파주 마장호수 출렁다리"
+ ],
+ "suncheon-sc-garden": [
+  "Suncheonman National Garden",
+  "순천만국가정원"
+ ],
+ "suwon-sw-haenggung": [
+  "Hwaseong Haenggung Palace",
+  "수원 화성행궁"
+ ],
+ "jecheon-jc-uirimji": [
+  "Uirimji Reservoir",
+  "제천 의림지"
+ ],
+ "pocheon-pc-sanjeong": [
+  "Pocheon Sanjeong Lake",
+  "포천 산정호수"
+ ],
+ "geoje-geoje-windhill": [
+  "Windy Hill",
+  "바람의 언덕"
+ ],
+ "yangyang-yangyang-naksansa": [
+  "Naksansa Temple",
+  "낙산사"
+ ],
+ "pyeongchang-pyeongchang-woljeongsa": [
+  "Woljeongsa Temple",
+  "월정사"
+ ],
+ "jeongseon-jeongseon-byeongbangchi": [
+  "Byeongbangchi Skywalk",
+  "병방치 스카이워크"
+ ],
+ "taean-taean-kkotji": [
+  "Kkotji Beach",
+  "꽃지해수욕장"
+ ],
+ "boryeong-boryeong-daecheon": [
+  "Daecheon Beach",
+  "대천해수욕장"
+ ],
+ "gongju-gongju-gongsanseong": [
+  "Gongsanseong Fortress",
+  "공산성"
+ ],
+ "ganghwa-ganghwa-dolmen": [
+  "Ganghwa Dolmen Site",
+  "강화 고인돌 유적"
+ ],
+ "jinju-jinju-fortress": [
+  "Jinjuseong Fortress",
+  "진주성"
+ ],
+ "samcheok-samcheok-hwanseon": [
+  "Hwanseongul Cave",
+  "환선굴"
+ ],
+ "yeongwol-yeongwol-cheongnyeongpo": [
+  "Cheongnyeongpo",
+  "청령포"
+ ],
+ "hadong-hadong-ssanggyesa": [
+  "Ssanggyesa Temple",
+  "쌍계사"
+ ],
+ "boseong-boseong-daehan": [
+  "Daehan Dawon Tea Plantation",
+  "대한다원(보성녹차밭)"
+ ],
+ "yangpyeong-yangpyeong-dumulmeori": [
+  "Dumulmeori",
+  "두물머리"
+ ],
+ "donghae-donghae-chuam": [
+  "Chuam Candlestick Rock",
+  "추암 촛대바위"
+ ],
+ "gurye-gurye-hwaeomsa": [
+  "Hwaeomsa Temple",
+  "화엄사"
+ ],
+ "goseong-goseong-unification": [
+  "Goseong Unification Observatory",
+  "고성 통일전망대"
+ ],
+ "inje-inje-birch": [
+  "Wondae-ri Birch Forest",
+  "원대리 자작나무숲"
+ ],
+ "hongcheon-hongcheon-sutasa": [
+  "Sutasa Temple",
+  "수타사"
+ ],
+ "gangjin-gangjin-dasan": [
+  "Dasan Chodang",
+  "다산초당"
+ ],
+ "haenam-haenam-ttangkkeut": [
+  "Ttangkkeut Village (Land's End)",
+  "땅끝마을"
+ ],
+ "wando-wando-cheongsando": [
+  "Cheongsando Island",
+  "청산도"
+ ],
+ "jindo-jindo-sea": [
+  "Jindo Sea Parting Road",
+  "진도 신비의 바닷길"
+ ],
+ "gochang-gochang-seonunsa": [
+  "Seonunsa Temple",
+  "선운사"
+ ],
+ "buan-buan-chaeseokgang": [
+  "Chaeseokgang Cliffs",
+  "채석강"
+ ],
+ "muju-muju-deogyusan": [
+  "Deogyusan Gondola",
+  "덕유산 곤돌라"
+ ],
+ "iksan-iksan-mireuksa": [
+  "Mireuksa Temple Site",
+  "미륵사지"
+ ],
+ "yeongju-yeongju-buseoksa": [
+  "Buseoksa Temple",
+  "부석사"
+ ],
+ "mungyeong-mungyeong-saejae": [
+  "Mungyeong Saejae",
+  "문경새재"
+ ],
+ "yeongdeok-yeongdeok-haemaji": [
+  "Haemaji Park & Changpomal Lighthouse",
+  "해맞이공원·창포말등대"
+ ],
+ "uljin-uljin-bulyeongsa": [
+  "Bulyeongsa Temple",
+  "불영사"
+ ],
+ "miryang-miryang-yeongnamnu": [
+  "Yeongnamnu Pavilion",
+  "영남루"
+ ],
+ "seosan-seosan-haemi": [
+  "Haemieupseong Fortress",
+  "해미읍성"
+ ],
+ "yeoju-yeoju-yeongneung": [
+  "Tomb of King Sejong (Yeongneung)",
+  "세종대왕릉(영릉)"
+ ],
+ "icheon-icheon-ceramic": [
+  "Icheon Ceramic Art Village",
+  "이천 도자예술마을"
+ ],
+ "cheongsong-cheongsong-juwangsan": [
+  "Juwangsan National Park",
+  "주왕산"
+ ],
+ "ulleungdo-ulleungdo-haean": [
+  "Haengnam Coastal Trail",
+  "행남 해안산책로"
+ ],
+ "sancheong-sancheong-namsa": [
+  "Namsa Yedam Village",
+  "남사예담촌"
+ ],
+ "hapcheon-hapcheon-haeinsa": [
+  "Haeinsa Temple",
+  "해인사"
+ ],
+ "jinan-jinan-maisan": [
+  "Maisan",
+  "마이산"
+ ],
+ "gokseong-gokseong-train": [
+  "Seomjingang Train Village",
+  "섬진강기차마을"
+ ],
+ "sinan-sinan-purple": [
+  "Purple Island (Banwol & Bakji)",
+  "퍼플섬 (반월·박지도)"
+ ],
+ "gimhae-gimhae-suro": [
+  "Tomb of King Suro",
+  "수로왕릉"
+ ],
+ "geochang-geochang-suseungdae": [
+  "Suseungdae",
+  "수승대"
+ ],
+ "hamyang-hamyang-sangnim": [
+  "Hamyang Sangnim Forest",
+  "함양 상림"
+ ],
+ "goryeong-goryeong-jisan": [
+  "Jisan-dong Tumuli",
+  "지산동 고분군"
+ ],
+ "yeongcheon-yeongcheon-bohyeon": [
+  "Bohyeonsan Astronomy Science Center",
+  "보현산천문과학관"
+ ],
+ "cheongdo-cheongdo-wine": [
+  "Cheongdo Wine Tunnel",
+  "청도 와인터널"
+ ],
+ "bonghwa-bonghwa-buncheon": [
+  "Buncheon Santa Village",
+  "분천 산타마을"
+ ],
+ "yecheon-yecheon-hoeryongpo": [
+  "Hoeryongpo",
+  "회룡포"
+ ],
+ "sangju-sangju-gyeongcheon": [
+  "Gyeongcheonseom Island",
+  "경천섬"
+ ],
+ "gimcheon-gimcheon-jikjisa": [
+  "Jikjisa Temple",
+  "직지사"
+ ],
+ "uiseong-uiseong-gounsa": [
+  "Gounsa Temple",
+  "고운사"
+ ],
+ "goesan-goesan-sanmagi": [
+  "Sanmagi Old Trail",
+  "산막이옛길"
+ ],
+ "chungju-chungju-hwalok": [
+  "Hwalok Cave",
+  "활옥동굴"
+ ],
+ "boeun-boeun-beopjusa": [
+  "Beopjusa Temple",
+  "법주사"
+ ],
+ "yeongdong-yeongdong-wollyu": [
+  "Wollyubong",
+  "월류봉"
+ ],
+ "okcheon-okcheon-jiyong": [
+  "Jeong Ji-yong House & Museum",
+  "정지용 생가·문학관"
+ ],
+ "nonsan-nonsan-gwanchoksa": [
+  "Gwanchoksa Temple",
+  "관촉사"
+ ],
+ "seocheon-seocheon-ecorium": [
+  "National Institute of Ecology",
+  "국립생태원"
+ ],
+ "yesan-yesan-sudeoksa": [
+  "Sudeoksa Temple",
+  "수덕사"
+ ],
+ "dangjin-dangjin-waemok": [
+  "Waemok Village",
+  "왜목마을"
+ ],
+ "hongseong-hongseong-hongju": [
+  "Hongju Eupseong",
+  "홍주읍성"
+ ],
+ "wanju-wanju-oseong": [
+  "Oseong Hanok Village",
+  "오성한옥마을"
+ ],
+ "jeongeup-jeongeup-naejang": [
+  "Naejangsan",
+  "내장산"
+ ],
+ "gimje-gimje-geumsansa": [
+  "Geumsansa Temple",
+  "금산사"
+ ],
+ "imsil-imsil-cheese": [
+  "Imsil Cheese Theme Park",
+  "임실치즈테마파크"
+ ],
+ "sunchang-sunchang-gangcheon": [
+  "Gangcheonsan",
+  "강천산"
+ ],
+ "yeonggwang-yeonggwang-baeksu": [
+  "Baeksu Coastal Road",
+  "백수해안도로"
+ ],
+ "naju-naju-moksa": [
+  "Naju Moksa Government Office",
+  "나주목 관아 (금성관)"
+ ],
+ "yeongam-yeongam-wolchul": [
+  "Wolchulsan Cloud Bridge",
+  "월출산 구름다리"
+ ],
+ "jangheung-jangheung-woodland": [
+  "Jeongnamjin Cypress Woodland",
+  "정남진 편백숲 우드랜드"
+ ],
+ "goheung-goheung-naro": [
+  "Naro Space Center Science Museum",
+  "나로우주센터 우주과학관"
+ ],
+ "gwangyang-gwangyang-maehwa": [
+  "Gwangyang Maehwa Village",
+  "광양 매화마을"
+ ],
+ "hwasun-hwasun-unjusa": [
+  "Unjusa Temple",
+  "운주사"
+ ],
+ "cheorwon-cheorwon-jusang": [
+  "Hantangang Basalt Cliff Trail",
+  "한탄강 주상절리길"
+ ],
+ "hwacheon-hwacheon-trout": [
+  "Hwacheon Sancheoneo Ice Festival",
+  "화천 산천어축제장"
+ ],
+ "taebaek-taebaek-taebaeksan": [
+  "Taebaeksan",
+  "태백산"
+ ],
+ "sacheon-sacheon-cablecar": [
+  "Sacheon Sea Cable Car",
+  "사천바다케이블카"
+ ],
+ "changnyeong-changnyeong-upo": [
+  "Upo Wetland",
+  "우포늪"
+ ],
+ "b-1215s-cebusea": [
+  "Mactan island beach",
+  "Mactan Hilutungan island sea boat"
+ ],
+ "b-1215s-cebuair": [
+  "Mactan-Cebu International Airport Terminal 2",
+  "Chocolate Hills Bohol"
+ ],
+ "b-1215s-deogyu": [
+  "Deogyusan",
+  "덕유산"
+ ],
+ "b-1215s-muju": [
+  "Muju resort",
+  "Muju county Korea",
+  "무주"
+ ],
+ "b-1215s-hwangji": [
+  "Hwangji",
+  "황지",
+  "Geomnyongso",
+  "Cheoram"
+ ],
+ "b-1215s-taebaek": [
+  "Taebaeksan",
+  "태백산"
+ ],
+ "b-1216s-cm-songthaew": [
+  "Chiang Mai songthaew red",
+  "Chiang Mai rot daeng"
+ ],
+ "b-1216s-week-calendar": [
+  "wall calendar dates",
+  "desk calendar page"
+ ],
+ "b-1216s-gj-station": [
+  "Gyeongju station KTX building",
+  "Singyeongju station"
+ ],
+ "b-1216s-gj-winter": [
+  "Gyeongju Daereungwon tombs winter",
+  "Gyeongju Cheomseongdae snow"
+ ],
+ "b-1216s-cm-moat": [
+  "Chiang Mai old city moat",
+  "Tha Phae Gate Chiang Mai"
+ ],
+ "b-1216s-week-agenda": [
+  "agenda book pen desk",
+  "personal organizer diary pages"
+ ],
+ "b-1216s-week-paper": [
+  "calendar 2026 paper desk",
+  "calendar numbers closeup"
+ ],
+ "b-1217-cc-train": [
+  "ITX-Cheongchun train",
+  "Chuncheon station",
+  "Samaksan cable car Chuncheon"
+ ],
+ "b-1217-dy-dodam": [
+  "Dodamsambong winter",
+  "Dodamsambong Danyang",
+  "Danyang Namhan river"
+ ],
+ "b-1217b-pj-a": [
+  "Imjingak",
+  "Heyri",
+  "Paju bridge Korea"
+ ],
+ "b-1217b-pj-b": [
+  "Gamaksan Paju",
+  "Majang lake Korea",
+  "Paju landscape"
+ ],
+ "b-1217b-wage": [
+  "Korean banknotes",
+  "10000 won note",
+  "calculator office desk"
+ ],
+ "b-1218-tc-rainbow": [
+  "Rainbow Village Taichung",
+  "Taichung Rainbow Village mural",
+  "Nantun Taichung rainbow"
+ ],
+ "b-1218-tc-gaomei": [
+  "Gaomei Wetlands Taichung",
+  "Gaomei wetlands sunset windmills",
+  "Sun Moon Lake ropeway"
+ ],
+ "b-1218-jm-yangmiri": [
+  "yangmiri sand lance fish grilled Korea",
+  "Jumunjin port winter",
+  "Gangneung Jumunjin fish market"
+ ],
+ "b-1218-jm-dried": [
+  "Jumunjin Gangneung fishing boats",
+  "Korean fish drying winter Gangwon",
+  "sand lance Ammodytes fish"
+ ],
+ "b-1218-kh-pier2": [
+  "Pier-2 Art Center Kaohsiung",
+  "Kaohsiung Pier 2 art district",
+  "Kaohsiung Love River"
+ ],
+ "b-1218-kh-lotus": [
+  "Lotus Pond Kaohsiung Dragon Tiger Pagodas",
+  "Kaohsiung Metro Formosa Boulevard",
+  "Kaohsiung Cijin"
+ ],
+ "b-1220-alcohol-soju": [
+  "Soju bottle and glass Korea",
+  "Korean soju green bottle",
+  "soju shot glass"
+ ],
+ "b-1220-alcohol-beer": [
+  "beer glass pint",
+  "Korean makgeolli bowl",
+  "wine glass red wine"
+ ],
+ "b-1220-jj-omokdae": [
+  "Omokdae Jeonju",
+  "Jeonju Hanok Village Omokdae view",
+  "Jeonju hanok rooftops"
+ ],
+ "b-1220-jj-bibimbap": [
+  "Jeonju bibimbap",
+  "Jeonju bean sprout soup gukbap",
+  "Jeonju Nambu Market night market"
+ ],
+ "k-bs-dalmaji": [
+  "Dalmaji Hill Busan",
+  "Dalmaji-gil Haeundae",
+  "Haewoljeong Busan",
+  "Cheongsapo Busan"
+ ],
+ "k-jj-hamdeok": [
+  "Hamdeok Beach Jeju",
+  "함덕해수욕장"
+ ],
+ "k-jj-woljeong": [
+  "Woljeongri Beach Jeju",
+  "월정리해변"
+ ],
+ "k-jj-bijarim": [
+  "Bijarim Jeju",
+  "비자림"
+ ],
+ "k-jj-gamgyul": [
+  "Citrus Museum Seogwipo",
+  "감귤박물관",
+  "Jeju tangerine orchard"
+ ],
+ "k-ph-lighthouse": [
+  "Homigot lighthouse Pohang",
+  "National Lighthouse Museum Korea",
+  "국립등대박물관"
+ ],
+ "k-nh-bridge": [
+  "Namhae Bridge",
+  "남해대교",
+  "Namhaedaegyo"
+ ]
+}

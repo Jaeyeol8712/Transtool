@@ -1,0 +1,39 @@
+name: 회원 관리자 지정 (수동)
+
+# 2026-12-14 대표 지시: 대표 계정(카카오·구글)을 관리자로. 공개 로그에는 회원 id 앞 8자·가입 방식·가입일·관리자 여부만 찍는다(이름·이메일 없음).
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "list, grant 또는 bucket(K링크 저장 버킷 확인·생성)"
+        default: "list"
+      ids:
+        description: "grant 할 회원 id 앞 8자 (쉼표로 여러 개)"
+        default: ""
+
+jobs:
+  admin:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          K: ${{ secrets.SUPABASE_SECRET_KEY }}
+          ACT: ${{ inputs.action }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          B="${SUPABASE_URL%/}"; B="${B%/rest/v1}"
+          H=(-H "apikey: $K" -H "Authorization: Bearer $K")
+          curl -s "${H[@]}" "$B/auth/v1/admin/users?page=1&per_page=500" -o u.json
+          jq -r '.users[] | [.id[0:8], (.app_metadata.provider // "-"), ((.app_metadata.providers // []) | join("+")), .created_at[0:10], (.app_metadata.story_admin // false)] | @tsv' u.json
+          if [[ "$ACT" == "grant" ]]; then
+            for P in ${IDS//,/ }; do
+              ID=$(jq -r --arg p "$P" '[.users[] | select(.id | startswith($p))] | if length==1 then .[0].id else "" end' u.json)
+              [[ -z "$ID" ]] && { echo "$P: 하나로 안 정해짐"; continue; }
+              AM=$(jq -c --arg i "$ID" '.users[] | select(.id==$i) | .app_metadata + {story_admin: true}' u.json)
+              curl -s -o /dev/null -w "$P 관리자 지정: %{http_code}\n" -X PUT "${H[@]}" -H "Content-Type: application/json" "$B/auth/v1/admin/users/$ID" -d "{\"app_metadata\":$AM}"
+            done
+          fi
+          if [[ "$ACT" == "bucket" ]]; then
+            curl -s -o /dev/null -w "버킷 만들기: %{http_code}\n" -X POST "${H[@]}" -H "Content-Type: application/json" "$B/storage/v1/bucket" -d '{"id":"klink","name":"klink","public":false,"file_size_limit":262144}'
+            curl -s "${H[@]}" "$B/storage/v1/bucket/klink" | jq -c '{id,public,file_size_limit}'
+          fi

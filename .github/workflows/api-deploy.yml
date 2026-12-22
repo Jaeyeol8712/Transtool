@@ -1,0 +1,56 @@
+name: 백엔드 API 배포 (Cloudflare Workers)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["workers/api/**", ".github/workflows/api-deploy.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 배포
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CF_API_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          workingDirectory: workers/api
+          secrets: |
+            SUPABASE_URL
+            SUPABASE_SECRET_KEY
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      - name: 동작 시험 (저장 → 열기 → 시험 데이터 삭제)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          set +e; B=https://aroundtool-api.aroundtool.workers.dev; sleep 8
+          { echo "시각: $(date -u +%FT%TZ)"
+            echo "health: $(curl -s $B/health)"
+            R=$(curl -s -X POST $B/trips -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d '{"v":1,"test":true,"saved":[],"trip":{}}')
+            echo "저장: $R"; ID=$(echo "$R" | jq -r .id)
+            echo "열기: $(curl -s $B/trips/$ID | head -c 200)"
+            echo "없는 링크: $(curl -s -o /dev/null -w '%{http_code}' $B/trips/ZZZZZZZZ)"
+            echo "제보: $(curl -s -X POST $B/requests -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d '{"q":"__test__","region":"seoul","lang":"ko"}')"
+            curl -s -o /dev/null -X DELETE "${SUPABASE_URL%/}/rest/v1/place_requests?q=eq.__test__" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY"
+            L=$(curl -s -X POST $B/ai/log -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d '{"q":"__test__ 010-1234-5678","region":"busan","nights":1,"people":2,"days":[["bs_haeundae"]],"src":"ai"}'); LI=$(echo "$L" | jq -r '.id // empty')
+            echo "AI 기록: $L / 담음: $(curl -s -X POST $B/ai/log/take -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d "{\"id\":\"$LI\"}")"
+            [ -n "$LI" ] && echo "AI 기록 확인(시험 줄): $(curl -s "${SUPABASE_URL%/}/rest/v1/ai_searches?id=eq.$LI&select=q,region,days,src,taken" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY")"
+            [ -n "$LI" ] && curl -s -o /dev/null -X DELETE "${SUPABASE_URL%/}/rest/v1/ai_searches?id=eq.$LI" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY"
+            echo "AI 시험 줄 남은 수: $(curl -s "${SUPABASE_URL%/}/rest/v1/ai_searches?q=like.__test__*&select=id" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY" | jq length) / 요약 보기: $(curl -s -o /dev/null -w '%{http_code}' "${SUPABASE_URL%/}/rest/v1/ai_search_summary?limit=1" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY")"
+            D=$(curl -s -o /dev/null -w '%{http_code}' -X DELETE "${SUPABASE_URL%/}/rest/v1/trips?id=eq.$ID" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY")
+            echo "시험 데이터 삭제: $D"
+            echo "AI 떠몽이: $(curl -s -X POST $B/ai/mong -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d '{"mbti":"ENTP","name":"바람 따라 탐험가 떠몽이","region":"제주","days":[["협재해변","애월 카페거리","새별오름"],["성산일출봉","우도"]]}')"
+            echo "AI 코스: $(curl -s -X POST $B/ai/course -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d '{"debug":true,"region":"제주","wish":"바다 보면서 쉬고 싶고 많이 걷기 싫어요","mbti":"ENTP","days":2,"caps":[2,3],"pace":"relax","crowd":"quiet","comp":"couple","month":12,"places":[["jj_seongsan", "성산일출봉", "nature", "유네스코 세계자연유산 · 일출 명소", "성산·우도"], ["jj_halla", "한라산 영실 코스", "nature", "왕복 4시간 등산 · 정오 이후 입산 통제", "한라산"], ["jj_pork", "제주 흑돼지 거리", "food", "제주 흑돼지 구이 가게들이 모인 거리", "제주 시내"], ["jj_dongmun", "동문시장 야시장", "food", "저녁 야시장 먹거리", "제주 시내"], ["jj_aewol", "애월 해안 카페 거리", "cafe", "바다 보이는 대형 카페", "애월"], ["jj_jusang", "중문 주상절리", "nature", "육각형 돌기둥 해안 절벽", "중문"], ["jj_sunset", "애월 노을 해안도로", "night", "제주 서쪽 노을 드라이브", "애월"], ["jj_udo", "우도", "nature", "배 타고 15분 · 땅콩 아이스크림", "성산·우도"], ["jj_hyeopjae", "협재해변", "nature", "에메랄드빛 바다와 비양도 전망", "한림·협재"], ["jj_osulloc", "오설록 티뮤지엄", "cafe", "녹차밭 산책과 녹차 디저트", "안덕·오설록"], ["jj_seopji", "섭지코지", "nature", "성산일출봉이 보이는 해안 산책길", "성산·우도"], ["jeju_olle", "서귀포매일올레시장", "food", "서귀포 시내 상설시장 · 회·간식", ""]]}')"
+            echo "AI 해외: $(curl -s -X POST $B/ai/course -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d '{"debug": true, "region": "일본 도쿄", "ov": 1, "wish": "", "mbti": "INFJ", "days": 2, "caps": [2, 3], "pace": "normal", "crowd": "quiet", "month": 12, "places": [["tk_sensoji", "센소지", "palace", "아사쿠사의 옛 절 · 붉은 가미나리몬이 입구", ""], ["tk_nakamise", "나카미세 거리", "shop", "센소지로 이어지는 기념품·간식 거리", ""], ["tk_ueno", "우에노 공원", "nature", "박물관·동물원이 모인 큰 공원", ""], ["tk_ameyoko", "아메요코 시장", "food", "우에노역 옆 시장 골목 · 간식·건어물", ""], ["tk_akiba", "아키하바라", "shop", "전자제품·애니메이션 상점가", ""], ["tk_skytree", "도쿄 스카이트리 타운·솔라마치", "shop", "전망대 아래 쇼핑몰", ""], ["tk_kappabashi", "갓파바시 도구 거리", "shop", "주방용품·음식 모형 가게 거리", ""], ["tk_ueno_museum", "도쿄 국립박물관", "palace", "일본 최대 미술·유물 박물관", ""], ["tk_yanaka", "야나카 긴자", "palace", "옛 동네 상점가와 골목", ""], ["tk_sumida", "스미다 공원", "nature", "강변 벚꽃 산책", ""], ["tk_skytree_town", "도쿄 소라마치", "shop", "스카이트리 아래 쇼핑몰", ""], ["tk_kanda", "간다 묘진", "palace", "아키하바라 옆 신사", ""], ["tk_nezu", "네즈 신사", "palace", "붉은 도리이 터널 · 봄 철쭉", ""], ["tk_rikugien", "리쿠기엔", "nature", "에도 시대 회유식 정원", ""]]}')"
+            echo "AI 질문: $(curl -s -X POST $B/ai/ask -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d '{"q":"다음 주 토요일부터 2박 3일 부모님이랑 바다 보면서 쉬고 싶어요","mbti":"ISFJ","today":"2026-12-18","regions":[["seoul","서울","한국"],["busan","부산","한국"],["jeju","제주","한국"],["gangneung","강릉","한국"],["tokyo","도쿄","일본"],["danang","다낭","베트남"]]}')"; } > result.txt; cat result.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp result.txt /tmp/r.txt; git checkout -q --orphan api-test; git rm -rq --cached . ; cp /tmp/r.txt result.txt; git add -f result.txt
+          git commit -qm "API 시험 결과 [skip ci]"; git push -q -f origin api-test
