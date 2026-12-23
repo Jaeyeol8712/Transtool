@@ -1,0 +1,131 @@
+/* 2026-12-23 대표 컨펌 U2 검색: 띄어쓰기·오타를 알아듣고, 이야기와 K링크 장소도 함께 찾는다. search.html 에서만 받는다. */
+(function () {
+  'use strict';
+  var box = document.getElementById('at-search-results'); if (!box) return;
+  var info = document.getElementById('at-search-info'), tabs = document.getElementById('at-search-tabs'), field = document.getElementById('at-search-page-q');
+  var q = (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 60);
+  if (field) field.value = q;
+  [].forEach.call(document.querySelectorAll('.at-search input[name="q"]'), function (i) { i.value = q; });
+  if (!q) { info.textContent = '찾고 싶은 여행지, 음식, 계산기 이름을 넣어 주세요.'; return; }
+
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var norm = function (s) { return String(s).toLowerCase().replace(/[^0-9a-z가-힣]/g, ''); };
+  var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ', JONG = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+  var jamo = function (s) { var o = ''; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i) - 0xAC00; if (c < 0 || c > 11171) { o += s[i]; continue; } o += CHO[Math.floor(c / 588)] + JUNG[Math.floor(c % 588 / 28)] + (c % 28 ? JONG[c % 28] : ''); } return o; };
+  /* 한글 자판을 영어로 둔 채 친 말: dhtkzk → 오사카 */
+  var hangul = function (s) {
+    var K = { r: 'ㄱ', R: 'ㄲ', s: 'ㄴ', e: 'ㄷ', E: 'ㄸ', f: 'ㄹ', a: 'ㅁ', q: 'ㅂ', Q: 'ㅃ', t: 'ㅅ', T: 'ㅆ', d: 'ㅇ', w: 'ㅈ', W: 'ㅉ', c: 'ㅊ', z: 'ㅋ', x: 'ㅌ', v: 'ㅍ', g: 'ㅎ', k: 'ㅏ', o: 'ㅐ', i: 'ㅑ', O: 'ㅒ', j: 'ㅓ', p: 'ㅔ', u: 'ㅕ', P: 'ㅖ', h: 'ㅗ', y: 'ㅛ', n: 'ㅜ', b: 'ㅠ', m: 'ㅡ', l: 'ㅣ' };
+    var J2 = { 'ㅗㅏ': 'ㅘ', 'ㅗㅐ': 'ㅙ', 'ㅗㅣ': 'ㅚ', 'ㅜㅓ': 'ㅝ', 'ㅜㅔ': 'ㅞ', 'ㅜㅣ': 'ㅟ', 'ㅡㅣ': 'ㅢ' }, T2 = { 'ㄱㅅ': 'ㄳ', 'ㄴㅈ': 'ㄵ', 'ㄴㅎ': 'ㄶ', 'ㄹㄱ': 'ㄺ', 'ㄹㅁ': 'ㄻ', 'ㄹㅂ': 'ㄼ', 'ㅂㅅ': 'ㅄ' };
+    var a = s.split('').map(function (c) { return K[c] || K[c.toLowerCase()] || c; }), o = '', i = 0, V = function (c) { return c && JUNG.indexOf(c) >= 0; }, C = function (c) { return c && CHO.indexOf(c) >= 0; };
+    while (i < a.length) {
+      if (C(a[i]) && V(a[i + 1])) {
+        var c = a[i], v = a[i + 1], t = ''; i += 2;
+        if (V(a[i]) && J2[v + a[i]]) { v = J2[v + a[i]]; i++; }
+        if (C(a[i]) && !V(a[i + 1]) && JONG.indexOf(a[i]) > 0) { t = a[i]; i++; if (C(a[i]) && !V(a[i + 1]) && T2[t + a[i]]) { t = T2[t + a[i]]; i++; } }
+        o += String.fromCharCode(0xAC00 + CHO.indexOf(c) * 588 + JUNG.indexOf(v) * 28 + (t ? JONG.indexOf(t) : 0));
+      } else o += a[i++];
+    }
+    return o;
+  };
+  /* 자모 단위로 몇 글자 다른지 */
+  var dist = function (a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var p = [], i, j; for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) { var d = p[0], low = p[0] = i; for (j = 1; j <= b.length; j++) { var t = p[j]; p[j] = Math.min(p[j] + 1, p[j - 1] + 1, d + (a[i - 1] === b[j - 1] ? 0 : 1)); d = t; if (p[j] < low) low = p[j]; } if (low > max) return max + 1; }
+    return p[b.length];
+  };
+  /* 같은 뜻으로 쓰는 말: 어느 쪽으로 쳐도 둘 다 찾는다 */
+  var SAME = [['렌트카', '렌터카'], ['까페', '카페'], ['후쿠오까', '후쿠오카'], ['오사까', '오사카'], ['교오토', '교토'], ['동경', '도쿄'], ['싱가폴', '싱가포르'], ['푸켓', '푸껫'], ['북해도', '홋카이도', '삿포로'], ['대만', '타이베이'], ['장가계', '장자제'],
+    ['청도맥주', '칭다오'], ['복비', '중개보수'], ['월급', '실수령'], ['최저시급', '최저임금'], ['시급', '최저임금'], ['디데이', '날짜계산'], ['떡볶기', '떡볶이'], ['여비', '경비'], ['비용', '경비'], ['가볼만한곳', '명소'], ['볼거리', '명소'], ['놀거리', '명소'], ['숙소', '호텔'], ['환전', '환율'], ['먹거리', '맛집'], ['공휴일', '연휴'], ['띄어쓰기', '맞춤법'], ['글자수', '글자수세기'], ['몸무게', 'bmi'], ['비만도', 'bmi'], ['로또', '복권']];
+  var ALT = {}; SAME.forEach(function (g) { g.forEach(function (w) { ALT[w] = (ALT[w] || [w]).concat(g.filter(function (x) { return x !== w; })); }); });
+  var TAIL = ['가볼만한곳', '계산기', '계산', '여행', '맛집', '코스', '날씨', '경비', '일정', '명소', '숙소', '호텔', '렌터카', '렌트카', '공항', '먹거리', '카페', '추천', '요금', '입장료', '가격', '야경', '시장', '축제', '지도', '비용', '후기', '볼거리', '놀거리'];
+  var WEAK = { '추천': 1, '정리': 1, '후기': 1, '가격': 1, '비용': 1, '여행': 1, '맛집': 1, '계산기': 1, '계산': 1, '코스': 1, '일정': 1, '방법': 1, '국내': 1, '해외': 1 };
+
+  var get = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+  Promise.all([get('/assets/search-index.json'), get('/story/places.json')]).then(function (R) {
+    var items = R[0], PL = R[1] || {};
+    if (!items) { info.textContent = '검색을 불러오지 못했어요. 잠시 뒤 다시 해 주세요.'; return; }
+    var reg = {}, docs = [];
+    items.forEach(function (it) { if (it.r) reg[it.r] = it.n; });
+    items.forEach(function (it) { docs.push({ t: it.t, u: it.u, d: it.d || '', s: it.s, a: norm(it.t), b: norm(it.t + ' ' + it.k + ' ' + (it.d || '')) }); });
+    Object.keys(PL).forEach(function (id) { var x = PL[id], n = reg[x[1]] || ''; docs.push({ t: x[0], u: '/klink/#' + id, d: n ? n + ' · K링크 지도에서 보기' : 'K링크 지도에서 보기', s: 'K링크 장소', a: norm(x[0]), b: norm(x[0] + ' ' + n), p: 1, r: x[1] }); });
+    /* 낱말 모음(오타 찾기·붙여 쓴 말 나누기) */
+    var W = {};
+    items.forEach(function (it) { (it.t + ' ' + it.k).split(/[^0-9A-Za-z가-힣]+/).forEach(function (w) { w = norm(w); if (w.length > 1) W[w] = (W[w] || 0) + 1; }); });
+    Object.keys(reg).forEach(function (r) { W[norm(reg[r])] = 999; });
+    TAIL.forEach(function (w) { W[w] = 999; });
+    var at = function (x, t) { var a = ALT[t]; if (!a) return x.indexOf(t); for (var i = 0; i < a.length; i++) { var k = x.indexOf(a[i]); if (k >= 0) return k; } return -1; };
+    var DF = {}, df = function (t) { if (DF[t] == null) DF[t] = docs.reduce(function (n, d) { return n + (at(d.b, t) >= 0 ? 1 : 0); }, 0); return DF[t]; };
+    var RN = {}; Object.keys(reg).forEach(function (r) { RN[norm(reg[r])] = r; });
+
+    var split = function (w) {                         /* 오사카여행 → 오사카 + 여행 */
+      if (w.length < 3) return [w];
+      for (var i = 0; i < TAIL.length; i++) { var t = TAIL[i]; if (w.length > t.length + 1 && w.slice(-t.length) === t) return split(w.slice(0, -t.length)).concat(t); }
+      var m = /^(.{2,}?)(\d박\d일|\d일)$/.exec(w); if (m) return split(m[1]).concat(m[2]);
+      if (!df(w)) for (var k = w.length - 1; k > 1; k--) { var h = w.slice(0, k), z = w.slice(k); if (W[h] && (z.length < 2 || df(z))) return z.length < 2 ? [h] : [h].concat(split(z)); }
+      return [w];
+    };
+    var fixed = null;
+    var fix = function (w) {                           /* 환률 → 환율 */
+      if (df(w) || w.length < 2) return w;
+      var j = jamo(w), max = j.length >= 9 ? 2 : j.length >= 5 ? 1 : 0, best = null, bd = max + 1, bn = 0; if (!max) return w;
+      Object.keys(W).forEach(function (v) { var d = dist(j, jamo(v), max); if (d < bd || (d === bd && d <= max && W[v] > bn)) { bd = d; best = v; bn = W[v]; } });
+      if (best) { fixed = true; return best; } return w;
+    };
+    var parse = function (s) {
+      var out = [];
+      s.split(/\s+/).forEach(function (w) { w = norm(w); if (!w) return; split(w).forEach(function (x) { if (/[도시군구]$/.test(x) && RN[x.slice(0, -1)]) x = x.slice(0, -1); x = fix(x); if (out.indexOf(x) < 0) out.push(x); }); });
+      return out;
+    };
+    var src = q;
+    if (/^[A-Za-z\s]+$/.test(q) && !df(norm(q))) { var h = hangul(q); if (/^[가-힣\s]+$/.test(h)) { src = h; fixed = true; } }
+    /* '강릉 1박2일'처럼 숫자로 시작하는 말은 앞뒤 띄어쓰기를 가리지 않는다 */
+    var terms = parse(src.replace(/(\d)\s*박\s*(\d)\s*일/g, '$1박$2일'));
+    if (!terms.length) { info.textContent = '찾을 말을 다시 넣어 주세요.'; return; }
+    var N = docs.length, wt = {}; terms.forEach(function (t) { var n = df(t); wt[t] = (n ? Math.log(N / n) + .5 : 0) * (WEAK[t] || /^\d박|^\d일$/.test(t) ? .35 : RN[t] ? 1.5 : 1); });
+    var main = terms.filter(function (t) { return wt[t] && RN[t]; })[0] || terms.filter(function (t) { return wt[t] && !WEAK[t] && !/^\d/.test(t); }).sort(function (a, b) { return wt[b] - wt[a]; })[0] || terms.filter(function (t) { return wt[t]; })[0];
+    var full = norm(terms.join(''));
+    var score = function (d) {
+      if (!main || at(d.b, main) < 0) return 0;
+      var s = 0; terms.forEach(function (t) { var i = at(d.a, t); if (i >= 0) s += wt[t] * (i === 0 ? 3.4 : 3); else if (at(d.b, t) >= 0) s += wt[t]; });
+      if (d.a === full || d.a === main) s += 6; else if (d.a.indexOf(full) >= 0) s += 3;
+      if (d.p) s *= .8;
+      return s;
+    };
+    var hits = docs.map(function (d) { return { d: d, s: score(d) }; }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s || a.d.a.length - b.d.a.length; });
+
+    var mk = function (t) {
+      var words = src.split(/\s+/).concat(terms).filter(function (w) { return w.length > 1; }).sort(function (a, b) { return b.length - a.length; }), o = esc(t);
+      if (!words.length) return o;
+      return o.replace(new RegExp('(' + words.map(function (w) { return esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').split('').join('\\s?').replace(/\\\\s\?/g, '\\'); }).join('|') + ')', 'gi'), '<mark>$1</mark>');
+    };
+    var NAME = { '생활툴': '계산기', '추천 모음': '추천' }, ORDER = ['여행', '맛집', '계산기', '가이드', 'K링크 장소', '이야기', '추천'], cur = '전체', lim = 20;
+    var kind = function (d) { return NAME[d.s] || d.s; };
+    var draw = function () {
+      var C = {}; hits.forEach(function (x) { var k = kind(x.d); C[k] = (C[k] || 0) + 1; });
+      var show = hits.filter(function (x) { return cur === '전체' || kind(x.d) === cur; }), pc = 0;
+      if (cur === '전체') show = show.filter(function (x) { return !x.d.p || ++pc <= 6; });     /* 장소는 6곳만 먼저, 나머지는 장소 칩에서 */
+      info.innerHTML = '<b>' + esc(fixed ? terms.join(' ') : q) + '</b> ' + hits.length.toLocaleString() + '건' + (fixed ? ' <span class="fx">‘' + esc(q) + '’로 찾은 결과</span>' : '');
+      if (tabs) { var ks = ORDER.filter(function (k) { return C[k]; }); tabs.innerHTML = ks.length > 1 ? ['전체'].concat(ks).map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === cur) + '">' + k + (k === '전체' ? '' : ' <i>' + C[k].toLocaleString() + '</i>') + '</button>'; }).join('') : ''; }
+      if (!hits.length) { box.innerHTML = '<li class="at-empty"><b>찾은 글이 없어요</b><span>지역이나 음식 이름만 짧게 넣어 보세요</span><span class="tr">' + ['오사카 여행', '환율', '부산 맛집', '연봉 실수령액'].map(function (w) { return '<a href="/search.html?q=' + encodeURIComponent(w) + '">' + w + '</a>'; }).join('') + '</span></li>'; return; }
+      box.innerHTML = show.slice(0, lim).map(function (x) { return '<li><a href="' + esc(x.d.u) + '"><span class="u">' + esc(kind(x.d)) + '</span><b>' + mk(x.d.t) + '</b>' + (x.d.d ? '<small>' + mk(x.d.d) + '</small>' : '') + '</a></li>'; }).join('') +
+        (show.length > lim ? '<li class="more"><button type="button" data-more>' + (show.length - lim).toLocaleString() + '건 더 보기</button></li>' : '');
+    };
+    if (tabs) tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { cur = b.getAttribute('data-k'); lim = 20; draw(); } });
+    box.addEventListener('click', function (e) { if (e.target.closest('[data-more]')) { lim += 30; draw(); } });
+    draw();
+    if (window.gtag) gtag('event', 'site_search', { search_term: q, results: hits.length, fixed: fixed ? 1 : 0 });
+
+    /* 이야기: 공개된 글만, 뒤에서 받아 붙인다 */
+    var API = 'https://aroundtool-api.aroundtool.workers.dev/stories', seen = 0, st = [];
+    (function more(before) {
+      get(API + (before ? '?before=' + encodeURIComponent(before) : '')).then(function (j) {
+        var a = (j && j.data) || []; st = st.concat(a);
+        if (a.length === 20 && ++seen < 5) return more(a[19].created_at);
+        var add = st.map(function (x) { return { t: x.title, u: '/story/?id=' + x.id, d: '', s: '이야기', a: norm(x.title), b: norm(x.title + ' ' + (reg[x.region] || '')) }; })
+          .map(function (d) { return { d: d, s: score(d) * .9 }; }).filter(function (x) { return x.s > 0; });
+        if (add.length) { hits = hits.concat(add).sort(function (a, b) { return b.s - a.s; }); draw(); }
+      });
+    })('');
+  });
+})();

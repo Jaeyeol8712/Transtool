@@ -2172,7 +2172,7 @@ def inject_klink_course():
         s0 = s
         s = re.sub(r"<!-- at:kcourse -->.*?<!-- /at:kcourse -->", "", s, flags=re.S)
         i = s.find('<ul class="days"')
-        det = klink_region_of_detail(f) if i < 0 else None  # 세부 글: 일정(ul.days)이 없어 본문 끝(글 아래 묶음 앞)에 둔다
+        det = None   # 2026-12-23 R4: 세부 글은 요약 상자 아래 코스 상자(inject_klink_preview)와 글 끝 이어서 보기가 맡는다
         if i < 0 and det:
             end = s.find("<!-- at:bottom -->")
         elif i < 0:
@@ -2187,7 +2187,7 @@ def inject_klink_course():
         cs = [c for c in (klink_courses(rid, P) if rid else []) if not c.get("auto")]   # K링크 자동 코스는 가이드 버튼에 쓰지 않는다(가이드 코스와 다름)
         if cs:
             href, sub = f"/klink/#course-{rid}-0", f"「{cs[0]['t']}」 코스를 지도에 담아 날짜별 동선으로 봐요"
-            label = "K링크에서 이 코스 담기"
+            label = "이 코스 담기"
         elif rid:
             name = KLINK_OV[rid]["name"] if rid in KLINK_OV else KLINK_REGIONS[rid][0]
             href, sub, label = f"/klink/#{rid}", f"{name} 장소를 지도에서 골라 날짜별 동선으로 짜요", "K링크에서 이 일정 짜기"
@@ -2222,7 +2222,10 @@ def inject_klink_preview():
         s = read(f); s0 = s
         s = re.sub(r"<!-- at:kprev -->.*?<!-- /at:kprev -->\n?", "", s, flags=re.S)
         rid = f[len("travel-"):-5]
-        cs = [c for c in (klink_courses(rid, P) if rid in KLINK_REGIONS or rid in KLINK_OV else []) if not c.get("auto")]
+        mini = rid not in KLINK_REGIONS and rid not in KLINK_OV      # 2026-12-23 R4: 세부 글(도톤보리·감천문화마을 …)도 같은 모양으로
+        if mini:
+            rid = klink_region_of(PAGES[f]) or klink_region_of_detail(f)
+        cs = [c for c in (klink_courses(rid, P) if rid else []) if not c.get("auto")]
         if not cs:
             if s != s0: open(f, "w", encoding="utf-8").write(s)
             continue
@@ -2231,7 +2234,7 @@ def inject_klink_preview():
         def hrs(h):
             if not h: return ""
             m = int(round(h * 60)); return f"약 {m // 60}시간" + (f" {m % 60}분" if m % 60 else "") if m >= 60 else f"약 {m}분"
-        days_html, ticket, meals, meal_cost = [], 0, 0, 0
+        days_html, ticket, meals, meal_cost, line = [], 0, 0, 0, []
         for d in c["days"]:
             items, foods = [], []
             for pid in d.get("ids", []):
@@ -2244,6 +2247,7 @@ def inject_klink_preview():
                     ticket += pl["cost"]; meta.append(f"약 {pl['cost']:,}원")
                 items.append(f'<li>{esc(pl["n"]["ko"])} <span>{esc(" · ".join(meta))}</span></li>')
             if not items: continue
+            line.append([PBY[i]["n"]["ko"] for i in d.get("ids", []) if i in PBY])
             k = max(2, len(foods)); meals += k
             meal_cost += sum(x.get("cost") or 12000 for x in foods) + 12000 * (k - len(foods))
             days_html.append(f'<div class="kx-day"><p class="kx-d">{esc(d.get("d", ""))}{" · " + esc(d["t"]) if d.get("t") else ""}</p><ol>{"".join(items)}</ol></div>')
@@ -2261,11 +2265,21 @@ def inject_klink_preview():
                     f'<div class="kx-tot"><span>1인 예상<small style="display:block;font-weight:600;font-size:12px;color:#7a8394">교통·숙박 제외</small></span><b>{man}</b></div>'
                     '<p class="kx-note">예상값이라 실제와 다를 수 있어요. 요금은 바뀔 수 있으니 떠나기 전에 다시 확인해 주세요.</p></div>')
         slug = f[:-5]
-        blk = (f'<!-- at:kprev --><section class="b-card kx" id="b-klink"><h2>K링크로 본 {esc(name)} {esc(c["t"].split(" — ")[0])} 코스{"" if ov else "·예상 경비"}</h2>'
-               '<p class="kx-sub">아래 코스를 그대로 K링크에 담아 인원·예산에 맞게 바꿀 수 있어요.</p>'
-               + "".join(days_html) + cost +
-               f'<a class="kx-btn" href="/klink/#course-{rid}-0" data-klink-from="{slug}" data-klink-kind="preview">K링크에서 내 일정으로 바꾸기</a>'
-               f'<a class="kx-btn2" href="/klink/#{rid}" data-klink-from="{slug}" data-klink-kind="region">{esc(name)} 장소 직접 골라 보기 ›</a></section><!-- /at:kprev -->\n')
+        # 2026-12-23 R4: 날짜별 한 줄 → 담기 버튼이 바로 보이게. 시간·요금은 접어 둔다
+        rows = "".join(f'<li><b>{k + 1}일</b><span>{esc(" → ".join(x))}</span></li>' for k, x in enumerate(line))
+        term = c["t"].split(" — ")[0]
+        btn = f'<a class="kx-btn" href="/klink/#course-{rid}-0" data-klink-from="{slug}" data-klink-kind="{"detail" if mini else "preview"}">이 코스 담기</a>'
+        if mini:
+            here = next((PBY[i]["n"]["ko"] for d in c["days"] for i in d.get("ids", []) if i in PBY and PBY[i]["n"]["ko"].replace(" ", "") in (PAGES[f]["name"] + PAGES[f]["title"]).replace(" ", "")), None)
+            head = f"{here}{'이' if (ord(here[-1]) - 0xAC00) % 28 else '가'} 들어간 {name} {term} 코스" if here and "가" <= here[-1] <= "힣" else f"{name} {term} 코스에 함께 담기"
+            blk = (f'<!-- at:kprev --><section class="b-card kx" id="b-klink" aria-label="K링크 코스"><p class="kx-h">{esc(head)}</p><ol class="kx-l">{rows}</ol>{btn}</section><!-- /at:kprev -->\n')
+        else:
+            short = "" if ov else f'<p class="kx-sum">1인 예상 <b>{man}</b><small>교통·숙박 제외 · 예상값이라 실제와 다를 수 있어요</small></p>'
+            cost = "" if ov else cost.replace('<p class="kx-note">예상값이라 실제와 다를 수 있어요. 요금은', '<p class="kx-note">요금은')
+            blk = (f'<!-- at:kprev --><section class="b-card kx" id="b-klink"><h2>K링크로 본 {esc(name)} {esc(term)} 코스{"" if ov else "·예상 경비"}</h2>'
+                   f'<ol class="kx-l">{rows}</ol>{short}{btn}'
+                   f'<details class="kx-more"><summary>{"머무는 시간" if ov else "머무는 시간·요금"} 보기</summary>{"".join(days_html)}{cost}</details>'
+                   f'<a class="kx-btn2" href="/klink/#{rid}" data-klink-from="{slug}" data-klink-kind="region">{esc(name)} 장소 직접 고르기 ›</a></section><!-- /at:kprev -->\n')
         i = s.find("b-sum")
         j = s.find("<section", i) if i >= 0 else s.find('<section class="b-card')
         if j < 0:
@@ -3492,11 +3506,14 @@ def build_search():
   <h1>사이트 검색</h1>
   <form action="/search.html" method="get" role="search" class="at-filter" style="padding:1rem 0 0;border:0">
     <label class="at-sr" for="at-search-page-q">검색어</label>
-    <input id="at-search-page-q" type="search" name="q" placeholder="예: 퇴직금, 해운대 국밥, 제주 여행">
+    <input id="at-search-page-q" type="search" name="q" placeholder="오사카 여행, 해운대 국밥, 환율">
   </form>
   <p class="meta" id="at-search-info" aria-live="polite"></p>
+  <div class="at-stabs" id="at-search-tabs"></div>
 </header>
-<div class="at-page"><ul class="at-results" id="at-search-results"></ul></div>"""
+<div class="at-page"><ul class="at-results at-sr2" id="at-search-results"></ul></div>
+<script src="/assets/search.js?v=__SEARCH_V__" defer></script>"""
+    content = content.replace("__SEARCH_V__", _hl.md5(open("assets/search.js", "rb").read()).hexdigest()[:8])
     write("search.html", page_shell(p, content, board=False, robots="noindex, follow"))
 
 
@@ -3877,7 +3894,16 @@ def build_search_index():
         title = q["name"] + (" 계산기" if q["section"] == "tools" and "계산" not in q["name"] and "생성" not in q["name"] and "검사" not in q["name"] and "세기" not in q["name"] and "운세" not in q["name"] else "")
         if q["section"] in ("home",) or q["section"].startswith("hub"):
             title = q["title"]
+        _r = nx().reg.get(q["file"])
+        if _r:
+            k = f'{nx().R[_r]["name"]} {k}'
+        if q["section"] in ("food", "gu") and q["file"] in nx().P:
+            title = nx().name(q["file"])
         items.append({"t": title, "u": "/" + ("" if q["file"] == "index.html" else q["file"]), "d": q["desc"], "s": sec, "k": k})
+    # 2026-12-23 U2: K링크 지역(지도로 바로 가기). r=지역 id, n=이름 — 장소 검색에도 지역 이름으로 쓴다
+    _R = json.load(open(os.path.join(KLINK_DIR, "regions.json"), encoding="utf-8"))
+    for x in (_R if isinstance(_R, list) else _R.values()):
+        items.append({"t": f"{x['name']} 지도에서 일정 짜기", "u": f"/klink/#{x['id']}", "d": "", "s": "K링크 장소", "k": x["name"], "r": x["id"], "n": x["name"]})
     write("assets/search-index.json", json.dumps(items, ensure_ascii=False, separators=(",", ":")))
     return len(items)
 

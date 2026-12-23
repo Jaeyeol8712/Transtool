@@ -271,57 +271,6 @@
       if (empty) empty.hidden = shown > 0;
     });
   });
-
-  /* ---------- 사이트 검색 ---------- */
-  var box = document.getElementById('at-search-results');
-  if (!box) return;
-  var params = new URLSearchParams(location.search);
-  var q = (params.get('q') || '').trim();
-  var field = document.getElementById('at-search-page-q');
-  if (field) field.value = q;
-  document.querySelectorAll('.at-search input[name="q"]').forEach(function (i) { i.value = q; });
-  var info = document.getElementById('at-search-info');
-  if (!q) { info.textContent = '찾고 싶은 계산기나 지역, 음식 이름을 입력하세요.'; return; }
-
-  var esc = function (s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  };
-  var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-  var mark = function (text) {
-    var out = esc(text);
-    terms.forEach(function (t) {
-      var re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-      out = out.replace(re, '<mark>$1</mark>');
-    });
-    return out;
-  };
-
-  fetch('/assets/search-index.json').then(function (r) { return r.json(); }).then(function (items) {
-    var scored = items.map(function (it) {
-      var title = it.t.toLowerCase(), body = (it.d + ' ' + it.k + ' ' + it.s).toLowerCase(), score = 0;
-      terms.forEach(function (t) {
-        if (title.indexOf(t) > -1) score += 10;
-        else if (body.indexOf(t) > -1) score += 3;
-        else score -= 100;
-      });
-      return { it: it, score: score };
-    }).filter(function (x) { return x.score > 0; })
-      .sort(function (a, b) { return b.score - a.score; });
-
-    info.textContent = '‘' + q + '’ 검색 결과 ' + scored.length + '건';
-    if (!scored.length) {
-      box.innerHTML = '<li class="at-empty">일치하는 페이지가 없습니다. 지역명(예: 해운대)이나 계산기 이름(예: 퇴직금)처럼 짧게 입력해 보세요.</li>';
-      return;
-    }
-    box.innerHTML = scored.slice(0, 60).map(function (x) {
-      return '<li><span class="u">' + esc(x.it.s) + '</span><br><a href="' + esc(x.it.u) + '">' + mark(x.it.t) +
-        '</a><p>' + mark(x.it.d) + '</p></li>';
-    }).join('');
-  }).catch(function () {
-    info.textContent = '검색 색인을 불러오지 못했습니다. 잠시 후 다시 시도하거나 사이트맵을 이용하세요.';
-  });
 })();
 
 /* 2026-12-07 회원 로그인(카카오): 헤더 오른쪽. 로그인 정보는 /story/ 와 같은 localStorage(at_story_auth·at_story_me)를 쓴다. */

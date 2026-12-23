@@ -2125,3 +2125,31 @@ body.b .b-ht>.n:not(:empty),body.b h2>.n:not(:empty),body.b .b-ht>span:not(.b-hs
 .at-err{color:#D92D20!important}
 html body .at-bad{border-color:#D92D20!important;box-shadow:0 0 0 1px #D92D20!important}
 .at-tool :is(input,select)+.at-read,.at-tool :is(input,select)+.at-err{margin-top:-6px!important}
+
+/* 2026-12-23 U2 검색 결과 */
+#at-search-info{margin-top:10px;font-size:15px;color:var(--at-sub)}#at-search-info b{color:var(--at-ink);font-weight:700}#at-search-info .fx{display:inline-block;margin-left:4px}
+.at-stabs{display:flex;gap:8px;overflow-x:auto;margin:12px 0 0;padding-bottom:4px;scrollbar-width:none}.at-stabs::-webkit-scrollbar{display:none}
+.at-stabs button{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--at-line-2);border-radius:999px;background:#fff;color:var(--at-ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.at-stabs button i{font-style:normal;font-weight:500;color:var(--at-sub)}
+.at-stabs button[aria-pressed=true]{background:var(--at-ink);border-color:var(--at-ink);color:#fff}.at-stabs button[aria-pressed=true] i{color:#fff}
+.at-sr2 li{padding:0}
+.at-sr2 li>a{display:block;padding:14px 0;font-weight:400;text-decoration:none!important}
+.at-sr2 .u{display:block;font-size:13px;font-weight:600;color:var(--at-sub)}
+.at-sr2 b{display:block;margin-top:2px;font-size:16px;font-weight:700;line-height:1.45;word-break:keep-all}
+.at-sr2 small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font-size:14px;line-height:1.55;color:var(--at-sub);word-break:keep-all}
+.at-sr2 .more{border:0;padding:16px 0}.at-sr2 .more button{width:100%;min-height:48px;border:1px solid var(--at-line-2);border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:600;color:var(--at-ink);cursor:pointer}
+.at-sr2 .at-empty b{font-size:16px}.at-sr2 .at-empty span{display:block;margin-top:4px;font-size:14px}
+.at-sr2 .at-empty .tr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}.at-sr2 .at-empty .tr a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--at-line-2);border-radius:999px;font-size:14px;font-weight:600}
+
+/* 2026-12-23 R4 여행 글의 K링크 코스 상자: 날짜별 한 줄 + 담기 버튼 */
+.kx .kx-h{margin:0 0 10px!important;font-size:18px!important;font-weight:800;line-height:1.4!important;color:var(--at-ink)}
+.kx .kx-l{margin:0 0 14px!important;background:#fff;border-radius:12px;padding:4px 14px!important}
+.kx .kx-l li{display:flex;justify-content:flex-start;gap:12px;padding:10px 0!important;font-size:15px!important;line-height:1.5!important}
+.kx .kx-l b{flex:none;width:28px;color:var(--at-brand);font-weight:700}
+.kx .kx-l li span{color:var(--at-ink);font-size:15px;white-space:normal;word-break:keep-all}
+.kx .kx-sum{margin:0 0 12px!important;font-size:15px!important;line-height:1.5!important;color:var(--at-ink)}
+.kx .kx-sum b{font-size:18px;color:var(--at-brand)}.kx .kx-sum small{display:block;font-size:13px;color:var(--at-sub)}
+.kx .kx-more{margin:10px 0 0}.kx .kx-more>summary{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;font-weight:600;color:var(--at-sub);cursor:pointer;list-style:none}
+.kx .kx-more>summary::-webkit-details-marker{display:none}.kx .kx-more>summary::after{content:"";width:7px;height:7px;margin:-4px 0 0 8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
+.kx .kx-more[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.kx .kx-btn2{margin-top:2px;min-height:44px;line-height:44px}
