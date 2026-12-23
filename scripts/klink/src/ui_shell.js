@@ -12,7 +12,7 @@ const F = {
   date(s, long) { const d = toDate(s); return long ? T.dateLong(d) : T.dateShort(d); },
   wd(s) { return T.wd[toDate(s).getDay()]; },
   dur(min) { min = Math.round(min); const h = Math.floor(min / 60), m = min % 60; return T.dur(h, m); },
-  hours(p) { if (p.est) return T.localCheck; if (p.o[0] === 0 && p.o[1] >= 24) return T.always; return `${hm(p.o[0])}–${p.o[1] > 24 ? hm(p.o[1] - 24) + T.nextDay : hm(p.o[1])}`; },
+  hours(p) { if (p.est || p.hx) return T.localCheck; if (p.o[0] === 0 && p.o[1] >= 24) return T.always; return `${hm(p.o[0])}–${p.o[1] > 24 ? hm(p.o[1] - 24) + T.nextDay : hm(p.o[1])}`; },
   closed(p) { return p.closed && p.closed.length ? T.closedOn(p.closed.map(d => T.wd[d]).join(T.listSep)) : T.openDaily; },
   money: n => T.won(Math.round(n)), full: n => T.full(Math.round(n)),
   nights(n) { return T.nights(n); }
@@ -423,6 +423,7 @@ function navLinks(p) {
     : a(`https://map.naver.com/p/search/${encodeURIComponent(nm)}?c=${p.lng},${p.lat},15,0,0,0,dh`, t[1], 'naver') + a(`https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`, t[2], 'kakao');
   return `<div class="p2-nav"><small>${esc(t[0])}</small><div class="p2-acts">${btns}</div></div>`;
 }
+const offDay = p => p.my ? '' : [p.season && T.season(p.season[0], p.season[1]), p.closed && p.closed.length && p.closed.length < 7 && F.closed(p)].filter(Boolean).join(' · ');   // 12-23 K14: 안내 글이 없는 곳도 쉬는 요일은 보여 준다
 function placeDetail2(id) {
   const { p, lk, items } = p2Data(id), sp = lk.s, F_ = sp ? sp.facts : null, D = DL();
   const near = PLACES.filter(q => q.r === p.r && q.id !== id).map(q => [hav(p, q), q]).sort((a, b) => a[0] - b[0]).slice(0, 3);
@@ -443,7 +444,7 @@ function placeDetail2(id) {
     <h2 class="p2-name">${esc(pn(id))}</h2><p class="p2-one">${esc(pd(id))}</p>
     ${tipL.length ? `<div class="p2-tips"><h3>${esc(D.tips)}</h3><ol>${tipL.slice(0, 3).map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>` : (!SPOT_DONE[p.r] && (window.__SPOTREG__ || []).includes(p.r) ? `<div class="k-skel" aria-hidden="true"><i style="width:38%"></i><i></i><i style="width:82%"></i></div>` : '')}
     <div class="p2-nums">${nums.map(([v, k]) => `<div><b>${short(v)}</b><small>${k}</small></div>`).join('')}</div>
-    <p class="p2-sub">${(KOFF() ? [stationOf(p), F_ && F_.hours && factTr(String(F_.hours).split(' · ')[0], 'hours')] : [p.st || (F_ && F_.access), F_ && F_.hours && String(F_.hours).split(' · ')[0]]).filter(Boolean).map(esc).join(' · ')}</p>
+    <p class="p2-sub">${(KOFF() ? [stationOf(p), F_ && F_.hours ? factTr(String(F_.hours).split(' · ')[0], 'hours') : offDay(p)] : [p.st || (F_ && F_.access), F_ && F_.hours ? String(F_.hours).split(' · ')[0] : offDay(p)]).filter(Boolean).map(esc).join(' · ')}</p>
     <div class="p2-acts"><button class="btn ghost k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}">${isSaved(id) ? ICONS.heartF : ICONS.heart}<span>${S.lang === 'ko' ? '여행지 저장' : esc(T.saveBtn)}</span></button></div>
     ${navLinks(p)}
     ${nearHtml ? `<h3 class="p2-h">${esc(D.near)}</h3><div class="p2-nears">${nearHtml}</div>` : ''}

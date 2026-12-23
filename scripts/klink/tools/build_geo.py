@@ -283,8 +283,8 @@ ZONES = {
            ('buan_z_town', ['buan_market'], ['부안읍', '扶安邑', 'Buan town', '扶安邑']),
 ],
  'muju': [
-           ('muju_z_town', ['muju_bandi', 'muju_wine', 'muju_market', 'muju_jeoksang'], ['무주읍·적상면', '茂朱邑', 'Muju town & Jeoksang', '茂朱邑']),
-           ('muju_z_seolcheon', ['muju_deogyusan', 'muju_gucheondong', 'muju_taekwondo'], ['설천면 (덕유산·구천동·태권도원)', '雪川面', 'Seolcheon (Deogyusan)', '雪川面']),
+           ('muju_z_town', ['muju_wine', 'muju_market', 'muju_jeoksang'], ['무주읍·적상면', '茂朱邑', 'Muju town & Jeoksang', '茂朱邑']),
+           ('muju_z_seolcheon', ['muju_bandi', 'muju_deogyusan', 'muju_gucheondong', 'muju_taekwondo'], ['설천면 (덕유산·구천동·태권도원)', '雪川面', 'Seolcheon (Deogyusan)', '雪川面']),
 ],
  'iksan': [
            ('iksan_z_city', ['iksan_market'], ['익산역 시내', '益山站市区', 'Downtown by the station', '益山駅市内']),

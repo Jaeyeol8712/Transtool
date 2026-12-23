@@ -6,7 +6,7 @@ const PACE = [{ start: 10, end: 20, cap: 330 }, { start: 9.5, end: 21, cap: 420 
 const isFood = p => p.c === 'food';
 const wd = date => toDate(date).getDay();
 const monthOf = date => toDate(date).getMonth() + 1;
-function inSeason(p, date) { if (!p.season) return true; const m = monthOf(date); return m >= p.season[0] && m <= p.season[1]; }
+function inSeason(p, date) { if (!p.season) return true; const m = monthOf(date); const [a, b] = p.season; return a <= b ? m >= a && m <= b : m >= a || m <= b; }
 function openOn(p, date) { return !(p.closed || []).includes(wd(date)) && inSeason(p, date); }
 function bucketOf(p) { if (p.best === 'night') return 3; if (p.best === 'eve') return 2; if (p.best === 'am' || p.o[1] <= 17.5) return 0; return 1; }
 const loadOf = p => p.h * 60 + (REGIONS[p.r].sub ? 25 : 45);
