@@ -139,12 +139,21 @@ function v3ThemeHit(x, q) {
   if (!x._h) { const rs = [x.region, ...(x.picks || []).map(p => p[0])].filter(Boolean), ids = [...(x.days || []).flat(), ...(x.picks || []).map(p => p[1])];
     const mine = (x.tags || []).join(' ') + ' ' + x.title;
     x._h = v3Nrm([x.title, x.sub, (x.tags || []).join('|'), rs.map(r => REGIONS[r] ? REGIONS[r].t.join('|') + '|' + (isOv(r) ? countryName(REGIONS[r].cc) + '|해외' : '국내|한국') : r).join('|'), V3_THM.filter(y => y[1].test(mine)).map(y => y[0]).join('|')].join('|'));
-    x._p = v3Nrm(ids.map(id => PBY[id] ? PBY[id].n.ko : '').join('|')); }
+    x._p = v3Nrm(ids.map(id => PBY[id] ? Object.values(PBY[id].n).join('|') + '|' + pn(id) : '').join('|')); }
   return ws.every(w => x._h.includes(w)) ? 2 : ws.every(w => x._h.includes(w) || x._p.includes(w)) ? 1 : 0;   // 제목·지역·테마가 맞으면 먼저, 코스 속 장소만 맞으면 그다음
 }
+const TH_L = {
+  ko: { h: '테마로 떠나기', load: '불러오는 중…', seg: ['전체', '국내', '해외'], all: '모두', hot: '최근 인기', bdg: '최근 인기 여행지', take: '＋ 코스 담기', diary: '여행일기 보기 ›', other: n => `다른 코스 ${n}개`, found: n => `찾은 다른 코스 ${n}개`, ph: '지역·장소·테마로 찾기', no: '아직 이 테마 글이 없어요', noQ: q => `‘${q}’ 코스는 아직 없어요`, noS: '떠몽이에게 물어보면 K링크 장소로 코스를 짜 드려요.', ask: '떠몽이에게 물어보기', map: r => `${r} 지도 보기` },
+  en: { h: 'Trips by theme', load: 'Loading…', seg: ['All', 'Korea', 'Overseas'], all: 'All', hot: 'Popular', bdg: 'Popular now', take: '+ Add this route', other: n => `${n} more routes`, found: n => `${n} more matches`, ph: 'Search by region or place', no: 'Nothing here yet', noQ: q => `No route for “${q}” yet`, noS: 'Try the map to pick places yourself.', map: r => `Open ${r} map`, tag: { '바다·섬': 'Sea & islands', '야경·밤': 'Night views', '해돋이·노을': 'Sunrise & sunset', '시장·먹거리': 'Markets & food', '역사·한옥': 'History', '겨울': 'Winter', '뚜벅이': 'No car needed', '드라이브': 'By car' }, multi: 'Winter spots in Korea' },
+  zh: { h: '按主题出发', load: '加载中…', seg: ['全部', '韩国', '海外'], all: '全部', hot: '近期热门', bdg: '近期热门', take: '+ 加入路线', other: n => `其他路线 ${n} 条`, found: n => `其他结果 ${n} 条`, ph: '按地区或地点搜索', no: '暂无内容', noQ: q => `暂无“${q}”路线`, noS: '可以在地图上自己挑选地点。', map: r => `查看${r}地图`, tag: { '바다·섬': '海与岛', '야경·밤': '夜景', '해돋이·노을': '日出·日落', '시장·먹거리': '市场·美食', '역사·한옥': '历史·韩屋', '겨울': '冬季', '뚜벅이': '无需开车', '드라이브': '自驾' }, multi: '韩国冬季景点' },
+  ja: { h: 'テーマで旅する', load: '読み込み中…', seg: ['すべて', '韓国', '海外'], all: 'すべて', hot: '最近人気', bdg: '最近人気の旅先', take: '+ コースを入れる', other: n => `ほかのコース ${n}件`, found: n => `ほかの結果 ${n}件`, ph: '地域・場所で探す', no: 'まだありません', noQ: q => `「${q}」のコースはまだありません`, noS: '地図から場所を選んでみましょう。', map: r => `${r}の地図を見る`, tag: { '바다·섬': '海・島', '야경·밤': '夜景', '해돋이·노을': '日の出・夕焼け', '시장·먹거리': '市場・グルメ', '역사·한옥': '歴史・韓屋', '겨울': '冬', '뚜벅이': '車なし', '드라이브': 'ドライブ' }, multi: '韓国の冬の旅先' } };
+const TL = () => TH_L[S.lang] || TH_L.en;
+/* 글 제목은 한국어라, 외국어 화면은 지역·일수·장소 이름으로 제목을 만든다 */
+const thT = x => S.lang === 'ko' ? x.title : x.region ? `${rn(x.region)} ${F.nights((x.days || []).length || (x.nights || 0) + 1)}` : TL().multi;
+const thS = x => S.lang === 'ko' ? (x.sub || '') : (x.days ? x.days.flat() : (x.picks || []).map(q => q[1])).filter(id => PBY[id]).slice(0, 3).map(pn).join(' · ');
 function panelTheme(part) {
   const head = (typeof v2Head === 'function' ? v2Head() : '');
-  if (!THEMES) { loadThemes().then(() => { if (S.ui.tab === 'theme') renderPanel(); }); return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">테마로 떠나기</h1><p class="v3-load">불러오는 중…</p></div>`; }
+  if (!THEMES) { loadThemes().then(() => { if (S.ui.tab === 'theme') renderPanel(); }); return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">${esc(TL().h)}</h1><p class="v3-load">${esc(TL().load)}</p></div>`; }
   /* 2026-12-22 대표: 인기 카드 하나는 크게, 그 아래는 늘어지지 않게 — 전체·국내·해외 + 테마로 나누고 작은 사진 타일 6개씩 */
   const side = x => x.region ? (isOv(x.region) ? 'abr' : 'dom') : (/국내/.test(x.title) ? 'dom' : '');
   const q = String(S.ui.themeQ || '').trim(), found = THEMES.map(x => [v3ThemeHit(x, q), x]).filter(z => z[0]).sort((a, b) => b[0] - a[0]).map(z => z[1]);
@@ -153,30 +162,30 @@ function panelTheme(part) {
   const inT = (x, k) => { const m = V3_THM.find(y => y[0] === k); return !!m && m[1].test((x.tags || []).join(' ') + ' ' + x.title); };
   const tags = V3_THM.map(y => y[0]).filter(k => base.some(x => inT(x, k))), cur = tags.includes(S.ui.themeTag) ? S.ui.themeTag : '';
   const list = base.filter(x => !cur || inT(x, cur));
-  const seg = `<div class="v3-gseg" role="tablist" aria-label="국내·해외">${[['', '전체'], ['dom', '국내'], ['abr', '해외']].map(([k, n]) => `<button type="button" role="tab" aria-selected="${k === g}" class="${k === g ? 'on' : ''}" data-act="v3ThemeG" data-v="${k}">${n} ${found.filter(x => !k || side(x) === k).length}</button>`).join('')}</div>`;
-  const chips = `<div class="v3-chips" role="group" aria-label="테마">${['', ...tags].map(k => `<button type="button" aria-pressed="${k === cur}" class="${k === cur ? 'on' : ''}" data-act="v3Tag" data-v="${esc(k)}">${esc(k || (q ? '모두' : '최근 인기'))}</button>`).join('')}</div>`;
-  const line = x => x.days && x.days.length ? x.days.map((d, k) => `<span><b>${k + 1}일</b><em>${esc(d.map(pn).join(' → '))}</em></span>`).join('') : `<span><em>${esc((x.picks || []).map(([r, id]) => PBY[id] ? `${rn(r)} ${pn(id)}` : rn(r)).join(' · '))}</em></span>`;
+  const seg = `<div class="v3-gseg" role="tablist" aria-label="${esc(TL().seg.join(' · '))}">${[['', TL().seg[0]], ['dom', TL().seg[1]], ['abr', TL().seg[2]]].map(([k, n]) => `<button type="button" role="tab" aria-selected="${k === g}" class="${k === g ? 'on' : ''}" data-act="v3ThemeG" data-v="${k}">${n} ${found.filter(x => !k || side(x) === k).length}</button>`).join('')}</div>`;
+  const chips = `<div class="v3-chips" role="group" aria-label="${esc(TL().h)}">${['', ...tags].map(k => `<button type="button" aria-pressed="${k === cur}" class="${k === cur ? 'on' : ''}" data-act="v3Tag" data-v="${esc(k)}">${esc(k ? (TL().tag || {})[k] || k : q ? TL().all : TL().hot)}</button>`).join('')}</div>`;
+  const line = x => x.days && x.days.length ? x.days.map((d, k) => `<span><b>${S.lang === 'ko' ? `${k + 1}일` : esc(T.day(k + 1))}</b><em>${esc(d.map(pn).join(' → '))}</em></span>`).join('') : `<span><em>${esc((x.picks || []).map(([r, id]) => PBY[id] ? `${rn(r)} ${pn(id)}` : rn(r)).join(' · '))}</em></span>`;
   const top = list.find(x => x.id === S.ui.themeSel) || list[0], rest = list.filter(x => x !== top);
   const card = x => `<article class="v3-tc" id="v3-top">
-    <div class="ph" style="${x.photo ? `background-image:url('${esc(x.photo)}')` : ''}" role="img" aria-label="${esc(x.title)}"><span class="bdg">최근 인기 여행지</span></div>
-    <div class="tx"><h2>${esc(x.title)}</h2>${x.sub ? `<p class="sub">${esc(x.sub)}</p>` : ''}<p class="ln dl">${line(x)}</p>
-    <div class="ac">${x.days && x.days.length ? `<button type="button" class="btn" data-act="v3ThemeTake" data-v="${x.id}">＋ 코스 담기</button>` : ''}<a class="btn ghost" href="/story/?id=${encodeURIComponent(x.id)}&amp;from=klink">여행일기 보기 ›</a></div></div></article>`;
+    <div class="ph" style="${x.photo ? `background-image:url('${esc(x.photo)}')` : ''}" role="img" aria-label="${esc(thT(x))}"><span class="bdg">${esc(TL().bdg)}</span></div>
+    <div class="tx"><h2>${esc(thT(x))}</h2>${thS(x) ? `<p class="sub">${esc(thS(x))}</p>` : ''}<p class="ln dl">${line(x)}</p>
+    <div class="ac">${x.days && x.days.length ? `<button type="button" class="btn" data-act="v3ThemeTake" data-v="${x.id}">${esc(TL().take)}</button>` : ''}${TL().diary ? `<a class="btn ghost" href="/story/?id=${encodeURIComponent(x.id)}&amp;from=klink">${esc(TL().diary)}</a>` : ''}</div></div></article>`;
   const P = Math.max(1, Math.ceil(rest.length / 6)), p = Math.min(P, Math.max(1, S.ui.themeP || 1));
-  const short = x => { const t = x.title.replace(/\s*여행\s*코스\s*추천\s*$/, '').replace(/\s*추천\s*$/, ''), n = x.nights, m = /\d+박 ?\d+일/.exec(x.sub || '');   // 글에 적힌 일수(예: 다낭 3박 5일)가 먼저
+  const short = x => { if (S.lang !== 'ko') return thT(x); const t = x.title.replace(/\s*여행\s*코스\s*추천\s*$/, '').replace(/\s*추천\s*$/, ''), n = x.nights, m = /\d+박 ?\d+일/.exec(x.sub || '');   // 글에 적힌 일수(예: 다낭 3박 5일)가 먼저
     return /박|겨울 여행지/.test(t) ? t : m ? `${t} ${m[0]}` : n != null ? `${t} ${n ? `${n}박 ${n + 1}일` : '하루'}` : t; };
-  const tile = x => `<button type="button" class="v3-tile" data-act="v3ThemeSel" data-v="${x.id}"><span class="ph" style="${x.photo ? `background-image:url('${esc(x.photo)}')` : ''}"></span><b>${esc(short(x))}</b><small>${esc(x.sub || '')}</small></button>`;
+  const tile = x => `<button type="button" class="v3-tile" data-act="v3ThemeSel" data-v="${x.id}"><span class="ph" style="${x.photo ? `background-image:url('${esc(x.photo)}')` : ''}"></span><b>${esc(short(x))}</b><small>${esc(thS(x))}</small></button>`;
   const a0 = Math.max(1, Math.min(p - 2, P - 4)), nums = []; for (let i = a0; i <= Math.min(P, a0 + 4); i++) nums.push(i);
   const pager = P > 1 ? `<nav class="v3-pg" aria-label="쪽 이동"><button type="button" data-act="v3ThemeP" data-v="${p - 1}" aria-label="이전 쪽" ${p <= 1 ? 'disabled' : ''}>‹</button>${nums.map(i => `<button type="button" data-act="v3ThemeP" data-v="${i}" class="${i === p ? 'on' : ''}" ${i === p ? 'aria-current="page"' : ''}>${i}</button>`).join('')}<button type="button" data-act="v3ThemeP" data-v="${p + 1}" aria-label="다음 쪽" ${p >= P ? 'disabled' : ''}>›</button></nav>` : '';
   const rg = q && !top ? REGION_IDS.find(r => REGIONS[r] && REGIONS[r].t.some(n => v3Nrm(n) === v3Nrm(q))) : null;
-  const none = q ? `<div class="v3-tno"><b>‘${esc(q)}’ 코스는 아직 없어요</b><p>떠몽이에게 물어보면 K링크 장소로 코스를 짜 드려요.</p><button type="button" class="btn" data-act="v3ThemeAsk">떠몽이에게 물어보기</button>${rg ? `<button type="button" class="btn ghost" data-act="region" data-v="${rg}">${esc(rn(rg))} 지도 보기</button>` : ''}</div>` : '<p class="v3-load">아직 이 테마 글이 없어요</p>';
+  const none = q ? `<div class="v3-tno"><b>${esc(TL().noQ(q))}</b><p>${esc(TL().noS)}</p>${TL().ask ? `<button type="button" class="btn" data-act="v3ThemeAsk">${esc(TL().ask)}</button>` : ''}${rg ? `<button type="button" class="btn ghost" data-act="region" data-v="${rg}">${esc(TL().map(rn(rg)))}</button>` : ''}</div>` : `<p class="v3-load">${esc(TL().no)}</p>`;
   const body = `${seg}${top ? chips : ''}
     ${top ? card(top) : none}
-    ${rest.length ? `<h2 class="v3-h2">${q ? '찾은 다른 코스' : '다른 코스'} ${rest.length}개</h2><div class="v3-tiles">${rest.slice((p - 1) * 6, p * 6).map(tile).join('')}</div>${pager}` : ''}`;
+    ${rest.length ? `<h2 class="v3-h2">${esc(q ? TL().found(rest.length) : TL().other(rest.length))}</h2><div class="v3-tiles">${rest.slice((p - 1) * 6, p * 6).map(tile).join('')}</div>${pager}` : ''}`;
   if (part) return body;
-  return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">테마로 떠나기</h1>
-    <label class="v3-tq">${ICONS.search}<input id="thq" type="search" enterkeyhint="search" autocomplete="off" maxlength="40" placeholder="지역·장소·테마로 찾기" aria-label="테마 코스 찾기" value="${esc(S.ui.themeQ || '')}"></label>
+  return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">${esc(TL().h)}</h1>
+    <label class="v3-tq">${ICONS.search}<input id="thq" type="search" enterkeyhint="search" autocomplete="off" maxlength="40" placeholder="${esc(TL().ph)}" aria-label="${esc(TL().ph)}" value="${esc(S.ui.themeQ || '')}"></label>
     <div id="v3-tres">${body}</div>
-    <p class="v3-src">어라운드툴 '여행 이야기'의 최근 인기 여행지 글이에요. 운영자가 공식 관광 안내를 바탕으로 고른 추천 코스이고, 직접 다녀온 후기가 아니에요.</p></div>`;
+    ${S.lang === 'ko' ? `<p class="v3-src">운영자가 공식 관광 안내를 바탕으로 고른 추천 코스예요. 직접 다녀온 후기가 아니에요.</p>` : ''}</div>`;
 }
 /* 이야기 목록(scripts/story_page.html THM)과 같은 묶음 — 바꿀 때 함께 */
 const V3_THM = [['바다·섬', /바다|해변|해안|섬|오동도|갯배|동해/], ['야경·밤', /야경|밤바다|야시장/], ['해돋이·노을', /해돋이|일출|노을/], ['시장·먹거리', /시장|먹거리|제철|과메기|커피/], ['역사·한옥', /궁궐|한옥|신라|역사|근대|아사쿠사|호이안/], ['겨울', /겨울|감귤|연말/], ['뚜벅이', /KTX|지하철|도보|고속버스/], ['드라이브', /렌터카|드라이브/]];
