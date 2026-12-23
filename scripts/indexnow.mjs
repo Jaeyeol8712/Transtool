@@ -3,7 +3,7 @@
  * IndexNow 색인 요청 스크립트
  * ─────────────────────────────────────────────
  * 네이버 · Bing · Yandex · Seznam · Yep 에 변경된 URL을 알립니다. (Bing 은 직접 엔드포인트로도 한 번 더 보냅니다)
- * 구글은 IndexNow를 지원하지 않습니다 (SEO-AUTOMATION.md 참고).
+ * 구글은 IndexNow를 지원하지 않습니다 (.github/docs/SEO-AUTOMATION.md 참고).
  *
  * 사용법
  *   node scripts/indexnow.mjs            변경된 HTML만 전송 (git diff 기반)
