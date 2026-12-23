@@ -167,14 +167,12 @@ html = f'''<!DOCTYPE html>
 <!-- 2026-12-16 대표 지시: 구글 태그 관리자 GTM-P78J66BB -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P78J66BB"></script>
 <script>window.dataLayer=window.dataLayer||[];dataLayer.push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<!-- 2026-12-23 K5: 지도 도구(d3·maplibre)는 지도가 필요할 때 받는다(src/mapgl.js klLibs). 우리 서버에서 바로 -->
 <link rel="preload" href="around-lite.json" as="fetch" crossorigin>
-<script>document.documentElement.className+=' js'</script><style>.js #seo{{display:none}}</style>
+<script>document.documentElement.className+=' js'</script><style>.js #seo{{display:none}}#k3boot{{display:none}}.js #k3boot{{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#F5F6F1}}#k3boot i{{width:22px;height:22px;border:3px solid #D5DAF3;border-top-color:#2443E8;border-radius:50%;animation:k3b .8s linear infinite}}@keyframes k3b{{to{{transform:rotate(1turn)}}}}</style>
 </head>
 <body>
+<div id="k3boot" aria-hidden="true"><img src="/assets/brand/aroundtool-logo.webp" alt="" width="124" height="39"><i></i></div>
 {static}
 <script>(function(){{try{{var l=null;try{{l=(JSON.parse(localStorage.getItem('klink-v3')||'{{}}')||{{}}).lang}}catch(e){{}}if(!l&&!/^#course-/.test(location.hash)){{var n=(navigator.language||'en').toLowerCase();l=n.indexOf('zh')==0?'zh':n.indexOf('ja')==0?'ja':n.indexOf('ko')==0?'ko':'en'}}if(l&&l!=='ko'&&{_ivj}[l])document.write('<script src="/klink/i18n/'+l+'.js?v='+{_ivj}[l]+'"><\\/script>')}}catch(e){{}}}})();window.__PL_IV__={_ivj};</script>
 <script>window.__PLACES__={places};window.__GEO__={geo};window.__OV__={ov};window.__AROUND__=null;window.__SPOTREG__={json.dumps(spotreg)};window.__SPOTV__='{spotv}';window.__GEOV__='{geov}';window.__PLOV__='{plov}';</script>

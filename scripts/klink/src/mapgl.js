@@ -240,6 +240,19 @@ const MapGL = (() => {
 })();
 
 // 지도 선택: 실제 지도를 쓰고, 안 되면 SVG 지도로. 둘 다 같은 함수 이름을 쓴다.
-let USE_GL = MapGL.glOK();
+let USE_GL = false, LIBS = !!window.d3, libP = null;
+/* 2026-12-23 K5 첫 화면 빨리 열기: 지도 도구는 처음 쓸 때(PC는 바로, 휴대폰은 화면이 다 뜬 뒤 미리) 받아 온다 */
+function klLibs() {
+  if (libP) return libP;
+  const js = u => new Promise(ok => { const s = document.createElement('script'); s.src = u; s.async = true; s.onload = () => ok(true); s.onerror = () => ok(false); document.head.appendChild(s); });
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'lib/maplibre-gl-4.7.1.css'; document.head.appendChild(css);
+  libP = Promise.all([window.d3 ? true : js('lib/d3-7.8.5.min.js'), window.maplibregl ? true : js('lib/maplibre-gl-4.7.1.js')]).then(() => {
+    LIBS = !!window.d3; USE_GL = MapGL.glOK();
+    document.querySelectorAll('.k-mapwait').forEach(x => x.remove());
+    if (!LIBS) { libP = null; const m = document.getElementById('mapbox'); if (m && !m.firstChild) m.innerHTML = `<div class="empty" style="padding-top:30vh">${esc(T.noMap || 'Map unavailable')}</div>`; return; }
+    try { stageKey = ''; safeStage(); if (LIBS && S.ui.tab === 'plan') renderPanel(); } catch (e) { console.error(e); }
+  });
+  return libP;
+}
 function glFail() { if (!USE_GL) return; USE_GL = false; console.warn('K링크: 실제 지도를 불러오지 못해 기본 지도로 바꿉니다.'); try { stageKey = ''; renderStage(true); } catch (e) {} }
-const Map2D = new Proxy({}, { get: (_, k) => k === 'thumb' ? MapSVG.thumb : k === 'gl' ? USE_GL : k === 'set3d' ? (USE_GL ? MapGL.set3d : () => {}) : (USE_GL ? MapGL : MapSVG)[k] });
+const Map2D = new Proxy({}, { get: (_, k) => !LIBS ? (k === 'gl' ? false : k === 'mode' || k === 'host' ? null : k === 'thumb' ? () => '' : k === 'mount' ? el => { if (el && !el.firstChild) el.innerHTML = '<div class="k-mapwait"><i></i></div>'; klLibs(); } : () => {}) : k === 'thumb' ? MapSVG.thumb : k === 'gl' ? USE_GL : k === 'set3d' ? (USE_GL ? MapGL.set3d : () => {}) : (USE_GL ? MapGL : MapSVG)[k] });

@@ -695,7 +695,7 @@ section.v3-day{display:block;cursor:default}
 .v3-when:focus-visible,.v3-tac button:focus-visible,.v3-fit button:focus-visible,.k-bud-miss button:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
 .v3-tw.has-ac{background:#fff;border-radius:22px;box-shadow:0 2px 10px rgba(20,40,90,.06);margin-bottom:8px;overflow:hidden}
 .v3-tw.has-ac .v3-trip{box-shadow:none;border-radius:0;margin:0}
-.v3-tac{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 12px}
+.v3-tac{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;padding:10px 12px 12px}
 .v3-tac .btn{height:44px;padding:0 8px;border-radius:12px;justify-content:center;white-space:nowrap}
 .v3-tac .btn:not(.ghost){background:#1D4ED8;color:#fff}
 .k-bud-miss{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 10px;padding:8px 8px 8px 12px;border-radius:12px;background:#EEF3FF;color:#0D1B3E;font-size:var(--f4);font-weight:var(--w2);line-height:1.4;word-break:keep-all}
@@ -780,3 +780,9 @@ small{font-size:var(--f5)}
 .v3-start b,.v3-tno b,.v3-use b,.empty b{font-size:var(--f3);font-weight:var(--w2)}
 .k-chk-n b{font-weight:var(--w1)}
 input::placeholder{font-weight:var(--w3)}
+/* K5 지도 도구를 받는 동안 */
+.k-mapwait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.k-mapwait i{width:26px;height:26px;border:3px solid #D5DAF3;border-top-color:var(--cobalt);border-radius:50%;animation:k3b .8s linear infinite}
+/* K7 달력에 넣기 */
+.k-cal-s{margin:0 0 16px;font-size:var(--f4);color:var(--mute)}
+.modal #k-cal-g{margin-top:8px;text-decoration:none}

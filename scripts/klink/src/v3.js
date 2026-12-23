@@ -311,6 +311,34 @@ ACT.v3Open = id => { if (id === tripId()) { go('plan'); return; } ACT.tripOpen(i
 /* 12-23 S6: 확정한 여행 카드에서 바로 준비물·공유 */
 ACT.v3TripPrep = id => { if (id !== tripId()) ACT.tripOpen(id); if (id === tripId()) go('prep'); };
 ACT.v3TripShare = (id, el) => { if (id !== tripId()) { ACT.tripOpen(id); if (id === tripId()) ACT.shareTrip(null, null); return; } ACT.shareTrip(null, el); };
+/* 2026-12-23 대표 컨펌 K7: 확정한 여행을 휴대폰 달력에. 날짜마다 하루 일정 하나(시간은 바뀔 수 있어 순서만 적는다) */
+function calDays() {
+  return (S.plan ? S.plan.days : []).map((d, i) => ({ date: d.date, title: `${rn(d.r)} ${i + 1}일차`, names: d.stops.map(x => x.id ? pn(x.id) : '').filter(Boolean) }));
+}
+function calIcs(days, name) {
+  const e = s => String(s).replace(/([\\,;])/g, '\\$1').replace(/\n/g, '\\n'), ymd = s => s.replace(/-/g, '');
+  const fold = l => { const enc = new TextEncoder(); let o = '', n = 0; for (const c of l) { const b = enc.encode(c).length; if (n + b > 73) { o += '\r\n '; n = 1; } o += c; n += b; } return o; };
+  const now = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//aroundtool//K-Link//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + e(name),
+    ...days.flatMap((d, i) => ['BEGIN:VEVENT', `UID:${tripId()}-${i + 1}@aroundtool.com`, 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + ymd(d.date), 'DTEND;VALUE=DATE:' + ymd(addDays(d.date, 1)),
+      'SUMMARY:' + e(d.title + (d.names.length ? ' · ' + d.names[0] + (d.names.length > 1 ? ` 외 ${d.names.length - 1}곳` : '') : '')), 'DESCRIPTION:' + e(d.names.map((n, k) => `${k + 1}. ${n}`).join('\n') + '\n\nK링크에서 보기 https://www.aroundtool.com/klink/'), 'TRANSP:TRANSPARENT', 'END:VEVENT']),
+    'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
+}
+ACT.v3TripCal = id => {
+  if (id !== tripId()) ACT.tripOpen(id);
+  const days = calDays(); if (!days.length) return;
+  const name = v3Name(), end = addDays(days[days.length - 1].date, 1);
+  const g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(name) + '&dates=' + days[0].date.replace(/-/g, '') + '/' + end.replace(/-/g, '') +
+    '&details=' + encodeURIComponent(days.map((d, i) => `${i + 1}일차 ${d.names.join(' → ')}`).join('\n') + '\n\nhttps://www.aroundtool.com/klink/').slice(0, 1500);
+  openModal(`<h3>달력에 넣기</h3><p class="k-cal-s">${esc(name)} · ${esc(F.date(days[0].date))} – ${esc(F.date(days[days.length - 1].date))}</p>
+    <button type="button" class="btn block" id="k-cal-f">휴대폰 달력에 넣기</button><a class="btn block ghost" href="${esc(g)}" target="_blank" rel="noopener" id="k-cal-g">구글 캘린더에 넣기</a>`, m => {
+    m.querySelector('#k-cal-f').onclick = () => {
+      const b = new Blob([calIcs(days, name)], { type: 'text/calendar;charset=utf-8' }), f = name.replace(/[^0-9A-Za-z가-힣 ]/g, '') + '.ics', a = document.createElement('a');
+      a.href = URL.createObjectURL(b); a.download = f; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      track('klink_calendar', { kind: 'ics' }); closeModal(); toast('받은 파일을 누르면 달력에 들어가요'); };
+    m.querySelector('#k-cal-g').onclick = () => { track('klink_calendar', { kind: 'google' }); setTimeout(closeModal, 200); };
+  });
+};
 ACT.v3Cal = v => { S.ui.calM = (S.ui.calM || 0) + (+v); renderPanel(); };
 ACT.v3CalView = v => { S.ui.myView = v; persist(); renderPanel(); };
 
@@ -354,7 +382,7 @@ function k3Top() {
     const card = x => { const d = dleft(x), f = st(x) === 'fix', ph = phOf(x), pk = x.cur ? `준비물 ${a}/${b}` : '';
       const bd = (d != null && d >= 0 ? `D-${d === 0 ? 'DAY' : d} · ` : d != null && x.trip.end >= today ? '여행 중 · ' : '') + (f ? '확정' : '임시저장');
       const ask = S.ui.delAsk === x.id;
-      return `<div class="v3-tw${f ? ' has-ac' : ''}"><button type="button" class="v3-trip" data-act="v3Open" data-v="${esc(x.id)}"><span class="ph" style="${ph ? `background-image:url('${esc(ph)}')` : ''}"></span><span class="tx"><span class="bd ${f ? '' : 'tmp'}">${esc(bd)}</span><b>${esc(nm(x))}</b><small>${x.trip ? esc(F.date(x.trip.start)) + ' – ' + esc(F.date(x.trip.end)) : ''}${pk ? `<i class="pk">${esc(pk)}</i>` : ''}</small></span><span class="go">›</span></button><button type="button" class="v3-del${ask ? ' ask' : ''}" data-act="v3Del" data-v="${esc(x.id)}" aria-label="${esc(nm(x))} 삭제">${ask ? '정말 삭제' : '삭제'}</button>${f ? `<div class="v3-tac"><button type="button" class="btn" data-act="v3TripPrep" data-v="${esc(x.id)}">준비물 챙기기</button><button type="button" class="btn ghost" data-act="v3TripShare" data-v="${esc(x.id)}">친구에게 공유</button></div>` : ''}</div>`; };
+      return `<div class="v3-tw${f ? ' has-ac' : ''}"><button type="button" class="v3-trip" data-act="v3Open" data-v="${esc(x.id)}"><span class="ph" style="${ph ? `background-image:url('${esc(ph)}')` : ''}"></span><span class="tx"><span class="bd ${f ? '' : 'tmp'}">${esc(bd)}</span><b>${esc(nm(x))}</b><small>${x.trip ? esc(F.date(x.trip.start)) + ' – ' + esc(F.date(x.trip.end)) : ''}${pk ? `<i class="pk">${esc(pk)}</i>` : ''}</small></span><span class="go">›</span></button><button type="button" class="v3-del${ask ? ' ask' : ''}" data-act="v3Del" data-v="${esc(x.id)}" aria-label="${esc(nm(x))} 삭제">${ask ? '정말 삭제' : '삭제'}</button>${f ? `<div class="v3-tac"><button type="button" class="btn" data-act="v3TripPrep" data-v="${esc(x.id)}">준비물</button><button type="button" class="btn ghost" data-act="v3TripCal" data-v="${esc(x.id)}">달력에 넣기</button><button type="button" class="btn ghost" data-act="v3TripShare" data-v="${esc(x.id)}">공유</button></div>` : ''}</div>`; };
     /* 여행 달력 */
     const base = new Date(); base.setDate(1); base.setMonth(base.getMonth() + (S.ui.calM || 0));
     const Y = base.getFullYear(), M = base.getMonth(), first = new Date(Y, M, 1).getDay(), days = new Date(Y, M + 1, 0).getDate();
