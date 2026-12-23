@@ -1,5 +1,5 @@
 # 2026-12-24 광주 장소 사진 후보: 위키미디어 공용(CC0·PD·CC BY·BY-SA)만, 이름 검색 + 좌표 둘레 350m
-import subprocess,sys;subprocess.run([sys.executable,'-m','pip','install','-q','pillow'])
+import subprocess,sys;subprocess.run([sys.executable,'-m','pip','install','-q','--break-system-packages','--target','/tmp/pl','pillow']);sys.path.insert(0,'/tmp/pl')
 import json,os,time,urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw,ImageFont
