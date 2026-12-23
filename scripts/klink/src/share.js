@@ -14,6 +14,7 @@ const Share = {
   url: id => 'https://www.aroundtool.com/klink/?trip=' + id,
   snapshot() {
     const snap = { v: 1, lang: S.lang, trip: S.trip, saved: S.saved, order: S.order, stayOv: S.stayOv, course: S.course || null };
+    { const my = {}; [...S.saved, ...(S.plan ? S.plan.days.flatMap(d => d.stops.map(s => s.id)) : [])].forEach(id => { if (id && S.my && S.my[id]) my[id] = S.my[id]; }); if (Object.keys(my).length) snap.my = my; }
     try { if (S.plan && JSON.stringify(S.plan).length < 14000) snap.plan = S.plan; } catch (e) {}
     return snap;
   },
@@ -52,6 +53,7 @@ const Share = {
       const d = (await r.json()).data || {};
       if (d.lang && I18N[d.lang]) setLang(d.lang);
       if (d.trip) S.trip = Object.assign(DEFAULT().trip, d.trip);
+      if (d.my && typeof d.my === 'object') { S.my = Object.assign({}, S.my, d.my); myReg(d.my); }
       S.saved = (d.saved || []).filter(x => PBY[x]); S.order = (d.order || []).filter(x => PBY[x]);
       S.stayOv = d.stayOv || {}; S.course = d.course || null; S.seenIntro = true;
       const rs = S.saved.map(x => PBY[x].r); if (rs.length) { S.ui.r = rs[0]; S.ui.lvl = 'region'; S.ui.scope = isOv(rs[0]) ? 'ov' : 'kr'; }

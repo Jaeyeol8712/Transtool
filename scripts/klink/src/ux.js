@@ -83,6 +83,72 @@ const Req = {
   }
 };
 
+/* ---------- 장소 추가 창 (2026-12-23 대표: "우리 거에도 없으면? 없는 장소는 추가 요청을 넣거나 네이버에서 찾아서 넣거나") ----------
+   ① 그 지역 K링크 장소를 이름으로 찾아 바로 넣기 ② 없으면 지도 서비스에서 찾아 넣기 ③ 그래도 없으면 이름만 넣기 · K링크에 추가 요청 */
+const ADD_T = {
+  ko: { ph: r => `${r}에서 가고 싶은 곳 이름`, saved: '담아 둔 곳', near: '이날 코스에서 가까운 곳', in: '일정에 있음', none: q => `K링크 목록에 ‘${q}’ 이름은 없어요`, more: '찾는 곳이 없나요?', find: q => `‘${q}’ 지도에서 더 찾기`, busy: '지도에서 찾고 있어요…', res: '지도에서 찾은 곳', zero: '지도에서도 찾지 못했어요. 이름만 넣어 둘 수 있어요.', name: '이름만 넣기', nameS: '위치를 몰라 이동 시간은 계산하지 않아요', req: 'K링크에 추가 요청', reqS: '모이면 다음 업데이트 때 먼저 넣어요', reqOk: '추가 요청을 받았어요. 고마워요!', out: ov => ov ? '구글 지도에서 확인' : '네이버 지도에서 확인', src: v => v === 'osm' ? '장소 정보 © OpenStreetMap 기여자' : v === 'kakao' ? '장소 정보 카카오맵' : '장소 정보 네이버', add: '넣기', map: '지도에서 고르기', many: '오늘은 너무 많이 찾았어요. 내일 다시 해 주세요', fail: '지금은 찾을 수 없어요. 이름만 넣어 둘 수 있어요' },
+  en: { ph: r => `Place name in ${r}`, saved: 'Saved places', near: 'Near this day’s route', in: 'In your plan', none: q => `“${q}” is not on K-Link yet`, more: 'Can’t find it?', find: q => `Search the map for “${q}”`, busy: 'Searching the map…', res: 'Found on the map', zero: 'Not found on the map either. You can add just the name.', name: 'Add name only', nameS: 'Travel time is left out', req: 'Request on K-Link', reqS: 'Most-requested places are added first', reqOk: 'Thanks! Request received.', out: ov => ov ? 'Check on Google Maps' : 'Check on Naver Map', src: v => v === 'osm' ? 'Data © OpenStreetMap contributors' : v === 'kakao' ? 'Data: Kakao Map' : 'Data: Naver', add: 'Add', map: 'Pick on map', many: 'Too many searches today', fail: 'Search is unavailable. You can add just the name' },
+  zh: { ph: r => `${r}想去的地点名称`, saved: '已收藏', near: '离当天路线近', in: '已在行程中', none: q => `K-Link 暂无“${q}”`, more: '找不到？', find: q => `在地图上搜索“${q}”`, busy: '正在搜索地图…', res: '地图搜索结果', zero: '地图上也没有找到，可以只添加名称。', name: '只添加名称', nameS: '不计算交通时间', req: '申请添加到 K-Link', reqS: '申请多的地点优先添加', reqOk: '已收到申请，谢谢！', out: ov => ov ? '在 Google 地图查看' : '在 Naver 地图查看', src: v => v === 'osm' ? '数据 © OpenStreetMap 贡献者' : v === 'kakao' ? '数据：Kakao 地图' : '数据：Naver', add: '添加', map: '在地图上选', many: '今天搜索次数过多', fail: '暂时无法搜索，可以只添加名称' },
+  ja: { ph: r => `${r}で行きたい場所の名前`, saved: '保存した場所', near: 'この日のルートに近い場所', in: '日程にあります', none: q => `「${q}」はK-Linkにまだありません`, more: '見つかりませんか？', find: q => `「${q}」を地図で探す`, busy: '地図で探しています…', res: '地図で見つかった場所', zero: '地図でも見つかりませんでした。名前だけ追加できます。', name: '名前だけ追加', nameS: '移動時間は計算しません', req: 'K-Linkに追加をリクエスト', reqS: 'リクエストが多い場所から追加します', reqOk: 'リクエストを受け付けました！', out: ov => ov ? 'Googleマップで確認' : 'NAVERマップで確認', src: v => v === 'osm' ? 'データ © OpenStreetMap 貢献者' : v === 'kakao' ? 'データ：カカオマップ' : 'データ：NAVER', add: '追加', map: '地図で選ぶ', many: '本日の検索回数を超えました', fail: '今は検索できません。名前だけ追加できます' }
+};
+function addMine(x, i, r) {   // 목록에 없는 곳을 내 일정에만 넣는다
+  const id = 'my_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const rec = { id, r, t: String(x.n).slice(0, 40), a: x.a || '', lat: x.lat, lng: x.lng, loc: x.loc ? 1 : 0, c: x.c === 'food' ? 'food' : '' };
+  S.my = Object.assign({}, S.my, { [id]: rec }); myReg({ [id]: rec }); return PBY[id] ? id : null;
+}
+function addStopModal(i) {
+  const day = S.plan.days[i], r = day.r, t = ADD_T[S.lang] || ADD_T.en, ov = isOv(r), nrm = s => String(s).toLowerCase().replace(/[\s·・\-'’()]/g, '');
+  const inPlan = () => new Set(S.plan.days.flatMap(d => d.stops.map(s => s.id)).filter(Boolean));
+  const here = day.stops.map(s => PBY[s.id]).filter(p => p && !p.noloc), c0 = here.length ? { lat: here.reduce((a, p) => a + p.lat, 0) / here.length, lng: here.reduce((a, p) => a + p.lng, 0) / here.length } : REGIONS[r];
+  const km = p => Math.hypot((p.lat - c0.lat) * 111, (p.lng - c0.lng) * 111 * Math.cos(c0.lat * Math.PI / 180));
+  const row = p => { const on = inPlan().has(p.id), d = km(p); return `<button class="prow" data-add="${p.id}" ${on ? 'disabled' : ''}>${cicon(p.c)}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc([T.cats[p.c], d < 1 ? Math.round(d * 10) * 100 + 'm' : d.toFixed(d < 10 ? 1 : 0) + 'km'].filter(Boolean).join(' · '))}</span></span>${on ? `<span class="as-in">${esc(t.in)}</span>` : ICONS.plus.replace('<svg ', '<svg width="20" height="20" ')}</button>`; };
+  openModal(`<h3>${T.addStopT(i + 1)}</h3>
+    <label class="as-q">${ICONS.search || ''}<input id="as-in" type="search" enterkeyhint="search" autocomplete="off" maxlength="40" placeholder="${esc(t.ph(rn(r)))}" aria-label="${esc(t.ph(rn(r)))}"></label>
+    <div id="as-list" class="as-list"></div>
+    <div class="as-ft"><button class="btn ghost" data-close>${T.close}</button><button class="btn ghost" id="addmap">${ICONS.map}${esc(t.map)}</button></div>`, m => {
+    m.classList.add('as-m');
+    const inp = $('#as-in', m), box = $('#as-list', m); let found = null;
+    const done = id => { if (!id) return; const fresh = S.plan.sig === planSig(); Plan.add(id, i); if (PBY[id].noloc) { const st = S.plan.days[i].stops, k = st.findIndex(s => s.id === id); if (k >= 0) st.push(st.splice(k, 1)[0]); } if (!S.saved.includes(id)) S.saved.push(id); if (fresh) S.plan.sig = planSig(); persist(); closeModal(); toast(T.addedDay(i + 1)); renderPanel(); if (isDesk()) renderStage(); };
+    const url = q => ov ? 'https://www.google.com/maps/search/' + encodeURIComponent(rn(r) + ' ' + q) : 'https://map.naver.com/p/search/' + encodeURIComponent(rn(r) + ' ' + q);
+    const sec = (h, b) => b ? `<p class="as-h">${esc(h)}</p><div class="list">${b}</div>` : '';
+    const draw = () => {
+      const v = inp.value.trim(), q = nrm(v), has = inPlan(), all = PLACES.filter(p => p.r === r);
+      if (q.length < 1) {
+        const sv = [...new Set([...S.plan.unsched.map(u => u.id), ...S.saved])].map(id => PBY[id]).filter(p => p && p.r === r && !has.has(p.id));
+        const nr = all.filter(p => !has.has(p.id) && !sv.includes(p) && !p.far).sort((a, b) => km(a) - km(b)).slice(0, sv.length ? 4 : 6);
+        box.innerHTML = sec(t.saved, sv.slice(0, 8).map(row).join('')) + sec(t.near, nr.map(row).join(''));
+      } else {
+        const hit = all.map(p => { const ns = Object.values(p.n).map(nrm); return { p, s: ns.some(n => n === q) ? 3 : ns.some(n => n.startsWith(q)) ? 2 : ns.some(n => n.includes(q)) ? 1 : 0 }; }).filter(x => x.s).sort((a, b) => b.s - a.s || km(a.p) - km(b.p)).slice(0, 6);
+        const f = found && found.q === v ? found : null;
+        box.innerHTML = (hit.length ? `<div class="list">${hit.map(x => row(x.p)).join('')}</div>` : v.length > 1 ? `<p class="as-none">${esc(t.none(v))}</p>` : '')
+          + (v.length < 2 ? '' : `<p class="as-h">${esc(f && f.items && f.items.length ? t.res : t.more)}</p>`
+          + (!f ? `<button class="btn block as-find" data-find>${ICONS.search || ''}${esc(t.find(v))}</button>`
+            : f.busy ? `<p class="as-none" role="status">${esc(t.busy)}</p>`
+            : f.items.length ? `<div class="list">${f.items.map((x, k) => `<button class="prow" data-ext="${k}">${cicon(x.c === 'food' ? 'food' : 'my')}<span class="tx"><span class="nm">${esc(x.n)}</span><span class="ds">${esc(x.a || '')}</span></span>${ICONS.plus.replace('<svg ', '<svg width="20" height="20" ')}</button>`).join('')}</div><p class="as-src">${esc(t.src(f.via))}</p>`
+            : `<p class="as-none">${esc(f.err || t.zero)}</p>`)
+          + `<div class="as-2"><button data-name><b>${esc(t.name)}</b><small>${esc(t.nameS)}</small></button><button data-reqs><b>${esc(t.req)}</b><small>${esc(t.reqS)}</small></button></div>
+            <a class="as-out" href="${esc(url(v))}" target="_blank" rel="noopener">${esc(t.out(ov))} ↗</a>`);
+      }
+      $$('[data-add]', box).forEach(b => b.onclick = () => { track('klink_add_stop', { from: q ? 'search' : 'near' }); done(b.dataset.add); });
+      const v0 = v, fb = $('[data-find]', box), nb = $('[data-name]', box), rb = $('[data-reqs]', box);
+      if (fb) fb.onclick = async () => {
+        found = { q: v0, busy: 1, items: [] }; draw(); track('klink_add_find', { region: r });
+        let o = { q: v0, items: [] };
+        try { const res = await fetch(`${SHARE_API}/places/search?q=${encodeURIComponent(v0)}&area=${encodeURIComponent(rn(r))}&lat=${(+c0.lat).toFixed(3)}&lng=${(+c0.lng).toFixed(3)}${ov ? '&ov=1' : ''}`);
+          if (res.status === 429) o.err = t.many; else if (!res.ok) throw new Error(res.status); else { const j = await res.json(); o.items = j.items || []; o.via = j.via; } } catch (e) { o.err = t.fail; }
+        found = o; if (document.body.contains(inp)) draw();
+      };
+      $$('[data-ext]', box).forEach(b => b.onclick = () => { const x = found.items[+b.dataset.ext]; track('klink_add_ext', { region: r }); done(addMine({ ...x, loc: 1 }, i, r)); });
+      if (nb) nb.onclick = () => { const at = here[here.length - 1] || REGIONS[r]; track('klink_add_name', { region: r }); done(addMine({ n: v0, lat: at.lat, lng: at.lng, loc: 0 }, i, r)); };
+      if (rb) rb.onclick = async () => { rb.disabled = true;
+        try { const res = await fetch(SHARE_API + '/requests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: v0, note: '장소 추가 창', region: r, lang: S.lang }) }); if (res.status === 429) { toast(Req.t().many); return; } if (!res.ok) throw new Error(res.status); track('klink_req_send'); toast(t.reqOk); rb.classList.add('ok'); } catch (e) { toast(Req.t().fail); rb.disabled = false; } };
+    };
+    inp.oninput = draw; inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('[data-find]', box); if (!$('[data-add]:not([disabled])', box) && f) f.click(); } };
+    $('#addmap', m).onclick = () => { closeModal(); go('map'); openRegion(r); };
+    draw(); if (isDesk()) inp.focus();
+  });
+}
+
 /* ---------- 1인 예상 경비 (2026-12-05): 국내 일정의 입장료·식사·현지 교통 합계(숙박·왕복 교통 제외) ---------- */
 const COST_T = {
   ko: { t: '1인 예상 경비', sub: '입장료·식사·현지 교통 기준, 숙박·왕복 교통 제외 · 실제와 다를 수 있어요', ov: '해외 일정은 현지 물가가 달라 합계를 내지 않아요.', fx: '환율 계산기로 경비 잡기', calc: '여행 경비 계산기' },

@@ -662,3 +662,26 @@ section.v3-day{display:block;cursor:default}
 .v3-tc .ln.dl{display:grid;gap:4px}.v3-tc .dl span{display:flex;gap:8px}.v3-tc .dl b{flex:none;color:#1D4ED8;font-weight:800}.v3-tc .dl em{font-style:normal;min-width:0;text-wrap:pretty}
 .v3-day .v3-fl{display:block;color:#D14900;font-size:13px;font-weight:600;line-height:1.35}
 .v3-tw{position:relative}.v3-tw .v3-trip .tx{padding-right:44px}.v3-tw .v3-trip .go{display:none}.v3-del{position:absolute;right:8px;top:6px;min-height:36px;min-width:44px;padding:0 10px;border:0;border-radius:10px;background:none;font:inherit;font-size:13px;color:#667085;cursor:pointer}.v3-del.ask{background:#FDECEC;color:#C81E2B;font-weight:800}.v3-trip small{line-height:1.4;word-break:keep-all}.toast{width:max-content;max-width:calc(100vw - 32px);text-align:center;word-break:keep-all;text-wrap:balance;border-radius:22px}
+
+/* 장소 추가 창 (2026-12-23) */
+.modal.as-m{height:80vh;height:80dvh;max-height:680px;display:flex;flex-direction:column}
+.as-m h3{margin:0 0 12px}
+.as-q{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #1B49D6;border-radius:16px;padding:0 14px}
+.as-q svg{width:20px;height:20px;flex:none;color:#4b5563}
+.as-q input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:16px;padding:14px 0;color:inherit;text-overflow:ellipsis}
+.as-list{flex:1;overflow-y:auto;overscroll-behavior:contain;margin:12px -4px 0;padding:0 4px;min-height:220px}
+.as-h{margin:14px 2px 6px;font-size:13.5px;font-weight:700;color:#4b5563}.as-h:first-child{margin-top:2px}
+.as-list .prow{width:100%;text-align:left}.as-list .prow[disabled]{opacity:.55}
+.as-in{font-size:12.5px;color:#4b5563;white-space:nowrap}
+.as-none{margin:8px 2px 4px;font-size:15px;color:#4b5563;text-wrap:pretty}
+.as-find{margin-top:2px;white-space:normal;text-wrap:balance;line-height:1.35}
+.as-find svg{flex:none}
+.as-src{margin:6px 2px 0;font-size:12px;color:#6b7280}
+.as-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.as-2 button{border:1px solid #d9dfea;border-radius:14px;background:#fff;padding:12px 10px;text-align:center;line-height:1.35}
+.as-2 b{display:block;font-size:15px}.as-2 small{display:block;margin-top:3px;font-size:12.5px;color:#4b5563;text-wrap:balance}
+.as-2 button.ok{border-color:#0E9A63;background:#f0faf5}
+.as-out{display:block;text-align:center;font-size:14px;font-weight:700;color:#1B49D6;padding:12px 0 4px;text-decoration:none}
+.as-ft{display:flex;gap:8px;margin-top:12px}.as-ft .btn{flex:1}
+.mb-m-i{display:block;margin:0 auto 4px;width:132px;height:132px;object-fit:contain}
+.v3-my{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;color:#1B49D6;background:#eef2ff;border-radius:99px;padding:2px 8px;vertical-align:1px;white-space:nowrap}

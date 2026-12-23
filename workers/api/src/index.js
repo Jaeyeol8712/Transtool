@@ -200,6 +200,50 @@ export default {
       await caches.default.put(key, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=86400' } }));
       return json(req, out);
     }
+    // 2026-12-23 대표: '장소 추가'에서 우리 목록에 없는 곳 찾기. 카카오 로컬(KAKAO_REST_KEY) → 네이버 지역(NAVER_HUB_ID·NAVER_HUB_KEY, 국내) → OpenStreetMap(Nominatim) 순. 결과는 저장하지 않고 캐시만 7일.
+    if (p === '/places/search' && req.method === 'GET') {
+      const s1 = (v, n) => String(v || '').replace(/[<>{}\[\]"\n\r|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+      const q = s1(url.searchParams.get('q'), 50), area = s1(url.searchParams.get('area'), 30), ov = url.searchParams.get('ov') === '1';
+      const lat = +url.searchParams.get('lat'), lng = +url.searchParams.get('lng');
+      if (q.length < 2 || !(Math.abs(lat) <= 90) || !(Math.abs(lng) <= 180) || (!lat && !lng)) return json(req, { error: 'bad_input' }, 400);
+      const via = !ov && env.KAKAO_REST_KEY ? 'kakao' : !ov && env.NAVER_HUB_KEY ? 'naver' : 'osm';
+      const key = new Request('https://ai-cache.aroundtool/places/' + await sha(JSON.stringify(['v1', via, q, area, lat.toFixed(1), lng.toFixed(1)])));
+      const hit = await caches.default.match(key); if (hit) return json(req, await hit.json());
+      const ck = new Request('https://ai-cache.aroundtool/pl-n/' + await sha((req.headers.get('CF-Connecting-IP') || 'none') + '|' + new Date().toISOString().slice(0, 10)));   // 하루 80번. 횟수만 캐시에 둔다
+      const ch = await caches.default.match(ck), n = ch ? +(await ch.text()) || 0 : 0;
+      if (n >= 80) return json(req, { error: 'rate_limited' }, 429);
+      await caches.default.put(ck, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=86400' } }));
+      const km = (a, b) => Math.hypot((a - lat) * 111, (b - lng) * 111 * Math.cos(lat * Math.PI / 180));
+      const FOOD = /음식|식당|맛집|카페|베이커리|주점|restaurant|cafe|fast_food|bar|pub|food_court|bakery/i;
+      let items = [], used = via;
+      try {
+        if (via === 'kakao') {
+          const r = await fetch('https://dapi.kakao.com/v2/local/search/keyword.json?size=10&query=' + encodeURIComponent(q) + `&x=${lng}&y=${lat}`, { headers: { Authorization: 'KakaoAK ' + env.KAKAO_REST_KEY } });
+          items = ((await r.json()).documents || []).map(d => ({ n: s1(d.place_name, 40), a: s1(d.road_address_name || d.address_name, 60), lat: +d.y, lng: +d.x, c: FOOD.test(d.category_name || '') ? 'food' : '' }));
+        } else if (via === 'naver') {
+          const r = await fetch('https://naverapihub.apigw.ntruss.com/search/v1/local?display=5&query=' + encodeURIComponent(area + ' ' + q), { headers: { 'X-NCP-APIGW-API-KEY-ID': env.NAVER_HUB_ID, 'X-NCP-APIGW-API-KEY': env.NAVER_HUB_KEY } });
+          items = ((await r.json()).items || []).map(d => ({ n: s1(String(d.title).replace(/<[^>]+>/g, ''), 40), a: s1(d.roadAddress || d.address, 60), lat: +d.mapy / 1e7, lng: +d.mapx / 1e7, c: FOOD.test(d.category || '') ? 'food' : '' }));
+        }
+      } catch (e) { items = []; }
+      items = items.filter(x => x.n && km(x.lat, x.lng) < 120);
+      if (!items.length) {
+        used = 'osm';
+        const d = 0.9, box = `${lng - d},${lat + d},${lng + d},${lat - d}`;
+        for (const [qq, bound] of [[q, 1], [area ? area + ' ' + q : q, 0]]) {
+          try {
+            const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&accept-language=ko&viewbox=${box}&bounded=${bound}&q=${encodeURIComponent(qq)}`, { headers: { 'User-Agent': 'aroundtool-klink/1.0 (https://www.aroundtool.com/contact.html)' } });
+            if (!r.ok) continue;
+            items = (await r.json()).map(x => ({ n: s1(x.name || String(x.display_name).split(',')[0], 40), a: s1(String(x.display_name).split(',').slice(1, 5).map(t => t.trim()).filter(t => !/^\d+$/.test(t)).reverse().join(' '), 60), lat: +x.lat, lng: +x.lon, c: FOOD.test(x.type || '') ? 'food' : '' })).filter(x => x.n && km(x.lat, x.lng) < 120);
+          } catch (e) {}
+          if (items.length) break;
+        }
+      }
+      const seen = new Set();
+      items = items.filter(x => { const k = x.n + Math.round(x.lat * 300) + Math.round(x.lng * 300); return !seen.has(k) && seen.add(k); }).slice(0, 5).map(x => ({ ...x, lat: Math.round(x.lat * 1e5) / 1e5, lng: Math.round(x.lng * 1e5) / 1e5 }));
+      const out = { items, via: used };
+      await caches.default.put(key, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=' + (items.length ? 604800 : 3600) } }));
+      return json(req, out);
+    }
     // 2026-12-23 대표: 떠몽이에게 물은 말과 보여 준 코스를 쌓는다. 이름·계정·IP·MBTI 는 저장하지 않고, 전화번호·메일은 지우고 넣는다. 표: sql/ai_searches.sql
     if ((p === '/ai/log' || p === '/ai/log/take') && req.method === 'POST') {
       const o = req.headers.get('Origin') || '';

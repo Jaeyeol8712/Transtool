@@ -7,13 +7,22 @@ for (const p of PLACES) { if (p.rsv === undefined) p.rsv = false; if (p.prem ===
 // 해외 도시(어라운드툴 해외 여행 가이드에서 온 지역·공항·숙소 권역). tools/build_overseas.py 가 만든다.
 const OVD = window.__OV__ || { countries: {}, order: [], regions: {}, airports: {}, stays: [] };
 const PBY = Object.fromEntries(PLACES.map(p => [p.id, p]));
+/* 2026-12-23 내가 넣은 장소(목록에 없는 곳). 공유 링크·계정으로도 오므로 칸마다 다시 검사해서 올린다 */
+function myReg(o) {
+  for (const x of Object.values(o && typeof o === 'object' ? o : {}).slice(0, 60)) {
+    if (!x || !/^my_\w{4,20}$/.test(x.id || '') || !REGIONS[x.r] || !(Math.abs(x.lat) <= 90) || !(Math.abs(x.lng) <= 180)) continue;
+    const nm = String(x.t || '').slice(0, 40); if (!nm) continue;
+    PBY[x.id] = { id: x.id, r: x.r, c: x.c === 'food' ? 'food' : 'my', cost: null, rsv: false, closed: [], prem: false, est: 1, my: 1, noloc: x.loc ? 0 : 1, st: String(x.a || '').slice(0, 60),
+      n: { ko: nm, en: nm, zh: nm, ja: nm }, d: { ko: '내가 넣은 장소', en: 'Added by you', zh: '自己添加的地点', ja: '自分で追加した場所' }, lat: +x.lat, lng: +x.lng, o: x.c === 'food' ? [10, 21] : [0, 24], best: 'any', meal: x.c === 'food' ? 'any' : null, h: 1 };
+  }
+}
 const LANG_IDX = { ko: 0, zh: 1, en: 2, ja: 3 };
 const LANGS = [['ko', '한국어', 'KO'], ['zh', '中文', '中'], ['en', 'English', 'EN'], ['ja', '日本語', '日']];
 const HTML_LANG = { ko: 'ko', zh: 'zh-CN', en: 'en', ja: 'ja' };
 
 const CATS = {
   palace: { col: '#A0522D' }, food: { col: '#EF7C1C' }, skin: { col: '#E8457A' }, shop: { col: '#0E9A63' },
-  cafe: { col: '#8C6A4B' }, kpop: { col: '#8E5BD8' }, night: { col: '#3B3FB6' }, nature: { col: '#0E9F8F' }, fun: { col: '#D99A00' }
+  cafe: { col: '#8C6A4B' }, kpop: { col: '#8E5BD8' }, night: { col: '#3B3FB6' }, nature: { col: '#0E9F8F' }, fun: { col: '#D99A00' }, my: { col: '#1B49D6' }
 };
 const CAT_ORDER = ['palace', 'nature', 'food', 'cafe', 'shop', 'night', 'kpop', 'fun'];
 const LINE = ['#2443E8', '#00A84D', '#EF7C1C', '#00A5DE', '#996CAC', '#CD7C2F', '#747F00', '#E6186C', '#8C7B5A', '#5E8E3E'];
@@ -727,6 +736,7 @@ try {
 const LOAD_AT = S._at || 0;   // 2026-12-14 이 기기에서 불러온 기록의 시각(계정 기록과 비교)
 S.ui.dayOpen = false;   // 2026-12-14 일정 날짜 카드는 열 때마다 접힌 상태로 시작
 S.ui.mode3d = false;   // 2026-12-12 3D 버튼 뺌 — 켜 둔 기기도 2D로
+myReg(S.my);
 S.saved = S.saved.filter(id => PBY[id] || !OV_READY); S.order = (S.order || []).filter(r => REGIONS[r]);
 let saveT = null;
 function stateJSON() { const o = Object.assign({}, S, { v: 3 }); delete o._replan; return JSON.stringify(o); }
@@ -761,6 +771,7 @@ function cloudPull() {   // 열 때 계정 기록이 이 기기보다 새로우�
     if ((d._at || 0) <= LOAD_AT) { if (LOAD_AT > (d._at || 0)) cloudPush(true); return; }
     const base = DEFAULT(), ui = S.ui;
     S = Object.assign(base, d, { trip: Object.assign(base.trip, d.trip || {}), ui: Object.assign(base.ui, ui, { sel: null }) });
+    myReg(S.my);
     S.saved = S.saved.filter(id => PBY[id] || !OV_READY);
     try { STORE.setItem(KEY3, stateJSON()); } catch (e) {}
     try { renderAll(); } catch (e) {}

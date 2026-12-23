@@ -26,7 +26,7 @@ function mbtiChip() { if (S.lang !== 'ko') return ''; const t = myMbti(); return
 /* 내 여행 성향: 다시 테스트 / 지우기 (회원은 계정에서도 지움) */
 ACT.mbtiMenu = () => {
   const t = myMbti(); if (!t) { location.href = '/mbti-travel-test.html'; return; }
-  openModal(`<p class="mb-m-k">${esc(t.mbti)}</p><h3 style="margin:0 0 14px;text-align:center">${esc(t.name)}</h3><a class="btn block" href="/mbti-travel-test.html" style="text-decoration:none">다시 테스트</a><button class="btn block ghost" style="margin-top:8px" id="mb-del">지우기</button><button class="btn block ghost" style="margin-top:8px" data-close>닫기</button>`, m => {
+  openModal(`<img class="mb-m-i" src="/assets/mong/${t.id.toLowerCase()}.webp" alt="${esc(t.name)}" width="132" height="132"><p class="mb-m-k">${esc(t.mbti)}</p><h3 style="margin:0 0 14px;text-align:center">${esc(t.name)}</h3><a class="btn block" href="/mbti-travel-test.html" style="text-decoration:none">다시 테스트</a><button class="btn block ghost" style="margin-top:8px" id="mb-del">지우기</button><button class="btn block ghost" style="margin-top:8px" data-close>닫기</button>`, m => {
     $('#mb-del', m).onclick = () => { mbtiClear(); closeModal(); renderChrome(); renderPanel(); toast('여행 성향을 지웠어요'); };
   });
 };

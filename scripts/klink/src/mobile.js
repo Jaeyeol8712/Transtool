@@ -61,7 +61,7 @@ function nextStop() {
   const rows = sc.rows.filter(o => o.e && o.e.id && PBY[o.e.id] && ['place', 'meal'].includes(o.e.k));
   const nx = rows.find(o => (o.end || o.start) > h); return { day: tt.during, o: nx || null };
 }
-function navUrl(p) { const nm = (p.n && (p.n.ko || p.n.en)) || '', ll = `${p.lat},${p.lng}`; return isOv(p.r) ? `https://www.google.com/maps/dir/?api=1&destination=${ll}` : `https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`; }
+function navUrl(p) { if (p.noloc) return isOv(p.r) ? 'https://www.google.com/maps/search/' + encodeURIComponent(rn(p.r) + ' ' + p.n.ko) : 'https://map.naver.com/p/search/' + encodeURIComponent(rn(p.r) + ' ' + p.n.ko); const nm = (p.n && (p.n.ko || p.n.en)) || '', ll = `${p.lat},${p.lng}`; return isOv(p.r) ? `https://www.google.com/maps/dir/?api=1&destination=${ll}` : `https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`; }
 /* 2026-12-12 대표: 일정 탭 아래 '다음 장소·길찾기' 카드는 불필요 → 끔 (장소 상세의 길찾기는 유지) */
 if (false) {
   const _pp = panelPlan;

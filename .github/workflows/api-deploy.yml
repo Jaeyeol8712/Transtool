@@ -40,6 +40,9 @@ jobs:
             echo "없는 링크: $(curl -s -o /dev/null -w '%{http_code}' $B/trips/ZZZZZZZZ)"
             echo "제보: $(curl -s -X POST $B/requests -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d '{"q":"__test__","region":"seoul","lang":"ko"}')"
             curl -s -o /dev/null -X DELETE "${SUPABASE_URL%/}/rest/v1/place_requests?q=eq.__test__" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY"
+            for Q in "q=통영 미륵산&area=통영&lat=34.84&lng=128.42" "q=이응노미술관&area=대전&lat=36.35&lng=127.38" "q=Kawachi Wisteria&area=Fukuoka&lat=33.59&lng=130.40&ov=1"; do
+              echo "장소 찾기 [$Q]: $(curl -s -G $B/places/search -H 'Origin: https://www.aroundtool.com' $(echo "$Q" | tr '&' '\n' | sed 's/ /%20/g' | sed 's/^/--data /' | tr '\n' ' ') | head -c 420)"; sleep 2
+            done
             L=$(curl -s -X POST $B/ai/log -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d '{"q":"__test__ 010-1234-5678","region":"busan","nights":1,"people":2,"days":[["bs_haeundae"]],"src":"ai"}'); LI=$(echo "$L" | jq -r '.id // empty')
             echo "AI 기록: $L / 담음: $(curl -s -X POST $B/ai/log/take -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d "{\"id\":\"$LI\"}")"
             [ -n "$LI" ] && echo "AI 기록 확인(시험 줄): $(curl -s "${SUPABASE_URL%/}/rest/v1/ai_searches?id=eq.$LI&select=q,region,days,src,taken" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY")"

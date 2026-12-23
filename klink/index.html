@@ -1831,6 +1831,29 @@ section.v3-day{display:block;cursor:default}
 .v3-day .v3-fl{display:block;color:#D14900;font-size:13px;font-weight:600;line-height:1.35}
 .v3-tw{position:relative}.v3-tw .v3-trip .tx{padding-right:44px}.v3-tw .v3-trip .go{display:none}.v3-del{position:absolute;right:8px;top:6px;min-height:36px;min-width:44px;padding:0 10px;border:0;border-radius:10px;background:none;font:inherit;font-size:13px;color:#667085;cursor:pointer}.v3-del.ask{background:#FDECEC;color:#C81E2B;font-weight:800}.v3-trip small{line-height:1.4;word-break:keep-all}.toast{width:max-content;max-width:calc(100vw - 32px);text-align:center;word-break:keep-all;text-wrap:balance;border-radius:22px}
 
+/* 장소 추가 창 (2026-12-23) */
+.modal.as-m{height:80vh;height:80dvh;max-height:680px;display:flex;flex-direction:column}
+.as-m h3{margin:0 0 12px}
+.as-q{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #1B49D6;border-radius:16px;padding:0 14px}
+.as-q svg{width:20px;height:20px;flex:none;color:#4b5563}
+.as-q input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:16px;padding:14px 0;color:inherit;text-overflow:ellipsis}
+.as-list{flex:1;overflow-y:auto;overscroll-behavior:contain;margin:12px -4px 0;padding:0 4px;min-height:220px}
+.as-h{margin:14px 2px 6px;font-size:13.5px;font-weight:700;color:#4b5563}.as-h:first-child{margin-top:2px}
+.as-list .prow{width:100%;text-align:left}.as-list .prow[disabled]{opacity:.55}
+.as-in{font-size:12.5px;color:#4b5563;white-space:nowrap}
+.as-none{margin:8px 2px 4px;font-size:15px;color:#4b5563;text-wrap:pretty}
+.as-find{margin-top:2px;white-space:normal;text-wrap:balance;line-height:1.35}
+.as-find svg{flex:none}
+.as-src{margin:6px 2px 0;font-size:12px;color:#6b7280}
+.as-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.as-2 button{border:1px solid #d9dfea;border-radius:14px;background:#fff;padding:12px 10px;text-align:center;line-height:1.35}
+.as-2 b{display:block;font-size:15px}.as-2 small{display:block;margin-top:3px;font-size:12.5px;color:#4b5563;text-wrap:balance}
+.as-2 button.ok{border-color:#0E9A63;background:#f0faf5}
+.as-out{display:block;text-align:center;font-size:14px;font-weight:700;color:#1B49D6;padding:12px 0 4px;text-decoration:none}
+.as-ft{display:flex;gap:8px;margin-top:12px}.as-ft .btn{flex:1}
+.mb-m-i{display:block;margin:0 auto 4px;width:132px;height:132px;object-fit:contain}
+.v3-my{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;color:#1B49D6;background:#eef2ff;border-radius:99px;padding:2px 8px;vertical-align:1px;white-space:nowrap}
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zj3h69kfyh");</script>
@@ -1901,6 +1924,7 @@ const ICONS = {
   c_kpop: sv('<path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.5l-5.1 2.7 1-5.7-4.1-4 5.7-.8Z"/>'),
   c_night: sv('<path d="M18.5 14.5A7.5 7.5 0 0 1 9.5 5.5a7.5 7.5 0 1 0 9 9Z"/><path d="M17 3.5v3M15.5 5h3"/>'),
   c_nature: sv('<path d="M2.5 19.5 9 9l3.5 5.5L15 11l6.5 8.5Z"/><path d="M7.4 11.6 9 13l1.4-1.2"/>'),
+  c_my: sv('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>'),
   c_fun: sv('<circle cx="12" cy="10" r="6.5"/><path d="M12 3.5v13M5.5 10h13M7.4 5.4l9.2 9.2M16.6 5.4l-9.2 9.2M9 21l3-4.5 3 4.5"/>')
 };
 const MODE_ICON = { walk: 'walk', subway: 'subway', taxi: 'taxi', car: 'taxi', rail: 'rail', flight: 'plane', airport: 'bus' };
@@ -1924,7 +1948,7 @@ I18N.ko = {
   korea: '대한민국', searchPh: '장소·지역 검색', close: '닫기', cancel: '취소', more: '더보기', up: '위로', down: '아래로',
   loading3d: '3D 거리를 불러오는 중', no3d: '이 기기에서는 3D를 열 수 없어 2D 지도로 보여드려요', resetView: '처음 시점', view2d: '2D 지도로 보기', view3d: '3D 거리로 보기',
   hint3d: '건물을 누르면 캐릭터가 걸어가요 · 두 손가락으로 돌리기', noResult: q => `'${q}'에 맞는 곳이 없어요.`,
-  cats: { palace: '역사·문화', food: '맛집', skin: '피부·뷰티', shop: '쇼핑', cafe: '카페', kpop: 'K-POP', night: '야경', nature: '자연·바다', fun: '테마파크·체험' },
+  cats: { my: '내가 넣은 곳', palace: '역사·문화', food: '맛집', skin: '피부·뷰티', shop: '쇼핑', cafe: '카페', kpop: 'K-POP', night: '야경', nature: '자연·바다', fun: '테마파크·체험' },
   where: '어디로 떠날까요?', whereLead: '지역을 고르면 지도가 펼쳐져요. 구역을 누르면 3D 거리로 들어가 마음에 드는 곳을 저장할 수 있어요.',
   regionLead: '구역을 누르면 3D 거리로 들어가요.', pickDistrict: '구역 둘러보기', pickDistrictSub: '3D 거리', inDistrict: '이 구역의 장소', allPlaces: '모든 장소', all: '전체', noneFilter: '이 조건에 맞는 곳이 없어요.',
   distLead3d: '건물을 누르면 자세히 볼 수 있어요. 마음에 들면 ♥로 저장하세요.', distLead2d: '핀을 누르면 자세히 볼 수 있어요.',
@@ -1973,7 +1997,7 @@ I18N.zh = {
   korea: '韩国', searchPh: '搜索地点或地区', close: '关闭', cancel: '取消', more: '更多', up: '上移', down: '下移',
   loading3d: '正在加载 3D 街区', no3d: '此设备无法打开 3D，改用 2D 地图显示', resetView: '回到初始视角', view2d: '切换到 2D 地图', view3d: '切换到 3D 街区',
   hint3d: '点击建筑，小人会走过去 · 双指旋转视角', noResult: q => `没有找到“${q}”。`,
-  cats: { palace: '历史·文化', food: '美食', skin: '皮肤·美容', shop: '购物', cafe: '咖啡馆', kpop: 'K-POP', night: '夜景', nature: '自然·海边', fun: '主题乐园·体验' },
+  cats: { my: '自己添加', palace: '历史·文化', food: '美食', skin: '皮肤·美容', shop: '购物', cafe: '咖啡馆', kpop: 'K-POP', night: '夜景', nature: '自然·海边', fun: '主题乐园·体验' },
   where: '想去哪里？', whereLead: '选择地区就会展开地图。点击区域即可进入 3D 街区，收藏喜欢的地方。',
   regionLead: '点击区域即可进入 3D 街区。', pickDistrict: '逛逛各区域', pickDistrictSub: '3D 街区', inDistrict: '这个区域的地点', allPlaces: '全部地点', all: '全部', noneFilter: '没有符合条件的地点。',
   distLead3d: '点击建筑查看详情，喜欢就用 ♥ 收藏。', distLead2d: '点击图钉查看详情。',
@@ -2022,7 +2046,7 @@ I18N.en = {
   korea: 'Korea', searchPh: 'Search places or regions', close: 'Close', cancel: 'Cancel', more: 'More', up: 'Move up', down: 'Move down',
   loading3d: 'Loading the 3D streets', no3d: "3D isn't available on this device, so here's the 2D map", resetView: 'Reset view', view2d: 'Show 2D map', view3d: 'Walk in 3D',
   hint3d: 'Tap a building to walk there · two fingers to rotate', noResult: q => `Nothing matches "${q}".`,
-  cats: { palace: 'History & culture', food: 'Food', skin: 'Skin & beauty', shop: 'Shopping', cafe: 'Cafés', kpop: 'K-pop', night: 'Night views', nature: 'Nature & sea', fun: 'Theme parks & fun' },
+  cats: { my: 'Added by you', palace: 'History & culture', food: 'Food', skin: 'Skin & beauty', shop: 'Shopping', cafe: 'Cafés', kpop: 'K-pop', night: 'Night views', nature: 'Nature & sea', fun: 'Theme parks & fun' },
   where: 'Where to?', whereLead: 'Pick a region to open its map. Tap an area to walk its streets in 3D and save the places you like.',
   regionLead: 'Tap an area to walk it in 3D.', pickDistrict: 'Explore an area', pickDistrictSub: '3D streets', inDistrict: 'Places in this area', allPlaces: 'All places', all: 'All', noneFilter: 'Nothing matches this filter.',
   distLead3d: 'Tap a building for details, then ♥ to save it.', distLead2d: 'Tap a pin for details.',
@@ -2071,7 +2095,7 @@ I18N.ja = {
   korea: '韓国', searchPh: '場所・地域を検索', close: '閉じる', cancel: 'キャンセル', more: 'その他', up: '上へ', down: '下へ',
   loading3d: '3Dの街を読み込み中', no3d: 'この端末では3Dを開けないため、2D地図で表示します', resetView: '最初の視点', view2d: '2D地図で見る', view3d: '3Dの街で見る',
   hint3d: '建物をタップするとキャラクターが歩きます · 2本指で回転', noResult: q => `「${q}」に合う場所はありません。`,
-  cats: { palace: '歴史・文化', food: 'グルメ', skin: '肌・美容', shop: 'ショッピング', cafe: 'カフェ', kpop: 'K-POP', night: '夜景', nature: '自然・海', fun: 'テーマパーク・体験' },
+  cats: { my: '自分で追加', palace: '歴史・文化', food: 'グルメ', skin: '肌・美容', shop: 'ショッピング', cafe: 'カフェ', kpop: 'K-POP', night: '夜景', nature: '自然・海', fun: 'テーマパーク・体験' },
   where: 'どこへ行きますか？', whereLead: '地域を選ぶと地図が開きます。エリアをタップすると3Dの街に入り、気に入った場所を保存できます。',
   regionLead: 'エリアをタップすると3Dの街に入れます。', pickDistrict: 'エリアを歩く', pickDistrictSub: '3Dの街', inDistrict: 'このエリアの場所', allPlaces: 'すべての場所', all: 'すべて', noneFilter: 'この条件に合う場所はありません。',
   distLead3d: '建物をタップすると詳しく見られます。気に入ったら♥で保存しましょう。', distLead2d: 'ピンをタップすると詳しく見られます。',
@@ -2286,13 +2310,22 @@ for (const p of PLACES) { if (p.rsv === undefined) p.rsv = false; if (p.prem ===
 // 해외 도시(어라운드툴 해외 여행 가이드에서 온 지역·공항·숙소 권역). tools/build_overseas.py 가 만든다.
 const OVD = window.__OV__ || { countries: {}, order: [], regions: {}, airports: {}, stays: [] };
 const PBY = Object.fromEntries(PLACES.map(p => [p.id, p]));
+/* 2026-12-23 내가 넣은 장소(목록에 없는 곳). 공유 링크·계정으로도 오므로 칸마다 다시 검사해서 올린다 */
+function myReg(o) {
+  for (const x of Object.values(o && typeof o === 'object' ? o : {}).slice(0, 60)) {
+    if (!x || !/^my_\w{4,20}$/.test(x.id || '') || !REGIONS[x.r] || !(Math.abs(x.lat) <= 90) || !(Math.abs(x.lng) <= 180)) continue;
+    const nm = String(x.t || '').slice(0, 40); if (!nm) continue;
+    PBY[x.id] = { id: x.id, r: x.r, c: x.c === 'food' ? 'food' : 'my', cost: null, rsv: false, closed: [], prem: false, est: 1, my: 1, noloc: x.loc ? 0 : 1, st: String(x.a || '').slice(0, 60),
+      n: { ko: nm, en: nm, zh: nm, ja: nm }, d: { ko: '내가 넣은 장소', en: 'Added by you', zh: '自己添加的地点', ja: '自分で追加した場所' }, lat: +x.lat, lng: +x.lng, o: x.c === 'food' ? [10, 21] : [0, 24], best: 'any', meal: x.c === 'food' ? 'any' : null, h: 1 };
+  }
+}
 const LANG_IDX = { ko: 0, zh: 1, en: 2, ja: 3 };
 const LANGS = [['ko', '한국어', 'KO'], ['zh', '中文', '中'], ['en', 'English', 'EN'], ['ja', '日本語', '日']];
 const HTML_LANG = { ko: 'ko', zh: 'zh-CN', en: 'en', ja: 'ja' };
 
 const CATS = {
   palace: { col: '#A0522D' }, food: { col: '#EF7C1C' }, skin: { col: '#E8457A' }, shop: { col: '#0E9A63' },
-  cafe: { col: '#8C6A4B' }, kpop: { col: '#8E5BD8' }, night: { col: '#3B3FB6' }, nature: { col: '#0E9F8F' }, fun: { col: '#D99A00' }
+  cafe: { col: '#8C6A4B' }, kpop: { col: '#8E5BD8' }, night: { col: '#3B3FB6' }, nature: { col: '#0E9F8F' }, fun: { col: '#D99A00' }, my: { col: '#1B49D6' }
 };
 const CAT_ORDER = ['palace', 'nature', 'food', 'cafe', 'shop', 'night', 'kpop', 'fun'];
 const LINE = ['#2443E8', '#00A84D', '#EF7C1C', '#00A5DE', '#996CAC', '#CD7C2F', '#747F00', '#E6186C', '#8C7B5A', '#5E8E3E'];
@@ -3006,6 +3039,7 @@ try {
 const LOAD_AT = S._at || 0;   // 2026-12-14 이 기기에서 불러온 기록의 시각(계정 기록과 비교)
 S.ui.dayOpen = false;   // 2026-12-14 일정 날짜 카드는 열 때마다 접힌 상태로 시작
 S.ui.mode3d = false;   // 2026-12-12 3D 버튼 뺌 — 켜 둔 기기도 2D로
+myReg(S.my);
 S.saved = S.saved.filter(id => PBY[id] || !OV_READY); S.order = (S.order || []).filter(r => REGIONS[r]);
 let saveT = null;
 function stateJSON() { const o = Object.assign({}, S, { v: 3 }); delete o._replan; return JSON.stringify(o); }
@@ -3040,6 +3074,7 @@ function cloudPull() {   // 열 때 계정 기록이 이 기기보다 새로우�
     if ((d._at || 0) <= LOAD_AT) { if (LOAD_AT > (d._at || 0)) cloudPush(true); return; }
     const base = DEFAULT(), ui = S.ui;
     S = Object.assign(base, d, { trip: Object.assign(base.trip, d.trip || {}), ui: Object.assign(base.ui, ui, { sel: null }) });
+    myReg(S.my);
     S.saved = S.saved.filter(id => PBY[id] || !OV_READY);
     try { STORE.setItem(KEY3, stateJSON()); } catch (e) {}
     try { renderAll(); } catch (e) {}
@@ -5092,12 +5127,7 @@ Object.assign(ACT, {
     items.push('-', { icon: 'trash', label: T.mRemove, danger: true, fn: () => { Plan.remove(i, si); renderPanel(); if (isDesk()) renderStage(); } });
     openMenu(el, items); },
   optDay: v => { Plan.optimize(+v); toast(T.optimized); renderPanel(); if (isDesk()) renderStage(); },
-  addStop: (v, el) => { const i = +v, r = S.plan.days[i].r; const inPlan = new Set(S.plan.days.flatMap(d => d.stops.map(s => s.id)).filter(Boolean));
-    const cands = [...S.plan.unsched.map(u => u.id).filter(id => PBY[id] && PBY[id].r === r), ...S.saved.filter(id => PBY[id].r === r && !inPlan.has(id))];
-    const uniq = [...new Set(cands)];
-    openModal(`<h3>${T.addStopT(i + 1)}</h3><p class="lead">${T.addStopLead}</p><div class="list" style="margin-top:14px">${uniq.length ? uniq.map(id => `<button class="prow" data-add="${id}">${cicon(PBY[id].c)}<span class="tx"><span class="nm">${esc(pn(id))}</span><span class="ds">${esc(dn(PBY[id].dist))} · ${F.dur(PBY[id].h * 60)}</span></span>${ICONS.plus.replace('<svg ', '<svg width="20" height="20" ')}</button>`).join('') : `<div class="empty">${T.addStopNone}</div>`}</div>
-      <div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost" style="flex:1" data-close>${T.close}</button><button class="btn" style="flex:1" id="addmap">${ICONS.map}${T.findMore}</button></div>`,
-      m => { $$('[data-add]', m).forEach(b => b.onclick = () => { Plan.add(b.dataset.add, i); closeModal(); toast(T.addedDay(i + 1)); renderPanel(); if (isDesk()) renderStage(); }); $('#addmap', m).onclick = () => { closeModal(); go('map'); openRegion(r); }; }); },
+  addStop: v => addStopModal(+v),
   placeUns: (v, el) => { const p = PBY[v]; openMenu(el, S.plan.days.map((d, k) => ({ d, k })).filter(x => x.d.r === p.r).map(x => ({ icon: 'cal', label: `${T.day(x.k + 1)} · ${F.date(x.d.date)}`, fn: () => { Plan.add(v, x.k); toast(T.addedDay(x.k + 1)); S.ui.day = x.k; renderPanel(); if (isDesk()) renderStage(); } }))); },
   stayAuto: v => { delete S.stayOv[v]; regenerate(true); },
   copyTxt: async () => { const txt = itineraryText(); try { await navigator.clipboard.writeText(txt); toast(T.copied); } catch (e) {
@@ -5267,6 +5297,72 @@ const Req = {
   }
 };
 
+/* ---------- 장소 추가 창 (2026-12-23 대표: "우리 거에도 없으면? 없는 장소는 추가 요청을 넣거나 네이버에서 찾아서 넣거나") ----------
+   ① 그 지역 K링크 장소를 이름으로 찾아 바로 넣기 ② 없으면 지도 서비스에서 찾아 넣기 ③ 그래도 없으면 이름만 넣기 · K링크에 추가 요청 */
+const ADD_T = {
+  ko: { ph: r => `${r}에서 가고 싶은 곳 이름`, saved: '담아 둔 곳', near: '이날 코스에서 가까운 곳', in: '일정에 있음', none: q => `K링크 목록에 ‘${q}’ 이름은 없어요`, more: '찾는 곳이 없나요?', find: q => `‘${q}’ 지도에서 더 찾기`, busy: '지도에서 찾고 있어요…', res: '지도에서 찾은 곳', zero: '지도에서도 찾지 못했어요. 이름만 넣어 둘 수 있어요.', name: '이름만 넣기', nameS: '위치를 몰라 이동 시간은 계산하지 않아요', req: 'K링크에 추가 요청', reqS: '모이면 다음 업데이트 때 먼저 넣어요', reqOk: '추가 요청을 받았어요. 고마워요!', out: ov => ov ? '구글 지도에서 확인' : '네이버 지도에서 확인', src: v => v === 'osm' ? '장소 정보 © OpenStreetMap 기여자' : v === 'kakao' ? '장소 정보 카카오맵' : '장소 정보 네이버', add: '넣기', map: '지도에서 고르기', many: '오늘은 너무 많이 찾았어요. 내일 다시 해 주세요', fail: '지금은 찾을 수 없어요. 이름만 넣어 둘 수 있어요' },
+  en: { ph: r => `Place name in ${r}`, saved: 'Saved places', near: 'Near this day’s route', in: 'In your plan', none: q => `“${q}” is not on K-Link yet`, more: 'Can’t find it?', find: q => `Search the map for “${q}”`, busy: 'Searching the map…', res: 'Found on the map', zero: 'Not found on the map either. You can add just the name.', name: 'Add name only', nameS: 'Travel time is left out', req: 'Request on K-Link', reqS: 'Most-requested places are added first', reqOk: 'Thanks! Request received.', out: ov => ov ? 'Check on Google Maps' : 'Check on Naver Map', src: v => v === 'osm' ? 'Data © OpenStreetMap contributors' : v === 'kakao' ? 'Data: Kakao Map' : 'Data: Naver', add: 'Add', map: 'Pick on map', many: 'Too many searches today', fail: 'Search is unavailable. You can add just the name' },
+  zh: { ph: r => `${r}想去的地点名称`, saved: '已收藏', near: '离当天路线近', in: '已在行程中', none: q => `K-Link 暂无“${q}”`, more: '找不到？', find: q => `在地图上搜索“${q}”`, busy: '正在搜索地图…', res: '地图搜索结果', zero: '地图上也没有找到，可以只添加名称。', name: '只添加名称', nameS: '不计算交通时间', req: '申请添加到 K-Link', reqS: '申请多的地点优先添加', reqOk: '已收到申请，谢谢！', out: ov => ov ? '在 Google 地图查看' : '在 Naver 地图查看', src: v => v === 'osm' ? '数据 © OpenStreetMap 贡献者' : v === 'kakao' ? '数据：Kakao 地图' : '数据：Naver', add: '添加', map: '在地图上选', many: '今天搜索次数过多', fail: '暂时无法搜索，可以只添加名称' },
+  ja: { ph: r => `${r}で行きたい場所の名前`, saved: '保存した場所', near: 'この日のルートに近い場所', in: '日程にあります', none: q => `「${q}」はK-Linkにまだありません`, more: '見つかりませんか？', find: q => `「${q}」を地図で探す`, busy: '地図で探しています…', res: '地図で見つかった場所', zero: '地図でも見つかりませんでした。名前だけ追加できます。', name: '名前だけ追加', nameS: '移動時間は計算しません', req: 'K-Linkに追加をリクエスト', reqS: 'リクエストが多い場所から追加します', reqOk: 'リクエストを受け付けました！', out: ov => ov ? 'Googleマップで確認' : 'NAVERマップで確認', src: v => v === 'osm' ? 'データ © OpenStreetMap 貢献者' : v === 'kakao' ? 'データ：カカオマップ' : 'データ：NAVER', add: '追加', map: '地図で選ぶ', many: '本日の検索回数を超えました', fail: '今は検索できません。名前だけ追加できます' }
+};
+function addMine(x, i, r) {   // 목록에 없는 곳을 내 일정에만 넣는다
+  const id = 'my_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const rec = { id, r, t: String(x.n).slice(0, 40), a: x.a || '', lat: x.lat, lng: x.lng, loc: x.loc ? 1 : 0, c: x.c === 'food' ? 'food' : '' };
+  S.my = Object.assign({}, S.my, { [id]: rec }); myReg({ [id]: rec }); return PBY[id] ? id : null;
+}
+function addStopModal(i) {
+  const day = S.plan.days[i], r = day.r, t = ADD_T[S.lang] || ADD_T.en, ov = isOv(r), nrm = s => String(s).toLowerCase().replace(/[\s·・\-'’()]/g, '');
+  const inPlan = () => new Set(S.plan.days.flatMap(d => d.stops.map(s => s.id)).filter(Boolean));
+  const here = day.stops.map(s => PBY[s.id]).filter(p => p && !p.noloc), c0 = here.length ? { lat: here.reduce((a, p) => a + p.lat, 0) / here.length, lng: here.reduce((a, p) => a + p.lng, 0) / here.length } : REGIONS[r];
+  const km = p => Math.hypot((p.lat - c0.lat) * 111, (p.lng - c0.lng) * 111 * Math.cos(c0.lat * Math.PI / 180));
+  const row = p => { const on = inPlan().has(p.id), d = km(p); return `<button class="prow" data-add="${p.id}" ${on ? 'disabled' : ''}>${cicon(p.c)}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc([T.cats[p.c], d < 1 ? Math.round(d * 10) * 100 + 'm' : d.toFixed(d < 10 ? 1 : 0) + 'km'].filter(Boolean).join(' · '))}</span></span>${on ? `<span class="as-in">${esc(t.in)}</span>` : ICONS.plus.replace('<svg ', '<svg width="20" height="20" ')}</button>`; };
+  openModal(`<h3>${T.addStopT(i + 1)}</h3>
+    <label class="as-q">${ICONS.search || ''}<input id="as-in" type="search" enterkeyhint="search" autocomplete="off" maxlength="40" placeholder="${esc(t.ph(rn(r)))}" aria-label="${esc(t.ph(rn(r)))}"></label>
+    <div id="as-list" class="as-list"></div>
+    <div class="as-ft"><button class="btn ghost" data-close>${T.close}</button><button class="btn ghost" id="addmap">${ICONS.map}${esc(t.map)}</button></div>`, m => {
+    m.classList.add('as-m');
+    const inp = $('#as-in', m), box = $('#as-list', m); let found = null;
+    const done = id => { if (!id) return; const fresh = S.plan.sig === planSig(); Plan.add(id, i); if (PBY[id].noloc) { const st = S.plan.days[i].stops, k = st.findIndex(s => s.id === id); if (k >= 0) st.push(st.splice(k, 1)[0]); } if (!S.saved.includes(id)) S.saved.push(id); if (fresh) S.plan.sig = planSig(); persist(); closeModal(); toast(T.addedDay(i + 1)); renderPanel(); if (isDesk()) renderStage(); };
+    const url = q => ov ? 'https://www.google.com/maps/search/' + encodeURIComponent(rn(r) + ' ' + q) : 'https://map.naver.com/p/search/' + encodeURIComponent(rn(r) + ' ' + q);
+    const sec = (h, b) => b ? `<p class="as-h">${esc(h)}</p><div class="list">${b}</div>` : '';
+    const draw = () => {
+      const v = inp.value.trim(), q = nrm(v), has = inPlan(), all = PLACES.filter(p => p.r === r);
+      if (q.length < 1) {
+        const sv = [...new Set([...S.plan.unsched.map(u => u.id), ...S.saved])].map(id => PBY[id]).filter(p => p && p.r === r && !has.has(p.id));
+        const nr = all.filter(p => !has.has(p.id) && !sv.includes(p) && !p.far).sort((a, b) => km(a) - km(b)).slice(0, sv.length ? 4 : 6);
+        box.innerHTML = sec(t.saved, sv.slice(0, 8).map(row).join('')) + sec(t.near, nr.map(row).join(''));
+      } else {
+        const hit = all.map(p => { const ns = Object.values(p.n).map(nrm); return { p, s: ns.some(n => n === q) ? 3 : ns.some(n => n.startsWith(q)) ? 2 : ns.some(n => n.includes(q)) ? 1 : 0 }; }).filter(x => x.s).sort((a, b) => b.s - a.s || km(a.p) - km(b.p)).slice(0, 6);
+        const f = found && found.q === v ? found : null;
+        box.innerHTML = (hit.length ? `<div class="list">${hit.map(x => row(x.p)).join('')}</div>` : v.length > 1 ? `<p class="as-none">${esc(t.none(v))}</p>` : '')
+          + (v.length < 2 ? '' : `<p class="as-h">${esc(f && f.items && f.items.length ? t.res : t.more)}</p>`
+          + (!f ? `<button class="btn block as-find" data-find>${ICONS.search || ''}${esc(t.find(v))}</button>`
+            : f.busy ? `<p class="as-none" role="status">${esc(t.busy)}</p>`
+            : f.items.length ? `<div class="list">${f.items.map((x, k) => `<button class="prow" data-ext="${k}">${cicon(x.c === 'food' ? 'food' : 'my')}<span class="tx"><span class="nm">${esc(x.n)}</span><span class="ds">${esc(x.a || '')}</span></span>${ICONS.plus.replace('<svg ', '<svg width="20" height="20" ')}</button>`).join('')}</div><p class="as-src">${esc(t.src(f.via))}</p>`
+            : `<p class="as-none">${esc(f.err || t.zero)}</p>`)
+          + `<div class="as-2"><button data-name><b>${esc(t.name)}</b><small>${esc(t.nameS)}</small></button><button data-reqs><b>${esc(t.req)}</b><small>${esc(t.reqS)}</small></button></div>
+            <a class="as-out" href="${esc(url(v))}" target="_blank" rel="noopener">${esc(t.out(ov))} ↗</a>`);
+      }
+      $$('[data-add]', box).forEach(b => b.onclick = () => { track('klink_add_stop', { from: q ? 'search' : 'near' }); done(b.dataset.add); });
+      const v0 = v, fb = $('[data-find]', box), nb = $('[data-name]', box), rb = $('[data-reqs]', box);
+      if (fb) fb.onclick = async () => {
+        found = { q: v0, busy: 1, items: [] }; draw(); track('klink_add_find', { region: r });
+        let o = { q: v0, items: [] };
+        try { const res = await fetch(`${SHARE_API}/places/search?q=${encodeURIComponent(v0)}&area=${encodeURIComponent(rn(r))}&lat=${(+c0.lat).toFixed(3)}&lng=${(+c0.lng).toFixed(3)}${ov ? '&ov=1' : ''}`);
+          if (res.status === 429) o.err = t.many; else if (!res.ok) throw new Error(res.status); else { const j = await res.json(); o.items = j.items || []; o.via = j.via; } } catch (e) { o.err = t.fail; }
+        found = o; if (document.body.contains(inp)) draw();
+      };
+      $$('[data-ext]', box).forEach(b => b.onclick = () => { const x = found.items[+b.dataset.ext]; track('klink_add_ext', { region: r }); done(addMine({ ...x, loc: 1 }, i, r)); });
+      if (nb) nb.onclick = () => { const at = here[here.length - 1] || REGIONS[r]; track('klink_add_name', { region: r }); done(addMine({ n: v0, lat: at.lat, lng: at.lng, loc: 0 }, i, r)); };
+      if (rb) rb.onclick = async () => { rb.disabled = true;
+        try { const res = await fetch(SHARE_API + '/requests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: v0, note: '장소 추가 창', region: r, lang: S.lang }) }); if (res.status === 429) { toast(Req.t().many); return; } if (!res.ok) throw new Error(res.status); track('klink_req_send'); toast(t.reqOk); rb.classList.add('ok'); } catch (e) { toast(Req.t().fail); rb.disabled = false; } };
+    };
+    inp.oninput = draw; inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('[data-find]', box); if (!$('[data-add]:not([disabled])', box) && f) f.click(); } };
+    $('#addmap', m).onclick = () => { closeModal(); go('map'); openRegion(r); };
+    draw(); if (isDesk()) inp.focus();
+  });
+}
+
 /* ---------- 1인 예상 경비 (2026-12-05): 국내 일정의 입장료·식사·현지 교통 합계(숙박·왕복 교통 제외) ---------- */
 const COST_T = {
   ko: { t: '1인 예상 경비', sub: '입장료·식사·현지 교통 기준, 숙박·왕복 교통 제외 · 실제와 다를 수 있어요', ov: '해외 일정은 현지 물가가 달라 합계를 내지 않아요.', fx: '환율 계산기로 경비 잡기', calc: '여행 경비 계산기' },
@@ -5338,6 +5434,7 @@ const Share = {
   url: id => 'https://www.aroundtool.com/klink/?trip=' + id,
   snapshot() {
     const snap = { v: 1, lang: S.lang, trip: S.trip, saved: S.saved, order: S.order, stayOv: S.stayOv, course: S.course || null };
+    { const my = {}; [...S.saved, ...(S.plan ? S.plan.days.flatMap(d => d.stops.map(s => s.id)) : [])].forEach(id => { if (id && S.my && S.my[id]) my[id] = S.my[id]; }); if (Object.keys(my).length) snap.my = my; }
     try { if (S.plan && JSON.stringify(S.plan).length < 14000) snap.plan = S.plan; } catch (e) {}
     return snap;
   },
@@ -5376,6 +5473,7 @@ const Share = {
       const d = (await r.json()).data || {};
       if (d.lang && I18N[d.lang]) setLang(d.lang);
       if (d.trip) S.trip = Object.assign(DEFAULT().trip, d.trip);
+      if (d.my && typeof d.my === 'object') { S.my = Object.assign({}, S.my, d.my); myReg(d.my); }
       S.saved = (d.saved || []).filter(x => PBY[x]); S.order = (d.order || []).filter(x => PBY[x]);
       S.stayOv = d.stayOv || {}; S.course = d.course || null; S.seenIntro = true;
       const rs = S.saved.map(x => PBY[x].r); if (rs.length) { S.ui.r = rs[0]; S.ui.lvl = 'region'; S.ui.scope = isOv(rs[0]) ? 'ov' : 'kr'; }
@@ -5724,7 +5822,7 @@ function nextStop() {
   const rows = sc.rows.filter(o => o.e && o.e.id && PBY[o.e.id] && ['place', 'meal'].includes(o.e.k));
   const nx = rows.find(o => (o.end || o.start) > h); return { day: tt.during, o: nx || null };
 }
-function navUrl(p) { const nm = (p.n && (p.n.ko || p.n.en)) || '', ll = `${p.lat},${p.lng}`; return isOv(p.r) ? `https://www.google.com/maps/dir/?api=1&destination=${ll}` : `https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`; }
+function navUrl(p) { if (p.noloc) return isOv(p.r) ? 'https://www.google.com/maps/search/' + encodeURIComponent(rn(p.r) + ' ' + p.n.ko) : 'https://map.naver.com/p/search/' + encodeURIComponent(rn(p.r) + ' ' + p.n.ko); const nm = (p.n && (p.n.ko || p.n.en)) || '', ll = `${p.lat},${p.lng}`; return isOv(p.r) ? `https://www.google.com/maps/dir/?api=1&destination=${ll}` : `https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`; }
 /* 2026-12-12 대표: 일정 탭 아래 '다음 장소·길찾기' 카드는 불필요 → 끔 (장소 상세의 길찾기는 유지) */
 if (false) {
   const _pp = panelPlan;
@@ -6425,7 +6523,7 @@ function mbtiChip() { if (S.lang !== 'ko') return ''; const t = myMbti(); return
 /* 내 여행 성향: 다시 테스트 / 지우기 (회원은 계정에서도 지움) */
 ACT.mbtiMenu = () => {
   const t = myMbti(); if (!t) { location.href = '/mbti-travel-test.html'; return; }
-  openModal(`<p class="mb-m-k">${esc(t.mbti)}</p><h3 style="margin:0 0 14px;text-align:center">${esc(t.name)}</h3><a class="btn block" href="/mbti-travel-test.html" style="text-decoration:none">다시 테스트</a><button class="btn block ghost" style="margin-top:8px" id="mb-del">지우기</button><button class="btn block ghost" style="margin-top:8px" data-close>닫기</button>`, m => {
+  openModal(`<img class="mb-m-i" src="/assets/mong/${t.id.toLowerCase()}.webp" alt="${esc(t.name)}" width="132" height="132"><p class="mb-m-k">${esc(t.mbti)}</p><h3 style="margin:0 0 14px;text-align:center">${esc(t.name)}</h3><a class="btn block" href="/mbti-travel-test.html" style="text-decoration:none">다시 테스트</a><button class="btn block ghost" style="margin-top:8px" id="mb-del">지우기</button><button class="btn block ghost" style="margin-top:8px" data-close>닫기</button>`, m => {
     $('#mb-del', m).onclick = () => { mbtiClear(); closeModal(); renderChrome(); renderPanel(); toast('여행 성향을 지웠어요'); };
   });
 };
@@ -6887,7 +6985,7 @@ function v3Route() {
       const mv = sc.inMin ? `${ko ? '이동 약 ' : ''}${F.dur(sc.inMin)}` : '';
       if (k !== i) return `<button type="button" class="v3-day" data-act="v3Day" data-v="${k}" style="--c:${LINE[k % LINE.length]}"><b>${k + 1}${ko ? '일' : ''} · ${esc(F.date(d.date))}</b><span>${esc(stops.slice(0, 2).map(o => pn(o.s.id)).join(' → ') || (ko ? '자유 일정' : 'Free'))}${stops.length > 2 ? ' …' : ''} ›</span></button>`;
       return `<section class="v3-day on" style="--c:${LINE[k % LINE.length]}"><div class="h"><b>${k + 1}${ko ? '일' : ''} · ${esc(F.date(d.date))}</b>${mv ? `<small> · ${esc(mv)}</small>` : ''}${R1(d)}</div>
-        <ol>${stops.map((o, j) => `<li><span class="n">${j + 1}</span><button type="button" class="nm" data-act="openPlace" data-v="${o.s.id}">${esc(pn(o.s.id))}${v3Flag(sc, o.s.id)}</button><button type="button" class="hd" data-act="stopMenu" data-v="${o.si}" aria-label="${ko ? '순서 바꾸기·빼기' : 'Reorder or remove'}">≡</button></li>`).join('') || `<li class="none">${ko ? '아직 장소가 없어요' : 'No places yet'}</li>`}</ol>
+        <ol>${stops.map((o, j) => `<li><span class="n">${j + 1}</span><button type="button" class="nm" data-act="openPlace" data-v="${o.s.id}">${esc(pn(o.s.id))}${PBY[o.s.id].my ? `<span class="v3-my">${PBY[o.s.id].noloc ? (ko ? '위치 미정' : 'No location') : (ko ? '내가 넣음' : 'Added')}</span>` : ''}${v3Flag(sc, o.s.id)}</button><button type="button" class="hd" data-act="stopMenu" data-v="${o.si}" aria-label="${ko ? '순서 바꾸기·빼기' : 'Reorder or remove'}">≡</button></li>`).join('') || `<li class="none">${ko ? '아직 장소가 없어요' : 'No places yet'}</li>`}</ol>
         ${sc.airMin ? `<p class="far">${esc((PL_T[S.lang] || PL_T.ko).far(F.dur(sc.airMin)))}</p>` : ''}
         <div class="ac"><button type="button" class="btn ghost sm" data-act="addStop" data-v="${k}">＋ ${ko ? '장소 더하기' : 'Add place'}</button><button type="button" class="btn ghost sm" data-act="v3Detail">${ko ? '시간표 보기' : 'Timetable'}</button></div></section>`;
     }).join('');
