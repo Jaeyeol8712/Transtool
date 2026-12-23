@@ -5,6 +5,9 @@ https://docs.google.com/spreadsheets/d/1sVt-K3cWtslIg8ywOWfJelRmKAXGAegt9Rq-nZHa
 
 이 저장소는 누구나 볼 수 있습니다. **여기에 기록을 다시 올리지 마세요.** 일지·결정기록·할일·검토대장은 모두 시트에 적습니다.
 
+## 잠시 남겨 둔 파일
+결정기록.md, UX/K링크_개선기록.md, 콘텐츠/이야기_운영자추천.md, 설계/추천_잡지형_고도화.md, 디자인/K링크_사용성_시안_2026-12-19/README.md 는 매일 도는 예약 3개(K링크 점검·여행 이야기·추천 잡지형)가 아직 이 브랜치에서 읽고 적기 때문에 남겨 두었습니다. 예약 지시문을 시트로 바꾸면 지웁니다. 예약이 아닌 대화는 이 파일을 고치지 말고 시트를 씁니다.
+
 ## 기록을 읽고 적는 법
 1. 도구 받기: `git clone --depth 1 -b ops-tools https://github.com/Jaeyeol8712/Transtool.git ops` (사이트 폴더 `transtool` 옆에)
 2. 구글 시트 `get_values`(`_save_result_to_file: true`)로 필요한 탭을 받는다. 범위는 `'<탭>'!A1:C`.

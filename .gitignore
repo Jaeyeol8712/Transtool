@@ -1,8 +1,0 @@
-# 도구만 올린다. 시트에서 되살린 기록은 공개 저장소에 올리지 않는다.
-/*
-!/.gitignore
-!/README.md
-!/도구/
-/도구/precheck_cases.txt
-__pycache__/
-!/브리핑.md
