@@ -82,7 +82,12 @@ def fit_cols(t, z=1.0, pad=FIT_PAD, brk=0):
     w = need[:] if ok else [x * FIT_W / sum(need) for x in need]
     left = FIT_W - sum(w)
     while left >= 4:                            # 남는 너비는 줄이 가장 많이 줄어드는 칸에
-        cost = lambda ws: sum(max(_lines(r[i], ws[i] - pad, z) for i in range(n)) ** 2 for r in rows)
+        def cost(ws):                            # 줄이 가장 높은 칸 + 짧은 글('연 700만 원')이 세 줄로 쪼개지는 칸 (2026-12-23 F10)
+            c = 0
+            for r in rows:
+                L = [_lines(r[i], ws[i] - pad, z) for i in range(n)]
+                c += max(L) ** 2 + sum(3 * (L[i] - 2) for i in range(n) if L[i] > 2 and len(r[i]) <= 15)
+            return c
         base, best, bi = cost(w), None, None
         for i in range(n):
             for step in (8, 24, 48):
@@ -218,6 +223,10 @@ def _group(soup, root, number=True):
             t = c.find("p", class_="vx-title")
             if t is not None:
                 t.name = "h2"
+        if name == "details" and "at-embed-f" in cls:      # 2026-12-23 T3: 앞 카드(함께 보면 좋은 …)와 따로 둔다
+            cur = [c]
+            cards.append(("card", cur))
+            continue
         starts = name == "h2" or (name == "section" and "vx-sec" in cls and c.find("h2", class_="vx-title") is not None)
         if starts or cur is None:
             cur = []
@@ -278,6 +287,8 @@ def _toc(root):
             num = h2.find(class_="b-num")
             if num:
                 t = t[len(num.get_text()):].strip()
+        if re.search(r"관련 가이드|함께 보면 좋은|함께 보기|다른 계산기", t) and not root.find(class_="vx-hero"):      # 화면에서 빼는 목록 카드(hub_v2)는 목차에도 넣지 않는다
+            continue
         out.append((sec["id"], re.sub(r"\s+", " ", t)))
     return out
 
@@ -443,7 +454,7 @@ def tables_only(s):
     return s[:a] + str(soup) + s[b:]
 
 
-def apply(s, blog=False, post=None):
+def apply(s, blog=False, post=None, chips=False):
     if TOP not in s or BOT not in s:
         return s
     a = s.index(TOP) + len(TOP)
@@ -465,12 +476,13 @@ def apply(s, blog=False, post=None):
                 _group(soup, m)
             else:
                 _mark_blocks(m)
+    _tidy_text(soup)                 # 2026-12-23 F10: 띄어쓰기를 먼저 맞추고 칸 너비를 잰다('375,000원(이자만)'을 한 낱말로 재던 문제)
     _label_tables(soup, blog)
     _tidy_heads(soup)
     _tidy_formula(soup)
     _tidy_text(soup)
     toc = _toc(root)
-    if blog:
+    if blog or (chips and len(toc) >= 4):      # 2026-12-23 F1: 긴 글 모두에 목차 칩
         _chips(soup, toc)
     else:
         for old in soup.find_all("nav", class_="b-chips"):
@@ -486,8 +498,8 @@ def apply(s, blog=False, post=None):
         box = f'<section class="at-box b-toc" aria-label="목차"><div class="at-box-head"><p>이 글의 목차</p></div><ol>{li}</ol></section><!-- /b-toc -->'
         k = s.find('<aside class="at-side"')
         if k >= 0:
-            e = s.find("</aside>", k)
-            s = s[:e] + box + "\n" + s[e:]
+            e = s.find(">", k) + 1               # 2026-12-23 F11: PC 옆 칸은 목차가 먼저
+            s = s[:e] + "\n" + box + s[e:]
     if '<body class="b"' not in s:
         s = re.sub(r"<body(?![^>]*class=)([^>]*)>", r'<body class="b"\1>', s, count=1)
     return s

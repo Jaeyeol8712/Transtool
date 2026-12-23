@@ -88,7 +88,7 @@ def photo_credit(m):
     title = f"“{esc(m['title'])}” · " if m.get("title") else ""
     ver_num = m.get("license_version") or ""
     resized = " · 크기 조정" if ver_num.startswith("4") and m.get("license") not in ("pdm", "cc0") else ""
-    return f"사진: {title}{who} · {lic_html}{src}{resized}"
+    return f"사진 {who} · {lic_html}{' · ' + title[:-3] if title else ''}{src}{resized}"   # 2026-12-23 T2: 찍은 사람이 먼저(한 줄로 보이고, 누르면 나머지가 나온다)
 
 
 def figure_html(src, alt, caption=None, credit=None, eager=False):
@@ -98,7 +98,7 @@ def figure_html(src, alt, caption=None, credit=None, eager=False):
     cap = ""
     if caption or credit:
         cap = "<figcaption>" + (f"<span>{esc(caption)}</span>" if caption else "") + \
-              (f'<small class="at-credit">{credit}</small>' if credit else "") + "</figcaption>"
+              (f'<small class="at-credit" tabindex="0">{credit}</small>' if credit else "") + "</figcaption>"
     return f'<figure class="at-fig"><img src="{esc(src)}" alt="{esc(alt)}"{size} {load} decoding="async">{cap}</figure>'
 
 
@@ -369,7 +369,7 @@ FAQ_HOME = [
     ("맛집은 어떤 기준으로 고르나요?",
      "리뷰 개수가 아니라 재방문 언급을 보고, 미쉐린 가이드·백년가게·지자체 지정처럼 광고비로 살 수 없는 근거와 교차 확인합니다. 협찬·체험단 표기가 있는 글은 근거에서 제외하고, 단점과 확인하지 못한 항목도 함께 적습니다."),
     ("입력한 값이 저장되거나 전송되나요?",
-     "계산은 모두 사용하는 브라우저 안에서 이뤄지며 입력값을 서버로 보내거나 저장하지 않습니다."),
+     "계산은 모두 사용하는 브라우저 안에서 이뤄지며 입력값을 서버로 보내지 않습니다."),
     ("잘못된 정보는 어디에 알리나요?",
      "문의하기 페이지의 이메일로 알려 주시면 확인 후 수정하고, 수정 사항은 최근 업데이트에 기록합니다."),
 ]
@@ -408,6 +408,28 @@ def share_photo(s):
         s = re.sub(r'(<meta property="og:image:alt" content=")[^"]*', lambda x: x.group(1) + alt, s)
         break
     return s
+
+
+def number_heads(s):
+    """2026-12-23 대표 컨펌 F9: 제목 번호는 화면에 보이는 순서대로 1, 2, 3. 접어 둔 칸 안의 제목에는 번호를 붙이지 않는다."""
+    if 'class="b-num"' not in s and "b-num" not in s:
+        return s
+    n = depth = 0
+
+    def one(m):
+        nonlocal n, depth
+        t = m.group(0)
+        if t.startswith("<details"):
+            depth += 1
+            return t
+        if t == "</details>":
+            depth = max(0, depth - 1)
+            return t
+        if depth:
+            return ""
+        n += 1
+        return re.sub(r">\d+<", f">{n}<", t)
+    return re.sub(r'<details\b[^>]*>|</details>|<span\b[^>]*class="b-num"[^>]*>\d+</span>', one, s)
 
 
 def faq_match(s):
@@ -454,7 +476,7 @@ def write(p, s):
                 _r = nx().reg.get(p)
                 _city = nx().R[_r]["name"] if _r else ""
                 _post = lambda soup: place_btns.run(soup, _city)
-            s = b_layout.apply(s, blog=_blog, post=_post)
+            s = b_layout.apply(s, blog=_blog, post=_post, chips=_pp["section"] in ("food", "gu", "trip", "guide", "tools"))
         if PAGES.get(p, {}).get("section") == "tools" and p != "tools.html":
             import next_links
             _g = next((x[2] for x in TOOL_GROUPS if x[0] == PAGES[p].get("group")), [])
@@ -1015,6 +1037,24 @@ def cap_tabs(tabs, more_href, more_label):
     return keep + [f'<li class="more"><a href="{more_href}">{esc(more_label)} <span aria-hidden="true">›</span></a></li>']
 
 
+def near_trips(f, n=6):
+    """이 여행 글과 같은 지역 글 2개까지, 그다음 가까운 지역의 대표 글."""
+    x = nx()
+    r = x.reg.get(f)
+    if not r:
+        return []
+    trip = lambda q: q in PAGES and PAGES[q]["section"] == "trip" and q != f
+    out = [q for q in [f"travel-{r}.html"] + sorted(x.by[r]) if trip(q)]
+    out = list(dict.fromkeys(out))[:3]
+    for q in x.near(r, 10):
+        g = f"travel-{q}.html"
+        if trip(g) and g not in out:
+            out.append(g)
+        if len(out) >= n:
+            break
+    return out[:n]
+
+
 def board_html(p):
     s = p["section"]
     if s in ("food", "gu"):
@@ -1053,6 +1093,10 @@ def board_html(p):
             cur = ' aria-current="page"' if slug + ".html" == p["file"] else ""
             tabs.append(f'<li><a href="/{slug}.html"{cur}>{esc(name.replace(" 여행", ""))}</a></li>')
         tabs = tabs[::-1]   # 최신 여행 글부터
+        near = near_trips(p["file"])     # 2026-12-23 F8: 같은 지역 글과 가까운 여행지 먼저
+        if near:
+            by = {re.search(r'href="/([^"]+)"', t).group(1): t for t in tabs}
+            tabs = [by[x] for x in [p["file"]] + near if x in by] + [t for t in tabs if re.search(r'href="/([^"]+)"', t).group(1) not in [p["file"]] + near]
         return f"""<div class="at-board is-trip">
   <div class="at-board-head"><p class="at-board-name"><a href="/travel.html">여행 가이드</a></p><span class="at-board-meta">코스 · 일정 · 예산 · 교통 · 맛집</span></div>
   <ul class="at-board-tabs">{"".join(cap_tabs(tabs, "/travel.html", f"여행 {len(TRIP_PAGES)}곳 전체"))}</ul>
@@ -1739,6 +1783,8 @@ def guide_parts(f):
                 if c:
                     out["days"].append([plan, tx(d), tx(t_), tx(c)])
         for det in soup.find_all("details"):
+            if set(det.get("class") or []) & {"b-more", "kx-more", "at-fold", "at-spot-d"}:
+                continue
             q = det.find("summary")
             a_ = tx(det)[len(tx(q)):].strip() if q else ""
             if q and a_:
@@ -1790,14 +1836,17 @@ def spot_card_html(pl, zone):
     see = "".join(f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>" for a, b in sp.get("see", []))
     tips = "".join(f"<li>{esc(t)}</li>" for t in sp.get("tips", []))
     src = " · ".join(f'<a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(n)}</a>' for n, u in sp.get("src", []) if "aroundtool.com" not in u)
-    return (f'<article class="at-spot" id="spot-{pl["id"]}">{ph}<div class="at-spot-b">'
-            f'<p class="at-spot-k"><span class="c c-{pl["c"]}">{K_CAT.get(pl["c"], "")}</span>{f"<span>{esc(zone)}</span>" if zone else ""}</p>'
-            f'<h3>{esc(pl["n"]["ko"])}</h3><p class="at-spot-one">{esc(sp["one"])}</p>'
+    # 2026-12-23 대표 컨펌 T1: 이름·요금·시간만 보이고, 누르면 펼쳐진다(내용은 페이지 안에 그대로)
+    cut = lambda v: re.split(r"\s*[·(,]\s*", f.get(v) or "")[0]
+    brief = " · ".join(x for x in (cut("fee"), cut("hours")) if x)
+    return (f'<article class="at-spot" id="spot-{pl["id"]}"><details class="at-spot-d"><summary><span class="at-spot-c c-{pl["c"]}">{K_CAT.get(pl["c"], "")}</span>'
+            f'<h3>{esc(pl["n"]["ko"])}</h3><small>{esc(brief)}</small></summary>{ph}<div class="at-spot-b">'
+            f'<p class="at-spot-one">{esc(sp["one"])}</p>'
             f'<dl class="at-spot-facts">{facts}</dl>'
             + (f'<p class="at-spot-h">볼거리</p><ul class="at-spot-see">{see}</ul>' if see else "")
             + (f'<p class="at-spot-h">알아 두면 좋아요</p><ul class="at-spot-tips">{tips}</ul>' if tips else "")
-            + f'<p class="at-spot-src">확인 {esc(sp.get("checked", ""))}{" · 출처: " + src if src else ""} · 운영 시간·요금은 바뀔 수 있으니 방문 전에 확인하세요.</p>'
-            f'<a class="at-spot-go" href="/klink/#{pl["id"]}">K링크에서 보기 <span aria-hidden="true">›</span></a></div></article>')
+            + f'<p class="at-spot-src">확인 {esc(sp.get("checked", ""))}{" · 출처: " + src if src else ""}</p>'
+            f'<a class="at-spot-go" href="/klink/#{pl["id"]}">K링크에서 보기 <span aria-hidden="true">›</span></a></div></details></article>')
 
 
 def inject_spots():
@@ -1814,7 +1863,7 @@ def inject_spots():
         s = read(f)
         cards = "".join(spot_card_html(pl, zone.get(pl["id"], "")) for pl in pls)
         sec = (f'<!-- at:spots --><section class="b-card at-spots" id="spots"><h2 class="sec"><span class="b-ht">명소 안내</span></h2>'
-               f'<p class="at-spots-lead">어라운드툴이 공식 안내로 확인한 명소 정보입니다. K링크 지도에서 저장하면 날짜별 동선에 바로 넣을 수 있어요.</p>'
+               f'<p class="at-spots-lead">누르면 볼거리와 팁이 나옵니다. 운영 시간과 요금은 바뀔 수 있으니 방문 전에 확인하세요.</p>'
                f'<div class="at-spot-list">{cards}</div></section><!-- /at:spots -->')
         if "<!-- at:spots -->" in s:
             s = re.sub(r"<!-- at:spots -->.*?<!-- /at:spots -->", lambda m: sec, s, count=1, flags=re.S)
@@ -2285,7 +2334,9 @@ def inject_klink_preview():
             head = f"{here}{'이' if (ord(here[-1]) - 0xAC00) % 28 else '가'} 들어간 {name} {term} 코스" if here and "가" <= here[-1] <= "힣" else f"{name} {term} 코스에 함께 담기"
             blk = (f'<!-- at:kprev --><section class="b-card kx" id="b-klink" aria-label="K링크 코스"><p class="kx-h">{esc(head)}</p><ol class="kx-l">{rows}</ol>{btn}</section><!-- /at:kprev -->\n')
         else:
-            short = "" if ov else f'<p class="kx-sum">1인 예상 <b>{man}</b><small>{exc} 제외 · 예상값이라 실제와 다를 수 있어요</small></p>'
+            short = "" if ov else (f'<div class="kx-sum" data-one="{tot}"><span><span class="kx-w">1인</span> 예상 <b>{man}</b></span>'      # 2026-12-23 F12: 인원을 누르면 금액이 바뀐다(입장료·식사는 1인 값이라 그대로 곱한다)
+                                          '<span class="kx-p" role="group" aria-label="인원"><button type="button" aria-pressed="true" data-n="1">1명</button><button type="button" aria-pressed="false" data-n="2">2명</button><button type="button" aria-pressed="false" data-n="4">4명</button></span>'
+                                          f'<small>{exc} 제외 · 예상값이라 실제와 다를 수 있어요</small></div>')
             cost = "" if ov else cost.replace('<p class="kx-note">예상값이라 실제와 다를 수 있어요. 요금은', '<p class="kx-note">요금은')
             blk = (f'<!-- at:kprev --><section class="b-card kx" id="b-klink"><h2>K링크로 본 {esc(name)} {esc(term)} 코스{"" if ov else "·예상 경비"}</h2>'
                    f'<ol class="kx-l">{rows}</ol>{short}{btn}'
@@ -2424,6 +2475,7 @@ def head_block(p, robots=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<script>try{{if(localStorage.getItem("at_big"))document.documentElement.classList.add("at-big")}}catch(e){{}}</script>
 <!-- /at:head -->"""
 
 
@@ -2749,10 +2801,11 @@ def embed_box(slug):
     code = (f'<iframe src="{SITE}/embed/{slug}.html" title="{c["h1"]}" width="100%" height="{h}" '
             f'style="border:0;max-width:640px" loading="lazy"></iframe>\n'
             f'<p style="font-size:13px">출처: <a href="{url_of(slug + ".html")}">{NAME} {c["h1"]}</a></p>')
-    return f"""<h2 id="embed">이 계산기를 내 블로그·홈페이지에 넣기</h2>
-<p>아래 코드를 복사해 HTML 편집 화면에 붙여 넣으면 계산기가 그대로 들어갑니다. 무료이며, 출처 링크만 지워지지 않게 두면 됩니다. 티스토리·워드프레스·개인 홈페이지에서 쓸 수 있고, 네이버 블로그는 외부 코드를 막아 두어 링크로 공유하는 편이 좋습니다.</p>
+    # 2026-12-23 대표 컨펌 T3: 코드는 접어 두고 설명은 짧게
+    return f"""<details class="at-fold at-embed-f" id="embed"><summary>내 블로그에 이 계산기 넣기</summary>
+<p>코드를 복사해 HTML 편집 화면에 붙여 넣으세요. 출처 링크는 남겨 주세요. 네이버 블로그는 코드를 막아 두어 링크로 공유하는 편이 좋습니다.</p>
 <div class="at-embed"><textarea id="embed-code" readonly rows="4" aria-label="퍼가기 코드">{esc(code)}</textarea>
-<button type="button" class="at-copy" data-copy="embed-code">코드 복사</button></div>"""
+<button type="button" class="at-copy" data-copy="embed-code">코드 복사</button></div></details>"""
 
 
 def build_calc(slug):
@@ -2782,7 +2835,7 @@ def build_calc(slug):
 <header class="at-page-head">
   <h1 itemprop="name">{esc(c['h1'])}</h1>
   <p class="lede" itemprop="description">{esc(c['lede'])}</p>
-  <p class="meta"><span>생활툴 · {esc(g)}</span><span>최종 수정 <time datetime="{p.get('updated', p['date'])}">{p.get('updated', p['date']).replace('-', '.')}</time></span><span>로그인 없이 무료</span></p>
+  <p class="meta"><span>최종 수정 <time datetime="{p.get('updated', p['date'])}">{p.get('updated', p['date']).replace('-', '.')}</time></span></p>
 </header>
 <div class="at-page">
 <section class="at-tool" aria-label="{esc(c['h1'])}">
@@ -2800,7 +2853,7 @@ def build_calc(slug):
 <h2>함께 보면 좋은 계산기</h2>
 <ul class="b-chips">{related}</ul>
 {embed_box(slug)}
-<p class="at-note">계산 결과는 입력값과 일반적인 기준을 바탕으로 한 참고용 추정치이며 법적 효력이 없습니다. 입력값은 브라우저 안에서만 처리되고 저장·전송되지 않습니다. 오류를 발견하면 <a href="/contact.html">문의하기</a>로 알려 주세요.</p>
+<p class="at-note">참고용 계산이며 법적 효력은 없습니다. 넣은 값은 서버로 보내지 않습니다. 틀린 곳은 <a href="/contact.html">문의하기</a>로 알려 주세요.</p>
 </div>
 </div>
 </article>"""
@@ -3216,12 +3269,12 @@ def build_home():
                    for t, xs in HOME_SITUATIONS)
     trav = [q for q in SHOP_LIVE if kind_of(q) == "travel"]  # 2026-11-12 대표 지시: 홈 추천 칸은 여행 추천만
     picks = "".join(shop_card_a(q) for q in (trav or SHOP_LIVE)[:6])
-    regions = []
+    regions = []      # 2026-12-23 T4: 지역 이름은 한 번만
     for rid, rname, rshort, gus in FOOD_AREAS:
         pre, gu = gus[0]
         label = gu if len(gus) == 1 else rshort
         href = f"/{pre}.html" if len(gus) == 1 else f"/food.html#r-{rid}"
-        regions.append(f'<li><a class="ah-reg" href="{href}"><b>{esc(label)}</b><span>{esc(rshort)} · {"안내" if rid == "season" else str(region_count(rid)) + "곳"}</span></a></li>')
+        regions.append(f'<li><a class="ah-reg" href="{href}"><b>{esc(label if label == rshort or rid == "season" else rshort + " " + label)}</b>{"" if rid == "season" else "<span>" + str(region_count(rid)) + "곳</span>"}</a></li>')
     regions.append(f'<li><a class="ah-reg is-all" href="/food.html"><b>전체 {N_GU}개 지역</b><span>맛집 {N_PLACES}곳</span></a></li>')
     # 2026-11-06 대표 지시: 홈 여행·가이드는 최신 15개만 (여행 10 + 가이드 5)
     trips = "".join(f'<li><a href="/{slug}.html">{esc(name)}<span>{"해외" if kind == "해외" else "국내"}</span></a></li>' for slug, name, kind in TRIP_PAGES[::-1][:10])
@@ -3271,14 +3324,16 @@ def build_home():
                          f'<b>{esc(tool_name(slug))}</b><span class="ah-sub">{esc(sub)}</span></a></li>'
                          for slug, mk, sub in HOME_TRIP_TILES if slug + ".html" in PAGES)
     prep_guides = "".join(f'<li><a href="/guide-{g["slug"]}.html">{esc(PAGES["guide-" + g["slug"] + ".html"]["name"])}</a></li>' for g in travel_guides()[:6])
-    tsits = "".join(f'<div class="ah-sit"><p>{esc(t)}</p><ul>' + "".join(f'<li><a href="/{x}.html">{esc(tool_name(x))}</a></li>' for x in xs if x + ".html" in PAGES) + "</ul></div>"
-                    for t, xs in HOME_TRIP_SITUATIONS)
+    # 2026-12-23 대표 컨펌 T4: 아이콘 칸에 이미 있는 계산기는 두 번 넣지 않는다(링크는 하나씩 모두 남는다)
+    _tiles = {x[0] for x in HOME_TRIP_TILES}
+    tsits = '<ul class="ah-chips">' + "".join(f'<li><a href="/{x}.html">{esc(tool_name(x))}</a></li>' for _, xs in HOME_TRIP_SITUATIONS for x in xs if x + ".html" in PAGES and x not in _tiles) + "</ul>"
     # ── 2026-12-18 대표 지시: 홈 맨 위는 같은 크기 배너 3개(K링크 → MBTI 여행 성향 테스트 → 2027 토정비결). 홈 h1 문구는 그대로 K링크 배너 설명 자리에 ──
     content = f"""<div class="ah-bns">
 <a class="ah-bn is-kl" href="/klink/"><span class="ah-bn-ic" aria-hidden="true">{K_MARK}</span><span class="ah-bn-tx"><b>K링크 여행 일정 플래너</b><h1 id="ah-h1">가고 싶은 곳만 고르면<br class="ah-bn-m"> 여행 일정이 나와요</h1><span class="ah-ai"><img src="/klink/img/ttmong.webp?v=4" alt="떠몽이" width="18" height="18" loading="lazy">떠몽이(A.I)와 함께</span></span><span class="ah-bn-go" aria-hidden="true"><i>›</i><em>일정 짜기 ›</em></span><span class="ah-rib" aria-hidden="true"><i>★</i>AI</span></a>
 <a class="ah-bn is-mt" href="/{MBTI_FILE}"><span class="ah-bn-ic" aria-hidden="true"><img src="/klink/img/ttmong.webp" alt="떠몽이 캐릭터" width="52" height="52" loading="eager"></span><span class="ah-bn-tx"><b>MBTI 여행 성향 테스트</b><span>12문항, 나는 어떤 여행 떠몽이?</span></span><span class="ah-bn-go" aria-hidden="true"><i>›</i><em>테스트 하기 ›</em></span></a>
 <a class="ah-bn is-tj" href="/tojeong_bigyeol_2027.html"><span class="ah-bn-ic" aria-hidden="true">🐑</span><span class="ah-bn-tx"><b>2027 토정비결</b><span>음력 생일만 넣으면 무료로</span></span><span class="ah-bn-go" aria-hidden="true"><i>›</i><em>운세 보기 ›</em></span></a>
 </div>
+<section class="ah-card" id="my-saved" aria-labelledby="ah-saved" hidden><div class="ah-head"><h2 id="ah-saved">담아 둔 글</h2></div><ul class="ah-links"></ul></section>
 <div class="ah-row">
   <section class="ah-card" aria-labelledby="ah-trip">
     <div class="ah-head"><h2 id="ah-trip">여행 코스 가이드</h2><a href="/travel.html">전체 {len(TRIP_PAGES)}곳</a></div>
@@ -3296,9 +3351,7 @@ def build_home():
 </div>
 <section class="ah-card ah-prep" aria-labelledby="ah-prep">
   <div class="ah-head"><h2 id="ah-prep">여행 준비 계산기</h2><a href="/tools.html#g-trip">여행 도구 전체</a></div>
-  <p class="ah-note">환전·경비·시차, 떠나기 전 계산</p>
   <ul class="ah-tiles">{trip_tiles}</ul>
-  <h3 class="ah-subh" id="ah-tsit">상황으로 찾기</h3>
   {tsits}
 </section>
 <section class="ah-sec" aria-labelledby="ah-picks">
@@ -3367,7 +3420,8 @@ def merged_entries(f):
             elif el.name == "h3":
                 out.append(f"<p><b>{esc(el.get_text(' ', strip=True))}</b></p>")
             elif "meta" in cls:
-                out.append("<p>" + " · ".join(esc(x.get_text(" ", strip=True)) for x in el.find_all("span", recursive=False)) + "</p>")
+                mt = " · ".join(x.get_text(" ", strip=True) for x in el.find_all("span", recursive=False))
+                out.append(f"<p>{esc(mt)}</p>")
             elif "verify" in cls:
                 out.append("<ul>" + "".join(f"<li>{'확인' if 'pass' in (li.get('class') or []) else '미확인·주의'}: {li.decode_contents().strip()}</li>" for li in el.find_all("li")) + "</ul>")
             elif "fit-grid" in cls:
@@ -3381,17 +3435,44 @@ def merged_entries(f):
     return "".join(out)
 
 
+def shop_tels(f):
+    """가게 이름 → 전화번호(그 글에 적힌 번호만)."""
+    import place_btns
+    out = {}
+    if os.path.exists(f):
+        for a in BeautifulSoup(read(f), "html.parser").select("article.entry"):
+            h = a.find("h2")
+            for r in (h.select(".rom,.b-num") if h else []):
+                r.decompose()
+            m = a.select_one("p.meta, .meta")
+            t = place_btns.TEL.search(m.get_text(" ", strip=True)) if m else None
+            if h and t:
+                out[re.sub(r"\s+", " ", h.get_text(" ", strip=True)).strip()] = t.group(1)
+    return out
+
+
+def shop_do(n, m, gu, tel):
+    """2026-12-23 대표 컨펌 F5: 지역 목록에서 바로 지도·전화."""
+    import place_btns
+    c = place_btns.CITY.match(m or "")
+    q = ((c.group(0) if c else gu) + " " + re.sub(r"\s*\(.*?\)", "", n)).strip()
+    return ('<span class="at-gu-do">' + (f'<a href="tel:{tel.replace("-", "")}" data-nx="tel" aria-label="{esc(n)} 전화하기">전화</a>' if tel else "")
+            + f'<a href="{esc(place_btns._map(q))}" data-nx="map" target="_blank" rel="noopener nofollow" aria-label="{esc(n)} 지도에서 보기">지도</a></span>')
+
+
 def build_gu_hub(p):
     pages = [q for q in food_pages(p["prefix"]) if not q["research"]]
     total = gu_count(p["prefix"])
     area = f"{p['region_short']} {p['gu']}"
     p["title"] = f"{area} 맛집 {total}곳 — 카테고리별 전체 정리"
     blocks, names, ld_items = [], [], []
-    for q in pages:
+    chips = "".join(f'<a href="#c{i}">{esc(q["cat"])}</a>' for i, q in enumerate(pages, 1)) if len(pages) > 2 and p["prefix"] != "season" else ""
+    for k, q in enumerate(pages, 1):
         rs = restaurants_in(q["file"])
         merged = RETIRE.get(q["file"], {}).get("batch") == 2
         if rs:
-            li = "".join(f'<li><a href="/{q["file"]}"><span class="t">{esc(n)}</span></a>' + (f'<span class="x">{esc(m)}</span>' if m else "") + "</li>" for n, m in rs)
+            tels = shop_tels(q["file"])
+            li = "".join(f'<li><a href="/{q["file"]}"><span class="t">{esc(n)}</span></a>' + (f'<span class="x">{esc(m)}</span>' if m else "") + shop_do(n, m, p["gu"], tels.get(n)) + "</li>" for n, m in rs)
             names.append(f"{q['cat']} {', '.join(n for n, _ in rs[:3])}")
             for n, _ in rs:
                 ld_items.append({"@type": "ListItem", "position": len(ld_items) + 1,
@@ -3402,9 +3483,9 @@ def build_gu_hub(p):
         desc = q["desc"][:90] + ("…" if len(q["desc"]) > 90 else "")
         cnt = f'<span class="c">{q["count"]}곳</span>' if q["count"] else ""
         if merged:
-            blocks.append(f'<section class="at-gu-cat"><h2>{esc(q["cat"])}{cnt}</h2>{merged_entries(q["file"])}</section>')
+            blocks.append(f'<section class="at-gu-cat" id="c{k}"><h2>{esc(q["cat"])}{cnt}</h2>{merged_entries(q["file"])}</section>')
             continue
-        blocks.append(f'<section class="at-gu-cat"><h2><a href="/{q["file"]}">{esc(q["cat"])}</a>{cnt}</h2>'
+        blocks.append(f'<section class="at-gu-cat" id="c{k}"><h2><a href="/{q["file"]}">{esc(q["cat"])}</a>{cnt}</h2>'
                       f'<p class="d">{esc(desc)}</p><ul class="at-gu-list">{li}</ul></section>')
     p["desc"] = (f"{p['region_name']} {p['gu']} 맛집 {total}곳을 카테고리별로 모았습니다. "
                  f"광고·협찬을 빼고 재방문 언급과 공식 지정 근거로 골랐고, 가게별 단점과 확인하지 못한 정보도 함께 적었습니다.")
@@ -3433,7 +3514,7 @@ def build_gu_hub(p):
 </header>
 <div class="at-page"><div class="at-prose" style="max-width:none">
 <div class="at-answer"><p>{answer}</p></div>
-{photo_blk}
+{f'<nav class="b-chips" aria-label="종류">{chips}</nav>' if chips else ""}{photo_blk}
 {extra_blk}{"".join(blocks)}
 <h2>함께 보기</h2>
 {travel}{other_html}{season_html}
@@ -3521,6 +3602,11 @@ def build_tools_hub():
     write("tools.html", page_shell(p, content, [lst], board=False))
 
 
+def quote_(w):
+    from urllib.parse import quote
+    return quote(w)
+
+
 def build_search():
     p = PAGES["search.html"]
     content = """<header class="at-page-head">
@@ -3531,9 +3617,12 @@ def build_search():
   </form>
   <p class="meta" id="at-search-info" aria-live="polite"></p>
   <div class="at-stabs" id="at-search-tabs"></div>
+  <div class="at-popq" id="at-popq"><p>많이 찾는 말</p>__POPQ__</div>
 </header>
 <div class="at-page"><ul class="at-results at-sr2" id="at-search-results"></ul></div>
 <script src="/assets/search.js?v=__SEARCH_V__" defer></script>"""
+    pops = ["퍼센트 계산기", "평수 계산기", "오사카 여행", "연봉 실수령액", "제주 맛집", "후쿠오카 여행", "환율", "부산 맛집"]      # 2026-12-23 T5
+    content = content.replace("__POPQ__", "".join(f'<a href="/search.html?q={quote_(w)}" rel="nofollow">{esc(w)}</a>' for w in pops))
     content = content.replace("__SEARCH_V__", _hl.md5(open("assets/search.js", "rb").read()).hexdigest()[:8])
     write("search.html", page_shell(p, content, board=False, robots="noindex, follow"))
 
@@ -3905,6 +3994,65 @@ def build_llms():
     write("llms.txt", "\n".join(lines))
 
 
+# 2026-12-23 대표 컨펌 F3·F4: 평소 말로 찾기 + 여행지를 조건으로 고르기. 글 본문에 그 말이 충분히 나오는지로 정한다.
+THEME_RX = {
+    "kid": r"아이(?:와|랑|가|도|를| |·)|어린이|유아|가족", "par": r"부모님|어르신|휠체어|효도", "free": r"무료\s?(?:관람|입장|개방|이용|전망)|(?:입장|관람)(?:료)?(?:은|는|도)?\s?(?:모두 )?무료",
+    "rain": r"비 오는|비가 오|실내|우천", "snow": r"눈썰매|눈꽃|스키|썰매", "lny": r"설 연휴|설날|명절", "date": r"데이트|연인|커플|야경",
+    "night": r"야경|밤바다|야시장|조명", "spa": r"온천|스파|찜질", "win": r"겨울|눈꽃|스키|동계", "solo": r"혼자|1인 여행|혼밥", "sun": r"해돋이|일출|해맞이",
+}
+THEME_MIN = {"free": 2, "kid": 4, "win": 4, "rain": 2, "night": 3, "date": 3}
+_TH = {}
+
+
+def page_themes(f):
+    """{주제: 세기}. 세기 = 본문에 나온 횟수(제목·설명에 있으면 크게)."""
+    if f in _TH:
+        return _TH[f]
+    out = {}
+    if os.path.exists(f):
+        s = read(f)
+        a, b = s.find("<!-- /at:top -->"), s.find("<!-- at:bottom -->")
+        body = re.sub(r"<!-- at:auto -->.*?<!-- /at:auto -->|<(script|style)\b.*?</\1>", " ", s[a:b] if a >= 0 < b else s, flags=re.S)
+        t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))
+        q = PAGES.get(f, {})
+        head = f"{q.get('name', '')} {q.get('title', '')} {q.get('desc', '')}"
+        for k, rx in THEME_RX.items():
+            n = len(re.findall(rx, t)) + 6 * len(re.findall(rx, head))
+            if n >= THEME_MIN.get(k, 2):
+                out[k] = min(n, 40)
+    _TH[f] = out
+    return out
+
+
+def trip_flags(f):
+    """여행 목록 조건: 글 제목·설명·소제목에 적힌 기간(당일·1박 2일…)과 계절·동행."""
+    if not os.path.exists(f):
+        return []
+    s = read(f)
+    a, b = s.find("<!-- /at:top -->"), s.find("<!-- at:bottom -->")
+    body = re.sub(r"<!-- at:auto -->.*?<!-- /at:auto -->", " ", s[a:b] if a >= 0 < b else s, flags=re.S)
+    q = PAGES.get(f, {})
+    t = " ".join([q.get("name", ""), q.get("title", ""), q.get("desc", "")] + [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r"<h[1-4][^>]*>(.*?)</h[1-4]>", body, re.S)])
+    out = ["day"] if re.search(r"당일", t) else []
+    ns = {int(x) for x in re.findall(r"(\d)박\s?\d일", t)}
+    out += [f"n{n}" for n in (1, 2, 3) if n in ns] + (["n4"] if any(n > 3 for n in ns) else [])
+    th = page_themes(f)
+    out += [k for k in ("win", "kid", "spa", "night") if re.search(THEME_RX[k], t) or (k == "kid" and th.get(k, 0) >= 5)]
+    return out
+
+
+def build_suggest(items):
+    """2026-12-23 F2: 검색창 자동 후보용 가벼운 목록 [이름, 주소, 묶음]. 추천 모음은 넣지 않는다(광고 글이 먼저 뜨지 않게)."""
+    sec = {"생활툴": "계산기", "K링크 장소": "K링크"}
+    keep = [[x["t"].replace(" 지도에서 일정 짜기", " 지도"), x["u"], sec.get(x["s"], x["s"])] for x in items if x["s"] in ("맛집", "생활툴", "여행", "가이드", "K링크 장소")]
+    try:
+        pop = json.load(open(os.path.join(ROOT, "scripts/hub_popular.json"), encoding="utf-8"))["impressions"]
+    except Exception:
+        pop = {}
+    keep.sort(key=lambda x: -pop.get(x[1].strip("/").replace(".html", ""), 0))
+    write("assets/suggest.json", json.dumps(keep, ensure_ascii=False, separators=(",", ":")))
+
+
 def build_search_index():
     items = []
     for q in all_index_pages():
@@ -3921,11 +4069,18 @@ def build_search_index():
         if q["section"] in ("food", "gu") and q["file"] in nx().P:
             title = nx().name(q["file"])
         items.append({"t": title, "u": "/" + ("" if q["file"] == "index.html" else q["file"]), "d": q["desc"], "s": sec, "k": k})
+        if q["section"] in ("trip", "food", "gu", "guide"):
+            th = dict(page_themes(q["file"]))
+            if q["section"] != "trip":      # 무료·비 오는 날은 여행 글에서만 뜻이 있다
+                th = {k: v for k, v in th.items() if k not in ("free", "rain", "win", "night")}
+            if th:
+                items[-1]["h"] = th
     # 2026-12-23 U2: K링크 지역(지도로 바로 가기). r=지역 id, n=이름 — 장소 검색에도 지역 이름으로 쓴다
     _R = json.load(open(os.path.join(KLINK_DIR, "regions.json"), encoding="utf-8"))
     for x in (_R if isinstance(_R, list) else _R.values()):
         items.append({"t": f"{x['name']} 지도에서 일정 짜기", "u": f"/klink/#{x['id']}", "d": "", "s": "K링크 장소", "k": x["name"], "r": x["id"], "n": x["name"]})
     write("assets/search-index.json", json.dumps(items, ensure_ascii=False, separators=(",", ":")))
+    build_suggest(items)
     return len(items)
 
 
@@ -3945,7 +4100,7 @@ def hub_v2_data():
         guides.append((short, f"/guide-{g['slug']}.html", name))
     text_tools = [("글자수 세기", "/character_counter.html", None), ("맞춤법 검사", "/spell_checker.html", None), ("띄어쓰기 검사", "/spacing_checker.html", None)]
     text_tools = [t for t in text_tools if os.path.exists(os.path.join(ROOT, t[1].lstrip("/")))]
-    return {"trips": trips, "guides": guides, "text_tools": text_tools}
+    return {"trips": trips, "guides": guides, "text_tools": text_tools, "flags": {u: trip_flags(u.lstrip("/")) for _, u, _ in trips}}
 
 
 def main():
@@ -3990,7 +4145,7 @@ def main():
     for f in PAGES:      # 화면을 마지막으로 다듬은 뒤, 검색용 질문을 화면과 맞춘다
         if os.path.exists(f):
             s = open(f, encoding="utf-8").read()
-            t = faq_match(s)
+            t = number_heads(faq_match(s))
             if t != s:
                 open(f, "w", encoding="utf-8").write(t)
     print(f"shop_posts={len(SHOP)} live={len(SHOP_LIVE)}")

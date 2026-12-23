@@ -37,6 +37,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<script>try{if(localStorage.getItem("at_big"))document.documentElement.classList.add("at-big")}catch(e){}</script>
 <!-- /at:head -->
 <style>
 :root{--bg:#FFFFFF;--ink:#15181B;--soft:#5C6873;--rule:#E6E9E8;--rule-2:#D2D7D5;
@@ -89,7 +90,7 @@ footer p{margin:0}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"개인정보처리방침","url":"https://www.aroundtool.com/privacy.html","description":"어라운드툴의 개인정보처리방침입니다. 회원가입 없이 운영되며 계산기 입력값은 서버로 전송되지 않습니다. Google AdSense 쿠키 사용과 맞춤 광고 거부 방법을 안내합니다.","inLanguage":"ko-KR","dateModified":"2026-08-29","publisher":{"@type":"Organization","name":"어라운드툴","url":"https://www.aroundtool.com/"}}]}</script>
 <!-- at:assets -->
-<link rel="stylesheet" href="/assets/site.css?v=c38ae3af">
+<link rel="stylesheet" href="/assets/site.css?v=84563b79">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.aroundtool.com/privacy.html#webpage","url":"https://www.aroundtool.com/privacy.html","name":"개인정보처리방침","description":"어라운드툴의 개인정보처리방침입니다. 회원가입 없이 운영되며 계산기 입력값은 서버로 전송되지 않습니다. Google AdSense 쿠키 사용과 맞춤 광고 거부 방법을 안내합니다.","inLanguage":"ko-KR","isPartOf":{"@id":"https://www.aroundtool.com/#website"},"publisher":{"@id":"https://www.aroundtool.com/#org"},"dateModified":"2026-08-29","primaryImageOfPage":{"@type":"ImageObject","contentUrl":"https://www.aroundtool.com/assets/og/og-default.png","url":"https://www.aroundtool.com/assets/og/og-default.png","caption":"어라운드툴 대표 이미지","name":"어라운드툴 대표 이미지","width":1200,"height":630,"creditText":"어라운드툴","creator":{"@type":"Organization","name":"어라운드툴","url":"https://www.aroundtool.com/"},"copyrightNotice":"© 어라운드툴 (aroundtool.com)","license":"https://www.aroundtool.com/terms.html#copyright","acquireLicensePage":"https://www.aroundtool.com/contact.html"},"breadcrumb":{"@id":"https://www.aroundtool.com/privacy.html#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://www.aroundtool.com/"},{"@type":"ListItem","position":2,"name":"개인정보처리방침","item":"https://www.aroundtool.com/privacy.html"}],"@id":"https://www.aroundtool.com/privacy.html#breadcrumb"}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zj3h69kfyh");</script>
@@ -130,7 +131,7 @@ footer p{margin:0}
 <h2>1. 수집하는 정보</h2>
 <p>계산기와 콘텐츠는 <b>회원가입 없이</b> 이용할 수 있습니다. 주민등록번호 등 고유식별정보는 수집하지 않습니다.
 계산기에 입력하신 연봉, 금액, 날짜 등은 <b>브라우저 안에서만 계산되고 서버로 전송되지 않습니다.</b>
-페이지를 닫으면 사라집니다.</p>
+2026년 12월 30일부터는 다시 열 때 이어서 쓸 수 있도록 넣은 값을 이용자의 브라우저 (localStorage)에만 최대 90일 남깁니다. 계산기의 '처음부터'를 누르면 바로 지워지며, 건강·생년월일을 넣는 계산기의 값은 남기지 않습니다.</p>
 <p>다만 서비스 운영과 통계를 위해 아래 정보가 자동으로 수집됩니다.</p>
 <ul>
 <li>IP 주소, 브라우저 종류와 버전, 운영체제</li>
@@ -138,6 +139,7 @@ footer p{margin:0}
 <li>추천 글의 버튼 클릭 등 사이트 안에서의 이용 기록(Google Analytics 이벤트)</li>
 <li>쿠키 및 유사 기술로 저장되는 식별자</li>
 <li>브라우저 세션 저장소(sessionStorage)에 저장되는 값: <b>at_entry</b>(이번 방문이 처음 어디서 왔는지: 유입 주소·검색어·첫 페이지), <b>at_ad_visit</b>(광고를 통해 들어온 방문인지 표시). 브라우저 탭이나 창을 닫으면 사라지며, 사이트가 서버로 따로 보내 저장하지 않습니다.</li>
+<li>브라우저 저장소(localStorage)에만 남는 값: <b>at_calc</b>(계산기에 넣은 값), <b>at_recent</b>(최근 쓴 계산기 3개), <b>at_q</b>(최근 찾은 말 8개), <b>at_saved</b>(이용자가 하트를 눌러 담은 글), <b>at_big</b>(글자 크게 보기 선택). 서버로 보내지 않으며 브라우저의 사이트 데이터 삭제로 지울 수 있습니다. 앞의 세 가지는 2026년 12월 30일부터 남깁니다.</li>
 </ul>
 <p><b>여행 이야기 회원 (카카오·구글 로그인)</b>: '여행 이야기'에 글을 쓰려고 카카오 또는 구글로 로그인하면 아래 정보를 받아 보관합니다.</p>
 <ul>
@@ -208,7 +210,7 @@ Google Analytics 데이터는 Google 정책에 따라 보관되며, 사이트는
 <h2>10. 아동의 개인정보</h2>
 <p>사이트는 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 고의로 수집하지 않습니다. 만 14세 미만은 여행 이야기 회원으로 가입할 수 없습니다.</p>
 <h2>11. 방침 변경</h2>
-<p>이 방침은 2026년 12월 30일부터 시행합니다 (떠몽이에게 물어본 말 저장 추가, 2026년 12월 23일 공지. 이전 방침: 2026년 12월 14일 시행). 변경되는 경우 이 페이지에 게시하고 최종 수정일을 갱신합니다.
+<p>이 방침은 2026년 12월 30일부터 시행합니다 (떠몽이에게 물어본 말 저장, 계산기에 넣은 값 등을 이용자 브라우저에 남기는 기능 추가. 2026년 12월 23일 공지. 이전 방침: 2026년 12월 14일 시행). 변경되는 경우 이 페이지에 게시하고 최종 수정일을 갱신합니다.
 중요한 변경은 시행 최소 7일 전에 공지합니다.</p>
 </main>
 <!-- at:bottom -->
@@ -252,7 +254,7 @@ Google Analytics 데이터는 Google 정책에 따라 보관되며, 사이트는
     <small>© 2026 어라운드툴. 계산 결과와 지역 정보는 참고용이며 법적 효력이 없습니다.</small>
   </div>
 </div></footer>
-<script src="/assets/site.js?v=0adbeeac" defer></script>
+<script src="/assets/site.js?v=9d1f3e37" defer></script>
 <!-- /at:bottom -->
 </body>
 </html>

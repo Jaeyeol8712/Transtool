@@ -32,7 +32,10 @@ body.hub2 .at-side>*:not(.is-shop){display:none!important}
 .hub-tabs button.on{color:#111;border-color:#111}
 .hub-list{display:grid;grid-template-columns:repeat(3,1fr);column-gap:20px}
 .hub-list a{display:block;padding:12px 0;border-bottom:1px solid #eef0f3;text-decoration:none;color:#111;font-size:15px;font-weight:600}
-.hub-g[hidden]{display:none!important}.hub-g.all a.nm,.hub-g a.nm{display:none!important}.hub-g .x{display:none!important}.hub-g.all .x{display:block!important}
+.hub-cond{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0;margin:10px 0 12px}.hub-cond::-webkit-scrollbar{display:none}
+.hub-cond button{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--at-line);border-radius:999px;background:#fff;color:var(--at-ink);font:600 14px/1 var(--at-font);cursor:pointer}.hub-cond button[aria-pressed=true]{background:var(--at-ink);border-color:var(--at-ink);color:#fff}
+.hub-no{grid-column:1/-1;margin:6px 2px;font-size:15px;color:var(--at-sub)}
+.hub-g[hidden]{display:none!important}.hub-g.all a.nm,.hub-g a.nm,.hub-g a.nc,.hub-g.all a.nc{display:none!important}.hub-g .x{display:none!important}.hub-g.all .x{display:block!important}
 .hub-tiles.hub-g{margin-top:12px}.hub-tiles.hub-g.all .x{display:block!important}
 .hub-shop{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:14px}
 .hub-shop a{text-decoration:none;color:#111}.hub-shop .ph{display:block;aspect-ratio:4/3;border-radius:12px;background:#f2f4f7 center/cover}
@@ -46,6 +49,12 @@ function more(){var g=document.querySelector('.hub-g:not([hidden])');if(mb)mb.st
 tb.forEach(function(b){b.addEventListener('click',function(){tb.forEach(function(x){x.classList.toggle('on',x===b)});gs.forEach(function(g){g.hidden=g.getAttribute('data-k')!==b.getAttribute('data-t')});more();});});
 if(mb)mb.addEventListener('click',function(){var g=document.querySelector('.hub-g:not([hidden])');if(g)g.classList.add('all');more();});
 var q=document.querySelector('.hub-q');if(q)q.addEventListener('input',function(){var v=q.value.trim();gs.forEach(function(g){g.hidden=false;g.classList.toggle('all',!!v);g.querySelectorAll('a').forEach(function(a){a.classList.toggle('nm',!!v&&a.textContent.indexOf(v)<0)})});if(!v){tb.forEach(function(x,i){x.classList.toggle('on',i===0)});gs.forEach(function(g,i){g.hidden=i>0;g.classList.remove('all')});}if(mb)mb.style.display=v?'none':'';if(!v)more();});
+var cb=document.querySelectorAll('.hub-cond button');if(cb.length){var cnt=[].map.call(tb,function(b){return b.textContent});
+var cond=function(){var on=[].filter.call(cb,function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.getAttribute('data-c')});
+gs.forEach(function(g,i){var n=0;g.querySelectorAll('a').forEach(function(a){var f=(a.getAttribute('data-f')||'').split(' '),ok=on.every(function(c){return f.indexOf(c)>=0});a.classList.toggle('nc',!ok);if(ok)n++});g.classList.toggle('all',!!on.length);tb[i].textContent=on.length?cnt[i].replace(/\\d+$/,n):cnt[i];
+var em=g.querySelector('.hub-no');if(on.length&&!n){if(!em){em=document.createElement('p');em.className='hub-no';em.textContent='조건에 맞는 곳이 없어요. 조건을 하나 풀어 보세요.';g.appendChild(em)}}else if(em)em.remove()});
+if(on.length&&window.gtag)gtag('event','hub_cond',{cond:on.join('+')});more()};
+cb.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');cond()})})}
 var hh=location.hash.slice(1);if(hh){tb.forEach(function(b){if(b.getAttribute('data-h')===hh)b.click()})}more();})();</script>"""
 
 POP = {}
@@ -64,7 +73,8 @@ def a_list(items, key, hidden, cls='hub-list'):
     """items: [(이름, url, 보조)]"""
     out = []
     for i, (n, u, sub) in enumerate(items):
-        out.append(f'<a href="{e(u)}" class="{"x" if i >= 12 else ""}">{e(n)}' + (f'<small>{e(sub)}</small>' if sub else '') + '</a>')
+        fl = (DATA.get('flags') or {}).get(u)
+        out.append(f'<a href="{e(u)}" class="{"x" if i >= 12 else ""}"' + (f' data-f="{" ".join(fl)}"' if fl else '') + f'>{e(n)}' + (f'<small>{e(sub)}</small>' if sub else '') + '</a>')
     return f'<div class="{cls} hub-g" data-k="{key}"' + (' hidden' if hidden else '') + '>' + ''.join(out) + '</div>'
 
 
@@ -102,13 +112,15 @@ def photo_for(url, pm):
     f = url.strip('/').split('/')[-1]
     f = f if f.endswith('.html') else f + '.html'
     slug = f[:-5].replace('travel-', '')
+    sys.path.insert(0, os.path.join(ROOT, 'scripts')) if os.path.join(ROOT, 'scripts') not in sys.path else None
+    from thumbs import thumb          # 2026-12-23 F7: 목록 사진은 작은 파일
     for n in pm.get(f) or []:
         for ext in ('jpg', 'png'):
             if os.path.exists(os.path.join(ROOT, 'assets/photos', f'{n}.{ext}')):
-                return f'/assets/photos/{n}.{ext}'
+                return thumb(f'/assets/photos/{n}.{ext}')
     for p in ('d', 't', 'k'):
         if os.path.exists(os.path.join(ROOT, 'assets/photos', f'{p}-{slug}.jpg')):
-            return f'/assets/photos/{p}-{slug}.jpg'
+            return thumb(f'/assets/photos/{p}-{slug}.jpg')
     return None
 
 
@@ -145,7 +157,12 @@ def travel_body(groups):
     top = sorted(pool, key=lambda x: -imp(x[1]))[:6]
     cards = '<h2>많이 찾는 여행</h2><div class="hub-cards">' + ''.join(
         f'<a href="{e(u)}"><span class="ph" style="background-image:url({e(photo_for(u, pm))})" role="img" aria-label="{e(n)}"></span><b>{e(n)}</b></a>' for n, u, _ in top) + '</div>'
-    return cards + tabs(groups)
+    # 2026-12-23 대표 컨펌 F4: 조건으로 고르기(글에 적힌 기간·계절·동행)
+    cond = '<div class="hub-cond" role="group" aria-label="조건">' + ''.join(f'<button type="button" data-c="{k}" aria-pressed="false">{n}</button>' for k, n in
+            (('day', '당일'), ('n1', '1박 2일'), ('n2', '2박 3일'), ('n3', '3박 4일'), ('win', '겨울'), ('kid', '아이와'), ('spa', '온천'), ('night', '야경'))) + '</div>'
+    t = tabs(groups)
+    i = t.index('</div>') + 6
+    return cards + t[:i] + cond + t[i:]
 
 
 def food(h):

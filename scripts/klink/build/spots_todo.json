@@ -1305,7 +1305,7 @@
    {
     "id": "geoje_hakdong",
     "name": "학동흑진주몽돌해변",
-    "guide": true
+    "guide": false
    },
    {
     "id": "geoje_sinseondae",
@@ -1387,7 +1387,7 @@
    {
     "id": "yangyang_market",
     "name": "양양전통시장",
-    "guide": true
+    "guide": false
    },
    {
     "id": "yangyang_naksanport",
@@ -1563,7 +1563,7 @@
    {
     "id": "taean_mallipo",
     "name": "만리포해수욕장",
-    "guide": true
+    "guide": false
    },
    {
     "id": "taean_chollipo",
@@ -1873,7 +1873,7 @@
    {
     "id": "samcheok_cablecar",
     "name": "삼척해상케이블카",
-    "guide": true
+    "guide": false
    },
    {
     "id": "samcheok_jukseoru",
@@ -2151,7 +2151,7 @@
    {
     "id": "yangpyeong_market",
     "name": "양평물맑은시장",
-    "guide": true
+    "guide": false
    },
    {
     "id": "yangpyeong_okcheon",
@@ -5147,7 +5147,7 @@
    {
     "id": "os_okonomi",
     "name": "오코노미야키 (오사카식)",
-    "guide": true
+    "guide": false
    },
    {
     "id": "os_nipponbashi",
@@ -7678,7 +7678,7 @@
    {
     "id": "bk_sooksiam",
     "name": "쑥시암(아이콘시암)",
-    "guide": true
+    "guide": false
    },
    {
     "id": "bk_iconsiam",
@@ -9350,7 +9350,7 @@
    {
     "id": "kz_nishi",
     "name": "니시 차야가이",
-    "guide": true
+    "guide": false
    },
    {
     "id": "kz_oyama",
@@ -9370,7 +9370,7 @@
    {
     "id": "kz_kazue",
     "name": "가즈에마치 차야가이",
-    "guide": true
+    "guide": false
    },
    {
     "id": "kz_gold",

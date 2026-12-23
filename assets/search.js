@@ -6,7 +6,14 @@
   var q = (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 60);
   if (field) field.value = q;
   [].forEach.call(document.querySelectorAll('.at-search input[name="q"]'), function (i) { i.value = q; });
-  if (!q) { info.textContent = '찾고 싶은 여행지, 음식, 계산기 이름을 넣어 주세요.'; return; }
+  var popq = document.getElementById('at-popq');
+  if (!q) {                                          /* 2026-12-23 T5: 최근 찾은 말 + 많이 찾는 말 */
+    var rec = []; try { rec = JSON.parse(localStorage.getItem('at_q') || '[]').slice(0, 5); } catch (e) {}
+    if (popq && rec.length) { var r0 = document.createElement('div'); r0.className = 'at-popq'; r0.innerHTML = '<p>최근 찾은 말</p>'; rec.forEach(function (w) { var a = document.createElement('a'); a.href = '/search.html?q=' + encodeURIComponent(w); a.textContent = w; r0.appendChild(a); }); popq.parentNode.insertBefore(r0, popq); }
+    return;
+  }
+  if (popq) popq.hidden = true;
+  if (Date.now() >= Date.UTC(2026, 11, 29, 15)) try { var rq = JSON.parse(localStorage.getItem('at_q') || '[]').filter(function (w) { return w !== q; }); rq.unshift(q); localStorage.setItem('at_q', JSON.stringify(rq.slice(0, 8))); } catch (e) {}
 
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var norm = function (s) { return String(s).toLowerCase().replace(/[^0-9a-z가-힣]/g, ''); };
@@ -47,7 +54,7 @@
     if (!items) { info.textContent = '검색을 불러오지 못했어요. 잠시 뒤 다시 해 주세요.'; return; }
     var reg = {}, docs = [];
     items.forEach(function (it) { if (it.r) reg[it.r] = it.n; });
-    items.forEach(function (it) { docs.push({ t: it.t, u: it.u, d: it.d || '', s: it.s, a: norm(it.t), b: norm(it.t + ' ' + it.k + ' ' + (it.d || '')) }); });
+    items.forEach(function (it) { docs.push({ t: it.t, u: it.u, d: it.d || '', s: it.s, h: it.h, a: norm(it.t), b: norm(it.t + ' ' + it.k + ' ' + (it.d || '')) }); });
     Object.keys(PL).forEach(function (id) { var x = PL[id], n = reg[x[1]] || ''; docs.push({ t: x[0], u: '/klink/#' + id, d: n ? n + ' · K링크 지도에서 보기' : 'K링크 지도에서 보기', s: 'K링크 장소', a: norm(x[0]), b: norm(x[0] + ' ' + n), p: 1, r: x[1] }); });
     /* 낱말 모음(오타 찾기·붙여 쓴 말 나누기) */
     var W = {};
@@ -77,7 +84,12 @@
       s.split(/\s+/).forEach(function (w) { w = norm(w); if (!w) return; split(w).forEach(function (x) { if (/[도시군구]$/.test(x) && RN[x.slice(0, -1)]) x = x.slice(0, -1); x = fix(x); if (out.indexOf(x) < 0) out.push(x); }); });
       return out;
     };
-    var src = q;
+    /* 2026-12-23 F3: '아이랑', '부모님 여행'처럼 평소 말은 주제로 바꿔 찾는다(제주 아이랑 → 제주 + 아이) */
+    var TH = [['kid', /아이들?(?:이랑|랑|하고|와)?|애들?(?:이랑|랑|하고)|어린이|유아|가족/], ['par', /부모님|엄마|아빠|효도|어르신/], ['free', /무료|공짜/], ['rain', /비 ?오는 ?날|비올 ?때|실내/], ['snow', /눈 ?썰매장?|썰매장?|눈 ?놀이/], ['lny', /설날|설 ?연휴|구정|명절/], ['date', /데이트|커플|연인|남친|여친/], ['solo', /혼자|나 ?홀로|혼여|혼행/], ['sun', /해돋이|해맞이|일출/], ['win', /겨울 ?(?=여행|코스|가볼|갈|놀)/]];
+    var theme = null, rest = q;
+    TH.some(function (x) { if (x[1].test(q)) { theme = x[0]; rest = q.replace(x[1], ' '); return true; } return false; });
+    if (theme) { rest = rest.replace(/갈 ?만한 ?곳|가볼 ?만한 ?곳|갈만한데|여행지|여행|곳|추천|코스|장소|국내|해외/g, ' ').replace(/\s+/g, ' ').trim(); if (/^[은는이가을를에서로의과와랑]$/.test(rest)) rest = ''; }
+    var src = theme && rest ? rest : q;
     if (/^[A-Za-z\s]+$/.test(q) && !df(norm(q))) { var h = hangul(q); if (/^[가-힣\s]+$/.test(h)) { src = h; fixed = true; } }
     /* '강릉 1박2일'처럼 숫자로 시작하는 말은 앞뒤 띄어쓰기를 가리지 않는다 */
     var terms = parse(src.replace(/(\d)\s*박\s*(\d)\s*일/g, '$1박$2일'));
@@ -92,7 +104,13 @@
       if (d.p) s *= .8;
       return s;
     };
-    var hits = docs.map(function (d) { return { d: d, s: score(d) }; }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s || a.d.a.length - b.d.a.length; });
+    var hits = docs.map(function (d) { return { d: d, s: score(d) }; }).filter(function (x) { return x.s > 0; });
+    if (theme) {
+      var HV = function (d) { return d.h ? d.h[theme] || (theme === 'par' && d.s === '여행' && (d.h.spa || /케이블카/.test(d.t)) ? 1 : theme === 'kid' && d.h.snow ? 1 : 0) : 0; };   /* 부모님: 온천·케이블카 / 아이: 눈썰매 */
+      var th = docs.filter(function (d) { return HV(d) && (!rest || score(d) > 0); }).map(function (d) { return { d: d, s: (d.s === '여행' ? 40 : 20) + HV(d) + (rest ? score(d) : 0) }; });
+      if (th.length) { var had = {}; th.forEach(function (x) { had[x.d.u] = 1; }); hits = th.concat(rest || theme === 'snow' || theme === 'sun' ? hits.filter(function (x) { return !had[x.d.u]; }).map(function (x) { return { d: x.d, s: Math.min(x.s, 15) }; }) : []); fixed = null; }
+    }
+    hits.sort(function (a, b) { return b.s - a.s || a.d.a.length - b.d.a.length; });
 
     var mk = function (t) {
       var words = src.split(/\s+/).concat(terms).filter(function (w) { return w.length > 1; }).sort(function (a, b) { return b.length - a.length; }), o = esc(t);
