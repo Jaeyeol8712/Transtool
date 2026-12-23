@@ -409,7 +409,9 @@ ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el
     const main = document.querySelector('.main'); if (!main) return;
     let el = document.getElementById('k-side');
     if (!el) { el = document.createElement('aside'); el.id = 'k-side'; el.className = 'k-side'; el.setAttribute('aria-label', (ST[S.lang] || ST.en).h); main.appendChild(el); }
-    if (!matchMedia('(min-width:1280px)').matches) { el.innerHTML = ''; return; }
+    /* 2026-12-23 대표 컨펌 T10: 플래너에서는 왼쪽과 같은 일정이라 비운다(지도가 넓어진다) */
+    const no = S.ui.tab === 'plan' && !!S.plan, was = app.classList.contains('no-side'); app.classList.toggle('no-side', no); if (no !== was) setTimeout(() => { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 30);
+    if (no || !matchMedia('(min-width:1280px)').matches) { el.innerHTML = ''; return; }
     el.innerHTML = sideHtml();
     el.querySelectorAll('[data-act]').forEach(b => b.onclick = ev => { ev.stopPropagation(); ACT[b.dataset.act] && ACT[b.dataset.act](b.dataset.v, b, ev); });
   };

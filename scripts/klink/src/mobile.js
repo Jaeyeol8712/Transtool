@@ -181,7 +181,7 @@ ACT.bigText = () => { S.big = !S.big; persist(); applyBig(); renderPanel(); trac
 {
   const _pp = panelPrep;
   panelPrep = function () { const h = _pp.apply(this, arguments), t = BIG_T[S.lang] || BIG_T.en;
-    return h + `<button class="k-bigrow" data-act="bigText" role="switch" aria-checked="${!!S.big}"><span class="tx"><b>${esc(t[0])}</b><small>${esc(t[1])}</small></span><span class="k-sw2 ${S.big ? 'on' : ''}"><i></i></span></button>`; };
+    return h + `<button class="k-bigrow" data-act="bigText" role="switch" aria-checked="${!!S.big}"><span class="tx"><b>${esc(t[0])}</b></span><span class="k-sw2 ${S.big ? 'on' : ''}"><i></i></span></button>`; };
 }
 
 /* ---------- M12 첫 안내: 국내 여행은 날짜 창을 건너뛰고 바로 지도로 (날짜는 위 달력 버튼에서) ---------- */
