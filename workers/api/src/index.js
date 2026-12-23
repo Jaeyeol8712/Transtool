@@ -207,7 +207,7 @@ export default {
       const lat = +url.searchParams.get('lat'), lng = +url.searchParams.get('lng');
       if (q.length < 2 || !(Math.abs(lat) <= 90) || !(Math.abs(lng) <= 180) || (!lat && !lng)) return json(req, { error: 'bad_input' }, 400);
       const via = !ov && env.KAKAO_REST_KEY ? 'kakao' : !ov && env.NAVER_HUB_KEY ? 'naver' : 'osm';
-      const key = new Request('https://ai-cache.aroundtool/places/' + await sha(JSON.stringify(['v1', via, q, area, lat.toFixed(1), lng.toFixed(1)])));
+      const key = new Request('https://ai-cache.aroundtool/places/' + await sha(JSON.stringify(['v2', via, q, area, lat.toFixed(1), lng.toFixed(1)])));
       const hit = await caches.default.match(key); if (hit) return json(req, await hit.json());
       const ck = new Request('https://ai-cache.aroundtool/pl-n/' + await sha((req.headers.get('CF-Connecting-IP') || 'none') + '|' + new Date().toISOString().slice(0, 10)));   // 하루 80번. 횟수만 캐시에 둔다
       const ch = await caches.default.match(ck), n = ch ? +(await ch.text()) || 0 : 0;
@@ -238,6 +238,7 @@ export default {
           if (items.length) break;
         }
       }
+      items.forEach(x => { x.a = String(x.a || '').replace(/^대한민국 /, ''); }); items.sort((x, y) => km(x.lat, x.lng) - km(y.lat, y.lng));   // 이날 코스에서 가까운 순
       const seen = new Set();
       items = items.filter(x => { const k = x.n + Math.round(x.lat * 300) + Math.round(x.lng * 300); return !seen.has(k) && seen.add(k); }).slice(0, 5).map(x => ({ ...x, lat: Math.round(x.lat * 1e5) / 1e5, lng: Math.round(x.lng * 1e5) / 1e5 }));
       const out = { items, via: used };
