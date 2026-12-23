@@ -712,3 +712,22 @@ button.t{cursor:pointer}
 .v3-tq input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);padding:0;text-overflow:ellipsis}
 .v3-tno{margin-top:16px;padding:22px 18px;border-radius:20px;background:#fff;text-align:center}
 .v3-tno b{display:block;font-size:17px;text-wrap:balance}.v3-tno p{margin:6px 0 14px;font-size:15px;color:#4b5563;text-wrap:balance}.v3-tno .btn{width:100%}.v3-tno .btn+.btn{margin-top:8px}
+
+/* 2026-12-23 경비 한눈에: 큰 금액 → 쓰는 곳별 줄 → 버튼 */
+.k-bud2{padding:18px 18px 14px}
+.k-bud2 .h{font-size:14px;font-weight:600}.k-bud2 .lk{font-size:14px;min-height:36px;padding:0 0 0 12px}
+.k-bud2 .big{align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:0}.k-bud2 .big b{font-size:30px;line-height:1.2;color:var(--ink)}.k-bud2.over .big b{color:#B42318}
+.k-bud2 .one{padding:4px 10px;border-radius:999px;background:#EEF3FF;color:#1D4ED8;font-size:13px;font-weight:700;white-space:nowrap}
+.k-bud2 .sub{margin-top:4px;font-size:13.5px;color:var(--mute);word-break:keep-all}
+.k-bud2 .bar{height:10px;margin:14px 0 6px;gap:2px;background:#EEF1F7}
+.k-bud2 .rows{list-style:none;margin:0;padding:0}.k-bud2 .rows li{border-top:1px solid var(--line)}.k-bud2 .rows li:first-child{border-top:0}
+.k-bud2 .rows .r,.k-bud2 .rows .no{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:6px 0;border-left:0;border-right:0;border-bottom:0;background:none;font:inherit;color:var(--ink);text-align:left}
+.k-bud2 .rows .r{border-top:0;cursor:pointer}
+.k-bud2 .rows .ic{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}.k-bud2 .rows .ic svg{width:19px;height:19px}
+.k-bud2 .rows .t{flex:1;min-width:0;font-size:15.5px;font-weight:600;word-break:keep-all}.k-bud2 .rows .t small{display:block;font-size:12.5px;font-weight:500;color:var(--mute)}
+.k-bud2 .rows b{font-size:16px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.k-bud2 .rows em{font-style:normal;color:#A3ABBD;font-size:17px;margin-left:-4px}
+.k-bud2 .rows .no .ic{color:#7A8199;background:#F1F3F8}.k-bud2 .rows .no .t{color:var(--mute)}
+.k-bud2 .rows .add{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:12px;background:#EEF3FF;color:#1D4ED8;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.k-bud2 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.k-bud2 .acts .btn{width:100%;min-height:48px;white-space:nowrap}.k-bud2 .acts .btn:nth-child(3){grid-column:1/-1}
+.k-bud2 .warn{margin:12px 0 0;font-size:12.5px;color:var(--mute);text-align:center}
+.k-bud2 button:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}

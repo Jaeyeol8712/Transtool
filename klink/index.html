@@ -1881,6 +1881,25 @@ button.t{cursor:pointer}
 .v3-tno{margin-top:16px;padding:22px 18px;border-radius:20px;background:#fff;text-align:center}
 .v3-tno b{display:block;font-size:17px;text-wrap:balance}.v3-tno p{margin:6px 0 14px;font-size:15px;color:#4b5563;text-wrap:balance}.v3-tno .btn{width:100%}.v3-tno .btn+.btn{margin-top:8px}
 
+/* 2026-12-23 경비 한눈에: 큰 금액 → 쓰는 곳별 줄 → 버튼 */
+.k-bud2{padding:18px 18px 14px}
+.k-bud2 .h{font-size:14px;font-weight:600}.k-bud2 .lk{font-size:14px;min-height:36px;padding:0 0 0 12px}
+.k-bud2 .big{align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:0}.k-bud2 .big b{font-size:30px;line-height:1.2;color:var(--ink)}.k-bud2.over .big b{color:#B42318}
+.k-bud2 .one{padding:4px 10px;border-radius:999px;background:#EEF3FF;color:#1D4ED8;font-size:13px;font-weight:700;white-space:nowrap}
+.k-bud2 .sub{margin-top:4px;font-size:13.5px;color:var(--mute);word-break:keep-all}
+.k-bud2 .bar{height:10px;margin:14px 0 6px;gap:2px;background:#EEF1F7}
+.k-bud2 .rows{list-style:none;margin:0;padding:0}.k-bud2 .rows li{border-top:1px solid var(--line)}.k-bud2 .rows li:first-child{border-top:0}
+.k-bud2 .rows .r,.k-bud2 .rows .no{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:6px 0;border-left:0;border-right:0;border-bottom:0;background:none;font:inherit;color:var(--ink);text-align:left}
+.k-bud2 .rows .r{border-top:0;cursor:pointer}
+.k-bud2 .rows .ic{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}.k-bud2 .rows .ic svg{width:19px;height:19px}
+.k-bud2 .rows .t{flex:1;min-width:0;font-size:15.5px;font-weight:600;word-break:keep-all}.k-bud2 .rows .t small{display:block;font-size:12.5px;font-weight:500;color:var(--mute)}
+.k-bud2 .rows b{font-size:16px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.k-bud2 .rows em{font-style:normal;color:#A3ABBD;font-size:17px;margin-left:-4px}
+.k-bud2 .rows .no .ic{color:#7A8199;background:#F1F3F8}.k-bud2 .rows .no .t{color:var(--mute)}
+.k-bud2 .rows .add{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:12px;background:#EEF3FF;color:#1D4ED8;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.k-bud2 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.k-bud2 .acts .btn{width:100%;min-height:48px;white-space:nowrap}.k-bud2 .acts .btn:nth-child(3){grid-column:1/-1}
+.k-bud2 .warn{margin:12px 0 0;font-size:12.5px;color:var(--mute);text-align:center}
+.k-bud2 button:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zj3h69kfyh");</script>
@@ -4901,26 +4920,44 @@ function budgetFold(P) {
   return `<details class="k-bud-d"${S.ui.budOpen ? ' open' : ''}><summary><span class="t"><b>${line}</b><small>${esc(budNote(P))}</small></span><span class="go">자세히</span></summary>${budgetBox(P)}</details>`;
 }
 document.addEventListener('toggle', e => { const d = e.target; if (d && d.classList && d.classList.contains('k-bud-d')) { S.ui.budOpen = d.open; } }, true);
+/* 2026-12-23 대표 "텍스트가 너무 많아 한눈에 안 들어와": 큰 금액 하나 + 쓰는 곳별 줄. 합계에 없는 돈(오가는 교통·숙소)은 문장 대신 같은 표의 빈 줄로 보여 주고 바로 넣게 한다. 주의 문구는 한 줄만 */
 function budgetBox(P) {
-  const b = budgetCalc(P);
-  const etcBlank = b.L.filter(e => e.amt == null && e.cat !== 'stay').length, miss = budMiss(P), mt = missTxt(miss);
-  const blankTxt = etcBlank ? `<span class="blank">금액 비어 있는 항목 ${etcBlank}개</span>` : '';
-  const missBox = mt ? `<div class="k-bud-miss"><span>${mt}는 빠져 있어요</span><button type="button" data-act="${miss.far ? 'expFar' : 'expStay'}">${miss.far ? '교통비 넣기' : '숙소비 넣기'}</button></div>` : '';
-  const pct = v => Math.max(0, Math.min(100, v / Math.max(b.money || b.used, b.used) * 100)).toFixed(1);
-  const segs = EXP_CATS.filter(c => b.by[c[0]]).map(c => [c[0], b.by[c[0]], EXP_COL[c[0]], c[1]]);
-  const over = b.money && b.left < 0, today = ymd(new Date()), restDays = Math.max(1, P.days.filter(d => d.date >= today).length || P.days.length), perDay = Math.floor(b.left / restDays / 1000) * 1000;
-  const head = b.money ? `<div class="h"><span>예산 ${esc(manShort(b.money))} · ${ppl()}명 합계</span><button class="lk" data-act="trip">예산 바꾸기</button></div>
-    <div class="big"><small>${over ? '예산보다' : '남은 돈'}</small><b>${esc(manShort(Math.abs(b.left)))}${over ? ' 넘어요' : ''}</b></div>
-    <p class="sub">${over ? '항목을 줄이거나 예산을 늘려 보세요' : `하루 약 ${esc(manShort(perDay))}씩 더 쓸 수 있어요`}${ppl() > 1 ? ` · 1인 약 ${esc(manShort(Math.round(b.used / ppl())))}` : ''}</p>`
-    : `<div class="h"><span>${ppl()}명 · 예상 경비</span><button class="lk" data-act="trip">예산 정하기</button></div><div class="big"><small>쓸 돈 약</small><b>${esc(manShort(b.used))}</b></div><p class="sub">예산을 정하면 남은 돈을 알려 드려요${ppl() > 1 ? ` · 1인 약 ${esc(manShort(Math.round(b.used / ppl())))}` : ''}</p>`;
-  return `<section class="k-bud ${over ? 'over' : ''}">${head}${missBox}
-    <div class="bar">${segs.map(x => `<i style="width:${pct(x[1])}%;background:${x[2]}"></i>`).join('')}</div>
-    <div class="lg"><div>${segs.map(x => `<span><i style="background:${x[2]}"></i>${esc(x[3])} ${esc(manShort(x[1]))}</span>`).join('')}${blankTxt}</div></div>
-    <p class="k-bud-warn">⚠ 금액은 일정으로 미리 넣은 예상값이라 실제 비용과 다를 수 있어요. 요금·입장료·메뉴 가격은 날짜와 가게에 따라 바뀌니 떠나기 전에 꼭 다시 확인하고, 실제 쓴 금액으로 고쳐 주세요.</p>
-    ${!estOn(P) ? `<small class="nt">해외 일정은 항목만 넣고 금액은 비워 뒀어요</small>` : `<small class="nt">현지 이동·식비·입장료는 ${ppl()}명 기준 약 값 · 숙소는 금액을 직접 넣어 주세요</small>`}
-    <div class="acts"><button class="btn sm" data-act="expList">항목 보기·고치기 (${b.L.length})</button><button class="btn sm ghost" data-act="expAdd">+ 추가</button>${over && S.trip.budget > 0 ? `<button class="btn sm ghost" data-act="budFit">예산에 맞게 다시 짜기</button>` : ''}</div>
+  const b = budgetCalc(P), miss = budMiss(P), n = ppl(), over = b.money && b.left < 0;
+  const today = ymd(new Date()), restDays = Math.max(1, P.days.filter(d => d.date >= today).length || P.days.length), perDay = Math.floor(b.left / restDays / 1000) * 1000;
+  const won = v => { const t = manShort(v); return t.endsWith('원') ? t : t + '원'; };
+  const pct = v => Math.max(0, Math.min(100, v / Math.max(b.money || b.used, b.used, 1) * 100)).toFixed(1);
+  const cats = EXP_CATS.filter(c => b.by[c[0]] || b.L.some(e => e.cat === c[0]) || (c[0] === 'stay' && miss.stay));
+  const ic = c => `<i class="ic" style="--c:${EXP_COL[c]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BUD_IC[c] || BUD_IC.etc}</svg></i>`;
+  const add = (act, label, v) => `<button type="button" class="add" data-act="${act}"${v ? ` data-v="${v}"` : ''} aria-label="${label} 금액 넣기">+ 넣기</button>`;
+  const row = c => { const [k, t] = c, v = b.by[k], blank = b.L.filter(e => e.cat === k && e.amt == null).length;
+    if (!v) return `<li class="no">${ic(k)}<span class="t">${t}</span>${k === 'stay' ? add('expStay', t) : add('expCat', t, k)}</li>`;
+    return `<li><button type="button" class="r" data-act="expCat" data-v="${k}" aria-label="${t} ${esc(won(v))}, 항목 보기">${ic(k)}<span class="t">${t}${blank ? `<small>${blank}개 비어 있음</small>` : ''}</span><b>${esc(won(v))}</b><em aria-hidden="true">›</em></button></li>`; };
+  const far = miss.far ? `<li class="no">${ic('far')}<span class="t">오가는 교통</span>${add('expFar', '오가는 교통')}</li>` : '';
+  const one = n > 1 && b.used ? `<span class="one">1인 ${b.money ? '경비 ' : ''}${esc(won(Math.round(b.used / n)))}</span>` : '';
+  const head = b.money
+    ? `<div class="h"><span>${over ? '예산보다' : '남은 돈'}</span><button type="button" class="lk" data-act="trip">예산 바꾸기</button></div>
+       <div class="big"><b>${esc(won(Math.abs(b.left)))}${over ? ' 넘어요' : ''}</b>${one}</div>
+       <p class="sub">예산 ${esc(won(b.money))} 중 약 ${esc(won(b.used))}${!over && perDay > 0 ? ` · 하루 ${esc(won(perDay))}씩 남아요` : ''}</p>`
+    : `<div class="h"><span>${n}명 예상 경비</span><button type="button" class="lk" data-act="trip">예산 정하기</button></div>
+       <div class="big"><b>${b.used ? `약 ${esc(won(b.used))}` : '아직 비어 있어요'}</b>${one}</div>`;
+  const segs = EXP_CATS.filter(c => b.by[c[0]]);
+  return `<section class="k-bud k-bud2 ${over ? 'over' : ''}">${head}
+    ${segs.length ? `<div class="bar" aria-hidden="true">${segs.map(c => `<i style="width:${pct(b.by[c[0]])}%;background:${EXP_COL[c[0]]}"></i>`).join('')}</div>` : ''}
+    <ul class="rows">${cats.map(row).join('')}${far}</ul>
+    <div class="acts"><button type="button" class="btn sm" data-act="expAdd">+ 경비 추가</button><button type="button" class="btn sm ghost" data-act="expList">전체 항목 ${b.L.length}개</button>${over && S.trip.budget > 0 ? `<button type="button" class="btn sm ghost" data-act="budFit">예산에 맞게 다시 짜기</button>` : ''}</div>
+    <p class="warn">${S.lang === 'ko' ? '예상값이라 실제와 다를 수 있어요' : 'Estimates may differ'}</p>
   </section>`;
 }
+const BUD_IC = {
+  move: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 17l-2 4M15 17l2 4M9 14h.01M15 14h.01"/>',
+  far: '<path d="M3 17h2.5M18.5 17H21v-5l-3-5H3v10M8.5 17h7M14 7v5h7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+  food: '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1.5-3.5 4-3.5 7.5H17"/>',
+  cafe: '<path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2.5M12 3v2.5"/>',
+  ticket: '<path d="M3 8a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 8v2a2 2 0 0 0 0 4v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16v-2a2 2 0 0 0 0-4zM14 6.5v11"/>',
+  stay: '<path d="M3 20V6M3 16h18v4M21 16v-2.5a3 3 0 0 0-3-3h-7V16"/><circle cx="7" cy="11.5" r="1.8"/>',
+  shop: '<path d="M5 8h14l1 13H4zM8.5 8a3.5 3.5 0 0 1 7 0"/>',
+  etc: '<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>' };
+ACT.expCat = c => expListModal(c);
 ACT.budFit = () => { if (!confirm('예산에 맞춰 저렴한 식당 위주로 일정을 다시 짤까요? 직접 바꾼 순서는 처음 자동 일정으로 돌아가요.')) return; S.trip.budget = 0; ACT.genPlan(); toast('예산에 맞게 다시 짰어요'); };
 function stayAllow(P) {
   const b = budgetCalc(P), nights = Math.max(0, P.days.length - 1); if (!b.money || !nights) return '';
@@ -4954,17 +4991,17 @@ function expModal(edit, pre) {
   };
   openModal('', draw);
 }
-function expListModal() {
-  const P = S.plan, L = (P ? expSync(P) : expList()).slice(), groups = [[-1, '여행 전체']].concat(P ? P.days.map((d, k) => [k, `${T.day(k + 1)} · ${F.date(d.date)} · ${rn(d.r)}`]) : []);
+function expListModal(cat) {
+  const P = S.plan, L = (P ? expSync(P) : expList()).filter(e => !cat || e.cat === cat), groups = [[-1, '여행 전체']].concat(P ? P.days.map((d, k) => [k, `${T.day(k + 1)} · ${F.date(d.date)} · ${rn(d.r)}`]) : []);
   const tot = L.reduce((a, e) => a + (e.amt || 0), 0), catN = c => (EXP_CATS.find(x => x[0] === c) || ['', '기타'])[1];
   const row = e => `<button class="ex-it ${e.amt == null ? 'blank' : ''}" data-ex="${esc(e.id)}"><i style="background:${EXP_COL[e.cat]}"></i><span class="tx"><b>${esc(e.memo || catN(e.cat))}</b><small>${esc(catN(e.cat))}${e.edited ? ' · 고침' : e.auto && e.amt == null ? ' · 금액 직접 입력' : e.auto ? ' · 예상' : ''}</small></span><span class="am">${e.amt == null ? '금액 넣기' : esc(e.amt.toLocaleString()) + '원'}</span></button>`;
-  openModal(`<h2 class="h2" style="margin-bottom:4px">여행 경비 항목</h2><p class="lead" style="margin-bottom:6px">일정으로 미리 넣었어요 · 눌러서 고치거나 지우고, 날짜마다 더할 수 있어요</p>
-    <div class="ex-settle"><b>모두 약 ${esc(tot.toLocaleString())}원${ppl() > 1 ? ` · ${ppl()}명이 나누면 1인 약 ${esc((Math.ceil(tot / ppl() / 10) * 10).toLocaleString())}원` : ''}</b><small>예상값이 섞여 있어 실제와 다를 수 있어요 · 금액이 빈 항목은 합계에서 빠져요</small></div>
-    <div class="ex-list">${groups.map(([k, t]) => { const g = L.filter(e => (e.d == null ? -1 : e.d) === k); if (!g.length && k === -1) return '';
+  openModal(`<h2 class="h2" style="margin-bottom:4px">${cat ? esc(catN(cat)) + ' 항목' : '여행 경비 항목'}</h2><p class="lead" style="margin-bottom:6px">눌러서 금액을 고치거나 지워요</p>
+    <div class="ex-settle"><b>모두 약 ${esc(tot.toLocaleString())}원${ppl() > 1 ? ` · ${ppl()}명이 나누면 1인 약 ${esc((Math.ceil(tot / ppl() / 10) * 10).toLocaleString())}원` : ''}</b><small>예상값이라 실제와 다를 수 있어요</small></div>
+    <div class="ex-list">${groups.map(([k, t]) => { const g = L.filter(e => (e.d == null ? -1 : e.d) === k); if (!g.length && (k === -1 || cat)) return '';
       return `<div class="ex-g"><div class="ex-gh"><b>${esc(t)}</b><button data-exadd="${k}">+ 추가</button></div>${g.map(row).join('') || '<p class="ex-none">항목 없음</p>'}</div>`; }).join('')}</div>
-    ${(S.expDel || []).length ? '<button class="btn block ghost" style="margin-top:10px" data-exrestore>지운 예상 항목 되살리기</button>' : ''}`, m => {
+    ${!cat && (S.expDel || []).length ? '<button class="btn block ghost" style="margin-top:10px" data-exrestore>지운 예상 항목 되살리기</button>' : ''}`, m => {
     $$('[data-ex]', m).forEach(b => b.onclick = () => { const e = expList().find(x => x.id === b.dataset.ex); if (e) expModal(e); });
-    $$('[data-exadd]', m).forEach(b => b.onclick = () => { const k = +b.dataset.exadd; S.ui.day = k >= 0 ? k : 0; const e = { cat: 'food', amt: null, d: k >= 0 ? k : null, memo: '' }; expModal(null); setTimeout(() => { const sel = document.getElementById('ex-d'); if (sel) sel.value = String(k); }, 30); });
+    $$('[data-exadd]', m).forEach(b => b.onclick = () => { const k = +b.dataset.exadd; S.ui.day = k >= 0 ? k : 0; const e = { cat: cat || 'food', amt: null, d: k >= 0 ? k : null, memo: '' }; expModal(null, e); setTimeout(() => { const sel = document.getElementById('ex-d'); if (sel) sel.value = String(k); }, 30); });
     const rs = $('[data-exrestore]', m); if (rs) rs.onclick = () => { S.expDel = []; persist(); closeModal(); renderPanel(); expListModal(); };
   });
 }
@@ -7154,7 +7191,7 @@ function v3Route() {
         ${others.length ? `<button type="button" class="v3-row" data-act="v2go" data-v="mine"><span><b>지금 짜는 여행</b> · ${others.slice(0, 2).map(x => { const L = tripLabel(x); return esc(L.name + (x.plan ? ' ' + F.nights(x.plan.days.length) : '')) + ' · ' + (x.plan && x.plan.fixed ? '확정' : '임시저장'); }).join(' / ')}</span><i>${others.length}개 ›</i></button>` : ''}</div>`; }
     const seg = ['route', 'cost', 'prep'].includes(S.ui.planSeg) ? S.ui.planSeg : 'route';
     const { head, bar, i } = v3Route(), P = S.plan, ko = S.lang === 'ko';
-    if (seg === 'cost') return `<div class="v3-plan">${head}${bar}${budgetBox(P)}<p class="v3-src">${ko ? '예상값이라 실제와 다를 수 있어요.' : 'Estimates may differ.'}</p></div>`;
+    if (seg === 'cost') return `<div class="v3-plan">${head}${bar}${budgetBox(P)}</div>`;
     if (seg === 'prep') return `<div class="v3-plan">${head}${bar}<div class="v3-prep">${panelPrep()}</div></div>`;
     if (S.ui.planDetail) { const h = _pp4.apply(this, arguments); return `<div class="v3-plan">${head}${bar}<button type="button" class="v3-back" data-act="v3Detail">‹ ${ko ? '날짜별 카드로' : 'Back to days'}</button></div>` + h; }
     const cards = P.days.map((d, k) => {

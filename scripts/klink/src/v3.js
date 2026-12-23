@@ -410,7 +410,7 @@ function v3Route() {
         ${others.length ? `<button type="button" class="v3-row" data-act="v2go" data-v="mine"><span><b>지금 짜는 여행</b> · ${others.slice(0, 2).map(x => { const L = tripLabel(x); return esc(L.name + (x.plan ? ' ' + F.nights(x.plan.days.length) : '')) + ' · ' + (x.plan && x.plan.fixed ? '확정' : '임시저장'); }).join(' / ')}</span><i>${others.length}개 ›</i></button>` : ''}</div>`; }
     const seg = ['route', 'cost', 'prep'].includes(S.ui.planSeg) ? S.ui.planSeg : 'route';
     const { head, bar, i } = v3Route(), P = S.plan, ko = S.lang === 'ko';
-    if (seg === 'cost') return `<div class="v3-plan">${head}${bar}${budgetBox(P)}<p class="v3-src">${ko ? '예상값이라 실제와 다를 수 있어요.' : 'Estimates may differ.'}</p></div>`;
+    if (seg === 'cost') return `<div class="v3-plan">${head}${bar}${budgetBox(P)}</div>`;
     if (seg === 'prep') return `<div class="v3-plan">${head}${bar}<div class="v3-prep">${panelPrep()}</div></div>`;
     if (S.ui.planDetail) { const h = _pp4.apply(this, arguments); return `<div class="v3-plan">${head}${bar}<button type="button" class="v3-back" data-act="v3Detail">‹ ${ko ? '날짜별 카드로' : 'Back to days'}</button></div>` + h; }
     const cards = P.days.map((d, k) => {
