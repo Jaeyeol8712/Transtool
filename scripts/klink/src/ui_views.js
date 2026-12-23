@@ -15,13 +15,13 @@ function panelSaved() {
   if (!S.saved.length) return `<h1 class="h1">${T.savedTitle}</h1><div class="empty" style="margin-top:20px">${emptyArt('heart')}<b>${T.savedEmptyH}</b>${T.savedEmpty}<div style="margin-top:16px"><button class="btn" data-act="toMap">${ICONS.map}${T.exploreMap}</button></div></div>`;
   const order = tripOrder(), nd = needDays(), n = tripDates().length, ratio = clamp(nd.days / n, 0, 1.4);
   const sig = S.plan && S.plan.sig === planSig();
-  return `<h1 class="h1">${T.savedTitle} <span class="muted" style="font-family:var(--sans);font-weight:600">${S.saved.length}</span></h1><p class="lead">${T.savedLead}</p>
+  return `<h1 class="h1">${T.savedTitle} <span class="muted" style="font-family:var(--sans);font-weight:var(--w2)">${S.saved.length}</span></h1><p class="lead">${T.savedLead}</p>
     <div class="need"><div class="grow"><b>${T.needDays(Math.max(1, Math.ceil(nd.days * 10) / 10))}</b><small>${T.tripDays(n)} · ${T.paces[S.trip.pace][0]}</small>
       <div class="bar" style="margin-top:8px"><i class="${nd.days > n ? 'over' : ''}" style="width:${Math.min(100, ratio / 1.4 * 100)}%"></i></div></div></div>
     ${nd.days > n ? `<p class="note" style="color:var(--amber)">${T.tooMany}</p>` : ''}
     <div class="sec"><h3>${T.regionOrder}</h3><small>${S.orderManual ? T.orderManual : T.orderAuto}</small></div>
     ${order.map((r, k) => { const ids = S.saved.filter(id => PBY[id].r === r); const hrs = ids.map(id => PBY[id]).filter(p => !isFood(p)).reduce((a, p) => a + p.h, 0);
-      return `<div class="list" style="margin-bottom:12px"><div class="rg-head"><span class="cicon" style="background:var(--ink);font-family:var(--serif);font-weight:800;font-size:14px">${k + 1}</span>
+      return `<div class="list" style="margin-bottom:12px"><div class="rg-head"><span class="cicon" style="background:var(--ink);font-family:var(--serif);font-weight:var(--w1);font-size:var(--f4)">${k + 1}</span>
         <div class="tx"><b>${esc(rn(r))}</b><small>${T.spots(ids.length)} · ${T.aboutH(Math.round(hrs * 10) / 10)}</small></div>
         <div class="ord"><button data-act="ordUp" data-v="${r}" ${k === 0 ? 'disabled' : ''} aria-label="${T.up}">${ICONS.up}</button><button data-act="ordDown" data-v="${r}" ${k === order.length - 1 ? 'disabled' : ''} aria-label="${T.down}">${ICONS.down}</button></div></div>
         ${ids.map(id => { const p = PBY[id]; return placeRow(p, { sub: `${esc(dn(p.dist))} · ${T.usually(F.dur(p.h * 60))} · ${F.hours(p)}` }); }).join('')}</div>`; }).join('')}
@@ -139,10 +139,10 @@ function budgetBox(P) {
   const far = miss.far ? `<li class="no">${ic('far')}<span class="t">오가는 교통</span>${add('expFar', '오가는 교통')}</li>` : '';
   const one = n > 1 && b.used ? `<span class="one">1인 ${b.money ? '경비 ' : ''}${esc(won(Math.round(b.used / n)))}</span>` : '';
   const head = b.money
-    ? `<div class="h"><span>${over ? '예산보다' : '남은 돈'}</span><button type="button" class="lk" data-act="trip">예산 바꾸기</button></div>
+    ? `<div class="h"><span>${over ? '예산보다' : '남은 돈'}</span><button type="button" class="lk" data-act="trip" data-v="money">예산 바꾸기</button></div>
        <div class="big"><b>${esc(won(Math.abs(b.left)))}${over ? ' 넘어요' : ''}</b>${one}</div>
        <p class="sub">예산 ${esc(won(b.money))} 중 약 ${esc(won(b.used))}${!over && perDay > 0 ? ` · 하루 ${esc(won(perDay))}씩 남아요` : ''}</p>`
-    : `<div class="h"><span>${n}명 예상 경비</span><button type="button" class="lk" data-act="trip">예산 정하기</button></div>
+    : `<div class="h"><span>${n}명 예상 경비</span><button type="button" class="lk" data-act="trip" data-v="money">예산 정하기</button></div>
        <div class="big"><b>${b.used ? `약 ${esc(won(b.used))}` : '아직 비어 있어요'}</b>${one}</div>`;
   const segs = EXP_CATS.filter(c => b.by[c[0]]);
   return `<section class="k-bud k-bud2 ${over ? 'over' : ''}">${head}
@@ -248,16 +248,17 @@ function panelPlan() {
   const dayIds = k => [...new Set(scheduleDay(P, k).rows.map(o => o.e && o.e.id && PBY[o.e.id] ? o.e.id : null).filter(Boolean))];
   const prev = k => { const r = dayIds(k).map(pn); return r.length ? r.join(' → ') : PT.free; };
   const allIds = new Set(ds.flatMap((_, k) => dayIds(k)));
-  return `<section class="k-sum">
-      <div class="k-sum-hd"><div><div class="eyebrow">${F.date(ds[0].date)} – ${F.date(ds[n - 1].date)}</div><h1 class="h1">${esc(PT.title(R.map(rn).join(' · '), F.nights(n)))}</h1></div></div>
-      ${S.course && S.course.ai ? `<p class="k-sum-ex ai-sum"><span class="ai-b">AI</span>떠몽이(A.I)가 고른 코스${S.aiFor && S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)} 성향` : ''}${S.aiFor && S.aiFor.wish ? ` · '${esc(S.aiFor.wish)}'` : ''}${S.aiNote ? `<br><span class="ai-note">${esc(S.aiNote)}</span>` : ''}</p>` : `<p class="k-sum-ex">${esc(PT.ex(allIds.size))}</p>`}
+  // 2026-12-23 K1: 제목·날짜는 위 머리글에 이미 있다. 여기는 떠몽이가 고른 이유와 도시 순서처럼 새로 알려 줄 것이 있을 때만
+  const ai = S.course && S.course.ai, wish = ai && S.aiFor && S.aiFor.wish;
+  return `<section class="k-sum${ai || R.length > 1 ? '' : ' none'}">
+      <div class="k-sum-hd"><div></div></div>
+      ${ai ? `<p class="k-sum-ex ai-sum"><span class="ai-b">AI</span>떠몽이(A.I)가 고른 코스${S.aiFor && S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)}` : ''}${wish ? ` · '${esc(wish)}'` : ''}${S.aiNote ? `<br><span class="ai-note">${esc(S.aiNote)}</span>` : ''}</p>` : ''}
       ${R.length > 1 ? `<div class="route">${route}</div>` : '<div class="route" hidden></div>'}
       <!--ksum-end--></section>
     ${stale ? `<div class="banner">${ICONS.info.replace('<svg ', '<svg width="20" height="20" style="flex-shrink:0" ')}<span class="grow">${T.stale}</span><button class="btn sm" data-act="genPlan">${T.replanShort}</button></div>` : ''}
     ${P.warn && P.warn.k === 'farDep' ? `<div class="banner">${ICONS.warn.replace('<svg ', '<svg width="20" height="20" style="flex-shrink:0" ')}<span class="grow">${T.farDep(rn(P.warn.r), F.dur(P.warn.min))}</span><button class="btn sm ghost" data-act="trip">${T.editTrip}</button></div>` : ''}
-    <div class="k-dlist-h">${esc(PT.tap)}</div>
     <div class="k-dlist">${ds.map((d, k) => { const s2 = scheduleDay(P, k), on = k === i && open;
-      return `<button class="k-dcard ${on ? 'on' : ''}" style="--c:${LINE[k % LINE.length]}" data-act="dayCard" data-v="${k}" aria-expanded="${on}"><span class="n">${k + 1}</span><span class="tx"><b>${F.date(d.date)} · ${esc(T.spots(dayIds(k).length))}${R.length > 1 ? ` · ${esc(rn(d.r))}` : ''}</b><small>${esc(prev(k))}</small>${s2.airMin ? `<small class="far">${esc(PT.far(F.dur(s2.airMin)))}</small>` : ''}</span><span class="mv">${s2.inMin ? esc(PT.move(F.dur(s2.inMin))) : ''}${(() => { const m = daySpend(P, k); return m ? `<em>−${esc(manShort(m))}</em>` : ''; })()}</span><span class="ch" aria-hidden="true">›</span></button>`
+      return `<button class="k-dcard ${on ? 'on' : ''}" style="--c:${LINE[k % LINE.length]}" data-act="dayCard" data-v="${k}" aria-expanded="${on}"><span class="n">${k + 1}</span><span class="tx"><b>${F.date(d.date)} · ${esc(T.spots(dayIds(k).length))}${R.length > 1 ? ` · ${esc(rn(d.r))}` : ''}</b><small>${esc(prev(k))}</small></span><span class="mv">${s2.inMin ? esc(PT.move(F.dur(s2.inMin))) : ''}${(() => { const m = daySpend(P, k); return m ? `<em>${S.lang === 'ko' ? '약 ' + esc(manShort(m)).replace(/만$/, '만원') : '~' + esc(manShort(m))}</em>` : ''; })()}</span><span class="ch" aria-hidden="true">›</span></button>`
         + (on ? `<div class="k-dopen" style="--c:${LINE[k % LINE.length]}">
       <div class="dhead"><div><h2>${T.day(i + 1)} · ${esc(rn(day.r))}</h2><small>${F.date(day.date, true)} · ${T.daySumOv(dayIds(i).length, F.dur(sc.inMin))}${sc.airMin ? ` · ${esc(PT.far(F.dur(sc.airMin)))}` : ''}</small></div></div>
       <div class="routebox inline" id="rbox"></div>
@@ -265,7 +266,6 @@ function panelPlan() {
       ${sendBox(rows, day)}
       <div class="dayacts"><button class="btn sm ghost" data-act="optDay" data-v="${i}">${ICONS.magic}${T.optimize}</button><button class="btn sm ghost" data-act="addStop" data-v="${i}">${ICONS.plus}${T.addStop}</button><button class="btn sm ghost" data-act="expDay" data-v="${i}">+ 이 날 경비 추가</button></div>
     </div>` : ''); }).join('')}</div>
-    <p class="k-dlist-note">${esc(PT.color)}</p>
     ${budgetFold(P)}
     ${guestLine()}
     <div class="k-nexts"><button data-act="goSend">${ICONS.pin}<span>${esc(PT.send)}</span></button><button data-act="shareTrip">${ICONS.copy}<span>${esc(PT.share)}</span></button><button data-act="planImage">${ICONS.cal || ''}<span>${esc(PT.img)}</span></button></div>
@@ -348,11 +348,13 @@ function panelPrep() {
   const sc = x => { const k = keys.findIndex(w => x.name.includes(w)); return (k < 0 ? 99 : k) + (mineN.some(w => x.name.includes(w)) ? -10 : 0) + (otherN.some(w => x.name.includes(w)) ? 200 : 0); };
   const tools = it.tools.slice().sort((a, b) => sc(a) - sc(b)), top = tools.slice(0, 3), restT = tools.slice(3);
   const tIc = n => /KTX|열차|기차/.test(n) ? 'rail' : /호텔|숙소|숙박/.test(n) ? 'house' : /주유|통행료|자가용|렌터카/.test(n) ? 'taxi' : /환율|환전/.test(n) ? 'globe' : /여권|입국|항공/.test(n) ? 'plane' : 'ticket';
-  const tile = x => ext(x.url, `<span class="k-pti">${ICONS[tIc(x.name)]}</span><b lang="ko">${esc(x.name)}</b>${x.desc ? `<small lang="ko">${esc(x.desc.length > 30 ? x.desc.slice(0, 29) + '…' : x.desc)}</small>` : ''}`, 'k-ptile');
+  const tile = x => ext(x.url, `<span class="k-pti">${ICONS[tIc(x.name)]}</span><b lang="ko">${esc(x.name)}</b>`, 'k-ptile');
   const line = (u, t) => `<a class="k-pl" href="${esc(u)}" target="_blank" rel="noopener" lang="ko">${esc(t)}</a>`;
   const mine = R.map(r => { const ar = aroundRegion(r); if (!ar) return ''; return `<div class="k-prow"><b>${esc(rn(r))}</b>${ar.trip ? line(ar.trip.url, '여행 가이드') : ''}${ar.food ? line(ar.food.url, `맛집 ${ar.food.count}곳`) : ''}</div>`; }).join('');
+  /* 2026-12-23 K2: 탭 이름이 '준비물'이라 체크리스트를 맨 앞에. 카드 설명은 늘 잘려서 뺐다 */
   return `<h1 class="h1">${T.prepTitle}</h1>
-    ${top.length ? `<div class="sec"><h3>꼭 확인할 것</h3></div><div class="k-ptiles">${top.map(tile).join('')}</div>` : ''}
+    <!--chk-->
+    ${top.length ? `<div class="sec"><h3>떠나기 전 계산</h3></div><div class="k-ptiles">${top.map(tile).join('')}</div>` : ''}
     ${mine ? `<div class="sec"><h3>내 여행지</h3></div><div class="k-prows">${mine}</div>` : ''}
     ${restT.length ? `<details class="k-pmore"><summary>계산기 ${restT.length}개 더 보기</summary><div>${restT.map(x => line(x.url, x.name)).join('')}</div></details>` : ''}
     ${it.guides.length ? `<details class="k-pmore"><summary>가이드 ${it.guides.length}개 더 보기</summary><div>${it.guides.map(x => line(x.url, x.name)).join('')}</div></details>` : ''}
@@ -409,7 +411,7 @@ function itineraryText() {
 }
 /* ---------- actions (views) ---------- */
 Object.assign(ACT, {
-  toMap: () => go('map'), toPlanTab: () => go('plan'), toPrep: () => go('prep'), loadCourse: v => loadCourse(v), trip: () => openTrip(),
+  toMap: () => go('map'), toPlanTab: () => go('plan'), toPrep: () => go('prep'), loadCourse: v => loadCourse(v), trip: v => openTrip(v),
   ordUp: v => { const o = tripOrder(), k = o.indexOf(v); if (k > 0) { [o[k - 1], o[k]] = [o[k], o[k - 1]]; S.order = o; S.orderManual = true; persist(); renderPanel(); } },
   ordDown: v => { const o = tripOrder(), k = o.indexOf(v); if (k >= 0 && k < o.length - 1) { [o[k + 1], o[k]] = [o[k], o[k + 1]]; S.order = o; S.orderManual = true; persist(); renderPanel(); } },
   ordAuto: () => { S.orderManual = false; persist(); renderPanel(); },

@@ -136,8 +136,8 @@ ZONES = {
            ('goryeong_z', ['goryeong_jisan', 'goryeong_museum', 'goryeong_experience', 'goryeong_gaeshil', 'goryeong_market', 'goryeong_ureuk', 'goryeong_misung', 'goryeong_strawberry'], ['고령 전역', '高灵全域', 'All of Goryeong', '高霊全域']),
 ],
  'yeongcheon': [
-           ('yeongcheon_z1', ['yeongcheon_bohyeon', 'yeongcheon_byeolbit'], ['북쪽 (보현산·별빛)', '北部（普贤山）', 'North (Bohyeonsan)', '北部（普賢山）']),
-           ('yeongcheon_z2', ['yeongcheon_eunhaesa', 'yeongcheon_imgo', 'yeongcheon_wine', 'yeongcheon_market', 'yeongcheon_hwanghaesa', 'yeongcheon_soup'], ['시내·은해사', '市区·银海寺', 'Town & Eunhaesa', '市内・銀海寺']),
+           ('yeongcheon_z1', ['yeongcheon_bohyeon'], ['북쪽 (보현산·별빛)', '北部（普贤山）', 'North (Bohyeonsan)', '北部（普賢山）']),
+           ('yeongcheon_z2', ['yeongcheon_eunhaesa', 'yeongcheon_imgo', 'yeongcheon_wine', 'yeongcheon_market', 'yeongcheon_hwanghaesa', 'yeongcheon_soup', 'yeongcheon_byeolbit'], ['시내·은해사', '市区·银海寺', 'Town & Eunhaesa', '市内・銀海寺']),
 ],
  'cheongdo': [
            ('cheongdo_z1', ['cheongdo_wine', 'cheongdo_bull', 'cheongdo_provence', 'cheongdo_gamnara', 'cheongdo_market', 'cheongdo_namsan', 'cheongdo_railbike'], ['청도·화양읍', '清道·华阳邑', 'Cheongdo & Hwayang', '清道・華陽邑']),

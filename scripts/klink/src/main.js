@@ -17,9 +17,10 @@ function init() {
   setLang(l); v2First(); setKindTimes(S.trip, tripKind()); buildShell();
   if (S._replan) { delete S._replan; if (S.saved.length) { try { S.plan = generatePlan(); } catch (e) { S.plan = null; } } persist(); }
   if (S.plan && S.plan.days && S.plan.days.some(d => d.stops.some(x => x.id && !PBY[x.id]))) S.plan = S.saved.length ? generatePlan() : null;
-  loadAround(() => { if (S.ui.tab !== 'saved') renderPanel(); try { renderStage(true); } catch (e) {} });
+  loadAround(() => { if (S.ui.tab !== 'saved') renderPanel(); try { renderStage(true); } catch (e) {}
+    if (course) { const c = course; course = null; try { loadCourse(c); } catch (e) { console.error(e); } } });   // 2026-12-23 글의 '이 코스 담기' 링크: 코스 자료를 받은 뒤에 담는다(전에는 자료보다 먼저 불려 지역만 열렸다)
   renderChrome(); renderPanel(); safeStage();
-  if (course) { try { loadCourse(course); } catch (e) { console.error(e); } try { history.replaceState(null, '', '#' + h); } catch (e) {} }
+  if (course) { try { history.replaceState(null, '', '#' + h); } catch (e) {} }
   if (mbtiPlan) { try { const k = v3Fresh(); if (k) { loadMbtiPlan(mbtiPlan); v3Kept(k); } } catch (e) { console.error(e); } try { history.replaceState(null, '', '#' + h); } catch (e) {} }
   if (v3Splash()) v2Splash();   // 2026-12-19 대표: 인트로는 이 기기에서 처음 한 번만, 사이트 안에서 오가면 안 나옴 (2026-12-07 리디자인: 첫 안내 창 대신 시작 화면 (2026-12-14: 열 때마다)
   if (RESTORED && S.saved.length) toast(KL_UX().resumed(S.saved.length));

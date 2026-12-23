@@ -2,6 +2,11 @@ import json, sys, os
 root = sys.argv[1]; out = sys.argv[2]
 src = lambda f: open(os.path.join(root, 'src', f), encoding='utf-8').read()
 import json as _jm, hashlib
+# 2026-12-23 글자 표준(크기 5·굵기 3)을 어기면 묶지 않는다: 고치는 법은 type_std.py --fix
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import type_std as _ts
+_bad = _ts.main(False)
+if _bad: sys.exit('글자 표준을 어긴 곳 %d (tools/type_std.py): %s' % (len(_bad), ' / '.join(_bad[:5])))
 # 2026-12-13 대표 '사이트가 무거워지지 않게': 데이터는 빈칸 없이 압축해 싣는다
 # 2026-12-13 언어 나눠 받기: 본문에는 한국어(+영어 이름, 해외는 현지어 이름)만 싣고, 영어·중국어·일본어 설명/이름은 klink/i18n/<언어>.js 로 나눠
 #   그 언어로 볼 때만 받는다(main 앞의 작은 스크립트가 미리 붙이고, 도중에 언어를 바꾸면 core.js plLoad 가 받아 다시 그린다).

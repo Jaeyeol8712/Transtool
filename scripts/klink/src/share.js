@@ -35,7 +35,7 @@ const Share = {
   show(u) {
     const t = shT();
     openModal(`<h3>${esc(t.title)}</h3><p style="margin:8px 0 12px;color:#4b5563">${esc(t.sub)}</p>
-      <input class="txtin" id="sh-url" readonly value="${esc(u)}" style="width:100%;font-size:15px" onclick="this.select()">
+      <input class="txtin" id="sh-url" readonly value="${esc(u)}" style="width:100%;font-size:var(--f3)" onclick="this.select()">
       ${navigator.share && !isDesk() ? `<div class="row" style="gap:8px;margin-top:12px"><button class="btn grow" id="sh-share">${ICONS.chat || ''}${esc(t.share)}</button><button class="btn grow soft" id="sh-copy">${esc(t.copy)}</button></div>` : `<div class="row" style="gap:8px;margin-top:12px"><button class="btn grow ink" id="sh-copy">${esc(t.copy)}</button>${navigator.share ? `<button class="btn grow soft" id="sh-share">${esc(t.share)}</button>` : ''}</div>`}
       <button class="btn block ghost" style="margin-top:8px" data-close>${esc(T.close)}</button>`, m => {
       $('#sh-copy', m).onclick = async () => { try { await navigator.clipboard.writeText(u); toast(t.copied); } catch (e) { const i = $('#sh-url', m); i.select(); } track('klink_share_copy'); };

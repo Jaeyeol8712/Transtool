@@ -158,7 +158,7 @@ const COST_T = {
 };
 function costLine(P, totals) {
   const t = COST_T[S.lang] || COST_T.en, ov = P.days.some(d => isOv(d.r));
-  const a = (u, l) => `<a href="${u}" target="_blank" rel="noopener" style="font-weight:600">${esc(l)} ›</a>`;
+  const a = (u, l) => `<a href="${u}" target="_blank" rel="noopener" style="font-weight:var(--w2)">${esc(l)} ›</a>`;
   if (ov) return `<div class="k-cost"><small>${esc(t.ov)}</small> ${a('/exchange_rate_calculator.html', t.fx)}</div>`;
   return `<div class="k-cost"><div class="row" style="justify-content:space-between;align-items:baseline"><b>${esc(t.t)}</b><b class="k-cost-v">${esc(F.money(totals.cost))}</b></div><small>${esc(t.sub)}</small> ${a('/domestic_trip_cost_calculator.html', t.calc)}</div>`;
 }

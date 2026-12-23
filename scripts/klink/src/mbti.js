@@ -32,7 +32,7 @@ function mbtiChip() { if (S.lang !== 'ko') return ''; const t = myMbti(); return
 /* 내 여행 성향: 다시 테스트 / 지우기 (회원은 계정에서도 지움) */
 ACT.mbtiMenu = () => {
   const t = myMbti(); if (!t) { location.href = '/mbti-travel-test.html'; return; }
-  openModal(`<img class="mb-m-i" src="/assets/mong/${t.id.toLowerCase()}.webp" alt="${esc(t.name)}" width="132" height="132"><p class="mb-m-k">${esc(t.mbti)}</p><h3 style="margin:0 0 4px;text-align:center">${esc(t.name)}</h3><p style="margin:0 0 14px;text-align:center;font-size:15px;color:#4b5563;text-wrap:balance">${esc(mbLine(t))}</p><a class="btn block" href="/mbti-travel-test.html" style="text-decoration:none">다시 테스트</a><button class="btn block ghost" style="margin-top:8px" id="mb-del">지우기</button><button class="btn block ghost" style="margin-top:8px" data-close>닫기</button>`, m => {
+  openModal(`<img class="mb-m-i" src="/assets/mong/${t.id.toLowerCase()}.webp" alt="${esc(t.name)}" width="132" height="132"><p class="mb-m-k">${esc(t.mbti)}</p><h3 style="margin:0 0 4px;text-align:center">${esc(t.name)}</h3><p style="margin:0 0 14px;text-align:center;font-size:var(--f3);color:#4b5563;text-wrap:balance">${esc(mbLine(t))}</p><a class="btn block" href="/mbti-travel-test.html" style="text-decoration:none">다시 테스트</a><button class="btn block ghost" style="margin-top:8px" id="mb-del">지우기</button><button class="btn block ghost" style="margin-top:8px" data-close>닫기</button>`, m => {
     $('#mb-del', m).onclick = () => { mbtiClear(); closeModal(); renderChrome(); renderPanel(); toast('여행 성향을 지웠어요'); };
   });
 };
@@ -101,12 +101,12 @@ ACT.aiCourseAsk = r => {
   // 성향은 기본값(프리셋)일 뿐: E/I → 분위기, J/P → 일정 밀도. 이용자가 바꾸면 그 선택이 우선
   const A = S.aiAsk || {}, pace = A.pace || mbPace(t), crowd = A.crowd || (t ? t.crowd : 'mix'), comp = A.comp || '';
   const seg = (k, v, opts) => `<div class="ai-seg" data-k="${k}">${opts.map(([x, l]) => `<button type="button" data-v="${x}" class="${x === v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
-  openModal(`<h3 style="margin:0 0 4px">${esc(rn(r))} AI 맞춤 코스</h3><p style="margin:0 0 10px;color:#4b5563;font-size:14px;text-wrap:balance">어라운드툴 장소 정보${t ? `와 내 성향(${esc(t.mbti)})` : ''}을 보고 떠몽이(A.I)가 골라요</p>
+  openModal(`<h3 style="margin:0 0 4px">${esc(rn(r))} AI 맞춤 코스</h3><p style="margin:0 0 10px;color:#4b5563;font-size:var(--f4);text-wrap:balance">어라운드툴 장소 정보${t ? `와 내 성향(${esc(t.mbti)})` : ''}을 보고 떠몽이(A.I)가 골라요</p>
     ${t ? `<p class="ai-pre"><span class="ai-b sm">${esc(t.mbti)}</span>성향으로 미리 맞춰 뒀어요 · 바꿀 수 있어요</p>` : `<p class="ai-pre">내 여행 성향을 알면 더 잘 골라요 · <a href="/mbti-travel-test.html">12문항 테스트</a></p>`}
     <label class="ai-l">일정</label>${seg('pace', pace, [['relax', '여유롭게'], ['normal', '보통'], ['full', '알차게']])}
     <label class="ai-l">분위기</label>${seg('crowd', crowd, [['quiet', '한적한 곳'], ['mix', '반반'], ['hot', '활기찬 곳']])}
     <label class="ai-l">누구랑 <small>(선택)</small></label>${seg('comp', comp, [['solo', '혼자'], ['friend', '친구'], ['couple', '연인'], ['family', '가족'], ['kids', '아이랑']])}
-    <label class="ai-l">하고 싶은 것 <small>(선택)</small></label><input class="txtin" id="ai-wish" maxlength="60" placeholder="예: 바다 보면서 쉬고 싶어요" value="${esc(A.wish || '')}" style="width:100%;font-size:15px">
+    <label class="ai-l">하고 싶은 것 <small>(선택)</small></label><input class="txtin" id="ai-wish" maxlength="60" placeholder="예: 바다 보면서 쉬고 싶어요" value="${esc(A.wish || '')}" style="width:100%;font-size:var(--f3)">
     <div class="ai-tags">${tags.map(x => `<button type="button" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>
     <button class="btn block" id="ai-go" style="margin-top:14px"><span class="ai-b">AI</span>코스 받기</button><button class="btn block ghost" style="margin-top:8px" data-close>닫기</button>`, m => {
     const st = { pace, crowd, comp };

@@ -351,10 +351,10 @@ function k3Top() {
     const nm = x => { if (x.cur) return name; const L = tripLabel(x); return `${L.name}${x.plan ? ' ' + F.nights(x.plan.days.length) : ''}`; };
     const phOf = x => { const id = (x.saved || []).find(i => PBY[i] && spotOf(i).s && spotOf(i).s.photo); return id ? spotOf(id).s.photo.src : ''; };
     const dleft = x => x.trip ? Math.round((toDate(x.trip.start) - toDate(today)) / 864e5) : null;
-    const card = x => { const d = dleft(x), f = st(x) === 'fix', ph = phOf(x), pk = x.cur ? `준비물 ${a}/${b}` : f ? '확정한 일정' : '이어서 짜기';
+    const card = x => { const d = dleft(x), f = st(x) === 'fix', ph = phOf(x), pk = x.cur ? `준비물 ${a}/${b}` : '';
       const bd = (d != null && d >= 0 ? `D-${d === 0 ? 'DAY' : d} · ` : d != null && x.trip.end >= today ? '여행 중 · ' : '') + (f ? '확정' : '임시저장');
       const ask = S.ui.delAsk === x.id;
-      return `<div class="v3-tw${f ? ' has-ac' : ''}"><button type="button" class="v3-trip" data-act="v3Open" data-v="${esc(x.id)}"><span class="ph" style="${ph ? `background-image:url('${esc(ph)}')` : ''}"></span><span class="tx"><span class="bd ${f ? '' : 'tmp'}">${esc(bd)}</span><b>${esc(nm(x))}</b><small>${x.trip ? esc(F.date(x.trip.start)) + ' – ' + esc(F.date(x.trip.end)) + ' · ' : ''}${esc(pk)}</small></span><span class="go">›</span></button><button type="button" class="v3-del${ask ? ' ask' : ''}" data-act="v3Del" data-v="${esc(x.id)}" aria-label="${esc(nm(x))} 삭제">${ask ? '정말 삭제' : '삭제'}</button>${f ? `<div class="v3-tac"><button type="button" class="btn" data-act="v3TripPrep" data-v="${esc(x.id)}">준비물 챙기기</button><button type="button" class="btn ghost" data-act="v3TripShare" data-v="${esc(x.id)}">친구에게 공유</button></div>` : ''}</div>`; };
+      return `<div class="v3-tw${f ? ' has-ac' : ''}"><button type="button" class="v3-trip" data-act="v3Open" data-v="${esc(x.id)}"><span class="ph" style="${ph ? `background-image:url('${esc(ph)}')` : ''}"></span><span class="tx"><span class="bd ${f ? '' : 'tmp'}">${esc(bd)}</span><b>${esc(nm(x))}</b><small>${x.trip ? esc(F.date(x.trip.start)) + ' – ' + esc(F.date(x.trip.end)) : ''}${pk ? `<i class="pk">${esc(pk)}</i>` : ''}</small></span><span class="go">›</span></button><button type="button" class="v3-del${ask ? ' ask' : ''}" data-act="v3Del" data-v="${esc(x.id)}" aria-label="${esc(nm(x))} 삭제">${ask ? '정말 삭제' : '삭제'}</button>${f ? `<div class="v3-tac"><button type="button" class="btn" data-act="v3TripPrep" data-v="${esc(x.id)}">준비물 챙기기</button><button type="button" class="btn ghost" data-act="v3TripShare" data-v="${esc(x.id)}">친구에게 공유</button></div>` : ''}</div>`; };
     /* 여행 달력 */
     const base = new Date(); base.setDate(1); base.setMonth(base.getMonth() + (S.ui.calM || 0));
     const Y = base.getFullYear(), M = base.getMonth(), first = new Date(Y, M, 1).getDay(), days = new Date(Y, M + 1, 0).getDate();
@@ -450,6 +450,15 @@ const v3Kept = r => { if (r === 2 && S.lang === 'ko') setTimeout(() => toast('�
     const had = tripList().find(t => t.id !== tripId() && t.course && t.course.story === x.id); if (had) { ACT.tripOpen(had.id); return true; }
     const r = v3Fresh(); if (!r) return true;
     const o = _tt.apply(this, arguments); if (S.course) { S.course.story = x.id; persist(); } v3Kept(r); return o; }; }
+
+/* 2026-12-23 S9: 지역 화면 '추천 코스 담기'·'추천 코스로 시작'도 테마·떠몽이 코스처럼 늘 새 여행으로. 같은 코스를 이미 담았으면 그 여행을 연다 */
+{ const _lc = loadCourse; loadCourse = function (v) {
+  if (S.plan && S.course && S.course.key === v) { S.ui.planSeg = 'route'; go('plan'); return; }
+  const had = tripList().find(t => t.id !== tripId() && t.course && t.course.key === v); if (had) { ACT.tripOpen(had.id); return; }
+  const [cr, ck] = String(v).split(':');   // 없는 코스면 빈 여행을 만들지 않는다
+  if (!((aroundRegion(cr) || {}).courses || []).filter(c => c.days.some(d => d.ids.some(id => PBY[id])))[+ck]) return;
+  const r = v3Fresh(); if (!r) return;
+  const o = _lc.apply(this, arguments); if (S.course) { S.course.key = v; persist(); } v3Kept(r); return o; }; }
 
 /* 여행 지우기 (12-22): 두 번 눌러야 지워진다. 로그인 없이는 5개까지라 정리할 길이 필요 */
 ACT.v3Del = id => {

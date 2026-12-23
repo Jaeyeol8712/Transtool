@@ -488,7 +488,7 @@ yeongcheon_eunhaesa palace yeongcheon 35.9920 128.7899 1 day | 은해사|银海�
 yeongcheon_imgo palace yeongcheon 36.0167 128.9735 0.75 day | 임고서원|临皋书院|Imgo Seowon|臨皐書院 | 정몽주 서원 | Confucian academy for Jeong Mong-ju | 영천시 임고면 포은로 447
 yeongcheon_wine fun yeongcheon 35.9800 128.9300 1 day | 영천 와이너리|永川酒庄|Yeongcheon Wineries|永川ワイナリー | 포도 와인 시음 체험 | Grape wine tasting | 영천시 일대
 yeongcheon_market food yeongcheon 35.9720 128.9400 1 day lunch | 영천공설시장|永川公设市场|Yeongcheon Market|永川公設市場 | 돔배기·곰탕 먹거리 | Shark meat and beef soup | 영천시 완산동
-yeongcheon_byeolbit fun yeongcheon 36.1580 128.9690 1 night | 별별미술마을|星星美术村|Byeolbyeol Art Village|星々美術村 | 벽화와 별빛 마을 | Mural and starlight village | 영천시 화북면 별빛로
+yeongcheon_byeolbit fun yeongcheon 36.0300 128.8800 1 day | 별별미술마을|星星美术村|Byeolbyeol Art Village|星々美術村 | 벽화와 조형물이 있는 마을 산책 | Village walk with murals and sculptures | 영천시 화북면 별빛로
 cheongdo_wine fun cheongdo 35.6750 128.7590 1 day | 청도 와인터널|清道葡萄酒隧道|Cheongdo Wine Tunnel|清道ワイントンネル | 옛 철도 터널 와인 저장고 | Old railway tunnel wine cellar | 청도군 화양읍 송금길 100
 cheongdo_unmunsa palace cheongdo 35.6611 128.9603 1.5 day | 운문사|云门寺|Unmunsa Temple|雲門寺 | 소나무숲과 처진 소나무 절 | Pine-forest temple with a drooping pine | 청도군 운문면 운문사길 264
 cheongdo_bull fun cheongdo 35.6874 128.7243 1.5 day | 청도 소싸움경기장|清道斗牛场|Cheongdo Bullfighting Arena|清道闘牛場 | 소싸움 경기 · 일정 확인 | Bullfighting events; check schedule | 청도군 화양읍 남성현로 348

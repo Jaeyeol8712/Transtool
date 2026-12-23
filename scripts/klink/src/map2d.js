@@ -25,7 +25,8 @@ const MapSVG = (() => {
   }
   function size() { const r = host.getBoundingClientRect(); return [Math.max(200, r.width), Math.max(200, r.height)]; }
   function pads() { const [w, h] = size(); const desk = window.innerWidth >= 980; const sheet = desk ? 0 : (parseFloat(getComputedStyle(document.getElementById('app')).getPropertyValue('--sheet-px')) || h * 0.38);
-    return { t: desk ? 90 : 116, b: (ctx.noSheet ? 24 : sheet + 20), l: 24, r: desk ? 76 : 64, w, h }; }
+    return { t: desk ? 90 : mode === 'region' ? 168 : 140,   /* 휴대폰: 검색창(~126)·종류 칩(~162) 아래에서 시작(12-23 K4) */
+      b: (ctx.noSheet ? 24 : sheet + 20), l: 24, r: desk ? 76 : 64, w, h }; }
   function fit(fc, extraPad = 0) {
     const p = pads();
     proj = d3.geoIdentity().reflectY(true).fitExtent([[p.l + extraPad, p.t + extraPad], [p.w - p.r - extraPad, Math.max(p.t + 120, p.h - p.b - extraPad)]], fc);
@@ -157,7 +158,7 @@ const MapSVG = (() => {
     }
     // muni names (faint) for orientation
     if (!focus) for (const m of reg.munis) { if (!m.n[0] || reg.districts.some(d => d.id === m.code)) continue; const c = path().centroid(polyFeat(m.g)); if (!isFinite(c[0])) continue;
-      const el = document.createElement('div'); el.className = 'm-label'; el.style.cssText = 'background:none;box-shadow:none;color:#A3ABC0;font-weight:500;font-size:11px;pointer-events:none'; el.textContent = tr4(m.n);
+      const el = document.createElement('div'); el.className = 'm-label'; el.style.cssText = 'background:none;box-shadow:none;color:#A3ABC0;font-weight:var(--w3);font-size:var(--f5);pointer-events:none'; el.textContent = tr4(m.n);
       layer.appendChild(el); labData.push({ xy: c, el, pri: 0, minK: 1.6 }); }
     drawPins(r);
     place();

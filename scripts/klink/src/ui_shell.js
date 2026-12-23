@@ -248,7 +248,7 @@ function panelMap0() {
     ? `<div class="eyebrow"><button data-act="region" data-v="${r}">${esc(rn(r))}</button><span class="sep">›</span><span>${esc(dn(S.ui.d))}</span></div><h1 class="h1">${esc(dn(S.ui.d))}</h1>`
     : `<div class="eyebrow"><button data-act="korea">${esc(isOv(r) ? `${T.scopeOv} · ${countryName(REGIONS[r].cc)}` : T.korea)}</button><span class="sep">›</span><span>${esc(rn(r))}</span></div>${regionHero(r)}
        <div class="sec"><h3>${T.pickDistrict}</h3></div>
-       <div class="chips scroll">${ds.map(d => `<button class="chip" data-act="district" data-v="${d.id}">${ICONS.pin.replace('<svg ', '<svg width="16" height="16" ')}${esc(tr4(d.n))}<span class="muted" style="font-weight:500">${d.ids.length}</span></button>`).join('')}</div>`;
+       <div class="chips scroll">${ds.map(d => `<button class="chip" data-act="district" data-v="${d.id}">${ICONS.pin.replace('<svg ', '<svg width="16" height="16" ')}${esc(tr4(d.n))}<span class="muted" style="font-weight:var(--w3)">${d.ids.length}</span></button>`).join('')}</div>`;
   // 2026-12-14 깔끔하게: '전체'일 때는 종류가 고루 섞인 대표 8곳만, 나머지는 '더 보기'. 종류 칩은 한 줄 + 개수.
   const base = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d));
   const cnt = c => base.filter(p => p.c === c).length;
@@ -570,7 +570,9 @@ function openTaxi(id) {
 }
 
 /* ---------- trip settings ---------- */
-function openTrip() {
+/* 2026-12-23 K3: 날짜·인원만 먼저 보이고, 출발지·예산·하루 일정은 접어 둔다. 저장 버튼은 늘 아래에 보인다. focus='money'면 예산을 바로 연다 */
+function openTrip(focus) {
+  let more = focus === 'money';
   const t = JSON.parse(JSON.stringify(S.trip)), ta = tripAir();
   t.arr = ta.arr; t.dep = ta.dep; t.kind = tripKind();   // 이번 여행 나라의 공항(국내 여행은 역)으로 맞춘다
   const homeNow = () => ta.cc === 'kr' && t.kind === 'kr';
@@ -593,20 +595,23 @@ function openTrip() {
     const pc = PACE[t.pace], hh = h => `${Math.floor(h)}시${h % 1 ? ' 반' : ''}`;
     const paceTxt = `${hh(pc.start)}~${hh(pc.end)} · 관광 하루 약 ${Math.floor(pc.cap / 60)}시간${pc.cap % 60 ? ` ${pc.cap % 60}분` : ''}`;
     m.innerHTML = `<button class="t2-x" data-close aria-label="닫기">×</button><h3 class="t2-h">${T.tripTitle}</h3>
-      <div class="t2-f"><div class="t2-l">${T.kindTitle}</div><div class="segc kindseg">${['kr', 'ov', 'visit'].map(k => `<button class="${t.kind === k ? 'on' : ''}" data-kind="${k}">${T.kinds[k][0]}</button>`).join('')}</div></div>
       <div class="t2-f"><div class="t2-l">날짜<small>${n > 0 ? F.nights(n) : ''}</small></div>
         <div class="t2-dates"><label class="dbox t2-d"><b>${dl(t.start)}</b><input type="date" id="t-s" value="${t.start}"></label><span class="t2-ar">→</span><label class="dbox t2-d"><b>${dl(t.end)}</b><input type="date" id="t-e" value="${t.end}" min="${t.start}"></label></div>
         ${n >= 14 ? `<p class="note">${T.max14}</p>` : ''}</div>
+      <div class="t2-f"><div class="t2-row t2-ppl"><span class="t2-l">인원</span><button class="t2-pm" data-pm="-1" aria-label="한 명 줄이기">−</button><b class="t2-pn">${t.people || 1}명</b><button class="t2-pm" data-pm="1" aria-label="한 명 늘리기">+</button></div></div>
+      <details class="t2-more"${more ? ' open' : ''}><summary><b>출발지·예산·하루 일정</b><small>${esc(an(t.arr))} ${hm(t.arrT)} · ${t.money ? manShort(+t.money).replace(/만$/, '만원') : '예산 없음'} · ${T.paces[t.pace][0]}</small></summary>
       <div class="t2-f"><div class="t2-l">${H ? '오가는 길' : '항공편'}</div>
         <div class="t2-row"><span class="t2-k">${H ? '가는 날' : '도착'}</span><select id="t-aa" class="t2-s">${apOpts(t.arr)}</select><span>${H ? '에서' : ''}</span><select id="t-at" class="t2-s">${hOpts(t.arrT)}</select><span>${H ? '출발' : '도착'}</span></div>
         <div class="t2-row"><span class="t2-k">${H ? '오는 날' : '출발'}</span>${t.diffBack ? `<select id="t-da" class="t2-s">${apOpts(t.dep)}</select>` : `<span class="t2-same">${esc(an(t.arr))}</span>`}<span>${H ? '에' : ''}</span><select id="t-dt" class="t2-s">${hOpts(t.depT)}</select><span>${H ? '도착' : '출발'}</span></div>
         <label class="t2-chk"><input type="checkbox" id="t-diff" ${t.diffBack ? 'checked' : ''}> ${H ? '돌아오는 역이 달라요' : '돌아오는 공항이 달라요'}</label></div>
-      <div class="t2-f"><div class="t2-l">인원·예산<small>예산은 ${t.people || 1}명 합계 · 왕복 교통을 넣어도 돼요</small></div>
-        <div class="t2-row"><span class="t2-k">인원</span><button class="t2-pm" data-pm="-1" aria-label="한 명 줄이기">−</button><b class="t2-pn">${t.people || 1}명</b><button class="t2-pm" data-pm="1" aria-label="한 명 늘리기">+</button></div>
+      <div class="t2-f"><div class="t2-l">예산<small>${t.people || 1}명 합계</small></div>
         <label class="t2-money"><input id="t-m" type="text" inputmode="numeric" placeholder="예산 (비워 둬도 돼요)" value="${t.money ? (+t.money).toLocaleString() : ''}"><span>원</span></label>
         <div class="t2-chips t2-mq">${[200000, 300000, 500000, 1000000, 2000000].map(v => `<button data-mq="${v}" class="${+t.money === v ? 'on' : ''}">${v / 10000}만</button>`).join('')}</div></div>
       <div class="t2-f"><div class="t2-l">하루 일정</div><div class="t2-chips">${T.paces.map((b, i) => `<button class="${t.pace === i ? 'on' : ''}" data-pace="${i}">${b[0]}</button>`).join('')}</div><p class="t2-note">${paceTxt}</p></div>
-      <button class="btn block" id="t-ok">${T.saveTrip}</button>`;
+      <div class="t2-f"><div class="t2-l">${T.kindTitle}</div><div class="segc kindseg">${['kr', 'ov', 'visit'].map(k => `<button class="${t.kind === k ? 'on' : ''}" data-kind="${k}">${T.kinds[k][0]}</button>`).join('')}</div></div>
+      </details>
+      <div class="t2-foot"><button class="btn block" id="t-ok">${T.saveTrip}</button></div>`;
+    $('.t2-more', m).ontoggle = e => { more = e.target.open; };
     const re = () => { const y = m.scrollTop; draw(m); m.scrollTop = y; };
     $('#t-s', m).onchange = e => { t.start = e.target.value || t.start; if (t.end < t.start) t.end = t.start; if (addDays(t.start, 13) < t.end) t.end = addDays(t.start, 13); re(); };
     $('#t-e', m).onchange = e => { t.end = e.target.value || t.end; if (t.end < t.start) t.end = t.start; if (addDays(t.start, 13) < t.end) t.end = addDays(t.start, 13); re(); };
@@ -623,7 +628,7 @@ function openTrip() {
     $$('[data-close]', m).forEach(b => b.onclick = closeModal);
     $('#t-ok', m).onclick = () => { const kc = S.trip.kind !== t.kind, was = S.trip; delete t.diffBack; delete t.auto; t.pick = 1; S.trip = t; if (kc) { S.ui.scope = t.kind === 'ov' ? 'ov' : 'kr'; if (S.ui.lvl !== 'korea' && isOv(S.ui.r) !== (t.kind === 'ov')) { S.ui.lvl = 'korea'; S.ui.r = null; S.ui.d = null; S.ui.sel = null; } } const re2 = v3Redate(was); persist(); closeModal(); toast(re2 || T.tripSaved); renderAll(true); if (S.ui.tab === 'plan' || isDesk()) renderStage(); };
   };
-  openModal('', m => draw(m));
+  openModal('', m => { draw(m); if (focus === 'money') setTimeout(() => { const i = $('#t-m', m); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } }, 350); });
 }
 
 /* 첫 안내 창(intro)은 2026-12-07 리디자인에서 시작 화면(v2.js)으로 바뀌어 지웠다 */

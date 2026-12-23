@@ -38,8 +38,8 @@ ACT.chkAdd = v => { v = String(v || '').trim().slice(0, 40); if (!v) return; con
   setTimeout(() => { const i = document.querySelector('.k-chk-f input'); if (i) i.focus(); }, 30); };
 {
   const _pp = panelPrep;
-  panelPrep = function () { const h = _pp.apply(this, arguments); const at = h.indexOf('<div class="sec"><h3>내 여행지</h3>');
-    return at > 0 ? h.slice(0, at) + chkCard() + h.slice(at) : h + chkCard(); };
+  panelPrep = function () { const h = _pp.apply(this, arguments);
+    return h.includes('<!--chk-->') ? h.replace('<!--chk-->', () => chkCard()) : h + chkCard(); };
 }
 
 /* ---------- F6 D-day · 오늘 일정 ---------- */
