@@ -4,11 +4,11 @@ import json,os,time,urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw,ImageFont
 import photos_lib as L
-os.makedirs('out/gjphoto',exist_ok=True);R=json.load(open('photo_q.json'))
+import shutil;shutil.rmtree('out/gjphoto',ignore_errors=True);os.makedirs('out/gjphoto');R=json.load(open('photo_q.json'))
 try: F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',26)
 except Exception: F=ImageFont.load_default()
-def geo(la,lo):
-    q=urllib.parse.urlencode({'action':'query','format':'json','generator':'geosearch','ggsnamespace':6,'ggscoord':f'{la}|{lo}','ggsradius':350,'ggslimit':20,'prop':'imageinfo','iiprop':'url|size|extmetadata|mime','iiurlwidth':320})
+def geo(la,lo,rad=350):
+    q=urllib.parse.urlencode({'action':'query','format':'json','generator':'geosearch','ggsnamespace':6,'ggscoord':f'{la}|{lo}','ggsradius':rad,'ggslimit':20,'prop':'imageinfo','iiprop':'url|size|extmetadata|mime','iiurlwidth':320})
     out=[]
     for pg in json.loads(L.get(L.COMMONS+'?'+q)).get('query',{}).get('pages',{}).values():
         ii=(pg.get('imageinfo') or [{}])[0];md=ii.get('extmetadata',{});lic=L._lic(md.get('LicenseShortName',{}).get('value'))
@@ -16,20 +16,39 @@ def geo(la,lo):
         a=L.re.sub(r'<[^>]+>','',md.get('Artist',{}).get('value','')).strip() or '작가 미상'
         out.append({'id':f"commons:{pg['pageid']}",'title':pg['title'].replace('File:',''),'url':ii['url'],'thumb':ii.get('thumburl'),'creator':a[:80],'creator_url':None,'license':lic[0],'license_version':lic[1],'license_url':lic[2],'foreign_landing_url':ii.get('descriptionurl'),'source':'wikimedia','width':ii['width'],'height':ii['height'],'geo':1})
     return out
+FAR={'gwangju_'+x for x in ('lake','hwanbyeok','woljeong','uijae','science','zoo','family','tower','penguin','songjeong','lift','folk')}
+def info(pages):
+    out=[]
+    for pg in sorted(pages,key=lambda x:x.get('index',0)):
+        ii=(pg.get('imageinfo') or [{}])[0];md=ii.get('extmetadata',{});lic=L._lic(md.get('LicenseShortName',{}).get('value'))
+        if not lic or ii.get('mime')!='image/jpeg' or (ii.get('width') or 0)<800: continue
+        a=L.re.sub(r'<[^>]+>','',md.get('Artist',{}).get('value','')).strip() or '작가 미상'
+        out.append({'id':f"commons:{pg['pageid']}",'title':pg['title'].replace('File:',''),'url':ii['url'],'thumb':ii.get('thumburl'),'creator':a[:80],'creator_url':None,'license':lic[0],'license_version':lic[1],'license_url':lic[2],'foreign_landing_url':ii.get('descriptionurl'),'source':'wikimedia','width':ii['width'],'height':ii['height']})
+    return out
+PR={'prop':'imageinfo','iiprop':'url|size|extmetadata|mime','iiurlwidth':320,'action':'query','format':'json'}
+A=lambda **k:json.loads(L.get(L.COMMONS+'?'+urllib.parse.urlencode({**PR,**k}))).get('query',{})
+def hits(q): return info(A(generator='search',gsrnamespace=6,gsrsearch=q,gsrlimit=15).get('pages',{}).values())
+def cat(q):
+    c=[x['title'] for x in json.loads(L.get(L.COMMONS+'?'+urllib.parse.urlencode({'action':'query','format':'json','list':'search','srnamespace':14,'srsearch':q,'srlimit':4})))['query']['search']]
+    if c: print('    ',c)
+    out=[]
+    for t in c[:3]:
+        if any(w in t for w in ('Gwangju','광주','Mudeung','Hwanbyeok','Uchi','Wolbong')): out+=info(A(generator='categorymembers',gcmtitle=t,gcmtype='file',gcmlimit=20).get('pages',{}).values())
+    return out
 for i,la,lo,qs in R:
     seen,P=set(),[]
     def add(rs):
         for r in rs:
             if r['id'] not in seen: seen.add(r['id']);P.append(r)
     for q in qs:
-        for k in range(3):
-            try: add(L.search_commons(q,8));break
-            except Exception as e: print(i,q,str(e)[:60]);time.sleep(5)
-        time.sleep(.6)
-    P=P[:14]
-    try: add(geo(la,lo))
+        for fn,nm in ((lambda:hits(q),'commons'),(lambda:cat(q),'cat'),(lambda:L.search(q,8),'openverse')):
+            try: x=fn(); add(x); print('  ',i[8:],q,nm,len(x))
+            except Exception as e: print('  ',i[8:],q,nm,'ERR',str(e)[:80])
+            time.sleep(1.2)
+    P=P[:22]
+    try: add(geo(la,lo,1000 if i in FAR else 350))
     except Exception as e: print('geo',i,e)
-    P=P[:20]
+    P=P[:30]
     def dl(r):
         try: return L.load_img(r['thumb'] or r['url'],320),r
         except Exception as e: return None
