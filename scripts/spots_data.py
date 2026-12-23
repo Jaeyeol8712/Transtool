@@ -4372,28 +4372,27 @@ SPOTS.update({'sg_merlion': {'one': '사자 머리에 물고기 몸을 한 싱�
                           'https://www.tatnews.org/wp-content/uploads/2024/01/Thailand-National-Parks-Seasonal-Closure-of-Attractions_2024-2025-1.pdf')],
                  'checked': '2026-11-27',
                  'photo': None},
- 'hk_avenue': {'one': "침사추이 바닷가에 홍콩 영화인을 기리는 산책로예요. 매일 저녁 8시 빅토리아 항구 빌딩들이 빛과 음악으로 '심포니 오브 라이트' 쇼를 해요.",
-               'see': [('심포니 오브 라이트', '매일 20:00 항구 양쪽 빌딩이 함께하는 빛·음악 쇼'),
+ 'hk_avenue': {'one': '침사추이 바닷가에 홍콩 영화인을 기리는 산책로예요. 해가 지면 항구 건너 홍콩섬 빌딩 불빛이 한눈에 보여요.',
+               'see': [('항구 건너 스카이라인', '홍콩섬 고층 빌딩이 물에 비치는 야경'),
                        ('스타의 거리 산책로', '홍콩 영화인을 기리는 항구 앞 산책길'),
-                       ('황금 용 조명 난간', '쇼 때 비늘 무늬 난간 조명이 황금 용으로 바뀌어요')],
-               'facts': {'hours': '산책로 상시, 쇼 매일 20:00', 'fee': '무료', 'stay': '약 1시간', 'when': '저녁 19:30~20:30', 'access': '침사추이 바닷가, 스타페리 침사추이 부두에서 걸어서'},
-               'tips': ['쇼는 20:00 정각에 시작하니 19:30 무렵 문화센터 앞이나 스타의 거리 난간 쪽에 자리를 잡아요.',
-                        '쇼 당일 15:00 이후 태풍 3호 이상이나 적색·흑색 호우 경보가 나오면 그날 쇼는 취소돼요.',
-                        '배 위에서 보고 싶으면 스타페리 심포니 오브 라이트 크루즈(침사추이 19:55 출발)를 미리 사요.'],
-               'src': [('스타의 거리 공식 — A Symphony of Lights (확인 2026.11.27)', 'https://www.avenueofstars.com.hk/en/a-symphony-of-lights/'),
-                       ('홍콩관광청 — A Symphony of Lights (확인 2026.11.27)', 'https://discoverhongkong.com/anz/explore/attractions/a-symphony-of-lights.html'),
-                       ('스타페리 공식 — Harbour Tour (확인 2026.11.27)', 'https://starferry.com.hk/Fares')],
-               'checked': '2026-11-27',
+                       ('시계탑과 스타페리', '산책로 서쪽 끝의 옛 기차역 시계탑과 부두')],
+               'facts': {'hours': '산책로 상시', 'fee': '무료', 'stay': '약 1시간', 'when': '해 질 무렵~저녁', 'access': '침사추이 바닷가, 스타페리 침사추이 부두에서 걸어서'},
+               'tips': ["매일 저녁 8시에 하던 '심포니 오브 라이트' 쇼는 2026년 11월 18일 공연을 끝으로 끝났어요.",
+                        '해 지기 30분 전에 가면 노을과 야경을 이어서 봐요.',
+                        '야경을 본 뒤 스타페리로 센트럴에 건너가면 배 위에서 한 번 더 봐요.'],
+               'src': [('스타의 거리 공식 (확인 2026.11.27)', 'https://www.avenueofstars.com.hk/en/'),
+                       ('SCMP — Symphony of Lights takes its final bow (확인 2026.12.23)', 'https://scmp.com/news/hong-kong/hong-kong-economy/article/3374218/what-look-forward-hong-kongs-symphony-lights-takes-its-final-bow')],
+               'checked': '2026-12-23',
                'photo': None},
  'hk_ferry': {'one': '침사추이와 센트럴 사이 빅토리아 항구를 약 9분에 건너는 배예요. 싼 요금으로 항구 양쪽 스카이라인을 가까이 봐요.',
               'see': [('빅토리아 항구 횡단', '약 9분 동안 보는 홍콩섬·구룡 스카이라인'), ('위층·아래층 갑판', '층마다 요금이 다르고 위층이 전망이 트였어요'), ('하버 투어', '항구를 한 바퀴 도는 1시간 관광선 (별도 요금)')],
               'facts': {'hours': '6:30~23:30, 매일 (약 6~12분 간격)',
                         'fee': '성인 평일 HK$5·주말·공휴일 HK$6.5 이내, 65세 이상 무료 (2027/1/25부터 인상 예정 · 방문 전 확인)',
                         'stay': '약 30분',
-                        'when': '저녁 (20:00 쇼 전후)',
+                        'when': '해 질 무렵~저녁',
                         'access': '침사추이 스타페리 부두 ↔ 센트럴 7번 부두'},
               'tips': ['평일 요금이 주말·공휴일보다 싸니 같은 일정이면 평일에 타요.',
-                       '저녁 20:00 심포니 오브 라이트 시간에 맞춰 건너면 배 위에서 야경 쇼를 함께 봐요.',
+                       '해가 진 뒤에 건너면 배 위에서 양쪽 항구 야경을 함께 봐요.',
                        '출퇴근 시간대(평일 7:15~9:45)는 현지인이 많으니 구경 목적이면 그 시간을 피해요.'],
               'src': [('스타페리 공식 — 침사추이·센트럴 시간표·요금 (확인 2026.11.27)', 'https://www.starferry.com.hk/sites/default/files/TST_C_Eng.pdf'),
                       ('홍콩 정부 news.gov.hk — Star Ferry fare hikes approved (확인 2026.11.27)',
@@ -7028,3 +7027,10 @@ SPOTS.update({
 # 2026-12-23 사진 (비자림은 쓸 수 있는 무료 사진이 없어 비워 둠)
 for _i in ["bs_dalmaji", "jj_hamdeok", "jj_woljeong", "jj_gamgyul", "ph_lighthouse", "nh_bridge"]:
     SPOTS[_i]["photo"] = "k-" + _i.replace("_", "-")
+
+# 2026-12-23 장소 안내 1차 351곳 (대표 컨펌 K8). 국내는 한국관광공사 K-TRIP 자료, 해외는 위키백과·공식 누리집 주소를 근거로 씀.
+# "k": 1 = K링크에서만 보인다(여행 글 '명소 안내'에는 넣지 않음 → 글이 지나치게 길어지지 않게). 원본은 scripts/spots_1223.json.
+import json as _json, os as _os  # noqa: E402
+with open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "spots_1223.json"), encoding="utf-8") as _fh:
+    for _i, _v in _json.load(_fh).items():
+        SPOTS.setdefault(_i, _v)

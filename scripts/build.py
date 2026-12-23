@@ -751,6 +751,9 @@ for _f in ("guide-china-visa-free-30-days.html", "guide-zhangjiajie-weather-prep
 # 2026-12-23 업무판 C2: 2027년 4대보험 요율·실수령액 표 (국민연금 10%, 장기요양 13.90% 12-22 국무회의 확정)
 for _f in ("guide-four-insurance-rates-2026.html", "guide-monthly-net-salary-table.html"):
     PAGES[_f]["updated"] = "2026-12-23"
+# 2026-12-23 업무판 C4: 평창(대관령 양떼목장 월 50,700회 검색) 보강
+for _f in ("travel-pyeongchang.html",):
+    PAGES[_f]["updated"] = "2026-12-23"
 
 FOOD = [p for p in PAGES.values() if p["section"] == "food"]
 FOOD_OK = [p for p in FOOD if not p["research"]]
@@ -1802,7 +1805,7 @@ def inject_spots():
     P, zone = klink_places()
     by_r = {}
     for pl in P:
-        if pl["id"] in SPOTS:
+        if pl["id"] in SPOTS and not SPOTS[pl["id"]].get("k"):   # k=1 은 K링크 전용 안내
             by_r.setdefault(pl["r"], []).append(pl)
     for r, pls in by_r.items():
         f = f"travel-{r}.html"
@@ -2032,7 +2035,8 @@ def klink_spots(regions=None):
             sp = dict(SPOTS[pl["id"]])
             sp["photo"] = spot_photo(sp.get("photo"))
             f = f"travel-{pl['r']}.html"
-            sp["url"] = f"{SITE}/{f}#spot-{pl['id']}" if f in PAGES else None
+            only = sp.pop("k", None)   # K링크 전용 안내는 이어지는 여행 글이 없다
+            sp["url"] = f"{SITE}/{f}#spot-{pl['id']}" if f in PAGES and not only else None
             sp["src"] = [list(x) for x in sp.get("src", [])]
             sp["see"] = [list(x) for x in sp.get("see", [])]
             o["s"] = sp

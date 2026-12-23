@@ -720,11 +720,11 @@ A HKG 22.3080 113.9185 30 | 홍콩공항|香港机场|Hong Kong (HKG)|香港空�
 S hk_s1 22.2988 114.1722 | 침사추이|尖沙咀|Tsim Sha Tsui|尖沙咀 | MTR 침사추이역 · 야경 도보 | MTR Tsim Sha Tsui · harbour view on foot
 S hk_s2 22.2819 114.1580 | 센트럴|中环|Central|セントラル | 공항철도 홍콩역 | Airport Express Hong Kong Stn
 Z hk_z1 | 침사추이 | Tsim Sha Tsui
-P hk_avenue night 22.2930 114.1740 1 night o=A | 스타의 거리·심포니 오브 라이트|星光大道|Avenue of Stars & Symphony of Lights| | 항구 야경과 저녁 조명 쇼를 보는 산책로 | Promenade for the harbour skyline and evening light show
+P hk_avenue night 22.2930 114.1740 1 night o=A | 스타의 거리|星光大道|Avenue of Stars| | 빅토리아 항구 야경을 보는 산책로 | Promenade for the harbour skyline and night view
 P hk_ferry fun 22.2937 114.1687 0.5 | 스타페리|天星小轮|Star Ferry| | 침사추이와 센트럴을 잇는 배 · 약 10분 | Ferry between Tsim Sha Tsui and Central, about 10 min
 P hk_knutsford food 22.3010 114.1731 1 eve dinner | 너츠포드 테라스||Knutsford Terrace|諾士佛臺 | 침사추이 식당·바 골목 | Tsim Sha Tsui terrace of restaurants and bars
 P hk_harbourcity shop 22.2970 114.1684 2 | 하버시티||Harbour City|海港城 | 침사추이 바닷가 대형 쇼핑몰 | Huge harbourfront mall in Tsim Sha Tsui
-P hk_symphony night 22.2878 114.1736 0.5 | 심포니 오브 라이트|幻彩咏香江|A Symphony of Lights|シンフォニー・オブ・ライツ | 매일 밤 8시 레이저 쇼 | Nightly 8pm light show
+P hk_symphony night 22.2878 114.1736 0.5 | 빅토리아 하버 야경|维港夜景|Victoria Harbour night view|ビクトリア・ハーバーの夜景 | 항구 건너 빌딩 불빛을 보는 자리 | Skyline lights across the harbour
 P hk_m_plus palace 22.3020 114.1600 1.5 | M+ 박물관|M+博物馆|M+ Museum|M+ | 시각 문화 박물관 | Museum of visual culture
 P hk_skyline nature 22.3033 114.1604 1 | 스카이 100 전망대|天际100|Sky100 Observation Deck|スカイ100 | ICC 100층 전망대 | 100th-floor observatory
 P hk_kowloonpark nature 22.3005 114.1701 0.75 | 구룡 공원|九龙公园|Kowloon Park|九龍公園 | 도심 공원 | City park

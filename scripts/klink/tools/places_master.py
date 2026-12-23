@@ -776,7 +776,7 @@ ALIASES = {
     "kh_lotus": ["연지담", "용호탑"],
     "tc_miyahara": ["궁원안과", "미야하라"], "tc_museum": ["국립대만미술관"], "tc_rainbow": ["무지개마을"],
     "tc_gaomei": ["가오메이"], "tc_sunmoon": ["일월담"],
-    "hk_avenue": ["스타의 거리", "심포니 오브 라이트"], "hk_ferry": ["스타페리"], "hk_peak": ["빅토리아 피크", "피크트램"], "hk_central": ["센트럴 미드레벨"],
+    "hk_avenue": ["스타의 거리"], "hk_ferry": ["스타페리"], "hk_peak": ["빅토리아 피크", "피크트램"], "hk_central": ["센트럴 미드레벨"],
     "hk_ngongping": ["빅부다"],
     "mc_senado": ["세나도"], "mc_stpaul": ["성 바울 성당"], "mc_taipa": ["타이파"], "mc_cotai": ["코타이"], "mc_tower": ["마카오 타워", "마카오타워"],
     "sh_bund": ["와이탄"], "sh_nanjing": ["난징루"], "sh_pearl": ["동방명주"], "sh_yuyuan": ["위위안"], "sh_zhujiajiao": ["주자자오"],

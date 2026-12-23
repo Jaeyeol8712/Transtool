@@ -1210,7 +1210,7 @@ tp_z1 | P tp_huashan_nightview night 25.0338 121.5645 0.5 | 신이 101 야경|10
 hk_z2 | P hk_manmo palace 22.2840 114.1501 0.5 | 만모 사원|文武庙|Man Mo Temple|文武廟 | 나선형 향 사원 | Temple of spiral incense | Man Mo Temple
 hk_z2 | P hk_escalator fun 22.2799 114.1508 0.5 | 미드레벨 에스컬레이터|半山扶手电梯|Mid-Levels Escalator|ミッドレベル・エスカレーター | 세계 최장 옥외 에스컬레이터 | World's longest outdoor escalator | Central Mid-Levels Escalator
 hk_z2 | P hk_taikwun palace 22.2812 114.1540 1 | 타이퀀|大馆|Tai Kwun|大館 | 옛 경찰서 문화 공간 | Former police station arts hub | Tai Kwun
-hk_z1 | P hk_symphony night 22.2878 114.1736 0.5 | 심포니 오브 라이트|幻彩咏香江|A Symphony of Lights|シンフォニー・オブ・ライツ | 매일 밤 8시 레이저 쇼 | Nightly 8pm light show | Avenue of Stars Hong Kong
+hk_z1 | P hk_symphony night 22.2878 114.1736 0.5 | 빅토리아 하버 야경|维港夜景|Victoria Harbour night view|ビクトリア・ハーバーの夜景 | 항구 건너 빌딩 불빛을 보는 자리 | Skyline lights across the harbour | Avenue of Stars Hong Kong
 hk_z1 | P hk_m_plus palace 22.3020 114.1600 1.5 | M+ 박물관|M+博物馆|M+ Museum|M+ | 시각 문화 박물관 | Museum of visual culture | M+ Museum
 hk_z3 | P hk_wongtaisin palace 22.3428 114.1936 0.75 | 웡타이신 사원|黄大仙祠|Wong Tai Sin Temple|黄大仙祠 | 소원 비는 도교 사원 | Taoist wishing temple | Wong Tai Sin Temple
 hk_z3 | P hk_chilin palace 22.3401 114.2043 1 | 치린 수도원·난리안 가든|志莲净苑南莲园池|Chi Lin Nunnery & Nan Lian Garden|志蓮浄苑 | 목조 사원과 정원 | Wooden temple and garden | Chi Lin Nunnery
