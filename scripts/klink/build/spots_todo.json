@@ -1,6 +1,6 @@
 {
  "done": 651,
- "todo": 2903,
+ "todo": 2901,
  "regions": {
   "jeonju": [
    {
@@ -32,11 +32,6 @@
     "id": "jn_deokjin",
     "name": "덕진공원",
     "guide": false
-   },
-   {
-    "id": "jeonju_nambu",
-    "name": "남부시장 야시장",
-    "guide": true
    },
    {
     "id": "jeonju_makgeolli",
@@ -11258,11 +11253,6 @@
    {
     "id": "zj_guihe",
     "name": "장가계 시내 먹거리 거리",
-    "guide": false
-   },
-   {
-    "id": "zj_glass",
-    "name": "장가계 대협곡 유리다리",
     "guide": false
    },
    {

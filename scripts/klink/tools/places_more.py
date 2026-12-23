@@ -104,7 +104,6 @@ gyeongju_seongdong food gyeongju 35.8441 129.2195 1 day lunch | 경주 성동시
 gyeongju_gampo food gyeongju 35.8060 129.5040 1 day | 감포항|甘浦港|Gampo Port|甘浦港 | 동해안 항구 · 회·해산물 | East-coast port for raw fish and seafood | 경주시 감포읍 감포로
 gangneung_sacheon food gangneung 37.8430 128.8733 1 day lunch | 사천진항 물회 거리|沙川津港水拌生鱼片街|Sacheonjin Port Mulhoe Street|沙川津港ムルフェ通り | 물회 식당이 모인 바닷가 | Seaside street of cold raw-fish soup restaurants | 강릉시 사천면 사천진리
 gangneung_gangmun cafe gangneung 37.7958 128.9183 1 day | 강문해변 카페거리|江门海边咖啡街|Gangmun Beach Café Street|江門海辺カフェ通り | 바다 앞 카페가 늘어선 해변 | Beach lined with seaside cafés | 강릉시 창해로 일대
-jeonju_nambu food jeonju 35.8136 127.1460 1.5 night dinner | 남부시장 야시장|南部市场夜市|Nambu Night Market|南部市場夜市 | 금·토 저녁 길거리 음식 야시장 · 콩나물국밥 | Friday–Saturday night market; bean-sprout soup by day | 전주시 완산구 풍남문1길 19-3
 jeonju_makgeolli food jeonju 35.8030 127.1180 1.5 day dinner | 삼천동 막걸리골목|三川洞米酒胡同|Samcheon-dong Makgeolli Alley|三川洞マッコリ横丁 | 막걸리 주전자에 안주가 깔리는 골목 | Alley where makgeolli kettles come with many side dishes | 전주시 완산구 삼천동
 jeonju_taejoro food jeonju 35.8150 127.1516 1 day | 한옥마을 태조로 먹거리|韩屋村太祖路小吃|Taejo-ro Street Food, Hanok Village|韓屋村太祖路の食べ歩き | 한옥마을 큰길의 간식·길거리 음식 | Snacks along the hanok village main street | 전주시 완산구 태조로
 jeonju_jungang food jeonju 35.8244 127.1415 1 day lunch | 전주 중앙시장|全州中央市场|Jeonju Jungang Market|全州中央市場 | 시내 전통시장 · 국밥·분식 | Downtown market for soups and snacks | 전주시 완산구 태평동

@@ -1790,7 +1790,6 @@ S zj_stay_wly 29.3460 110.5470 | 무릉원 지구|武陵源区|Wulingyuan Distri
 Z zj_z1 | 장가계 시내·천문산 | Zhangjiajie City & Tianmen
 P zj_tianmen nature 29.0525 110.4825 5 am o=D | 장가계 천문산|张家界天门山|Tianmen Mountain|天門山 | 천문동 구멍과 절벽 잔도가 있는 시내 남쪽 산, 지금은 C선 케이블카로 올라요 | Mountain with the Heaven's Gate arch and cliff walkways, now reached via Line C
 P zj_guihe food 29.1200 110.4800 1 | 장가계 시내 먹거리 거리|张家界美食街|Zhangjiajie Food Street|張家界グルメ街 | 토가족 요리 | Tujia dishes
-P zj_glass nature 29.4279 110.6891 1.5 | 장가계 대협곡 유리다리|张家界大峡谷玻璃桥|Zhangjiajie Glass Bridge|張家界グラスブリッジ | 협곡 위 유리 다리 | Glass bridge over the canyon
 P zj_tujia palace 29.1275 110.4582 1 | 토가풍정원|土家风情园|Tujia Folk Customs Park|土家風情園 | 토가족 전통 건축 | Tujia traditional buildings
 P zj_tianmen_cave nature 29.0507 110.4830 1 | 천문동|天门洞|Tianmen Cave|天門洞 | 산에 뚫린 큰 구멍 | Natural arch in the mountain
 P zj_xibu food 29.1200 110.4800 1 | 장가계 시부제|溪布街|Xibu Street|渓布街 | 토가족 풍 거리 | Tujia-style street
