@@ -679,6 +679,9 @@ for _f in ("prepayment_penalty_calculator.html", "travel-shanghai.html", "travel
 # 2026-12-20 간판 글 보강: 부동산 취득세·단위 변환기·만 나이 계산기·아산 여행 (블로그형)
 for _f in ("acquisition_tax_calculator.html", "unit_converter.html", "age_calculator.html", "travel-asan.html"):
     PAGES[_f]["updated"] = "2026-12-20"
+# 2026-12-23 간판 글 보강: 맞춤법 검사기·술 칼로리·자동차세·후쿠오카 여행 (블로그형)
+for _f in ("spell_checker.html", "alcohol_calorie_calculator.html", "car_tax_calculator.html", "travel-fukuoka.html"):
+    PAGES[_f]["updated"] = "2026-12-23"
 
 FOOD = [p for p in PAGES.values() if p["section"] == "food"]
 FOOD_OK = [p for p in FOOD if not p["research"]]

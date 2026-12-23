@@ -250,7 +250,8 @@
   "t-tent-1"
  ],
  "car_tax_calculator.html": [
-  "t-car-8"
+  "t-car-8",
+  "b-airport-parking-2"
  ],
  "character_counter.html": [
   "t-writing-2",
@@ -360,7 +361,9 @@
   "b-1209s-hunmin-book"
  ],
  "spell_checker.html": [
-  "t-book-5"
+  "t-book-5",
+  "b-1209s-hunmin-book",
+  "t-writing-2"
  ],
  "tire_date_calculator.html": [
   "t-tire-2"
@@ -775,5 +778,9 @@
  "unit_converter.html": [
   "b-1209s-scale-digital",
   "t-salad-4"
+ ],
+ "alcohol_calorie_calculator.html": [
+  "f-pocha-6",
+  "f-pocha-2"
  ]
 }
