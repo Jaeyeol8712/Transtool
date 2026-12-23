@@ -52,6 +52,7 @@ def region_of_code(code, name):
     if code == '31370': return 'gapyeong'  # 2026-11-27
     if code == '37040': return 'andong'  # 2026-11-28
     if code == '38350': return 'namhae'  # 2026-11-28
+    if code.startswith('24'): return 'gwangju'  # 2026-12-24 (광주 5개 구, 구역도 구 경계: tools/add_gwangju.py)
     if code.startswith('25'): return 'daejeon'  # 2026-11-29 (대전 5개 구)
     if code == '32020': return 'wonju'  # 2026-11-29
     if code in ('33011', '33012', '33310'): return 'cheongju'  # 2026-11-30 (KOSTAT 2013 청주시 상당구·흥덕구 + 청원군)
@@ -587,7 +588,7 @@ for r, items in REG.items():
         reg['water'] = rings_of(river.simplify(0.0008), 4)
     # districts
     rp = [p for p in places if p['r'] == r]
-    if r in ('seoul', 'busan'):
+    if r in ('seoul', 'busan', 'gwangju'):
         for p in rp:
             pt = Point(p['lng'], p['lat'])
             best = min(items, key=lambda it: FULL[it[0]].distance(pt))

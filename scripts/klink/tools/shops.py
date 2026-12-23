@@ -39,7 +39,8 @@ def main():
         i, ko, en, r, cat, ll, ad, dish, hours, o, closed, price, flag, src, names = c
         assert i not in seen, i
         seen.add(i); fl = flag.split(); D = DISH[dish]; B = next((BADGE[x] for x in fl if x in BADGE), None)
-        lat, lng = [float(x) for x in ll.rstrip("~").split(",")]
+        lat, lng = [float(x) for x in ll.rstrip("~?").split(",")]
+        o_ = o
         o = [float(x) for x in o.split(",")] if o else [11.0, 20.0]
         nm = [x for x in (names or ko).split(";")]
         miss = [x for x in nm if x not in E]
@@ -51,15 +52,19 @@ def main():
         p = {"id": i, "c": cat, "r": r, "cost": cost, "rsv": bool({"rsv", "s1"} & set(fl)), "closed": [int(x) for x in closed.split(",")] if closed else [], "prem": "s1" in fl, "st": ad,
              "n": {"ko": ko, "en": en, "zh": en, "ja": en}, "d": {k: D[j] + (f" · {B[j]}" if B else "") for j, k in enumerate(("ko", "en", "zh", "ja"))},
              "lat": lat, "lng": lng, "o": o, "best": "any", "meal": meal, "h": 2.0 if "s1" in fl else 1.0, "shop": 1}
-        if not hours:
+        if not hours or not o_:
             p["est"] = 1
         if {"pz", "s1"} & set(fl):
             p["pz"] = 1
-        if ll.endswith("~"):
+        if ll.endswith("?"):
+            p["na"] = 1   # 지도 자리를 모름: 핀 없음, 거리 없음
+            if not ll.endswith("??"):
+                p["lo"] = 1   # 주소도 모름: 동네까지만
+        if ll.endswith("~") or ll.endswith("??"):
             p["ax"] = 1   # 같은 길 건물 번호로 잡은 근처 위치: 길찾기는 주소로
         S = []
         for x in src.split():
-            S.append([f"미쉐린 가이드 — {ko}", MICH + x[2:]] if x.startswith("m:") else [f"K-TRIP TIPS(한국관광공사 자료) — {ko}", "https://www.ktriptips.com/kor/food/" + x[1:]])
+            S.append([f"미쉐린 가이드 — {ko}", MICH + x[2:]] if x.startswith("m:") else [f"K-TRIP TIPS(한국관광공사 자료) — {ko}", "https://www.ktriptips.com/kor/" + ("tourspot/" if x[0] == "t" else "food/") + x[1:]])
         p["_"] = {"names": nm, "food": FOOD_REGION.get(r, r), "hours": hours, "fee": fee, "tips": list(dict.fromkeys(tips))[:2], "src": S, "checked": "2026-11-03" if src.startswith("m:") else "2026-12-24"}
         out.append(p)
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=0)

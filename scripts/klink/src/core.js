@@ -141,7 +141,8 @@ const REGIONS = {
   hwacheon: { lat: 38.11, lng: 127.71, sub: false, air: 'ICN', fromSeoul: 120, t: ["화천", "华川", "Hwacheon", "華川"] },
   taebaek: { lat: 37.16, lng: 128.99, sub: false, air: 'ICN', fromSeoul: 210, t: ["태백", "太白", "Taebaek", "太白"] },
   sacheon: { lat: 35.0, lng: 128.06, sub: false, air: 'ICN', fromSeoul: 240, t: ["사천", "泗川", "Sacheon", "泗川"] },
-  changnyeong: { lat: 35.54, lng: 128.49, sub: false, air: 'ICN', fromSeoul: 210, t: ["창녕", "昌宁", "Changnyeong", "昌寧"] }
+  changnyeong: { lat: 35.54, lng: 128.49, sub: false, air: 'ICN', fromSeoul: 210, t: ["창녕", "昌宁", "Changnyeong", "昌寧"] },
+  gwangju: { lat: 35.1500, lng: 126.9150, sub: false, air: 'ICN', fromSeoul: 110, t: ['광주', '光州', 'Gwangju', '光州'] }
 };
 const KR_IDS = Object.keys(REGIONS);
 for (const r of KR_IDS) REGIONS[r].cc = 'kr';
@@ -161,7 +162,7 @@ Object.assign(AIRPORTS, {
   BSS: { lat: 35.1151, lng: 129.0422, r: 'busan', home: true, t: ['부산', '釜山', 'Busan', '釜山'] },
   DGU: { lat: 35.8794, lng: 128.6286, r: 'daegu', home: true, t: ['대구', '大邱', 'Daegu', '大邱'] },
   DJN: { lat: 36.3323, lng: 127.4342, r: 'daejeon', home: true, t: ['대전', '大田', 'Daejeon', '大田'] },
-  GJS: { lat: 35.1374, lng: 126.7930, r: null, home: true, t: ['광주', '光州', 'Gwangju', '光州'] },
+  GJS: { lat: 35.1374, lng: 126.7930, r: 'gwangju', home: true, t: ['광주', '光州', 'Gwangju', '光州'] },
   ICH: { lat: 37.4563, lng: 126.7052, r: 'incheon', home: true, t: ['인천', '仁川', 'Incheon', '仁川'] },
   SWN: { lat: 37.2659, lng: 127.0001, r: null, home: true, t: ['수원', '水原', 'Suwon', '水原'] },
   CAN: { lat: 36.7946, lng: 127.1046, r: null, home: true, t: ['천안·아산', '天安·牙山', 'Cheonan·Asan', '天安・牙山'] },
@@ -425,9 +426,12 @@ const STAYS = [
   ["sacheon_stay2", "sacheon", 35.08, 128.08, ["사천공항 주변", "泗川机场周边", "Sacheon Airport area", "泗川空港周辺"], ["비행기 이용에 편해요", "乘飞机方便", "Handy for flights", "飛行機利用に便利"]],
   ["changnyeong_stay", "changnyeong", 35.543, 128.492, ["창녕읍", "昌宁邑", "Changnyeong town", "昌寧邑"], ["우포늪·고분에 가까워요", "靠近牛浦湿地和古坟", "Close to Upo and the tombs", "牛浦湿地・古墳に近い"]],
   ["changnyeong_stay2", "changnyeong", 35.44, 128.61, ["부곡온천", "釜谷温泉", "Bugok", "釜谷温泉"], ["온천 숙박", "温泉住宿", "Spa stays", "温泉の宿"]],
+  ["gwangju_stay", "gwangju", 35.1478, 126.9185, ["문화전당·충장로 (동구)", "文化殿堂·忠壮路（东区）", "ACC & Chungjang-ro (Dong-gu)", "文化殿堂・忠壮路（東区）"], ["원도심 명소와 동명동 카페를 걸어서 다녀요", "步行游览老城景点与东明洞咖啡街", "Walk to old-town sights and Dongmyeong-dong cafés", "旧市街の名所と東明洞カフェを歩いて回れる"]],
+  ["gwangju_stay2", "gwangju", 35.1377, 126.7906, ["광주송정역 주변 (광산구)", "光州松汀站周边（光山区）", "Gwangju Songjeong Station (Gwangsan-gu)", "光州松汀駅周辺（光山区）"], ["KTX를 타기 편하고 떡갈비 거리가 가까워요", "乘坐KTX方便，靠近牛肉饼街", "Handy for KTX and close to Tteokgalbi Street", "KTXに便利でトッカルビ通りも近い"]],
 ].concat(OVD.stays).map(([id, r, lat, lng, t, st]) => ({ id, r, lat, lng, t, st }));
 const STAY_BY = Object.fromEntries(STAYS.map(s => [s.id, s]));
 const REGION_TAG = {
+  gwangju: ["국립아시아문화전당과 양림동, 무등산이 있는 예술과 역사의 도시", "拥有国立亚洲文化殿堂、杨林洞与无等山的艺术历史之城", "City of art and history with the ACC, Yangnim-dong and Mudeungsan", "国立アジア文化殿堂と楊林洞、無等山がある芸術と歴史の街"],
   seosan: ["해미읍성과 마애삼존불, 간월암의 서해 고을", "海美邑城、磨崖三尊佛和看月庵的西海岸小城", "West-coast town of Haemieupseong, a cliff Buddha triad and Ganworam", "海美邑城と磨崖三尊仏、看月庵の西海岸の町"],
   yeoju: ["세종대왕릉과 신륵사, 아울렛의 강변 도시", "世宗大王陵、神勒寺和奥特莱斯的江边城市", "Riverside city of King Sejong's tomb, Silleuksa and an outlet mall", "世宗大王陵と神勒寺、アウトレットの川辺の街"],
   icheon: ["도자기와 쌀밥, 온천의 고을", "陶瓷、米饭和温泉之乡", "Town of pottery, rice meals and hot springs", "陶磁器とご飯、温泉の町"],

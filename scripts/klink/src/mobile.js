@@ -87,7 +87,7 @@ function nearMe() {
     $$('.toast').forEach(x => x.remove()); const me = { lat: pos.coords.latitude, lng: pos.coords.longitude }; track('klink_nearme', {});
     const dist = p => hav(me, p), km = d => d < 1 ? Math.round(d * 1000) + 'm' : (d < 10 ? d.toFixed(1) : Math.round(d)) + 'km';
     const sv = S.saved.map(id => PBY[id]).filter(Boolean).map(p => [dist(p), p]).filter(x => x[0] < 50).sort((a, b) => a[0] - b[0]).slice(0, 8);
-    const al = PLACES.map(p => [dist(p), p]).filter(x => x[0] < 50 && !S.saved.includes(x[1].id)).sort((a, b) => a[0] - b[0]).slice(0, 8);
+    const al = PLACES.map(p => [dist(p), p]).filter(x => x[0] < 50 && !x[1].na && !S.saved.includes(x[1].id)).sort((a, b) => a[0] - b[0]).slice(0, 8);
     const row = ([d, p]) => `<div class="k-nrow"><button class="tx" data-near="${p.id}">${cicon(p.c, 'sm')}<span><b>${esc(pn(p.id))}</b><small>${esc(rn(p.r))} · ${esc(T.cats[p.c] || '')}</small></span></button><span class="km">${km(d)}</span><a class="iconbtn sm" href="${esc(navUrl(p))}" target="_blank" rel="noopener" aria-label="nav">${ICONS.pin}</a></div>`;
     const r0 = (sv[0] || al[0] || [])[1];
     openModal(`<h3>${esc(t.t)}</h3><p class="lead" style="margin-bottom:10px">${esc(t.sub)}</p>

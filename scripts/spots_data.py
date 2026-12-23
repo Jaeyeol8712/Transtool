@@ -7035,3 +7035,6 @@ import json as _json, os as _os  # noqa: E402
 with open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "spots_1223.json"), encoding="utf-8") as _fh:
     for _i, _v in _json.load(_fh).items():
         SPOTS.setdefault(_i, _v)
+with open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "spots_gwangju.json"), encoding="utf-8") as _fh:   # 2026-12-24 광주 (klink/tools/add_gwangju.py)
+    for _i, _v in _json.load(_fh).items():
+        SPOTS.setdefault(_i, _v)

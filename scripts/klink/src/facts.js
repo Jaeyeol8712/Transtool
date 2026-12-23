@@ -56,10 +56,10 @@ function factTr(v, kind) {
 }
 /* 2026-12-24 맛집 영업시간: '월~금 11:00~15:00 · 일 휴무' 꼴만 옮긴다. 한국어가 남으면 짧은 안내로 */
 function shopHours(p) {
-  const h = String((((spotOf(p.id).s || {}).facts || {}).hours) || ''); if (!h) return !SPOT_DONE[p.r] ? '' : S.lang === 'ko' ? '영업시간은 방문 전 확인' : FACT_CHECK[S.lang] || FACT_CHECK.en;
+  const h = String((((spotOf(p.id).s || {}).facts || {}).hours) || ''); if (!h) return !SPOT_DONE[p.r] ? '' : S.lang === 'ko' ? '영업시간 확인 필요' : FACT_CHECK[S.lang] || FACT_CHECK.en;
   if (!KOFF()) return h;
   const j = { en: 0, zh: 1, ja: 2 }[S.lang] || 0, D7 = [['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ['周日', '周一', '周二', '周三', '周四', '周五', '周六'], ['日', '月', '火', '水', '木', '金', '土']][j];
-  const W = [['첫째·셋째 월요일', '1st & 3rd Mon', '第一、三个周一', '第1・3月曜'], ['매일', 'Daily', '每天', '毎日'], ['쉬는 시간', 'break', '休息', '休憩'], ['24시간', '24 hours', '24小时', '24時間'], [' 휴무', ' closed', ' 休息', ' 休み']];
+  const W = [['첫째·셋째 월요일', '1st & 3rd Mon', '第一、三个周一', '第1・3月曜'], ['첫째 월요일', '1st Mon', '第一个周一', '第1月曜'], ['매일', 'Daily', '每天', '毎日'], ['쉬는 시간', 'break', '休息', '休憩'], ['24시간', '24 hours', '24小时', '24時間'], [' 휴무', ' closed', ' 休息', ' 休み']];
   let s = h.replace(/ \((?:첫째 주|쉬는 날)[^)]*\)/g, ''); W.forEach(w => { s = s.split(w[0]).join(w[j + 1]); });
   s = s.replace(/(\d\d:\d\d)까지/g, (_, t) => j === 0 ? 'until ' + t : j === 1 ? '至' + t : t + 'まで').replace(/[일월화수목금토](?=[~·, ]|$)/g, d => D7['일월화수목금토'.indexOf(d)]);
   return /[가-힣]/.test(s) ? FACT_CHECK[S.lang] || FACT_CHECK.en : s;
@@ -67,7 +67,7 @@ function shopHours(p) {
 /* 요금: 공식 안내 글 → 확인된 값 → 모르면 빈칸. est(확인 전)인데 0원이면 무료가 아니라 '모름'이다 */
 function feeOf(p) {
   const sp = spotOf(p.id).s, f = sp && sp.facts && sp.facts.fee;
-  if (f) { const free = FREE_RX.test(f); return { free, known: free || !/방문 전 확인|안내 없음|표기 없음/.test(f), t: f }; }
+  if (f) { const free = FREE_RX.test(f); return { free, known: free || !/^확인 필요|방문 전 확인|안내 없음|표기 없음/.test(f), t: f }; }
   if (p.cost > 0) return { free: false, known: true, t: `약 ${p.cost.toLocaleString()}원` };
   if (p.cost === 0 && !p.est) return { free: true, known: true, t: '무료' };
   return { free: false, known: false, t: '' };

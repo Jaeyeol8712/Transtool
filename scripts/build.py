@@ -1674,6 +1674,7 @@ KLINK_REGIONS = {  # K링크 지역 id → (지역 이름, 맛집 FOOD_AREAS 지
     "taebaek": ("태백", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
     "sacheon": ("사천", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
     "changnyeong": ("창녕", None, []),  # 2026-12-13 대표: 국내 지역 늘리기
+    "gwangju": ("광주", "gwangju", []),  # 2026-12-24 대표 승인: 광주 지역 추가
 }
 
 
@@ -1943,6 +1944,7 @@ def region_name(rid):
 
 
 ALIAS_FALSE = ["오사카에", "신포국제시장"]
+PLACE_KEY_SKIP = {"gwangju_lift": ("모노레일", "무등산"), "gwangju_tteok": ("떡갈비",)}   # 2026-12-24 다른 지역 글에 걸리는 흔한 말은 그 장소에서만 뺀다(담양 떡갈비·쿠알라룸푸르 모노레일)
 
 
 def alias_hits(pl, fl, body, title):
@@ -1968,7 +1970,7 @@ def alias_hits(pl, fl, body, title):
 
 def link_keys(pl):
     names = {v[0] for v in KLINK_REGIONS.values()} | {r["name"] for r in KLINK_INDEX}
-    return [k for k in spot_keys(pl) if len(k) >= 3 and k not in K_LINK_GENERIC and k not in names]
+    return [k for k in spot_keys(pl) if len(k) >= 3 and k not in K_LINK_GENERIC and k not in names and k not in PLACE_KEY_SKIP.get(pl["id"], ())]
 
 
 def klink_links(pl, zone, gus):
@@ -2040,7 +2042,7 @@ def klink_shops(regions):
     for p in SHOPS:
         x, W = p["_"], where.get(p["id"], [])
         when = {"lunch": "점심", "dinner": "저녁"}.get(p["meal"], "언제나" if p["c"] == "cafe" else "점심, 저녁")
-        o = {"s": {"one": p["d"]["ko"], "see": [], "facts": {"hours": x["hours"], "fee": x["fee"] or "방문 전 확인", "stay": "약 2시간" if p["h"] > 1 else "약 1시간", "when": when, "access": p["st"]},
+        o = {"s": {"one": p["d"]["ko"], "see": [], "facts": {"hours": x["hours"], "fee": x["fee"] or "확인 필요", "stay": "약 2시간" if p["h"] > 1 else "약 1시간", "when": when, "access": p["st"] + (" (정확한 위치 확인 필요)" if p.get("lo") else "")},
                    "tips": x["tips"], "src": x["src"], "checked": x["checked"], "photo": None, "url": f"{SITE}/{W[0][0]}#{W[0][1]}" if W else None},
              "f": [{"url": f"{SITE}/{f}" + (f"#{aid}" if aid else ""), "name": PAGES[f].get("name") or PAGES[f]["title"], "desc": ""} for f, aid in W[:2]]}
         pre = next((PAGES[f].get("prefix") for f, _ in W if not str(PAGES[f].get("prefix", "")).endswith("-winter")), None)

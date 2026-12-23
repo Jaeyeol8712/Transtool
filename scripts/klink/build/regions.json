@@ -784,6 +784,13 @@
 "ov": false
 },
 {
+"id": "gwangju",
+"name": "광주",
+"cc": "kr",
+"country": "대한민국",
+"ov": false
+},
+{
 "id": "tokyo",
 "name": "도쿄",
 "cc": "jp",

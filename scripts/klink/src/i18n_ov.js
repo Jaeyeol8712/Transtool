@@ -6,7 +6,7 @@ Object.assign(I18N.ko, {
   whereLeadOv: '도시를 고르면 지도가 펼쳐져요. 가고 싶은 곳을 ♥로 저장하면 날짜별 동선과 숙소 위치를 짜 드려요.',
   ovNote: '해외 장소는 어라운드툴 여행 가이드에 나온 곳이에요. 위치는 대략적이고 운영 시간·요금은 현지에서 확인해 주세요. 해외 3D 거리는 준비 중이에요. 지도 경계 © OpenStreetMap 기여자.',
   regionLeadOv: '핀이나 구역을 눌러 가고 싶은 곳을 저장하세요.', soon3dShort: '3D 거리 준비 중', soon3d: '해외 3D 거리는 준비 중이에요. 지금은 지도로 볼 수 있어요.',
-  far: '근교', localCheck: '현지 확인', openMap: '구글 지도에서 위치 보기', estNote: '위치는 대략적이에요. 운영 시간·요금·휴무일은 방문 전에 공식 안내를 확인해 주세요.',
+  far: '근교', localCheck: '확인 필요', openMap: '구글 지도에서 위치 보기', estNote: '위치는 대략적이에요. 운영 시간·요금·휴무일은 방문 전에 공식 안내를 확인해 주세요.',
   tripLeadOv: c => `${c} 여행이에요. 현지 공항 도착·출국 시각을 알려 주시면 그 시간에 맞춰 일정을 짜요.`,
   tab_prep: '준비', mRailOv: '기차·버스', mFlightOv: '항공편', mAirportOv: '공항 이동', mCarOv: '차량·투어',
   priceLocal: '숙소 요금은 예약 사이트에서 확인하세요', daySumOv: (n, mv) => `${n}곳 · 이동 ${mv}`,

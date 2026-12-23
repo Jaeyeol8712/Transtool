@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """K링크에 넣은 맛집 (2026-12-24 대표 지시: 맛집들도 K링크에 들어가게).
 
-- 어라운드툴 맛집 글에 있는 가게 가운데 위치가 확인된 곳만 넣는다. 위치를 모르는 가게는 넣지 않는다.
+- 애매한 정보는 알 수 있는 데까지만 적고 나머지는 '확인 필요'로 보인다(대표 지시 12-24 05:56). 위치를 모르는 가게도 동네까지만 적어 넣고, 지도에는 핀을 찍지 않는다.
 - 한 줄에 한 곳. 칸은 | 로 나눈다.
-  id | 이름 | 영문 이름 | 지역 | 종류(food·cafe) | 위도,경도(~ 는 같은 길 건물 번호로 잡은 근처 위치) | 주소 | 음식(DISH 열쇠) |
-  영업시간 글 | 여는·닫는 시각(요일마다 다르면 겹치는 시간만) | 쉬는 요일(0=일 … 6=토) | 1인 값;값 글 | 표시 | 출처(m:이름=미쉐린 공식 페이지, k번호=한국관광공사 자료) | 글 속 이름(이름과 다를 때, ; 로 여러 개)
-- 영업시간이나 값을 모르면 비워 둔다. 화면에는 '방문 전 확인'으로 나온다. 짐작해서 채우지 않는다.
+  id | 이름 | 영문 이름 | 지역 | 종류(food·cafe) | 위도,경도(~ 같은 길 건물 번호로 잡은 근처 위치 · ? 동네만 앎 · ?? 주소는 알지만 지도 자리는 모름. ?·?? 는 동네 가운데 값이고 핀을 찍지 않는다) | 주소 | 음식(DISH 열쇠) |
+  영업시간 글 | 여는·닫는 시각(요일마다 다르면 겹치는 시간만) | 쉬는 요일(0=일 … 6=토) | 1인 값;값 글 | 표시 | 출처(m:이름=미쉐린 공식 페이지, k번호·t번호=한국관광공사 자료) | 글 속 이름(이름과 다를 때, ; 로 여러 개)
+- 영업시간이나 값을 모르면 비워 둔다. 화면에는 '확인 필요'로 나온다. 짐작해서 채우지 않는다.
 - 표시: b26 2026 미쉐린 빕 구르망 · s1 미쉐린 1스타(예약) · old 백년가게 · rsv 예약 필요 · pz 가격대가 높아 식비를 짐작해 넣지 않음
 - 고친 뒤: python3 scripts/klink/tools/shops.py → K링크 빌드 → 사이트 빌드 → K링크 빌드
 """
@@ -36,6 +36,12 @@ DISH = {   # 음식: (한국어, 영어, 중국어, 일본어)
     "gogiguksu": ("고기국수", "Jeju pork noodle soup", "济州猪肉汤面", "コギグクス"), "gosari": ("고사리육개장·몸국", "Bracken stew, gulfweed soup", "蕨菜肉汤、马尾藻汤", "ワラビユッケジャン・モムクク"), "momguk": ("몸국·돔베고기", "Gulfweed soup, boiled pork on a board", "马尾藻汤、砧板白切肉", "モムクク・トンベコギ"),
     "gimbap": ("김밥", "Gimbap", "紫菜包饭", "キンパ"), "galchi": ("갈치조림·갈치구이", "Braised and grilled hairtail", "炖带鱼、烤带鱼", "太刀魚の煮付け・塩焼き"), "galchiguk": ("갈칫국·갈치구이", "Hairtail soup, grilled hairtail", "带鱼汤、烤带鱼", "太刀魚スープ・塩焼き"), "dombe": ("돔베고기", "Boiled pork on a board", "砧板白切肉", "トンベコギ"),
     "ppol": ("돼지 뽈살", "Grilled pork cheek", "烤猪颊肉", "豚ほほ肉焼き"), "beer": ("수제맥주", "Craft beer", "精酿啤酒", "クラフトビール"), "kkomak": ("꼬막정식", "Cockle set meal", "泥蚶套餐", "コマク(ハイガイ)定食"), "jjajang": ("짜장면·중식", "Black bean noodles, Chinese", "炸酱面、中餐", "ジャージャー麺・中華"),
+    "samhap": ("키조개 관자 삼합", "Pen shell, pork and kimchi grill", "江珧柱三合烧烤", "タイラギ貝の三合焼き"), "centasia": ("중앙아시아 음식", "Central Asian", "中亚菜", "中央アジア料理"), "budae": ("부대찌개", "Budae-jjigae (army stew)", "部队锅", "プデチゲ"), "hanwoogui": ("한우 차돌박이·생삼겹살", "Beef brisket, pork belly", "牛胸肉、五花肉", "牛バラ・サムギョプサル"),
+    "galbi": ("돼지갈비·소갈비", "Pork and beef ribs", "猪排骨、牛排骨", "豚カルビ・牛カルビ"), "dimsum": ("딤섬", "Dim sum", "港式点心", "点心"), "peking": ("북경오리구이", "Peking duck", "北京烤鸭", "北京ダック"), "sundaejokbal": ("순대국·족발", "Sundae soup, braised pig's trotters", "血肠汤、酱猪蹄", "スンデクッ・チョッパル"), "saengseonbaek": ("생선구이 백반", "Grilled fish set meal", "烤鱼套餐", "焼き魚定食"),
+    "pocha": ("포차·술집", "Korean pub", "韩式小酒馆", "ポチャ(居酒屋)"), "kebab": ("레바논식 케밥", "Lebanese kebab", "黎巴嫩烤肉卷", "レバノン式ケバブ"), "saltbread": ("소금빵", "Salt bread", "盐面包", "塩パン"), "italian": ("이탈리아 음식", "Italian", "意大利菜", "イタリア料理"), "jorim": ("생선조림", "Braised fish", "炖鱼", "魚の煮付け"), "makgeolli": ("막걸리빵", "Makgeolli bread", "米酒面包", "マッコリパン"), "daepae": ("대패삼겹살·시오야끼", "Thin-sliced pork belly", "薄切五花肉", "薄切りサムギョプサル"),
+    "hongge": ("붉은대게 (홍게)", "Red snow crab", "红雪蟹", "紅ズワイガニ"), "hoe": ("회", "Sliced raw fish", "生鱼片", "刺身"), "unknown": ("음식점", "Restaurant", "餐厅", "飲食店"), "hotelres": ("호텔 레스토랑", "Hotel restaurant", "酒店餐厅", "ホテルレストラン"), "ppyeo": ("뼈구이", "Grilled pork bones", "烤猪骨", "骨焼き"), "donkkaseu": ("경양식 돈까스", "Korean-style pork cutlet", "韩式猪排", "韓国式とんかつ"),
+    "jejuguk": ("장대국·각재기국·몸국", "Jeju fish soup, gulfweed soup", "济州鱼汤、马尾藻汤", "済州の魚スープ・モムクク"), "dombeguksu": ("고기국수·돔베고기", "Jeju pork noodle soup, boiled pork", "济州猪肉汤面、砧板白切肉", "コギグクス・トンベコギ"), "bunsik": ("집밥·분식", "Home-style and snack dishes", "家常菜、小吃", "家庭料理・粉食"), "heukdwaeji": ("흑돼지", "Jeju black pork", "济州黑猪肉", "黒豚"), "godeungeo": ("고등어회", "Raw mackerel", "鲭鱼生鱼片", "サバの刺身"),
+    "ssambap": ("우렁이쌈밥", "Snail ssambap (rice wraps)", "田螺包饭", "タニシのサムパプ"), "ori": ("오리탕", "Duck soup", "鸭汤", "鴨鍋"), "boribap": ("보리밥", "Barley rice with vegetables", "大麦饭", "麦ご飯"), "sushi": ("초밥", "Sushi", "寿司", "寿司"), "chocopie": ("수제 초코파이", "Handmade choco pies", "手工巧克力派", "手作りチョコパイ"), "panini": ("파니니·카페", "Panini, café", "帕尼尼、咖啡", "パニーニ・カフェ"), "tteokgalbi": ("떡갈비", "Tteokgalbi (grilled short rib patties)", "牛肉饼", "トッカルビ"), "gopchang": ("곱창", "Grilled beef intestines", "烤牛肠", "コプチャン"),
 }
 ROWS = """
 eat_hanbakgung | 한박궁 | Hanbakgung | incheon | food | 37.41713,126.67814 | 인천 연수구 벚꽃로 114 | hanjeong |  |  |  | 14000;한정식 14,000원 |  |  | 막퍼주는 시골집밥 · 한박궁
@@ -150,4 +156,58 @@ eat_guksubada | 국수바다 본점 | Guksu Bada | jeju | food | 33.25299,126.44
 eat_yeongchun | 영춘반점 | Yeongchun Banjeom | jeju | food | 33.25833,126.56031 | 제주 서귀포시 중앙로 154 | jjajang |  |  |  |  |  |  |
 eat_yaksuteo | 제주약수터 | Jeju Yaksuteo | jeju | food | 33.24773,126.5617 | 제주 서귀포시 중앙로 35 | beer | 매일 17:00~24:00 | 17,24 |  |  |  | k2863719 |
 eat_wonjokkomak | 원조꼬막식당 | Wonjo Kkomak Sikdang | boseong | food | 34.84241,127.34296 | 전남 보성군 벌교읍 태백산맥길 1 | kkomak |  |  |  |  |  |  |
+eat_sansu | 산수쌈밥 | Sansu Ssambap | gwangju | food | 35.1529,126.9243? | 광주 동구 산수동 | ssambap | | | | | | |
+eat_yudong_ori | 유동 오리탕거리 | Yudong Duck Soup Street | gwangju | food | 35.1614,126.9059 | 광주 북구 경양로 125 일대 | ori | 가게마다 다름 (확인 필요) | | | | | t1621447 | 유동오리탕거리
+eat_mudeung_bori | 무등산 보리밥거리 | Mudeungsan Barley Rice Street | gwangju | food | 35.1465,126.987? | 광주 북구 무등산 방면 | boribap | | | | | | | 무등산보리밥거리
+eat_sangmu | 상무초밥 | Sangmu Chobap | gwangju | food | 35.1565,126.8386? | 광주 서구 상무지구 | sushi | | | | | | |
+eat_ssuks | 쑥스초코파이 | Ssuks Choco Pie | gwangju | cafe | 35.1353,126.7917? | 광주 광산구 송정동 1913송정역시장 근처 | chocopie | | | | | | |
+eat_apilko | 아필코 본점 | Apilko | gwangju | cafe | 35.2141,126.8385?? | 광주 광산구 월계동 874-7 | panini | | | | | | |
+eat_chwihong | 취홍 | Chwihong | gwangju | food | 35.21438,126.84955 | 광주 광산구 월계로 223-11 | chinese | 매일 11:20~14:30·17:20~21:00 · 첫째·셋째 월요일 휴무 | 11.33,21 | | | | k2758276 |
+eat_hwajeong | 화정떡갈비 | Hwajeong Tteokgalbi | gwangju | food | 35.13927,126.79494 | 광주 광산구 광산로29번길 6 | tteokgalbi | 매일 09:30~21:30 | 9.5,21.5 | | | | k133461 |
+eat_songjeong_tteok | 송정떡갈비 | Songjeong Tteokgalbi | gwangju | food | 35.13891,126.79482 | 광주 광산구 광산로29번길 1 | tteokgalbi | 월~토 09:30~21:20 · 일 휴무 · 첫째 월요일 휴무 | 9.5,21.33 | 0 | | | k134997 |
+eat_seoulgop | 서울곱창 | Seoul Gopchang | gwangju | food | 35.13878,126.7966 | 광주 광산구 송정로15번길 71 | gopchang | 매일 10:30~21:00 | 10.5,21 | | | | k2849243 |
+eat_buwonjip | 부원집 | Buwonjip | incheon | food | 37.4191,126.686? | 인천 연수구 연수동 연수역 근처 | samhap | | | | | | |
+eat_baekmyeonok | 백면옥 | Baekmyeonok | incheon | food | 37.4163,126.678?? | 인천 연수구 먼우금로222번길 41 | pynaeng | | | | 12000;물냉면 12,000원대 | | |
+eat_chaikhana | 차이하나 | Chaikhana | incheon | food | 37.42444,126.68102? | 인천 연수구 함박마을 | centasia | | | | | | | 차이하나Chaikhana
+eat_shosh | 쇼쉬 | Shosh | incheon | food | 37.42444,126.68102? | 인천 연수구 함박마을 | centasia | | | | | | | 쇼쉬Shosh
+eat_ikhlas | 이흘라스 | Ikhlas | incheon | food | 37.42444,126.68102? | 인천 연수구 함박마을 | centasia | | | | | | |
+eat_tandir | 탄드르 하우스 | Tandir House | incheon | cafe | 37.42444,126.68102? | 인천 연수구 함박마을 | bakery | | | | | | |
+eat_assorti | 아써르티 | Assorti | incheon | cafe | 37.42444,126.68102? | 인천 연수구 함박마을 공영주차장 근처 | bakery | | | | | | |
+eat_drunkenthai | 드렁킨타이 송도점 | Drunken Thai Songdo | incheon | food | 37.3875,126.6637?? | 인천 연수구 송도과학로28번길 8 | thai | | | | 12000;팟타이 12,000원 | | |
+eat_mirojeong | 미로정 | Mirojeong | seoul | food | 37.51717,127.04128? | 서울 강남구 | budae | | | | | old | |
+eat_betong | 베통 | Betong | seoul | cafe | 37.51717,127.04128? | 서울 강남구 | bakery | | | | | | |
+eat_seowon | 서원정육식당 | Seowon Jeongyuk Sikdang | seoul | food | 37.50115,127.03826? | 서울 강남구 역삼동 | hanwoogui | | | | | | |
+eat_yeongdong | 영동삼미숯불갈비 | Yeongdong Sammi Galbi | seoul | food | 37.5123,127.0295? | 서울 강남구 논현동 영동시장 먹자골목 | galbi | | | | | pz | |
+eat_timhowan | 팀호완 삼성점 | Tim Ho Wan Samseong | seoul | food | 37.51522,127.05497? | 서울 강남구 삼성동 | dimsum | | | | | b | |
+eat_beijingduck | 베이징덕 | Beijing Duck | seoul | food | 37.51717,127.04128? | 서울 강남구 | peking | | | | | old pz | |
+eat_gamasot | 순대국가마솥족발 | Sundaeguk Gamasot Jokbal | seoul | food | 37.5501,126.9803? | 서울 용산구 후암로 일대 | sundaejokbal | | | | | | |
+eat_daewon | 대원식당 | Daewon Sikdang | seoul | food | 37.543,126.9856? | 서울 용산구 용산동 | saengseonbaek | | | | | | |
+eat_sonmun | 손문 대구막창 갈매기살 | Sonmun Daegu Makchang | seoul | food | 37.5298,126.9646? | 서울 용산구 용산역 근처 | makchang | | | | | | |
+eat_jeongseong | 정성손칼국수 | Jeongseong Son Kalguksu | seoul | food | 37.5298,126.9646? | 서울 용산구 용산역 근처 | kalguksu | | | | | | |
+eat_eunhaeng | 은행나무포차 | Eunhaengnamu Pocha | seoul | food | 37.5298,126.9646? | 서울 용산구 용산역 근처 | pocha | | | | | | |
+eat_alaziz | 알아지즈 | Al Aziz | seoul | food | 37.5322,126.9961? | 서울 용산구 우사단로 | kebab | | | | | | |
+eat_istanbul | 이스탄불 딜라이트 | Istanbul Delight | seoul | cafe | 37.5334,126.9975? | 서울 용산구 우사단로 서울중앙성원 맞은편 | bakery | | | | | | |
+eat_jayeondo | 자연도 소금빵 | Jayeondo Salt Bread | busan | cafe | 35.1631,129.1636? | 부산 해운대구 | saltbread | | | | | | | 자연도 소금빵 & 자연도해
+eat_momos | 모모스커피 (해운대) | Momos Coffee Haeundae | busan | cafe | 35.1631,129.1636? | 부산 해운대구 | coffee | | | | | | | 모모스커피
+eat_daegung | 대궐암소갈비 | Daegwol Amso Galbi | busan | food | 35.1631,129.1636? | 부산 해운대구 | amso | | | | | pz | |
+eat_fiotto | 피오또 | Fiotto | busan | food | 35.1583,129.1817?? | 부산 해운대구 달맞이길117번가길 219 2층 | italian | | | | | s1 | | Fiotto피오또
+eat_eojeonga | 어전가 | Eojeonga | sokcho | food | 38.2073,128.592? | 강원 속초시 | jorim | | | | | | |
+eat_makgeollippang | 강원도막걸리빵 | Gangwondo Makgeolli Ppang | sokcho | cafe | 38.2073,128.592? | 강원 속초시 | makgeolli | | | | | | |
+eat_janggun | 장군시오야끼 | Janggun Sioyaki | sokcho | food | 38.2073,128.592? | 강원 속초시 | daepae | | | | | | |
+eat_seungjinho | 승진호 홍게무한리필 | Seungjinho Red Crab | sokcho | food | 38.2073,128.592? | 강원 속초시 수협어판장 근처 | hongge | | | | | pz | |
+eat_hoega | 회가 | Hoega | sokcho | food | 38.2073,128.592? | 강원 속초시 | hoe | | | | | pz | |
+eat_sonamu | 소나무집 | Sonamujip | daejeon | food | 36.3266,127.4297?? | 대전 중구 대종로460번길 57 | unknown | | | | | | |
+eat_onoma | 호텔 오노마 라운지 | Hotel Onoma Lounge | daejeon | food | 36.3543,127.389? | 대전 서구 둔산 권역 | hotelres | | | | | pz | |
+eat_galma | 갈마살롱 | Galma Salon | daejeon | food | 36.3485,127.3696? | 대전 서구 갈마동 | italian | | | | | | |
+eat_oncheonkal | 온천칼국수 | Oncheon Kalguksu | daejeon | food | 36.3537,127.345? | 대전 유성구 봉명동 | kalguksu | | | | | | |
+eat_nongminppyeo | 농민뜨끈이 옥천뼈구이 | Nongmin Ttukkeuni | daejeon | food | 36.3537,127.345? | 대전 유성구 봉명동 | ppyeo | | | | | | |
+eat_chunbok | 춘복여관경양식 | Chunbok Gyeongyangsik | daejeon | food | 36.4486,127.4285? | 대전 대덕구 신탄진 권역 | donkkaseu | | | | | | |
+eat_jejuguk | 정성듬뿍제주국 | Jeongseong Deumppuk Jejuguk | jeju | food | 33.51204,126.52018?? | 제주 제주시 삼도2동 1069-2 | jejuguk | | | | | | |
+eat_haengbokmil | 행복밀 | Haengbokmil | jeju | cafe | 33.4998,126.5313? | 제주 제주시 | bakery | | | | | | |
+eat_moderndombe | 제주고기국수 모던돔베 | Modern Dombe | jeju | food | 33.4781,126.4755? | 제주 제주시 노형동 | dombeguksu | | | | | | |
+eat_kimheeseon | 김희선 몸국 | Kim Heeseon Momguk | jeju | food | 33.514,126.512?? | 제주 제주시 용담3동 1174-1 | momguk | | | | | | |
+eat_mosalmul | 모살물 | Mosalmul | jeju | food | 33.4998,126.5313? | 제주 제주시 | hoe | | | | | pz | |
+eat_mokhwa | 목화백화점 뽕뽕스넥 | Mokhwa Ppongppong Snack | jeju | food | 33.2483,126.561? | 제주 서귀포시 | bunsik | | | | | | |
+eat_nammaene | 남매네흑돼지 | Nammaene Heukdwaeji | jeju | food | 33.2483,126.561? | 제주 서귀포시 | heukdwaeji | | | | | pz | |
+eat_giheung | 기흥어물 | Giheung Eomul | jeju | food | 33.2483,126.561? | 제주 서귀포시 | godeungeo | | | | | pz | |
 """

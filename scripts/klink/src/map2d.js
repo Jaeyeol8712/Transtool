@@ -134,7 +134,7 @@ const MapSVG = (() => {
     ctx = Object.assign({}, opts || {}, { r }); mode = 'region'; lat0 = REGIONS[r].lat; clearOverlay();
     zoom.scaleExtent([PLACES.some(p => p.r === r && p.far) ? 0.08 : 1, 18]);   // 근교가 있는 도시는 더 멀리 축소할 수 있게
     const reg = GEO.regions[r];
-    let rp = PLACES.filter(p => p.r === r && !p.far); if (!rp.length) rp = PLACES.filter(p => p.r === r);   // 근교(far)는 처음 화면 맞춤에서 뺀다
+    let rp = PLACES.filter(p => p.r === r && !p.far && !p.na); if (!rp.length) rp = PLACES.filter(p => p.r === r);   // 근교(far)는 처음 화면 맞춤에서 뺀다
     const las = rp.map(p => p.lat), los = rp.map(p => p.lng);
     let a0 = Math.min(...las), a1 = Math.max(...las), o0 = Math.min(...los), o1 = Math.max(...los);
     const pa = Math.max(.012, (a1 - a0) * .16), po = Math.max(.015, (o1 - o0) * .16); a0 -= pa; a1 += pa; o0 -= po; o1 += po;
@@ -166,7 +166,7 @@ const MapSVG = (() => {
   function drawPins(r) {
     gPins.selectAll('g.pin').remove(); labData = labData.filter(L => { if (L.pin) { L.el.remove(); return false; } return true; });
     const fl = ctx.filter && ctx.filter !== 'all' ? ctx.filter : null;
-    const list = PLACES.filter(p => p.r === r && (!fl || p.c === fl) && condOk(p) && (!ctx.district || p.dist === ctx.district || isSaved(p.id) || p.id === ctx.sel));
+    const list = PLACES.filter(p => p.r === r && !p.na && (!fl || p.c === fl) && condOk(p) && (!ctx.district || p.dist === ctx.district || isSaved(p.id) || p.id === ctx.sel));
     const data = list.map(p => ({ id: p.id, xy: P(p.lng, p.lat), col: CATS[p.c].col, icon: catIcon(p.c), saved: isSaved(p.id), sel: p.id === ctx.sel, onClick: () => ctx.onPlace && ctx.onPlace(p.id) }))
       .sort((a, b) => (a.sel - b.sel) || (a.saved - b.saved));
     pinG(gPins.selectAll('g.pin').data(data).enter());

@@ -166,7 +166,7 @@ const MapGL = (() => {
     const reg = GEO.regions[r], fl = ctx.filter && ctx.filter !== 'all' ? ctx.filter : null;
     inst.map.getSource('dist').setData({ type: 'FeatureCollection', features: reg.districts.map(d => ({ type: 'Feature', properties: { id: d.id, on: d.id === ctx.district, saved: d.ids.some(isSaved) }, geometry: { type: 'MultiPolygon', coordinates: d.g } })) });
     // 구역 이름은 지도에 띄우지 않는다(핀과 겹침) — 패널의 '구역 둘러보기'와 점선 구역으로 고른다
-    const list = PLACES.filter(p => p.r === r && (!fl || p.c === fl) && condOk(p) && (!ctx.district || p.dist === ctx.district || isSaved(p.id) || p.id === ctx.sel))
+    const list = PLACES.filter(p => p.r === r && !p.na && (!fl || p.c === fl) && condOk(p) && (!ctx.district || p.dist === ctx.district || isSaved(p.id) || p.id === ctx.sel))
       .sort((a, b) => ((a.id === ctx.sel) - (b.id === ctx.sel)) || (isSaved(a.id) - isSaved(b.id)));
     for (const p of list) {
       const sel = p.id === ctx.sel, sv = isSaved(p.id);
@@ -179,7 +179,7 @@ const MapGL = (() => {
     if (refit) {
       const focus = ctx.district && reg.districts.find(d => d.id === ctx.district);
       if (focus) fit(ringPts(focus.g), 15.5);
-      else { let rp = PLACES.filter(p => p.r === r && !p.far); if (!rp.length) rp = PLACES.filter(p => p.r === r); fit(rp.map(p => [p.lng, p.lat]), 14); }
+      else { let rp = PLACES.filter(p => p.r === r && !p.far && !p.na); if (!rp.length) rp = PLACES.filter(p => p.r === r); fit(rp.map(p => [p.lng, p.lat]), 14); }
       if (ctx.sel && PBY[ctx.sel]) { const want = ctx.sel, wr = r; clearTimeout(focusT); focusT = setTimeout(() => { if (mode === 'region' && ctx.r === wr && ctx.sel === want) focusOn(PBY[want].lat, PBY[want].lng); }, 650); }
     }
     labelVis(); clusterPins(inst);
