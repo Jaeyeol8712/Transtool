@@ -748,6 +748,9 @@ for _f in ("spell_checker.html", "alcohol_calorie_calculator.html", "car_tax_cal
 # 2026-12-23 업무판 C1·C3: 중국 무비자 2028년 말 연장 반영(제목 날짜 변경 대표 컨펌), 포천아트밸리 모노레일 개인 요금 (공식 확인 12-23)
 for _f in ("guide-china-visa-free-30-days.html", "guide-zhangjiajie-weather-prep.html", "travel-qingdao.html", "travel-pocheon.html", "visa_free_last_day_calculator.html"):
     PAGES[_f]["updated"] = "2026-12-23"
+# 2026-12-23 업무판 C2: 2027년 4대보험 요율·실수령액 표 (국민연금 10%, 장기요양 13.90% 12-22 국무회의 확정)
+for _f in ("guide-four-insurance-rates-2026.html", "guide-monthly-net-salary-table.html"):
+    PAGES[_f]["updated"] = "2026-12-23"
 
 FOOD = [p for p in PAGES.values() if p["section"] == "food"]
 FOOD_OK = [p for p in FOOD if not p["research"]]
@@ -2906,6 +2909,16 @@ def top_photo(post):
             f'<figcaption>{esc(cp.get("caption", ""))}</figcaption></figure>')
 
 
+def first_answer(post):
+    """2026-12-23 R1(대표 컨펌): 보기만 하고 누르지 않는 글은 사진보다 먼저, 찾아온 사람이 궁금한 답을 한눈에 준다."""
+    x = post.get("first")
+    if not x:
+        return ""
+    li = "".join(f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>" for a, b in x["rows"])
+    note = f'<p>{esc(x["note"])}</p>' if x.get("note") else ""
+    return f'<section class="vx-first"><p class="vx-first-h">{esc(x["h"])}</p><ul>{li}</ul>{note}</section>\n'
+
+
 def build_connect_blog(p):
     """블로그형 글: 소제목·표 없이 문단과 이미지 3장, 마무리 안내 + 구매 링크."""
     post = p["post"]
@@ -2962,7 +2975,7 @@ def build_connect_blog(p):
   <p class="meta"><span>{esc(KINDS[kind_of(p)])} · 광고</span>{f"<span>{esc(post['brand'])}</span>" if post.get('brand') else ''}<span>작성 <time datetime="{p['date']}">{p['date'].replace('-', '.')}</time></span>{f'<span>수정 <time datetime="{post["updated"]}">{post["updated"].replace("-", ".")}</time></span>' if str(post.get("updated") or "") >= BLOG_FROM else ""}</p>
 </header>
 {disclosure_box(post)}
-<div class="at-og-wrap">{top_photo(post)}{link_card(post, "top")}</div>
+{first_answer(post)}<div class="at-og-wrap">{top_photo(post)}{f'<p class="vx-top-hook">{esc(post["top_hook"])}</p>' if post.get("top_hook") else ""}{link_card(post, "top")}</div>
 <div class="at-page"><div class="at-prose at-blog">
 {"".join(parts)}
 {closing}

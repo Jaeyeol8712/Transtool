@@ -2280,7 +2280,7 @@
    {
     "id": "geoje_hakdong",
     "name": "학동흑진주몽돌해변",
-    "guide": false
+    "guide": true
    },
    {
     "id": "geoje_sinseondae",
@@ -2417,7 +2417,7 @@
    {
     "id": "yangyang_market",
     "name": "양양전통시장",
-    "guide": false
+    "guide": true
    },
    {
     "id": "yangyang_naksanport",
@@ -2643,7 +2643,7 @@
    {
     "id": "taean_mallipo",
     "name": "만리포해수욕장",
-    "guide": false
+    "guide": true
    },
    {
     "id": "taean_chollipo",
@@ -2673,7 +2673,7 @@
    {
     "id": "taean_anmyeondo_recreation_forest",
     "name": "안면도자연휴양림",
-    "guide": false
+    "guide": true
    },
    {
     "id": "taean_cheongsan_arboretum",
@@ -3003,7 +3003,7 @@
    {
     "id": "samcheok_cablecar",
     "name": "삼척해상케이블카",
-    "guide": false
+    "guide": true
    },
    {
     "id": "samcheok_jukseoru",
@@ -3281,7 +3281,7 @@
    {
     "id": "yangpyeong_market",
     "name": "양평물맑은시장",
-    "guide": false
+    "guide": true
    },
    {
     "id": "yangpyeong_okcheon",
@@ -8539,7 +8539,7 @@
    {
     "id": "mc_stdominic",
     "name": "성 도미니크 성당",
-    "guide": false
+    "guide": true
    },
    {
     "id": "mc_almonds",
@@ -9273,7 +9273,7 @@
    {
     "id": "bk_sooksiam",
     "name": "쑥시암(아이콘시암)",
-    "guide": false
+    "guide": true
    },
    {
     "id": "bk_iconsiam",
@@ -11060,7 +11060,7 @@
    {
     "id": "kz_nishi",
     "name": "니시 차야가이",
-    "guide": false
+    "guide": true
    },
    {
     "id": "kz_oyama",
@@ -11080,7 +11080,7 @@
    {
     "id": "kz_kazue",
     "name": "가즈에마치 차야가이",
-    "guide": false
+    "guide": true
    },
    {
     "id": "kz_gold",

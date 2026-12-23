@@ -2153,3 +2153,14 @@ html body .at-bad{border-color:#D92D20!important;box-shadow:0 0 0 1px #D92D20!im
 .kx .kx-more>summary::-webkit-details-marker{display:none}.kx .kx-more>summary::after{content:"";width:7px;height:7px;margin:-4px 0 0 8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
 .kx .kx-more[open]>summary::after{transform:rotate(225deg);margin-top:4px}
 .kx .kx-btn2{margin-top:2px;min-height:44px;line-height:44px}
+
+/* 2026-12-23 R1 추천 글: 답을 먼저(first), 사진과 버튼은 그다음 */
+.vx-first{margin:16px 0 20px;padding:18px 18px 8px;border:1px solid var(--at-line);border-radius:16px;background:#fff}
+html body.b .vx-first .vx-first-h{margin:0 0 6px!important;font-size:18px!important;font-weight:800;line-height:1.4!important;color:var(--at-ink)}
+.vx-first ul{list-style:none;margin:0!important;padding:0!important}
+.vx-first li{display:flex;gap:12px;margin:0!important;padding:11px 0!important;border-top:1px solid var(--at-line);font-size:15px;line-height:1.5}
+.vx-first li::before{display:none!important}
+.vx-first b{flex:none;width:84px;color:var(--at-brand);font-weight:700;background:none!important}
+.vx-first span{min-width:0;color:var(--at-ink);word-break:keep-all}
+.vx-first p:last-child{margin:0;padding:10px 0;font-size:14px;color:var(--at-sub)}
+html body.b .vx-top-hook{margin:14px 0 10px!important;text-align:center;font-size:16px!important;font-weight:700;line-height:1.45!important;color:var(--at-ink);word-break:keep-all;text-wrap:balance}

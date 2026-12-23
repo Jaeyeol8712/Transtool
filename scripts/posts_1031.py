@@ -242,6 +242,10 @@ POSTS_1031 = [
  "product": "동유럽 3개국 여행", "short": "동유럽 3개국", "brand": None, "hands_on": False,
  "link": "https://naver.me/FKGzHQWY",
  "direct": "https://brandconnect.naver.com/connect/1012165848554240",
+ "first": {"h": "8일이면 이렇게 돌아요", "rows": [
+     ("1~2일", "프라하 — 프라하성, 카를교"), ("3일", "체스키크룸로프 당일 — 프라하에서 약 3시간"),
+     ("4~5일", "빈 — 프라하에서 약 4시간"), ("6~8일", "부다페스트와 귀국 — 빈에서 약 2시간 40분")]},
+ "top_hook": "이 상품에는 네 도시가 모두 들어 있을까요?",
  "cta_hook": "🏰 프라하·빈·부다페스트, 이 일정에 어디까지 포함돼 있을까?",
  "keyword": "동유럽 3개국 여행 코스 추천",
  "sub_keywords": ["동유럽 3개국", "동유럽 여행 코스", "프라하 빈 부다페스트", "동유럽 여행 가격", "체스키크룸로프"],
@@ -252,7 +256,6 @@ POSTS_1031 = [
     "도시 간 이동 시간: 프라하에서 체스키크룸로프 약 3시간, 프라하에서 빈 약 4시간, 빈에서 부다페스트 약 2시간 40분",
     "나라별 통화와 입국: 체코 코루나, 오스트리아 유로, 헝가리 포린트, 세 나라 모두 솅겐 지역"),
  "body": [
-   hero("🏰", "프라하·빈·부다페스트<br>한 번에 묶으면 이렇게 돌아요", "동유럽 3개국 여행 코스 추천, 이동 시간과 준비물까지.", ["체코", "오스트리아", "헝가리", "솅겐"]),
    "<b>동유럽 3개국 여행 코스 추천</b> 8일 예시는 프라하에서 빈까지 약 4시간, 빈에서 부다페스트까지 약 2시간 40분을 옮겨 가는 순서예요. 도시마다 분위기가 다른 동유럽은 도시 간 이동이 가까워서 한 번에 묶기 좋아요. <b>동유럽 3개국 여행 코스 추천</b>으로는 체코·오스트리아·헝가리를 묶은 일정이 많이 쓰입니다. 프라하에서 시작해 빈을 거쳐 부다페스트로 내려가는 흐름이에요.",
    "{img1}",
    cards("동유럽 3개국 여행 코스 추천에서 꼭 넣는 명소", [
@@ -523,7 +526,7 @@ EXTRA_1031 = {
 # visitczechia.com·visithungary.com 전기 안내, oebb.at 프라하·부다페스트 노선(운행 간격).
 for _p in POSTS_1031:
     if _p["slug"] == "east-europe-3countries":
-        _p.update({"updated": "2026-12-12", "mag": True})
+        _p.update({"updated": "2026-12-23", "mag": True})
         _p["body"].insert(_p["body"].index("{img2}"), "<h2>동유럽 3개국 출발 전 정리표</h2><p>체코·오스트리아·헝가리는 모두 솅겐 지역이에요. EU와 각국 관광청 안내를 옮겼어요(2026년 12월 12일 확인).</p><div class='at-table'><table><thead><tr><th>항목</th><th>확인할 것</th></tr></thead><tbody><tr><td>동유럽 3개국 입국(EES)</td><td>솅겐 국경에서 얼굴 사진·지문 등을 기록, 2026년 4월 10일부터 전면 시행, 사전 신청은 필요 없음</td></tr><tr><td>솅겐 무비자 체류</td><td>단기 방문은 180일 중 90일 이내</td></tr><tr><td>여권 유효기간</td><td>솅겐 지역을 떠나는 날 뒤로 3개월 이상, 발급한 지 10년 이내</td></tr><tr><td>유럽 ETIAS</td><td>아직 시행 전, 시작일은 EU가 몇 달 전에 알림</td></tr><tr><td>체코·헝가리 콘센트</td><td>둘 다 230V, 헝가리는 C·F형</td></tr></tbody></table></div><h2>프라하·빈·부다페스트 기차 확인</h2><p>오스트리아 철도(ÖBB) 안내로는 빈에서 프라하까지 직행 열차(Railjet)가 2시간 간격, 빈에서 부다페스트까지 열차가 1시간 간격으로 다녀요. 공사나 시간표 개편이 있을 수 있으니 타는 날짜로 다시 조회하세요. 공식 안내는 <a href='https://home-affairs.ec.europa.eu/news/main-differences-between-ees-and-etias-what-travellers-need-know-2026-04-28_en' rel='noopener' target='_blank'>EU 집행위원회 EES·ETIAS 안내</a>, <a href='https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm' rel='noopener' target='_blank'>EU 입국 서류 안내</a>, <a href='https://www.oebb.at/en/reiseplanung-services/oebb-zugverbindungen/zugverbindungen-europa/budapest' rel='noopener' target='_blank'>ÖBB 부다페스트 노선</a>에서 볼 수 있어요.</p>")
 
 # 2026-12-15 보강 근거(이탈리아 스위스 9일): europa.eu/youreurope 비EU 국민 입국 서류, home-affairs.ec.europa.eu EES 전면 시행(2026-04-10),
