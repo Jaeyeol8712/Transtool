@@ -683,6 +683,10 @@ for _f in ("acquisition_tax_calculator.html", "unit_converter.html", "age_calcul
 for _f in ("spell_checker.html", "alcohol_calorie_calculator.html", "car_tax_calculator.html", "travel-fukuoka.html"):
     PAGES[_f]["updated"] = "2026-12-23"
 
+# 2026-12-23 업무판 C1·C3: 중국 무비자 2028년 말 연장 반영(제목 날짜 변경 대표 컨펌), 포천아트밸리 모노레일 개인 요금 (공식 확인 12-23)
+for _f in ("guide-china-visa-free-30-days.html", "guide-zhangjiajie-weather-prep.html", "travel-qingdao.html", "travel-pocheon.html", "visa_free_last_day_calculator.html"):
+    PAGES[_f]["updated"] = "2026-12-23"
+
 FOOD = [p for p in PAGES.values() if p["section"] == "food"]
 FOOD_OK = [p for p in FOOD if not p["research"]]
 TOOLS = [p for p in PAGES.values() if p["section"] == "tools"]

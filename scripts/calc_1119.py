@@ -72,12 +72,12 @@ add("visa_free_last_day_calculator", date=D, name="무비자 체류 마지막 �
     answer="나라마다 첫날을 세는 방법이 달라 <b>입국일을 1일째로 세는 쪽(더 빠른 날)</b>을 마감일로 잡는 편이 안전합니다. 11월 20일 입국, 30일 무비자면 입국일 포함 셈으로 <b>12월 19일</b>, 다음 날부터 세면 12월 20일이 마지막 날입니다. 권장 출국일은 하루 앞선 12월 18일입니다.",
     steps=["입국일을 넣습니다.", "가는 나라의 무비자 일수를 고르거나 직접 넣습니다.", "두 가지 마지막 날과 권장 출국일을 확인합니다."],
     formula="입국일 포함 셈: 마지막 날 = 입국일 + (허용 일수 − 1)<br>다음 날부터 셈: 마지막 날 = 입국일 + 허용 일수<br>권장 출국일 = 입국일 포함 마지막 날 − 1일",
-    body="<h2>한국 여권 무비자 일수 (2026.11.19 확인)</h2>"
-         + T(["나라", "무비자", "가이드"], [["중국", "30일 (2026.12.31 입국분까지)", "<a href='/guide-china-visa-free-30-days.html'>중국 무비자</a>"], ["필리핀", "30일", "<a href='/guide-philippines-etravel.html'>eTravel</a>"], ["베트남", "45일", "<a href='/guide-vietnam-evisa.html'>베트남 비자</a>"], ["대만", "90일", "<a href='/guide-taiwan-online-arrival-card.html'>TWAC</a>"], ["싱가포르", "보통 최대 90일", "<a href='/guide-singapore-sg-arrival-card.html'>SGAC</a>"], ["말레이시아", "90일", "<a href='/guide-malaysia-mdac.html'>MDAC</a>"]])
+    body="<h2>한국 여권 무비자 일수 (중국 2026.12.23 확인)</h2>"
+         + T(["나라", "무비자", "가이드"], [["중국", "30일 (2028.12.31까지)", "<a href='/guide-china-visa-free-30-days.html'>중국 무비자</a>"], ["필리핀", "30일", "<a href='/guide-philippines-etravel.html'>eTravel</a>"], ["베트남", "45일", "<a href='/guide-vietnam-evisa.html'>베트남 비자</a>"], ["대만", "90일", "<a href='/guide-taiwan-online-arrival-card.html'>TWAC</a>"], ["싱가포르", "보통 최대 90일", "<a href='/guide-singapore-sg-arrival-card.html'>SGAC</a>"], ["말레이시아", "90일", "<a href='/guide-malaysia-mdac.html'>MDAC</a>"]])
          + "<h2>예시</h2>"
          + T(["입국일", "허용", "입국일 포함 마지막 날", "다음 날부터 마지막 날"], [["2026.11.20", "30일", "12.19", "12.20"], ["2026.12.1", "45일", "2027.1.14", "2027.1.15"], ["2026.11.25", "90일", "2027.2.22", "2027.2.23"]])
          + "<h2>마지막 날은 '출국 완료' 기준</h2><p>밤 비행기가 자정을 넘겨 출발하면 다음 날 출국으로 기록됩니다. 마지막 날 밤 비행기는 피하고 하루 여유를 두세요. 무비자 일수는 바뀔 수 있어 출발 전에 외교부 해외안전여행에서 다시 확인합니다.</p>"
-         + SRC([("뉴스핌 — 중국 한국인 무비자 30일, 연장 검토 (2026.11.17)", "https://www.newspim.com/news/view/20261117001293"),
+         + SRC([("주토론토 중국총영사관 — 일방 무비자 2028년 12월 31일까지 연장 공지 (확인 2026.12.23)", "https://toronto.china-consulate.gov.cn/eng/zytzxx/202612/t20261202_12071291.htm"),
                 ("트립스토어 — 대만 90일 무비자 조건", "https://www.tripstore.kr/blog/%EB%8C%80%EB%A7%8C-%EB%B9%84%EC%9E%90-%EC%A1%B0%EA%B1%B4-%EC%A4%80%EB%B9%84%EB%AC%BC"),
                 ("주코타키나발루 분관 — 말레이시아 MDAC 안내", "https://overseas.mofa.go.kr/my-kk-ko/brd/m_27578/view.do?seq=13111")]),
     faq=[("무비자 30일은 입국일부터 세나요?", "나라마다 다릅니다. 입국일을 1일째로 세는 더 빠른 날을 마감으로 잡으면 안전합니다."),
