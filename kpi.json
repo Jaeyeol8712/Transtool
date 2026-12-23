@@ -233,7 +233,7 @@
    "position": null
   }
  ],
- "made": "2026-12-22T23:52:15.924Z",
+ "made": "2026-12-23T03:20:39.293Z",
  "range": "2026-12-16 ~ 2026-12-22",
  "prevRange": "2026-12-09 ~ 2026-12-15",
  "cur": {
@@ -771,69 +771,75 @@
     "impressions": 13,
     "clicks": 0,
     "position": 1
-   }
-  ],
-  "topDate": "2026-12-20",
-  "top": [
-   {
-    "page": "/travel.html",
-    "impressions": 8,
-    "clicks": 0,
-    "position": 3
    },
    {
-    "page": "/",
-    "impressions": 7,
+    "date": "2026-12-21",
+    "impressions": 11,
     "clicks": 0,
-    "position": 1
+    "position": 17.9
+   }
+  ],
+  "topDate": "2026-12-21",
+  "top": [
+   {
+    "page": "/",
+    "impressions": 5,
+    "clicks": 0,
+    "position": 19.6
    },
    {
     "page": "/tojeong_bigyeol_2027.html",
-    "impressions": 7,
+    "impressions": 3,
     "clicks": 0,
-    "position": 4.7
+    "position": 4.3
    },
    {
     "page": "/about.html",
-    "impressions": 5,
+    "impressions": 2,
     "clicks": 0,
     "position": 6
    },
    {
-    "page": "/caffeine_intake_calculator.html",
-    "impressions": 5,
-    "clicks": 0,
-    "position": 2.6
-   },
-   {
     "page": "/airport_departure_time_calculator.html",
-    "impressions": 4,
+    "impressions": 2,
     "clicks": 0,
     "position": 4
    },
    {
     "page": "/airport_transport_compare_calculator.html",
-    "impressions": 4,
+    "impressions": 2,
     "clicks": 0,
     "position": 3
    },
    {
+    "page": "/caffeine_intake_calculator.html",
+    "impressions": 2,
+    "clicks": 0,
+    "position": 2
+   },
+   {
     "page": "/chuncheon_skywalk_cable_ticket_calculator.html",
-    "impressions": 4,
+    "impressions": 2,
     "clicks": 0,
     "position": 6
    },
    {
     "page": "/damyang_ticket_family_calculator.html",
-    "impressions": 4,
+    "impressions": 2,
     "clicks": 0,
     "position": 2
    },
    {
-    "page": "/klink/",
-    "impressions": 4,
+    "page": "/freelancer_tax_calculator",
+    "impressions": 2,
     "clicks": 0,
-    "position": 7.8
+    "position": 7.5
+   },
+   {
+    "page": "/klink/",
+    "impressions": 2,
+    "clicks": 0,
+    "position": 8.5
    }
   ]
  },
