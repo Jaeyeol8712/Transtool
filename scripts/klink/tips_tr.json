@@ -1,0 +1,1398 @@
+{
+"gbg": {
+"en": [
+"Free entry if you wear a hanbok.",
+"Night openings run only in set periods in spring and autumn, by advance booking; closed Mon and Tue."
+],
+"zh": [
+"穿韩服可免费入场。",
+"夜间开放仅限上、下半年的特定时期，需提前预约，周一、周二不开放。"
+],
+"ja": [
+"韓服を着ると無料で入場できます。",
+"夜間観覧は上半期・下半期の期間限定で予約制、月・火曜は休みです。"
+]
+},
+"bukchon": {
+"en": [
+"Visitors may not enter the Bukchon-ro 11-gil area from 17:00 to 10:00 (fines apply).",
+"People live here: please don't sit on doorsteps or talk loudly."
+],
+"zh": [
+"北村路11街一带17:00至次日10:00禁止游客进入（违者罚款）。",
+"这里是居民区，请不要坐在门前台阶上或大声说话。"
+],
+"ja": [
+"北村路11キル一帯は17時～翌10時は観光客の立ち入りが禁止です（違反すると過料）。",
+"住民が暮らす町なので、玄関の階段に座ったり大声で話したりしないでください。"
+]
+},
+"cdg": {
+"en": [
+"Rear Garden tickets open online at 10:00 six days ahead; any left over are sold on site at 9:00 on the day.",
+"It is about a 10-minute walk from the palace gate to the garden gate, so arrive early."
+],
+"zh": [
+"后苑门票于参观日前6天上午10点起网上先到先得，余票当天上午9点现场出售。",
+"从昌德宫入口步行到后苑入口约10分钟，请提前到达。"
+],
+"ja": [
+"後苑は観覧日の6日前10時からオンライン先着予約で、残りは当日9時に現地で販売します。",
+"昌徳宮の入口から後苑の入口まで歩いて約10分なので、早めに入りましょう。"
+]
+},
+"insa": {
+"en": [
+"Closed on the day of Seollal and Chuseok.",
+"A gentle ramp runs from the courtyard to the rooftop, so you can walk the whole place without stairs."
+],
+"zh": [
+"春节和中秋节当天休息。",
+"从一楼庭院到屋顶由坡道相连，不用走楼梯就能逛完一圈。"
+],
+"ja": [
+"旧正月と秋夕の当日は休みです。",
+"1階の中庭から屋上まで坂道でつながり、階段なしで一周できます。"
+]
+},
+"museum": {
+"en": [
+"The permanent galleries close on the first Monday of March, June, September and December.",
+"If the first floor is crowded, start on floors 2 and 3 and work down."
+],
+"zh": [
+"3、6、9、12月的第一个周一常设展厅闭馆。",
+"一楼人多时，可以先看二、三楼再往下走。"
+],
+"ja": [
+"3・6・9・12月の第1月曜は常設展示館が休みです。",
+"1階が混んでいるときは、2・3階から見て下りてくると楽です。"
+]
+},
+"gwangjang": {
+"en": [
+"The food alley opens every day until 23:00; the fabric and hanbok shops close on Sundays.",
+"Prices and portions differ by stall, so compare the menu boards before you order."
+],
+"zh": [
+"小吃街全年无休，营业到23点；布料和韩服店周日休息。",
+"同一道菜各摊价格和分量不同，点餐前请比较菜单。"
+],
+"ja": [
+"屋台通りは年中無休で23時まで。生地・韓服の店は日曜休みです。",
+"同じメニューでも店ごとに値段と量が違うので、メニュー表を比べてから注文しましょう。"
+]
+},
+"mdfood": {
+"en": [
+"Stalls set up from about 17:00 on weekdays and 14:00 on weekends.",
+"Walk the whole street once first, then pick two to four snacks."
+],
+"zh": [
+"小摊平日约17点、周末约14点开始出摊。",
+"先走一圈看看，再挑2～4样，就能多尝几种。"
+],
+"ja": [
+"屋台は平日17時ごろ、週末14時ごろから並びます。",
+"まず端まで一周してから2～4品に絞ると、いろいろ味わえます。"
+]
+},
+"oliveyoung": {
+"en": [
+"Spend ₩15,000 or more and show your physical passport for an instant tax refund at the till.",
+"Instant refunds are capped at ₩1,000,000 per purchase and ₩5,000,000 per trip (as of January 2024)."
+],
+"zh": [
+"消费满15,000韩元并出示护照原件，结账时可直接退税。",
+"即时退税每次上限100万韩元，旅行期间合计500万韩元（2024年1月标准）。"
+],
+"ja": [
+"15,000ウォン以上の買い物でパスポート原本を見せると、会計時に免税になります。",
+"即時還付は1回100万ウォン、旅行中合計500万ウォンまでです（2024年1月基準）。"
+]
+},
+"garosu": {
+"en": [
+"Shop on the main street and eat in the side alleys.",
+"QR codes on the pavement open area guides in English, Japanese and Chinese."
+],
+"zh": [
+"购物逛主街，用餐去旁边的小巷，路线更顺。",
+"扫描人行道上的二维码，可查看英、日、中文周边介绍。"
+],
+"ja": [
+"買い物は大通り、食事は裏通りと分けると回りやすいです。",
+"歩道のQRコードを読み取ると、英・日・中国語で周辺案内が見られます。"
+]
+},
+"seongsu": {
+"en": [
+"Pop-up stores run for limited periods, so check what is on before you go.",
+"Queues are common near Seongsu Station exit 4; allow extra time."
+],
+"zh": [
+"快闪店都是限期活动，出发前请先确认正在进行的活动。",
+"圣水站4号出口一带常要排队，请预留时间。"
+],
+"ja": [
+"ポップアップは期間限定なので、行く前に開催中のものを確認しましょう。",
+"聖水駅4番出口側は行列ができやすいので、時間に余裕を。"
+]
+},
+"ddp": {
+"en": [
+"From November to February the DDP 365 light show plays for about 5 minutes on the hour and half hour from 18:00 (last 22:00, subject to change).",
+"For just a few pieces, retail malls such as Doota and Migliore are easier than the wholesale markets."
+],
+"zh": [
+"11月至2月，DDP 365灯光秀从18点起每逢整点和半点放映约5分钟（末场22点，可能变动）。",
+"只买一两件的话，斗山塔、Migliore等零售商场比批发市场方便。"
+],
+"ja": [
+"11～2月のDDP 365ライトは18時から毎時00分・30分に約5分ずつ上映します（最終22時、変更あり）。",
+"1、2着だけ買うなら、卸売市場よりドゥータやミリオレなどの小売ビルが便利です。"
+]
+},
+"hongdae": {
+"en": [
+"The free market runs only on Saturdays from March to November, 13:00–18:00.",
+"Red Road is about 2 km: start at Hongik Univ. Station and finish at Sangsu Station."
+],
+"zh": [
+"自由市场只在3月至11月每周六13:00～18:00举办。",
+"红路全长约2公里，从弘大入口站走到上水站就不用折返。"
+],
+"ja": [
+"フリーマーケットは3～11月の毎週土曜13～18時のみです。",
+"レッドロードは約2km。弘大入口駅から上水駅へ抜けると戻らずに済みます。"
+]
+},
+"thehyundai": {
+"en": [
+"Closing days change every month, so check the official website first.",
+"From Yeouido Station exit 3, an underground walkway of about 500 m leads straight to B2."
+],
+"zh": [
+"每月休息日不同，请先在官网确认。",
+"从汝矣岛站3号出口走地下自动步道约500米，可直达地下二层。"
+],
+"ja": [
+"休業日は毎月変わるので、公式サイトで確認しましょう。",
+"汝矣島駅3番出口から動く歩道で約500m、地下2階に直結しています。"
+]
+},
+"scafe": {
+"en": [
+"Some cafés open at 11:00, so after lunch is a safer time than early morning.",
+"Parking is limited to paid street and underground lots; the subway is easier."
+],
+"zh": [
+"有些咖啡馆11点才开门，午后去比清早更稳妥。",
+"周边只有收费停车位，坐地铁更方便。"
+],
+"ja": [
+"11時に開く店もあるので、朝早くより昼過ぎがおすすめです。",
+"周辺は有料駐車場だけなので、地下鉄が便利です。"
+]
+},
+"ikcafe": {
+"en": [
+"The alleys are narrow and busy at weekends; weekday daytime is easier.",
+"It is within walking distance of Changdeokgung Palace and Jongmyo Shrine."
+],
+"zh": [
+"巷子窄，周末拥挤，平日白天更舒服。",
+"离昌德宫和宗庙步行可到，参观后顺路去正好。"
+],
+"ja": [
+"路地が狭く週末は混むので、平日の昼が楽です。",
+"昌徳宮や宗廟から歩ける距離なので、見学のあとに寄れます。"
+]
+},
+"ycafe": {
+"en": [
+"From Hongik Univ. Station exit 3, walk along the park toward Gajwa Station.",
+"It borders homes, so keep noise down late at night."
+],
+"zh": [
+"从弘大入口站3号出口进入林荫道，朝加佐站方向走就是延南洞段。",
+"这里紧邻住宅区，深夜请保持安静。"
+],
+"ja": [
+"弘大入口駅3番出口から森の道に入り、加佐駅方面へ歩くと延南洞エリアです。",
+"住宅街に隣接しているので、夜遅くは静かにしましょう。"
+]
+},
+"kstar": {
+"en": [
+"From Apgujeong Rodeo Station exit 2, walk toward Cheongdam crossroads to see the GangnamDol figures in order.",
+"Agency buildings are workplaces: don't go in or block the doors."
+],
+"zh": [
+"从狎鸥亭罗德奥站2号出口朝清潭十字路口走，可依次看到GangnamDol。",
+"经纪公司是办公场所，请不要入内或堵住出入口。"
+],
+"ja": [
+"狎鷗亭ロデオ駅2番出口から清潭交差点へ歩くと、カンナムドルを順に見られます。",
+"事務所の建物は一般の会社なので、中に入ったり出入口をふさいだりしないでください。"
+]
+},
+"namsan": {
+"en": [
+"Go up 30 minutes before sunset to see both the sunset and the night view.",
+"The cable car runs until 23:00; check the bus or walking route if you stay late."
+],
+"zh": [
+"日落前30分钟上去，可以同时看到晚霞和夜景。",
+"缆车营业到23点，晚下山请先确认循环巴士或步行路线。"
+],
+"ja": [
+"日没の30分前に上ると、夕焼けと夜景を一度に見られます。",
+"ケーブルカーは23時まで。遅くなるなら循環バスや徒歩の道も確認しましょう。"
+]
+},
+"hangang": {
+"en": [
+"Arrive about 30 minutes before sunset to see dusk turn into night.",
+"Take your rubbish home (fines apply); fishing is banned throughout the park."
+],
+"zh": [
+"日落前约30分钟到江边，可以从晚霞一直看到夜景。",
+"请把垃圾带走（违者罚款），公园全区禁止钓鱼。"
+],
+"ja": [
+"日没の30分ほど前に着くと、夕焼けから夜景まで続けて見られます。",
+"ゴミは必ず持ち帰りましょう（過料あり）。公園内は釣り禁止です。"
+]
+},
+"lotte": {
+"en": [
+"Book a slot around sunset to see both day and night views.",
+"Tickets are timed; book ahead for weekends and evenings."
+],
+"zh": [
+"预约日落时段入场，可以同时看到白天和夜晚的景色。",
+"门票按时段入场，周末和晚上请提前网上预订。"
+],
+"ja": [
+"日没ごろの時間で予約すると、昼の景色と夜景を一度に楽しめます。",
+"入場は時間指定制なので、週末や夜は事前予約がおすすめです。"
+]
+},
+"cheong": {
+"en": [
+"The path closes for safety when it rains or the water rises.",
+"From Cheonggye Plaza toward Gwanggyo and Jangtonggyo you can see the best-lit part in 30–40 minutes."
+],
+"zh": [
+"下雨或水位上涨时，步道会因安全原因关闭。",
+"从清溪广场走向广桥、长通桥，30～40分钟就能看完灯光最集中的一段。"
+],
+"ja": [
+"雨や増水のときは安全のため遊歩道に入れません。",
+"清渓広場から広橋・長通橋へ歩くと、明かりの多い区間を30～40分で見られます。"
+]
+},
+"banpo": {
+"en": [
+"The fountain does not run from November to mid-March; you can still see the bridge lights.",
+"It is also cancelled in rain or strong wind."
+],
+"zh": [
+"11月至3月中旬喷泉停运，只能看桥上灯光。",
+"下雨或强风时也会停止。"
+],
+"ja": [
+"11月～3月中旬は噴水が休みで、橋のライトアップだけ見られます。",
+"雨や強風の日も中止になります。"
+]
+},
+"seoulforest": {
+"en": [
+"Some areas have their own hours, so check first if you go late.",
+"You can walk straight on to the Seongsu café streets."
+],
+"zh": [
+"部分区域开放时间不同，晚去请先确认。",
+"逛完公园可以直接步行到圣水洞咖啡街。"
+],
+"ja": [
+"一部の施設は利用時間が別なので、遅い時間に行くなら確認しましょう。",
+"公園のあと、聖水洞のカフェ通りまで歩けます。"
+]
+},
+"coex": {
+"en": [
+"Starfield Library is free, with about 600 foreign magazines to read.",
+"Lockers in the mall (three spots) will hold your bags."
+],
+"zh": [
+"星空图书馆免费，可以坐下看书，还有约600种外国杂志。",
+"商场内有3处寄存柜可以存放行李。"
+],
+"ja": [
+"ピョルマダン図書館は無料で、海外雑誌も約600種あります。",
+"荷物はモール内のロッカー（3か所）に預けられます。"
+]
+},
+"deoksugung": {
+"en": [
+"Seokjojeon Hall is open only by guided tour booked in advance.",
+"There is no car park, so take the subway."
+],
+"zh": [
+"石造殿内部只能通过提前预约的讲解参观。",
+"没有专用停车场，建议坐地铁。"
+],
+"ja": [
+"石造殿の内部は、事前予約の解説ツアーでのみ入れます。",
+"専用駐車場がないので、地下鉄が便利です。"
+]
+},
+"namdaemun": {
+"en": [
+"Many shops close on Sundays; go Monday to Saturday.",
+"Hours differ by shop, so visit before late afternoon."
+],
+"zh": [
+"周日很多店铺休息，建议周一至周六去。",
+"各店营业时间不同，最好在下午早些时候逛完。"
+],
+"ja": [
+"日曜は休む店が多いので、月～土曜に行きましょう。",
+"店ごとに営業時間が違うので、午後の早いうちに回ると安心です。"
+]
+},
+"lotteworld": {
+"en": [
+"Paid Magic Pass bookings in the app shorten the wait for popular rides.",
+"Some facilities may close for renewal between November 2026 and November 2027; check notices first."
+],
+"zh": [
+"在App预约付费Magic Pass，可以缩短热门项目的排队时间。",
+"2026年11月至2027年11月部分设施可能因翻新停用，请先查看公告。"
+],
+"ja": [
+"アプリで有料のマジックパスを予約すると、人気アトラクションの待ち時間を減らせます。",
+"2026年11月～2027年11月は改修で一部施設が使えないことがあるので、お知らせを確認しましょう。"
+]
+},
+"naksan": {
+"en": [
+"The path from Hyehwa Station exit 2 is the gentlest way up.",
+"Follow the wall down toward Dongdaemun for a night-view walk."
+],
+"zh": [
+"从惠化站2号出口经大学路上山最平缓。",
+"沿城墙往东大门方向下山，可以边走边看夜景。"
+],
+"ja": [
+"恵化駅2番出口から大学路側を上る道が一番なだらかです。",
+"城郭沿いに東大門方面へ下ると、夜景を見ながら歩けます。"
+]
+},
+"mangwon": {
+"en": [
+"Pack market food and picnic in Mangwon Hangang Park.",
+"Shops close at different times, so go between midday and early evening."
+],
+"zh": [
+"打包市场小吃，去望远汉江公园野餐很受欢迎。",
+"各店关门时间不同，建议白天到傍晚前去。"
+],
+"ja": [
+"市場の食べ物を持ち帰り、望遠漢江公園でピクニックするのが人気です。",
+"店ごとに閉まる時間が違うので、昼～夕方早めがおすすめです。"
+]
+},
+"noryangjin": {
+"en": [
+"Choose your fish at a stall and a restaurant upstairs will serve it; the table charge is separate.",
+"Blue signs sell live fish, pink signs sell frozen or fresh-chilled fish."
+],
+"zh": [
+"在摊位选好鱼，处理后送到楼上餐厅，餐厅另收上菜费和调料费。",
+"蓝色招牌卖活鱼，粉色招牌卖冷冻或冰鲜鱼。"
+],
+"ja": [
+"店で魚を選ぶとさばいて上の食堂へ届けてくれ、食堂では席料・薬味代が別にかかります。",
+"青い看板は活魚、ピンクの看板は冷凍・鮮魚の店です。"
+]
+},
+"seoul_national_folk_museum": {
+"en": [
+"It is next to Gyeongbokgung, so visit right after the palace.",
+"The Children's Museum has limited places per session; book first."
+],
+"zh": [
+"与景福宫相连，看完宫殿后顺路参观最方便。",
+"儿童博物馆每场限人数，请先预约。"
+],
+"ja": [
+"景福宮とつながっているので、宮殿のあとに寄ると歩く距離が短くなります。",
+"こども博物館は回ごとに定員があるので、先に予約しましょう。"
+]
+},
+"seoul_namsangol_hanok_village": {
+"en": [
+"Some weekends have traditional weddings or activities; check the calendar."
+],
+"zh": [
+"周末有时会举办传统婚礼或体验活动，请先看日程。"
+],
+"ja": [
+"週末は伝統婚礼や体験が開かれる日があるので、日程表を見てから行きましょう。"
+]
+},
+"seoul_seodaemun_prison_history": {
+"en": [
+"It is right by Dongnimmun Station.",
+"Some cell blocks are unheated, so dress warmly in winter."
+],
+"zh": [
+"就在独立门站前，坐地铁很方便。",
+"部分牢房没有暖气，冬天请穿暖和。"
+],
+"ja": [
+"独立門駅のすぐ前です。",
+"暖房のない獄舎があるので、冬は暖かい服装で。"
+]
+},
+"seoul_changgyeonggung_palace": {
+"en": [
+"The pond and the Grand Greenhouse are lit after dark.",
+"A gate links it to Changdeokgung, but you need a separate ticket."
+],
+"zh": [
+"天黑后春塘池和大温室的灯光很美。",
+"与昌德宫有门相通，但门票需另买。"
+],
+"ja": [
+"日が暮れると春塘池と大温室の明かりがきれいです。",
+"昌徳宮と門でつながっていますが、チケットは別です。"
+]
+},
+"seoul_war_memorial_korea": {
+"en": [
+"Allow at least two hours.",
+"The Children's Museum has bookable time slots."
+],
+"zh": [
+"展厅很大，至少预留2小时。",
+"儿童博物馆有预约时段，请提前确认。"
+],
+"ja": [
+"展示が広いので2時間は見ておきましょう。",
+"こども博物館は予約の時間があるので確認しましょう。"
+]
+},
+"seoul_seoul_botanic_park": {
+"en": [
+"The greenhouse is hot and humid, so wear layers.",
+"It connects directly to Magongnaru Station."
+],
+"zh": [
+"温室又热又湿，穿方便脱的外套比较好。",
+"与麻谷渡口站直接相连。"
+],
+"ja": [
+"温室は暑く湿度が高いので、脱ぎ着しやすい服装で。",
+"麻谷ナル駅に直結しています。"
+]
+},
+"seoul_mmca_seoul": {
+"en": [
+"Open late on Wednesdays and Saturdays.",
+"Parking is paid; walking from Anguk Station is easier."
+],
+"zh": [
+"周三和周六开放到晚上。",
+"停车收费，从安国站步行更方便。"
+],
+"ja": [
+"水曜と土曜は夜まで開いています。",
+"駐車は有料なので、安国駅から歩くのが便利です。"
+]
+},
+"seoul_seoul_museum_history": {
+"en": [
+"Open as usual when Monday is a public holiday.",
+"Gyeonghuigung Palace is right next door."
+],
+"zh": [
+"周一逢公休日时照常开放。",
+"旁边就是庆熙宫，可以一起逛。"
+],
+"ja": [
+"月曜が祝日の場合は開館します。",
+"すぐ隣の慶熙宮も一緒にどうぞ。"
+]
+},
+"seoul_yeouido_hangang_park": {
+"en": [
+"Bring a mat and a windbreaker to sit comfortably.",
+"Trains may skip the station on cherry-blossom and fireworks days."
+],
+"zh": [
+"带上野餐垫和防风外套会更舒服。",
+"樱花季和烟花节当天，地铁可能过站不停。"
+],
+"ja": [
+"レジャーシートと風よけの上着があると快適です。",
+"桜や花火大会の日は、地下鉄が通過することがあります。"
+]
+},
+"seoul_dream_forest": {
+"en": [
+"The observatory may close on Mondays; check first.",
+"You need a bus from the subway station."
+],
+"zh": [
+"展望台周一可能休息，请先确认。",
+"从地铁站还需换乘公交。"
+],
+"ja": [
+"展望台は月曜に休むことがあるので確認しましょう。",
+"地下鉄駅からはバスに乗り換えます。"
+]
+},
+"dakgalbi": {
+"en": [
+"Last orders can be around 21:50, so check before a late dinner."
+],
+"zh": [
+"有的店最后点餐约在21:50，晚去请先确认。"
+],
+"ja": [
+"ラストオーダーが21時50分ごろの店もあるので、遅い夕食は先に確認しましょう。"
+]
+},
+"bs_haeundae": {
+"en": [
+"The Blueline Park beach train leaves from Mipo at the east end."
+],
+"zh": [
+"东侧尾浦可以乘坐蓝线公园海滨列车。"
+],
+"ja": [
+"東側の尾浦からブルーラインパークの海辺列車が出ます。"
+]
+},
+"bs_gamcheon": {
+"en": [
+"People live here: please don't look into homes or speak loudly.",
+"The information centre sells an alley-tour map and stores luggage."
+],
+"zh": [
+"这里是居民区，请不要窥视住宅或大声喧哗。",
+"咨询处出售小巷导览地图，也可寄存行李。"
+],
+"ja": [
+"住民が暮らす村です。家の中をのぞいたり大声を出したりしないでください。",
+"案内センターで路地ツアーの地図販売と荷物預かりをしています。"
+]
+},
+"bs_jagalchi": {
+"en": [
+"Closed on the 1st, 3rd and 5th Tuesday of the month (some shops differ)."
+],
+"zh": [
+"每月第一、三、五个周二休息（各店可能不同）。"
+],
+"ja": [
+"毎月第1・3・5火曜が休みです（店により異なります）。"
+]
+},
+"bs_gwangan": {
+"en": [
+"It gets very crowded on drone-show and fireworks days; check the city's notices."
+],
+"zh": [
+"无人机表演和烟花节当天人很多，请查看官方公告。"
+],
+"ja": [
+"ドローンショーや花火大会の日はとても混むので、公式のお知らせを確認しましょう。"
+]
+},
+"bs_yonggung": {
+"en": [
+"There are many steps between the gate and the main hall.",
+"Come at sunrise to see the sun rise over the sea."
+],
+"zh": [
+"从入口到法堂台阶很多。",
+"日出时去，可以看到海上日出。"
+],
+"ja": [
+"入口から本堂まで階段が多いです。",
+"日の出に合わせて行くと、海から昇る朝日が見られます。"
+]
+},
+"bs_huinyeoul": {
+"en": [
+"People live here, so please walk around quietly."
+],
+"zh": [
+"这里是居民区，请安静参观。"
+],
+"ja": [
+"住民が暮らす村なので、静かに回りましょう。"
+]
+},
+"bs_centum": {
+"en": [
+"Check the department store's official notice for closing days."
+],
+"zh": [
+"休息日请查看百货公司官方公告。"
+],
+"ja": [
+"休業日は百貨店の公式案内を確認しましょう。"
+]
+},
+"bs_blueline": {
+"en": [
+"Beach train: ₩10,000 one ride (₩8,000 from Cheongsapo), ₩14,000 two rides. Sky Capsule: ₩50,000 for two people.",
+"You must get off at the end stations (Mipo and Songjeong)."
+],
+"zh": [
+"海滨列车单次10,000韩元（青沙浦出发8,000韩元），两次14,000韩元；天空胶囊2人50,000韩元。",
+"到终点站（尾浦、松亭）必须下车。"
+],
+"ja": [
+"海辺列車は1回券10,000ウォン（青沙浦発8,000ウォン）、2回券14,000ウォン。スカイカプセルは2人50,000ウォンです。",
+"終点（尾浦・松亭）では必ず降ります。"
+]
+},
+"bs_taejongdae": {
+"en": [
+"The Danubi train has been suspended since an accident in July 2026; check whether it has resumed.",
+"The full loop has slopes, so wear comfortable shoes."
+],
+"zh": [
+"Danubi小火车自2026年7月事故后停运，出发前请确认是否恢复。",
+"步行一圈有上坡，请穿舒适的鞋。"
+],
+"ja": [
+"タヌビ列車は2026年7月の事故後に運休しています。再開したか確認しましょう。",
+"一周すると上り坂があるので、歩きやすい靴で。"
+]
+},
+"bs_gukje": {
+"en": [
+"Many shops close on Sundays."
+],
+"zh": [
+"很多店铺周日休息。"
+],
+"ja": [
+"日曜に休む店が多いです。"
+]
+},
+"bs_songdo": {
+"en": [
+"The cable car stops in bad weather; notices are on its website."
+],
+"zh": [
+"天气恶劣时缆车停运，会在官网公告。"
+],
+"ja": [
+"悪天候のときはケーブルカーが止まり、公式サイトで告知されます。"
+]
+},
+"bs_dongbaek": {
+"en": [
+"Nurimaru APEC House closes on the first Monday of the month.",
+"Combine it with Haeundae Beach next door."
+],
+"zh": [
+"世峰楼每月第一个周一休息。",
+"可以和旁边的海云台海水浴场一起逛。"
+],
+"ja": [
+"ヌリマルは毎月第1月曜が休みです。",
+"すぐ隣の海雲台ビーチと一緒に回れます。"
+]
+},
+"bs_dalmaji": {
+"en": [
+"It is a winding hill road, so wear comfortable shoes."
+],
+"zh": [
+"这是弯曲的坡路，请穿好走的鞋。"
+],
+"ja": [
+"曲がりくねった坂道なので、歩きやすい靴で。"
+]
+},
+"busan_songjeong_beach": {
+"en": [
+"It is near the end of the beach-train line; you can follow the track to Cheongsapo."
+],
+"zh": [
+"离海滨列车终点很近，可以沿铁路走到青沙浦。"
+],
+"ja": [
+"海辺列車の終点に近く、線路沿いに青沙浦まで歩けます。"
+]
+},
+"busan_dadaepo_beach": {
+"en": [
+"Arrive 30 minutes before sunset to watch the colours change.",
+"It is right by Dadaepo Beach Station (Line 1)."
+],
+"zh": [
+"日落前30分钟到，可以看到晚霞颜色的变化。",
+"地铁1号线多大浦海水浴场站出来就到。"
+],
+"ja": [
+"日没の30分前に着くと、夕焼けの色の移り変わりを楽しめます。",
+"地下鉄1号線の多大浦海水浴場駅からすぐです。"
+]
+},
+"busan_igidae_coastal_walk": {
+"en": [
+"The full trail takes over two hours; for a short walk, do just the Dongsaengmal end.",
+"There are few lights, so finish before dark."
+],
+"zh": [
+"全程有起伏，需2小时以上；时间短可只走东生末一段。",
+"路灯少，请在天黑前走完。"
+],
+"ja": [
+"全区間は起伏があり2時間以上。短く歩くなら東生末側だけでも十分です。",
+"街灯が少ないので、日が暮れる前に終えましょう。"
+]
+},
+"busan_oryukdo_skywalk": {
+"en": [
+"You wear shoe covers; it may close in rain or strong wind."
+],
+"zh": [
+"需要套鞋套入场，下雨或强风时可能关闭。"
+],
+"ja": [
+"靴カバーを付けて入ります。雨や強風のときは閉まることがあります。"
+]
+},
+"busan_beomeosa_temple": {
+"en": [
+"Bus 90 from Beomeosa Station goes to the temple."
+],
+"zh": [
+"从梵鱼寺站乘90路公交可到寺前。"
+],
+"ja": [
+"梵魚寺駅から90番バスで寺の前まで行けます。"
+]
+},
+"busan_jeoryeong_coastal_walk": {
+"en": [
+"There are many steps; it is easier to start from the village above.",
+"The path is slippery when waves are high."
+],
+"zh": [
+"台阶较多，从村子往下走到海边比较省力。",
+"浪大时路面湿滑。"
+],
+"ja": [
+"階段が多いので、村から下りて海沿いを歩くと楽です。",
+"波が高い日は道がぬれて滑ります。"
+]
+},
+"busan_hwangnyeongsan_mountain": {
+"en": [
+"You can drive or take a taxi to the top, even at night.",
+"Winter nights are windy; bring an extra layer."
+],
+"zh": [
+"可以开车或打车上山，晚上去也方便。",
+"冬夜风大，请多带一件外套。"
+],
+"ja": [
+"車やタクシーで上まで行けるので、夜でも楽です。",
+"冬の夜は風が強いので、上着を多めに。"
+]
+},
+"busan_busan_citizens_park": {
+"en": [
+"It is close to Seomyeon and the Jeonpo café street."
+],
+"zh": [
+"离西面和田浦咖啡街很近。"
+],
+"ja": [
+"西面や田浦カフェ通りから近いです。"
+]
+},
+"busan_bosu_dong_book": {
+"en": [
+"Many bookshops close early, so go in the afternoon."
+],
+"zh": [
+"很多书店傍晚就关门，建议下午去。"
+],
+"ja": [
+"夕方に閉まる店が多いので、午後に行きましょう。"
+]
+},
+"busan_yongdusan_park": {
+"en": [
+"Take the escalator from Gwangbok-ro to avoid the climb."
+],
+"zh": [
+"从光复路乘扶梯上去，不用爬坡。"
+],
+"ja": [
+"光復路側のエスカレーターを使うと、坂を上らずに済みます。"
+]
+},
+"busan_cheongsapo_daritdol_observatory": {
+"en": [
+"Closed when rain, snow or strong-wind advisories are in force."
+],
+"zh": [
+"有雨、雪、强风预警时关闭。"
+],
+"ja": [
+"雨・雪・強風の注意報が出ると閉まります。"
+]
+},
+"busan_geumjeongsanseong_fortress": {
+"en": [
+"The cable car from Geumgang Park saves much of the climb.",
+"Start in the morning in winter; it gets dark early."
+],
+"zh": [
+"从金刚公园坐缆车可以少爬很多坡。",
+"冬天日落早，建议上午出发。"
+],
+"ja": [
+"金剛公園側のケーブルカーを使うと上りを減らせます。",
+"冬は日が短いので午前に始めましょう。"
+]
+},
+"busan_sea_life_busan": {
+"en": [
+"Weekend afternoons are busy; go at opening time or in the evening."
+],
+"zh": [
+"周末白天人多，建议开门时或傍晚去。"
+],
+"ja": [
+"週末の昼は混むので、開館直後か夕方がおすすめです。"
+]
+},
+"busan_korea_national_maritime": {
+"en": [
+"If Monday is a public holiday, it closes the next day instead."
+],
+"zh": [
+"周一逢公休日时，改为次日休馆。"
+],
+"ja": [
+"月曜が祝日の場合は翌日が休みです。"
+]
+},
+"busan_songdo_beach": {
+"en": [
+"It is about 3 km from Jagalchi Market."
+],
+"zh": [
+"距札嘎其市场约3公里。"
+],
+"ja": [
+"チャガルチ市場から約3kmです。"
+]
+},
+"busan_busan_museum_movies": {
+"en": [
+"Allow about an hour and a half, and arrive well before closing."
+],
+"zh": [
+"体验约需1个半小时，请在闭馆前尽早到。"
+],
+"ja": [
+"体験すると1時間半ほどかかるので、閉館前に余裕をもって。"
+]
+},
+"jj_seongsan": {
+"en": [
+"Closed on the first Monday of the month (the next day if it is a holiday)."
+],
+"zh": [
+"每月第一个周一休息（逢公休日则次日休息）。"
+],
+"ja": [
+"毎月第1月曜が休みです（祝日の場合は翌日）。"
+]
+},
+"jj_halla": {
+"en": [
+"Entry and descent times change by season; check the national park notice.",
+"You need crampons and winter gear in snow."
+],
+"zh": [
+"入山和下山时间随季节变化，请查看国立公园公告。",
+"冬天需要冰爪等冬季装备。"
+],
+"ja": [
+"入山・下山の時間は季節で変わるので、国立公園のお知らせを確認しましょう。",
+"冬はアイゼンなどの冬装備が必要です。"
+]
+},
+"jj_dongmun": {
+"en": [
+"It is near the airport, handy for souvenirs and tangerines on your last day."
+],
+"zh": [
+"离机场近，最后一天买纪念品和橘子很方便。"
+],
+"ja": [
+"空港に近く、最終日のお土産やみかんの買い物に便利です。"
+]
+},
+"jj_aewol": {
+"en": [
+"Take care on days with high waves."
+],
+"zh": [
+"浪大的日子请注意安全。"
+],
+"ja": [
+"波が高い日は気をつけましょう。"
+]
+},
+"jj_jusang": {
+"en": [
+"It is a short walk to the viewing deck, easy to fit into a Jungmun day."
+],
+"zh": [
+"走到观景台很近，适合安排在中文行程之间。"
+],
+"ja": [
+"展望デッキまで短い散歩なので、中文の予定の合間に入れやすいです。"
+]
+},
+"jj_sunset": {
+"en": [
+"Time it for sunset and stop only in marked parking areas."
+],
+"zh": [
+"请配合日落时间出发，只在指定停车区停车。"
+],
+"ja": [
+"日没に合わせて出発し、停車は指定の駐車スペースで。"
+]
+},
+"jj_udo": {
+"en": [
+"Ferries may be cancelled in bad weather; check with Seongsanpo terminal first."
+],
+"zh": [
+"天气不好时渡轮可能停航，请先向城山浦码头确认。"
+],
+"ja": [
+"天候により船が欠航することがあるので、城山浦ターミナルに確認しましょう。"
+]
+},
+"jj_hyeopjae": {
+"en": [
+"Changing rooms and showers are available in season."
+],
+"zh": [
+"有更衣室和淋浴设施（开放时间每年公布）。"
+],
+"ja": [
+"更衣室とシャワーがあります（利用期間は毎年告知）。"
+]
+},
+"jj_osulloc": {
+"en": [
+"In bad weather the garden tour moves indoors as media art."
+],
+"zh": [
+"天气不好时，花园导览会改为室内媒体艺术。"
+],
+"ja": [
+"天気が悪いと、ガーデンツアーは室内のメディアアート鑑賞に変わります。"
+]
+},
+"jj_seopji": {
+"en": [
+"It is a windy coast; bring a jacket."
+],
+"zh": [
+"海边风大，请带外套。"
+],
+"ja": [
+"風の強い海岸なので、上着があると安心です。"
+]
+},
+"jj_hamdeok": {
+"en": [
+"In 2026 swimming season was 24 June to 6 September; at other times plan a walk.",
+"Part of the Seoubong trail is unlit, so come down before dark."
+],
+"zh": [
+"2026年海水浴场开放期为6月24日至9月6日，其他时间以散步为主。",
+"犀牛峰步道部分路段没有灯，请在天黑前下山。"
+],
+"ja": [
+"2026年の海開きは6月24日～9月6日でした。それ以外は散歩中心に。",
+"犀牛峰の道は明かりのない区間があるので、暗くなる前に下りましょう。"
+]
+},
+"jj_woljeong": {
+"en": [
+"It is midway along the coast road from Hamdeok to Seongsan."
+],
+"zh": [
+"位于咸德到城山的海岸路中段，适合一起安排。"
+],
+"ja": [
+"咸徳から城山へ向かう海岸道路の途中なので、一緒に回れます。"
+]
+},
+"jj_bijarim": {
+"en": [
+"Last entry is 17:00."
+],
+"zh": [
+"最晚17点入场。"
+],
+"ja": [
+"入場は17時までです。"
+]
+},
+"jj_gamgyul": {
+"en": [
+"Check the tangerine-picking schedule with the museum first."
+],
+"zh": [
+"摘橘子体验请先向博物馆确认日程。"
+],
+"ja": [
+"みかん狩り体験は、先に博物館へ日程を確認しましょう。"
+]
+},
+"jeju_saryeoni_forest_path": {
+"en": [
+"In winter you must enter before noon.",
+"It can close in heavy rain or snow."
+],
+"zh": [
+"冬季须在中午前进入。",
+"大雨或大雪时可能关闭。"
+],
+"ja": [
+"冬は正午前に入る必要があります。",
+"大雨や大雪の日は閉まることがあります。"
+]
+},
+"jeju_yongduam_rock": {
+"en": [
+"It is close to the airport, good for your first or last day."
+],
+"zh": [
+"离机场近，适合安排在第一天或最后一天。"
+],
+"ja": [
+"空港に近いので、初日か最終日に入れると便利です。"
+]
+},
+"jeju_jeongbang_falls": {
+"en": [
+"In daytime sun you may see a rainbow in the spray.",
+"There are rocks and steps; wear non-slip shoes."
+],
+"zh": [
+"白天有阳光时，水雾中有时能看到彩虹。",
+"瀑布前是岩石和台阶，请穿防滑鞋。"
+],
+"ja": [
+"日の差す昼は、水しぶきに虹が見えることがあります。",
+"岩と階段なので滑りにくい靴で。"
+]
+},
+"jeju_cheonjeyeon_falls": {
+"en": [
+"In dry spells the first waterfall may not flow, but the pond is still beautiful."
+],
+"zh": [
+"雨水少时第一瀑布可能没有水，但池水颜色依然很美。"
+],
+"ja": [
+"雨の少ない時期は第1滝に水が落ちませんが、池の色は楽しめます。"
+]
+},
+"jeju_yongmeori_coast": {
+"en": [
+"It closes at high tide or in high waves; call on the morning of your visit.",
+"Wear flat shoes for the rocks."
+],
+"zh": [
+"涨潮或浪大时关闭，请当天早上电话确认。",
+"路面是岩石，请穿平底运动鞋。"
+],
+"ja": [
+"高波や満潮のときは閉まるので、当日の朝に電話で確認しましょう。",
+"岩の道なので底の平らな運動靴で。"
+]
+},
+"jeju_songaksan_trail": {
+"en": [
+"It is very windy; bring a windbreaker and hat in winter."
+],
+"zh": [
+"风很大，冬天请带防风外套和帽子。"
+],
+"ja": [
+"風が強いので、冬は風よけの上着と帽子を。"
+]
+},
+"jeju_saebyeol_oreum": {
+"en": [
+"The climb is short but steep.",
+"Silver grass is at its best in autumn."
+],
+"zh": [
+"上坡短但陡，请慢慢走。",
+"秋天的芒草最美。"
+],
+"ja": [
+"上りは短いですが急なので、ゆっくりどうぞ。",
+"ススキは秋が見ごろです。"
+]
+},
+"jeju_eco_land_theme": {
+"en": [
+"Getting off at each station takes two hours or more.",
+"In winter, check the last train time at the ticket office."
+],
+"zh": [
+"每站下车游玩需2小时以上。",
+"冬天请先在售票处确认末班车时间。"
+],
+"ja": [
+"駅ごとに降りると2時間以上かかります。",
+"冬は最終列車の時間を窓口で確認しましょう。"
+]
+},
+"jeju_jeju_stone_park": {
+"en": [
+"The outdoor route is long; wear comfortable shoes."
+],
+"zh": [
+"室外路线较长，请穿舒适的鞋。"
+],
+"ja": [
+"屋外の道が長いので、歩きやすい靴で。"
+]
+},
+"jeju_manjanggul_cave": {
+"en": [
+"It is cool and uneven inside; bring a jacket and trainers.",
+"It has closed for safety work before, so check that it is open."
+],
+"zh": [
+"洞内凉且地面不平，需要外套和运动鞋。",
+"曾因安全工程关闭，请先确认是否开放。"
+],
+"ja": [
+"洞窟内は涼しく足元がでこぼこなので、上着と運動靴が必要です。",
+"安全工事で閉まったことがあるので、開いているか確認しましょう。"
+]
+},
+"jeju_halla_arboretum": {
+"en": [
+"Close to the airport: a nice walk before you return a rental car."
+],
+"zh": [
+"离机场近，还租车前去散步正好。"
+],
+"ja": [
+"空港に近く、レンタカーを返す前の散歩にぴったりです。"
+]
+},
+"jeju_soesokkak_estuary": {
+"en": [
+"Boats stop in bad weather and sell out early on busy days."
+],
+"zh": [
+"天气不好时船停运，人多时会提早售完。"
+],
+"ja": [
+"船は天気が悪いと止まり、混む日は早く締め切られます。"
+]
+},
+"jeju_gwangchigi_beach": {
+"en": [
+"Go at low tide to see the rock shelves.",
+"The moss is very slippery."
+],
+"zh": [
+"退潮时去才能看到岩石景观。",
+"青苔非常滑，请小心。"
+],
+"ja": [
+"岩の景色は干潮のときに見られます。",
+"コケの上はとても滑ります。"
+]
+},
+"jeju_geumneung_beach": {
+"en": [
+"At low tide there are shallow pools good for children.",
+"It is a short walk from Hyeopjae Beach."
+],
+"zh": [
+"退潮时会形成适合孩子玩的浅水区。",
+"与挟才海滩步行可到。"
+],
+"ja": [
+"潮が引くと子どもが遊びやすい浅瀬ができます。",
+"挟才ビーチまで歩いて行けます。"
+]
+},
+"jeju_hueree_natural_park": {
+"en": [
+"Last entry in winter is 16:30."
+],
+"zh": [
+"冬季最晚16:30入场。"
+],
+"ja": [
+"冬の最終入場は16時30分です。"
+]
+},
+"jeju_aqua_planet_jeju": {
+"en": [
+"Check the show times first, then plan your route."
+],
+"zh": [
+"先看表演时间，再安排参观顺序。"
+],
+"ja": [
+"先に公演時間を見てから、回る順番を決めましょう。"
+]
+},
+"jeju_snoopy_garden": {
+"en": [
+"On windy days see the indoor part first."
+],
+"zh": [
+"风大的日子先看室内部分。"
+],
+"ja": [
+"風の強い日は室内から見ましょう。"
+]
+},
+"jeju_gimnyeong_beach": {
+"en": [
+"Swim only in the guarded area during the summer season."
+],
+"zh": [
+"夏季开放期间请在有救生员的区域游泳。"
+],
+"ja": [
+"海水浴は夏の開場期間に、監視員のいる区域で。"
+]
+},
+"jeju_pyoseon_beach": {
+"en": [
+"The beach almost disappears at high tide; check the tide times."
+],
+"zh": [
+"涨潮时沙滩几乎消失，请先查看潮汐时间。"
+],
+"ja": [
+"満潮には砂浜がほとんど消えるので、潮の時間を確認しましょう。"
+]
+},
+"jeju_seongeup_folk_village": {
+"en": [
+"People live in many of the houses; don't enter without permission."
+],
+"zh": [
+"很多房子有人居住，未经允许请勿入内。"
+],
+"ja": [
+"人が住む家が多いので、許可なく門の中に入らないでください。"
+]
+},
+"jeju_abu_oreum": {
+"en": [
+"The climb is short, good for a first oreum."
+],
+"zh": [
+"上坡很短，适合第一次爬小火山的人。"
+],
+"ja": [
+"上りが短く、初めてのオルムに向いています。"
+]
+},
+"jeju_gapado_island": {
+"en": [
+"Ferries don't run in strong wind; check that morning.",
+"You need ID to buy a ticket."
+],
+"zh": [
+"风大时不开船，请当天早上确认。",
+"购票需要身份证件。"
+],
+"ja": [
+"風が強いと船が出ないので、当日の朝に確認しましょう。",
+"乗船券の購入には身分証が必要です。"
+]
+},
+"jeju_marado_island": {
+"en": [
+"Your time on the island depends on the return ferry, so choose that first.",
+"There is no shade; bring a hat and jacket."
+],
+"zh": [
+"岛上停留时间由回程船决定，请先选好回程。",
+"没有遮阴处，请带帽子和外套。"
+],
+"ja": [
+"島にいる時間は帰りの船で決まるので、先に帰りの便を選びましょう。",
+"日陰がないので帽子と上着が必要です。"
+]
+},
+"jeju_oedolgae_rock": {
+"en": [
+"The view gets better further along the Olle trail.",
+"Stay behind the fence at the cliff edge."
+],
+"zh": [
+"沿偶来小路再往前走，风景更好。",
+"悬崖边请留在护栏内。"
+],
+"ja": [
+"オルレの道を先へ歩くと、景色がさらによくなります。",
+"崖の近くでは柵の内側から見ましょう。"
+]
+},
+"jeju_st_isidore_ranch": {
+"en": [
+"It is a working ranch: stay outside the fences."
+],
+"zh": [
+"这里是真正的牧场，请不要进入围栏。"
+],
+"ja": [
+"実際に家畜を育てる牧場なので、柵の中に入らないでください。"
+]
+},
+"jeju_jeju_43_peace": {
+"en": [
+"It is a place of remembrance; please keep your voice down."
+],
+"zh": [
+"这是追悼的场所，请保持安静。"
+],
+"ja": [
+"追悼の場所なので、静かに見学しましょう。"
+]
+}
+}
