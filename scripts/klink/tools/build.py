@@ -145,7 +145,7 @@ if around != 'null':
     spotv = hashlib.md5(json.dumps(_sp, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:8]
     _A['spots'] = {_id: {'s': {'photo': _v['s']['photo']}} for _id, _v in _sp.items() if (_v.get('s') or {}).get('photo')}
     around = json.dumps(_A, ensure_ascii=False, separators=(',', ':'))
-js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
+js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'triplog.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
 # 2026-12-23: 파일이 달라도 같은 이름을 두 번 만들면 화면이 통째로 안 뜬다 → 그 자리에서 멈춘다
 _seen = {}
 for _f in js:
@@ -161,6 +161,8 @@ static = (f'<main id="seo"><h1>K링크 — 여행 일정 플래너</h1><p>지도
           f'국내 {sum(1 for r in _ov if not r.get("ov"))}곳과 해외 {sum(1 for r in _ov if r.get("ov"))}개 도시를 실제 지도(OpenStreetMap)에서 고르고, 국내 여행·해외 여행·한국 방문에 맞춰 일정을 짭니다. 정보는 어라운드툴 여행 가이드·맛집 기록·명소 안내에서 옵니다.</p>'
           f'<h2>여행지</h2><ul>{_li}</ul><p><a href="/travel.html">어라운드툴 여행 가이드 전체</a></p></main>')
 _ivj = _jm.dumps(_iv)
+# 2026-12-23 '나만의 여행' 화면(src/trip.js)은 여행 중·다녀온 회원만 쓰므로 페이지에 싣지 않고 klink/trip.js 로 따로 둔다
+_tj = src('trip.js'); open(os.path.join(os.path.dirname(os.path.abspath(out)), 'trip.js'), 'w', encoding='utf-8').write(_tj); tripv = hashlib.md5(_tj.encode()).hexdigest()[:8]
 html = f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -193,7 +195,7 @@ html = f'''<!DOCTYPE html>
 <div id="k3boot" aria-hidden="true"><img src="/assets/brand/aroundtool-logo.webp" alt="" width="124" height="39"><i></i></div>
 {static}
 <script>(function(){{try{{var l=null;try{{l=(JSON.parse(localStorage.getItem('klink-v3')||'{{}}')||{{}}).lang}}catch(e){{}}if(!l&&!/^#course-/.test(location.hash)){{var n=(navigator.language||'en').toLowerCase();l=n.indexOf('zh')==0?'zh':n.indexOf('ja')==0?'ja':n.indexOf('ko')==0?'ko':'en'}}if(l&&l!=='ko'&&{_ivj}[l])document.write('<script src="/klink/i18n/'+l+'.js?v='+{_ivj}[l]+'"><\\/script>')}}catch(e){{}}}})();window.__PL_IV__={_ivj};</script>
-<script>window.__PLACES__={places};window.__GEO__={geo};window.__OV__={ov};window.__AROUND__=null;window.__SPOTREG__={json.dumps(spotreg)};window.__SPOTV__='{spotv}';window.__GEOV__='{geov}';window.__PLOV__='{plov}';</script>
+<script>window.__PLACES__={places};window.__GEO__={geo};window.__OV__={ov};window.__AROUND__=null;window.__SPOTREG__={json.dumps(spotreg)};window.__SPOTV__='{spotv}';window.__GEOV__='{geov}';window.__PLOV__='{plov}';window.__TRIPV__='{tripv}';</script>
 ''' + '\n'.join(f'<script>\n{src(f)}\n</script>' for f in js) + '\n</body>\n</html>\n'
 open(out, 'w', encoding='utf-8').write(html)
 print('bytes', len(html.encode('utf-8')))

@@ -237,7 +237,7 @@ const MapGL = (() => {
     if (!I) return; run(inst => { set3dRaw(inst, on);
       inst.map.easeTo({ pitch: on ? 55 : 0, zoom: on ? Math.max(inst.map.getZoom(), 15) : inst.map.getZoom(), padding: pads(), duration: 800 }); });
   }
-  return { glOK, mount, showKorea, showWorld, showRegion, showRoute, refresh, focusOn, zoomBy, onResize, set3d, gl: true,
+  return { STYLE, restyle, glOK, mount, showKorea, showWorld, showRegion, showRoute, refresh, focusOn, zoomBy, onResize, set3d, gl: true,
     get mode() { return mode; }, get host() { return I && I.el; } };
 })();
 

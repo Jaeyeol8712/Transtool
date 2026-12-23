@@ -283,7 +283,7 @@ export default {
     }
     // 회원 여행 이야기 (stories.js). 쓰기 요청은 우리 사이트에서만.
     if (req.method !== 'GET') { const o = req.headers.get('Origin') || ''; if (o && !ORIGINS.includes(o) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return json(req, { error: 'origin' }, 403); }
-    const st = await stories(req, env, url, p, { json, sb, newId });
+    const st = await stories(req, env, url, p, { json, sb, newId, cors });
     if (st) return st;
     return json(req, { error: 'not_found' }, 404);
   }

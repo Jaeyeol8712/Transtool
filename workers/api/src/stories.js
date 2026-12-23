@@ -35,7 +35,14 @@ async function countSince(env, path) {
   return +((r.headers.get('content-range') || '*/0').split('/')[1] || 0);
 }
 
-export async function stories(req, env, url, p, { json, sb, newId }) {
+/* 2026-12-23 K링크 '나만의 여행' 사진: 비공개 버킷 'klink-photos' 의 <회원id>/<사진id>. 본인만 올리고 보고 지운다. 공개 주소는 만들지 않는다.
+   개인정보처리방침 7일 전 공지(12-23)에 맞춰 2026-12-30 0시(한국)부터 받는다. 그 전에는 관리자만(시험용) */
+const KP_FROM = Date.parse('2026-12-30T00:00:00+09:00'), KP_MAX = 300, KP_DAY = 60;
+const kpObj = (env, path) => base(env) + '/storage/v1/object/klink-photos/' + path;
+async function kpList(env, uid) { const r = await fetch(base(env) + '/storage/v1/object/list/klink-photos', { method: 'POST', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefix: uid, limit: 1000 }) }); return r.ok ? (await r.json()).filter(f => f && f.name && f.id) : []; }
+async function kpDrop(env, uid, names) { for (let i = 0; i < names.length; i += 100) await fetch(base(env) + '/storage/v1/object/klink-photos', { method: 'DELETE', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefixes: names.slice(i, i + 100).map(n => uid + '/' + n) }) }); }
+
+export async function stories(req, env, url, p, { json, sb, newId, cors }) {
   // 카카오 로그인 시작: 돌아올 곳은 우리 도메인만
   if (p === '/auth/kakao' && req.method === 'GET') {
     const to = url.searchParams.get('to') || 'https://www.aroundtool.com/story/';
@@ -133,8 +140,38 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
     }
     if (req.method === 'DELETE') {
       await fetch(base(env) + '/storage/v1/object/klink', { method: 'DELETE', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefixes: [u.id + '.json'] }) });
+      await kpDrop(env, u.id, (await kpList(env, u.id)).map(f => f.name));   // '여행 기록 모두 지우기' → 나만의 여행 사진도
       return json(req, { ok: true });
     }
+  }
+  const kp = /^\/klink\/photo(?:\/([A-Za-z0-9]{8}))?$/.exec(p);
+  if (kp) {
+    const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
+    if (!kp[1] && req.method === 'POST') {
+      if (Date.now() < KP_FROM && !u.admin) return json(req, { error: 'not_yet', from: '2026-12-30' }, 403);
+      const ct = (req.headers.get('Content-Type') || '').split(';')[0];
+      if (!['image/jpeg', 'image/webp'].includes(ct)) return json(req, { error: 'type' }, 415);
+      const buf = await req.arrayBuffer(), h = new Uint8Array(buf.slice(0, 12));
+      if (!buf.byteLength || buf.byteLength > MAX_PHOTO) return json(req, { error: 'too_large' }, 413);
+      if (!(ct === 'image/jpeg' ? h[0] === 0xFF && h[1] === 0xD8 && h[2] === 0xFF : h[0] === 0x52 && h[1] === 0x49 && h[8] === 0x57 && h[9] === 0x45)) return json(req, { error: 'type' }, 415);
+      const L = await kpList(env, u.id), day = new Date(Date.now() - 864e5).toISOString();
+      if (L.length >= KP_MAX) return json(req, { error: 'full' }, 409);
+      if (L.filter(f => (f.created_at || '') > day).length >= KP_DAY) return json(req, { error: 'rate_limited' }, 429);
+      const id = newId(), put = () => fetch(kpObj(env, u.id + '/' + id), { method: 'POST', headers: hdr(env, { 'Content-Type': ct }), body: buf });
+      let r = await put();
+      if (r.status === 404 || r.status === 400) {   // 버킷이 아직 없으면 비공개로 만든다(처음 한 번)
+        await fetch(base(env) + '/storage/v1/bucket', { method: 'POST', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ id: 'klink-photos', name: 'klink-photos', public: false, file_size_limit: MAX_PHOTO, allowed_mime_types: ['image/jpeg', 'image/webp'] }) });
+        r = await put();
+      }
+      return r.ok ? json(req, { id }, 201) : json(req, { error: 'storage', status: r.status }, 502);
+    }
+    if (kp[1] && req.method === 'GET') {
+      const r = await fetch(kpObj(env, u.id + '/' + kp[1]), { headers: hdr(env) });
+      if (!r.ok) return json(req, { error: 'not_found' }, 404);
+      return new Response(r.body, { status: 200, headers: { ...cors(req), 'Content-Type': r.headers.get('content-type') === 'image/webp' ? 'image/webp' : 'image/jpeg', 'Cache-Control': 'private, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, noimageindex' } });
+    }
+    if (kp[1] && req.method === 'DELETE') { await kpDrop(env, u.id, [kp[1]]); return json(req, { ok: true }); }
+    return json(req, { error: 'method' }, 405);
   }
   if (p === '/me' && req.method === 'GET') {
     const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
@@ -252,6 +289,7 @@ export async function stories(req, env, url, p, { json, sb, newId }) {
     const r1 = await sb(env, `stories?user_id=eq.${u.id}`, { method: 'DELETE' });
     if (!r1.ok) return json(req, { error: 'db', status: r1.status }, 502);
     await fetch(base(env) + '/storage/v1/object/klink', { method: 'DELETE', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefixes: [u.id + '.json'] }) });   // K링크 계정 기록도 지움
+    await kpDrop(env, u.id, (await kpList(env, u.id)).map(f => f.name));   // 나만의 여행 사진도 지움
     const r2 = await fetch(base(env) + '/auth/v1/admin/users/' + u.id, { method: 'DELETE', headers: hdr(env) });
     if (!r2.ok) return json(req, { error: 'auth', status: r2.status }, 502);
     return json(req, { ok: true, photos: paths.length });
