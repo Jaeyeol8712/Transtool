@@ -23,7 +23,7 @@ V2_IC.theme = '<svg class="o" viewBox="0 0 24 24" aria-hidden="true" fill="none"
 function v3Splash() {
   /* 2026-12-19 14:08 대표: 그날 처음 열었을 때, 또는 창을 닫고 다시 왔을 때(새 세션) 나온다. 이야기에서 '가져오기'로 온 때와 같은 창 안에서 오갈 때는 안 나옴 */
   try {
-    if (/^#story=/.test(location.hash) || /[?&]from=/.test(location.search)) return false;
+    if (/^#story=/.test(location.hash) || /[?&](from|co)=/.test(location.search)) return false;
     const today = ymd(new Date()), seen = sessionStorage.getItem('klink-ses');
     sessionStorage.setItem('klink-ses', '1');
     if (seen && localStorage.getItem('klink-splash') === today) return false;
@@ -460,7 +460,8 @@ function v3Route() {
     const old = tp.content, cut = q => { const e = old.querySelector(q); if (!e) return ''; e.remove(); return e.outerHTML; }, all = q => [...old.querySelectorAll(q)].map(e => e.outerHTML).join('');
     const tlEl = old.querySelector('.tl');
     if (tlEl) tlEl.querySelectorAll('.ent').forEach(e => { const tm = (e.querySelector('.tm') || {}).textContent; e.querySelectorAll('.pill').forEach(x => { if (x.classList.contains('sug') || x.textContent.trim() === (tm || '').trim()) x.remove(); }); const g = e.querySelector('.tags'); if (g && !g.children.length) g.remove();
-      const op = e.querySelector('[data-act="openPlace"]'), my = op && PBY[op.dataset.v]; if (my && my.my) e.querySelector('.nm').insertAdjacentHTML('beforeend', `<span class="v3-my">${my.noloc ? (ko ? '위치 미정' : 'No location') : (ko ? '내가 넣음' : 'Added')}</span>`); });
+      const op = e.querySelector('[data-act="openPlace"]'), my = op && PBY[op.dataset.v]; const cb = op ? coTag(op.dataset.v) : ''; if (cb) e.querySelector('.nm').insertAdjacentHTML('beforeend', cb);
+      if (my && my.my && (my.noloc || !S.co)) e.querySelector('.nm').insertAdjacentHTML('beforeend', `<span class="v3-my">${my.noloc ? (ko ? '위치 미정' : 'No location') : (ko ? '내가 넣음' : 'Added')}</span>`); });
     const tl = tlEl ? tlEl.outerHTML : '', send = cut('.k-send,.k-gsend'), uns = P.unsched.filter(u => PBY[u.id]);
     const W = { ko: ['장소 더하기', '지도', '길찾기 앱', '더 보기', '이 날 순서 자동으로', '이 날 경비 추가', '숙소', '일정에 못 넣은 곳', '이동'], en: ['Add a place', 'Map', 'Map app', 'More', 'Auto-order this day', 'Add expense', 'Stay', 'Not scheduled', 'Moving'], zh: ['添加地点', '地图', '导航应用', '更多', '自动排序当天', '添加当天费用', '住宿', '未排入行程', '交通'], ja: ['場所を追加', '地図', '地図アプリ', 'その他', 'この日の順番を自動で', 'この日の費用を追加', '宿', '日程に入らなかった場所', '移動'] }[S.lang] || ['Add a place', 'Map', 'Map app', 'More', 'Auto-order this day', 'Add expense', 'Stay', 'Not scheduled', 'Moving'];
     const X = S.ui.dayX || '', xb = (k, t) => `<button type="button" class="btn ghost sm" data-act="v3X" data-v="${k}" aria-expanded="${X === k}">${esc(t)}</button>`;
@@ -483,7 +484,7 @@ function v3Route() {
     const dock = P.fixed ? `<div class="v3-dock"><button type="button" class="btn ghost" data-act="shareTrip">${esc(PSW()[2])}</button><button type="button" class="btn ghost" data-act="v3Unfix">${esc(PSW()[3])}</button></div>`
       : `<div class="v3-dock"><button type="button" class="btn ghost" data-act="v3Save">${esc(PSW()[4])}</button><button type="button" class="btn v3-fixbtn" data-act="v3Fix">${esc(PSW()[5])}</button></div>`;
     const saved = !P.fixed && hintOnce('save') ? `<p class="v3-saved">✓ ${ko ? '자동으로 임시저장돼요 · 마이 여행에서 이어서 볼 수 있어요' : esc(PSW()[6])}</p>` : '';
-    return `<div class="v3-plan">${head}${bar}${ban}${ai}${rt}${v3FitBox()}${cards}${unsH}${budgetFold(P)}${extra}${next}${saved}${guestLine()}${dock}</div>`;
+    return `<div class="v3-plan">${head}${bar}${coBar()}${ban}${ai}${rt}${v3FitBox()}${cards}${unsH}${budgetFold(P)}${extra}${next}${saved}${guestLine()}${dock}</div>`;
   };
 }
 

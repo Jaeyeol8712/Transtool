@@ -771,7 +771,7 @@ function cloudPush(now) {
 }
 function cloudPull() {   // 열 때 계정 기록이 이 기기보다 새로우면 그것으로 바꾼다. 계정이 비어 있으면 이 기기 기록을 올린다.
   if (!MEMBER || /[?&]trip=/.test(location.search)) return;
-  kToken().then(t => t && fetch(K_API + '/klink/state', { headers: { Authorization: 'Bearer ' + t } })).then(r => r && r.ok ? r.json() : null).then(j => {
+  return kToken().then(t => t && fetch(K_API + '/klink/state', { headers: { Authorization: 'Bearer ' + t } })).then(r => r && r.ok ? r.json() : null).then(j => {
     if (!j) return;
     const d = idNow(j.data);
     if (!d || d.v !== 3) { if (S.saved.length || S.plan || (S.trips || []).length) cloudPush(true); return; }
@@ -779,12 +779,13 @@ function cloudPull() {   // 열 때 계정 기록이 이 기기보다 새로우�
     const base = DEFAULT(), ui = S.ui;
     S = Object.assign(base, d, { trip: Object.assign(base.trip, d.trip || {}), ui: Object.assign(base.ui, ui, { sel: null }) });
     myReg(S.my);
-    S.saved = S.saved.filter(id => PBY[id] || !OV_READY);
+    S.saved = S.saved.filter(id => PBY[id] || !OV_READY); coReset();
     try { STORE.setItem(KEY3, stateJSON()); } catch (e) {}
     try { renderAll(); } catch (e) {}
   }).catch(() => {});
 }
-setTimeout(cloudPull, 600);
+let PULLED = null; const pullOnce = () => PULLED || (PULLED = Promise.resolve(cloudPull()));   // 같이 고치기 링크(co.js)는 계정 기록을 먼저 받고 연다
+setTimeout(pullOnce, 600);
 
 /* ── 비회원: 탭을 닫으면 기록이 사라진다는 안내 (처음 저장할 때 한 번) + 나갈 때 브라우저 확인창 ── */
 const GUEST_T = {
@@ -812,7 +813,7 @@ function guestNote() {
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-guest-login]'); if (!a) return;
   LEAVING_OK = true; try { sessionStorage.setItem('story_next', '/klink/'); } catch (x) {} track('klink_guest_login', {}); }, true);
 window.addEventListener('beforeunload', e => {
-  if (MEMBER || LEAVING_OK || !(S.saved.length || S.plan)) return;
+  if (MEMBER || LEAVING_OK || !(S.saved.length || S.plan) || (S.co && S.co.u && !CO.off && !tripList().length)) return;
   e.preventDefault(); e.returnValue = '';   // 브라우저 기본 '페이지를 나가시겠어요?' 창 (문구는 브라우저가 정한다)
 });
 

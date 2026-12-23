@@ -145,7 +145,7 @@ if around != 'null':
     spotv = hashlib.md5(json.dumps(_sp, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:8]
     _A['spots'] = {_id: {'s': {'photo': _v['s']['photo']}} for _id, _v in _sp.items() if (_v.get('s') or {}).get('photo')}
     around = json.dumps(_A, ensure_ascii=False, separators=(',', ':'))
-js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'triplog.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
+js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'triplog.js', 'co.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
 # 2026-12-23: 파일이 달라도 같은 이름을 두 번 만들면 화면이 통째로 안 뜬다 → 그 자리에서 멈춘다
 _seen = {}
 for _f in js:

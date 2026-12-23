@@ -25,7 +25,7 @@ function init() {
   { const pre = () => (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => klLibs()); document.readyState === 'complete' ? pre() : window.addEventListener('load', pre); }   // K5: 화면이 다 뜬 뒤 지도 도구를 미리 받아 지도 탭도 바로 열리게
   if (v3Splash()) v2Splash();   // 2026-12-19 대표: 인트로는 이 기기에서 처음 한 번만, 사이트 안에서 오가면 안 나옴 (2026-12-07 리디자인: 첫 안내 창 대신 시작 화면 (2026-12-14: 열 때마다)
   if (RESTORED && S.saved.length) toast(KL_UX().resumed(S.saved.length));
-  Share.boot();
+  Share.boot(); coBoot();
 }
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
@@ -41,7 +41,7 @@ function ovNeeded() {
   if (OV_READY) return false;
   const h = (location.hash || '').slice(1).replace(/^course-(.+)-\d+$/, '$1');
   if (h === 'overseas' || (REGIONS[h] && isOv(h)) || (h && !PBY[h] && !REGIONS[h] && /_/.test(h))) return true;
-  if (/[?&]trip=/.test(location.search)) return true;
+  if (/[?&](trip|co)=/.test(location.search)) return true;
   if (S.ui && (S.ui.scope === 'ov' || (S.ui.r && isOv(S.ui.r)))) return true;
   const ids = [...(S.saved || []), ...(S.order || [])];
   if (S.plan && S.plan.days) for (const d of S.plan.days) { if (isOv(d.r)) return true; for (const x of d.stops || []) if (x.id) ids.push(x.id); }

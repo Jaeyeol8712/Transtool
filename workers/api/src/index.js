@@ -2,6 +2,7 @@
 // POST /trips  {일정 JSON} → {id}     GET /trips/:id → {data}     GET /health
 // 비밀값(SUPABASE_URL, SUPABASE_SECRET_KEY)은 GitHub Secrets → 배포 때 Workers secret으로만 들어간다.
 import { stories } from './stories.js';
+import { co } from './co.js';
 const ORIGINS = ['https://www.aroundtool.com', 'https://aroundtool.com'];
 const MAX_BYTES = 18000, DAY_LIMIT = 50;
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
@@ -272,6 +273,11 @@ export default {
       const row = { id: newId(), q, region: /^\w{1,30}$/.test(b.region || '') ? b.region : null, nights: int(b.nights, 0, 10), people: int(b.people, 1, 20), comp: ['solo', 'friend', 'couple', 'family', 'kids'].includes(b.comp) ? b.comp : null, wish: clean(b.wish, 60) || null, days, src: ['ai', 'rule', 'fail'].includes(b.src) ? b.src : 'ai', taken: b.taken === true };
       const r = await sb(env, 'ai_searches', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(row) });
       return r.ok ? json(req, { id: row.id }, 201) : json(req, { error: 'db', status: r.status }, 502);
+    }
+    if (p === '/co' || p.startsWith('/co/')) {   // 2026-12-23 K16: 친구와 같이 고치기 (co.js). 쓰기는 우리 사이트에서만
+      const o = req.headers.get('Origin') || '';
+      if (req.method !== 'GET' && o && !ORIGINS.includes(o) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return json(req, { error: 'origin' }, 403);
+      const r = await co(req, env, p, { json, sb, sha }); if (r) return r;
     }
     const m = /^\/trips\/([A-Za-z0-9]{8})$/.exec(p);
     if (m && req.method === 'GET') {

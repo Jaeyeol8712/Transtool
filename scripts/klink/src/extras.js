@@ -81,7 +81,7 @@ const TRIP_T = {
   ja: { my: 'マイ旅行', n: n => `マイ旅行 ${n}`, title: 'マイ旅行', sub: 'この端末に保存した旅行です。タップで開きます。', now: '表示中の旅行', open: '開く', del: '削除', sure: '本当に削除', new: '新しい旅行を始める', empty: 'まだ場所がありません', spots: n => `${n}か所`, planned: '日程あり', max: '旅行は10件まで保存できます。不要な旅行を削除してください。', started: '新しい旅行を始めました', opened: '旅行を開きました' }
 };
 const TT = () => TRIP_T[S.lang] || TRIP_T.en;
-const TRIP_KEYS = ['trip', 'saved', 'order', 'orderManual', 'plan', 'stayOv', 'check', 'exp', 'log'];   // log: 나만의 여행 기록(12-23)
+const TRIP_KEYS = ['trip', 'saved', 'order', 'orderManual', 'plan', 'stayOv', 'check', 'exp', 'log', 'course', 'co'];   // log: 나만의 여행 기록(12-23)
 const tripId = () => S.tripId || (S.tripId = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
 function tripSnap() { const o = { id: tripId(), at: Date.now() }; TRIP_KEYS.forEach(k => { if (S[k] !== undefined) o[k] = JSON.parse(JSON.stringify(S[k])); }); return o; }
 function tripList() { if (!Array.isArray(S.trips)) S.trips = []; return S.trips; }

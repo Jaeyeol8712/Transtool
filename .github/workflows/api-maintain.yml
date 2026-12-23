@@ -17,8 +17,11 @@ jobs:
         run: |
           U="${SUPABASE_URL%/}/rest/v1/trips"; Y=$(date -u -d '-365 days' +%FT%TZ)
           H=(-H "apikey: $K" -H "Authorization: Bearer $K")
-          curl -s "${H[@]}" "$U?select=*&order=created_at" -o trips-backup.json
+          curl -s "${H[@]}" "$U?select=*&data-%3E%3Eco=is.null&order=created_at" -o trips-backup.json
           echo "백업 $(jq length trips-backup.json)건"
+          # 저장소가 공개라 아티팩트를 남이 받을 수 있다 → 잠가서 올린다(2026-12-23). 풀기: openssl enc -d -aes-256-cbc -pbkdf2 -pass env:K -in trips-backup.enc
+          # 친구와 같이 고치는 일정(이름이 들어 있음)은 백업에 넣지 않는다: 끝내면 바로 사라져야 한다
+          openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:K -in trips-backup.json -out trips-backup.enc && rm trips-backup.json
           curl -s -o /dev/null -w "오래된 일정 삭제: %{http_code}\n" -X DELETE "${H[@]}" \
             "$U?or=(and(last_viewed_at.is.null,created_at.lt.$Y),last_viewed_at.lt.$Y)"
           # 떠몽이 질문 기록은 1년 뒤 지운다(내용은 로그에 찍지 않음)
@@ -26,5 +29,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: trips-backup
-          path: trips-backup.json
+          path: trips-backup.enc
           retention-days: 90

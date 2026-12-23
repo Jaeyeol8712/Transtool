@@ -51,6 +51,18 @@ jobs:
             [ -n "$LI" ] && echo "AI 기록 확인(시험 줄): $(curl -s "${SUPABASE_URL%/}/rest/v1/ai_searches?id=eq.$LI&select=q,region,days,src,taken" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY")"
             [ -n "$LI" ] && curl -s -o /dev/null -X DELETE "${SUPABASE_URL%/}/rest/v1/ai_searches?id=eq.$LI" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY"
             echo "AI 시험 줄 남은 수: $(curl -s "${SUPABASE_URL%/}/rest/v1/ai_searches?q=like.__test__*&select=id" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY" | jq length) / 요약 보기: $(curl -s -o /dev/null -w '%{http_code}' "${SUPABASE_URL%/}/rest/v1/ai_search_summary?limit=1" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY")"
+            # 같이 고치기(co.js): 만들기 → 친구 들어옴 → 고침 → 옛 번호로 고치면 409 → 그때 일정 → 끝내기 → 404
+            cq() { curl -s -w ' [%{http_code}]' -X "$1" "$B/co$2" -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' ${3:+-d "$3"}; }
+            SN='{"trip":{"start":"2027-01-02","end":"2027-01-03"},"saved":["__test__"],"plan":null}'; SN2='{"trip":{"start":"2027-01-02","end":"2027-01-03"},"saved":["__test__","gj_bulguksa"],"plan":null}'
+            CO=$(curl -s -X POST $B/co -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d "{\"n\":\"시험\",\"snap\":$SN}"); CI=$(echo "$CO" | jq -r '.id // empty'); CK=$(echo "$CO" | jq -r '.key // empty'); CU=$(echo "$CO" | jq -r '.u // empty')
+            echo "같이 만들기: $(echo "$CO" | jq -c '{v,rev,n:(.people|length),e:.error,s:.status}')"
+            if [ -n "$CI" ]; then
+              echo "같이 들어옴: $(cq POST /$CI/join '{"n":"친구"}' | sed 's/ \[.*//' | jq -c '{v,rev,n:(.people|length)}')"
+              echo "같이 고침: $(cq PUT /$CI "{\"rev\":1,\"u\":\"$CU\",\"snap\":$SN2,\"ops\":[{\"k\":\"add\",\"id\":\"gj_bulguksa\",\"c\":1}],\"by\":{\"gj_bulguksa\":\"$CU\"}}" | sed 's/ \[.*//' | jq -c '{v,rev,ops:.log[-1].ops}')"
+              echo "같이 충돌: $(cq PUT /$CI "{\"rev\":1,\"u\":\"$CU\",\"snap\":$SN}" | grep -o '\[...\]$')"
+              echo "같이 안 바뀜: $(cq GET "/$CI?v=3") / 그때 일정: $(cq GET /$CI/at/1 | grep -o '\[...\]$') / 틀린 열쇠: $(cq DELETE /$CI '{"key":"x"}' | grep -o '\[...\]$')"
+              echo "같이 끝냄: $(cq DELETE /$CI "{\"key\":\"$CK\"}") / 뒤에 열기: $(cq GET /$CI | grep -o '\[...\]$')"
+            fi
             D=$(curl -s -o /dev/null -w '%{http_code}' -X DELETE "${SUPABASE_URL%/}/rest/v1/trips?id=eq.$ID" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY")
             echo "시험 데이터 삭제: $D"
             echo "AI 떠몽이: $(curl -s -X POST $B/ai/mong -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d '{"mbti":"ENTP","name":"바람 따라 탐험가 떠몽이","region":"제주","days":[["협재해변","애월 카페거리","새별오름"],["성산일출봉","우도"]]}')"
