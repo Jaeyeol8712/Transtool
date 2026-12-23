@@ -1856,13 +1856,16 @@ KLINK_COURSE_ALIAS = {
 }
 
 
+KLINK_BULK = set(json.load(open("scripts/klink/build/place_sources.json", encoding="utf-8"))) if os.path.exists("scripts/klink/build/place_sources.json") else set()
+
+
 def klink_courses(rid, P):
     """여행 가이드의 일정(ul.days)을 K링크 장소 id 순서로 바꾼 추천 코스."""
     f = f"travel-{rid}.html"
     g = guide_parts(f) if f in PAGES else None
     if not g or not g["days"]:
         return klink_auto_course(rid, P)
-    mine = [p for p in P if p["r"] == rid]
+    mine = sorted([p for p in P if p["r"] == rid], key=lambda p: p["id"] in KLINK_BULK)   # '수족관'처럼 짧은 말은 전부터 있던 장소와 먼저 잇는다
     def match(tok):
         tok = tok.strip()
         core = re.sub(r"\s*(산책|야경|구경|관람|투어|출발|도착)$", "", tok)
@@ -1892,7 +1895,8 @@ def klink_courses(rid, P):
             if i and i not in ids and not any(i in d["ids"] for d in cur["days"]):
                 ids.append(i)
         cur["days"].append({"d": dn, "t": dt, "ids": ids})
-    out = [c for c in out if sum(len(d["ids"]) for d in c["days"]) >= 3]
+    # 2026-12-23 한꺼번에 넣은 장소(place_sources.json) 때문에 글에 보이는 대표 코스가 바뀌지 않게, 코스를 고를 때는 그 전부터 있던 장소로 센다(담기는 장소에는 새 장소도 들어감)
+    out = [c for c in out if sum(i not in KLINK_BULK for d in c["days"] for i in d["ids"]) >= 3] or [c for c in out if sum(len(d["ids"]) for d in c["days"]) >= 3]
     return out or klink_auto_course(rid, P)
 
 
@@ -1902,6 +1906,7 @@ def klink_auto_course(rid, P):
     import math
     if not any(p["r"] == rid for p in P):   # 해외 장소는 K링크 places.json 에 있다
         P = json.load(open("scripts/klink/build/places.json", encoding="utf-8"))
+    P = [p for p in P if p["id"] not in KLINK_BULK]
     mine = [p for p in P if p["r"] == rid and not p.get("far")] or [p for p in P if p["r"] == rid]
     if len(mine) < 3:
         return []

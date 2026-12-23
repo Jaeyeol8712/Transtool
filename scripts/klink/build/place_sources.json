@@ -1,0 +1,2206 @@
+{
+"seoul_national_folk_museum": [
+"/kor/culture/130536",
+"2026-11-25"
+],
+"seoul_namsangol_hanok_village": [
+"/kor/tourspot/126747",
+"2026-12-18"
+],
+"seoul_seodaemun_prison_history": [
+"/kor/culture/130152",
+"2026-12-18"
+],
+"seoul_changgyeonggung_palace": [
+"/kor/tourspot/2606158",
+"2026-10-19"
+],
+"seoul_war_memorial_korea": [
+"/kor/culture/130431",
+"2026-12-18"
+],
+"seoul_seoul_botanic_park": [
+"/kor/tourspot/2589349",
+"2026-12-18"
+],
+"seoul_mmca_seoul": [
+"/kor/culture/1934593",
+"2026-12-18"
+],
+"seoul_seoul_museum_history": [
+"/kor/culture/130361",
+"2026-12-18"
+],
+"seoul_yeouido_hangang_park": [
+"/kor/tourspot/1059479",
+"2026-12-18"
+],
+"seoul_dream_forest": [
+"/kor/tourspot/822384",
+"2026-12-18"
+],
+"seoul_bongeunsa_temple": [
+"/kor/tourspot/126504",
+"2026-12-18"
+],
+"seoul_jongmyo_shrine": [
+"/kor/tourspot/126510",
+"2026-12-18"
+],
+"seoul_seokchon_lake": [
+"/kor/tourspot/754052",
+"2026-12-18"
+],
+"busan_songjeong_beach": [
+"/kor/tourspot/126080",
+"2026-12-18"
+],
+"busan_dadaepo_beach": [
+"/kor/tourspot/126079",
+"2026-12-18"
+],
+"busan_igidae_coastal_walk": [
+"/kor/leisure/3008212",
+"2026-12-18"
+],
+"busan_oryukdo_skywalk": [
+"/kor/tourspot/1940208",
+"2026-12-18"
+],
+"busan_beomeosa_temple": [
+"/kor/tourspot/126148",
+"2026-12-18"
+],
+"busan_jeoryeong_coastal_walk": [
+"/kor/tourspot/252561",
+"2026-12-18"
+],
+"busan_hwangnyeongsan_mountain": [
+"/kor/tourspot/128290",
+"2026-11-12"
+],
+"busan_busan_citizens_park": [
+"/kor/tourspot/2663341",
+"2026-12-18"
+],
+"busan_bosu_dong_book": [
+"/kor/tourspot/1608633",
+"2026-12-18"
+],
+"busan_yongdusan_park": [
+"/kor/tourspot/126121",
+"2026-12-18"
+],
+"busan_cheongsapo_daritdol_observatory": [
+"/kor/tourspot/2607943",
+"2026-12-18"
+],
+"busan_geumjeongsanseong_fortress": [
+"/kor/tourspot/126196",
+"2026-12-18"
+],
+"busan_sea_life_busan": [
+"/kor/culture/229912",
+"2026-12-18"
+],
+"busan_korea_national_maritime": [
+"/kor/culture/1825843",
+"2026-12-18"
+],
+"busan_songdo_beach": [
+"/kor/tourspot/126122",
+"2026-12-18"
+],
+"busan_busan_museum_movies": [
+"/kor/tourspot/2554068",
+"2026-12-18"
+],
+"busan_amisan_observatory": [
+"/kor/tourspot/2733473",
+"2026-12-21"
+],
+"jeju_saryeoni_forest_path": [
+"/kor/leisure/2414827",
+"2026-12-18"
+],
+"jeju_yongduam_rock": [
+"/kor/tourspot/3061701",
+"2026-12-18"
+],
+"jeju_jeongbang_falls": [
+"/kor/tourspot/126437",
+"2026-12-18"
+],
+"jeju_cheonjeyeon_falls": [
+"/kor/tourspot/126439",
+"2026-12-18"
+],
+"jeju_sanbangsan_mountain": [
+"/kor/tourspot/127861",
+"2026-12-18"
+],
+"jeju_yongmeori_coast": [
+"/kor/tourspot/228854",
+"2026-12-18"
+],
+"jeju_songaksan_trail": [
+"/kor/tourspot/3013283",
+"2026-05-14"
+],
+"jeju_saebyeol_oreum": [
+"/kor/tourspot/572973",
+"2026-07-22"
+],
+"jeju_eco_land_theme": [
+"/kor/tourspot/1146121",
+"2026-12-18"
+],
+"jeju_jeju_stone_park": [
+"/kor/culture/1544730",
+"2026-12-18"
+],
+"jeju_manjanggul_cave": [
+"/kor/tourspot/126452",
+"2026-12-18"
+],
+"jeju_halla_arboretum": [
+"/kor/tourspot/127514",
+"2026-12-18"
+],
+"jeju_soesokkak_estuary": [
+"/kor/tourspot/129617",
+"2026-12-18"
+],
+"jeju_gwangchigi_beach": [
+"/kor/tourspot/2564158",
+"2026-12-18"
+],
+"jeju_geumneung_beach": [
+"/kor/tourspot/591866",
+"2026-12-18"
+],
+"jeju_hueree_natural_park": [
+"/kor/tourspot/322836",
+"2026-12-18"
+],
+"jeju_aqua_planet_jeju": [
+"/kor/culture/2048059",
+"2026-12-18"
+],
+"jeju_snoopy_garden": [
+"/kor/tourspot/2714222",
+"2026-12-18"
+],
+"jeju_gimnyeong_beach": [
+"/kor/tourspot/129400",
+"2026-12-18"
+],
+"jeju_pyoseon_beach": [
+"/kor/leisure/3031517",
+"2026-12-11"
+],
+"jeju_seongeup_folk_village": [
+"/kor/tourspot/126471",
+"2026-12-18"
+],
+"jeju_abu_oreum": [
+"/kor/tourspot/1351320",
+"2026-10-29"
+],
+"jeju_gapado_island": [
+"/kor/tourspot/126446",
+"2026-09-09"
+],
+"jeju_marado_island": [
+"/kor/tourspot/129145",
+"2026-10-29"
+],
+"jeju_oedolgae_rock": [
+"/kor/tourspot/126470",
+"2025-10-23"
+],
+"jeju_st_isidore_ranch": [
+"/kor/tourspot/2606298",
+"2026-12-18"
+],
+"jeju_jeju_43_peace": [
+"/kor/tourspot/1907801",
+"2026-12-18"
+],
+"jeju_iho_tewoo_beach": [
+"/kor/tourspot/126448",
+"2026-12-18"
+],
+"gyeongju_gyeongju_national_museum": [
+"/kor/culture/3022997",
+"2026-08-13"
+],
+"gyeongju_bunhwangsa_temple": [
+"/kor/tourspot/317503",
+"2026-12-18"
+],
+"gyeongju_hwangnyongsa_temple_site": [
+"/kor/tourspot/127985",
+"2026-11-09"
+],
+"gyeongju_gyeongju_world": [
+"/kor/tourspot/126228",
+"2026-12-18"
+],
+"gyeongju_gyeongju_expo_park": [
+"/kor/tourspot/127487",
+"2026-12-18"
+],
+"gyeongju_tomb_king_munmu": [
+"/kor/tourspot/126218",
+"2026-12-18"
+],
+"gyeongju_yangnam_columnar_joints": [
+"/kor/tourspot/2603500",
+"2026-12-18"
+],
+"gyeongju_gameunsa_temple_site": [
+"/kor/tourspot/128637",
+"2026-12-18"
+],
+"gyeongju_poseokjeong_pavilion_site": [
+"/kor/tourspot/126208",
+"2026-12-18"
+],
+"gyeongju_gyeongju_east_palace": [
+"/kor/tourspot/2603463",
+"2026-12-18"
+],
+"gyeongju_golgulsa_temple": [
+"/kor/tourspot/127693",
+"2026-06-22"
+],
+"gyeongju_samneung_pine_forest": [
+"/kor/tourspot/2742072",
+"2026-12-03"
+],
+"gyeongju_oreung_royal_tombs": [
+"/kor/tourspot/126213",
+"2026-11-24"
+],
+"gangneung_haslla_art_world": [
+"/kor/tourspot/127951",
+"2026-12-18"
+],
+"gangneung_anbandegi_highland": [
+"/kor/tourspot/2714439",
+"2026-08-25"
+],
+"gangneung_jeongdong_simgok_badabuchae": [
+"/kor/leisure/2494745",
+"2026-12-18"
+],
+"gangneung_heo_gyun_heo": [
+"/kor/tourspot/2773086",
+"2026-12-18"
+],
+"gangneung_hourglass_park": [
+"/kor/tourspot/128721",
+"2026-12-18"
+],
+"gangneung_gangneung_solhyang_arboretum": [
+"/kor/tourspot/2414769",
+"2026-12-18"
+],
+"gangneung_gyeongpo_aquarium": [
+"/kor/tourspot/2687981",
+"2026-12-18"
+],
+"gangneung_arte_museum_gangneung": [
+"/kor/culture/2804197",
+"2026-12-18"
+],
+"gangneung_sungeut_beach": [
+"/kor/tourspot/585585",
+"2026-12-18"
+],
+"gangneung_gangneung_daedohobu_government": [
+"/kor/tourspot/125788",
+"2026-12-18"
+],
+"sokcho_sokcho_eye_ferris": [
+"/kor/tourspot/2814180",
+"2026-10-01"
+],
+"sokcho_biseondae_rock": [
+"/kor/tourspot/250359",
+"2026-10-27"
+],
+"sokcho_cheoksan_foot_bath": [
+"/kor/tourspot/2715993",
+"2026-03-12"
+],
+"sokcho_national_mountain_museum": [
+"/kor/culture/2513889",
+"2026-12-18"
+],
+"sokcho_sokcho_lighthouse_observatory": [
+"/kor/tourspot/128803",
+"2026-03-30"
+],
+"sokcho_sokcho_museum": [
+"/kor/culture/130895",
+"2026-12-18"
+],
+"sokcho_sangdomun_stone_wall": [
+"/kor/tourspot/2659548",
+"2026-12-18"
+],
+"sokcho_gwongeumseong_fortress": [
+"/kor/tourspot/125798",
+"2026-12-18"
+],
+"sokcho_ulsanbawi_rock": [
+"/kor/tourspot/125805",
+"2026-03-12"
+],
+"yeosu_geumodo_bireong_gil": [
+"/kor/leisure/2483594",
+"2026-11-04"
+],
+"yeosu_yeosu_art_land": [
+"/kor/tourspot/2638438",
+"2026-12-18"
+],
+"yeosu_gosodong_angel_mural": [
+"/kor/tourspot/2514658",
+"2026-06-30"
+],
+"yeosu_museulmok_beach": [
+"/kor/tourspot/2777896",
+"2026-06-30"
+],
+"yeosu_geomundo_island": [
+"/kor/tourspot/126283",
+"2026-12-03"
+],
+"yeosu_yeosu_seonso_shipyard": [
+"/kor/tourspot/231921",
+"2026-12-18"
+],
+"yeosu_heungguksa_temple": [
+"/kor/tourspot/126782",
+"2026-12-18"
+],
+"yeosu_jangdo_island": [
+"/kor/tourspot/3351485",
+"2026-12-18"
+],
+"yeosu_manseongni_black_sand": [
+"/kor/tourspot/127547",
+"2026-12-11"
+],
+"yeosu_bangjukpo_beach": [
+"/kor/tourspot/126282",
+"2026-12-18"
+],
+"jeonju_hanbyeokdang_pavilion": [
+"/kor/tourspot/126388",
+"2026-11-03"
+],
+"jeonju_jeonju_zoo": [
+"/kor/tourspot/126626",
+"2026-12-18"
+],
+"jeonju_jeonju_national_museum": [
+"/kor/culture/129786",
+"2026-12-18"
+],
+"jeonju_palbok_art_factory": [
+"/kor/culture/2605804",
+"2026-12-18"
+],
+"jeonju_ajung_lake": [
+"/kor/tourspot/2750859",
+"2026-12-02"
+],
+"jeonju_jeonju_nanjang": [
+"/kor/culture/2778059",
+"2026-06-02"
+],
+"jeonju_national_intangible_heritage": [
+"/kor/culture/3352874",
+"2026-12-18"
+],
+"jeonju_jeolla_gamyeong": [
+"/kor/tourspot/3066348",
+"2026-11-17"
+],
+"jeonju_jeonju_arboretum": [
+"/kor/tourspot/127045",
+"2026-12-18"
+],
+"daegu_arc_museum": [
+"/kor/tourspot/2470053",
+"2026-12-18"
+],
+"daegu_daegu_national_museum": [
+"/kor/culture/130132",
+"2026-12-21"
+],
+"daegu_biseulsan_mountain": [
+"/kor/tourspot/127440",
+"2026-12-11"
+],
+"daegu_daegu_art_museum": [
+"/kor/culture/1856967",
+"2026-12-18"
+],
+"daegu_dodongseowon_confucian_academy": [
+"/kor/tourspot/129679",
+"2026-10-22"
+],
+"daegu_daegu_national_science": [
+"/kor/culture/1956986",
+"2026-12-18"
+],
+"daegu_dalseong_park": [
+"/kor/tourspot/126130",
+"2026-12-18"
+],
+"daegu_song_hae_park": [
+"/kor/tourspot/2606236",
+"2026-12-18"
+],
+"daegu_mabijeong_mural_village": [
+"/kor/tourspot/1970811",
+"2026-11-05"
+],
+"daegu_daegu_modern_history": [
+"/kor/culture/1251806",
+"2026-12-18"
+],
+"daegu_arte_suseong_land": [
+"/kor/tourspot/2756657",
+"2026-11-02"
+],
+"daegu_samunjin_ferry_dock": [
+"/kor/tourspot/2999148",
+"2026-12-01"
+],
+"gunsan_sinheung_dong_japanese": [
+"/kor/tourspot/913869",
+"2026-12-18"
+],
+"gunsan_jangjado_island": [
+"/kor/tourspot/126299",
+"2026-12-03"
+],
+"gunsan_munyeodo_island": [
+"/kor/tourspot/126292",
+"2026-11-06"
+],
+"gunsan_bieunghang_port": [
+"/kor/tourspot/2945270",
+"2026-03-25"
+],
+"gunsan_jinpo_maritime_theme": [
+"/kor/tourspot/923263",
+"2026-12-18"
+],
+"gunsan_yi_yeong_chun": [
+"/kor/tourspot/914607",
+"2026-11-05"
+],
+"gunsan_gunsan_modern_art": [
+"/kor/tourspot/2468978",
+"2026-12-18"
+],
+"pohang_hwanho_park": [
+"/kor/tourspot/129142",
+"2026-12-18"
+],
+"pohang_yeonorang_seonyeo_theme": [
+"/kor/tourspot/2633900",
+"2026-12-18"
+],
+"pohang_gollyunsan_paragliding_site": [
+"/kor/tourspot/2720498",
+"2026-11-06"
+],
+"pohang_sabang_memorial_park": [
+"/kor/tourspot/2406101",
+"2026-12-18"
+],
+"pohang_naeyeonsan_mountain": [
+"/kor/tourspot/126042",
+"2026-10-20"
+],
+"pohang_gicheongsan_botanical_garden": [
+"/kor/tourspot/2001706",
+"2026-12-18"
+],
+"pohang_wolpo_beach": [
+"/kor/tourspot/126090",
+"2026-12-18"
+],
+"pohang_chilpo_beach": [
+"/kor/tourspot/126092",
+"2026-12-18"
+],
+"pohang_janggi_eupseong_walled": [
+"/kor/tourspot/127217",
+"2026-12-18"
+],
+"pohang_oeosa_temple": [
+"/kor/tourspot/126172",
+"2026-12-18"
+],
+"pohang_pohang_museum_steel": [
+"/kor/culture/2406280",
+"2026-12-18"
+],
+"pohang_homi_peninsula_coastal": [
+"/kor/leisure/2606232",
+"2026-12-18"
+],
+"namhae_namhae_pyeonbaek_recreation": [
+"/kor/tourspot/126959",
+"2026-12-18"
+],
+"namhae_yi_sun_sin": [
+"/kor/tourspot/2752118",
+"2026-12-18"
+],
+"namhae_seomyi_garden": [
+"/kor/tourspot/2593258",
+"2025-03-19"
+],
+"namhae_songjeong_solbaram_beach": [
+"/kor/tourspot/126085",
+"2026-12-18"
+],
+"namhae_mulgeon_ri_windbreak": [
+"/kor/tourspot/129488",
+"2026-10-07"
+],
+"namhae_namhae_treasure_island": [
+"/kor/tourspot/2639965",
+"2026-12-18"
+],
+"namhae_namhae_exile_literature": [
+"/kor/culture/1267091",
+"2026-12-18"
+],
+"namhae_sachon_beach": [
+"/kor/tourspot/127779",
+"2026-10-27"
+],
+"namhae_namhae_sheep_farm": [
+"/kor/tourspot/1908552",
+"2026-08-21"
+],
+"tongyeong_yokjido_island": [
+"/kor/tourspot/2727484",
+"2026-11-09"
+],
+"tongyeong_somaemuldo_island": [
+"/kor/tourspot/575784",
+"2026-03-09"
+],
+"tongyeong_bijindo_island": [
+"/kor/tourspot/127106",
+"2026-11-12"
+],
+"tongyeong_hansando_jeseungdang": [
+"/kor/tourspot/127105",
+"2026-11-03"
+],
+"tongyeong_seopirang_park": [
+"/kor/tourspot/2763714",
+"2026-09-29"
+],
+"tongyeong_yeonhwado_island": [
+"/kor/tourspot/127103",
+"2026-10-22"
+],
+"tongyeong_jangsado_sea_park": [
+"/kor/tourspot/578415",
+"2026-06-08"
+],
+"tongyeong_tongyeong_fisheries_science": [
+"/kor/tourspot/2782811",
+"2026-08-05"
+],
+"tongyeong_tongyeong_city_museum": [
+"/kor/culture/2370207",
+"2026-12-18"
+],
+"tongyeong_saryangdo_island": [
+"/kor/tourspot/126832",
+"2025-12-09"
+],
+"tongyeong_jeon_hyeok_lim": [
+"/kor/culture/130692",
+"2026-12-18"
+],
+"geoje_geoje_botanic_garden": [
+"/kor/tourspot/2648073",
+"2026-12-18"
+],
+"geoje_gonggoji": [
+"/kor/tourspot/2536196",
+"2026-03-11"
+],
+"geoje_gujora_beach": [
+"/kor/tourspot/583071",
+"2026-12-18"
+],
+"geoje_jisimdo_island": [
+"/kor/tourspot/128035",
+"2026-10-21"
+],
+"geoje_wahyeon_beach": [
+"/kor/tourspot/126578",
+"2026-12-18"
+],
+"geoje_geunpo_cave": [
+"/kor/tourspot/2726420",
+"2026-11-04"
+],
+"geoje_chilcheondo_island": [
+"/kor/tourspot/2755692",
+"2026-12-04"
+],
+"geoje_myeongsa_beach": [
+"/kor/tourspot/126577",
+"2026-12-18"
+],
+"geoje_okpo_victory_memorial": [
+"/kor/tourspot/127258",
+"2026-12-18"
+],
+"geoje_geoje_shipbuilding_marine": [
+"/kor/culture/2783983",
+"2026-12-18"
+],
+"geoje_geoje_nature_art": [
+"/kor/tourspot/127725",
+"2026-12-18"
+],
+"geoje_yeocha_hongpo_observatory": [
+"/kor/tourspot/2030003",
+"2026-12-18"
+],
+"geoje_geoje_moso_bamboo": [
+"/kor/tourspot/1846020",
+"2026-12-18"
+],
+"andong_nakgang_waterway_park": [
+"/kor/tourspot/2661435",
+"2026-12-18"
+],
+"andong_seonseong_floating_path": [
+"/kor/leisure/2777981",
+"2026-10-21"
+],
+"andong_confucian_land": [
+"/kor/tourspot/1873769",
+"2026-12-18"
+],
+"andong_yi_yuk_sa": [
+"/kor/culture/2721929",
+"2026-12-18"
+],
+"andong_hahoe_mask_museum": [
+"/kor/culture/130150",
+"2026-12-18"
+],
+"andong_chehwajeong_pavilion": [
+"/kor/tourspot/1621549",
+"2026-10-29"
+],
+"andong_gosanjeong_pavilion": [
+"/kor/tourspot/126991",
+"2026-11-13"
+],
+"andong_jebiwon_stone_buddha": [
+"/kor/tourspot/129019",
+"2026-10-29"
+],
+"andong_mukgye_seowon": [
+"/kor/tourspot/129035",
+"2026-10-29"
+],
+"andong_nongam_head_house": [
+"/kor/tourspot/128559",
+"2026-11-11"
+],
+"chuncheon_jade_garden": [
+"/kor/tourspot/1607565",
+"2026-12-18"
+],
+"chuncheon_gugok_falls": [
+"/kor/tourspot/127747",
+"2026-12-18"
+],
+"chuncheon_gangchon_rail_park": [
+"/kor/leisure/1947118",
+"2026-12-18"
+],
+"chuncheon_chuncheon_national_museum": [
+"/kor/culture/130654",
+"2026-12-18"
+],
+"chuncheon_animation_museum_toy": [
+"/kor/culture/130472",
+"2026-12-18"
+],
+"chuncheon_yungnim_hill_street": [
+"/kor/tourspot/2710606",
+"2026-12-16"
+],
+"chuncheon_happy_farm": [
+"/kor/tourspot/2590796",
+"2026-12-18"
+],
+"chuncheon_gangwon_provincial_flower": [
+"/kor/tourspot/127433",
+"2026-12-18"
+],
+"chuncheon_deungseon_falls": [
+"/kor/tourspot/125655",
+"2026-11-27"
+],
+"chuncheon_chuncheon_puppet_theater": [
+"/kor/culture/130487",
+"2026-12-18"
+],
+"chuncheon_samaksan_mountain": [
+"/kor/tourspot/125604",
+"2026-10-28"
+],
+"chuncheon_book_printing_museum": [
+"/kor/culture/2472919",
+"2026-12-18"
+],
+"chuncheon_chuncheon_mullegil_canoe": [
+"/kor/leisure/4161582",
+""
+],
+"chuncheon_uiamho_lake": [
+"/kor/tourspot/131036",
+"2026-10-28"
+],
+"mokpo_mokpo_natural_history": [
+"/kor/culture/129780",
+"2026-12-18"
+],
+"mokpo_mokpo_dancing_sea": [
+"/kor/tourspot/2604885",
+"2026-11-05"
+],
+"mokpo_oedaldo_island": [
+"/kor/tourspot/128292",
+"2026-08-14"
+],
+"mokpo_mokpo_literature_museum": [
+"/kor/culture/130176",
+"2026-12-18"
+],
+"mokpo_nojeokbong_peak": [
+"/kor/tourspot/127330",
+"2026-06-30"
+],
+"mokpo_national_maritime_heritage": [
+"/kor/culture/129896",
+"2026-12-18"
+],
+"mokpo_seosan_dong_poem": [
+"/kor/tourspot/2615033",
+"2026-06-30"
+],
+"mokpo_kim_dae_jung": [
+"/kor/culture/1994953",
+"2026-12-18"
+],
+"incheon_incheon_landing_operation": [
+"/kor/culture/130060",
+"2026-12-18"
+],
+"incheon_eurwangni_beach": [
+"/kor/tourspot/128767",
+"2026-12-18"
+],
+"incheon_yeongjong_seaside_park": [
+"/kor/tourspot/2993378",
+"2026-06-30"
+],
+"incheon_national_museum_world": [
+"/kor/culture/3097744",
+"2026-12-18"
+],
+"incheon_museum_korea_emigration": [
+"/kor/culture/2465140",
+"2026-12-18"
+],
+"incheon_wolmi_culture_street": [
+"/kor/tourspot/2781335",
+"2026-12-18"
+],
+"incheon_hanagae_beach": [
+"/kor/tourspot/129254",
+"2026-12-18"
+],
+"incheon_incheon_national_maritime": [
+"/kor/culture/3447437",
+"2026-06-30"
+],
+"incheon_muuido_island": [
+"/kor/tourspot/126797",
+"2026-11-12"
+],
+"incheon_incheon_open_port": [
+"/kor/culture/2601710",
+"2026-12-18"
+],
+"incheon_wangsan_beach": [
+"/kor/tourspot/129256",
+"2026-06-30"
+],
+"incheon_compact_smart_city": [
+"/kor/culture/1851364",
+"2026-12-18"
+],
+"incheon_museum_korean_modern": [
+"/kor/culture/3003299",
+"2026-12-21"
+],
+"incheon_simnipo_beach": [
+"/kor/leisure/2908060",
+"2026-08-04"
+],
+"incheon_deokjeokdo_island": [
+"/kor/tourspot/2664734",
+"2026-03-12"
+],
+"incheon_jayu_park": [
+"/kor/tourspot/125519",
+"2026-12-18"
+],
+"incheon_baedari_used_book": [
+"/kor/tourspot/2554180",
+"2026-12-18"
+],
+"danyang_danuri_aquarium": [
+"/kor/culture/1842088",
+"2026-12-18"
+],
+"danyang_sobaeksan_national_park": [
+"/kor/tourspot/125813",
+"2026-11-12"
+],
+"danyang_moss_tunnel": [
+"/kor/tourspot/2778945",
+"2026-10-16"
+],
+"danyang_guinsa_temple": [
+"/kor/tourspot/127677",
+"2026-12-18"
+],
+"danyang_dodam_garden": [
+"/kor/tourspot/3025685",
+"2026-04-20"
+],
+"danyang_haseonam_rock": [
+"/kor/tourspot/126654",
+"2026-07-10"
+],
+"danyang_suyanggae_light_tunnel": [
+"/kor/tourspot/2616351",
+"2026-12-16"
+],
+"danyang_sangseonam_rock": [
+"/kor/tourspot/1627287",
+"2026-12-02"
+],
+"danyang_jungseonam_rock": [
+"/kor/tourspot/1626649",
+"2026-10-29"
+],
+"danyang_suyanggae_prehistory_museum": [
+"/kor/culture/1627305",
+"2026-12-18"
+],
+"danyang_darian_tourist_site": [
+"/kor/tourspot/125865",
+"2026-12-18"
+],
+"danyang_ondal_cave": [
+"/kor/tourspot/125854",
+"2026-10-29"
+],
+"gapyeong_ewhawon_garden": [
+"/kor/tourspot/1060192",
+"2026-12-18"
+],
+"gapyeong_edelweiss_swiss_theme": [
+"/kor/tourspot/2011992",
+"2026-12-21"
+],
+"gapyeong_yeoninsan_provincial_park": [
+"/kor/tourspot/126859",
+"2026-12-18"
+],
+"gapyeong_myeongjisan_mountain": [
+"/kor/leisure/790337",
+"2026-07-30"
+],
+"gapyeong_gapyeong_begonia_bird": [
+"/kor/tourspot/3512952",
+"2026-12-18"
+],
+"gapyeong_eobi_valley": [
+"/kor/tourspot/129659",
+"2026-10-27"
+],
+"gapyeong_yumyeongsan_mountain": [
+"/kor/tourspot/125484",
+"2026-12-04"
+],
+"gapyeong_cheongpyeong_recreation_forest": [
+"/kor/tourspot/127929",
+"2026-12-04"
+],
+"suncheon_waon_beach": [
+"/kor/tourspot/2707924",
+"2026-06-30"
+],
+"suncheon_jogyesan_mountain": [
+"/kor/tourspot/126240",
+"2026-12-18"
+],
+"suncheon_suncheon_japanese_fortress": [
+"/kor/tourspot/126749",
+"2026-10-22"
+],
+"suncheon_suncheon_literature_museum": [
+"/kor/culture/2612813",
+"2026-09-27"
+],
+"suncheon_tammae_village": [
+"/kor/tourspot/3062105",
+"2026-06-30"
+],
+"suncheon_suncheon_christian_history": [
+"/kor/culture/3010353",
+"2026-11-03"
+],
+"damyang_yongmaru_trail": [
+"/kor/leisure/2013935",
+"2026-12-18"
+],
+"damyang_sigyeongjeong_pavilion": [
+"/kor/tourspot/128978",
+"2026-11-06"
+],
+"damyang_geumseongsanseong_fortress": [
+"/kor/tourspot/126407",
+"2026-10-22"
+],
+"damyang_dambit_art_warehouse": [
+"/kor/culture/2742100",
+"2026-12-18"
+],
+"damyang_jukhwagyeong_garden": [
+"/kor/tourspot/1350823",
+"2026-11-20"
+],
+"damyang_myeonangjeong_pavilion": [
+"/kor/tourspot/742828",
+"2026-12-04"
+],
+"damyang_songgangjeong_pavilion": [
+"/kor/tourspot/1623806",
+"2026-10-26"
+],
+"damyang_gamagol_yongso_valley": [
+"/kor/tourspot/127423",
+"2026-11-02"
+],
+"damyang_damyang_hot_springs": [
+"/kor/tourspot/127847",
+"2026-12-18"
+],
+"ulsan_ulsan_grand_park": [
+"/kor/tourspot/127644",
+"2026-12-21"
+],
+"ulsan_ilsan_beach": [
+"/kor/tourspot/126091",
+"2026-12-18"
+],
+"ulsan_sinhwa_mural_village": [
+"/kor/tourspot/2611134",
+"2026-11-05"
+],
+"ulsan_jujeon_pebble_beach": [
+"/kor/tourspot/128200",
+"2026-12-18"
+],
+"ulsan_oegosan_onggi_village": [
+"/kor/tourspot/128208",
+"2026-12-18"
+],
+"ulsan_ulsan_museum": [
+"/kor/culture/1556541",
+"2026-12-18"
+],
+"ulsan_ulsan_petroglyph_museum": [
+"/kor/culture/634337",
+"2026-12-18"
+],
+"ulsan_ganwoljae_pass": [
+"/kor/tourspot/2723688",
+"2026-10-07"
+],
+"ulsan_jinha_beach": [
+"/kor/tourspot/126096",
+"2026-12-18"
+],
+"ulsan_myeongseondo_island": [
+"/kor/tourspot/3043298",
+"2026-07-28"
+],
+"ulsan_jakcheonjeong_valley": [
+"/kor/tourspot/126064",
+"2026-08-21"
+],
+"ulsan_jangsaengpo_whale_museum": [
+"/kor/shopping/3110778",
+"2026-12-18"
+],
+"taean_anmyeondo_recreation_forest": [
+"/kor/tourspot/125448",
+"2026-12-18"
+],
+"taean_cheongsan_arboretum": [
+"/kor/tourspot/129601",
+"2026-12-18"
+],
+"taean_mongsanpo_beach": [
+"/kor/tourspot/125845",
+"2026-12-18"
+],
+"taean_farm_kamille": [
+"/kor/tourspot/630806",
+"2026-06-19"
+],
+"taean_padori_beach": [
+"/kor/tourspot/127864",
+"2026-12-18"
+],
+"taean_sambong_beach": [
+"/kor/tourspot/125846",
+"2026-12-18"
+],
+"taean_anmyeondo_arboretum": [
+"/kor/tourspot/2606922",
+"2026-12-18"
+],
+"taean_kkujinamugol_beach": [
+"/kor/tourspot/1532338",
+"2026-10-12"
+],
+"taean_unyeo_beach": [
+"/kor/tourspot/2664196",
+"2026-11-02"
+],
+"taean_baekhwasan_mountain": [
+"/kor/tourspot/1532480",
+"2026-03-09"
+],
+"yangyang_osaek_mineral_spring": [
+"/kor/tourspot/127473",
+"2026-11-27"
+],
+"yangyang_jujeongol_valley": [
+"/kor/tourspot/125668",
+"2026-11-26"
+],
+"yangyang_jukdojeong_jukdo_observatory": [
+"/kor/tourspot/252567",
+"2026-10-26"
+],
+"yangyang_namae_port": [
+"/kor/tourspot/126738",
+"2026-12-18"
+],
+"yangyang_micheongol_recreation_forest": [
+"/kor/tourspot/127805",
+"2026-12-18"
+],
+"yangyang_osan_ri_prehistoric": [
+"/kor/culture/130930",
+"2026-12-18"
+],
+"pyeongchang_herbnara_farm": [
+"/kor/tourspot/127770",
+"2026-12-18"
+],
+"pyeongchang_woljeongsa_fir_forest": [
+"/kor/tourspot/125772",
+"2026-12-18"
+],
+"pyeongchang_baengnyong_cave": [
+"/kor/tourspot/1333464",
+"2026-12-18"
+],
+"pyeongchang_yukbaekmajigi_highland": [
+"/kor/tourspot/2637753",
+"2026-12-18"
+],
+"pyeongchang_daegwallyeong_sky_ranch": [
+"/kor/tourspot/1949976",
+"2026-12-18"
+],
+"pyeongchang_alpensia_resort": [
+"/kor/tourspot/1071342",
+"2026-12-18"
+],
+"pyeongchang_muyi_art_center": [
+"/kor/culture/130319",
+"2026-12-18"
+],
+"pyeongchang_korea_botanic_garden": [
+"/kor/tourspot/127901",
+"2026-12-18"
+],
+"pyeongchang_seonjaryeong_pass": [
+"/kor/tourspot/4010144",
+"2026-06-19"
+],
+"pyeongchang_odaesan_national_park": [
+"/kor/tourspot/125591",
+"2026-12-18"
+],
+"daejeon_ppuri_park": [
+"/kor/tourspot/126838",
+"2026-12-18"
+],
+"daejeon_daejeon_museum_art": [
+"/kor/culture/130551",
+"2026-12-18"
+],
+"daejeon_sikjangsan_observatory": [
+"/kor/tourspot/3490412",
+"2026-03-11"
+],
+"daejeon_dongchundang_house": [
+"/kor/tourspot/231937",
+"2026-12-18"
+],
+"daejeon_daejeon_modern_history": [
+"/kor/culture/1964617",
+"2026-12-18"
+],
+"daejeon_sangso_dong_forest": [
+"/kor/tourspot/1125480",
+"2025-11-17"
+],
+"daejeon_geological_museum": [
+"/kor/culture/130550",
+"2026-12-18"
+],
+"daejeon_currency_museum": [
+"/kor/culture/129789",
+"2026-12-18"
+],
+"daejeon_bomunsan_mountain": [
+"/kor/tourspot/3080289",
+"2026-04-09"
+],
+"daejeon_lee_ungno_museum": [
+"/kor/culture/590097",
+"2026-12-18"
+],
+"suwon_wolhwawon_garden": [
+"/kor/tourspot/750947",
+"2026-12-18"
+],
+"suwon_suwon_hwaseong_museum": [
+"/kor/culture/1921150",
+"2026-12-18"
+],
+"suwon_hwaseong_fortress_trolley": [
+"/kor/tourspot/264402",
+"2026-12-18"
+],
+"suwon_ilwol_arboretum": [
+"/kor/tourspot/3076051",
+"2026-12-18"
+],
+"suwon_yeongheung_arboretum": [
+"/kor/tourspot/2998800",
+"2026-12-18"
+],
+"suwon_seoho_park": [
+"/kor/tourspot/2781854",
+"2026-12-18"
+],
+"suwon_suwon_museum": [
+"/kor/culture/638913",
+"2026-12-18"
+],
+"suwon_mr_toilet_house": [
+"/kor/culture/1925403",
+"2026-12-18"
+],
+"suwon_suwon_museum_art": [
+"/kor/culture/2033483",
+"2026-12-18"
+],
+"pocheon_amazing_park": [
+"/kor/tourspot/2032127",
+"2026-12-18"
+],
+"pocheon_myeongseongsan_mountain": [
+"/kor/tourspot/125469",
+"2026-10-13"
+],
+"pocheon_pyunggang_land": [
+"/kor/tourspot/2713757",
+"2026-12-18"
+],
+"pocheon_gyodong_gamaso": [
+"/kor/tourspot/2569477",
+"2026-03-09"
+],
+"pocheon_unaksan_recreation_forest": [
+"/kor/tourspot/407234",
+"2026-12-18"
+],
+"pocheon_hantangang_geopark_center": [
+"/kor/tourspot/2633913",
+"2026-12-18"
+],
+"paju_first_garden": [
+"/kor/tourspot/2545307",
+"2026-12-18"
+],
+"paju_yulgok_arboretum": [
+"/kor/tourspot/2673974",
+"2026-12-18"
+],
+"paju_imjingang_hwangpo_sailboat": [
+"/kor/tourspot/2569455",
+"2026-12-22"
+],
+"paju_national_folk_museum": [
+"/kor/culture/2738515",
+"2026-12-18"
+],
+"paju_paju_samneung_royal": [
+"/kor/tourspot/127679",
+"2026-12-18"
+],
+"paju_jangneung_royal_tomb": [
+"/kor/tourspot/250410",
+"2026-12-18"
+],
+"paju_yulgok_yi_i": [
+"/kor/tourspot/127691",
+"2026-12-18"
+],
+"buyeo_muryangsa_temple": [
+"/kor/tourspot/127676",
+"2026-12-18"
+],
+"buyeo_daejosa_temple": [
+"/kor/tourspot/129471",
+"2026-11-03"
+],
+"buyeo_shin_dong_yup": [
+"/kor/culture/3036714",
+"2026-05-29"
+],
+"buyeo_songguk_ri_site": [
+"/kor/tourspot/129472",
+"2026-10-30"
+],
+"buyeo_seodongyo_theme_park": [
+"/kor/tourspot/251994",
+"2026-12-18"
+],
+"buyeo_seongheungsan_love_tree": [
+"/kor/tourspot/3447787",
+"2026-10-01"
+],
+"gongju_jungdong_catholic_church": [
+"/kor/tourspot/2613461",
+"2026-10-15"
+],
+"gongju_hwangsaebawi_martyrs_shrine": [
+"/kor/tourspot/127240",
+"2026-10-29"
+],
+"gongju_yugu_hydrangea_garden": [
+"/kor/tourspot/2736822",
+"2026-12-18"
+],
+"gongju_pulkkot_literature_museum": [
+"/kor/culture/2751074",
+"2026-12-18"
+],
+"gongju_gyeryongsan_pottery_village": [
+"/kor/tourspot/126725",
+"2026-04-15"
+],
+"gongju_sinwonsa_temple": [
+"/kor/tourspot/125889",
+"2026-08-06"
+],
+"gongju_yeonmisan_nature_art": [
+"/kor/tourspot/1170335",
+"2026-12-18"
+],
+"gongju_donghaksa_temple": [
+"/kor/tourspot/125893",
+"2026-12-18"
+],
+"boryeong_gaehwa_art_park": [
+"/kor/tourspot/129439",
+"2026-12-18"
+],
+"boryeong_wonsando_island": [
+"/kor/tourspot/127136",
+"2026-10-29"
+],
+"boryeong_chungcheong_naval_fortress": [
+"/kor/tourspot/125923",
+"2026-12-18"
+],
+"boryeong_boryeong_undersea_tunnel": [
+"/kor/culture/3022652",
+"2026-10-07"
+],
+"boryeong_sapsido_island": [
+"/kor/tourspot/125844",
+"2026-03-12"
+],
+"boryeong_ocheon_port": [
+"/kor/tourspot/129639",
+"2026-11-12"
+],
+"boryeong_oeyeondo_island": [
+"/kor/tourspot/125853",
+"2026-03-09"
+],
+"boryeong_boryeong_mugunghwa_arboretum": [
+"/kor/tourspot/2829019",
+"2026-12-18"
+],
+"samcheok_isabu_lion_park": [
+"/kor/tourspot/1385338",
+"2026-12-18"
+],
+"samcheok_deokbongsan_coastal_trail": [
+"/kor/tourspot/3072007",
+"2026-12-10"
+],
+"samcheok_dogye_glass_world": [
+"/kor/culture/2666750",
+"2026-12-18"
+],
+"samcheok_yonghwa_beach": [
+"/kor/leisure/2752748",
+"2026-10-16"
+],
+"samcheok_samcheok_rose_park": [
+"/kor/tourspot/2613673",
+"2026-12-18"
+],
+"samcheok_jungyeongmyo_tomb": [
+"/kor/tourspot/125778",
+"2026-03-11"
+],
+"samcheok_miin_falls": [
+"/kor/tourspot/125670",
+"2026-11-27"
+],
+"samcheok_chogok_yonggul_candlestick": [
+"/kor/tourspot/2715341",
+"2026-11-12"
+],
+"samcheok_maengbang_beach": [
+"/kor/tourspot/127872",
+"2026-12-18"
+],
+"donghae_hanseom_beach": [
+"/kor/tourspot/2710184",
+"2026-12-18"
+],
+"donghae_mureung_byeolyucheonji": [
+"/kor/tourspot/2820546",
+"2026-12-18"
+],
+"donghae_mukho_lighthouse": [
+"/kor/tourspot/129176",
+"2026-12-18"
+],
+"donghae_samhwasa_temple": [
+"/kor/tourspot/127020",
+"2026-12-18"
+],
+"donghae_eodal_beach": [
+"/kor/tourspot/125708",
+"2026-12-18"
+],
+"donghae_daejin_beach": [
+"/kor/tourspot/2774430",
+"2026-10-19"
+],
+"yeongwol_donggang_museum_photography": [
+"/kor/culture/130879",
+"2026-12-18"
+],
+"yeongwol_beopheungsa_temple": [
+"/kor/tourspot/125758",
+"2026-12-18"
+],
+"yeongwol_yoseonam_rocks": [
+"/kor/tourspot/128752",
+"2026-10-21"
+],
+"yeongwol_eorayeon_gorge": [
+"/kor/tourspot/125659",
+"2026-06-18"
+],
+"yeongwol_bodeoksa_temple": [
+"/kor/tourspot/127025",
+"2026-10-13"
+],
+"yeongwol_gwanpungheon_hall": [
+"/kor/tourspot/250294",
+"2026-10-23"
+],
+"yeongwol_young_wol_y": [
+"/kor/culture/2633903",
+"2026-12-18"
+],
+"jeongseon_gariwangsan_cable_car": [
+"/kor/tourspot/3068424",
+"2026-11-25"
+],
+"jeongseon_manhangjae_pass": [
+"/kor/tourspot/2704698",
+"2026-12-18"
+],
+"jeongseon_jeongamsa_temple": [
+"/kor/tourspot/125765",
+"2026-12-18"
+],
+"jeongseon_morundae_cliff": [
+"/kor/tourspot/127842",
+"2026-11-28"
+],
+"jeongseon_time_capsule_park": [
+"/kor/tourspot/1800212",
+"2026-12-18"
+],
+"hadong_starway_hadong": [
+"/kor/tourspot/2656462",
+"2026-09-14"
+],
+"hadong_hadong_cable_car": [
+"/kor/tourspot/2988949",
+"2026-10-28"
+],
+"hadong_chilbulsa_temple": [
+"/kor/tourspot/126185",
+"2026-10-14"
+],
+"hadong_pyeongsari_park": [
+"/kor/tourspot/127665",
+"2026-12-18"
+],
+"hadong_hadong_zipline": [
+"/kor/leisure/2656585",
+"2026-04-27"
+],
+"nhatrang_ba_ho_waterfall": [
+"OSM",
+"2026-12-23"
+],
+"nhatrang_alexandre_yersin_museum": [
+"https://en.wikipedia.org/wiki/Yersin_Museum",
+"2026-12-23"
+],
+"nhatrang_doc_let_beach": [
+"OSM",
+"2026-12-23"
+],
+"nhatrang_dien_khanh_citadel": [
+"OSM",
+"2026-12-23"
+],
+"nhatrang_bai_dai_beach": [
+"OSM",
+"2026-12-23"
+],
+"nhatrang_hon_ba_nature": [
+"OSM",
+"2026-12-23"
+],
+"fukuoka_fukuoka_city_museum": [
+"https://en.wikipedia.org/wiki/Fukuoka_City_Museum",
+"2026-12-23"
+],
+"fukuoka_fukuoka_art_museum": [
+"https://en.wikipedia.org/wiki/Fukuoka_Art_Museum",
+"2026-12-23"
+],
+"fukuoka_fukuoka_asian_art": [
+"https://en.wikipedia.org/wiki/Fukuoka_Asian_Art_Museum",
+"2026-12-23"
+],
+"fukuoka_nanzoin_temple": [
+"https://en.wikipedia.org/wiki/Nanzo-in",
+"2026-12-23"
+],
+"fukuoka_sumiyoshi_shrine": [
+"https://en.wikipedia.org/wiki/Sumiyoshi_Shrine_(Fukuoka)",
+"2026-12-23"
+],
+"fukuoka_fukuoka_paypay_dome": [
+"https://en.wikipedia.org/wiki/Mizuho_PayPay_Dome_Fukuoka",
+"2026-12-23"
+],
+"fukuoka_hakozaki_shrine": [
+"https://en.wikipedia.org/wiki/Hakozaki_Shrine",
+"2026-12-23"
+],
+"fukuoka_marine_world_uminonakamichi": [
+"https://en.wikipedia.org/wiki/Marine_World_Uminonakamichi",
+"2026-12-23"
+],
+"fukuoka_homangu_kamado_shrine": [
+"https://en.wikipedia.org/wiki/Kamado_Shrine",
+"2026-12-23"
+],
+"fukuoka_hakata_port_tower": [
+"https://en.wikipedia.org/wiki/Hakata_Port_Tower",
+"2026-12-23"
+],
+"fukuoka_ohori_park_japanese": [
+"OSM",
+"2026-12-23"
+],
+"fukuoka_yusentei_park": [
+"OSM",
+"2026-12-23"
+],
+"fukuoka_lalaport_fukuoka": [
+"OSM",
+"2026-12-23"
+],
+"okinawa_cape_zanpa": [
+"OSM",
+"2026-12-23"
+],
+"okinawa_ryukyu_mura": [
+"https://en.wikipedia.org/wiki/Ryukyu_Mura",
+"2026-12-23"
+],
+"okinawa_bios_hill": [
+"OSM",
+"2026-12-23"
+],
+"okinawa_nakagusuku_castle_ruins": [
+"OSM",
+"2026-12-23"
+],
+"okinawa_katsuren_castle_ruins": [
+"OSM",
+"2026-12-23"
+],
+"okinawa_tokashiki_island": [
+"OSM",
+"2026-12-23"
+],
+"okinawa_zamami_island": [
+"OSM",
+"2026-12-23"
+],
+"okinawa_umikaji_terrace_senaga": [
+"OSM",
+"2026-12-23"
+],
+"okinawa_cape_maeda": [
+"OSM",
+"2026-12-23"
+],
+"okinawa_okinawa_prefectural_museum": [
+"OSM",
+"2026-12-23"
+],
+"okinawa_okinawa_peace_memorial": [
+"https://en.wikipedia.org/wiki/Cornerstone_of_Peace",
+"2026-12-23"
+],
+"okinawa_himeyuri_monument": [
+"OSM",
+"2026-12-23"
+],
+"okinawa_naminoue_shrine": [
+"https://en.wikipedia.org/wiki/Naminoue_Shrine",
+"2026-12-23"
+],
+"okinawa_cape_chinen_park": [
+"OSM",
+"2026-12-23"
+],
+"okinawa_sesoko_island": [
+"OSM",
+"2026-12-23"
+],
+"okinawa_nago_castle_park": [
+"OSM",
+"2026-12-23"
+],
+"okinawa_fukushuen_garden": [
+"https://en.wikipedia.org/wiki/Fukushūen",
+"2026-12-23"
+],
+"okinawa_kudaka_island": [
+"OSM",
+"2026-12-23"
+],
+"okinawa_dmm_kariyushi_aquarium": [
+"OSM",
+"2026-12-23"
+],
+"okinawa_daisekirinzan": [
+"OSM",
+"2026-12-23"
+],
+"sapporo_hokkaido_shrine": [
+"https://en.wikipedia.org/wiki/Hokkaidō_Shrine",
+"2026-12-23"
+],
+"sapporo_nakajima_park": [
+"OSM",
+"2026-12-23"
+],
+"sapporo_maruyama_zoo": [
+"OSM",
+"2026-12-23"
+],
+"sapporo_former_hokkaido_government": [
+"https://en.wikipedia.org/wiki/Former_Hokkaidō_Government_Office",
+"2026-12-23"
+],
+"sapporo_historical_village_hokkaido": [
+"https://en.wikipedia.org/wiki/Historical_Village_of_Hokkaido",
+"2026-12-23"
+],
+"sapporo_hokkaido_museum": [
+"https://en.wikipedia.org/wiki/Hokkaido_Museum",
+"2026-12-23"
+],
+"sapporo_lake_shikotsu": [
+"https://en.wikipedia.org/wiki/Lake_Shikotsu",
+"2026-12-23"
+],
+"sapporo_takino_suzuran_hillside": [
+"https://en.wikipedia.org/wiki/Takino_Suzuran_Hillside_National_Government_Park",
+"2026-12-23"
+],
+"sapporo_hokkaido_museum_modern": [
+"https://en.wikipedia.org/wiki/Hokkaido_Museum_of_Modern_Art",
+"2026-12-23"
+],
+"sapporo_hill_buddha": [
+"https://en.wikipedia.org/wiki/Hill_of_the_Buddha",
+"2026-12-23"
+],
+"sapporo_otaru_aquarium": [
+"OSM",
+"2026-12-23"
+],
+"sapporo_yoichi_distillery": [
+"https://en.wikipedia.org/wiki/Yoichi_distillery",
+"2026-12-23"
+],
+"sapporo_sapporo_art_park": [
+"OSM",
+"2026-12-23"
+],
+"sapporo_hoheikyo_dam": [
+"https://en.wikipedia.org/wiki/Hōheikyō_Dam",
+"2026-12-23"
+],
+"phuquoc_phu_quoc_national": [
+"OSM",
+"2026-12-23"
+],
+"phuquoc_suoi_tranh_waterfall": [
+"OSM",
+"2026-12-23"
+],
+"phuquoc_long_beach_bai": [
+"OSM",
+"2026-12-23"
+],
+"phuquoc_ganh_dau_cape": [
+"OSM",
+"2026-12-23"
+],
+"phuquoc_ong_lang_beach": [
+"OSM",
+"2026-12-23"
+],
+"phuquoc_vung_bau_beach": [
+"OSM",
+"2026-12-23"
+],
+"danang_hai_van_pass": [
+"https://en.wikipedia.org/wiki/Hải_Vân_Pass",
+"2026-12-23"
+],
+"danang_cham_islands": [
+"OSM",
+"2026-12-23"
+],
+"danang_love_bridge_dhc": [
+"OSM",
+"2026-12-23"
+],
+"taipei_lin_family_garden": [
+"https://en.wikipedia.org/wiki/Lin_Family_Mansion_and_Garden",
+"2026-12-23"
+],
+"taipei_martyrs_shrine": [
+"https://en.wikipedia.org/wiki/National_Revolutionary_Martyrs'_Shrine",
+"2026-12-23"
+],
+"taipei_wulai_hot_spring": [
+"OSM",
+"2026-12-23"
+],
+"taipei_national_taiwan_museum": [
+"https://en.wikipedia.org/wiki/National_Taiwan_Museum",
+"2026-12-23"
+],
+"taipei_taipei_fine_arts": [
+"https://en.wikipedia.org/wiki/Taipei_Fine_Arts_Museum",
+"2026-12-23"
+],
+"taipei_dalongdong_baoan_temple": [
+"https://en.wikipedia.org/wiki/Dalongdong_Baoan_Temple",
+"2026-12-23"
+],
+"taipei_taipei_confucius_temple": [
+"https://en.wikipedia.org/wiki/Taipei_Confucius_Temple",
+"2026-12-23"
+],
+"taipei_xingtian_temple": [
+"https://en.wikipedia.org/wiki/Xingtian_Temple",
+"2026-12-23"
+],
+"taipei_yingge_ceramics_museum": [
+"https://en.wikipedia.org/wiki/New_Taipei_City_Yingge_Ceramics_Museum",
+"2026-12-23"
+],
+"taipei_sanxia_old_street": [
+"https://en.wikipedia.org/wiki/Sanxia_Old_Street",
+"2026-12-23"
+],
+"taipei_daan_forest_park": [
+"https://en.wikipedia.org/wiki/Daan_Forest_Park",
+"2026-12-23"
+],
+"bangkok_wat_traimit": [
+"https://en.wikipedia.org/wiki/Wat_Traimit",
+"2026-12-23"
+],
+"bangkok_wat_paknam_phasi": [
+"https://en.wikipedia.org/wiki/Wat_Paknam_Bhasicharoen",
+"2026-12-23"
+],
+"bangkok_talat_noi": [
+"https://en.wikipedia.org/wiki/Talat_Noi",
+"2026-12-23"
+],
+"bangkok_safari_world": [
+"https://en.wikipedia.org/wiki/Safari_World",
+"2026-12-23"
+],
+"bangkok_sea_life_bangkok": [
+"https://en.wikipedia.org/wiki/Sea_Life_Bangkok_Ocean_World",
+"2026-12-23"
+],
+"bangkok_bangkok_art_culture": [
+"https://en.wikipedia.org/wiki/Bangkok_Art_and_Culture_Centre",
+"2026-12-23"
+],
+"bangkok_bang_krachao": [
+"https://en.wikipedia.org/wiki/Bang_Kachao",
+"2026-12-23"
+],
+"bangkok_siam_amazing_park": [
+"https://en.wikipedia.org/wiki/Siam_Amazing_Park",
+"2026-12-23"
+],
+"bangkok_moca_bangkok": [
+"OSM",
+"2026-12-23"
+],
+"bangkok_wat_ratchanatdaram": [
+"https://en.wikipedia.org/wiki/Wat_Ratchanatdaram",
+"2026-12-23"
+],
+"bangkok_ko_kret": [
+"OSM",
+"2026-12-23"
+],
+"bangkok_democracy_monument": [
+"https://en.wikipedia.org/wiki/Democracy_Monument",
+"2026-12-23"
+],
+"hanoi_imperial_citadel_thang": [
+"OSM",
+"2026-12-23"
+],
+"hanoi_hoa_lu_ancient": [
+"https://en.wikipedia.org/wiki/Hoa_Lư",
+"2026-12-23"
+],
+"hanoi_bai_dinh_pagoda": [
+"https://en.wikipedia.org/wiki/Bái_Đính_Pagoda",
+"2026-12-23"
+],
+"hanoi_ba_dinh_square": [
+"https://en.wikipedia.org/wiki/Ba_Đình_Square",
+"2026-12-23"
+],
+"hanoi_st_josephs_cathedral": [
+"https://en.wikipedia.org/wiki/St._Joseph's_Cathedral,_Hanoi",
+"2026-12-23"
+],
+"hanoi_vietnam_fine_arts": [
+"https://en.wikipedia.org/wiki/Vietnam_National_Museum_of_Fine_Arts",
+"2026-12-23"
+],
+"hanoi_vietnamese_womens_museum": [
+"OSM",
+"2026-12-23"
+],
+"hanoi_vietnam_military_history": [
+"OSM",
+"2026-12-23"
+],
+"hanoi_quan_thanh_temple": [
+"https://en.wikipedia.org/wiki/Quán_Thánh_Temple",
+"2026-12-23"
+],
+"hanoi_duong_lam_ancient": [
+"https://en.wikipedia.org/wiki/Đường_Lâm_Ancient_Village",
+"2026-12-23"
+],
+"bali_nusa_lembongan": [
+"https://en.wikipedia.org/wiki/Nusa_Lembongan",
+"2026-12-23"
+],
+"bali_tegenungan_waterfall": [
+"OSM",
+"2026-12-23"
+],
+"bali_besakih_temple": [
+"https://en.wikipedia.org/wiki/Besakih_Temple",
+"2026-12-23"
+],
+"bali_ulun_danu_beratan": [
+"https://en.wikipedia.org/wiki/Pura_Ulun_Danu_Bratan",
+"2026-12-23"
+],
+"bali_lempuyang_temple": [
+"https://en.wikipedia.org/wiki/Pura_Penataran_Agung_Lempuyang",
+"2026-12-23"
+],
+"bali_jatiluwih_rice_terraces": [
+"OSM",
+"2026-12-23"
+],
+"bali_mount_batur": [
+"https://en.wikipedia.org/wiki/Mount_Batur",
+"2026-12-23"
+],
+"bali_tirta_gangga": [
+"https://en.wikipedia.org/wiki/Tirta_Gangga",
+"2026-12-23"
+],
+"bali_sanur_beach": [
+"OSM",
+"2026-12-23"
+],
+"bali_nusa_dua_beach": [
+"https://en.wikipedia.org/wiki/Nusa_Dua",
+"2026-12-23"
+],
+"bali_goa_lawah_temple": [
+"https://en.wikipedia.org/wiki/Pura_Goa_Lawah",
+"2026-12-23"
+],
+"bali_bali_safari_park": [
+"https://en.wikipedia.org/wiki/Bali_Safari_and_Marine_Park",
+"2026-12-23"
+],
+"bali_taman_ayun_temple": [
+"https://en.wikipedia.org/wiki/Pura_Taman_Ayun",
+"2026-12-23"
+],
+"bali_melasti_beach": [
+"OSM",
+"2026-12-23"
+],
+"bali_sekumpul_waterfall": [
+"OSM",
+"2026-12-23"
+],
+"bali_penglipuran_village": [
+"https://en.wikipedia.org/wiki/Penglipuran",
+"2026-12-23"
+],
+"cebu_malapascua_island": [
+"https://en.wikipedia.org/wiki/Malapascua",
+"2026-12-23"
+],
+"cebu_bantayan_island": [
+"OSM",
+"2026-12-23"
+],
+"cebu_sumilon_island": [
+"https://en.wikipedia.org/wiki/Sumilon_Island",
+"2026-12-23"
+],
+"cebu_cebu_ocean_park": [
+"https://en.wikipedia.org/wiki/Cebu_Ocean_Park",
+"2026-12-23"
+],
+"cebu_osmena_peak": [
+"OSM",
+"2026-12-23"
+],
+"cebu_tumalog_falls": [
+"OSM",
+"2026-12-23"
+],
+"cebu_olango_island": [
+"https://en.wikipedia.org/wiki/Olango_Island_Group",
+"2026-12-23"
+],
+"cebu_yap_sandiego_ancestral": [
+"https://en.wikipedia.org/wiki/Yap–San_Diego_House",
+"2026-12-23"
+],
+"osaka_katsuoji_temple": [
+"https://en.wikipedia.org/wiki/Katsuō-ji",
+"2026-12-23"
+],
+"osaka_mozu_tombs": [
+"https://en.wikipedia.org/wiki/Mozu_Kofun_Group",
+"2026-12-23"
+],
+"osaka_osaka_museum_history": [
+"https://en.wikipedia.org/wiki/Osaka_Museum_of_History",
+"2026-12-23"
+],
+"osaka_national_museum_art": [
+"https://en.wikipedia.org/wiki/National_Museum_of_Art,_Osaka",
+"2026-12-23"
+],
+"osaka_osaka_museum_housing": [
+"OSM",
+"2026-12-23"
+],
+"osaka_rinku_town": [
+"https://en.wikipedia.org/wiki/Rinku_Town",
+"2026-12-23"
+],
+"osaka_tennoji_zoo": [
+"https://en.wikipedia.org/wiki/Tennōji_Zoo",
+"2026-12-23"
+],
+"osaka_isshinji_temple": [
+"https://en.wikipedia.org/wiki/Isshin-ji",
+"2026-12-23"
+],
+"osaka_expocity": [
+"OSM",
+"2026-12-23"
+],
+"osaka_sakishima_building_observatory": [
+"https://en.wikipedia.org/wiki/Osaka_Prefectural_Government_Sakishima_Building",
+"2026-12-23"
+],
+"osaka_osaka_science_museum": [
+"https://en.wikipedia.org/wiki/Osaka_Science_Museum",
+"2026-12-23"
+],
+"hongkong_west_kowloon_cultural": [
+"https://en.wikipedia.org/wiki/West_Kowloon_Cultural_District",
+"2026-12-23"
+],
+"hongkong_hong_kong_palace": [
+"https://en.wikipedia.org/wiki/Hong_Kong_Palace_Museum",
+"2026-12-23"
+],
+"hongkong_hong_kong_museum": [
+"OSM",
+"2026-12-23"
+],
+"hongkong_lamma_island": [
+"OSM",
+"2026-12-23"
+],
+"hongkong_sai_kung": [
+"https://en.wikipedia.org/wiki/Sai_Kung_Town",
+"2026-12-23"
+],
+"hongkong_lantau_peak": [
+"https://en.wikipedia.org/wiki/Lantau_Peak",
+"2026-12-23"
+],
+"hongkong_hong_kong_wetland": [
+"https://en.wikipedia.org/wiki/Hong_Kong_Wetland_Park",
+"2026-12-23"
+],
+"hongkong_ten_thousand_buddhas": [
+"https://en.wikipedia.org/wiki/Ten_Thousand_Buddhas_Monastery",
+"2026-12-23"
+],
+"hongkong_hong_kong_museum_2": [
+"https://en.wikipedia.org/wiki/Hong_Kong_Museum_of_Art",
+"2026-12-23"
+],
+"hongkong_hong_kong_park": [
+"https://en.wikipedia.org/wiki/Hong_Kong_Park",
+"2026-12-23"
+],
+"hongkong_central_market": [
+"https://en.wikipedia.org/wiki/Central_Market,_Hong_Kong",
+"2026-12-23"
+],
+"hongkong_aberdeen": [
+"https://en.wikipedia.org/wiki/Aberdeen,_Hong_Kong",
+"2026-12-23"
+],
+"hongkong_shek_o_beach": [
+"https://en.wikipedia.org/wiki/Shek_O",
+"2026-12-23"
+],
+"tokyo_koishikawa_korakuen": [
+"https://en.wikipedia.org/wiki/Koishikawa-Kōrakuen",
+"2026-12-23"
+],
+"tokyo_mount_takao": [
+"https://en.wikipedia.org/wiki/Mount_Takao",
+"2026-12-23"
+],
+"tokyo_inokashira_park": [
+"https://en.wikipedia.org/wiki/Inokashira_Park",
+"2026-12-23"
+],
+"tokyo_hie_shrine": [
+"https://en.wikipedia.org/wiki/Hie_Shrine",
+"2026-12-23"
+],
+"tokyo_zojoji_temple": [
+"https://en.wikipedia.org/wiki/Zōjō-ji",
+"2026-12-23"
+],
+"tokyo_kasai_rinkai_park": [
+"https://en.wikipedia.org/wiki/Kasai_Rinkai_Park",
+"2026-12-23"
+],
+"tokyo_national_museum_western": [
+"OSM",
+"2026-12-23"
+],
+"tokyo_sanrio_puroland": [
+"https://en.wikipedia.org/wiki/Sanrio_Puroland",
+"2026-12-23"
+],
+"tokyo_yomiuriland": [
+"https://en.wikipedia.org/wiki/Yomiuriland",
+"2026-12-23"
+],
+"tokyo_national_art_center": [
+"https://en.wikipedia.org/wiki/The_National_Art_Center,_Tokyo",
+"2026-12-23"
+],
+"kyoto_nishi_honganji": [
+"https://en.wikipedia.org/wiki/Nishi_Hongan-ji",
+"2026-12-23"
+],
+"kyoto_higashi_honganji": [
+"https://en.wikipedia.org/wiki/Higashi_Hongan-ji",
+"2026-12-23"
+],
+"kyoto_kyoto_imperial_palace": [
+"https://en.wikipedia.org/wiki/Kyoto_Imperial_Palace",
+"2026-12-23"
+],
+"kyoto_kyoto_international_manga": [
+"https://en.wikipedia.org/wiki/Kyoto_International_Manga_Museum",
+"2026-12-23"
+],
+"kyoto_daigoji_temple": [
+"https://en.wikipedia.org/wiki/Daigo-ji",
+"2026-12-23"
+],
+"kyoto_eikando_temple": [
+"https://en.wikipedia.org/wiki/Eikan-dō_Zenrin-ji",
+"2026-12-23"
+],
+"kyoto_sanzenin_temple": [
+"https://en.wikipedia.org/wiki/Sanzen-in",
+"2026-12-23"
+],
+"kyoto_saihoji_moss_temple": [
+"https://en.wikipedia.org/wiki/Saihō-ji_(Kyoto)",
+"2026-12-23"
+],
+"kyoto_kyoto_national_museum": [
+"OSM",
+"2026-12-23"
+],
+"kyoto_shorenin_temple": [
+"https://en.wikipedia.org/wiki/Shōren-in",
+"2026-12-23"
+],
+"kyoto_chionin_temple": [
+"https://en.wikipedia.org/wiki/Chion-in",
+"2026-12-23"
+],
+"kyoto_ninnaji_temple": [
+"https://en.wikipedia.org/wiki/Ninna-ji",
+"2026-12-23"
+],
+"kyoto_katsura_imperial_villa": [
+"https://en.wikipedia.org/wiki/Katsura_Imperial_Villa",
+"2026-12-23"
+],
+"kyoto_daikakuji_temple": [
+"https://en.wikipedia.org/wiki/Daikaku-ji",
+"2026-12-23"
+],
+"kyoto_toei_kyoto_studio": [
+"https://en.wikipedia.org/wiki/Toei_Kyoto_Studio_Park",
+"2026-12-23"
+],
+"kyoto_maruyama_park": [
+"OSM",
+"2026-12-23"
+],
+"kyoto_amanohashidate": [
+"https://en.wikipedia.org/wiki/Amanohashidate",
+"2026-12-23"
+]
+}

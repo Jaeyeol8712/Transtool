@@ -1,6 +1,6 @@
 {
  "done": 651,
- "todo": 2352,
+ "todo": 2903,
  "regions": {
   "jeonju": [
    {
@@ -52,6 +52,51 @@
     "id": "jeonju_jungang",
     "name": "전주 중앙시장",
     "guide": true
+   },
+   {
+    "id": "jeonju_hanbyeokdang_pavilion",
+    "name": "한벽당",
+    "guide": false
+   },
+   {
+    "id": "jeonju_jeonju_zoo",
+    "name": "전주동물원",
+    "guide": false
+   },
+   {
+    "id": "jeonju_jeonju_national_museum",
+    "name": "국립전주박물관",
+    "guide": false
+   },
+   {
+    "id": "jeonju_palbok_art_factory",
+    "name": "팔복예술공장",
+    "guide": false
+   },
+   {
+    "id": "jeonju_ajung_lake",
+    "name": "아중호수",
+    "guide": false
+   },
+   {
+    "id": "jeonju_jeonju_nanjang",
+    "name": "전주난장",
+    "guide": false
+   },
+   {
+    "id": "jeonju_national_intangible_heritage",
+    "name": "국립무형유산원",
+    "guide": false
+   },
+   {
+    "id": "jeonju_jeolla_gamyeong",
+    "name": "전라감영",
+    "guide": false
+   },
+   {
+    "id": "jeonju_jeonju_arboretum",
+    "name": "전주수목원",
+    "guide": false
    }
   ],
   "yeosu": [
@@ -94,6 +139,56 @@
     "id": "yeosu_gejang",
     "name": "봉산동 게장골목",
     "guide": false
+   },
+   {
+    "id": "yeosu_geumodo_bireong_gil",
+    "name": "금오도 비렁길",
+    "guide": false
+   },
+   {
+    "id": "yeosu_yeosu_art_land",
+    "name": "여수예술랜드",
+    "guide": false
+   },
+   {
+    "id": "yeosu_gosodong_angel_mural",
+    "name": "고소동 천사벽화마을",
+    "guide": false
+   },
+   {
+    "id": "yeosu_museulmok_beach",
+    "name": "무슬목 해변",
+    "guide": false
+   },
+   {
+    "id": "yeosu_geomundo_island",
+    "name": "거문도",
+    "guide": false
+   },
+   {
+    "id": "yeosu_yeosu_seonso_shipyard",
+    "name": "여수 선소유적",
+    "guide": true
+   },
+   {
+    "id": "yeosu_heungguksa_temple",
+    "name": "흥국사",
+    "guide": false
+   },
+   {
+    "id": "yeosu_jangdo_island",
+    "name": "장도",
+    "guide": false
+   },
+   {
+    "id": "yeosu_manseongni_black_sand",
+    "name": "만성리검은모래해변",
+    "guide": false
+   },
+   {
+    "id": "yeosu_bangjukpo_beach",
+    "name": "방죽포해수욕장",
+    "guide": false
    }
   ],
   "suncheon": [
@@ -121,6 +216,36 @@
     "id": "suncheon_gukbap",
     "name": "웃장 국밥 거리",
     "guide": true
+   },
+   {
+    "id": "suncheon_waon_beach",
+    "name": "와온해변",
+    "guide": false
+   },
+   {
+    "id": "suncheon_jogyesan_mountain",
+    "name": "조계산",
+    "guide": false
+   },
+   {
+    "id": "suncheon_suncheon_japanese_fortress",
+    "name": "순천왜성",
+    "guide": false
+   },
+   {
+    "id": "suncheon_suncheon_literature_museum",
+    "name": "순천문학관",
+    "guide": false
+   },
+   {
+    "id": "suncheon_tammae_village",
+    "name": "탐매마을",
+    "guide": false
+   },
+   {
+    "id": "suncheon_suncheon_christian_history",
+    "name": "순천시기독교역사박물관",
+    "guide": false
    }
   ],
   "gangneung": [
@@ -148,6 +273,56 @@
     "id": "gangneung_gangmun",
     "name": "강문해변 카페거리",
     "guide": false
+   },
+   {
+    "id": "gangneung_haslla_art_world",
+    "name": "하슬라아트월드",
+    "guide": false
+   },
+   {
+    "id": "gangneung_anbandegi_highland",
+    "name": "안반데기",
+    "guide": false
+   },
+   {
+    "id": "gangneung_jeongdong_simgok_badabuchae",
+    "name": "정동심곡바다부채길",
+    "guide": false
+   },
+   {
+    "id": "gangneung_heo_gyun_heo",
+    "name": "허균·허난설헌 기념공원",
+    "guide": false
+   },
+   {
+    "id": "gangneung_hourglass_park",
+    "name": "모래시계공원",
+    "guide": false
+   },
+   {
+    "id": "gangneung_gangneung_solhyang_arboretum",
+    "name": "강릉솔향수목원",
+    "guide": false
+   },
+   {
+    "id": "gangneung_gyeongpo_aquarium",
+    "name": "경포아쿠아리움",
+    "guide": false
+   },
+   {
+    "id": "gangneung_arte_museum_gangneung",
+    "name": "아르떼뮤지엄 강릉",
+    "guide": true
+   },
+   {
+    "id": "gangneung_sungeut_beach",
+    "name": "순긋해변",
+    "guide": false
+   },
+   {
+    "id": "gangneung_gangneung_daedohobu_government",
+    "name": "강릉대도호부관아",
+    "guide": false
    }
   ],
   "gunsan": [
@@ -170,6 +345,41 @@
     "id": "gunsan_sinyeong",
     "name": "군산 신영시장",
     "guide": true
+   },
+   {
+    "id": "gunsan_sinheung_dong_japanese",
+    "name": "신흥동 일본식가옥",
+    "guide": false
+   },
+   {
+    "id": "gunsan_jangjado_island",
+    "name": "장자도",
+    "guide": true
+   },
+   {
+    "id": "gunsan_munyeodo_island",
+    "name": "무녀도",
+    "guide": false
+   },
+   {
+    "id": "gunsan_bieunghang_port",
+    "name": "비응항",
+    "guide": false
+   },
+   {
+    "id": "gunsan_jinpo_maritime_theme",
+    "name": "진포해양테마공원",
+    "guide": false
+   },
+   {
+    "id": "gunsan_yi_yeong_chun",
+    "name": "이영춘 가옥",
+    "guide": false
+   },
+   {
+    "id": "gunsan_gunsan_modern_art",
+    "name": "군산근대미술관",
+    "guide": false
    }
   ],
   "mokpo": [
@@ -182,6 +392,46 @@
     "id": "mokpo_jungang",
     "name": "목포 동부시장",
     "guide": true
+   },
+   {
+    "id": "mokpo_mokpo_natural_history",
+    "name": "목포자연사박물관",
+    "guide": false
+   },
+   {
+    "id": "mokpo_mokpo_dancing_sea",
+    "name": "춤추는 바다분수",
+    "guide": false
+   },
+   {
+    "id": "mokpo_oedaldo_island",
+    "name": "외달도",
+    "guide": false
+   },
+   {
+    "id": "mokpo_mokpo_literature_museum",
+    "name": "목포문학관",
+    "guide": false
+   },
+   {
+    "id": "mokpo_nojeokbong_peak",
+    "name": "노적봉",
+    "guide": false
+   },
+   {
+    "id": "mokpo_national_maritime_heritage",
+    "name": "국립해양유산연구소 전시관",
+    "guide": false
+   },
+   {
+    "id": "mokpo_seosan_dong_poem",
+    "name": "서산동 시화골목",
+    "guide": true
+   },
+   {
+    "id": "mokpo_kim_dae_jung",
+    "name": "김대중노벨평화상기념관",
+    "guide": false
    }
   ],
   "danyang": [
@@ -209,6 +459,66 @@
     "id": "danyang_ssogari",
     "name": "단양 쏘가리 매운탕 거리",
     "guide": true
+   },
+   {
+    "id": "danyang_danuri_aquarium",
+    "name": "다누리아쿠아리움",
+    "guide": false
+   },
+   {
+    "id": "danyang_sobaeksan_national_park",
+    "name": "소백산국립공원",
+    "guide": false
+   },
+   {
+    "id": "danyang_moss_tunnel",
+    "name": "이끼터널",
+    "guide": false
+   },
+   {
+    "id": "danyang_guinsa_temple",
+    "name": "구인사",
+    "guide": false
+   },
+   {
+    "id": "danyang_dodam_garden",
+    "name": "도담정원",
+    "guide": false
+   },
+   {
+    "id": "danyang_haseonam_rock",
+    "name": "하선암",
+    "guide": false
+   },
+   {
+    "id": "danyang_suyanggae_light_tunnel",
+    "name": "수양개빛터널",
+    "guide": false
+   },
+   {
+    "id": "danyang_sangseonam_rock",
+    "name": "상선암",
+    "guide": false
+   },
+   {
+    "id": "danyang_jungseonam_rock",
+    "name": "중선암",
+    "guide": false
+   },
+   {
+    "id": "danyang_suyanggae_prehistory_museum",
+    "name": "수양개선사유물전시관",
+    "guide": false
+   },
+   {
+    "id": "danyang_darian_tourist_site",
+    "name": "단양 다리안관광지",
+    "guide": true
+   },
+   {
+    "id": "danyang_ondal_cave",
+    "name": "단양 온달동굴",
+    "guide": true
    }
   ],
   "pohang": [
@@ -231,6 +541,66 @@
     "id": "pohang_yeongildae",
     "name": "영일대 해변 카페거리",
     "guide": true
+   },
+   {
+    "id": "pohang_hwanho_park",
+    "name": "환호공원",
+    "guide": true
+   },
+   {
+    "id": "pohang_yeonorang_seonyeo_theme",
+    "name": "연오랑세오녀 테마공원",
+    "guide": false
+   },
+   {
+    "id": "pohang_gollyunsan_paragliding_site",
+    "name": "곤륜산 활공장",
+    "guide": false
+   },
+   {
+    "id": "pohang_sabang_memorial_park",
+    "name": "사방기념공원",
+    "guide": false
+   },
+   {
+    "id": "pohang_naeyeonsan_mountain",
+    "name": "내연산",
+    "guide": false
+   },
+   {
+    "id": "pohang_gicheongsan_botanical_garden",
+    "name": "기청산식물원",
+    "guide": false
+   },
+   {
+    "id": "pohang_wolpo_beach",
+    "name": "월포해수욕장",
+    "guide": false
+   },
+   {
+    "id": "pohang_chilpo_beach",
+    "name": "칠포해수욕장",
+    "guide": false
+   },
+   {
+    "id": "pohang_janggi_eupseong_walled",
+    "name": "장기읍성",
+    "guide": false
+   },
+   {
+    "id": "pohang_oeosa_temple",
+    "name": "오어사",
+    "guide": false
+   },
+   {
+    "id": "pohang_pohang_museum_steel",
+    "name": "포항시립미술관",
+    "guide": false
+   },
+   {
+    "id": "pohang_homi_peninsula_coastal",
+    "name": "호미반도 해안둘레길",
+    "guide": false
    }
   ],
   "sokcho": [
@@ -258,6 +628,51 @@
     "id": "sokcho_dongmyeong",
     "name": "동명항",
     "guide": false
+   },
+   {
+    "id": "sokcho_sokcho_eye_ferris",
+    "name": "속초아이",
+    "guide": false
+   },
+   {
+    "id": "sokcho_biseondae_rock",
+    "name": "비선대",
+    "guide": false
+   },
+   {
+    "id": "sokcho_cheoksan_foot_bath",
+    "name": "척산족욕공원",
+    "guide": false
+   },
+   {
+    "id": "sokcho_national_mountain_museum",
+    "name": "국립산악박물관",
+    "guide": false
+   },
+   {
+    "id": "sokcho_sokcho_lighthouse_observatory",
+    "name": "속초등대전망대",
+    "guide": false
+   },
+   {
+    "id": "sokcho_sokcho_museum",
+    "name": "속초시립박물관",
+    "guide": false
+   },
+   {
+    "id": "sokcho_sangdomun_stone_wall",
+    "name": "상도문 돌담마을",
+    "guide": false
+   },
+   {
+    "id": "sokcho_gwongeumseong_fortress",
+    "name": "권금성",
+    "guide": true
+   },
+   {
+    "id": "sokcho_ulsanbawi_rock",
+    "name": "울산바위",
+    "guide": true
    }
   ],
   "chuncheon": [
@@ -280,6 +695,76 @@
     "id": "chuncheon_jungang",
     "name": "춘천 중앙시장",
     "guide": true
+   },
+   {
+    "id": "chuncheon_jade_garden",
+    "name": "제이드가든",
+    "guide": false
+   },
+   {
+    "id": "chuncheon_gugok_falls",
+    "name": "구곡폭포",
+    "guide": false
+   },
+   {
+    "id": "chuncheon_gangchon_rail_park",
+    "name": "강촌레일파크 김유정역",
+    "guide": false
+   },
+   {
+    "id": "chuncheon_chuncheon_national_museum",
+    "name": "국립춘천박물관",
+    "guide": false
+   },
+   {
+    "id": "chuncheon_animation_museum_toy",
+    "name": "애니메이션박물관·토이로봇관",
+    "guide": false
+   },
+   {
+    "id": "chuncheon_yungnim_hill_street",
+    "name": "육림고개",
+    "guide": false
+   },
+   {
+    "id": "chuncheon_happy_farm",
+    "name": "해피초원목장",
+    "guide": false
+   },
+   {
+    "id": "chuncheon_gangwon_provincial_flower",
+    "name": "강원특별자치도립화목원",
+    "guide": false
+   },
+   {
+    "id": "chuncheon_deungseon_falls",
+    "name": "등선폭포",
+    "guide": false
+   },
+   {
+    "id": "chuncheon_chuncheon_puppet_theater",
+    "name": "춘천인형극장",
+    "guide": false
+   },
+   {
+    "id": "chuncheon_samaksan_mountain",
+    "name": "삼악산",
+    "guide": true
+   },
+   {
+    "id": "chuncheon_book_printing_museum",
+    "name": "책과인쇄박물관",
+    "guide": false
+   },
+   {
+    "id": "chuncheon_chuncheon_mullegil_canoe",
+    "name": "춘천물레길",
+    "guide": false
+   },
+   {
+    "id": "chuncheon_uiamho_lake",
+    "name": "의암호",
+    "guide": true
    }
   ],
   "damyang": [
@@ -292,6 +777,51 @@
     "id": "damyang_market",
     "name": "담양 죽물시장(전통시장)",
     "guide": true
+   },
+   {
+    "id": "damyang_yongmaru_trail",
+    "name": "담양호 용마루길",
+    "guide": false
+   },
+   {
+    "id": "damyang_sigyeongjeong_pavilion",
+    "name": "식영정",
+    "guide": false
+   },
+   {
+    "id": "damyang_geumseongsanseong_fortress",
+    "name": "금성산성",
+    "guide": false
+   },
+   {
+    "id": "damyang_dambit_art_warehouse",
+    "name": "담빛예술창고",
+    "guide": false
+   },
+   {
+    "id": "damyang_jukhwagyeong_garden",
+    "name": "죽화경",
+    "guide": false
+   },
+   {
+    "id": "damyang_myeonangjeong_pavilion",
+    "name": "면앙정",
+    "guide": false
+   },
+   {
+    "id": "damyang_songgangjeong_pavilion",
+    "name": "송강정",
+    "guide": false
+   },
+   {
+    "id": "damyang_gamagol_yongso_valley",
+    "name": "가마골 용소",
+    "guide": false
+   },
+   {
+    "id": "damyang_damyang_hot_springs",
+    "name": "담양온천",
+    "guide": false
    }
   ],
   "gapyeong": [
@@ -308,6 +838,46 @@
    {
     "id": "gapyeong_cheongpyeong",
     "name": "청평호",
+    "guide": false
+   },
+   {
+    "id": "gapyeong_ewhawon_garden",
+    "name": "자라섬 이화원",
+    "guide": true
+   },
+   {
+    "id": "gapyeong_edelweiss_swiss_theme",
+    "name": "에델바이스 스위스테마파크",
+    "guide": false
+   },
+   {
+    "id": "gapyeong_yeoninsan_provincial_park",
+    "name": "연인산도립공원",
+    "guide": false
+   },
+   {
+    "id": "gapyeong_myeongjisan_mountain",
+    "name": "명지산",
+    "guide": false
+   },
+   {
+    "id": "gapyeong_gapyeong_begonia_bird",
+    "name": "가평베고니아새정원",
+    "guide": false
+   },
+   {
+    "id": "gapyeong_eobi_valley",
+    "name": "어비계곡",
+    "guide": false
+   },
+   {
+    "id": "gapyeong_yumyeongsan_mountain",
+    "name": "유명산",
+    "guide": false
+   },
+   {
+    "id": "gapyeong_cheongpyeong_recreation_forest",
+    "name": "청평자연휴양림",
     "guide": false
    }
   ],
@@ -348,6 +918,41 @@
     "id": "paju_cafe",
     "name": "출판도시 카페",
     "guide": true
+   },
+   {
+    "id": "paju_first_garden",
+    "name": "퍼스트가든",
+    "guide": false
+   },
+   {
+    "id": "paju_yulgok_arboretum",
+    "name": "율곡수목원",
+    "guide": false
+   },
+   {
+    "id": "paju_imjingang_hwangpo_sailboat",
+    "name": "임진강 황포돛배",
+    "guide": true
+   },
+   {
+    "id": "paju_national_folk_museum",
+    "name": "국립민속박물관 파주",
+    "guide": true
+   },
+   {
+    "id": "paju_paju_samneung_royal",
+    "name": "파주삼릉",
+    "guide": false
+   },
+   {
+    "id": "paju_jangneung_royal_tomb",
+    "name": "파주 장릉",
+    "guide": true
+   },
+   {
+    "id": "paju_yulgok_yi_i",
+    "name": "율곡 이이 유적",
+    "guide": false
    }
   ],
   "suwon": [
@@ -375,6 +980,51 @@
     "id": "suwon_haenggung",
     "name": "행리단길 카페",
     "guide": true
+   },
+   {
+    "id": "suwon_wolhwawon_garden",
+    "name": "월화원",
+    "guide": false
+   },
+   {
+    "id": "suwon_suwon_hwaseong_museum",
+    "name": "수원화성박물관",
+    "guide": false
+   },
+   {
+    "id": "suwon_hwaseong_fortress_trolley",
+    "name": "화성어차",
+    "guide": false
+   },
+   {
+    "id": "suwon_ilwol_arboretum",
+    "name": "일월수목원",
+    "guide": false
+   },
+   {
+    "id": "suwon_yeongheung_arboretum",
+    "name": "영흥수목원",
+    "guide": false
+   },
+   {
+    "id": "suwon_seoho_park",
+    "name": "서호공원",
+    "guide": false
+   },
+   {
+    "id": "suwon_suwon_museum",
+    "name": "수원박물관",
+    "guide": false
+   },
+   {
+    "id": "suwon_mr_toilet_house",
+    "name": "해우재",
+    "guide": false
+   },
+   {
+    "id": "suwon_suwon_museum_art",
+    "name": "수원시립미술관",
+    "guide": false
    }
   ],
   "jecheon": [
@@ -419,6 +1069,36 @@
     "id": "buyeo_cafe",
     "name": "규암 자온길 카페",
     "guide": true
+   },
+   {
+    "id": "buyeo_muryangsa_temple",
+    "name": "무량사",
+    "guide": false
+   },
+   {
+    "id": "buyeo_daejosa_temple",
+    "name": "대조사",
+    "guide": false
+   },
+   {
+    "id": "buyeo_shin_dong_yup",
+    "name": "신동엽문학관",
+    "guide": false
+   },
+   {
+    "id": "buyeo_songguk_ri_site",
+    "name": "송국리 유적",
+    "guide": true
+   },
+   {
+    "id": "buyeo_seodongyo_theme_park",
+    "name": "서동요테마파크",
+    "guide": false
+   },
+   {
+    "id": "buyeo_seongheungsan_love_tree",
+    "name": "성흥산 사랑나무",
+    "guide": false
    }
   ],
   "namwon": [
@@ -468,6 +1148,71 @@
     "id": "gyeongju_gampo",
     "name": "감포항",
     "guide": false
+   },
+   {
+    "id": "gyeongju_gyeongju_national_museum",
+    "name": "국립경주박물관",
+    "guide": false
+   },
+   {
+    "id": "gyeongju_bunhwangsa_temple",
+    "name": "분황사",
+    "guide": false
+   },
+   {
+    "id": "gyeongju_hwangnyongsa_temple_site",
+    "name": "황룡사지",
+    "guide": false
+   },
+   {
+    "id": "gyeongju_gyeongju_world",
+    "name": "경주월드",
+    "guide": false
+   },
+   {
+    "id": "gyeongju_gyeongju_expo_park",
+    "name": "경주엑스포대공원",
+    "guide": false
+   },
+   {
+    "id": "gyeongju_tomb_king_munmu",
+    "name": "문무대왕릉",
+    "guide": false
+   },
+   {
+    "id": "gyeongju_yangnam_columnar_joints",
+    "name": "양남 주상절리",
+    "guide": false
+   },
+   {
+    "id": "gyeongju_gameunsa_temple_site",
+    "name": "감은사지",
+    "guide": false
+   },
+   {
+    "id": "gyeongju_poseokjeong_pavilion_site",
+    "name": "포석정",
+    "guide": false
+   },
+   {
+    "id": "gyeongju_gyeongju_east_palace",
+    "name": "경주 동궁원",
+    "guide": true
+   },
+   {
+    "id": "gyeongju_golgulsa_temple",
+    "name": "골굴사",
+    "guide": false
+   },
+   {
+    "id": "gyeongju_samneung_pine_forest",
+    "name": "삼릉숲",
+    "guide": false
+   },
+   {
+    "id": "gyeongju_oreung_royal_tombs",
+    "name": "오릉",
+    "guide": false
    }
   ],
   "daegu": [
@@ -505,6 +1250,66 @@
     "id": "daegu_samdeok",
     "name": "삼덕동 카페 골목",
     "guide": false
+   },
+   {
+    "id": "daegu_arc_museum",
+    "name": "디아크",
+    "guide": false
+   },
+   {
+    "id": "daegu_daegu_national_museum",
+    "name": "국립대구박물관",
+    "guide": false
+   },
+   {
+    "id": "daegu_biseulsan_mountain",
+    "name": "비슬산",
+    "guide": false
+   },
+   {
+    "id": "daegu_daegu_art_museum",
+    "name": "대구미술관",
+    "guide": false
+   },
+   {
+    "id": "daegu_dodongseowon_confucian_academy",
+    "name": "도동서원",
+    "guide": false
+   },
+   {
+    "id": "daegu_daegu_national_science",
+    "name": "국립대구과학관",
+    "guide": false
+   },
+   {
+    "id": "daegu_dalseong_park",
+    "name": "달성공원",
+    "guide": false
+   },
+   {
+    "id": "daegu_song_hae_park",
+    "name": "송해공원",
+    "guide": false
+   },
+   {
+    "id": "daegu_mabijeong_mural_village",
+    "name": "마비정 벽화마을",
+    "guide": false
+   },
+   {
+    "id": "daegu_daegu_modern_history",
+    "name": "대구근대역사관",
+    "guide": false
+   },
+   {
+    "id": "daegu_arte_suseong_land",
+    "name": "아르떼수성랜드",
+    "guide": false
+   },
+   {
+    "id": "daegu_samunjin_ferry_dock",
+    "name": "사문진나루터",
+    "guide": false
    }
   ],
   "tongyeong": [
@@ -532,6 +1337,61 @@
     "id": "tongyeong_dongpirang",
     "name": "동피랑 카페",
     "guide": true
+   },
+   {
+    "id": "tongyeong_yokjido_island",
+    "name": "욕지도",
+    "guide": false
+   },
+   {
+    "id": "tongyeong_somaemuldo_island",
+    "name": "소매물도",
+    "guide": false
+   },
+   {
+    "id": "tongyeong_bijindo_island",
+    "name": "비진도",
+    "guide": false
+   },
+   {
+    "id": "tongyeong_hansando_jeseungdang",
+    "name": "한산도 제승당",
+    "guide": true
+   },
+   {
+    "id": "tongyeong_seopirang_park",
+    "name": "서피랑공원",
+    "guide": false
+   },
+   {
+    "id": "tongyeong_yeonhwado_island",
+    "name": "연화도",
+    "guide": false
+   },
+   {
+    "id": "tongyeong_jangsado_sea_park",
+    "name": "장사도해상공원",
+    "guide": false
+   },
+   {
+    "id": "tongyeong_tongyeong_fisheries_science",
+    "name": "통영수산과학관",
+    "guide": false
+   },
+   {
+    "id": "tongyeong_tongyeong_city_museum",
+    "name": "통영시립박물관",
+    "guide": false
+   },
+   {
+    "id": "tongyeong_saryangdo_island",
+    "name": "사량도",
+    "guide": false
+   },
+   {
+    "id": "tongyeong_jeon_hyeok_lim",
+    "name": "전혁림미술관",
+    "guide": false
    }
   ],
   "ulsan": [
@@ -554,6 +1414,66 @@
     "id": "ulsan_seongnam",
     "name": "울산 중앙시장 큰애기야시장",
     "guide": true
+   },
+   {
+    "id": "ulsan_ulsan_grand_park",
+    "name": "울산대공원",
+    "guide": false
+   },
+   {
+    "id": "ulsan_ilsan_beach",
+    "name": "일산해수욕장",
+    "guide": true
+   },
+   {
+    "id": "ulsan_sinhwa_mural_village",
+    "name": "신화마을",
+    "guide": false
+   },
+   {
+    "id": "ulsan_jujeon_pebble_beach",
+    "name": "주전몽돌해변",
+    "guide": false
+   },
+   {
+    "id": "ulsan_oegosan_onggi_village",
+    "name": "외고산 옹기마을",
+    "guide": false
+   },
+   {
+    "id": "ulsan_ulsan_museum",
+    "name": "울산박물관",
+    "guide": false
+   },
+   {
+    "id": "ulsan_ulsan_petroglyph_museum",
+    "name": "울산암각화박물관",
+    "guide": false
+   },
+   {
+    "id": "ulsan_ganwoljae_pass",
+    "name": "간월재",
+    "guide": false
+   },
+   {
+    "id": "ulsan_jinha_beach",
+    "name": "진하해수욕장",
+    "guide": false
+   },
+   {
+    "id": "ulsan_myeongseondo_island",
+    "name": "명선도",
+    "guide": false
+   },
+   {
+    "id": "ulsan_jakcheonjeong_valley",
+    "name": "작천정계곡",
+    "guide": false
+   },
+   {
+    "id": "ulsan_jangsaengpo_whale_museum",
+    "name": "장생포고래박물관",
+    "guide": false
    }
   ],
   "incheon": [
@@ -575,6 +1495,91 @@
    {
     "id": "incheon_dongincheon",
     "name": "개항로 카페 거리",
+    "guide": false
+   },
+   {
+    "id": "incheon_incheon_landing_operation",
+    "name": "인천상륙작전기념관",
+    "guide": false
+   },
+   {
+    "id": "incheon_eurwangni_beach",
+    "name": "을왕리해수욕장",
+    "guide": false
+   },
+   {
+    "id": "incheon_yeongjong_seaside_park",
+    "name": "씨사이드파크",
+    "guide": false
+   },
+   {
+    "id": "incheon_national_museum_world",
+    "name": "국립세계문자박물관",
+    "guide": false
+   },
+   {
+    "id": "incheon_museum_korea_emigration",
+    "name": "한국이민사박물관",
+    "guide": false
+   },
+   {
+    "id": "incheon_wolmi_culture_street",
+    "name": "월미문화의거리",
+    "guide": false
+   },
+   {
+    "id": "incheon_hanagae_beach",
+    "name": "하나개해수욕장",
+    "guide": false
+   },
+   {
+    "id": "incheon_incheon_national_maritime",
+    "name": "국립인천해양박물관",
+    "guide": false
+   },
+   {
+    "id": "incheon_muuido_island",
+    "name": "무의도",
+    "guide": false
+   },
+   {
+    "id": "incheon_incheon_open_port",
+    "name": "인천개항박물관",
+    "guide": false
+   },
+   {
+    "id": "incheon_wangsan_beach",
+    "name": "왕산해수욕장",
+    "guide": false
+   },
+   {
+    "id": "incheon_compact_smart_city",
+    "name": "인천도시역사관",
+    "guide": false
+   },
+   {
+    "id": "incheon_museum_korean_modern",
+    "name": "한국근대문학관",
+    "guide": false
+   },
+   {
+    "id": "incheon_simnipo_beach",
+    "name": "영흥도 십리포해수욕장",
+    "guide": false
+   },
+   {
+    "id": "incheon_deokjeokdo_island",
+    "name": "덕적도",
+    "guide": false
+   },
+   {
+    "id": "incheon_jayu_park",
+    "name": "자유공원",
+    "guide": false
+   },
+   {
+    "id": "incheon_baedari_used_book",
+    "name": "배다리 헌책방 골목",
     "guide": false
    }
   ],
@@ -598,6 +1603,56 @@
     "id": "andong_singsi",
     "name": "안동 신시장",
     "guide": true
+   },
+   {
+    "id": "andong_nakgang_waterway_park",
+    "name": "낙강물길공원",
+    "guide": false
+   },
+   {
+    "id": "andong_seonseong_floating_path",
+    "name": "선성수상길",
+    "guide": false
+   },
+   {
+    "id": "andong_confucian_land",
+    "name": "유교랜드",
+    "guide": false
+   },
+   {
+    "id": "andong_yi_yuk_sa",
+    "name": "이육사문학관",
+    "guide": false
+   },
+   {
+    "id": "andong_hahoe_mask_museum",
+    "name": "하회세계탈박물관",
+    "guide": false
+   },
+   {
+    "id": "andong_chehwajeong_pavilion",
+    "name": "체화정",
+    "guide": false
+   },
+   {
+    "id": "andong_gosanjeong_pavilion",
+    "name": "고산정",
+    "guide": false
+   },
+   {
+    "id": "andong_jebiwon_stone_buddha",
+    "name": "제비원 석불",
+    "guide": false
+   },
+   {
+    "id": "andong_mukgye_seowon",
+    "name": "묵계서원·종택",
+    "guide": false
+   },
+   {
+    "id": "andong_nongam_head_house",
+    "name": "농암종택",
+    "guide": false
    }
   ],
   "namhae": [
@@ -614,6 +1669,51 @@
    {
     "id": "namhae_german",
     "name": "독일마을 카페",
+    "guide": true
+   },
+   {
+    "id": "namhae_namhae_pyeonbaek_recreation",
+    "name": "남해편백자연휴양림",
+    "guide": false
+   },
+   {
+    "id": "namhae_yi_sun_sin",
+    "name": "이순신순국공원",
+    "guide": false
+   },
+   {
+    "id": "namhae_seomyi_garden",
+    "name": "섬이정원",
+    "guide": false
+   },
+   {
+    "id": "namhae_songjeong_solbaram_beach",
+    "name": "송정솔바람해변",
+    "guide": false
+   },
+   {
+    "id": "namhae_mulgeon_ri_windbreak",
+    "name": "물건리 방조어부림",
+    "guide": false
+   },
+   {
+    "id": "namhae_namhae_treasure_island",
+    "name": "남해보물섬전망대",
+    "guide": false
+   },
+   {
+    "id": "namhae_namhae_exile_literature",
+    "name": "남해유배문학관",
+    "guide": false
+   },
+   {
+    "id": "namhae_sachon_beach",
+    "name": "사촌해수욕장",
+    "guide": false
+   },
+   {
+    "id": "namhae_namhae_sheep_farm",
+    "name": "남해 양모리학교",
     "guide": true
    }
   ],
@@ -641,6 +1741,56 @@
    {
     "id": "daejeon_dunsan",
     "name": "둔산동 먹자골목",
+    "guide": false
+   },
+   {
+    "id": "daejeon_ppuri_park",
+    "name": "뿌리공원",
+    "guide": false
+   },
+   {
+    "id": "daejeon_daejeon_museum_art",
+    "name": "대전시립미술관",
+    "guide": false
+   },
+   {
+    "id": "daejeon_sikjangsan_observatory",
+    "name": "식장산 전망대",
+    "guide": false
+   },
+   {
+    "id": "daejeon_dongchundang_house",
+    "name": "동춘당",
+    "guide": false
+   },
+   {
+    "id": "daejeon_daejeon_modern_history",
+    "name": "대전근현대사전시관",
+    "guide": false
+   },
+   {
+    "id": "daejeon_sangso_dong_forest",
+    "name": "상소동 산림욕장",
+    "guide": false
+   },
+   {
+    "id": "daejeon_geological_museum",
+    "name": "지질박물관",
+    "guide": false
+   },
+   {
+    "id": "daejeon_currency_museum",
+    "name": "화폐박물관",
+    "guide": false
+   },
+   {
+    "id": "daejeon_bomunsan_mountain",
+    "name": "보문산",
+    "guide": false
+   },
+   {
+    "id": "daejeon_lee_ungno_museum",
+    "name": "이응노미술관",
     "guide": false
    }
   ],
@@ -676,6 +1826,36 @@
     "id": "pocheon_sanjeong",
     "name": "산정호수 먹거리촌",
     "guide": true
+   },
+   {
+    "id": "pocheon_amazing_park",
+    "name": "어메이징파크",
+    "guide": false
+   },
+   {
+    "id": "pocheon_myeongseongsan_mountain",
+    "name": "명성산",
+    "guide": false
+   },
+   {
+    "id": "pocheon_pyunggang_land",
+    "name": "평강랜드",
+    "guide": false
+   },
+   {
+    "id": "pocheon_gyodong_gamaso",
+    "name": "교동가마소",
+    "guide": false
+   },
+   {
+    "id": "pocheon_unaksan_recreation_forest",
+    "name": "운악산자연휴양림",
+    "guide": false
+   },
+   {
+    "id": "pocheon_hantangang_geopark_center",
+    "name": "한탄강지질공원센터",
+    "guide": false
    }
   ],
   "asan": [
@@ -735,6 +1915,91 @@
     "id": "busan_outlet",
     "name": "롯데프리미엄아울렛 동부산점",
     "guide": false
+   },
+   {
+    "id": "busan_songjeong_beach",
+    "name": "송정해수욕장",
+    "guide": false
+   },
+   {
+    "id": "busan_dadaepo_beach",
+    "name": "다대포해수욕장",
+    "guide": false
+   },
+   {
+    "id": "busan_igidae_coastal_walk",
+    "name": "이기대 해안산책로",
+    "guide": false
+   },
+   {
+    "id": "busan_oryukdo_skywalk",
+    "name": "오륙도 스카이워크",
+    "guide": false
+   },
+   {
+    "id": "busan_beomeosa_temple",
+    "name": "범어사",
+    "guide": false
+   },
+   {
+    "id": "busan_jeoryeong_coastal_walk",
+    "name": "절영해안산책로",
+    "guide": false
+   },
+   {
+    "id": "busan_hwangnyeongsan_mountain",
+    "name": "황령산",
+    "guide": false
+   },
+   {
+    "id": "busan_busan_citizens_park",
+    "name": "부산시민공원",
+    "guide": false
+   },
+   {
+    "id": "busan_bosu_dong_book",
+    "name": "보수동 책방골목",
+    "guide": false
+   },
+   {
+    "id": "busan_yongdusan_park",
+    "name": "용두산공원",
+    "guide": false
+   },
+   {
+    "id": "busan_cheongsapo_daritdol_observatory",
+    "name": "청사포 다릿돌전망대",
+    "guide": true
+   },
+   {
+    "id": "busan_geumjeongsanseong_fortress",
+    "name": "금정산성",
+    "guide": false
+   },
+   {
+    "id": "busan_sea_life_busan",
+    "name": "씨라이프 부산아쿠아리움",
+    "guide": false
+   },
+   {
+    "id": "busan_korea_national_maritime",
+    "name": "국립해양박물관",
+    "guide": false
+   },
+   {
+    "id": "busan_songdo_beach",
+    "name": "송도해수욕장",
+    "guide": false
+   },
+   {
+    "id": "busan_busan_museum_movies",
+    "name": "부산영화체험박물관",
+    "guide": false
+   },
+   {
+    "id": "busan_amisan_observatory",
+    "name": "아미산전망대",
+    "guide": false
    }
   ],
   "jeju": [
@@ -782,6 +2047,146 @@
     "id": "jeju_ijungseop",
     "name": "이중섭거리",
     "guide": false
+   },
+   {
+    "id": "jeju_saryeoni_forest_path",
+    "name": "사려니숲길",
+    "guide": false
+   },
+   {
+    "id": "jeju_yongduam_rock",
+    "name": "용두암",
+    "guide": true
+   },
+   {
+    "id": "jeju_jeongbang_falls",
+    "name": "정방폭포",
+    "guide": false
+   },
+   {
+    "id": "jeju_cheonjeyeon_falls",
+    "name": "천제연폭포",
+    "guide": false
+   },
+   {
+    "id": "jeju_sanbangsan_mountain",
+    "name": "산방산",
+    "guide": false
+   },
+   {
+    "id": "jeju_yongmeori_coast",
+    "name": "용머리해안",
+    "guide": false
+   },
+   {
+    "id": "jeju_songaksan_trail",
+    "name": "송악산 둘레길",
+    "guide": false
+   },
+   {
+    "id": "jeju_saebyeol_oreum",
+    "name": "새별오름",
+    "guide": false
+   },
+   {
+    "id": "jeju_eco_land_theme",
+    "name": "에코랜드",
+    "guide": false
+   },
+   {
+    "id": "jeju_jeju_stone_park",
+    "name": "제주돌문화공원",
+    "guide": false
+   },
+   {
+    "id": "jeju_manjanggul_cave",
+    "name": "만장굴",
+    "guide": false
+   },
+   {
+    "id": "jeju_halla_arboretum",
+    "name": "한라수목원",
+    "guide": false
+   },
+   {
+    "id": "jeju_soesokkak_estuary",
+    "name": "쇠소깍",
+    "guide": true
+   },
+   {
+    "id": "jeju_gwangchigi_beach",
+    "name": "광치기해변",
+    "guide": false
+   },
+   {
+    "id": "jeju_geumneung_beach",
+    "name": "금능해수욕장",
+    "guide": false
+   },
+   {
+    "id": "jeju_hueree_natural_park",
+    "name": "휴애리자연생활공원",
+    "guide": false
+   },
+   {
+    "id": "jeju_aqua_planet_jeju",
+    "name": "아쿠아플라넷 제주",
+    "guide": true
+   },
+   {
+    "id": "jeju_snoopy_garden",
+    "name": "스누피가든",
+    "guide": false
+   },
+   {
+    "id": "jeju_gimnyeong_beach",
+    "name": "김녕해수욕장",
+    "guide": false
+   },
+   {
+    "id": "jeju_pyoseon_beach",
+    "name": "표선해수욕장",
+    "guide": false
+   },
+   {
+    "id": "jeju_seongeup_folk_village",
+    "name": "성읍민속마을",
+    "guide": false
+   },
+   {
+    "id": "jeju_abu_oreum",
+    "name": "아부오름",
+    "guide": false
+   },
+   {
+    "id": "jeju_gapado_island",
+    "name": "가파도",
+    "guide": false
+   },
+   {
+    "id": "jeju_marado_island",
+    "name": "마라도",
+    "guide": false
+   },
+   {
+    "id": "jeju_oedolgae_rock",
+    "name": "외돌개",
+    "guide": true
+   },
+   {
+    "id": "jeju_st_isidore_ranch",
+    "name": "성이시돌목장",
+    "guide": false
+   },
+   {
+    "id": "jeju_jeju_43_peace",
+    "name": "제주4·3평화공원",
+    "guide": false
+   },
+   {
+    "id": "jeju_iho_tewoo_beach",
+    "name": "이호테우해변",
+    "guide": false
    }
   ],
   "seoul": [
@@ -798,6 +2203,71 @@
    {
     "id": "seoul_nogari",
     "name": "을지로 노가리 골목",
+    "guide": false
+   },
+   {
+    "id": "seoul_national_folk_museum",
+    "name": "국립민속박물관",
+    "guide": false
+   },
+   {
+    "id": "seoul_namsangol_hanok_village",
+    "name": "남산골한옥마을",
+    "guide": false
+   },
+   {
+    "id": "seoul_seodaemun_prison_history",
+    "name": "서대문형무소역사관",
+    "guide": false
+   },
+   {
+    "id": "seoul_changgyeonggung_palace",
+    "name": "창경궁",
+    "guide": false
+   },
+   {
+    "id": "seoul_war_memorial_korea",
+    "name": "전쟁기념관",
+    "guide": false
+   },
+   {
+    "id": "seoul_seoul_botanic_park",
+    "name": "서울식물원",
+    "guide": false
+   },
+   {
+    "id": "seoul_mmca_seoul",
+    "name": "국립현대미술관 서울",
+    "guide": true
+   },
+   {
+    "id": "seoul_seoul_museum_history",
+    "name": "서울역사박물관",
+    "guide": false
+   },
+   {
+    "id": "seoul_yeouido_hangang_park",
+    "name": "여의도한강공원",
+    "guide": false
+   },
+   {
+    "id": "seoul_dream_forest",
+    "name": "북서울꿈의숲",
+    "guide": false
+   },
+   {
+    "id": "seoul_bongeunsa_temple",
+    "name": "봉은사",
+    "guide": false
+   },
+   {
+    "id": "seoul_jongmyo_shrine",
+    "name": "종묘",
+    "guide": false
+   },
+   {
+    "id": "seoul_seokchon_lake",
+    "name": "석촌호수",
     "guide": false
    }
   ],
@@ -851,6 +2321,71 @@
     "id": "geoje_oepo",
     "name": "외포항",
     "guide": false
+   },
+   {
+    "id": "geoje_geoje_botanic_garden",
+    "name": "거제식물원 정글돔",
+    "guide": false
+   },
+   {
+    "id": "geoje_gonggoji",
+    "name": "공곶이",
+    "guide": false
+   },
+   {
+    "id": "geoje_gujora_beach",
+    "name": "구조라해수욕장",
+    "guide": false
+   },
+   {
+    "id": "geoje_jisimdo_island",
+    "name": "지심도",
+    "guide": false
+   },
+   {
+    "id": "geoje_wahyeon_beach",
+    "name": "와현모래숲해변",
+    "guide": false
+   },
+   {
+    "id": "geoje_geunpo_cave",
+    "name": "근포동굴",
+    "guide": false
+   },
+   {
+    "id": "geoje_chilcheondo_island",
+    "name": "칠천도",
+    "guide": false
+   },
+   {
+    "id": "geoje_myeongsa_beach",
+    "name": "명사해수욕장",
+    "guide": false
+   },
+   {
+    "id": "geoje_okpo_victory_memorial",
+    "name": "옥포대첩기념공원",
+    "guide": false
+   },
+   {
+    "id": "geoje_geoje_shipbuilding_marine",
+    "name": "거제조선해양문화관",
+    "guide": false
+   },
+   {
+    "id": "geoje_geoje_nature_art",
+    "name": "거제자연예술랜드",
+    "guide": false
+   },
+   {
+    "id": "geoje_yeocha_hongpo_observatory",
+    "name": "여차홍포 전망대",
+    "guide": false
+   },
+   {
+    "id": "geoje_geoje_moso_bamboo",
+    "name": "거제맹종죽테마공원",
+    "guide": false
    }
   ],
   "yangyang": [
@@ -903,6 +2438,36 @@
     "id": "yangyang_yangridan",
     "name": "양리단길(인구해변)",
     "guide": true
+   },
+   {
+    "id": "yangyang_osaek_mineral_spring",
+    "name": "오색약수터",
+    "guide": false
+   },
+   {
+    "id": "yangyang_jujeongol_valley",
+    "name": "주전골",
+    "guide": false
+   },
+   {
+    "id": "yangyang_jukdojeong_jukdo_observatory",
+    "name": "죽도정·죽도전망대",
+    "guide": false
+   },
+   {
+    "id": "yangyang_namae_port",
+    "name": "남애항",
+    "guide": true
+   },
+   {
+    "id": "yangyang_micheongol_recreation_forest",
+    "name": "미천골자연휴양림",
+    "guide": false
+   },
+   {
+    "id": "yangyang_osan_ri_prehistoric",
+    "name": "오산리선사유적박물관",
+    "guide": false
    }
   ],
   "pyeongchang": [
@@ -944,6 +2509,56 @@
    {
     "id": "pyeongchang_jinbumarket",
     "name": "진부전통시장",
+    "guide": false
+   },
+   {
+    "id": "pyeongchang_herbnara_farm",
+    "name": "허브나라농원",
+    "guide": false
+   },
+   {
+    "id": "pyeongchang_woljeongsa_fir_forest",
+    "name": "월정사 전나무숲",
+    "guide": true
+   },
+   {
+    "id": "pyeongchang_baengnyong_cave",
+    "name": "백룡동굴",
+    "guide": false
+   },
+   {
+    "id": "pyeongchang_yukbaekmajigi_highland",
+    "name": "육백마지기",
+    "guide": false
+   },
+   {
+    "id": "pyeongchang_daegwallyeong_sky_ranch",
+    "name": "대관령 하늘목장",
+    "guide": true
+   },
+   {
+    "id": "pyeongchang_alpensia_resort",
+    "name": "알펜시아리조트",
+    "guide": false
+   },
+   {
+    "id": "pyeongchang_muyi_art_center",
+    "name": "무이예술관",
+    "guide": false
+   },
+   {
+    "id": "pyeongchang_korea_botanic_garden",
+    "name": "국립한국자생식물원",
+    "guide": false
+   },
+   {
+    "id": "pyeongchang_seonjaryeong_pass",
+    "name": "선자령",
+    "guide": false
+   },
+   {
+    "id": "pyeongchang_odaesan_national_park",
+    "name": "오대산국립공원",
     "guide": false
    }
   ],
@@ -987,6 +2602,31 @@
     "id": "jeongseon_samtan",
     "name": "삼탄아트마인",
     "guide": true
+   },
+   {
+    "id": "jeongseon_gariwangsan_cable_car",
+    "name": "가리왕산 케이블카",
+    "guide": false
+   },
+   {
+    "id": "jeongseon_manhangjae_pass",
+    "name": "만항재",
+    "guide": false
+   },
+   {
+    "id": "jeongseon_jeongamsa_temple",
+    "name": "정암사",
+    "guide": false
+   },
+   {
+    "id": "jeongseon_morundae_cliff",
+    "name": "몰운대",
+    "guide": false
+   },
+   {
+    "id": "jeongseon_time_capsule_park",
+    "name": "타임캡슐공원",
+    "guide": false
    }
   ],
   "taean": [
@@ -1034,6 +2674,56 @@
     "id": "taean_sinjin",
     "name": "신진도항",
     "guide": false
+   },
+   {
+    "id": "taean_anmyeondo_recreation_forest",
+    "name": "안면도자연휴양림",
+    "guide": false
+   },
+   {
+    "id": "taean_cheongsan_arboretum",
+    "name": "청산수목원",
+    "guide": false
+   },
+   {
+    "id": "taean_mongsanpo_beach",
+    "name": "몽산포해수욕장",
+    "guide": false
+   },
+   {
+    "id": "taean_farm_kamille",
+    "name": "팜카밀레",
+    "guide": false
+   },
+   {
+    "id": "taean_padori_beach",
+    "name": "파도리해수욕장",
+    "guide": false
+   },
+   {
+    "id": "taean_sambong_beach",
+    "name": "삼봉해수욕장",
+    "guide": false
+   },
+   {
+    "id": "taean_anmyeondo_arboretum",
+    "name": "안면도수목원",
+    "guide": false
+   },
+   {
+    "id": "taean_kkujinamugol_beach",
+    "name": "꾸지나무골해수욕장",
+    "guide": false
+   },
+   {
+    "id": "taean_unyeo_beach",
+    "name": "운여해변",
+    "guide": false
+   },
+   {
+    "id": "taean_baekhwasan_mountain",
+    "name": "백화산",
+    "guide": false
    }
   ],
   "boryeong": [
@@ -1076,6 +2766,46 @@
     "id": "boryeong_jungang",
     "name": "보령 중앙시장",
     "guide": true
+   },
+   {
+    "id": "boryeong_gaehwa_art_park",
+    "name": "개화예술공원",
+    "guide": false
+   },
+   {
+    "id": "boryeong_wonsando_island",
+    "name": "원산도",
+    "guide": true
+   },
+   {
+    "id": "boryeong_chungcheong_naval_fortress",
+    "name": "보령 충청수영성",
+    "guide": true
+   },
+   {
+    "id": "boryeong_boryeong_undersea_tunnel",
+    "name": "보령해저터널 홍보관",
+    "guide": true
+   },
+   {
+    "id": "boryeong_sapsido_island",
+    "name": "삽시도",
+    "guide": false
+   },
+   {
+    "id": "boryeong_ocheon_port",
+    "name": "오천항",
+    "guide": false
+   },
+   {
+    "id": "boryeong_oeyeondo_island",
+    "name": "외연도",
+    "guide": false
+   },
+   {
+    "id": "boryeong_boryeong_mugunghwa_arboretum",
+    "name": "보령무궁화수목원",
+    "guide": false
    }
   ],
   "gongju": [
@@ -1118,6 +2848,46 @@
     "id": "gongju_jeminchon",
     "name": "제민천 카페 거리",
     "guide": true
+   },
+   {
+    "id": "gongju_jungdong_catholic_church",
+    "name": "공주 중동성당",
+    "guide": true
+   },
+   {
+    "id": "gongju_hwangsaebawi_martyrs_shrine",
+    "name": "황새바위 순교성지",
+    "guide": false
+   },
+   {
+    "id": "gongju_yugu_hydrangea_garden",
+    "name": "유구색동수국정원",
+    "guide": false
+   },
+   {
+    "id": "gongju_pulkkot_literature_museum",
+    "name": "나태주풀꽃문학관",
+    "guide": false
+   },
+   {
+    "id": "gongju_gyeryongsan_pottery_village",
+    "name": "계룡산도예촌",
+    "guide": false
+   },
+   {
+    "id": "gongju_sinwonsa_temple",
+    "name": "신원사",
+    "guide": false
+   },
+   {
+    "id": "gongju_yeonmisan_nature_art",
+    "name": "연미산자연미술공원",
+    "guide": false
+   },
+   {
+    "id": "gongju_donghaksa_temple",
+    "name": "동학사",
+    "guide": false
    }
   ],
   "ganghwa": [
@@ -1259,6 +3029,51 @@
     "id": "samcheok_jeongna",
     "name": "정라진항",
     "guide": false
+   },
+   {
+    "id": "samcheok_isabu_lion_park",
+    "name": "이사부사자공원",
+    "guide": true
+   },
+   {
+    "id": "samcheok_deokbongsan_coastal_trail",
+    "name": "덕봉산 해안생태탐방로",
+    "guide": false
+   },
+   {
+    "id": "samcheok_dogye_glass_world",
+    "name": "도계유리나라",
+    "guide": false
+   },
+   {
+    "id": "samcheok_yonghwa_beach",
+    "name": "용화해수욕장",
+    "guide": false
+   },
+   {
+    "id": "samcheok_samcheok_rose_park",
+    "name": "장미공원",
+    "guide": false
+   },
+   {
+    "id": "samcheok_jungyeongmyo_tomb",
+    "name": "준경묘",
+    "guide": false
+   },
+   {
+    "id": "samcheok_miin_falls",
+    "name": "미인폭포",
+    "guide": false
+   },
+   {
+    "id": "samcheok_chogok_yonggul_candlestick",
+    "name": "초곡용굴촛대바위길",
+    "guide": false
+   },
+   {
+    "id": "samcheok_maengbang_beach",
+    "name": "맹방해변",
+    "guide": false
    }
   ],
   "yeongwol": [
@@ -1300,6 +3115,41 @@
    {
     "id": "yeongwol_seondol",
     "name": "선돌",
+    "guide": false
+   },
+   {
+    "id": "yeongwol_donggang_museum_photography",
+    "name": "동강사진박물관",
+    "guide": false
+   },
+   {
+    "id": "yeongwol_beopheungsa_temple",
+    "name": "법흥사",
+    "guide": false
+   },
+   {
+    "id": "yeongwol_yoseonam_rocks",
+    "name": "요선정·요선암",
+    "guide": false
+   },
+   {
+    "id": "yeongwol_eorayeon_gorge",
+    "name": "어라연",
+    "guide": true
+   },
+   {
+    "id": "yeongwol_bodeoksa_temple",
+    "name": "보덕사",
+    "guide": false
+   },
+   {
+    "id": "yeongwol_gwanpungheon_hall",
+    "name": "영월 관풍헌",
+    "guide": true
+   },
+   {
+    "id": "yeongwol_young_wol_y",
+    "name": "젊은달와이파크",
     "guide": false
    }
   ],
@@ -1343,6 +3193,31 @@
     "id": "hadong_market",
     "name": "하동공설시장",
     "guide": false
+   },
+   {
+    "id": "hadong_starway_hadong",
+    "name": "스타웨이하동",
+    "guide": false
+   },
+   {
+    "id": "hadong_hadong_cable_car",
+    "name": "하동케이블카",
+    "guide": false
+   },
+   {
+    "id": "hadong_chilbulsa_temple",
+    "name": "칠불사",
+    "guide": false
+   },
+   {
+    "id": "hadong_pyeongsari_park",
+    "name": "평사리공원",
+    "guide": false
+   },
+   {
+    "id": "hadong_hadong_zipline",
+    "name": "하동 짚와이어",
+    "guide": true
    }
   ],
   "boseong": [
@@ -1458,6 +3333,36 @@
    {
     "id": "donghae_bukpyeong",
     "name": "북평 5일장",
+    "guide": false
+   },
+   {
+    "id": "donghae_hanseom_beach",
+    "name": "한섬해변",
+    "guide": false
+   },
+   {
+    "id": "donghae_mureung_byeolyucheonji",
+    "name": "무릉별유천지",
+    "guide": false
+   },
+   {
+    "id": "donghae_mukho_lighthouse",
+    "name": "묵호등대",
+    "guide": false
+   },
+   {
+    "id": "donghae_samhwasa_temple",
+    "name": "삼화사",
+    "guide": false
+   },
+   {
+    "id": "donghae_eodal_beach",
+    "name": "어달해변",
+    "guide": false
+   },
+   {
+    "id": "donghae_daejin_beach",
+    "name": "대진해변",
     "guide": false
    }
   ],
@@ -4163,6 +6068,16 @@
     "guide": false
    },
    {
+    "id": "tokyo_koishikawa_korakuen",
+    "name": "고이시카와 고라쿠엔",
+    "guide": false
+   },
+   {
+    "id": "tokyo_national_museum_western",
+    "name": "국립서양미술관",
+    "guide": false
+   },
+   {
     "id": "tk_ebisu",
     "name": "에비스 요코초",
     "guide": true
@@ -4213,6 +6128,16 @@
     "guide": true
    },
    {
+    "id": "tokyo_hie_shrine",
+    "name": "히에 신사",
+    "guide": false
+   },
+   {
+    "id": "tokyo_national_art_center",
+    "name": "국립신미술관",
+    "guide": false
+   },
+   {
     "id": "tk_harmonica",
     "name": "기치조지 하모니카 요코초",
     "guide": true
@@ -4238,6 +6163,16 @@
     "guide": false
    },
    {
+    "id": "tokyo_inokashira_park",
+    "name": "이노카시라 공원",
+    "guide": false
+   },
+   {
+    "id": "tokyo_yomiuriland",
+    "name": "요미우리랜드",
+    "guide": false
+   },
+   {
     "id": "tk_toyosu",
     "name": "도요스 시장",
     "guide": false
@@ -4258,6 +6193,11 @@
     "guide": true
    },
    {
+    "id": "tokyo_kasai_rinkai_park",
+    "name": "가사이 린카이 공원",
+    "guide": false
+   },
+   {
     "id": "tk_enoshima",
     "name": "에노시마",
     "guide": false
@@ -4275,6 +6215,16 @@
    {
     "id": "tk_kawaguchiko",
     "name": "가와구치코",
+    "guide": false
+   },
+   {
+    "id": "tokyo_mount_takao",
+    "name": "다카오산",
+    "guide": false
+   },
+   {
+    "id": "tokyo_sanrio_puroland",
+    "name": "산리오 퓨로랜드",
     "guide": false
    },
    {
@@ -4325,6 +6275,11 @@
    {
     "id": "tk_nihonbashi",
     "name": "니혼바시",
+    "guide": false
+   },
+   {
+    "id": "tokyo_zojoji_temple",
+    "name": "조조지",
     "guide": false
    }
   ],
@@ -4400,6 +6355,16 @@
     "guide": true
    },
    {
+    "id": "osaka_mozu_tombs",
+    "name": "모즈 고분군",
+    "guide": false
+   },
+   {
+    "id": "osaka_tennoji_zoo",
+    "name": "덴노지 동물원",
+    "guide": false
+   },
+   {
     "id": "os_tenma",
     "name": "덴마 이자카야 거리",
     "guide": false
@@ -4470,6 +6435,36 @@
     "guide": false
    },
    {
+    "id": "osaka_osaka_museum_history",
+    "name": "오사카 역사박물관",
+    "guide": true
+   },
+   {
+    "id": "osaka_national_museum_art",
+    "name": "국립국제미술관",
+    "guide": false
+   },
+   {
+    "id": "osaka_osaka_museum_housing",
+    "name": "오사카 주택박물관",
+    "guide": true
+   },
+   {
+    "id": "osaka_isshinji_temple",
+    "name": "잇신지",
+    "guide": false
+   },
+   {
+    "id": "osaka_expocity",
+    "name": "엑스포시티",
+    "guide": false
+   },
+   {
+    "id": "osaka_osaka_science_museum",
+    "name": "오사카 과학관",
+    "guide": true
+   },
+   {
     "id": "os_tempozan",
     "name": "덴포잔 대관람차",
     "guide": false
@@ -4490,6 +6485,11 @@
     "guide": false
    },
    {
+    "id": "osaka_sakishima_building_observatory",
+    "name": "사키시마 청사 전망대",
+    "guide": false
+   },
+   {
     "id": "os_himeji",
     "name": "히메지성",
     "guide": false
@@ -4497,6 +6497,16 @@
    {
     "id": "os_minoo",
     "name": "미노오 폭포",
+    "guide": false
+   },
+   {
+    "id": "osaka_katsuoji_temple",
+    "name": "가쓰오지",
+    "guide": false
+   },
+   {
+    "id": "osaka_rinku_town",
+    "name": "린쿠타운",
     "guide": false
    }
   ],
@@ -4552,6 +6562,26 @@
     "guide": false
    },
    {
+    "id": "kyoto_eikando_temple",
+    "name": "에이칸도",
+    "guide": false
+   },
+   {
+    "id": "kyoto_shorenin_temple",
+    "name": "쇼렌인",
+    "guide": false
+   },
+   {
+    "id": "kyoto_chionin_temple",
+    "name": "지온인",
+    "guide": false
+   },
+   {
+    "id": "kyoto_maruyama_park",
+    "name": "마루야마 공원",
+    "guide": false
+   },
+   {
     "id": "ky_sake",
     "name": "후시미 사케 양조 거리",
     "guide": true
@@ -4569,6 +6599,11 @@
    {
     "id": "ky_fushimi_boat",
     "name": "짓코쿠부네 뱃놀이",
+    "guide": false
+   },
+   {
+    "id": "kyoto_daigoji_temple",
+    "name": "다이고지",
     "guide": false
    },
    {
@@ -4599,6 +6634,21 @@
    {
     "id": "ky_okochi",
     "name": "오코치 산소",
+    "guide": false
+   },
+   {
+    "id": "kyoto_saihoji_moss_temple",
+    "name": "사이호지",
+    "guide": false
+   },
+   {
+    "id": "kyoto_daikakuji_temple",
+    "name": "다이카쿠지",
+    "guide": false
+   },
+   {
+    "id": "kyoto_amanohashidate",
+    "name": "아마노하시다테",
     "guide": false
    },
    {
@@ -4640,6 +6690,26 @@
     "id": "ky_shimogamo",
     "name": "시모가모 신사",
     "guide": true
+   },
+   {
+    "id": "kyoto_kyoto_imperial_palace",
+    "name": "교토고쇼",
+    "guide": false
+   },
+   {
+    "id": "kyoto_sanzenin_temple",
+    "name": "산젠인",
+    "guide": false
+   },
+   {
+    "id": "kyoto_ninnaji_temple",
+    "name": "닌나지",
+    "guide": false
+   },
+   {
+    "id": "kyoto_toei_kyoto_studio",
+    "name": "도에이 우즈마사 영화촌",
+    "guide": false
    },
    {
     "id": "ky_nishiki",
@@ -4705,6 +6775,31 @@
     "id": "ky_railway",
     "name": "교토 철도박물관",
     "guide": true
+   },
+   {
+    "id": "kyoto_nishi_honganji",
+    "name": "니시혼간지",
+    "guide": false
+   },
+   {
+    "id": "kyoto_higashi_honganji",
+    "name": "히가시혼간지",
+    "guide": false
+   },
+   {
+    "id": "kyoto_kyoto_international_manga",
+    "name": "교토 국제만화박물관",
+    "guide": true
+   },
+   {
+    "id": "kyoto_kyoto_national_museum",
+    "name": "교토 국립박물관",
+    "guide": true
+   },
+   {
+    "id": "kyoto_katsura_imperial_villa",
+    "name": "가쓰라 이궁",
+    "guide": false
    }
   ],
   "fukuoka": [
@@ -4774,6 +6869,31 @@
     "guide": false
    },
    {
+    "id": "fukuoka_fukuoka_asian_art",
+    "name": "후쿠오카 아시아 미술관",
+    "guide": true
+   },
+   {
+    "id": "fukuoka_sumiyoshi_shrine",
+    "name": "스미요시 신사",
+    "guide": false
+   },
+   {
+    "id": "fukuoka_hakozaki_shrine",
+    "name": "하코자키궁",
+    "guide": false
+   },
+   {
+    "id": "fukuoka_marine_world_uminonakamichi",
+    "name": "마린월드 우미노나카미치",
+    "guide": false
+   },
+   {
+    "id": "fukuoka_lalaport_fukuoka",
+    "name": "라라포트 후쿠오카",
+    "guide": true
+   },
+   {
     "id": "fk_yanagibashi",
     "name": "야나기바시 연합시장",
     "guide": false
@@ -4839,6 +6959,36 @@
     "guide": false
    },
    {
+    "id": "fukuoka_fukuoka_city_museum",
+    "name": "후쿠오카시 박물관",
+    "guide": false
+   },
+   {
+    "id": "fukuoka_fukuoka_art_museum",
+    "name": "후쿠오카시 미술관",
+    "guide": false
+   },
+   {
+    "id": "fukuoka_fukuoka_paypay_dome",
+    "name": "후쿠오카 PayPay돔",
+    "guide": true
+   },
+   {
+    "id": "fukuoka_hakata_port_tower",
+    "name": "하카타 포트타워",
+    "guide": true
+   },
+   {
+    "id": "fukuoka_ohori_park_japanese",
+    "name": "오호리 공원 일본정원",
+    "guide": false
+   },
+   {
+    "id": "fukuoka_yusentei_park",
+    "name": "유센테이 공원",
+    "guide": false
+   },
+   {
     "id": "fk_dazaifust",
     "name": "다자이후 오모테산도",
     "guide": true
@@ -4851,6 +7001,16 @@
    {
     "id": "fk_kyuhaku",
     "name": "규슈 국립박물관",
+    "guide": false
+   },
+   {
+    "id": "fukuoka_nanzoin_temple",
+    "name": "난조인",
+    "guide": false
+   },
+   {
+    "id": "fukuoka_homangu_kamado_shrine",
+    "name": "호만구 가마도 신사",
     "guide": false
    }
   ],
@@ -4926,6 +7086,66 @@
     "guide": true
    },
    {
+    "id": "sapporo_hokkaido_shrine",
+    "name": "홋카이도 신궁",
+    "guide": false
+   },
+   {
+    "id": "sapporo_nakajima_park",
+    "name": "나카지마 공원",
+    "guide": false
+   },
+   {
+    "id": "sapporo_maruyama_zoo",
+    "name": "마루야마 동물원",
+    "guide": false
+   },
+   {
+    "id": "sapporo_former_hokkaido_government",
+    "name": "홋카이도청 구 본청사",
+    "guide": false
+   },
+   {
+    "id": "sapporo_historical_village_hokkaido",
+    "name": "홋카이도 개척촌",
+    "guide": false
+   },
+   {
+    "id": "sapporo_hokkaido_museum",
+    "name": "홋카이도 박물관",
+    "guide": false
+   },
+   {
+    "id": "sapporo_lake_shikotsu",
+    "name": "시코쓰호",
+    "guide": false
+   },
+   {
+    "id": "sapporo_takino_suzuran_hillside",
+    "name": "다키노스즈란 구릉공원",
+    "guide": false
+   },
+   {
+    "id": "sapporo_hokkaido_museum_modern",
+    "name": "홋카이도 도립 근대미술관",
+    "guide": false
+   },
+   {
+    "id": "sapporo_hill_buddha",
+    "name": "붓다의 언덕",
+    "guide": false
+   },
+   {
+    "id": "sapporo_sapporo_art_park",
+    "name": "삿포로 예술의 숲",
+    "guide": true
+   },
+   {
+    "id": "sapporo_hoheikyo_dam",
+    "name": "호헤이쿄 댐",
+    "guide": false
+   },
+   {
     "id": "sp_sakaimachi",
     "name": "오타루 사카이마치 거리",
     "guide": true
@@ -4939,6 +7159,16 @@
     "id": "sp_otaru_sushi",
     "name": "오타루 스시 거리",
     "guide": true
+   },
+   {
+    "id": "sapporo_otaru_aquarium",
+    "name": "오타루 수족관",
+    "guide": true
+   },
+   {
+    "id": "sapporo_yoichi_distillery",
+    "name": "요이치 증류소",
+    "guide": false
    }
   ],
   "okinawa": [
@@ -4983,6 +7213,21 @@
     "guide": true
    },
    {
+    "id": "okinawa_okinawa_prefectural_museum",
+    "name": "오키나와 현립박물관·미술관",
+    "guide": true
+   },
+   {
+    "id": "okinawa_naminoue_shrine",
+    "name": "나미노우에 궁",
+    "guide": false
+   },
+   {
+    "id": "okinawa_fukushuen_garden",
+    "name": "후쿠슈엔",
+    "guide": false
+   },
+   {
     "id": "ok_ashibinaa",
     "name": "아시비나 아울렛",
     "guide": false
@@ -5006,6 +7251,76 @@
     "id": "ok_kaichu",
     "name": "가이추 도로",
     "guide": false
+   },
+   {
+    "id": "okinawa_cape_zanpa",
+    "name": "잔파곶",
+    "guide": false
+   },
+   {
+    "id": "okinawa_ryukyu_mura",
+    "name": "류큐무라",
+    "guide": false
+   },
+   {
+    "id": "okinawa_bios_hill",
+    "name": "비오스의 언덕",
+    "guide": false
+   },
+   {
+    "id": "okinawa_nakagusuku_castle_ruins",
+    "name": "나카구스쿠 성터",
+    "guide": false
+   },
+   {
+    "id": "okinawa_katsuren_castle_ruins",
+    "name": "가쓰렌 성터",
+    "guide": false
+   },
+   {
+    "id": "okinawa_tokashiki_island",
+    "name": "도카시키섬",
+    "guide": false
+   },
+   {
+    "id": "okinawa_zamami_island",
+    "name": "자마미섬",
+    "guide": false
+   },
+   {
+    "id": "okinawa_umikaji_terrace_senaga",
+    "name": "세나가섬 우미카지 테라스",
+    "guide": false
+   },
+   {
+    "id": "okinawa_cape_maeda",
+    "name": "마에다곶",
+    "guide": false
+   },
+   {
+    "id": "okinawa_okinawa_peace_memorial",
+    "name": "평화기념공원",
+    "guide": false
+   },
+   {
+    "id": "okinawa_himeyuri_monument",
+    "name": "히메유리 탑",
+    "guide": false
+   },
+   {
+    "id": "okinawa_cape_chinen_park",
+    "name": "치넨미사키 공원",
+    "guide": false
+   },
+   {
+    "id": "okinawa_kudaka_island",
+    "name": "구다카섬",
+    "guide": false
+   },
+   {
+    "id": "okinawa_dmm_kariyushi_aquarium",
+    "name": "DMM 가리유시 수족관",
+    "guide": true
    },
    {
     "id": "ok_bise",
@@ -5035,6 +7350,21 @@
    {
     "id": "ok_emerald",
     "name": "에메랄드 비치",
+    "guide": false
+   },
+   {
+    "id": "okinawa_sesoko_island",
+    "name": "세소코섬",
+    "guide": false
+   },
+   {
+    "id": "okinawa_nago_castle_park",
+    "name": "나고성 공원",
+    "guide": false
+   },
+   {
+    "id": "okinawa_daisekirinzan",
+    "name": "다이세키린잔",
     "guide": false
    }
   ],
@@ -5654,6 +7984,16 @@
     "guide": false
    },
    {
+    "id": "taipei_lin_family_garden",
+    "name": "린자 화원",
+    "guide": false
+   },
+   {
+    "id": "taipei_daan_forest_park",
+    "name": "다안 삼림공원",
+    "guide": false
+   },
+   {
     "id": "tp_maokong",
     "name": "마오쿵 곤돌라",
     "guide": false
@@ -5679,6 +8019,26 @@
     "guide": false
    },
    {
+    "id": "taipei_martyrs_shrine",
+    "name": "충렬사",
+    "guide": false
+   },
+   {
+    "id": "taipei_taipei_fine_arts",
+    "name": "타이베이 시립미술관",
+    "guide": true
+   },
+   {
+    "id": "taipei_dalongdong_baoan_temple",
+    "name": "바오안궁",
+    "guide": false
+   },
+   {
+    "id": "taipei_taipei_confucius_temple",
+    "name": "타이베이 공자묘",
+    "guide": true
+   },
+   {
     "id": "tp_ningxia",
     "name": "닝샤 야시장",
     "guide": false
@@ -5701,6 +8061,16 @@
    {
     "id": "tp_bopiliao",
     "name": "보피랴오 옛 거리",
+    "guide": false
+   },
+   {
+    "id": "taipei_national_taiwan_museum",
+    "name": "국립타이완박물관",
+    "guide": false
+   },
+   {
+    "id": "taipei_xingtian_temple",
+    "name": "싱톈궁",
     "guide": false
    },
    {
@@ -5736,6 +8106,21 @@
    {
     "id": "tp_jinguashi",
     "name": "진과스 황금박물관",
+    "guide": false
+   },
+   {
+    "id": "taipei_wulai_hot_spring",
+    "name": "우라이 온천마을",
+    "guide": false
+   },
+   {
+    "id": "taipei_yingge_ceramics_museum",
+    "name": "잉거 도자기 박물관",
+    "guide": false
+   },
+   {
+    "id": "taipei_sanxia_old_street",
+    "name": "싼샤 옛 거리",
     "guide": false
    }
   ],
@@ -5915,6 +8300,26 @@
     "guide": false
    },
    {
+    "id": "hongkong_west_kowloon_cultural",
+    "name": "서구룡 문화지구",
+    "guide": false
+   },
+   {
+    "id": "hongkong_hong_kong_palace",
+    "name": "홍콩 고궁박물관",
+    "guide": true
+   },
+   {
+    "id": "hongkong_hong_kong_museum",
+    "name": "홍콩 역사박물관",
+    "guide": true
+   },
+   {
+    "id": "hongkong_hong_kong_museum_2",
+    "name": "홍콩 예술관",
+    "guide": true
+   },
+   {
     "id": "hk_graham",
     "name": "그레이엄 스트리트 시장",
     "guide": false
@@ -5995,6 +8400,31 @@
     "guide": false
    },
    {
+    "id": "hongkong_lamma_island",
+    "name": "라마섬",
+    "guide": false
+   },
+   {
+    "id": "hongkong_hong_kong_park",
+    "name": "홍콩 공원",
+    "guide": true
+   },
+   {
+    "id": "hongkong_central_market",
+    "name": "센트럴 마켓",
+    "guide": true
+   },
+   {
+    "id": "hongkong_aberdeen",
+    "name": "애버딘",
+    "guide": false
+   },
+   {
+    "id": "hongkong_shek_o_beach",
+    "name": "섹오 해변",
+    "guide": false
+   },
+   {
     "id": "hk_temple",
     "name": "템플 스트리트 야시장",
     "guide": false
@@ -6035,6 +8465,16 @@
     "guide": false
    },
    {
+    "id": "hongkong_sai_kung",
+    "name": "사이쿵",
+    "guide": false
+   },
+   {
+    "id": "hongkong_ten_thousand_buddhas",
+    "name": "만불사",
+    "guide": false
+   },
+   {
     "id": "hk_taio",
     "name": "타이오 어촌",
     "guide": false
@@ -6058,6 +8498,16 @@
     "id": "hk_cheungchau",
     "name": "청차우섬",
     "guide": false
+   },
+   {
+    "id": "hongkong_lantau_peak",
+    "name": "란타우 피크",
+    "guide": true
+   },
+   {
+    "id": "hongkong_hong_kong_wetland",
+    "name": "홍콩 습지공원",
+    "guide": true
    }
   ],
   "macau": [
@@ -6281,6 +8731,16 @@
     "guide": false
    },
    {
+    "id": "danang_hai_van_pass",
+    "name": "하이반 고개",
+    "guide": false
+   },
+   {
+    "id": "danang_love_bridge_dhc",
+    "name": "사랑의 다리",
+    "guide": true
+   },
+   {
     "id": "dn_nonnuoc",
     "name": "논느억 돌 조각 마을",
     "guide": false
@@ -6323,6 +8783,11 @@
    {
     "id": "dn_cuadai",
     "name": "끄어다이 해변",
+    "guide": false
+   },
+   {
+    "id": "danang_cham_islands",
+    "name": "참섬",
     "guide": false
    }
   ],
@@ -6378,6 +8843,16 @@
     "guide": false
    },
    {
+    "id": "nhatrang_alexandre_yersin_museum",
+    "name": "예르생 박물관",
+    "guide": false
+   },
+   {
+    "id": "nhatrang_doc_let_beach",
+    "name": "닥렛 해변",
+    "guide": false
+   },
+   {
     "id": "nt_banhcan",
     "name": "반깐·반쎄오 먹거리",
     "guide": false
@@ -6388,6 +8863,16 @@
     "guide": true
    },
    {
+    "id": "nhatrang_ba_ho_waterfall",
+    "name": "바호 폭포",
+    "guide": false
+   },
+   {
+    "id": "nhatrang_dien_khanh_citadel",
+    "name": "디엔칸 고성",
+    "guide": false
+   },
+   {
     "id": "nt_yangbay",
     "name": "양베이 폭포",
     "guide": false
@@ -6395,6 +8880,16 @@
    {
     "id": "nt_hontam",
     "name": "혼땀섬",
+    "guide": false
+   },
+   {
+    "id": "nhatrang_bai_dai_beach",
+    "name": "바이다이 해변",
+    "guide": false
+   },
+   {
+    "id": "nhatrang_hon_ba_nature",
+    "name": "혼바 자연보호구역",
     "guide": false
    }
   ],
@@ -6450,6 +8945,16 @@
     "guide": true
    },
    {
+    "id": "hanoi_st_josephs_cathedral",
+    "name": "성 요셉 성당",
+    "guide": false
+   },
+   {
+    "id": "hanoi_vietnamese_womens_museum",
+    "name": "베트남 여성 박물관",
+    "guide": true
+   },
+   {
     "id": "hn_westlake",
     "name": "서호·쩐꾸옥 사원",
     "guide": false
@@ -6475,6 +8980,36 @@
     "guide": false
    },
    {
+    "id": "hanoi_imperial_citadel_thang",
+    "name": "탕롱 황성",
+    "guide": false
+   },
+   {
+    "id": "hanoi_ba_dinh_square",
+    "name": "바딘 광장",
+    "guide": false
+   },
+   {
+    "id": "hanoi_vietnam_fine_arts",
+    "name": "베트남 미술관",
+    "guide": true
+   },
+   {
+    "id": "hanoi_vietnam_military_history",
+    "name": "베트남 군사역사박물관",
+    "guide": true
+   },
+   {
+    "id": "hanoi_quan_thanh_temple",
+    "name": "꽌탄 사원",
+    "guide": false
+   },
+   {
+    "id": "hanoi_duong_lam_ancient",
+    "name": "드엉럼 고촌",
+    "guide": false
+   },
+   {
     "id": "hn_tamcoc",
     "name": "땀꼭",
     "guide": false
@@ -6483,6 +9018,16 @@
     "id": "hn_mua",
     "name": "무아 동굴 전망대",
     "guide": true
+   },
+   {
+    "id": "hanoi_hoa_lu_ancient",
+    "name": "호아루 고도",
+    "guide": false
+   },
+   {
+    "id": "hanoi_bai_dinh_pagoda",
+    "name": "바이딘 사원",
+    "guide": false
    }
   ],
   "hochiminh": [
@@ -6584,6 +9129,11 @@
     "guide": false
    },
    {
+    "id": "phuquoc_ong_lang_beach",
+    "name": "옹랑 해변",
+    "guide": false
+   },
+   {
     "id": "pq_fish",
     "name": "피시소스 공장",
     "guide": false
@@ -6609,8 +9159,33 @@
     "guide": false
    },
    {
+    "id": "phuquoc_phu_quoc_national",
+    "name": "푸꾸옥 국립공원",
+    "guide": true
+   },
+   {
+    "id": "phuquoc_suoi_tranh_waterfall",
+    "name": "수오이짜인 폭포",
+    "guide": false
+   },
+   {
+    "id": "phuquoc_long_beach_bai",
+    "name": "롱비치",
+    "guide": false
+   },
+   {
     "id": "pq_grandworld",
     "name": "그랜드 월드",
+    "guide": false
+   },
+   {
+    "id": "phuquoc_ganh_dau_cape",
+    "name": "간더우곶",
+    "guide": false
+   },
+   {
+    "id": "phuquoc_vung_bau_beach",
+    "name": "붕바우 해변",
     "guide": false
    }
   ],
@@ -6663,6 +9238,26 @@
    {
     "id": "bk_chaophraya",
     "name": "짜오프라야 수상버스",
+    "guide": false
+   },
+   {
+    "id": "bangkok_wat_traimit",
+    "name": "왓 뜨라이밋",
+    "guide": false
+   },
+   {
+    "id": "bangkok_wat_paknam_phasi",
+    "name": "왓 빡남",
+    "guide": false
+   },
+   {
+    "id": "bangkok_wat_ratchanatdaram",
+    "name": "왓 랏차낫다람",
+    "guide": false
+   },
+   {
+    "id": "bangkok_democracy_monument",
+    "name": "민주기념탑",
     "guide": false
    },
    {
@@ -6771,9 +9366,34 @@
     "guide": false
    },
    {
+    "id": "bangkok_talat_noi",
+    "name": "딸랏 너이",
+    "guide": false
+   },
+   {
+    "id": "bangkok_sea_life_bangkok",
+    "name": "시라이프 방콕",
+    "guide": true
+   },
+   {
+    "id": "bangkok_bangkok_art_culture",
+    "name": "방콕 아트앤컬처센터",
+    "guide": true
+   },
+   {
+    "id": "bangkok_bang_krachao",
+    "name": "방끄라짜오",
+    "guide": false
+   },
+   {
     "id": "bk_otk",
     "name": "오또꼬 시장",
     "guide": false
+   },
+   {
+    "id": "bangkok_moca_bangkok",
+    "name": "방콕 현대미술관",
+    "guide": true
    },
    {
     "id": "bk_damnoen",
@@ -6799,6 +9419,21 @@
     "id": "bk_amphawa",
     "name": "암파와 수상시장",
     "guide": true
+   },
+   {
+    "id": "bangkok_safari_world",
+    "name": "사파리 월드",
+    "guide": false
+   },
+   {
+    "id": "bangkok_siam_amazing_park",
+    "name": "시암 어메이징 파크",
+    "guide": true
+   },
+   {
+    "id": "bangkok_ko_kret",
+    "name": "꼬끄렛",
+    "guide": false
    }
   ],
   "chiangmai": [
@@ -6910,6 +9545,11 @@
     "guide": false
    },
    {
+    "id": "cebu_olango_island",
+    "name": "올랑고섬",
+    "guide": false
+   },
+   {
     "id": "cb_magellan",
     "name": "마젤란 십자가",
     "guide": false
@@ -6990,6 +9630,26 @@
     "guide": true
    },
    {
+    "id": "cebu_malapascua_island",
+    "name": "말라파스쿠아섬",
+    "guide": false
+   },
+   {
+    "id": "cebu_bantayan_island",
+    "name": "반타얀섬",
+    "guide": false
+   },
+   {
+    "id": "cebu_cebu_ocean_park",
+    "name": "세부 오션파크",
+    "guide": true
+   },
+   {
+    "id": "cebu_yap_sandiego_ancestral",
+    "name": "얍산디에고 고가",
+    "guide": false
+   },
+   {
     "id": "cb_kawasan",
     "name": "카와산 폭포",
     "guide": false
@@ -6997,6 +9657,21 @@
    {
     "id": "cb_oslob",
     "name": "오슬롭",
+    "guide": false
+   },
+   {
+    "id": "cebu_sumilon_island",
+    "name": "수밀론섬",
+    "guide": false
+   },
+   {
+    "id": "cebu_osmena_peak",
+    "name": "오스메냐 피크",
+    "guide": false
+   },
+   {
+    "id": "cebu_tumalog_falls",
+    "name": "투말로그 폭포",
     "guide": false
    }
   ],
@@ -7606,6 +10281,61 @@
     "guide": true
    },
    {
+    "id": "bali_tegenungan_waterfall",
+    "name": "뜨그눙안 폭포",
+    "guide": false
+   },
+   {
+    "id": "bali_besakih_temple",
+    "name": "베사끼 사원",
+    "guide": true
+   },
+   {
+    "id": "bali_ulun_danu_beratan",
+    "name": "울룬다누 브라탄 사원",
+    "guide": true
+   },
+   {
+    "id": "bali_lempuyang_temple",
+    "name": "렘푸양 사원",
+    "guide": true
+   },
+   {
+    "id": "bali_jatiluwih_rice_terraces",
+    "name": "자띨루위 계단식 논",
+    "guide": true
+   },
+   {
+    "id": "bali_mount_batur",
+    "name": "바투르 화산",
+    "guide": false
+   },
+   {
+    "id": "bali_tirta_gangga",
+    "name": "띠르따 강가",
+    "guide": false
+   },
+   {
+    "id": "bali_bali_safari_park",
+    "name": "발리 사파리",
+    "guide": true
+   },
+   {
+    "id": "bali_taman_ayun_temple",
+    "name": "따만 아윤 사원",
+    "guide": true
+   },
+   {
+    "id": "bali_sekumpul_waterfall",
+    "name": "스꿈뿔 폭포",
+    "guide": false
+   },
+   {
+    "id": "bali_penglipuran_village",
+    "name": "뻥리뿌란 전통마을",
+    "guide": false
+   },
+   {
     "id": "bl_tanahlot",
     "name": "따나롯 사원",
     "guide": true
@@ -7631,6 +10361,16 @@
     "guide": false
    },
    {
+    "id": "bali_nusa_dua_beach",
+    "name": "누사두아 해변",
+    "guide": false
+   },
+   {
+    "id": "bali_melasti_beach",
+    "name": "멜라스티 해변",
+    "guide": false
+   },
+   {
     "id": "bl_kuta",
     "name": "꾸따 해변",
     "guide": false
@@ -7641,8 +10381,23 @@
     "guide": true
    },
    {
+    "id": "bali_sanur_beach",
+    "name": "사누르 해변",
+    "guide": true
+   },
+   {
     "id": "bl_crystalbay",
     "name": "크리스탈 베이 (누사페니다)",
+    "guide": true
+   },
+   {
+    "id": "bali_nusa_lembongan",
+    "name": "누사렘봉안",
+    "guide": false
+   },
+   {
+    "id": "bali_goa_lawah_temple",
+    "name": "고아라와 사원",
     "guide": true
    }
   ],
