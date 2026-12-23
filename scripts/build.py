@@ -1830,6 +1830,18 @@ def spot_photo(name):
             "link": m.get("foreign_landing_url") or m.get("license_url")}
 
 
+_BRIEF_VAL = re.compile(r"(.*?(?:\d(?:원|엔|동|위안|홍콩달러)|:\d\d|(?:HK\$|NT\$|S\$|RM|MOP) ?[\d.,]*\d))(?:·|\.\s)")
+
+
+def spot_brief(v):
+    """접힌 명소 카드에 보일 요금·시간 앞부분. 값이 끝나는 곳에서만 자른다.
+    2026-12-23: 쉼표·가운뎃점에서 잘려 '일반 6'(6,000원), '수'(수·목 10:00~16:30)로 보이던 것 고침."""
+    v = re.sub(r"\s*\([^()]*\)", "", v or "")                     # 괄호 설명은 펼친 안쪽에서 보여 준다
+    v = re.split(r"\s+·\s+|,(?!\d)\s*", v)[0].strip()            # 6,000원의 쉼표, 수·목의 가운뎃점은 구분점이 아니다
+    m = _BRIEF_VAL.match(v)                                       # '24,000원·소인 …'처럼 값 뒤에 이어지면 첫 값까지만
+    return m.group(1) if m else v
+
+
 def spot_card_html(pl, zone):
     sp = SPOTS[pl["id"]]
     ph = photo_html(sp.get("photo")) if sp.get("photo") else ""
@@ -1840,8 +1852,7 @@ def spot_card_html(pl, zone):
     tips = "".join(f"<li>{esc(t)}</li>" for t in sp.get("tips", []))
     src = " · ".join(f'<a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(n)}</a>' for n, u in sp.get("src", []) if "aroundtool.com" not in u)
     # 2026-12-23 대표 컨펌 T1: 이름·요금·시간만 보이고, 누르면 펼쳐진다(내용은 페이지 안에 그대로)
-    cut = lambda v: re.split(r"\s*[·(,]\s*", f.get(v) or "")[0]
-    brief = " · ".join(x for x in (cut("fee"), cut("hours")) if x)
+    brief = " · ".join(x for x in (spot_brief(f.get("fee")), spot_brief(f.get("hours"))) if x)
     return (f'<article class="at-spot" id="spot-{pl["id"]}"><details class="at-spot-d"><summary><span class="at-spot-c c-{pl["c"]}">{K_CAT.get(pl["c"], "")}</span>'
             f'<h3>{esc(pl["n"]["ko"])}</h3><small>{esc(brief)}</small></summary>{ph}<div class="at-spot-b">'
             f'<p class="at-spot-one">{esc(sp["one"])}</p>'
