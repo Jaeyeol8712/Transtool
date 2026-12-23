@@ -6,7 +6,7 @@
 //   GET    /co/:id/at/:rev     그때의 일정(되돌리기·합치기용, 최근 12번)
 //   POST   /co/:id/leave       {u}
 //   DELETE /co/:id             {key}  모두의 같이 고치기를 끝내고 서버에서 지운다
-// 저장: Supabase trips 표의 data 칸(아이디 12자 = 공유 링크 8자와 섞이지 않음). 이름은 10자까지 별명. 1년 동안 아무도 안 고치면 api-maintain.yml 이 지운다.
+// 저장: Supabase trips 표의 data 칸(아이디 8자는 표의 제약. data.co=1 인 줄만 여기서 다루고 /trips/:id 로는 열리지 않는다). 이름은 10자까지 별명. 1년 동안 아무도 안 고치면 api-maintain.yml 이 지운다.
 // rev = 일정이 바뀐 횟수, v = 저장 횟수(사람이 늘어도 오른다). 저장은 v 가 그대로일 때만 되므로 둘이 동시에 눌러도 서로 지우지 않는다.
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
 const MAX = 26000, HIST = 12, LOG = 30, MAX_P = 12;
@@ -32,7 +32,7 @@ const pickBy = (b, people) => { const P = new Set(people.map(p => p.u)), o = {};
 
 export async function co(req, env, p, H) {
   const { json, sb, sha } = H;
-  const head = p === '/co' ? [] : (/^\/co\/([A-Za-z0-9]{12})(?:\/(join|leave|at)(?:\/(\d{1,6}))?)?$/.exec(p) || null);
+  const head = p === '/co' ? [] : (/^\/co\/([A-Za-z0-9]{8})(?:\/(join|leave|at)(?:\/(\d{1,6}))?)?$/.exec(p) || null);
   if (!head) return null;
   const id = head[1], act = head[2], m = req.method;
   const url = new URL(req.url);
@@ -51,7 +51,7 @@ export async function co(req, env, p, H) {
       if (await limit('new', 30)) return json(req, { error: 'rate_limited' }, 429);
       const key = rid(24), u = rid(6), snap = pickSnap(b.snap), people = [{ u, n }], log = [{ r: 1, u, at: Date.now(), ops: [{ k: 'make' }] }];
       const data = { co: 1, v: 1, rev: 1, snap, people, by: {}, log, hist: [{ r: 1, s: snap }], key: await sha(key + '|co') };
-      const nid = rid(12), ipHash = await sha((req.headers.get('CF-Connecting-IP') || 'none') + '|' + new Date().toISOString().slice(0, 10) + '|aroundtool');
+      const nid = rid(8), ipHash = await sha((req.headers.get('CF-Connecting-IP') || 'none') + '|' + new Date().toISOString().slice(0, 10) + '|aroundtool');
       const r = await sb(env, 'trips', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ id: nid, data, ip_hash: ipHash, last_viewed_at: new Date().toISOString() }) });
       return r.ok ? json(req, { id: nid, key, u, v: 1, rev: 1, people, by: {}, log }, 201) : json(req, { error: 'db', status: r.status }, 502);
     }

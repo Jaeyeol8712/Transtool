@@ -1,6 +1,6 @@
 'use strict';
 /* ---------- 친구와 같이 고치기 (2026-12-23 대표 컨펌 K16-가) ----------
-   링크: https://www.aroundtool.com/klink/?co=<12자리>   서버: workers/api/src/co.js
+   링크: https://www.aroundtool.com/klink/?co=<8자리>   서버: workers/api/src/co.js
    S.co = {id, u(내 표시), n(내 이름), key(만든 사람만), v, rev, sig} — 여행마다 따로 갖는다(TRIP_KEYS).
    고치면 1.2초 뒤 올리고, 보고 있는 동안 5초마다 새 내용이 있는지 묻는다. 둘이 동시에 고치면 coMerge 로 둘 다 살린다.
    개인정보처리방침 7일 전 공지에 맞춰 2026-12-30 0시(한국)부터 보인다. 그 전 시험은 ?cotest=1 */
@@ -237,7 +237,7 @@ ACT.coName = () => {
   });
 };
 async function coBoot() {
-  const m = /[?&]co=([A-Za-z0-9]{12})(?:&|$|#)/.exec(location.search); if (!m) { if (coLive()) setTimeout(coSync, 800); return; } const id = m[1], t = coT();
+  const m = /[?&]co=([A-Za-z0-9]{8})(?:&|$|#)/.exec(location.search); if (!m) { if (coLive()) setTimeout(coSync, 800); return; } const id = m[1], t = coT();
   if (MEMBER) await Promise.race([pullOnce(), new Promise(r => setTimeout(r, 5000))]);
   $$('.intro, .k-intro').forEach(x => x.remove());
   const had = tripList().find(x => x.co && x.co.id === id && x.id !== tripId());

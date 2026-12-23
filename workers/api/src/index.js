@@ -284,7 +284,7 @@ export default {
       const r = await sb(env, 'rpc/trip_view', { method: 'POST', body: JSON.stringify({ p_id: m[1] }) });
       if (!r.ok) return json(req, { error: 'db', status: r.status }, 502);
       const data = await r.json();
-      if (!data) return json(req, { error: 'not_found' }, 404);
+      if (!data || data.co) return json(req, { error: 'not_found' }, 404);   // co = 같이 고치는 일정(co.js)
       return json(req, { data }, 200, { 'Cache-Control': 'no-store' });
     }
     // 회원 여행 이야기 (stories.js). 쓰기 요청은 우리 사이트에서만.
