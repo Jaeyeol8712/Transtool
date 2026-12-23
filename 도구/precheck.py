@@ -12,7 +12,7 @@ check 에 --sheet <업무지시 탭을 get_values 로 받은 파일> 을 붙이�
 종류: X 하지 않기로 한 일 · H 보류 · R 지금 규칙 · P 문제였던 일 · A 예약이 하는 일 · Q 여쭌 일
 도구는 후보만 찾는다. 판정은 절차_사전검토.md 대로 읽고 한다.
 """
-import argparse, glob, json, math, os, re, subprocess, sys, unicodedata
+import argparse, contextlib, glob, io, json, math, os, re, subprocess, sys, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEDGER = os.path.join(ROOT, '검토대장.md')
@@ -51,10 +51,10 @@ OPEN = re.compile(r'\[ \]|진행 전|진행 예정|대기 \|')
 DONE = re.compile(r'완료|적용|반영|배포|올림|고침|추가함|했음|끝')
 WRITE = re.compile(r'새로|새글|써줘|써주|쓰자|써봐|써볼|작성|만들|추가|올려|올리')
 ACT = re.compile(r'^(해줘|해주|해봐|하자|할게|해야|바꿔|바꾸|바꿀|변경|넣|빼|만들|올려|올리|올릴|고쳐|고치|줄여|줄이|늘려|늘리|켜|꺼|끄|시작|진행|'
-                 r'적용|추가|삭제|지워|지우|보여|보이|알려|확인|정리|필요|싶|부탁|써줘|써주|작성|수정|개선|검토|찾아|돌려|실행|반영|옮겨|옮기)')
+                 r'맞추|맞춰|맞게|합치|합쳐|나누|나눠|통일|적용|추가|삭제|지워|지우|보여|보이|알려|확인|정리|필요|싶|부탁|써줘|써주|작성|수정|개선|검토|찾아|돌려|실행|반영|옮겨|옮기)')
 
 
-ONE = set('글표색탭칸줄곳것수때날말앞뒤위옆안밖판창팁앱웹값집길')      # 조사를 떼면 한 글자만 남는 말: 찾는 말로 쓰지 않는다
+ONE = set('글표색탭칸줄곳것수때날말앞뒤위옆안밖판창팁앱웹값집길개편건장쪽번명둘셋두세')      # 조사를 떼면 한 글자만 남는 말: 찾는 말로 쓰지 않는다
 
 
 def words(q, docs=()):
@@ -239,7 +239,7 @@ def ranked(docs, score, low, cap):
 
 
 # ───────── 검토
-def check(q, also='', sheet=None, quiet=False):
+def check(q, also='', sheet=None, quiet=False, shown=None):
     v = view(q + '\n' + also.replace(',', '\n'))
     rows = ledger()
     hits = []
@@ -271,13 +271,24 @@ def check(q, also='', sheet=None, quiet=False):
             print(f"{KIND[r['id'][0]]} {r['id']} {f[0]}\n   → {f[1]}\n   ({f[2]})  걸린 말: {', '.join(got)}")
     about = [t for t in main if not ACT.match(t)]
     topic = scorer(about or qw, docs)
+    df = {t: sum(1 for d in docs if ' ' + t in d['w']) for t in about}
+    # 드문 이름(지역·제품)이 나온 기록은 점수가 낮아도 보여 준다. 두 글자 말은 아주 드물 때만(메일·서류 같은 흔한 말로 엉뚱한 줄이 나오지 않게)
+    rare = sorted((t for t in about if 0 < df[t] <= max(12, len(docs) // 100) and (len(t) >= 3 or df[t] <= 6)), key=lambda t: df[t])[:2]
+    have = {id(x[1]) for x in recs}
+    for t in rare:
+        more_ = [(topic(d)[0], d, [t]) for d in docs if ' ' + t in d['w'] and id(d) not in have]
+        more_.sort(key=lambda x: (OPEN.search(x[1]['t']) is None, -x[0], -int((x[1]['d'] or '0').replace('-', ''))))
+        for x in more_[:3]:
+            have.add(id(x[1])); recs.append(x)
     ended = [x for x in recs if len(about) > 1 and x[1]['src'] != '설계' and not OPEN.search(x[1]['t']) and DONE.search(x[1]['t']) and topic(x[1])[0] >= .75]
     wait = [x for x in recs if x[1]['src'] == '할일' and OPEN.search(x[1]['t']) and re.search(r'대표 (?:확인|컨펌)', x[1]['t'])
-            and topic(x[1])[0] >= .5]
+            and (topic(x[1])[0] >= .5 or any(' ' + t in x[1]['w'] for t in rare))]
     groups = (('■ 예전 지시·결정', ('결정기록', '업무지시'), 5), ('■ 한 일·업무판', ('일지', '업무판·개선기록', '콘텐츠 표', '설계'), 5),
               ('■ 할 일에 남은 것', ('할일',), 2))
     for title, srcs, cap in groups:
         g = [x for x in recs if x[1]['src'] in srcs][:cap]
+        if shown is not None:
+            shown += [d['t'] for _, d, _ in g]
         if g:
             print(f'\n{title}')
             for s, d, got in g:
@@ -394,6 +405,15 @@ def test():
         q, _, also = q.partition(' // ')
         got = check(q, also, quiet=True)
         n += 1
+        if want.startswith('기록='):                 # 대장에는 없어도 기록에서 찾아야 하는 것
+            shown = []
+            with contextlib.redirect_stdout(io.StringIO()):
+                check(q, also, shown=shown)
+            hit = any(want[3:] in t for t in shown)
+            ok += hit; bad += not hit
+            if not hit:
+                print(f'✗ {q}\n   기록에서 "{want[3:]}" 을(를) 찾지 못함')
+            continue
         miss = [] if want == '없음' else [w for w in re.split(r'[,\s]+', want) if w not in got]
         extra = [g for g in got if g[0] in 'XH'] if want == '없음' else []
         if miss or extra:
@@ -407,13 +427,13 @@ def test():
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
-    p = sub.add_parser('check'); p.add_argument('q'); p.add_argument('--also', default=''); p.add_argument('--sheet')
+    p = sub.add_parser('check'); p.add_argument('q'); p.add_argument('--also', nargs='+', action='extend', default=[]); p.add_argument('--sheet')
     p = sub.add_parser('add'); [p.add_argument(x) for x in ('kind', 'what', 'rule', 'why', 'keys')]
     p = sub.add_parser('again'); p.add_argument('id'); p.add_argument('what')
     sub.add_parser('test')
     a = ap.parse_args()
     if a.cmd == 'check':
-        check(a.q, a.also, a.sheet)
+        check(a.q, ', '.join(a.also), a.sheet)
     elif a.cmd == 'add':
         add(a.kind, a.what, a.rule, a.why, a.keys)
     elif a.cmd == 'again':
