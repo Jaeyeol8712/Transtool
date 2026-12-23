@@ -176,3 +176,9 @@ html = f'''<!DOCTYPE html>
 ''' + '\n'.join(f'<script>\n{src(f)}\n</script>' for f in js) + '\n</body>\n</html>\n'
 open(out, 'w', encoding='utf-8').write(html)
 print('bytes', len(html.encode('utf-8')))
+# 마이페이지·글쓰기의 장소 이름표도 함께 갱신 (장소를 넣고 build_story.py를 잊어 어제 것이 남던 문제, 2026-12-23)
+import re as _re
+_sp = os.path.join(os.path.dirname(os.path.abspath(out)), '..', 'story', 'places.json')
+_pm = _re.search(r'__PLACES__\s*=\s*(\[.*?\]);\s*(?:window|</script>)', html, _re.S)
+if _pm and os.path.exists(_sp):
+    open(_sp, 'w', encoding='utf-8').write(json.dumps({p['id']: [p['n'].get('ko') or p['n'].get('en'), p['r']] for p in json.loads(_pm.group(1))}, ensure_ascii=False, separators=(',', ':')))

@@ -3437,7 +3437,7 @@ def build_mbti_test():
 .seo ul{{padding-left:1.1em;margin:0}}.seo details{{border-top:1px solid var(--line);padding:10px 0}}.seo summary{{font-weight:700;cursor:pointer}}.seo .tm{{font-size:13px;color:var(--sub);margin-top:16px}}
 .wrap:has(#v-intro:not(.on)) .seo{{display:none}}</style>
 <h2 id="seo-h">MBTI 여행 성향 테스트는 이렇게 진행돼요</h2>
-<p>12개 질문에 두 가지 중 하나를 고르면 끝나요. 질문은 MBTI의 4가지 축마다 3문항씩이고, 답에 따라 <b>16가지 MBTI 코드</b>와 <b>8가지 여행 떠몽이</b> 유형이 나와요. 결과가 내 성향과 맞으면 저장하고, <a href="/klink/">K링크</a>에서 여행 계획을 세우면 K링크가 저장한 성향을 참고해 장소와 코스를 골라요.</p>
+<p>여행에서 겪는 12가지 상황에 네 가지 답 중 하나를 고르면 끝나요. 질문은 MBTI의 4가지 축마다 3문항씩이고, 답에 따라 <b>16가지 MBTI 코드</b>와 <b>8가지 여행 떠몽이</b> 유형이 나와요. 결과가 내 성향과 맞으면 저장하고, <a href="/klink/">K링크</a>에서 여행 계획을 세우면 K링크가 저장한 성향을 참고해 장소와 코스를 골라요.</p>
 <h2>4가지 축이 여행에서 뜻하는 것</h2>
 <ul><li><b>E · I</b> — 북적이는 핫플을 도는 액티브형인지, 조용히 쉬는 힐링형인지</li><li><b>S · N</b> — 검증된 인기 명소를 고르는지, 새로운 풍경을 찾는지</li><li><b>T · F</b> — 시간과 가성비를 따지는지, 분위기와 감성을 따지는지</li><li><b>J · P</b> — 일정표를 미리 짜는지, 그날 기분대로 움직이는지</li></ul>
 <h2>MBTI별 여행 떠몽이 8가지</h2>

@@ -704,3 +704,11 @@ section.v3-day{display:block;cursor:default}
 button.t{cursor:pointer}
 .v3-fit .g{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:12px;background:#1D4ED8;color:#fff;font:inherit;font-weight:800;white-space:nowrap;cursor:pointer}
 .v3-fit .x{flex:none;width:36px;height:40px;border:0;background:none;color:#667085;font-size:18px;cursor:pointer;margin-left:-8px}
+
+/* 테마 검색 칸 (2026-12-23) */
+.v3-tq{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:0 14px;height:50px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(20,33,61,.05)}
+.v3-tq:focus-within{border-color:#1B49D6;box-shadow:0 0 0 3px rgba(27,73,214,.14)}
+.v3-tq svg{width:20px;height:20px;flex:none;color:#5B6478}
+.v3-tq input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);padding:0;text-overflow:ellipsis}
+.v3-tno{margin-top:16px;padding:22px 18px;border-radius:20px;background:#fff;text-align:center}
+.v3-tno b{display:block;font-size:17px;text-wrap:balance}.v3-tno p{margin:6px 0 14px;font-size:15px;color:#4b5563;text-wrap:balance}.v3-tno .btn{width:100%}.v3-tno .btn+.btn{margin-top:8px}

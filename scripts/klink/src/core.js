@@ -721,11 +721,18 @@ try {
   if (!MEMBER) { const old = localStorage.getItem(KEY3); if (old && !sessionStorage.getItem(KEY3)) sessionStorage.setItem(KEY3, old); localStorage.removeItem(KEY3); }
   else if (!localStorage.getItem(KEY3) && sessionStorage.getItem(KEY3)) { localStorage.setItem(KEY3, sessionStorage.getItem(KEY3)); sessionStorage.removeItem(KEY3); }   // 비회원으로 쓰다가 로그인한 탭: 그 기록을 계정으로
 } catch (e) {}
+/* 2026-12-23 같은 곳이 두 번 있던 장소를 합쳤다: 예전 이름으로 저장한 기록을 새 이름으로 잇는다 */
+const ID_MOVED = { jeonju_nambu: 'jn_night', zj_glass: 'zj_canyon' };
+function idNow(d) {
+  try { const t = JSON.stringify(d); if (!d || !Object.keys(ID_MOVED).some(k => t.includes('"' + k + '"'))) return d;
+    const o = JSON.parse(t.replace(/"(jeonju_nambu|zj_glass)"/g, (m, k) => '"' + ID_MOVED[k] + '"'));
+    if (o.saved) o.saved = [...new Set(o.saved)]; return o; } catch (e) { return d; }
+}
 try {
   localStorage.removeItem(KEY);
   const raw = STORE && STORE.getItem(KEY3);
   if (raw && !/[?&]trip=/.test(location.search)) {
-    const d = JSON.parse(raw), base = DEFAULT();
+    const d = idNow(JSON.parse(raw)), base = DEFAULT();
     if (d && d.v === 3) {
       S = Object.assign(base, d, { trip: Object.assign(base.trip, d.trip || {}), ui: Object.assign(base.ui, d.ui || {}, { sel: null }) });
       RESTORED = true;
@@ -766,7 +773,7 @@ function cloudPull() {   // 열 때 계정 기록이 이 기기보다 새로우�
   if (!MEMBER || /[?&]trip=/.test(location.search)) return;
   kToken().then(t => t && fetch(K_API + '/klink/state', { headers: { Authorization: 'Bearer ' + t } })).then(r => r && r.ok ? r.json() : null).then(j => {
     if (!j) return;
-    const d = j.data;
+    const d = idNow(j.data);
     if (!d || d.v !== 3) { if (S.saved.length || S.plan || (S.trips || []).length) cloudPush(true); return; }
     if ((d._at || 0) <= LOAD_AT) { if (LOAD_AT > (d._at || 0)) cloudPush(true); return; }
     const base = DEFAULT(), ui = S.ui;

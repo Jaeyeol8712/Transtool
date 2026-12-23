@@ -132,17 +132,29 @@ function loadThemes() {
     return new Promise(ok => { let d = 0; const fin = () => { if (!d) { d = 1; ok(THEMES); } }; if (typeof OV_READY !== 'undefined' && !OV_READY && typeof ovLoad === 'function') { ovLoad(() => { v3ThemeSet(); fin(); if (S.ui.tab === 'theme') renderPanel(); }); setTimeout(fin, 4000); } else fin(); }); }).catch(() => (THEMES = []));
   return THEMES_P;
 }
-function panelTheme() {
+/* 2026-12-23 대표: "여기에 검색창 있는 게 낫지 않을까, 계속 늘어날 텐데" — 지역·나라·장소·테마·제목을 한 칸에서 찾는다. 낱말을 띄어 쓰면 모두 맞는 것만 */
+const v3Nrm = t => String(t).toLowerCase().replace(/[\s·・,\-'’()]/g, '');
+function v3ThemeHit(x, q) {
+  const ws = String(q || '').trim().split(/\s+/).map(v3Nrm).filter(Boolean); if (!ws.length) return 2;
+  if (!x._h) { const rs = [x.region, ...(x.picks || []).map(p => p[0])].filter(Boolean), ids = [...(x.days || []).flat(), ...(x.picks || []).map(p => p[1])];
+    const mine = (x.tags || []).join(' ') + ' ' + x.title;
+    x._h = v3Nrm([x.title, x.sub, (x.tags || []).join('|'), rs.map(r => REGIONS[r] ? REGIONS[r].t.join('|') + '|' + (isOv(r) ? countryName(REGIONS[r].cc) + '|해외' : '국내|한국') : r).join('|'), V3_THM.filter(y => y[1].test(mine)).map(y => y[0]).join('|')].join('|'));
+    x._p = v3Nrm(ids.map(id => PBY[id] ? PBY[id].n.ko : '').join('|')); }
+  return ws.every(w => x._h.includes(w)) ? 2 : ws.every(w => x._h.includes(w) || x._p.includes(w)) ? 1 : 0;   // 제목·지역·테마가 맞으면 먼저, 코스 속 장소만 맞으면 그다음
+}
+function panelTheme(part) {
   const head = (typeof v2Head === 'function' ? v2Head() : '');
   if (!THEMES) { loadThemes().then(() => { if (S.ui.tab === 'theme') renderPanel(); }); return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">테마로 떠나기</h1><p class="v3-load">불러오는 중…</p></div>`; }
   /* 2026-12-22 대표: 인기 카드 하나는 크게, 그 아래는 늘어지지 않게 — 전체·국내·해외 + 테마로 나누고 작은 사진 타일 6개씩 */
   const side = x => x.region ? (isOv(x.region) ? 'abr' : 'dom') : (/국내/.test(x.title) ? 'dom' : '');
-  const g = ['dom', 'abr'].includes(S.ui.themeG) ? S.ui.themeG : '', base = THEMES.filter(x => !g || side(x) === g);
+  const q = String(S.ui.themeQ || '').trim(), found = THEMES.map(x => [v3ThemeHit(x, q), x]).filter(z => z[0]).sort((a, b) => b[0] - a[0]).map(z => z[1]);
+  let g = ['dom', 'abr'].includes(S.ui.themeG) ? S.ui.themeG : ''; if (q && g && !found.some(x => side(x) === g)) g = '';   // 고른 탭에 없으면 전체에서 보여 준다
+  const base = found.filter(x => !g || side(x) === g);
   const inT = (x, k) => { const m = V3_THM.find(y => y[0] === k); return !!m && m[1].test((x.tags || []).join(' ') + ' ' + x.title); };
   const tags = V3_THM.map(y => y[0]).filter(k => base.some(x => inT(x, k))), cur = tags.includes(S.ui.themeTag) ? S.ui.themeTag : '';
   const list = base.filter(x => !cur || inT(x, cur));
-  const seg = `<div class="v3-gseg" role="tablist" aria-label="국내·해외">${[['', '전체'], ['dom', '국내'], ['abr', '해외']].map(([k, n]) => `<button type="button" role="tab" aria-selected="${k === g}" class="${k === g ? 'on' : ''}" data-act="v3ThemeG" data-v="${k}">${n} ${THEMES.filter(x => !k || side(x) === k).length}</button>`).join('')}</div>`;
-  const chips = `<div class="v3-chips" role="group" aria-label="테마">${['', ...tags].map(k => `<button type="button" aria-pressed="${k === cur}" class="${k === cur ? 'on' : ''}" data-act="v3Tag" data-v="${esc(k)}">${esc(k || '최근 인기')}</button>`).join('')}</div>`;
+  const seg = `<div class="v3-gseg" role="tablist" aria-label="국내·해외">${[['', '전체'], ['dom', '국내'], ['abr', '해외']].map(([k, n]) => `<button type="button" role="tab" aria-selected="${k === g}" class="${k === g ? 'on' : ''}" data-act="v3ThemeG" data-v="${k}">${n} ${found.filter(x => !k || side(x) === k).length}</button>`).join('')}</div>`;
+  const chips = `<div class="v3-chips" role="group" aria-label="테마">${['', ...tags].map(k => `<button type="button" aria-pressed="${k === cur}" class="${k === cur ? 'on' : ''}" data-act="v3Tag" data-v="${esc(k)}">${esc(k || (q ? '모두' : '최근 인기'))}</button>`).join('')}</div>`;
   const line = x => x.days && x.days.length ? x.days.map((d, k) => `<span><b>${k + 1}일</b><em>${esc(d.map(pn).join(' → '))}</em></span>`).join('') : `<span><em>${esc((x.picks || []).map(([r, id]) => PBY[id] ? `${rn(r)} ${pn(id)}` : rn(r)).join(' · '))}</em></span>`;
   const top = list.find(x => x.id === S.ui.themeSel) || list[0], rest = list.filter(x => x !== top);
   const card = x => `<article class="v3-tc" id="v3-top">
@@ -155,15 +167,25 @@ function panelTheme() {
   const tile = x => `<button type="button" class="v3-tile" data-act="v3ThemeSel" data-v="${x.id}"><span class="ph" style="${x.photo ? `background-image:url('${esc(x.photo)}')` : ''}"></span><b>${esc(short(x))}</b><small>${esc(x.sub || '')}</small></button>`;
   const a0 = Math.max(1, Math.min(p - 2, P - 4)), nums = []; for (let i = a0; i <= Math.min(P, a0 + 4); i++) nums.push(i);
   const pager = P > 1 ? `<nav class="v3-pg" aria-label="쪽 이동"><button type="button" data-act="v3ThemeP" data-v="${p - 1}" aria-label="이전 쪽" ${p <= 1 ? 'disabled' : ''}>‹</button>${nums.map(i => `<button type="button" data-act="v3ThemeP" data-v="${i}" class="${i === p ? 'on' : ''}" ${i === p ? 'aria-current="page"' : ''}>${i}</button>`).join('')}<button type="button" data-act="v3ThemeP" data-v="${p + 1}" aria-label="다음 쪽" ${p >= P ? 'disabled' : ''}>›</button></nav>` : '';
-  return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">테마로 떠나기</h1>${seg}${chips}
-    ${top ? card(top) : '<p class="v3-load">아직 이 테마 글이 없어요</p>'}
-    ${rest.length ? `<h2 class="v3-h2">다른 코스 ${rest.length}개</h2><div class="v3-tiles">${rest.slice((p - 1) * 6, p * 6).map(tile).join('')}</div>${pager}` : ''}
+  const rg = q && !top ? REGION_IDS.find(r => REGIONS[r] && REGIONS[r].t.some(n => v3Nrm(n) === v3Nrm(q))) : null;
+  const none = q ? `<div class="v3-tno"><b>‘${esc(q)}’ 코스는 아직 없어요</b><p>떠몽이에게 물어보면 K링크 장소로 코스를 짜 드려요.</p><button type="button" class="btn" data-act="v3ThemeAsk">떠몽이에게 물어보기</button>${rg ? `<button type="button" class="btn ghost" data-act="region" data-v="${rg}">${esc(rn(rg))} 지도 보기</button>` : ''}</div>` : '<p class="v3-load">아직 이 테마 글이 없어요</p>';
+  const body = `${seg}${top ? chips : ''}
+    ${top ? card(top) : none}
+    ${rest.length ? `<h2 class="v3-h2">${q ? '찾은 다른 코스' : '다른 코스'} ${rest.length}개</h2><div class="v3-tiles">${rest.slice((p - 1) * 6, p * 6).map(tile).join('')}</div>${pager}` : ''}`;
+  if (part) return body;
+  return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">테마로 떠나기</h1>
+    <label class="v3-tq">${ICONS.search}<input id="thq" type="search" enterkeyhint="search" autocomplete="off" maxlength="40" placeholder="지역·장소·테마로 찾기" aria-label="테마 코스 찾기" value="${esc(S.ui.themeQ || '')}"></label>
+    <div id="v3-tres">${body}</div>
     <p class="v3-src">어라운드툴 '여행 이야기'의 최근 인기 여행지 글이에요. 운영자가 공식 관광 안내를 바탕으로 고른 추천 코스이고, 직접 다녀온 후기가 아니에요.</p></div>`;
 }
 /* 이야기 목록(scripts/story_page.html THM)과 같은 묶음 — 바꿀 때 함께 */
 const V3_THM = [['바다·섬', /바다|해변|해안|섬|오동도|갯배|동해/], ['야경·밤', /야경|밤바다|야시장/], ['해돋이·노을', /해돋이|일출|노을/], ['시장·먹거리', /시장|먹거리|제철|과메기|커피/], ['역사·한옥', /궁궐|한옥|신라|역사|근대|아사쿠사|호이안/], ['겨울', /겨울|감귤|연말/], ['뚜벅이', /KTX|지하철|도보|고속버스/], ['드라이브', /렌터카|드라이브/]];
 ACT.v3Tag = v => { S.ui.themeTag = v || ''; S.ui.themeP = 1; S.ui.themeSel = null; renderPanel(); };
 ACT.v3ThemeG = v => { S.ui.themeG = v || ''; S.ui.themeP = 1; S.ui.themeSel = null; renderPanel(); };
+/* 글자를 칠 때는 검색 칸을 그대로 두고 아래만 바꾼다(한글 조합이 끊기지 않게) */
+{ let tm = null; document.addEventListener('input', e => { if (!e.target || e.target.id !== 'thq') return; S.ui.themeQ = e.target.value; S.ui.themeP = 1; S.ui.themeSel = null; const b = document.getElementById('v3-tres'); if (b && THEMES) { b.innerHTML = panelTheme(true); bindPanel(); } clearTimeout(tm); tm = setTimeout(() => { persist(); if (S.ui.themeQ.trim().length > 1) track('klink_theme_search', { n: b ? b.querySelectorAll('.v3-tile, .v3-tc').length : 0 }); }, 900); });
+  document.addEventListener('keydown', e => { if (e.target && e.target.id === 'thq' && e.key === 'Enter' && !e.isComposing) e.target.blur(); }); }
+ACT.v3ThemeAsk = () => { S.ui.aiQ = String(S.ui.themeQ || '').trim(); S.ui.themeQ = ''; S.aiRes = null; go('home'); setTimeout(() => { const el = document.getElementById('ai-q'); if (el) { el.value = S.ui.aiQ; el.focus(); } }, 80); };
 ACT.v3ThemeP = v => { S.ui.themeP = +v; renderPanel(); };
 ACT.v3ThemeSel = id => { S.ui.themeSel = id; renderPanel(); const e = document.getElementById('v3-top'); if (e) e.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); track('klink_theme_view', { story: id }); };
 /* 2026-12-22 대표: '코스 담기'는 글에 적힌 코스 그대로 — 전에는 자동 일정기가 순서를 다시 짜며 한라산·독일마을 등을 빼거나 글에 없는 곳을 넣었음.

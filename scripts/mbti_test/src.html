@@ -21,7 +21,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--sub);padding:4px 2px 10px}
-.top b{color:var(--brand);font-family:Jua;font-size:18px;font-weight:400}
+.top b{color:var(--brand);font-family:Jua,Pretendard,sans-serif;font-size:18px;font-weight:400}
 .hero{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#4f8cff,#2443E8 55%,#1a2fb0);color:#fff;padding:28px 22px 24px;text-align:center}
 .hero .cl{position:absolute;background:#fff;border-radius:99px;opacity:.14;z-index:0;pointer-events:none}.hero>*:not(.cl){position:relative;z-index:1}.hero .lead{font-size:16px;line-height:1.6}
 .hero h1{font-size:40px;line-height:1.08;margin:6px 0 8px}
@@ -29,12 +29,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hero .mong{width:min(62%,250px);aspect-ratio:1;border-radius:50%;object-fit:cover;margin:18px auto 8px;display:block;border:6px solid rgba(255,255,255,.35);animation:bob 3.2s ease-in-out infinite}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 18px}.chips span{white-space:nowrap}
 .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:4px 12px;font-size:13px}
-.go{display:block;width:100%;border:0;border-radius:18px;background:var(--sun);color:#1b1b1b;font-family:Jua;font-size:22px;padding:16px;box-shadow:0 6px 0 #d9a21e}
+.go{display:block;width:100%;border:0;border-radius:18px;background:var(--sun);color:#1b1b1b;font-family:Jua,Pretendard,sans-serif;font-size:22px;padding:16px;box-shadow:0 6px 0 #d9a21e}
 .go:active{transform:translateY(3px);box-shadow:0 3px 0 #d9a21e}
 .types8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
 .types8 div{background:var(--card);border-radius:16px;padding:8px 4px 6px;text-align:center;font-size:12px;color:var(--sub);line-height:1.3}
 .mg{display:block;width:100%;height:auto;object-fit:contain}.mg.rd{border-radius:50%;aspect-ratio:1;object-fit:cover}
-.types8 .mg{padding:2px 4px 0}.types8 .mbk{display:block;font-family:Jua;font-weight:400;font-size:15px;color:var(--brand);letter-spacing:.04em}
+.types8 .mg{padding:2px 4px 0}.types8 .mbk{display:block;font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:15px;color:var(--brand);letter-spacing:.04em}
 </style>
 <section class="view on" id="v-intro">
   <div class="top"><a href="/" style="text-decoration:none;display:flex" aria-label="어라운드툴 홈"><img src="/assets/brand/aroundtool-logo.webp" alt="어라운드툴" width="77" height="24" style="height:24px;width:auto;display:block"></a><span>MBTI 여행 성향 테스트</span></div>
@@ -54,19 +54,19 @@ button{font:inherit;cursor:pointer;color:inherit}
 <style>
 .qhead{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
 .qhead .back{border:0;background:var(--card);border-radius:12px;width:44px;height:44px;font-size:20px}
-.route{position:relative;flex:1;height:44px}
+.route{position:relative;flex:1;height:44px;margin:0 20px 0 24px}
 .route .ln{position:absolute;left:0;right:0;top:26px;height:6px;border-radius:9px;background:var(--line)}
 .route .fill{position:absolute;left:0;top:26px;height:6px;border-radius:9px;background:var(--brand);transition:width .4s}
 .route .me{position:absolute;top:0;width:40px;margin-left:-20px;transition:left .4s}
-.qcount{font-family:Jua;color:var(--brand);font-size:18px}
+.qcount{font-family:Jua,Pretendard,sans-serif;color:var(--brand);font-size:18px}
 .qcard{background:var(--card);border-radius:28px;padding:22px 18px 18px;box-shadow:0 10px 30px rgba(36,67,232,.12)}
-.scene{height:150px;border-radius:20px;margin:-6px -4px 16px;overflow:hidden}
+.scene{height:128px;border-radius:20px;margin:-6px -4px 16px;overflow:hidden}
 .scene svg{width:100%;height:100%;display:block}
 .qcard h2{font-size:clamp(22px,6.4vw,27px);line-height:1.25;margin:0 0 16px;text-align:center}
-.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:transparent;border-radius:18px;padding:14px 14px;margin:0 0 10px;font-size:16px;line-height:1.45;transition:border-color .15s,background .15s}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:transparent;border-radius:18px;padding:12px 13px;margin:0 0 9px;font-size:16px;line-height:1.4;transition:border-color .15s,background .15s}
 .opt:hover{border-color:var(--brand)}
 .opt.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,transparent)}
-.opt i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Jua;font-size:18px;color:#fff}
+.opt i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Jua,Pretendard,sans-serif;font-size:16px;color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,transparent)}.opt.sel i{background:var(--brand);color:#fff}
 </style>
 <section class="view" id="v-q">
   <div class="qhead"><button class="back" id="back" aria-label="이전 질문">‹</button><div class="route"><i class="ln"></i><i class="fill" id="fill"></i><div class="me" id="me"></div></div><span class="qcount" id="qn">1/12</span></div>
@@ -85,7 +85,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 <style>
 .res{border-radius:28px;overflow:hidden;color:#fff;position:relative;padding:16px 18px 16px;text-align:center}
-.res .kick{font-family:Jua;font-size:17px;opacity:.9;margin:0}.res .mb{font-family:Jua;font-size:46px;line-height:1;margin:0 0 4px;letter-spacing:.06em;text-shadow:0 4px 0 rgba(0,0,0,.12)}
+.res .kick{font-family:Jua,Pretendard,sans-serif;font-size:17px;opacity:.9;margin:0}.res .mb{font-family:Jua,Pretendard,sans-serif;font-size:46px;line-height:1;margin:0 0 4px;letter-spacing:.06em;text-shadow:0 4px 0 rgba(0,0,0,.12)}
 .res h2{font-size:clamp(28px,8vw,34px);line-height:1.1;margin:2px 0 6px}
 .res .tag{display:inline-block;background:rgba(255,255,255,.22);border-radius:99px;padding:3px 12px;font-size:13px;margin:0 3px 6px}
 .res .char{width:min(52%,200px);margin:0 auto;animation:bob 3s ease-in-out infinite}
@@ -93,17 +93,28 @@ button{font:inherit;cursor:pointer;color:inherit}
 .sec{background:var(--card);border-radius:24px;padding:18px;margin-top:12px}
 .sec h3{font-size:21px;margin:0 0 10px}
 .axis{margin:0 0 12px}
-.axis .lb{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--sub);margin-bottom:4px}
-.axis .lb b{color:var(--ink)}
+.axis .lb{display:flex;align-items:baseline;gap:8px;font-size:15px;margin-bottom:6px}.axis .lb b{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:19px;color:var(--brand)}.axis .lb span{flex:1}.axis .lb em{font-style:normal;font-size:13px;color:var(--sub);white-space:nowrap}
 .bar{height:12px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}
 .bar i{display:block;height:100%;border-radius:9px;transition:width .8s}
+.sec.tight{padding-bottom:14px}.sec .sm{margin:10px 0 0;font-size:13.5px;color:var(--sub);text-align:center}
+.dials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dials div{background:var(--sky2);border-radius:14px;padding:10px 4px;text-align:center}
+.dials small{display:block;font-size:12.5px;color:var(--sub)}.dials b{display:block;font-size:14.5px;line-height:1.3;margin-top:3px;text-wrap:balance}
+.book{list-style:none;margin:0;padding:0}.book li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.book li:first-child{padding-top:2px}.book li:last-child{border:0;padding-bottom:0}
+.book b{font-size:14.5px;color:var(--brand);line-height:1.5}.book p{margin:0;font-size:15.5px;line-height:1.55}
+.tb{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:center;margin:0 0 9px;font-size:14.5px}.tb i{display:block;height:12px;border-radius:9px;background:var(--line);overflow:hidden}.tb em{display:block;height:100%;border-radius:9px;background:var(--brand)}
+.tips{display:grid;gap:8px}.tips div{background:var(--sky2);border-radius:16px;padding:12px 14px}.tips small{font-size:13px;font-weight:700;color:var(--sub)}.tips p{margin:2px 0 0;font-size:15.5px;line-height:1.5}.tips .rx{background:light-dark(#fff6d6,#3a3214)}
+.dest2{display:grid;gap:10px}.dest2 a{display:block;border:1.5px solid var(--line);border-radius:18px;padding:14px;text-decoration:none;color:inherit}.dest2 a:hover{border-color:var(--brand)}
+.dest2 b{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:19px}.dest2 p{margin:2px 0 6px;font-size:15px;line-height:1.5}.dest2 span{display:block;font-size:14px;color:var(--sub);line-height:1.5}.dest2 em{display:block;margin-top:8px;font-style:normal;font-weight:800;font-size:14.5px;color:var(--brand)}
+.pair .cd{font-weight:800;color:var(--brand)}.pair p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}
+.dots3{display:flex;gap:6px}.dots3 i{flex:1;height:10px;border-radius:9px;background:var(--line)}
 .fits{margin:0;padding:0;list-style:none}
 .fits li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid var(--line)}
 .fits li:last-child{border:0}
 .fits li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--brand)}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .pair div{border-radius:18px;padding:10px;text-align:center;font-size:14px;color:var(--sub);background:var(--sky2)}
-.pair b{display:block;color:var(--ink);font-family:Jua;font-weight:400;font-size:17px}
+.pair b{display:block;color:var(--ink);font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:17px}
 .pair .mg{width:92px;margin:0 auto 4px}.pair span{display:block}
 .dest{display:flex;flex-wrap:wrap;gap:8px}
 .dest button{border:2px solid var(--line);background:var(--sky2);border-radius:99px;padding:8px 14px;font-weight:700;font-size:15px}
@@ -112,7 +123,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .okb{border:0;border-radius:16px;padding:13px;font-weight:800;font-size:15px;background:var(--brand);color:#fff}.okb:disabled{opacity:.75}
 .kgo{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;gap:10px;margin:12px 0 0;padding:14px 12px 14px 20px;border-radius:20px;background:linear-gradient(100deg,#2443E8,#6B4CF0 60%,#A04BF0);color:#fff!important;text-decoration:none!important;box-shadow:0 6px 0 #1b2fa8,0 14px 26px rgba(60,50,200,.35);animation:kgo-pulse 2.4s ease-in-out infinite}
 .kgo::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:kgo-shine 3.2s ease-in-out infinite;pointer-events:none}
-.kgo-tx b{display:block;font-family:Jua;font-weight:400;font-size:clamp(19px,5.6vw,22px);line-height:1.25}
+.kgo-tx b{display:block;font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:clamp(19px,5.6vw,22px);line-height:1.25}
 .kgo-tx small{display:block;margin-top:2px;font-size:13px;font-weight:700;color:#E3E4FF;text-wrap:balance}
 .nw{white-space:nowrap}
 .kgo-ar{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#FFE14D;color:#14172b;font-size:22px;font-weight:900}
@@ -125,9 +136,14 @@ button{font:inherit;cursor:pointer;color:inherit}
   <div class="res" id="resCard"></div>
   <a class="kgo" href="/klink/" id="toKlink"><span class="kgo-tx"><b>K링크로 여행 계획 세우기</b><small><span class="nw">떠몽이(A.I)가</span> 내 성향에 맞는 코스를 골라 줘요</small></span><span class="kgo-ar" aria-hidden="true">→</span></a>
   <div class="keep"><span class="ok" id="savedNote">✓ 내 성향으로 저장했어요</span><button class="ghost sm" id="again">다르면 다시 테스트</button></div>
-  <div class="sec"><h3>내 여행 성향</h3><div id="axes"></div></div>
-  <div class="sec"><h3>이런 여행이 잘 맞아요</h3><ul class="fits" id="fits"></ul></div>
+  <div class="sec tight"><h3>K링크에 이렇게 반영돼요</h3><div class="dials" id="dials"></div><p class="sm">같은 유형이라도 고른 답에 따라 추천 코스가 달라져요.</p></div>
+  <div class="sec"><h3>내 여행 설명서</h3><ul class="book" id="book"></ul></div>
+  <div class="sec" id="flipBox"><h3>의외의 모습</h3><ul class="fits" id="flip"></ul></div>
+  <div class="sec"><h3>끌리는 장소</h3><div id="taste"></div></div>
+  <div class="sec"><h3>강점과 처방</h3><div class="tips" id="tips"></div></div>
+  <div class="sec"><h3>이 성향에 맞는 여행지</h3><div class="dest2" id="dest"></div></div>
   <div class="sec"><h3>여행 궁합</h3><div class="pair" id="pair"></div></div>
+  <div class="sec"><h3>네 가지 성향의 세기</h3><div id="axes"></div></div>
   <p class="note">공식 MBTI 검사가 아니라 재미로 보는 여행 성향이에요.</p>
 </section>
 
@@ -155,43 +171,102 @@ const TYPES={
  RCF:{id:'RCF',mb:['ISTP', 'ISFP'],name:'느긋한 미식가 떠몽이',c1:'#ff8a5c',c2:'#e0603a',acc:'fork',one:'여행의 중심은 먹는 것! 맛집 사이사이에 산책하는 느긋한 여행이 좋아요.',fits:['끼니마다 지역 대표 음식','시장 먹거리와 야시장','배부르면 쉬어 가는 여유 동선'],dest:['busan','gyeongju','seoul'],good:'ACF',hard:'ANJ',pace:3,w:{food:3,night:1.6,shop:1.4,cafe:1.4,palace:.8,nature:.7,fun:.6}}
 };
 
-/* 질문 12개: MBTI 4가지 축 — e(E 외향/I 내향), t(S 감각/N 직관), f(T 사고/F 감정), p(J 판단/P 인식). 각 3문항, A가 앞 글자 */
+/* 질문 12개 (2026-12-23 다시 씀, 대표: "질문에 대한 변경도 있어야지"): 여행에서 실제로 겪는 상황 + 네 가지 답.
+   MBTI 4가지 축 — e(E/I), t(S/N), f(T/F), p(J/P) 각 3문항. 답 순서는 앞 글자 뚜렷(+2) · 조금(+1) · 뒤 글자 조금(-1) · 뚜렷(-2). 화면에서는 짝수 번째 질문의 순서를 뒤집어 보여 준다 */
+const VAL=[2,1,-1,-2];
 const Q=[
- ['e','여행 첫날 아침, 떠몽이의 첫 일정은?',['사람들로 북적이는 핫플부터 출발','조용한 곳에서 천천히 하루 시작'],'sun'],
- ['t','여행지를 고르는 기준은?',['후기 많고 검증된 인기 여행지','아직 잘 안 알려진 새로운 곳'],'pin'],
- ['f','맛집 앞에 줄이 길다면?',['대기 시간을 따져 다른 곳으로','함께 기다리는 것도 추억이지'],'food'],
- ['p','여행 일주일 전, 내 메모장에는?',['시간대별 일정표가 빼곡','가고 싶은 곳 몇 개만 적어 둠'],'note'],
- ['e','하루 일정이 끝난 밤에는?',['야시장·펍에서 더 놀아요','숙소에서 쉬며 에너지 충전'],'rain'],
- ['t','사진첩에 가장 많은 사진은?',['유명 명소 앞 인증샷','하늘·풍경·분위기 사진'],'photo'],
- ['f','숙소를 고를 때 가장 중요한 건?',['위치와 가성비','전망과 분위기'],'stay'],
- ['p','친구가 갑자기 일정 변경을 제안하면?',['동선이 꼬이지 않게 다시 계산','좋아! 그게 여행의 재미지'],'chat'],
- ['e','함께 떠나고 싶은 여행은?',['여럿이 시끌벅적한 단체 여행','한두 명 또는 나 혼자'],'walk'],
- ['t','처음 보는 가게를 고를 때는?',['평점과 리뷰를 꼼꼼히 확인','느낌이 오는 곳으로 바로'],'view'],
- ['f','일행과 가고 싶은 곳이 다르면?',['동선과 비용을 따져 합리적으로','모두가 즐거운 쪽으로 맞춰요'],'gift'],
- ['p','비가 오락가락하는 오후라면?',['미리 준비한 실내 플랜 B로','그때그때 근처에서 찾아봐요'],'coin']
+ ['e','여행 첫날 오후 3시, 숙소에 짐을 풀었어요. 지금 하고 싶은 건?',['가장 북적이는 거리로 바로 나간다','가까운 동네부터 한 바퀴 돌아본다','전망 좋은 카페에서 숨을 고른다','푹 쉬고 저녁부터 움직인다'],'sun'],
+ ['t','처음 가는 도시, 갈 곳을 어떻게 고르나요?',['꼭 봐야 할 대표 명소부터 적는다','후기가 많은 곳을 지도에 찍는다','영화나 책에서 본 장면을 찾아본다','지도를 넓혀 모르는 이름을 눌러 본다'],'pin'],
+ ['f','기대한 맛집 앞, 대기가 50분이래요.',['남은 일정을 계산해 다른 집으로 간다','대기를 걸어 두고 근처부터 본다','일행이 먹고 싶어 하면 기다린다','기다리는 시간도 추억이라 줄을 선다'],'food'],
+ ['p','출발 사흘 전, 내 여행 계획은?',['시간표와 예약이 모두 끝났다','날마다 갈 곳 두세 군데를 정했다','가고 싶은 곳만 저장해 두었다','숙소와 교통편만 있으면 된다'],'note'],
+ ['e','저녁을 먹고 나니 밤 9시. 남은 밤은?',['야시장이나 번화가로 한 번 더 나간다','야경 명소 한 곳만 보고 들어간다','숙소 근처를 조용히 걷는다','씻고 누워 오늘 찍은 사진을 본다'],'rain'],
+ ['t','오래된 절 앞에 섰어요. 가장 먼저 눈이 가는 곳은?',['안내판에 적힌 연도와 이야기','사람들이 사진을 찍는 자리','처마 끝에 걸린 빛과 그림자','여기 살던 사람들은 어땠을까 하는 상상'],'photo'],
+ ['f','숙소 두 곳이 남았어요. 마지막에 고르는 방은?',['역에서 5분, 더 저렴한 방','후기 점수와 조건이 더 나은 방','창밖 풍경이 마음에 드는 방','오래된 이야기가 있는 집'],'stay'],
+ ['p','가려던 곳이 하필 오늘 쉬는 날이에요.',['적어 둔 두 번째 후보로 간다','동선 안에서 대신할 곳을 찾는다','눈에 보이는 골목으로 들어가 본다','잘됐다, 그냥 쉬어 간다'],'chat'],
+ ['e','여행지에서 옆자리 사람이 말을 걸어왔어요.',['마음이 맞으면 다음 장소까지 같이 간다','서로 가 본 곳 이야기를 주고받는다','웃으며 짧게 답한다','이어폰을 슬쩍 낀다'],'walk'],
+ ['t','다녀온 뒤 친구에게 가장 먼저 하는 이야기는?',['어디를 갔고 무엇을 먹었는지 차례대로','여기는 꼭 가 보라는 추천과 요령','잊히지 않는 한 장면','거기서 문득 떠오른 생각'],'view'],
+ ['f','종일 걸은 일행이 말이 없어졌어요. 나는?',['남은 일정을 줄이고 택시를 부른다','30분 쉬고 다시 정하자고 한다','달달한 걸 사 와서 건넨다','무엇이 힘든지 먼저 물어본다'],'gift'],
+ ['p','마지막 날, 떠나기 전 네 시간이 남았어요.',['못 본 두 곳을 시간 맞춰 다 본다','가는 길에 있는 한 곳만 들른다','가장 좋았던 곳에 한 번 더 간다','그날 기분에 맡긴다'],'coin']
 ];
 const KEYS=Object.keys(TYPES);
 const SCN={sun:['#ffd36b','#ff9f43'],view:['#7fd1ff','#2fa36b'],note:['#dbe6ff','#4f6bff'],coin:['#fff0b3','#ffc83d'],rain:['#cfe0f2','#6f8db8'],photo:['#ffd6e2','#ff6b8b'],food:['#ffe0cc','#ff8a5c'],stay:['#e6dcff','#8a6cff'],walk:['#d8f5e3','#55c27a'],pin:['#d6f0ff','#38b6e8'],chat:['#ffe6f0','#ff7ea8'],gift:['#ffeccc','#ff9f43']};
 function scene(k,i){const [a,b]=SCN[k];return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="${a}"/><circle cx="330" cy="38" r="22" fill="${b}" opacity=".85"/><path d="M0 120q60-40 120-6t120-10 160 6v40H0z" fill="${b}" opacity=".35"/><path d="M0 135q80-24 160 0t240-8v23H0z" fill="${b}" opacity=".55"/><g transform="translate(${130+((i*37)%120)} 18) scale(.66)"><image href="/assets/mong/${KEYS[i%8].toLowerCase()}.webp" width="200" height="200"/></g><g fill="#fff" opacity=".9"><ellipse cx="60" cy="40" rx="34" ry="11"/><ellipse cx="250" cy="28" rx="26" ry="8"/></g></svg>`}
 
-let ans=[],qi=0,type=null,score=null;
+let ans=[],qi=0,type=null,score=null,PF=null;
+/* 2026-12-23 대표: "단순히 유형 판단하고 끝내는 게 아니라 좀 더 심도 있게". 12개 답을 하나하나 풀어 '내 여행 설명서'를 만들고, 같은 유형이라도 답에 따라 K링크 추천이 달라지게 한다. */
+const DEEP={
+ ANJ:{st:'체력과 준비가 함께 있어 남들이 미루는 코스도 해내요.',miss:'정상만 보고 걷다 중간 풍경을 지나치기 쉬워요.',rx:'하루 한 번, 일정에 없는 30분을 비워 두세요.'},
+ ANF:{st:'계획이 어긋나도 그 자리에서 재미를 찾아요.',miss:'마지막 배, 마지막 입장 시간을 놓치기 쉬워요.',rx:'하루에 하나, 꼭 갈 곳의 닫는 시간만 적어 두세요.'},
+ ACJ:{st:'같은 시간에 더 많이 보고, 헤매는 시간이 적어요.',miss:'마지막 날 지쳐서 기억이 흐려질 수 있어요.',rx:'둘째 날 오후는 두 곳만 넣어 보세요.'},
+ ACF:{st:'남들이 못 본 장면을 찾아내는 눈이 있어요.',miss:'골목에 빠져 끼니와 막차를 놓치기 쉬워요.',rx:'점심 먹을 동네만 먼저 정해 두세요.'},
+ RNJ:{st:'한 곳을 깊게 보고, 다녀온 뒤에도 오래 남아요.',miss:'날씨가 나쁘면 갈 곳이 갑자기 없어져요.',rx:'숲 하나에 실내 한 곳을 짝지어 두세요.'},
+ RNF:{st:'쉬는 법을 알아서 여행 뒤에 덜 피곤해요.',miss:'돌아와서 아무 데도 안 간 것 같을 수 있어요.',rx:'하루 하나, 사진으로 남길 곳을 정해 보세요.'},
+ RCJ:{st:'취향에 맞는 곳을 골라 실패가 적어요.',miss:'쉬는 날이나 만석이면 하루가 흔들려요.',rx:'가고 싶은 카페마다 두 번째 후보를 적어 두세요.'},
+ RCF:{st:'그 지역의 맛으로 여행을 오래 기억해요.',miss:'먹다 보면 낮에 보고 싶던 곳을 놓쳐요.',rx:'점심과 저녁 사이에 산책 한 곳을 끼워 보세요.'}
+};
+const DEST={"ANJ":[["jeju","제주","오름과 숲길, 한라산까지 하루를 꽉 채워 걸을 수 있어요",[["jj_halla","한라산 영실 코스"],["jeju_saebyeol_oreum","새별오름"],["jeju_saryeoni_forest_path","사려니숲길"]]],["sokcho","속초","설악산 바위 봉우리가 도시에서 바로 이어져요",[["sokcho_ulsanbawi_rock","울산바위"],["sokcho_biseondae_rock","비선대"],["sokcho_gwongeumseong_fortress","권금성"]]],["pyeongchang","평창","바람 부는 능선 길이 길게 뻗어 있어요",[["pyeongchang_seonjaryeong_pass","선자령"],["pyeongchang_odaesan_national_park","오대산국립공원"],["pyeongchang_yukbaekmajigi_highland","육백마지기"]]]],"ANF":[["jeju","제주 동쪽","바닷길을 따라가다 마음에 드는 곳에서 멈추기 좋아요",[["jj_udo","우도"],["jj_seopji","섭지코지"],["jeju_gwangchigi_beach","광치기해변"]]],["taean","태안","사구와 해변이 이어져 정해진 순서가 필요 없어요",[["taean_sinduri","신두리 해안사구"],["taean_unyeo_beach","운여해변"],["taean_padori_beach","파도리해수욕장"]]],["okinawa","오키나와","차로 다리를 건너 섬과 곶을 골라 다닐 수 있어요",[["okinawa_cape_zanpa","잔파곶"],["okinawa_sesoko_island","세소코섬"],["okinawa_cape_maeda","마에다곶"]]]],"ACJ":[["seoul","서울","궁궐·박물관·야경이 대중교통으로 촘촘히 이어져요",[["gbg","경복궁"],["museum","국립중앙박물관"],["namsan","남산서울타워"]]],["busan","부산","바다와 마을, 다리 야경까지 하루에 묶여요",[["bs_gamcheon","감천문화마을"],["bs_blueline","해운대 블루라인파크"],["bs_gwangan","광안대교"]]],["tokyo","도쿄","볼거리가 구역별로 모여 있어 동선 짜는 맛이 있어요",[["tk_sensoji","센소지"],["tk_skytree","도쿄 스카이트리 타운·솔라마치"],["tk_ueno","우에노 공원"]]]],"ACF":[["incheon","인천","개항장 골목마다 다른 시대의 건물이 나와요",[["ic_gaehangjang","개항장 거리"],["incheon_baedari_used_book","배다리 헌책방 골목"],["ic_sinpo_market","신포국제시장"]]],["busan","부산 원도심","책방·바다 골목·야시장이 걸어서 이어져요",[["busan_bosu_dong_book","보수동 책방골목"],["bs_huinyeoul","흰여울문화마을 카페"],["busan_kkangtong","부평깡통시장 야시장"]]],["daegu","대구","노래와 근대 건물, 큰 시장이 한 도심에 있어요",[["dg_kimkwangseok","김광석 다시그리기길"],["dg_modern","근대골목·청라언덕"],["dg_seomun","서문시장"]]]],"RNJ":[["damyang","담양","대숲과 가로수길이 가까워 천천히 걷기 좋아요",[["dm_juknokwon","죽녹원"],["dm_gwanbang","관방제림"],["dm_metasequoia","담양 메타세쿼이아길"]]],["pyeongchang","평창","전나무 숲과 목장에서 오래 머물 수 있어요",[["pyeongchang_woljeongsa_fir_forest","월정사 전나무숲"],["pyeongchang_sheep","대관령 양떼목장"],["pyeongchang_korea_botanic_garden","국립한국자생식물원"]]],["jeju","제주 숲길","사람 많은 해변 대신 숲을 골라 걸어요",[["jj_bijarim","비자림"],["jeju_halla_arboretum","한라수목원"],["jeju_saryeoni_forest_path","사려니숲길"]]]],"RNF":[["gangneung","강릉","커피 한 잔 들고 바다 앞에 앉으면 되는 곳이에요",[["gn_anmok","안목 커피거리"],["gangneung_sungeut_beach","순긋해변"],["gn_gyeongpoho","경포호"]]],["tongyeong","통영","섬이 흩어진 바다와 노을을 높은 곳에서 봐요",[["ty_dala","달아공원"],["ty_yisunsin","통영 이순신공원"],["tongyeong_seopirang_park","서피랑공원"]]],["yeosu","여수","섬길과 몽돌 해변이 시내에서 멀지 않아요",[["ys_odong","오동도"],["yeosu_jangdo_island","장도"],["yeosu_museulmok_beach","무슬목 해변"]]]],"RCJ":[["gyeongju","경주","한옥 카페와 야경이 한 동네에 모여 있어요",[["gj_hwangni","황리단길 한옥 카페"],["gj_gyochon","교촌마을"],["gj_wolji","동궁과 월지"]]],["jeonju","전주","찻집에서 쉬다가 전시까지 이어 볼 수 있어요",[["jn_tea","한옥마을 전통 찻집"],["jn_gyeonggi","경기전"],["jeonju_palbok_art_factory","팔복예술공장"]]],["seoul","서울","한옥 카페, 현대미술관, 공장 카페를 하루에 봐요",[["ikcafe","익선동 한옥 카페"],["seoul_mmca_seoul","국립현대미술관 서울"],["scafe","성수동 카페 거리"]]]],"RCF":[["jeonju","전주","시장과 막걸리골목 사이에 산책할 공원이 있어요",[["jn_night","남부시장 야시장"],["jeonju_makgeolli","삼천동 막걸리골목"],["jn_deokjin","덕진공원"]]],["busan","부산","시장 해산물과 국밥, 배부르면 바다 산책이에요",[["bs_jagalchi","자갈치시장 회센터"],["bs_gukbap","서면 돼지국밥 골목"],["busan_songdo_beach","송도해수욕장"]]],["daegu","대구","막창 골목과 야시장을 저녁에 이어 가기 좋아요",[["daegu_makchang","대구 막창 골목"],["daegu_seomun","서문시장 야시장"],["dg_suseong","수성못"]]]]};
+/* 답마다 한 문장(12문항 × 4) — 순서는 Q 의 답 순서와 같다 */
+const SAY=[
+ ['도착하자마자 나가야 여행이 시작된 기분이 들어요.','동네를 한 바퀴 돌아야 마음이 놓여요.','첫 시간은 앉아서 그곳의 공기를 느껴요.','첫날은 무리하지 않고 쉴 때를 알아요.'],
+ ['대표 명소를 봐야 그 도시를 봤다고 느껴요.','많은 사람이 고른 곳에서 실패를 줄여요.','이야기가 있는 장면을 직접 보고 싶어 해요.','남이 모르는 곳을 찾을 때 가장 설레요.'],
+ ['맛보다 시간이 아까우면 바로 다음 집으로 가요.','기다리는 시간도 버리지 않고 근처를 먼저 봐요.','내 입맛보다 함께 간 사람의 표정이 중요해요.','먹고 싶은 건 기다려서라도 먹어요.'],
+ ['예약까지 끝나야 설레기 시작해요.','큰 줄기만 정하고 나머지는 남겨 둬요.','저장한 곳 가운데 그날 끌리는 데로 가요.','잘 곳과 탈 것만 있으면 어디든 떠나요.'],
+ ['해가 져도 하루가 끝나지 않아요.','야경 한 곳으로 하루를 마무리해요.','밤에는 조용한 길을 걷는 게 좋아요.','일찍 누워야 다음 날이 살아나요.'],
+ ['언제 왜 지었는지 알아야 제대로 본 것 같아요.','가장 잘 보이는 자리를 금방 찾아내요.','빛과 분위기를 먼저 알아봐요.','눈앞의 것보다 그 너머의 이야기를 떠올려요.'],
+ ['잠만 잘 거라면 위치와 값이 먼저예요.','점수와 조건을 견주어 보고 골라요.','창밖 풍경이 좋으면 방이 작아도 괜찮아요.','새 건물보다 이야기가 있는 집에 끌려요.'],
+ ['두 번째 후보가 있어서 당황하지 않아요.','동선을 지키면서 대신할 곳을 찾아요.','닫힌 문 앞에서 새 길을 발견해요.','쉬는 날을 만나면 나도 쉬어 가요.'],
+ ['낯선 사람과도 금세 일행이 돼요.','가벼운 대화로 좋은 정보를 얻어요.','친절하지만 내 시간은 지켜요.','여행 중에도 혼자 있는 시간이 필요해요.'],
+ ['다녀온 길을 차례대로 또렷하게 기억해요.','다음 사람에게 도움이 될 것을 챙겨 와요.','한 장면이 오래 남아요.','여행이 끝나면 생각이 하나 바뀌어 있어요.'],
+ ['지친 날에는 일정을 줄이는 결정을 먼저 내려요.','쉬는 시간까지 계산해서 모두를 챙겨요.','말보다 작은 간식으로 마음을 풀어요.','이유를 먼저 듣고 나서 움직여요.'],
+ ['마지막 네 시간도 빈틈없이 써요.','무리하지 않고 가는 길에 하나만 더 봐요.','새로운 곳보다 좋았던 곳에 한 번 더 가요.','마지막 날은 기분이 정해 줘요.']
+];
+/* 설명서 일곱 칸: 제목, 그 칸에 쓰는 질문 번호 */
+const BOOK=[['하루의 리듬',[0,4]],['고르는 눈',[1,5]],['먹는 방식',[2]],['잠자리 기준',[6]],['함께 갈 때',[8,10]],['계획과 변수',[3,7,11]],['남는 기억',[9]]];
+const AXI={e:['E','I'],t:['S','N'],f:['T','F'],p:['J','P']};
+const FLIP={e:['평소엔 조용한 쪽인데, ','평소엔 활기찬 쪽인데, '],t:['새로운 곳을 좋아하지만, ','검증된 곳을 좋아하지만, '],f:['분위기를 중시하지만, ','효율을 따지지만, '],p:['즉흥적인 편인데, ','계획적인 편인데, ']};
+const CATN={nature:'자연·바다',palace:'역사·전시',food:'맛집',cafe:'카페',night:'야경',shop:'시장·골목',fun:'체험'};
+function profile(){   // 답 12개 → K링크가 쓰는 값(하루 장소 수 · 분위기 · 밤 일정 · 끌리는 종류)
+ const w={...type.w},up=(q,j,o)=>{if(ans[q]===j)for(const k in o)w[k]=Math.min(8,+((w[k]||.5)*o[k]).toFixed(2))};
+ let d=0;if(ans[0]===3)d--;if(ans[3]===0)d++;if(ans[3]===3)d--;if(ans[11]===0)d++;if(ans[11]>1&&ans[7]===3)d--;
+ const pace=Math.max(3,Math.min(5,type.pace+Math.max(-1,Math.min(1,d)))),night=ans[4]<2?1:0;
+ up(0,2,{cafe:1.3});up(1,0,{palace:1.3});up(1,1,{fun:1.2});up(1,2,{palace:1.1,nature:1.1});up(1,3,{nature:1.15,shop:1.25});
+ up(2,0,{food:.8});up(2,3,{food:1.35});up(4,0,{shop:1.25,food:1.15});up(5,0,{palace:1.3});up(5,2,{nature:1.25});up(5,3,{palace:1.2});
+ up(6,2,{cafe:1.2,nature:1.1});up(6,3,{palace:1.15,cafe:1.15});up(7,2,{shop:1.15});w.night=+(w.night*(night?1.5:.4)).toFixed(2);
+ return {pace,crowd:score.e>=3?'hot':score.e<=-3?'quiet':'mix',night,known:mbti[1]==='S'?1:0,w};
+}
+function drawDeep(){
+ const pf=PF,t=type,x=DEEP[t.id],crowd={hot:'활기찬 곳',quiet:'한적한 곳',mix:'반반 섞어서'}[pf.crowd];
+ $('dials').innerHTML=[['하루',pf.pace+'곳'],['분위기',crowd],['밤 일정',pf.night?'야경 한 곳':'일찍 쉬기'],['장소',pf.known?'검증된 곳':'새로운 곳']].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
+ $('book').innerHTML=BOOK.map(([h,qs])=>`<li><b>${h}</b><p>${qs.map(i=>SAY[i][ans[i]]).join(' ')}</p></li>`).join('');
+ const fl=[];Q.forEach((q,i)=>{const v=VAL[ans[i]];if(v*score[q[0]]<0)fl.push([Math.abs(v),FLIP[q[0]][v>0?0:1]+SAY[i][ans[i]]])});fl.sort((a,b)=>b[0]-a[0]);
+ $('flipBox').hidden=false;$('flip').innerHTML=fl.length?fl.slice(0,3).map(x=>`<li>${esc(x[1])}</li>`).join(''):'<li>열두 개 답이 모두 한 방향이에요. 성향이 아주 뚜렷한 편이에요.</li>';
+ const W=Object.entries(pf.w).filter(([k])=>CATN[k]).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=W[0][1];
+ $('taste').innerHTML=W.map(([k,v],i)=>`<div class="tb"><span>${CATN[k]}</span><i><em style="width:${Math.max(8,Math.round(v/mx*100))}%"></em></i></div>`).join('');
+ $('tips').innerHTML=`<div><small>잘하는 것</small><p>${x.st}</p></div><div><small>놓치기 쉬운 것</small><p>${x.miss}</p></div><div class="rx"><small>떠몽이의 처방</small><p>${x.rx}</p></div>`;
+ $('dest').innerHTML=DEST[t.id].map(([r,n,why,pl])=>`<a href="/klink/#mbti:${r}:${mbti}:2:${pl.map(q=>q[0]).join(',')}"><b>${n}</b><p>${why}</p><span>${pl.map(q=>esc(q[1])).join(' → ')}</span><em>이 세 곳으로 일정 시작하기 ›</em></a>`).join('');
+ const g=TYPES[t.good],h=TYPES[t.hard],me=t.pace,nm=y=>esc(y.name.replace(' 떠몽이',''));
+ const how=(y,ok)=>ok?(y.id[0]!==t.id[0]?'한 사람은 갈 곳을, 한 사람은 쉴 곳을 고르면 잘 맞아요.':'리듬이 비슷해 하루 장소 수를 따로 맞출 필요가 적어요.'):(y.id[2]!==t.id[2]?'오전은 정한 대로, 오후는 비워 두면 서로 편해요.':'하루에 한 곳씩 번갈아 고르면 덜 부딪혀요.');
+ $('pair').innerHTML=[[g,1],[h,0]].map(([y,ok])=>`<div>${mong(y,70)}<span>${ok?'잘 맞아요':'조율이 필요해요'}</span><span class="cd">${y.mb[0].slice(0,2)}·${y.mb[0][3]}</span><b>${nm(y)}</b><p>${how(y,ok)}</p></div>`).join('');
+}
+
 $('types8').innerHTML=Object.values(TYPES).map(t=>`<div>${mong(t)}<b class="mbk">${t.mb[0].slice(0,2)}·${t.mb[0][3]}</b>${esc(t.name.replace(' 떠몽이',''))}</div>`).join('');
 function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));scrollTo({top:0,behavior:'smooth'})}
 function drawQ(){const [ax,q,o,k]=Q[qi];$('qn').textContent=`${qi+1}/${Q.length}`;$('qt').textContent=q;$('scene').innerHTML=scene(k,qi);
  const pct=(qi)/(Q.length-1)*100;$('fill').style.width=pct+'%';$('me').style.left=pct+'%';
- $('opts').innerHTML=o.map((x,j)=>`<button class="opt${ans[qi]===j?' sel':''}" data-j="${j}"><i style="background:${j?'#ff7ea8':'#2443E8'}">${j?'B':'A'}</i>${esc(x)}</button>`).join('');}
+ const od=qi%2?[3,2,1,0]:[0,1,2,3];
+ $('opts').innerHTML=od.map((j,k)=>`<button class="opt${ans[qi]===j?' sel':''}" data-j="${j}"><i>${k+1}</i>${esc(o[j])}</button>`).join('');}
 $('me').innerHTML=mong(null,40);
 $('start').onclick=()=>{qi=0;ans=[];show('v-q');drawQ()};
 $('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;ans[qi]=+b.dataset.j;b.classList.add('sel');setTimeout(()=>{if(qi<Q.length-1){qi++;drawQ()}else finish()},220)};
 $('back').onclick=()=>{if(qi>0){qi--;drawQ()}else show('v-intro')};
-let mbti='';function finish(){score={e:0,t:0,f:0,p:0};Q.forEach((q,i)=>{if(ans[i]===0)score[q[0]]++});
- mbti=(score.e>=2?'E':'I')+(score.t>=2?'S':'N')+(score.f>=2?'T':'F')+(score.p>=2?'J':'P');
- const key=(mbti[0]==='E'?'A':'R')+(mbti[1]==='S'?'C':'N')+(mbti[3]==='J'?'J':'F');type=TYPES[key];
+let mbti='';function finish(){score={e:0,t:0,f:0,p:0};Q.forEach((q,i)=>{score[q[0]]+=VAL[ans[i]]});['e','t','f','p'].forEach(k=>{if(!score[k])score[k]=VAL[ans[Q.findIndex(q=>q[0]===k)]]>0?.5:-.5});   /* 딱 반반이면 그 성향의 첫 질문 답 쪽으로 */
+ mbti=(score.e>0?'E':'I')+(score.t>0?'S':'N')+(score.f>0?'T':'F')+(score.p>0?'J':'P');
+ const key=(mbti[0]==='E'?'A':'R')+(mbti[1]==='S'?'C':'N')+(mbti[3]==='J'?'J':'F');type=TYPES[key];PF=profile();
  show('v-load');$('loadMong').innerHTML=mong(type);
  const msgs=['E/I 여행 에너지를 재는 중…','S/N 좋아하는 풍경을 고르는 중…','T/F·J/P 일정 스타일을 맞추는 중…'];let k=0;const iv=setInterval(()=>{$('loadTxt').textContent=msgs[k++%3]},500);
  setTimeout(()=>{clearInterval(iv);drawRes();show('v-res');saveType()},1600)}
 /* 2026-12-18: 결과는 이 기기에 저장(at_mbti)하고, 회원이면 계정에도 자동 저장 */
-function saveType(){try{localStorage.setItem('at_mbti',JSON.stringify({mbti,type:type.id,at:new Date().toISOString().slice(0,10)}))}catch(e){}
+function saveType(){try{localStorage.setItem('at_mbti',JSON.stringify({mbti,type:type.id,p:PF,at:new Date().toISOString().slice(0,10)}))}catch(e){}
  let a=null;try{a=JSON.parse(localStorage.getItem('at_story_auth')||'null')}catch(e){}
  const n0=$('savedNote');n0.textContent='✓ 내 성향으로 저장했어요';
  if(!a||!a.access_token)return;n0.textContent='저장하는 중…';
@@ -200,12 +275,10 @@ function saveType(){try{localStorage.setItem('at_mbti',JSON.stringify({mbti,type
    $('savedNote').textContent='✓ 내 정보에 저장했어요'}).catch(()=>{})}
 function drawRes(){const t=type,flex=mbti[2]==='F';
  $('resCard').style.background=`radial-gradient(circle at 50% 30%,${t.c1},${t.c2})`;
- $('resCard').innerHTML=`<p class="mb">${mbti}</p><p class="kick">${mbti} 여행자의 떠몽이는</p><h2>${esc(t.name)}</h2><span class="tag">${flex?'감성 분위기형':'효율 가성비형'}</span><span class="tag">하루 ${t.pace}곳 페이스</span><div class="char">${mong(t)}</div><p class="one">${esc(t.one)}</p>`;
- const ax=[['E 외향 · 액티브','I 내향 · 힐링',score.e,'#ff9f43'],['S 감각 · 검증된 명소','N 직관 · 새로운 풍경',score.t,'#2fa36b'],['T 사고 · 가성비','F 감정 · 분위기',score.f,'#ff6b8b'],['J 판단 · 계획','P 인식 · 즉흥',score.p,'#4f6bff']];
- $('axes').innerHTML=ax.map(([l,r,v,c])=>{const p=Math.round(v/3*100);return `<div class="axis"><div class="lb"><span><b>${l}</b> ${p}%</span><span style="text-align:right">${100-p}% <b>${r}</b></span></div><div class="bar"><i style="width:${p}%;background:${c}"></i></div></div>`}).join('');
- $('fits').innerHTML=t.fits.map(x=>`<li>${esc(x)}</li>`).join('');
- const g=TYPES[t.good],h=TYPES[t.hard];
- $('pair').innerHTML=`<div>${mong(g,70)}<span>잘 맞아요 · ${g.mb[0].slice(0,2)}·${g.mb[0][3]}</span><b>${esc(g.name.replace(' 떠몽이',''))}</b></div><div>${mong(h,70)}<span>조율이 필요해요 · ${h.mb[0].slice(0,2)}·${h.mb[0][3]}</span><b>${esc(h.name.replace(' 떠몽이',''))}</b></div>`;}
+ $('resCard').innerHTML=`<p class="mb">${mbti}</p><p class="kick">${mbti} 여행자의 떠몽이는</p><h2>${esc(t.name)}</h2><span class="tag">${flex?'감성 분위기형':'효율 가성비형'}</span><span class="tag">하루 ${PF.pace}곳 페이스</span><div class="char">${mong(t)}</div><p class="one">${esc(t.one)}</p>`;
+ const ax=[['E','활기찬 곳에서 힘을 얻어요','I','조용한 곳에서 힘을 얻어요',score.e,'#ff9f43'],['S','검증된 명소가 편해요','N','새로운 풍경에 끌려요',score.t,'#2fa36b'],['T','효율과 가성비가 먼저예요','F','분위기와 마음이 먼저예요',score.f,'#ff6b8b'],['J','정해 두어야 편해요','P','비워 두어야 편해요',score.p,'#4f6bff']];
+ $('axes').innerHTML=ax.map(([l,lt,r,rt,v,c])=>{const L=v>0,a=Math.abs(v),n=a>=4?3:a>=2?2:1;return `<div class="axis"><div class="lb"><b>${L?l:r}</b><span>${L?lt:rt}</span><em>${n===3?'뚜렷함':n===2?'조금 기움':'거의 반반'}</em></div><div class="dots3">${[0,1,2].map(k=>`<i style="${k<n?`background:${c}`:''}"></i>`).join('')}</div></div>`}).join('');
+ drawDeep();}
 $('again').onclick=()=>show('v-intro');
 }
 </script>

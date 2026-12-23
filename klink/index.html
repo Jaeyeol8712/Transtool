@@ -1873,6 +1873,14 @@ button.t{cursor:pointer}
 .v3-fit .g{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:12px;background:#1D4ED8;color:#fff;font:inherit;font-weight:800;white-space:nowrap;cursor:pointer}
 .v3-fit .x{flex:none;width:36px;height:40px;border:0;background:none;color:#667085;font-size:18px;cursor:pointer;margin-left:-8px}
 
+/* 테마 검색 칸 (2026-12-23) */
+.v3-tq{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:0 14px;height:50px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(20,33,61,.05)}
+.v3-tq:focus-within{border-color:#1B49D6;box-shadow:0 0 0 3px rgba(27,73,214,.14)}
+.v3-tq svg{width:20px;height:20px;flex:none;color:#5B6478}
+.v3-tq input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);padding:0;text-overflow:ellipsis}
+.v3-tno{margin-top:16px;padding:22px 18px;border-radius:20px;background:#fff;text-align:center}
+.v3-tno b{display:block;font-size:17px;text-wrap:balance}.v3-tno p{margin:6px 0 14px;font-size:15px;color:#4b5563;text-wrap:balance}.v3-tno .btn{width:100%}.v3-tno .btn+.btn{margin-top:8px}
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zj3h69kfyh");</script>
@@ -3043,11 +3051,18 @@ try {
   if (!MEMBER) { const old = localStorage.getItem(KEY3); if (old && !sessionStorage.getItem(KEY3)) sessionStorage.setItem(KEY3, old); localStorage.removeItem(KEY3); }
   else if (!localStorage.getItem(KEY3) && sessionStorage.getItem(KEY3)) { localStorage.setItem(KEY3, sessionStorage.getItem(KEY3)); sessionStorage.removeItem(KEY3); }   // 비회원으로 쓰다가 로그인한 탭: 그 기록을 계정으로
 } catch (e) {}
+/* 2026-12-23 같은 곳이 두 번 있던 장소를 합쳤다: 예전 이름으로 저장한 기록을 새 이름으로 잇는다 */
+const ID_MOVED = { jeonju_nambu: 'jn_night', zj_glass: 'zj_canyon' };
+function idNow(d) {
+  try { const t = JSON.stringify(d); if (!d || !Object.keys(ID_MOVED).some(k => t.includes('"' + k + '"'))) return d;
+    const o = JSON.parse(t.replace(/"(jeonju_nambu|zj_glass)"/g, (m, k) => '"' + ID_MOVED[k] + '"'));
+    if (o.saved) o.saved = [...new Set(o.saved)]; return o; } catch (e) { return d; }
+}
 try {
   localStorage.removeItem(KEY);
   const raw = STORE && STORE.getItem(KEY3);
   if (raw && !/[?&]trip=/.test(location.search)) {
-    const d = JSON.parse(raw), base = DEFAULT();
+    const d = idNow(JSON.parse(raw)), base = DEFAULT();
     if (d && d.v === 3) {
       S = Object.assign(base, d, { trip: Object.assign(base.trip, d.trip || {}), ui: Object.assign(base.ui, d.ui || {}, { sel: null }) });
       RESTORED = true;
@@ -3088,7 +3103,7 @@ function cloudPull() {   // 열 때 계정 기록이 이 기기보다 새로우�
   if (!MEMBER || /[?&]trip=/.test(location.search)) return;
   kToken().then(t => t && fetch(K_API + '/klink/state', { headers: { Authorization: 'Bearer ' + t } })).then(r => r && r.ok ? r.json() : null).then(j => {
     if (!j) return;
-    const d = j.data;
+    const d = idNow(j.data);
     if (!d || d.v !== 3) { if (S.saved.length || S.plan || (S.trips || []).length) cloudPush(true); return; }
     if ((d._at || 0) <= LOAD_AT) { if (LOAD_AT > (d._at || 0)) cloudPush(true); return; }
     const base = DEFAULT(), ui = S.ui;
@@ -6566,8 +6581,14 @@ function myMbti() {
   if (!v) try { v = JSON.parse(localStorage.getItem('at_mbti') || 'null'); } catch (e) {}
   if (!v || !/^[EI][SN][TF][JP]$/.test(v.mbti || '')) return null;
   const id = (v.mbti[0] === 'E' ? 'A' : 'R') + (v.mbti[1] === 'S' ? 'C' : 'N') + (v.mbti[3] === 'J' ? 'J' : 'F');
-  return Object.assign({ mbti: v.mbti, id }, MBTI_T[id]);
+  const t = Object.assign({ mbti: v.mbti, id, crowd: v.mbti[0] === 'E' ? 'hot' : 'quiet', night: null }, MBTI_T[id]);
+  /* 2026-12-23 답 12개로 만든 세부 값(이 기기의 테스트 결과와 MBTI 가 같을 때만): 같은 유형이라도 코스가 달라진다 */
+  let p = v.p; if (!p) try { const d = JSON.parse(localStorage.getItem('at_mbti') || 'null'); if (d && d.mbti === v.mbti) p = d.p; } catch (e) {}
+  if (p && p.w) { if (p.pace >= 3 && p.pace <= 5) t.pace = p.pace; if (['hot', 'quiet', 'mix'].includes(p.crowd)) t.crowd = p.crowd; t.night = p.night ? 1 : 0; t.w = Object.assign({}, t.w); for (const k in t.w) if (p.w[k] > 0 && p.w[k] < 9) t.w[k] = +p.w[k]; t.deep = 1; }
+  return t;
 }
+const mbPace = t => !t ? 'normal' : t.deep ? { 3: 'relax', 4: 'normal', 5: 'full' }[t.pace] : t.mbti[3] === 'J' ? 'normal' : 'relax';
+const mbLine = t => `하루 ${t.pace}곳 · ${{ hot: '활기찬 곳', quiet: '한적한 곳', mix: '활기·한적 반반' }[t.crowd]}${t.night == null ? '' : t.night ? ' · 야경 한 곳' : ' · 밤엔 일찍 쉬기'}`;
 const mbtiOn = r => S.lang === 'ko' && r ? myMbti() : null;   // 한국어 화면에서 (2026-12-18 해외도)
 const mbtiW = (t, p) => (t.w[p.c] || .5) - (p.far ? .8 : 0);
 /* 위쪽 칩: 내 여행 성향(있을 때만). 누르면 테스트 결과 다시 보기 */
@@ -6575,7 +6596,7 @@ function mbtiChip() { if (S.lang !== 'ko') return ''; const t = myMbti(); return
 /* 내 여행 성향: 다시 테스트 / 지우기 (회원은 계정에서도 지움) */
 ACT.mbtiMenu = () => {
   const t = myMbti(); if (!t) { location.href = '/mbti-travel-test.html'; return; }
-  openModal(`<img class="mb-m-i" src="/assets/mong/${t.id.toLowerCase()}.webp" alt="${esc(t.name)}" width="132" height="132"><p class="mb-m-k">${esc(t.mbti)}</p><h3 style="margin:0 0 14px;text-align:center">${esc(t.name)}</h3><a class="btn block" href="/mbti-travel-test.html" style="text-decoration:none">다시 테스트</a><button class="btn block ghost" style="margin-top:8px" id="mb-del">지우기</button><button class="btn block ghost" style="margin-top:8px" data-close>닫기</button>`, m => {
+  openModal(`<img class="mb-m-i" src="/assets/mong/${t.id.toLowerCase()}.webp" alt="${esc(t.name)}" width="132" height="132"><p class="mb-m-k">${esc(t.mbti)}</p><h3 style="margin:0 0 4px;text-align:center">${esc(t.name)}</h3><p style="margin:0 0 14px;text-align:center;font-size:15px;color:#4b5563;text-wrap:balance">${esc(mbLine(t))}</p><a class="btn block" href="/mbti-travel-test.html" style="text-decoration:none">다시 테스트</a><button class="btn block ghost" style="margin-top:8px" id="mb-del">지우기</button><button class="btn block ghost" style="margin-top:8px" data-close>닫기</button>`, m => {
     $('#mb-del', m).onclick = () => { mbtiClear(); closeModal(); renderChrome(); renderPanel(); toast('여행 성향을 지웠어요'); };
   });
 };
@@ -6615,7 +6636,7 @@ ACT.aiAsk = async () => {
   if (j.start || j.nights != null) S.trip.end = addDays(S.trip.start, j.nights != null ? Math.min(2, j.nights) : Math.min(2, Math.max(0, len)));
   if (j.people) S.trip.people = j.people;
   S.trip.kind = ov ? 'ov' : 'kr'; setKindTimes(S.trip, S.trip.kind); S.ui.scope = ov ? 'ov' : 'kr';
-  const A = { pace: t ? (t.mbti[3] === 'J' ? 'normal' : 'relax') : 'normal', crowd: t ? (t.mbti[0] === 'E' ? 'hot' : 'quiet') : 'mix', comp: j.comp || '', wish: j.wish || q.slice(0, 60), q };
+  const A = { pace: mbPace(t), crowd: t ? t.crowd : 'mix', comp: j.comp || '', wish: j.wish || q.slice(0, 60), q };
   S.aiAsk = A; S.aiAskWhy = j.why || '';
   const go2 = () => aiCourse(r, A);
   if (ov) ovLoad(go2); else go2();   // ovLoad 는 이미 받아 둔 상태면 바로 go2 를 부른다. 두 번 부르면 카드 없이 플래너로 들어가 버림(12-23 고침)
@@ -6642,7 +6663,7 @@ function aiLogTake() { const p = AI_LOG; AI_LOG = null; if (p) p.then(id => { if
 ACT.aiCourseAsk = r => {
   const t = myMbti(), tags = ['바다 보며 쉬기', '맛집 위주', '덜 걷기', '사진 명소', '비 오는 날'];
   // 성향은 기본값(프리셋)일 뿐: E/I → 분위기, J/P → 일정 밀도. 이용자가 바꾸면 그 선택이 우선
-  const A = S.aiAsk || {}, pace = A.pace || (t ? (t.mbti[3] === 'J' ? 'normal' : 'relax') : 'normal'), crowd = A.crowd || (t ? (t.mbti[0] === 'E' ? 'hot' : 'quiet') : 'mix'), comp = A.comp || '';
+  const A = S.aiAsk || {}, pace = A.pace || mbPace(t), crowd = A.crowd || (t ? t.crowd : 'mix'), comp = A.comp || '';
   const seg = (k, v, opts) => `<div class="ai-seg" data-k="${k}">${opts.map(([x, l]) => `<button type="button" data-v="${x}" class="${x === v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   openModal(`<h3 style="margin:0 0 4px">${esc(rn(r))} AI 맞춤 코스</h3><p style="margin:0 0 10px;color:#4b5563;font-size:14px;text-wrap:balance">어라운드툴 장소 정보${t ? `와 내 성향(${esc(t.mbti)})` : ''}을 보고 떠몽이(A.I)가 골라요</p>
     ${t ? `<p class="ai-pre"><span class="ai-b sm">${esc(t.mbti)}</span>성향으로 미리 맞춰 뒀어요 · 바꿀 수 있어요</p>` : `<p class="ai-pre">내 여행 성향을 알면 더 잘 골라요 · <a href="/mbti-travel-test.html">12문항 테스트</a></p>`}
@@ -6683,7 +6704,7 @@ async function aiCourse(r, A) {
   let j = null;
   try {
     const res = await fetch(AI_API + '/ai/course', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ region: (isOv(r) ? countryName(REGIONS[r].cc) + ' ' : '') + rn(r), ov: isOv(r) ? 1 : 0, wish: A.wish, mbti: t ? t.mbti : '', days: nd, caps, pace: A.pace, crowd: A.crowd, comp: A.comp, month: +String(S.trip.start).slice(5, 7) || 0,
+      body: JSON.stringify({ region: (isOv(r) ? countryName(REGIONS[r].cc) + ' ' : '') + rn(r), ov: isOv(r) ? 1 : 0, wish: A.wish, mbti: t ? t.mbti : '', night: t && t.night != null ? t.night : undefined, days: nd, caps, pace: A.pace, crowd: A.crowd, comp: A.comp, month: +String(S.trip.start).slice(5, 7) || 0,
         places: all.map(p => [p.id, pn(p.id), p.c, info(p), p.dist ? dn(p.dist) : '']) }) });
     j = res.ok ? await res.json() : null;
   } catch (e) {}
@@ -6698,15 +6719,23 @@ async function aiCourse(r, A) {
 ACT.mbtiCourse = r => {
   const t = mbtiOn(r); if (!t) return;
   const nd = Math.max(1, Math.min(3, tripDates().length || 2)), per = Math.max(2, t.pace - 1);
-  const all = PLACES.filter(p => p.r === r), sights = all.filter(p => p.c !== 'food').sort((a, b) => mbtiW(t, b) - mbtiW(t, a));
-  const foods = all.filter(p => p.c === 'food').sort((a, b) => mbtiW(t, b) - mbtiW(t, a));
-  const used = new Set(), days = [], dist = (a, b) => Math.hypot(a.lat - b.lat, (a.lng - b.lng) * .8);
+  /* 2026-12-23 답까지 반영: 끌리는 종류를 비율대로 섞고(같은 종류가 이어지면 점수를 깎음), 가까운 곳으로 잇는다. 밤 일정은 답에 따라 첫날 야경 한 곳을 넣거나 모두 뺀다 */
+  const nm = p => p.n.ko || '', all = PLACES.filter(p => p.r === r && !p.far && !(t.night === 0 && (p.c === 'night' || /야시장|야경/.test(nm(p)))));
+  const used = new Set(), cnt = {}, days = [], km = (a, b) => Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 111 * Math.cos(a.lat * Math.PI / 180));
+  const best = (L, last) => { let b = null, bs = -1; L.forEach((p, k) => { if (used.has(p.id)) return; const v = (t.w[p.c] || .5) * Math.pow(.62, cnt[p.c] || 0) * (last ? Math.exp(-km(last, p) / 14) : 1) - k * 1e-4; if (v > bs) { bs = v; b = p; } }); return b; };
+  const take = (day, p) => { used.add(p.id); cnt[p.c] = (cnt[p.c] || 0) + 1; day.push(p); return p; };
+  const sights = all.filter(p => p.c !== 'food' && (t.night == null || p.c !== 'night')), foods = all.filter(p => p.c === 'food'), nights = all.filter(p => p.c === 'night');
   for (let d = 0; d < nd; d++) {
-    let pool = sights.filter(p => !used.has(p.id)), day = [], cur = pool[0];
-    while (cur && day.length < per) { day.push(cur); used.add(cur.id); pool = pool.filter(p => !used.has(p.id)); const last = cur; cur = pool.sort((a, b) => dist(last, a) - dist(last, b))[0]; }
-    const f = foods.find(p => !used.has(p.id)); if (f) { used.add(f.id); day.splice(Math.ceil(day.length / 2), 0, f); }
-    if (day.length) days.push(day.map(p => p.id));
+    const day = []; let last = null;
+    while (day.length < per) { const p = best(sights, last); if (!p) break; last = take(day, p); }
+    if (!day.length) break;
+    const mid = day[Math.ceil(day.length / 2) - 1], f = best(foods, mid); if (f && km(mid, f) < 20) { used.add(f.id); day.splice(Math.ceil(day.length / 2), 0, f); }
+    days.push(day);
   }
+  if (t.night === 1 && days.length) {   // 야경 한 곳: 마지막 장소에서 가장 가까운 날에
+    const o = days.flatMap((day, d) => nights.filter(n => !used.has(n.id)).map(n => [km(day[day.length - 1], n), d, n])).sort((a, b) => a[0] - b[0])[0]; if (o && o[0] < 30) days[o[1]].push(o[2]);
+  }
+  days.forEach((d, k) => { days[k] = d.map(p => p.id); });
   if (!days.length) return;
   S.aiWhy = null; S.aiNote = ''; loadMbtiPlan({ r, mbti: t.mbti, ppl: S.trip.people, days });
 };
@@ -6847,17 +6876,29 @@ function loadThemes() {
     return new Promise(ok => { let d = 0; const fin = () => { if (!d) { d = 1; ok(THEMES); } }; if (typeof OV_READY !== 'undefined' && !OV_READY && typeof ovLoad === 'function') { ovLoad(() => { v3ThemeSet(); fin(); if (S.ui.tab === 'theme') renderPanel(); }); setTimeout(fin, 4000); } else fin(); }); }).catch(() => (THEMES = []));
   return THEMES_P;
 }
-function panelTheme() {
+/* 2026-12-23 대표: "여기에 검색창 있는 게 낫지 않을까, 계속 늘어날 텐데" — 지역·나라·장소·테마·제목을 한 칸에서 찾는다. 낱말을 띄어 쓰면 모두 맞는 것만 */
+const v3Nrm = t => String(t).toLowerCase().replace(/[\s·・,\-'’()]/g, '');
+function v3ThemeHit(x, q) {
+  const ws = String(q || '').trim().split(/\s+/).map(v3Nrm).filter(Boolean); if (!ws.length) return 2;
+  if (!x._h) { const rs = [x.region, ...(x.picks || []).map(p => p[0])].filter(Boolean), ids = [...(x.days || []).flat(), ...(x.picks || []).map(p => p[1])];
+    const mine = (x.tags || []).join(' ') + ' ' + x.title;
+    x._h = v3Nrm([x.title, x.sub, (x.tags || []).join('|'), rs.map(r => REGIONS[r] ? REGIONS[r].t.join('|') + '|' + (isOv(r) ? countryName(REGIONS[r].cc) + '|해외' : '국내|한국') : r).join('|'), V3_THM.filter(y => y[1].test(mine)).map(y => y[0]).join('|')].join('|'));
+    x._p = v3Nrm(ids.map(id => PBY[id] ? PBY[id].n.ko : '').join('|')); }
+  return ws.every(w => x._h.includes(w)) ? 2 : ws.every(w => x._h.includes(w) || x._p.includes(w)) ? 1 : 0;   // 제목·지역·테마가 맞으면 먼저, 코스 속 장소만 맞으면 그다음
+}
+function panelTheme(part) {
   const head = (typeof v2Head === 'function' ? v2Head() : '');
   if (!THEMES) { loadThemes().then(() => { if (S.ui.tab === 'theme') renderPanel(); }); return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">테마로 떠나기</h1><p class="v3-load">불러오는 중…</p></div>`; }
   /* 2026-12-22 대표: 인기 카드 하나는 크게, 그 아래는 늘어지지 않게 — 전체·국내·해외 + 테마로 나누고 작은 사진 타일 6개씩 */
   const side = x => x.region ? (isOv(x.region) ? 'abr' : 'dom') : (/국내/.test(x.title) ? 'dom' : '');
-  const g = ['dom', 'abr'].includes(S.ui.themeG) ? S.ui.themeG : '', base = THEMES.filter(x => !g || side(x) === g);
+  const q = String(S.ui.themeQ || '').trim(), found = THEMES.map(x => [v3ThemeHit(x, q), x]).filter(z => z[0]).sort((a, b) => b[0] - a[0]).map(z => z[1]);
+  let g = ['dom', 'abr'].includes(S.ui.themeG) ? S.ui.themeG : ''; if (q && g && !found.some(x => side(x) === g)) g = '';   // 고른 탭에 없으면 전체에서 보여 준다
+  const base = found.filter(x => !g || side(x) === g);
   const inT = (x, k) => { const m = V3_THM.find(y => y[0] === k); return !!m && m[1].test((x.tags || []).join(' ') + ' ' + x.title); };
   const tags = V3_THM.map(y => y[0]).filter(k => base.some(x => inT(x, k))), cur = tags.includes(S.ui.themeTag) ? S.ui.themeTag : '';
   const list = base.filter(x => !cur || inT(x, cur));
-  const seg = `<div class="v3-gseg" role="tablist" aria-label="국내·해외">${[['', '전체'], ['dom', '국내'], ['abr', '해외']].map(([k, n]) => `<button type="button" role="tab" aria-selected="${k === g}" class="${k === g ? 'on' : ''}" data-act="v3ThemeG" data-v="${k}">${n} ${THEMES.filter(x => !k || side(x) === k).length}</button>`).join('')}</div>`;
-  const chips = `<div class="v3-chips" role="group" aria-label="테마">${['', ...tags].map(k => `<button type="button" aria-pressed="${k === cur}" class="${k === cur ? 'on' : ''}" data-act="v3Tag" data-v="${esc(k)}">${esc(k || '최근 인기')}</button>`).join('')}</div>`;
+  const seg = `<div class="v3-gseg" role="tablist" aria-label="국내·해외">${[['', '전체'], ['dom', '국내'], ['abr', '해외']].map(([k, n]) => `<button type="button" role="tab" aria-selected="${k === g}" class="${k === g ? 'on' : ''}" data-act="v3ThemeG" data-v="${k}">${n} ${found.filter(x => !k || side(x) === k).length}</button>`).join('')}</div>`;
+  const chips = `<div class="v3-chips" role="group" aria-label="테마">${['', ...tags].map(k => `<button type="button" aria-pressed="${k === cur}" class="${k === cur ? 'on' : ''}" data-act="v3Tag" data-v="${esc(k)}">${esc(k || (q ? '모두' : '최근 인기'))}</button>`).join('')}</div>`;
   const line = x => x.days && x.days.length ? x.days.map((d, k) => `<span><b>${k + 1}일</b><em>${esc(d.map(pn).join(' → '))}</em></span>`).join('') : `<span><em>${esc((x.picks || []).map(([r, id]) => PBY[id] ? `${rn(r)} ${pn(id)}` : rn(r)).join(' · '))}</em></span>`;
   const top = list.find(x => x.id === S.ui.themeSel) || list[0], rest = list.filter(x => x !== top);
   const card = x => `<article class="v3-tc" id="v3-top">
@@ -6870,15 +6911,25 @@ function panelTheme() {
   const tile = x => `<button type="button" class="v3-tile" data-act="v3ThemeSel" data-v="${x.id}"><span class="ph" style="${x.photo ? `background-image:url('${esc(x.photo)}')` : ''}"></span><b>${esc(short(x))}</b><small>${esc(x.sub || '')}</small></button>`;
   const a0 = Math.max(1, Math.min(p - 2, P - 4)), nums = []; for (let i = a0; i <= Math.min(P, a0 + 4); i++) nums.push(i);
   const pager = P > 1 ? `<nav class="v3-pg" aria-label="쪽 이동"><button type="button" data-act="v3ThemeP" data-v="${p - 1}" aria-label="이전 쪽" ${p <= 1 ? 'disabled' : ''}>‹</button>${nums.map(i => `<button type="button" data-act="v3ThemeP" data-v="${i}" class="${i === p ? 'on' : ''}" ${i === p ? 'aria-current="page"' : ''}>${i}</button>`).join('')}<button type="button" data-act="v3ThemeP" data-v="${p + 1}" aria-label="다음 쪽" ${p >= P ? 'disabled' : ''}>›</button></nav>` : '';
-  return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">테마로 떠나기</h1>${seg}${chips}
-    ${top ? card(top) : '<p class="v3-load">아직 이 테마 글이 없어요</p>'}
-    ${rest.length ? `<h2 class="v3-h2">다른 코스 ${rest.length}개</h2><div class="v3-tiles">${rest.slice((p - 1) * 6, p * 6).map(tile).join('')}</div>${pager}` : ''}
+  const rg = q && !top ? REGION_IDS.find(r => REGIONS[r] && REGIONS[r].t.some(n => v3Nrm(n) === v3Nrm(q))) : null;
+  const none = q ? `<div class="v3-tno"><b>‘${esc(q)}’ 코스는 아직 없어요</b><p>떠몽이에게 물어보면 K링크 장소로 코스를 짜 드려요.</p><button type="button" class="btn" data-act="v3ThemeAsk">떠몽이에게 물어보기</button>${rg ? `<button type="button" class="btn ghost" data-act="region" data-v="${rg}">${esc(rn(rg))} 지도 보기</button>` : ''}</div>` : '<p class="v3-load">아직 이 테마 글이 없어요</p>';
+  const body = `${seg}${top ? chips : ''}
+    ${top ? card(top) : none}
+    ${rest.length ? `<h2 class="v3-h2">${q ? '찾은 다른 코스' : '다른 코스'} ${rest.length}개</h2><div class="v3-tiles">${rest.slice((p - 1) * 6, p * 6).map(tile).join('')}</div>${pager}` : ''}`;
+  if (part) return body;
+  return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">테마로 떠나기</h1>
+    <label class="v3-tq">${ICONS.search}<input id="thq" type="search" enterkeyhint="search" autocomplete="off" maxlength="40" placeholder="지역·장소·테마로 찾기" aria-label="테마 코스 찾기" value="${esc(S.ui.themeQ || '')}"></label>
+    <div id="v3-tres">${body}</div>
     <p class="v3-src">어라운드툴 '여행 이야기'의 최근 인기 여행지 글이에요. 운영자가 공식 관광 안내를 바탕으로 고른 추천 코스이고, 직접 다녀온 후기가 아니에요.</p></div>`;
 }
 /* 이야기 목록(scripts/story_page.html THM)과 같은 묶음 — 바꿀 때 함께 */
 const V3_THM = [['바다·섬', /바다|해변|해안|섬|오동도|갯배|동해/], ['야경·밤', /야경|밤바다|야시장/], ['해돋이·노을', /해돋이|일출|노을/], ['시장·먹거리', /시장|먹거리|제철|과메기|커피/], ['역사·한옥', /궁궐|한옥|신라|역사|근대|아사쿠사|호이안/], ['겨울', /겨울|감귤|연말/], ['뚜벅이', /KTX|지하철|도보|고속버스/], ['드라이브', /렌터카|드라이브/]];
 ACT.v3Tag = v => { S.ui.themeTag = v || ''; S.ui.themeP = 1; S.ui.themeSel = null; renderPanel(); };
 ACT.v3ThemeG = v => { S.ui.themeG = v || ''; S.ui.themeP = 1; S.ui.themeSel = null; renderPanel(); };
+/* 글자를 칠 때는 검색 칸을 그대로 두고 아래만 바꾼다(한글 조합이 끊기지 않게) */
+{ let tm = null; document.addEventListener('input', e => { if (!e.target || e.target.id !== 'thq') return; S.ui.themeQ = e.target.value; S.ui.themeP = 1; S.ui.themeSel = null; const b = document.getElementById('v3-tres'); if (b && THEMES) { b.innerHTML = panelTheme(true); bindPanel(); } clearTimeout(tm); tm = setTimeout(() => { persist(); if (S.ui.themeQ.trim().length > 1) track('klink_theme_search', { n: b ? b.querySelectorAll('.v3-tile, .v3-tc').length : 0 }); }, 900); });
+  document.addEventListener('keydown', e => { if (e.target && e.target.id === 'thq' && e.key === 'Enter' && !e.isComposing) e.target.blur(); }); }
+ACT.v3ThemeAsk = () => { S.ui.aiQ = String(S.ui.themeQ || '').trim(); S.ui.themeQ = ''; S.aiRes = null; go('home'); setTimeout(() => { const el = document.getElementById('ai-q'); if (el) { el.value = S.ui.aiQ; el.focus(); } }, 80); };
 ACT.v3ThemeP = v => { S.ui.themeP = +v; renderPanel(); };
 ACT.v3ThemeSel = id => { S.ui.themeSel = id; renderPanel(); const e = document.getElementById('v3-top'); if (e) e.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); track('klink_theme_view', { story: id }); };
 /* 2026-12-22 대표: '코스 담기'는 글에 적힌 코스 그대로 — 전에는 자동 일정기가 순서를 다시 짜며 한라산·독일마을 등을 빼거나 글에 없는 곳을 넣었음.
