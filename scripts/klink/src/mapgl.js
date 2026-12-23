@@ -164,7 +164,7 @@ const MapGL = (() => {
     const reg = GEO.regions[r], fl = ctx.filter && ctx.filter !== 'all' ? ctx.filter : null;
     inst.map.getSource('dist').setData({ type: 'FeatureCollection', features: reg.districts.map(d => ({ type: 'Feature', properties: { id: d.id, on: d.id === ctx.district, saved: d.ids.some(isSaved) }, geometry: { type: 'MultiPolygon', coordinates: d.g } })) });
     // 구역 이름은 지도에 띄우지 않는다(핀과 겹침) — 패널의 '구역 둘러보기'와 점선 구역으로 고른다
-    const list = PLACES.filter(p => p.r === r && (!fl || p.c === fl) && (!ctx.district || p.dist === ctx.district || isSaved(p.id) || p.id === ctx.sel))
+    const list = PLACES.filter(p => p.r === r && (!fl || p.c === fl) && condOk(p) && (!ctx.district || p.dist === ctx.district || isSaved(p.id) || p.id === ctx.sel))
       .sort((a, b) => ((a.id === ctx.sel) - (b.id === ctx.sel)) || (isSaved(a.id) - isSaved(b.id)));
     for (const p of list) {
       const sel = p.id === ctx.sel, sv = isSaved(p.id);

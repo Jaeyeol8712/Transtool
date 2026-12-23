@@ -586,18 +586,9 @@ h1{font-size:var(--f1)}h2,h3{font-size:var(--f2)}b,strong{font-weight:var(--w2)}
 .v3-day>span{color:#667085;font-size:var(--f4);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 section.v3-day{display:block;cursor:default}
 .v3-day .h b{font-size:var(--f3)}.v3-day .h small{color:#667085;font-size:var(--f4)}
-.v3-day ol{list-style:none;margin:12px 0 0;padding:0}
-.v3-day li{display:flex;align-items:center;gap:12px;padding:7px 0}
-.v3-day li .n{flex:none;width:28px;height:28px;border-radius:50%;background:#1d4ed8;color:#fff;font-weight:var(--w1);font-size:var(--f4);display:grid;place-items:center}
-.v3-day li .nm{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:var(--f3);text-align:left;padding:0;color:#1f2937;cursor:pointer;word-break:keep-all}
-.v3-day li .hd{flex:none;border:0;background:none;color:#98a2b3;font-size:20px;padding:4px 6px;cursor:pointer}
-.v3-day li.none{color:#98a2b3}
-.v3-day .far{color:#667085;font-size:var(--f4);margin:8px 0 0}
-.v3-day .ac{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .v3-dock{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:12px 0 6px;background:linear-gradient(transparent,#f5f7fb 30%);margin-top:16px;z-index:3}
 .v3-dock .btn{height:52px;border-radius:16px;justify-content:center}
 .v3-dock .v3-fixbtn{background:#ff5a00;color:#fff;border:0}
-.v3-back{border:0;background:none;color:#1d4ed8;font:inherit;font-weight:var(--w2);padding:4px 0 10px;cursor:pointer}
 .v3-fix{display:none!important}
 .v3-h2{font-size:var(--f2);font-weight:var(--w1);margin:22px 0 10px}
 .v3-trip{display:flex;width:100%;background:#fff;border:0;border-radius:22px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(20,40,90,.06);font:inherit;text-align:left;cursor:pointer;min-height:110px}
@@ -662,7 +653,6 @@ section.v3-day{display:block;cursor:default}
 .v3-theme .v3-src{margin-top:14px}
 .v3-gseg button:focus-visible,.v3-tile:focus-visible,.v3-pg button:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
 .v3-tc .ln.dl{display:grid;gap:4px}.v3-tc .dl span{display:flex;gap:8px}.v3-tc .dl b{flex:none;color:#1D4ED8;font-weight:var(--w1)}.v3-tc .dl em{font-style:normal;min-width:0;text-wrap:pretty}
-.v3-day .v3-fl{display:block;color:#D14900;font-size:var(--f4);font-weight:var(--w2);line-height:1.35}
 .v3-tw{position:relative}.v3-tw .v3-trip .tx{padding-right:44px}.v3-tw .v3-trip .go{display:none}.v3-del{position:absolute;right:8px;top:6px;min-height:36px;min-width:44px;padding:0 10px;border:0;border-radius:10px;background:none;font:inherit;font-size:var(--f4);color:#667085;cursor:pointer}.v3-del.ask{background:#FDECEC;color:#C81E2B;font-weight:var(--w1)}.v3-trip small{line-height:1.4;word-break:keep-all}.toast{width:max-content;max-width:calc(100vw - 32px);text-align:center;word-break:keep-all;text-wrap:balance;border-radius:22px}
 
 /* 장소 추가 창 (2026-12-23) */
@@ -740,19 +730,19 @@ small{font-size:var(--f5)}
 .btn{font-size:var(--f3);font-weight:var(--w2)}
 .btn.sm,.v3-tc .ac .btn,.p2-dock .btn,.stickycta .btn,.v3-fix .btn,.v3-day .btn{font-size:var(--f4);font-weight:var(--w2)}
 .modal .btn.block,.modal>.btn,.v3-dock .btn,.v3-start .btn,.v3-tac .btn,.k-bud2 .acts .btn{font-size:var(--f3)}
-.v3-go,.v3-newtrip,.v3-back{font-weight:var(--w2)}
+.v3-go,.v3-newtrip{font-weight:var(--w2)}
 /* 화면 제목 */
 .panel .h1,.panel .p2-name,.p2-name,.pdx-name,#pin .v2-h1,#pin .v2-h1.sm,#pin .v3-phd h1,.v3-h1{font-size:var(--f1)!important;font-weight:var(--w1)!important;line-height:1.25}
 /* 구역 제목 */
 .panel .sec h3,.panel .p2-h,.sec h3,.k-chk-hd h3,.k-sum .h1,.modal h2,.modal h3,.modal .h2,.dhead h2,.pdx-sec>h3,#pin .v3-h2{font-size:var(--f2)!important;font-weight:var(--w1)!important;line-height:1.35}
 /* 목록·카드 이름 */
-.v3-day li .nm,.k-chk-b,.prow .nm,.ent .nm,.k-dcard b,.k-tr b,.ex-it b,.as-it b,.k-bud-d>summary .t b,.k-bud2 .rows .t,.k-bud2 .rows b,.ex-it .am,.v3-trip b,.v3-day>b,.v3-day .h b,.t2-l,.t2-k,.v3-tc.sm h2{font-size:var(--f3);font-weight:var(--w2)}
+.k-chk-b,.prow .nm,.ent .nm,.k-dcard b,.k-tr b,.ex-it b,.as-it b,.k-bud-d>summary .t b,.k-bud2 .rows .t,.k-bud2 .rows b,.ex-it .am,.v3-trip b,.v3-day>b,.v3-day .h b,.t2-l,.t2-k,.v3-tc.sm h2{font-size:var(--f3);font-weight:var(--w2)}
 .t2-l{font-weight:var(--w1)}
 /* 큰 금액 */
 .k-bud .big b,.k-bud2 .big b{font-size:var(--f1);font-weight:var(--w1)}
 /* 칩·탭·배지: 한 굵기 */
 .v3-pseg button,.v3-pseg button.on,.v3-gseg button,.v3-gseg button.on,.v3-chips button,.segc button,.segc button.on,.chip,.v3-phd .dd,.k3-lang,.k3-login,#ovl .legend button,.v3-tab button{font-size:var(--f4);font-weight:var(--w2)}
-.v3-day li .n,.k-dcard .n,.dchip .n{font-size:var(--f4);font-weight:var(--w2)}
+.k-dcard .n,.dchip .n{font-size:var(--f4);font-weight:var(--w2)}
 /* 지도 이름표 */
 .m-label{font-size:var(--f5)!important;font-weight:var(--w2)!important}.m-label.region,.m-label.on,.m-label.sel{font-size:var(--f4)!important}
 /* 사진 출처 */
@@ -786,3 +776,42 @@ input::placeholder{font-weight:var(--w3)}
 /* K7 달력에 넣기 */
 .k-cal-s{margin:0 0 16px;font-size:var(--f4);color:var(--mute)}
 .modal #k-cal-g{margin-top:8px;text-decoration:none}
+/* 2026-12-23 대표 컨펌 T6·T7: 날짜 카드 안에서 바로 시간표 */
+.v3-day.on .h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px}
+.v3-day.on{padding:18px 14px 14px 16px}
+.v3-day .tl{margin:10px 0 0}
+.v3-day .k-draghint{margin:8px 0 0}
+.v3-day .ent,.v3-day .seg{grid-template-columns:36px 26px minmax(0,1fr);column-gap:8px}
+html:lang(en) .v3-day .ent,html:lang(en) .v3-day .seg{grid-template-columns:62px 26px minmax(0,1fr)}
+.v3-day .ent .tm{font-size:var(--f5);font-weight:var(--w2);text-align:left;padding-top:14px;white-space:nowrap}
+.v3-day .ent .bx,.v3-day .ent:not(.sp) .bx{padding:9px 0 9px 4px;margin:0;box-shadow:none;border-radius:12px;align-items:center}
+.v3-day .ent.sp .bx{padding:11px 4px}
+.v3-day .ent.sp .nm{font-size:var(--f4);font-weight:var(--w3);color:var(--mute)}
+.v3-day .ent .sub{margin-top:1px}
+.v3-day .ent .tags{margin-top:4px}
+.v3-day .ent .rl::before,.v3-day .seg .rl::before{width:3px}
+.v3-day .ent .rl i{border-width:2px;background:var(--lc);border-color:var(--lc);color:#fff}
+.v3-day .ent.meal .rl i{background:#EF7C1C;border-color:#EF7C1C}
+.v3-day .ent.sp .rl i{background:#fff;color:var(--mute);border-color:#CBD2E0}
+.v3-day .seg .sg{padding:1px 4px}
+.v3-day .ent .nm{word-break:keep-all}
+.v3-add{display:block;width:100%;min-height:44px;margin:10px 0 0;border:1.5px dashed #C9D3EE;border-radius:14px;background:none;color:#1D4ED8;font:inherit;font-size:var(--f4);font-weight:var(--w2);cursor:pointer}
+.v3-xb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:8px}
+.v3-xb .btn{justify-content:center;padding:0 6px;min-height:44px}
+.v3-xb .btn[aria-expanded="true"]{background:#EEF2FF;color:#1D4ED8}
+.v3-xm{display:grid;gap:8px;margin-top:8px}
+.v3-xm button{min-height:44px;border:0;border-radius:12px;background:#F3F5FA;font:inherit;font-size:var(--f4);font-weight:var(--w2);color:var(--ink);cursor:pointer}
+.v3-day .routebox{margin:10px 0 0}
+.v3-day .k-send{margin:10px 0 0;padding:12px 0 0;box-shadow:none;border:0;border-radius:0}
+.v3-ex .sec{margin:16px 2px 6px}
+.v3-plan .k-nexts button{word-break:keep-all;text-align:center;line-height:1.3;justify-content:center}
+/* T10: PC 플래너는 왼쪽에 같은 일정이 있어 오른쪽 칸을 비우고 지도를 넓게 */
+@media (min-width:1280px){.app.no-side .main{grid-template-columns:420px minmax(0,1fr)}.app.no-side .k-side{display:none}}
+/* 2026-12-23 대표 컨펌 K12·K13: 장소 목록에 작은 사진과 요금 */
+.k-rph{position:relative;flex:none;width:52px;height:52px;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.k-rph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.k-short .prow{padding-top:9px;padding-bottom:9px}
+.k-short .prow>.row>.cicon{width:52px;height:52px;border-radius:12px}
+.k-short .prow .ds{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.k-cond.on{background:var(--ink);color:#fff}
+.chip.k-cond.on .k-fn{color:#fff}

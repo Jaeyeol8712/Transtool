@@ -73,7 +73,7 @@ const PL_T = {
    남은 경비로 숙소 1박에 쓸 수 있는 금액을 알려 준다(나중에 아고다 연결 자리). 예상 경비는 국내 일정의 입장료·식사·현지 교통 '약' 값(1인) × 인원. ---------- */
 const EXP_CATS = [['move', '교통', ''], ['food', '식비', ''], ['cafe', '커피·간식', ''], ['ticket', '입장료', ''], ['stay', '숙소', ''], ['shop', '쇼핑', ''], ['etc', '기타', '']];
 const EXP_COL = { move: '#1D4ED8', food: '#E07A1F', cafe: '#8B5A2B', ticket: '#2E9E4F', stay: '#0D1B3E', shop: '#D4537E', etc: '#7A8199' };
-const manShort = v => { const a = Math.abs(v); return a >= 10000 ? `${(Math.round(a / 1000) / 10).toString().replace(/\.0$/, '')}만` : `${Math.round(a / 100) * 100 > 0 ? (Math.round(a / 100) * 100).toLocaleString() : a.toLocaleString()}원`; };
+const manShort = v => { const a = Math.abs(v); if (S.lang !== 'ko') return '₩' + (Math.round(a / 100) * 100).toLocaleString(); return a >= 10000 ? `${(Math.round(a / 1000) / 10).toString().replace(/\.0$/, '')}만` : `${Math.round(a / 100) * 100 > 0 ? (Math.round(a / 100) * 100).toLocaleString() : a.toLocaleString()}원`; };
 function expList() { if (!Array.isArray(S.exp)) S.exp = []; return S.exp; }
 function ppl() { return Math.max(1, +S.trip.people || 1); }
 function estOn(P) { return !P.days.some(d => isOv(d.r)); }
@@ -85,10 +85,10 @@ function autoItems(P) {
   P.days.forEach((d, k) => { const ov = isOv(d.r), rows = scheduleDay(P, k).rows; let mv = 0;
     rows.forEach(r => { if (r.leg && r.leg.cost) mv += r.leg.group ? r.leg.cost : r.leg.cost * n;
       const e = r.e || {}, p = e.id ? PBY[e.id] : null;
-      if (e.k === 'meal' || (p && isFood(p))) { const c = p ? (p.cost || 12000) : 12000; out.push({ key: `${k}:f:${p ? p.id : 'meal' + r.num}`, cat: 'food', d: k, memo: p ? `${pn(p.id)}${e.slot === 'dinner' ? ' 저녁' : e.k === 'meal' ? ' 점심' : ''}` : '식사', amt: ov ? null : c * n }); }
-      else if (p && p.cost) out.push({ key: `${k}:t:${p.id}`, cat: 'ticket', d: k, memo: `${pn(p.id)} 입장료`, amt: ov ? null : p.cost * n }); });
-    out.push({ key: `${k}:m`, cat: 'move', d: k, memo: '이동 (지하철·버스·택시·기차)', amt: ov ? null : (Math.round(mv / 100) * 100 || null) });
-    if (k < P.days.length - 1) out.push({ key: `${k}:s`, cat: 'stay', d: k, memo: `${rn(d.r)} 숙소 1박`, amt: null }); });
+      if (e.k === 'meal' || (p && isFood(p))) { const c = p ? (p.cost || 12000) : 12000; out.push({ key: `${k}:f:${p ? p.id : 'meal' + r.num}`, cat: 'food', d: k, memo: p ? `${pn(p.id)}${S.lang !== 'ko' ? '' : e.slot === 'dinner' ? ' 저녁' : e.k === 'meal' ? ' 점심' : ''}` : S.lang === 'ko' ? '식사' : catL('food'), amt: ov ? null : c * n }); }
+      else if (p && p.cost) out.push({ key: `${k}:t:${p.id}`, cat: 'ticket', d: k, memo: S.lang === 'ko' ? `${pn(p.id)} 입장료` : pn(p.id), amt: ov ? null : p.cost * n }); });
+    out.push({ key: `${k}:m`, cat: 'move', d: k, memo: S.lang === 'ko' ? '이동 (지하철·버스·택시·기차)' : catL('move'), amt: ov ? null : (Math.round(mv / 100) * 100 || null) });
+    if (k < P.days.length - 1) out.push({ key: `${k}:s`, cat: 'stay', d: k, memo: S.lang === 'ko' ? `${rn(d.r)} 숙소 1박` : `${rn(d.r)} ${catL('stay')}`, amt: null }); });
   return out;
 }
 function expSync(P) {
@@ -115,41 +115,43 @@ function budMiss(P) {
   return { far, stay: L.some(e => e.cat === 'stay' && e.amt == null) };
 }
 const missTxt = m => m.far && m.stay ? '오가는 길 교통비·숙소비' : m.far ? '오가는 길 교통비' : m.stay ? '숙소비' : '';
-const budNote = P => { const x = missTxt(budMiss(P)); return x ? `${x}는 빠진 예상값이에요` : '예상값이라 실제와 다를 수 있어요'; };
+const budNote = P => { if (S.lang !== 'ko') return BT().warn; const x = missTxt(budMiss(P)); return x ? `${x}는 빠진 예상값이에요` : '예상값이라 실제와 다를 수 있어요'; };
 ACT.expFar = () => expModal(null, { cat: 'move', amt: null, d: null, memo: '왕복 교통' });
 ACT.expStay = () => { const e = expList().find(x => x.cat === 'stay' && x.amt == null); if (e) expModal(e); else expListModal(); };
 function budgetFold(P) {
   const b = budgetCalc(P), over = b.money && b.left < 0;
-  const line = b.money ? `예산 ${esc(manShort(b.money))} · ${over ? `${esc(manShort(Math.abs(b.left)))} 넘어요` : `남은 돈 ${esc(manShort(b.left))}`}` : `${ppl()}명 예상 경비 약 ${esc(manShort(b.used))}`;
-  return `<details class="k-bud-d"${S.ui.budOpen ? ' open' : ''}><summary><span class="t"><b>${line}</b><small>${esc(budNote(P))}</small></span><span class="go">자세히</span></summary>${budgetBox(P)}</details>`;
+  const B = BT(), line = b.money ? (S.lang === 'ko' ? `예산 ${esc(manShort(b.money))} · ${over ? `${esc(manShort(Math.abs(b.left)))} 넘어요` : `남은 돈 ${esc(manShort(b.left))}`}` : esc(over ? B.over(manShort(b.left)) : `${B.left} ${manShort(b.left)}`)) : `${esc(B.est(ppl()))} ${esc(B.about(manShort(b.used)))}`;
+  return `<details class="k-bud-d"${S.ui.budOpen ? ' open' : ''}><summary><span class="t"><b>${line}</b><small>${esc(budNote(P))}</small></span><span class="go">${esc(B.more)}</span></summary>${budgetBox(P)}</details>`;
 }
 document.addEventListener('toggle', e => { const d = e.target; if (d && d.classList && d.classList.contains('k-bud-d')) { S.ui.budOpen = d.open; } }, true);
 /* 2026-12-23 대표 "텍스트가 너무 많아 한눈에 안 들어와": 큰 금액 하나 + 쓰는 곳별 줄. 합계에 없는 돈(오가는 교통·숙소)은 문장 대신 같은 표의 빈 줄로 보여 주고 바로 넣게 한다. 주의 문구는 한 줄만 */
 function budgetBox(P) {
   const b = budgetCalc(P), miss = budMiss(P), n = ppl(), over = b.money && b.left < 0;
   const today = ymd(new Date()), restDays = Math.max(1, P.days.filter(d => d.date >= today).length || P.days.length), perDay = Math.floor(b.left / restDays / 1000) * 1000;
-  const won = v => { const t = manShort(v); return t.endsWith('원') ? t : t + '원'; };
+  const won = v => { const t = manShort(v); return S.lang !== 'ko' || t.endsWith('원') ? t : t + '원'; }, B = BT();
+  /* 입장료를 모르는 곳은 합계에서 빠진다: 몇 곳인지 입장료 줄에 적는다 (2026-12-23) */
+  const unk = estOn(P) ? new Set(P.days.flatMap((d, k) => scheduleDay(P, k).rows.map(r => r.e && r.e.id && PBY[r.e.id]).filter(p => p && !p.my && !isFood(p) && p.c !== 'shop' && !feeOf(p).known).map(p => p.id))).size : 0;
   const pct = v => Math.max(0, Math.min(100, v / Math.max(b.money || b.used, b.used, 1) * 100)).toFixed(1);
-  const cats = EXP_CATS.filter(c => b.by[c[0]] || b.L.some(e => e.cat === c[0]) || (c[0] === 'stay' && miss.stay));
+  const cats = EXP_CATS.filter(c => b.by[c[0]] || b.L.some(e => e.cat === c[0]) || (c[0] === 'stay' && miss.stay) || (c[0] === 'ticket' && unk));
   const ic = c => `<i class="ic" style="--c:${EXP_COL[c]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BUD_IC[c] || BUD_IC.etc}</svg></i>`;
-  const add = (act, label, v) => `<button type="button" class="add" data-act="${act}"${v ? ` data-v="${v}"` : ''} aria-label="${label} 금액 넣기">+ 넣기</button>`;
-  const row = c => { const [k, t] = c, v = b.by[k], blank = b.L.filter(e => e.cat === k && e.amt == null).length;
-    if (!v) return `<li class="no">${ic(k)}<span class="t">${t}</span>${k === 'stay' ? add('expStay', t) : add('expCat', t, k)}</li>`;
-    return `<li><button type="button" class="r" data-act="expCat" data-v="${k}" aria-label="${t} ${esc(won(v))}, 항목 보기">${ic(k)}<span class="t">${t}${blank ? `<small>${blank}개 비어 있음</small>` : ''}</span><b>${esc(won(v))}</b><em aria-hidden="true">›</em></button></li>`; };
-  const far = miss.far ? `<li class="no">${ic('far')}<span class="t">오가는 교통</span>${add('expFar', '오가는 교통')}</li>` : '';
-  const one = n > 1 && b.used ? `<span class="one">1인 ${b.money ? '경비 ' : ''}${esc(won(Math.round(b.used / n)))}</span>` : '';
+  const add = (act, label, v) => `<button type="button" class="add" data-act="${act}"${v ? ` data-v="${v}"` : ''} aria-label="${label} ${esc(B.add)}">${esc(B.add)}</button>`;
+  const row = c => { const k = c[0], t = catL(k), v = b.by[k], uk = k === 'ticket' && unk ? `<small>${esc(B.unk(unk))}</small>` : '', blank = b.L.filter(e => e.cat === k && e.amt == null).length;
+    if (!v) return `<li class="no">${ic(k)}<span class="t">${t}${uk}</span>${k === 'stay' ? add('expStay', t) : add('expCat', t, k)}</li>`;
+    return `<li><button type="button" class="r" data-act="expCat" data-v="${k}" aria-label="${t} ${esc(won(v))}">${ic(k)}<span class="t">${t}${blank ? `<small>${esc(B.blank(blank))}</small>` : uk}</span><b>${esc(won(v))}</b><em aria-hidden="true">›</em></button></li>`; };
+  const far = miss.far ? `<li class="no">${ic('far')}<span class="t">${esc(B.far)}</span>${add('expFar', B.far)}</li>` : '';
+  const one = n > 1 && b.used ? `<span class="one">${esc(B.one(won(Math.round(b.used / n)), b.money))}</span>` : '';
   const head = b.money
-    ? `<div class="h"><span>${over ? '예산보다' : '남은 돈'}</span><button type="button" class="lk" data-act="trip" data-v="money">예산 바꾸기</button></div>
-       <div class="big"><b>${esc(won(Math.abs(b.left)))}${over ? ' 넘어요' : ''}</b>${one}</div>
-       <p class="sub">예산 ${esc(won(b.money))} 중 약 ${esc(won(b.used))}${!over && perDay > 0 ? ` · 하루 ${esc(won(perDay))}씩 남아요` : ''}</p>`
-    : `<div class="h"><span>${n}명 예상 경비</span><button type="button" class="lk" data-act="trip" data-v="money">예산 정하기</button></div>
-       <div class="big"><b>${b.used ? `약 ${esc(won(b.used))}` : '아직 비어 있어요'}</b>${one}</div>`;
+    ? `<div class="h"><span>${esc(over ? B.overT : B.left)}</span><button type="button" class="lk" data-act="trip" data-v="money">${esc(B.chg)}</button></div>
+       <div class="big"><b>${esc(over ? B.over(won(Math.abs(b.left))) : won(b.left))}</b>${one}</div>
+       <p class="sub">${esc(B.of(won(b.money), won(b.used), !over && perDay > 0 ? won(perDay) : ''))}</p>`
+    : `<div class="h"><span>${esc(B.est(n))}</span><button type="button" class="lk" data-act="trip" data-v="money">${esc(B.set)}</button></div>
+       <div class="big"><b>${b.used ? esc(B.about(won(b.used))) : esc(B.none)}</b>${one}</div>`;
   const segs = EXP_CATS.filter(c => b.by[c[0]]);
   return `<section class="k-bud k-bud2 ${over ? 'over' : ''}">${head}
     ${segs.length ? `<div class="bar" aria-hidden="true">${segs.map(c => `<i style="width:${pct(b.by[c[0]])}%;background:${EXP_COL[c[0]]}"></i>`).join('')}</div>` : ''}
     <ul class="rows">${cats.map(row).join('')}${far}</ul>
-    <div class="acts"><button type="button" class="btn sm" data-act="expAdd">+ 경비 추가</button><button type="button" class="btn sm ghost" data-act="expList">전체 항목 ${b.L.length}개</button>${over && S.trip.budget > 0 ? `<button type="button" class="btn sm ghost" data-act="budFit">예산에 맞게 다시 짜기</button>` : ''}</div>
-    <p class="warn">${S.lang === 'ko' ? '예상값이라 실제와 다를 수 있어요' : 'Estimates may differ'}</p>
+    <div class="acts"><button type="button" class="btn sm" data-act="expAdd">${esc(B.addE)}</button><button type="button" class="btn sm ghost" data-act="expList">${esc(B.all(b.L.length))}</button>${over && S.trip.budget > 0 && S.lang === 'ko' ? `<button type="button" class="btn sm ghost" data-act="budFit">예산에 맞게 다시 짜기</button>` : ''}</div>
+    <p class="warn">${esc(B.warn)}</p>
   </section>`;
 }
 const BUD_IC = {
@@ -169,41 +171,41 @@ function stayAllow(P) {
   return `<div class="k-stayallow ${can <= 0 ? 'over' : ''}"><b>${can > 0 ? `남은 경비로 숙소 1박 약 ${esc(manShort(can))}까지` : '숙소에 쓸 예산이 남지 않았어요'}</b><small>${can > 0 ? `${nights}박 · ${ppl()}명 기준${stayPaid ? ' · 넣은 숙소비 포함' : ''} · 예상값이라 실제 숙소 요금과 다를 수 있어요` : '예산을 늘리거나 항목을 줄여 보세요'}</small></div>`;
 }
 function expModal(edit, pre) {
-  const P = S.plan, days = P ? P.days : [], e0 = edit || pre || { cat: 'food', amt: null, d: Math.min(S.ui.day || 0, Math.max(0, days.length - 1)), memo: '' }, st = Object.assign({}, e0);
+  const P = S.plan, days = P ? P.days : [], e0 = edit || pre || { cat: 'food', amt: null, d: Math.min(S.ui.day || 0, Math.max(0, days.length - 1)), memo: '' }, st = Object.assign({}, e0), X = XT();
   const draw = m => {
-    m.innerHTML = `<h2 class="h2" style="margin-bottom:4px">${edit ? '항목 고치기' : '항목 추가'}</h2><p class="lead" style="margin-bottom:12px">${edit && edit.auto ? '일정으로 미리 넣은 예상 금액이에요. 실제 쓴 금액으로 고쳐 주세요.' : '교통비·식비·커피처럼 쓸 돈이나 쓴 돈을 적어요'}</p>
-      <div class="ex-cats">${EXP_CATS.map(c => `<button data-cat="${c[0]}" class="${st.cat === c[0] ? 'on' : ''}" style="--c:${EXP_COL[c[0]]}">${c[1]}</button>`).join('')}</div>
-      <label class="ex-amt"><input id="ex-a" type="text" inputmode="numeric" placeholder="금액 (비워 둬도 돼요)" value="${st.amt ? st.amt.toLocaleString() : ''}"><span>원</span></label>
-      <div class="ex-q">${[1000, 5000, 10000, 50000].map(v => `<button data-q="${v}">+${manShort(v)}</button>`).join('')}<button data-q="0">지우기</button></div>
-      ${days.length ? `<label class="ex-row"><span>언제</span><select id="ex-d"><option value="-1" ${st.d == null || st.d < 0 ? 'selected' : ''}>여행 전체 (예: 왕복 교통)</option>${days.map((d, k) => `<option value="${k}" ${st.d === k ? 'selected' : ''}>${esc(T.day(k + 1))} · ${esc(F.date(d.date))}</option>`).join('')}</select></label>` : ''}
-      <label class="ex-row"><span>내용</span><input id="ex-m" type="text" maxlength="30" placeholder="예: KTX 왕복, 황리단길 카페" value="${esc(st.memo || '')}"></label>
+    m.innerHTML = `<h2 class="h2" style="margin-bottom:4px">${esc(edit ? X.eT : X.aT)}</h2><p class="lead" style="margin-bottom:12px">${esc(edit && edit.auto ? X.eS : X.aS)}</p>
+      <div class="ex-cats">${EXP_CATS.map(c => `<button data-cat="${c[0]}" class="${st.cat === c[0] ? 'on' : ''}" style="--c:${EXP_COL[c[0]]}">${esc(catL(c[0]))}</button>`).join('')}</div>
+      <label class="ex-amt"><input id="ex-a" type="text" inputmode="numeric" placeholder="${esc(X.ph)}" value="${st.amt ? st.amt.toLocaleString() : ''}"><span>${esc(X.won)}</span></label>
+      <div class="ex-q">${[1000, 5000, 10000, 50000].map(v => `<button data-q="${v}">+${manShort(v)}</button>`).join('')}<button data-q="0">${esc(X.clr)}</button></div>
+      ${days.length ? `<label class="ex-row"><span>${esc(X.when)}</span><select id="ex-d"><option value="-1" ${st.d == null || st.d < 0 ? 'selected' : ''}>${esc(X.whole)}</option>${days.map((d, k) => `<option value="${k}" ${st.d === k ? 'selected' : ''}>${esc(T.day(k + 1))} · ${esc(F.date(d.date))}</option>`).join('')}</select></label>` : ''}
+      <label class="ex-row"><span>${esc(X.what)}</span><input id="ex-m" type="text" maxlength="30" placeholder="${esc(X.wph)}" value="${esc(st.memo || '')}"></label>
       <p class="ex-err" id="ex-e" role="alert"></p>
-      <button class="btn block" id="ex-ok">${edit ? '고친 내용 저장' : '추가'}</button>${edit ? '<button class="btn block ghost" id="ex-del" style="margin-top:8px">이 항목 지우기</button>' : ''}`;
+      <button class="btn block" id="ex-ok">${esc(edit ? X.sv : X.ad)}</button>${edit ? `<button class="btn block ghost" id="ex-del" style="margin-top:8px">${esc(X.del)}</button>` : ''}`;
     const a = $('#ex-a', m), num = () => +String(a.value).replace(/[^0-9]/g, '') || 0;
     a.oninput = () => { const v = num(); a.value = v ? v.toLocaleString() : ''; $('#ex-e', m).textContent = ''; };
     $$('[data-cat]', m).forEach(b => b.onclick = () => { st.amt = num() || null; st.memo = $('#ex-m', m).value; if ($('#ex-d', m)) st.d = +$('#ex-d', m).value; st.cat = b.dataset.cat; draw(m); });
     $$('[data-q]', m).forEach(b => b.onclick = () => { const q = +b.dataset.q; const v = q ? num() + q : 0; a.value = v ? v.toLocaleString() : ''; });
     $('#ex-ok', m).onclick = () => { const v = num(), memo = $('#ex-m', m).value.trim().slice(0, 30);
-      if (v > 100000000) { $('#ex-e', m).textContent = '금액이 너무 커요'; return; }
-      if (!v && !memo) { $('#ex-e', m).textContent = '금액이나 내용을 넣어 주세요'; a.focus(); return; }
+      if (v > 100000000) { $('#ex-e', m).textContent = X.big; return; }
+      if (!v && !memo) { $('#ex-e', m).textContent = X.need; a.focus(); return; }
       const d = $('#ex-d', m) ? +$('#ex-d', m).value : -1, rec = Object.assign({}, edit || {}, { id: st.id || ('x' + Date.now().toString(36)), cat: st.cat, amt: v || null, d: d >= 0 ? d : null, memo, at: st.at || Date.now() });
       if (edit && edit.auto) rec.edited = true;
       const L = expList(), i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec);
-      persist(); closeModal(); renderPanel(); track('klink_expense', { cat: rec.cat, edit: !!edit, auto: !!(edit && edit.auto) }); toast(edit ? '고쳤어요' : '추가했어요'); };
-    if (edit) $('#ex-del', m).onclick = () => { if (edit.key) S.expDel = [...new Set([...(S.expDel || []), edit.key])]; S.exp = expList().filter(x => x.id !== edit.id); persist(); closeModal(); renderPanel(); toast('지웠어요'); };
+      persist(); closeModal(); renderPanel(); track('klink_expense', { cat: rec.cat, edit: !!edit, auto: !!(edit && edit.auto) }); toast(edit ? X.okE : X.okA); };
+    if (edit) $('#ex-del', m).onclick = () => { if (edit.key) S.expDel = [...new Set([...(S.expDel || []), edit.key])]; S.exp = expList().filter(x => x.id !== edit.id); persist(); closeModal(); renderPanel(); toast(X.okD); };
     if (!edit) setTimeout(() => { try { a.focus(); } catch (e) {} }, 50);
   };
   openModal('', draw);
 }
 function expListModal(cat) {
-  const P = S.plan, L = (P ? expSync(P) : expList()).filter(e => !cat || e.cat === cat), groups = [[-1, '여행 전체']].concat(P ? P.days.map((d, k) => [k, `${T.day(k + 1)} · ${F.date(d.date)} · ${rn(d.r)}`]) : []);
-  const tot = L.reduce((a, e) => a + (e.amt || 0), 0), catN = c => (EXP_CATS.find(x => x[0] === c) || ['', '기타'])[1];
-  const row = e => `<button class="ex-it ${e.amt == null ? 'blank' : ''}" data-ex="${esc(e.id)}"><i style="background:${EXP_COL[e.cat]}"></i><span class="tx"><b>${esc(e.memo || catN(e.cat))}</b><small>${esc(catN(e.cat))}${e.edited ? ' · 고침' : e.auto && e.amt == null ? ' · 금액 직접 입력' : e.auto ? ' · 예상' : ''}</small></span><span class="am">${e.amt == null ? '금액 넣기' : esc(e.amt.toLocaleString()) + '원'}</span></button>`;
-  openModal(`<h2 class="h2" style="margin-bottom:4px">${cat ? esc(catN(cat)) + ' 항목' : '여행 경비 항목'}</h2><p class="lead" style="margin-bottom:6px">눌러서 금액을 고치거나 지워요</p>
-    <div class="ex-settle"><b>모두 약 ${esc(tot.toLocaleString())}원${ppl() > 1 ? ` · ${ppl()}명이 나누면 1인 약 ${esc((Math.ceil(tot / ppl() / 10) * 10).toLocaleString())}원` : ''}</b><small>예상값이라 실제와 다를 수 있어요</small></div>
+  const X = XT(), P = S.plan, L = (P ? expSync(P) : expList()).filter(e => !cat || e.cat === cat), groups = [[-1, X.w0]].concat(P ? P.days.map((d, k) => [k, `${T.day(k + 1)} · ${F.date(d.date)} · ${rn(d.r)}`]) : []);
+  const tot = L.reduce((a, e) => a + (e.amt || 0), 0), catN = catL;
+  const row = e => `<button class="ex-it ${e.amt == null ? 'blank' : ''}" data-ex="${esc(e.id)}"><i style="background:${EXP_COL[e.cat]}"></i><span class="tx"><b>${esc(e.memo || catN(e.cat))}</b><small>${esc(catN(e.cat))}${e.edited ? ' · ' + esc(X.fix) : e.auto && e.amt == null ? ' · ' + esc(X.self) : e.auto ? ' · ' + esc(X.est) : ''}</small></span><span class="am">${e.amt == null ? esc(X.put) : S.lang === 'ko' ? esc(e.amt.toLocaleString()) + '원' : '₩' + esc(e.amt.toLocaleString())}</span></button>`;
+  openModal(`<h2 class="h2" style="margin-bottom:4px">${cat ? esc(catN(cat)) + (S.lang === 'ko' ? ' 항목' : '') : esc(X.lT)}</h2><p class="lead" style="margin-bottom:6px">${esc(X.lS)}</p>
+    <div class="ex-settle"><b>${esc(X.tot(tot.toLocaleString(), ppl(), (Math.ceil(tot / ppl() / 10) * 10).toLocaleString()))}</b><small>${esc(BT().warn)}</small></div>
     <div class="ex-list">${groups.map(([k, t]) => { const g = L.filter(e => (e.d == null ? -1 : e.d) === k); if (!g.length && (k === -1 || cat)) return '';
-      return `<div class="ex-g"><div class="ex-gh"><b>${esc(t)}</b><button data-exadd="${k}">+ 추가</button></div>${g.map(row).join('') || '<p class="ex-none">항목 없음</p>'}</div>`; }).join('')}</div>
-    ${!cat && (S.expDel || []).length ? '<button class="btn block ghost" style="margin-top:10px" data-exrestore>지운 예상 항목 되살리기</button>' : ''}`, m => {
+      return `<div class="ex-g"><div class="ex-gh"><b>${esc(t)}</b><button data-exadd="${k}">${esc(X.plus)}</button></div>${g.map(row).join('') || `<p class="ex-none">${esc(X.no)}</p>`}</div>`; }).join('')}</div>
+    ${!cat && (S.expDel || []).length ? `<button class="btn block ghost" style="margin-top:10px" data-exrestore>${esc(X.back)}</button>` : ''}`, m => {
     $$('[data-ex]', m).forEach(b => b.onclick = () => { const e = expList().find(x => x.id === b.dataset.ex); if (e) expModal(e); });
     $$('[data-exadd]', m).forEach(b => b.onclick = () => { const k = +b.dataset.exadd; S.ui.day = k >= 0 ? k : 0; const e = { cat: cat || 'food', amt: null, d: k >= 0 ? k : null, memo: '' }; expModal(null, e); setTimeout(() => { const sel = document.getElementById('ex-d'); if (sel) sel.value = String(k); }, 30); });
     const rs = $('[data-exrestore]', m); if (rs) rs.onclick = () => { S.expDel = []; persist(); closeModal(); renderPanel(); expListModal(); };
@@ -226,7 +228,7 @@ function panelPlan() {
     const dIdx = ds.map((d, k) => d.r === r ? k + 1 : 0).filter(Boolean); 
     const ta = tripAir(), apCode = R[0] === r ? ta.arr : (R[R.length - 1] === r ? ta.dep : (REGIONS[r].air));
     const apMin = airportLeg(apCode, st, r).min;
-    return `<details class="k-stay"><summary><b>${esc(rn(r))}</b><span class="nm">${esc(sn(st.id))}</span><span class="mt">${esc(tr4(st.st))}${sc2.total ? ` · 평균 ${sc2.avg}분` : ''}</span></summary>
+    return `<details class="k-stay"><summary><b>${esc(rn(r))}</b><span class="nm">${esc(sn(st.id))}</span><span class="mt">${esc(tr4(st.st))}${sc2.total ? ` · ${S.lang === 'ko' ? `평균 ${sc2.avg}분` : `~${sc2.avg} min`}` : ''}</span></summary>
       <div class="k-stay-in"><label class="stsel"><span>숙소 위치 바꾸기</span><select data-stay="${r}">${STAYS.filter(s => s.r === r).map(s => `<option value="${s.id}" ${s.id === st.id ? 'selected' : ''}>${esc(sn(s.id))}</option>`).join('')}</select></label>
       <p>${T.dayRange(dIdx[0], dIdx[dIdx.length - 1])}${nights ? ` · ${nights}박` : ''} · ${T.nearN(sc2.near, sc2.total)} ${T.nearSub} · ${esc(an(apCode))}까지 ${F.dur(apMin)}</p>
       ${S.stayOv[r] ? `<p>${T.stayManual} <button class="btn sm ghost" data-act="stayAuto" data-v="${r}">${T.stayAuto}</button></p>` : ''}</div></details>`; }).join('');
@@ -272,9 +274,9 @@ function panelPlan() {
     <div class="k-replan"><button data-act="replanAsk">${esc(PT.replan)}</button></div>
     ${uns.length ? `<div class="sec"><h3>${T.unsched}</h3><small>${T.unschedSub}</small></div><div class="list">${uns.map(u => { const p = PBY[u.id]; const can = ds.some(d => d.r === p.r);
       return `<div class="prow">${cicon(p.c)}<span class="tx"><span class="nm">${esc(pn(u.id))}</span><span class="ds">${esc(rn(p.r))} · ${T.why[u.why] || ''}</span></span>${can ? `<button class="btn sm soft" data-act="placeUns" data-v="${u.id}">${T.putIn}</button>` : ''}</div>`; }).join('')}</div>` : ''}
-    ${(() => { const ta = tripAir(), st0 = STAY_BY[P.stays[R[0]]], stN = STAY_BY[P.stays[R[R.length - 1]]];
-      const lk = m => m === 'rail' ? ['https://www.letskorail.com/', '코레일'] : m === 'flight' ? null : (ta.arr === 'ICN' || ta.dep === 'ICN') && m !== 'walk' ? ['https://www.arex.or.kr/', '공항철도'] : null;
-      const row = (k, from, to, L) => { const l = lk(L.mode); const body = `<span class="k">${k}</span><span class="tx"><b>${esc(from)} → ${esc(to)}</b><small>${esc(modeLabel(L))} · 약 ${F.dur(L.min)}</small></span>${l ? `<span class="go">${l[1]} ›</span>` : ''}`;
+    ${(() => { const KW = { ko: ['도착', '이동', '귀가', '출국', '숙소 '], en: ['Arrive', 'Move', 'Home', 'Depart', ''], zh: ['抵达', '移动', '返程', '出发', ''], ja: ['到着', '移動', '帰り', '出発', ''] }[S.lang] || ['Arrive', 'Move', 'Home', 'Depart', '']; const ta = tripAir(), st0 = STAY_BY[P.stays[R[0]]], stN = STAY_BY[P.stays[R[R.length - 1]]];
+      const lk = m => S.lang !== 'ko' ? null : m === 'rail' ? ['https://www.letskorail.com/', '코레일'] : m === 'flight' ? null : (ta.arr === 'ICN' || ta.dep === 'ICN') && m !== 'walk' ? ['https://www.arex.or.kr/', '공항철도'] : null;
+      const row = (k, from, to, L) => { const l = lk(L.mode); const body = `<span class="k">${k}</span><span class="tx"><b>${esc(from)} → ${esc(to)}</b><small>${esc(modeLabel(L))} · ${S.lang === 'ko' ? '약 ' : '~'}${F.dur(L.min)}</small></span>${l ? `<span class="go">${l[1]} ›</span>` : ''}`;
         return l ? `<a class="k-tr" href="${l[0]}" target="_blank" rel="noopener">${body}</a>` : `<div class="k-tr">${body}</div>`; };
       const MAIN = { seosan: '서산공용버스터미널', yeoju: '여주역', icheon: '이천역', cheongsong: '청송버스터미널', ulleungdo: '도동항', sancheong: '산청시외버스터미널', hapcheon: '합천시외버스터미널', jinan: '진안시외버스터미널', gokseong: '곡성역', sinan: '압해 송공항', gimhae: '김해공항', geochang: '거창시외버스터미널', hamyang: '함양시외버스터미널', goryeong: '고령시외버스터미널', yeongcheon: '영천역', cheongdo: '청도역', bonghwa: '봉화시외버스터미널', yecheon: '예천시외버스터미널', sangju: '상주종합버스터미널', gimcheon: '김천(구미)역', uiseong: '의성시외버스터미널', goesan: '괴산시외버스터미널', chungju: '충주공용버스터미널', boeun: '보은시외버스터미널', yeongdong: '영동역', okcheon: '옥천역', nonsan: '논산역', seocheon: '서천역', yesan: '예산종합터미널', dangjin: '당진버스터미널', hongseong: '홍성역', wanju: '완주 삼례읍', jeongeup: '정읍역', gimje: '김제역', imsil: '임실역', sunchang: '순창공용버스터미널', yeonggwang: '영광종합버스터미널', naju: '나주역', yeongam: '영암버스터미널', jangheung: '장흥버스터미널', goheung: '고흥공용버스터미널', gwangyang: '광양버스터미널', hwasun: '화순버스터미널', cheorwon: '신철원 버스터미널', hwacheon: '화천공영버스터미널', taebaek: '태백역', sacheon: '사천공항', changnyeong: '창녕시외버스터미널', goseong: '간성시외버스터미널', inje: '인제시외버스터미널', hongcheon: '홍천시외버스터미널', gangjin: '강진버스여객터미널', haenam: '해남종합버스터미널', wando: '완도공용버스터미널', jindo: '진도공용터미널', gochang: '고창공용버스터미널', buan: '부안종합버스터미널', muju: '무주공용버스터미널', iksan: '익산역', yeongju: '영주역', mungyeong: '점촌시외버스터미널', yeongdeok: '영덕시외버스터미널', uljin: '울진시외버스터미널', miryang: '밀양역', jinju: '진주역', samcheok: '삼척종합버스터미널', yeongwol: '영월역', hadong: '하동버스터미널', boseong: '보성시외버스터미널', yangpyeong: '양평역', donghae: '동해역', gurye: '구례구역', geoje: '거제고현버스터미널', yangyang: '양양종합여객터미널', pyeongchang: '진부(오대산)역', jeongseon: '정선공영버스터미널', taean: '태안공영버스터미널', boryeong: '대천역', gongju: '공주종합버스터미널', ganghwa: '강화버스터미널', namwon: '남원역', seoul: '서울역', busan: '부산역', gyeongju: '경주역', gangneung: '강릉역', jeonju: '전주역', yeosu: '여수엑스포역', gunsan: '군산역', mokpo: '목포역', danyang: '단양역', pohang: '포항역', sokcho: '속초고속버스터미널', daegu: '동대구역', chuncheon: '춘천역', tongyeong: '통영종합버스터미널', ulsan: '울산역', damyang: '담양공용버스터미널', gapyeong: '가평역', incheon: '인천역', andong: '안동역', namhae: '남해공용터미널', daejeon: '대전역', wonju: '원주역', cheongju: '오송역', paju: '문산역', suncheon: '순천역', suwon: '수원역', jecheon: '제천역', pocheon: '포천시외버스터미널', buyeo: '부여시외버스터미널', asan: '온양온천역', jeju: '제주공항' };
       const RAIL = { yeoju: ['판교역', '경강선 전철'], icheon: ['판교역', '경강선 전철'], gokseong: ['용산역', 'KTX 전라선'], yeongcheon: ['서울역', 'KTX-이음'], cheongdo: ['서울역', 'KTX 경부선'], gimcheon: ['서울역', 'KTX 경부선'], yeongdong: ['서울역', 'KTX·ITX 경부선'], okcheon: ['서울역', 'ITX·무궁화호'], nonsan: ['용산역', 'KTX 호남선'], seocheon: ['용산역', '장항선 열차'], hongseong: ['용산역', '장항선 열차'], jeongeup: ['용산역', 'KTX 호남선'], gimje: ['용산역', 'KTX 호남선'], imsil: ['용산역', 'KTX 전라선'], naju: ['용산역', 'KTX 호남선'], taebaek: ['청량리역', '태백선 열차'], iksan: ['용산역', 'KTX 호남선'], yeongju: ['청량리역', 'KTX-이음 중앙선'], miryang: ['서울역', 'KTX 경부선'], jinju: ['서울역', 'KTX 경전선'], yeongwol: ['청량리역', '태백선 열차'], yangpyeong: ['청량리역', '경의중앙선 전철'], donghae: ['청량리역', 'KTX 강릉선(동해행)'], gurye: ['용산역', 'KTX 전라선'], pyeongchang: ['서울역·청량리역', 'KTX 강릉선'], boryeong: ['용산역', '장항선 열차'], namwon: ['용산역', 'KTX 전라선'], asan: ['용산역', '장항선 열차·수도권 전철 1호선'], busan: ['서울역', 'KTX 경부선'], gyeongju: ['서울역', 'KTX 경부선'], gangneung: ['서울역·청량리역', 'KTX 강릉선'], jeonju: ['용산역', 'KTX 전라선'], yeosu: ['용산역', 'KTX 전라선'], gunsan: ['용산역', '장항선 열차'], mokpo: ['용산역', 'KTX 호남선'], danyang: ['청량리역', 'KTX-이음 중앙선'], pohang: ['서울역', 'KTX 경부선(포항행)'], daegu: ['서울역', 'KTX 경부선'], chuncheon: ['용산역·청량리역', 'ITX-청춘 경춘선'], gapyeong: ['용산역·청량리역', 'ITX-청춘 경춘선'], andong: ['청량리역', 'KTX-이음 중앙선'], daejeon: ['서울역', 'KTX 경부선'], wonju: ['청량리역', 'KTX-이음 중앙선'], cheongju: ['서울역', 'KTX 경부선'], suncheon: ['용산역', 'KTX 전라선'], jecheon: ['청량리역', 'KTX-이음 중앙선'] };
@@ -318,12 +320,12 @@ function panelPlan() {
         if (r === 'jeju') return out.slice(0, 0).concat([`${sn(s.id)}에서 제주공항`, `제주공항 → 김포공항 항공편`], code === 'ICN' ? ['김포공항에서 공항철도로 인천공항'] : []);
         return out.concat(back, RAIL[r] && RAIL[r][0] === '용산역' ? ['용산역에서 지하철 1호선으로 서울역'] : [], fin); };
       const rows = [];
-      const row2 = (k, from, to, L, steps) => { if (!steps || !steps.length) return row(k, from, to, L);
+      const row2 = (k, from, to, L, steps) => { if (!steps || !steps.length || S.lang !== 'ko') return row(k, from, to, L);
         const l = lk(L.mode); return `<div class="k-tr k-tr2"><span class="k">${k}</span><span class="tx"><b>${esc(from)} → ${esc(to)}</b><ol class="k-st">${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol><small>약 ${F.dur(L.min)}${l ? ` · <a href="${l[0]}" target="_blank" rel="noopener">${l[1]} 예매 ›</a>` : ''}</small></span></div>`; };
-      try { rows.push(row2('도착', an(ta.arr), `${rn(R[0])} 숙소 ${sn(st0.id)}`, airportLeg(ta.arr, st0, R[0]), arrSteps(ta.arr, R[0], st0))); } catch (e) {}
-      R.forEach((r, k) => { if (k) { const t = interRegion(R[k - 1], r); if (t) rows.push(row2('이동', rn(R[k - 1]), rn(r), Object.assign({}, t, { min: t.ride || t.min }), isOv(r) || isOv(R[k - 1]) ? null : between(R[k - 1], r, STAY_BY[P.stays[r]]))); } });
-      try { rows.push(row2(ta.home ? '귀가' : '출국', `${rn(R[R.length - 1])} 숙소 ${sn(stN.id)}`, an(ta.dep), airportLeg(ta.dep, stN, R[R.length - 1]), depSteps(ta.dep, R[R.length - 1], stN))); } catch (e) {}
-      return rows.length ? `<details class="k-trd"><summary><span class="tx"><b>교통편</b><small>시간은 약, 요금은 예매 사이트 확인</small></span><span class="n">${rows.length}</span></summary><div class="k-trs">${rows.join('')}</div></details>` : ''; })()}
+      try { rows.push(row2(KW[0], an(ta.arr), `${rn(R[0])} ${KW[4]}${sn(st0.id)}`, airportLeg(ta.arr, st0, R[0]), arrSteps(ta.arr, R[0], st0))); } catch (e) {}
+      R.forEach((r, k) => { if (k) { const t = interRegion(R[k - 1], r); if (t) rows.push(row2(KW[1], rn(R[k - 1]), rn(r), Object.assign({}, t, { min: t.ride || t.min }), isOv(r) || isOv(R[k - 1]) ? null : between(R[k - 1], r, STAY_BY[P.stays[r]]))); } });
+      try { rows.push(row2(ta.home ? KW[2] : KW[3], `${rn(R[R.length - 1])} ${KW[4]}${sn(stN.id)}`, an(ta.dep), airportLeg(ta.dep, stN, R[R.length - 1]), depSteps(ta.dep, R[R.length - 1], stN))); } catch (e) {}
+      return rows.length ? `<details class="k-trd"><summary><span class="tx"><b>${{ ko: '교통편', en: 'Getting around', zh: '交通', ja: '交通' }[S.lang] || 'Getting around'}</b></span><span class="n">${rows.length}</span></summary><div class="k-trs">${rows.join('')}</div></details>` : ''; })()}
     <div class="sec"><h3>숙소</h3><small>누르면 자세히</small></div><div class="k-stays">${stays}</div>${stayAllow(P)}
     <!-- 2026-12-14 1인 예상 경비는 위 예산·경비 상자로 합침 -->
     ${Share.button()}
@@ -354,7 +356,7 @@ function panelPrep() {
   /* 2026-12-23 K2: 탭 이름이 '준비물'이라 체크리스트를 맨 앞에. 카드 설명은 늘 잘려서 뺐다 */
   return `<h1 class="h1">${T.prepTitle}</h1>
     <!--chk-->
-    ${top.length ? `<div class="sec"><h3>떠나기 전 계산</h3></div><div class="k-ptiles">${top.map(tile).join('')}</div>` : ''}
+    ${top.length ? `<div class="sec"><h3>${{ ko: '떠나기 전 계산', en: 'Before you go (Korean)', zh: '出发前计算（韩语）', ja: '出発前の計算（韓国語）' }[S.lang] || 'Before you go'}</h3></div><div class="k-ptiles">${top.map(tile).join('')}</div>` : ''}
     ${mine ? `<div class="sec"><h3>내 여행지</h3></div><div class="k-prows">${mine}</div>` : ''}
     ${restT.length ? `<details class="k-pmore"><summary>계산기 ${restT.length}개 더 보기</summary><div>${restT.map(x => line(x.url, x.name)).join('')}</div></details>` : ''}
     ${it.guides.length ? `<details class="k-pmore"><summary>가이드 ${it.guides.length}개 더 보기</summary><div>${it.guides.map(x => line(x.url, x.name)).join('')}</div></details>` : ''}

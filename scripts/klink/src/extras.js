@@ -27,7 +27,7 @@ function chkItems() { const t = EX(), ov = tripAir().ov, base = (ov ? t.ov : t.k
   return base.concat(chkState().add.map(a => ({ k: a.k, t: a.t, mine: true }))); }
 function chkCard() {
   const t = EX(), it = chkItems(), d = chkState().done, n = it.filter(x => d[x.k]).length;
-  return `<section class="k-chk"><div class="k-chk-hd"><div><h3>${esc(t.chk)}</h3><small>${esc(t.chkSub)}</small></div><span class="k-chk-n"><b>${n}</b>/${it.length}</span></div>
+  return `<section class="k-chk"><div class="k-chk-hd"><div><h3>${esc(t.chk)}</h3>${!MEMBER && hintOnce('chk') ? `<small>${esc(t.chkSub)}</small>` : ''}</div><span class="k-chk-n"><b>${n}</b>/${it.length}</span></div>
     <div class="k-chk-bar"><i style="width:${it.length ? Math.round(n / it.length * 100) : 0}%"></i></div>
     <ul class="k-chk-l">${it.map(x => `<li class="${d[x.k] ? 'on' : ''}"><button class="k-chk-b" data-act="chk" data-v="${esc(x.k)}" aria-pressed="${!!d[x.k]}"><i>${ICONS.check}</i><span>${esc(x.t)}</span></button>${x.mine ? `<button class="k-chk-x" data-act="chkDel" data-v="${esc(x.k)}" aria-label="${esc(t.del)}">${ICONS.x}</button>` : ''}</li>`).join('')}</ul>
     <form class="k-chk-f" onsubmit="event.preventDefault();ACT.chkAdd(this.q.value)"><input name="q" maxlength="40" placeholder="${esc(t.ph)}" autocomplete="off"><button class="btn sm soft" type="submit">${ICONS.plus}${esc(t.add)}</button></form></section>`;
@@ -192,7 +192,7 @@ function planDrag() {
   const tl = pin.querySelector('.tl'); if (!tl || !S.plan) return;
   const ents = () => [...tl.querySelectorAll('.ent')].filter(e => !e.classList.contains('sp') && e.querySelector('[data-act="stopMenu"]'));
   if (ents().length < 2) return;
-  if (!tl.previousElementSibling || !tl.previousElementSibling.classList.contains('k-draghint')) tl.insertAdjacentHTML('beforebegin', `<p class="k-draghint">${esc((DRAG_T[S.lang] || DRAG_T.en)[window.matchMedia && matchMedia('(hover:hover)').matches ? 'hintPc' : 'hint'])}</p>`);
+  if ((!tl.previousElementSibling || !tl.previousElementSibling.classList.contains('k-draghint')) && hintOnce('drag')) tl.insertAdjacentHTML('beforebegin', `<p class="k-draghint">${esc((DRAG_T[S.lang] || DRAG_T.en)[window.matchMedia && matchMedia('(hover:hover)').matches ? 'hintPc' : 'hint'])}</p>`);
   let st = null, timer = 0, suppress = false;
   const siOf = e => +e.querySelector('[data-act="stopMenu"]').dataset.v;
   const begin = () => { if (!st) return; st.on = true; st.el.classList.add('k-dragging'); tl.classList.add('k-dragmode'); if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
