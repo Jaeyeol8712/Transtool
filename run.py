@@ -59,3 +59,4 @@ for i,la,lo,qs in R:
     for n,(t,_) in enumerate(X):
         t.thumbnail((252,192));x,y=n%5*260+4,n//5*200+4;S.paste(t,(x,y));d.rectangle((x,y,x+44,y+32),fill='black');d.text((x+5,y+2),str(n+1),font=F,fill='yellow')
     S.save(f'out/gjphoto/{i}.jpg',quality=78);json.dump([r for _,r in X],open(f'out/gjphoto/{i}.json','w'),ensure_ascii=False,indent=1)
+# 이름을 바꿔 한 번 더
