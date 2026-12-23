@@ -152,6 +152,11 @@ for _f in js:
     for _k, _ns in _re.findall(r'^(const|let|class|function) (\{?[\w$]+)', src(_f), _re.M):
         if _ns in _seen and not (_k == 'function' and _seen[_ns][0] == 'function'): raise SystemExit(f'같은 이름이 두 번: {_ns} ({_seen[_ns][1]}, {_f})')
         _seen.setdefault(_ns, (_k, _f))
+# 2026-12-23 대표 "개편하는 동안 되돌아가지 않게": '나만의 여행'과 '서비스 중·준비 중' 표시(triplog.js·trip.js)가 붙어 있는 자리가 없어지면, 화면에서 조용히 사라지기 전에 여기서 멈춘다. 이름을 바꿨으면 두 파일과 이 목록을 같이 고친다
+_HOOK = {'v3.js': ['class="v3-tw', 'class="v3-trip"', 'class="v3-tac"', 'class="v3-row" data-act="v3Open"', '<h2 class="v3-h2">다가오는 여행', '<button type="button" class="v3-cont"', '<div class="v2-reset">', 'S.ui.fixTop', "</h3></div>${cut('.k-stays')}"],
+         'extras.js': ["'exp', 'log'"], 'mapgl.js': ['return { STYLE, restyle,'], 'triplog.js': ['tlSvc()', 'tl-soon', "location.hash === '#trip-demo'"]}
+_gone = [f'{_f}의 {_t}' for _f, _L in _HOOK.items() for _t in _L if _t not in src(_f)]
+if _gone: raise SystemExit("'나만의 여행'이 붙는 자리가 없어졌습니다(scripts/klink/README.md '나만의 여행' 참고): " + ' / '.join(_gone))
 import json as _j
 _P = _j.loads(places_all); _R = {}
 for _p in _P: _R.setdefault(_p['r'], []).append(_p['n']['ko'])
