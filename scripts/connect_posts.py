@@ -1124,3 +1124,38 @@ for _p in POSTS:
         for _i, _x in enumerate(_b):
             if "vx-check" in _x:
                 _b[_i] = _x.replace("</li></ul></section>", "</li><li><b>%s</b><span>%s</span></li></ul></section>" % _m["check"])
+
+# 2026-12-23 추천 잡지형 고도화(블로그형) — JBL 어센틱 200·녹두 약산성 클렌징폼·무선 게이밍 키보드
+# 근거: JBL 어센틱 200 지원 페이지(support.jbl.com/speakers/speakers-voice-assisted/AUTHENTICS-200.html),
+#       화장품법 시행규칙 별표 4(국가법령정보센터 내려받은 문서, 개정 2019. 12. 12. 표시),
+#       ASUS ROG Strix Scope II 96 RX Wireless 제품·사양 페이지(rog.asus.com). 모두 2026-12-23 확인.
+_MAG_1223 = {
+    "jbl-authentics-200": dict(
+        first="JBL 어센틱 200은 JBL 지원 페이지 기준 출력 90W(RMS), 블루투스 5.3, 무게 3.12kg이고 배터리 없이 100~240V AC 전원으로 써요.",
+        table="<h2>JBL 어센틱 200 놓을 자리 정리표</h2><p>JBL 지원 페이지에 적힌 값만 옮겼어요.</p><div class='at-table'><table><thead><tr><th>확인 항목</th><th>표기 값</th></tr></thead><tbody><tr><td>어센틱 200 무게</td><td>3.12kg</td></tr><tr><td>가로 크기</td><td>26.63cm</td></tr><tr><td>높이</td><td>17.17cm</td></tr><tr><td>깊이</td><td>16.74cm</td></tr><tr><td>전원</td><td>100~240V AC</td></tr><tr><td>블루투스</td><td>5.3</td></tr></tbody></table></div>",
+        info="<h2>무게와 콘센트 자리를 먼저 보세요</h2><p>가로 26.63cm, 높이 17.17cm, 깊이 16.74cm에 무게가 3.12kg이에요. 올려 둘 선반이 이 크기와 무게를 받쳐 주는지, 가까이에 콘센트가 있는지 재 보세요.</p><h2>입력 단자는 판매 모델마다 다를 수 있어요</h2><p>지원 페이지 입력 항목에는 오디오 입력, 블루투스·Wi-Fi, 이더넷, USB가 적혀 있어요. 다만 USB 재생은 미국 판매 모델 기준이라고 표시돼 있어서, USB로 음악을 틀 계획이라면 구매 전에 판매처에 물어보세요. Wi-Fi는 IEEE 802.11 a/b/g/n/ac/ax(2.4GHz·5GHz)로 표기돼 있어요.</p><p>원문은 <a href='https://support.jbl.com/speakers/speakers-voice-assisted/AUTHENTICS-200.html' rel='noopener' target='_blank'>JBL 어센틱 200 지원 페이지</a>(2026년 12월 23일 확인)에서 볼 수 있어요.</p>",
+        check=None),
+    "mung-bean-cleanser": dict(
+        first="약산성 클렌징폼 성분표는 화장품법 시행규칙상 함량이 많은 순서로 적되, 1% 이하 성분과 향료·색소는 순서가 달라도 돼요.",
+        table="<h2>화장품 성분표·사용기간 표시 정리표</h2><p>화장품법 시행규칙 별표 4(개정 2019년 12월 12일 표시)에서 옮겼어요.</p><div class='at-table'><table><thead><tr><th>확인 항목</th><th>표시 기준</th></tr></thead><tbody><tr><td>전성분 순서</td><td>함량 많은 순</td></tr><tr><td>1% 이하 성분</td><td>순서 무관</td></tr><tr><td>향료·색소</td><td>순서 무관</td></tr><tr><td>알레르기 성분</td><td>성분명 표기</td></tr><tr><td>개봉 후 기간</td><td>○○개월 또는 심벌</td></tr><tr><td>글자 크기</td><td>5포인트 이상</td></tr></tbody></table></div>",
+        info="<h2>녹두 위치만으로 함량을 단정하긴 어려워요</h2><p>시행규칙은 1% 이하로 쓴 성분은 순서에 상관없이 적을 수 있다고 해요. 그래서 녹두가 뒤쪽에 있거나 앞쪽에 있다는 것만으로 함량을 알기는 어려워요. 상세페이지에 함량이 따로 적혀 있는지 같이 보세요.</p><h2>개봉 후 사용기간은 이렇게 적혀 있어요</h2><p>개봉 후 사용기간은 ‘개봉 후 사용기간’이라는 글자에 개월 수를 붙여 적거나, 이를 나타내는 심벌과 기간으로 적을 수 있어요. 상세페이지에서 이 표기가 보이지 않으면 판매처에 물어보세요.</p><p>조문은 <a href='https://www.law.go.kr/flDownload.do?flSeq=56172525' rel='noopener' target='_blank'>국가법령정보센터의 화장품법 시행규칙 별표 4</a>에서 볼 수 있어요. 이후 개정이 있었는지는 같은 사이트에서 한 번 더 확인하세요.</p>",
+        check=("개봉 후 기간", "상세페이지에 개월 수나 심벌 표기가 보이는지")),
+    "wireless-gaming-keyboard": dict(
+        first="무선 게이밍 키보드 사양은 ROG Strix Scope II 96 RX Wireless 제조사 표기로 연결 3가지, 배터리 최대 378시간(RGB 끔), 96% 배열이에요.",
+        table="<h2>ROG Strix Scope II 96 RX Wireless 사양표</h2><p>ASUS ROG 제품·사양 페이지에 적힌 값만 옮겼어요. 배터리는 2.4GHz 연결에서 RGB를 끈 값이에요.</p><div class='at-table'><table><thead><tr><th>확인 항목</th><th>표기 값</th></tr></thead><tbody><tr><td>연결 방식</td><td>트리모드</td></tr><tr><td>블루투스</td><td>5.1·3대까지</td></tr><tr><td>게이밍 키보드 배터리</td><td>최대 378시간</td></tr><tr><td>스위치 종류</td><td>RX 광학식</td></tr><tr><td>8,000Hz 조건</td><td>별매 부스터</td></tr><tr><td>배열</td><td>96%</td></tr></tbody></table></div>",
+        info="<h2>폴링레이트 8,000Hz는 부스터가 따로 있어야 해요</h2><p>제조사 페이지는 8,000Hz가 ROG Polling Rate Booster와 함께일 때의 값이고, 이 부스터는 별도 판매라고 적어요. 숫자만 보지 말고 판매 구성에 부스터가 들어 있는지 확인하세요.</p><h2>배터리 378시간은 조건이 붙은 값이에요</h2><p>2.4GHz 연결에서 RGB를 끈 상태의 최대 시간이에요. 불을 켜거나 블루투스로 쓰는 조건은 따로 적혀 있지 않아서, 다른 제품과 비교할 때는 같은 조건끼리 보세요.</p><p>원문은 <a href='https://rog.asus.com/us/keyboards/keyboards/aura-rgb/rog-strix-scope-ii-96-rx-wireless/' rel='noopener' target='_blank'>ROG Strix Scope II 96 RX Wireless 제품 페이지</a>와 <a href='https://rog.asus.com/nafr-ar/keyboards/keyboards/aura-rgb/rog-strix-scope-ii-96-rx-wireless/spec/' rel='noopener' target='_blank'>사양 페이지</a>예요. 국내 판매 모델은 구성이 다를 수 있어요.</p>",
+        check=("모델·스위치", "판매 이름의 모델명과 스위치 종류가 제조사 페이지와 같은지")),
+}
+for _p in POSTS:
+    _m = _MAG_1223.get(_p["slug"])
+    if not _m:
+        continue
+    _p["updated"] = "2026-12-23"
+    _p["mag"] = True
+    _b = _p["body"]
+    _b.insert(1, _m["first"])
+    _b.insert(_b.index("{img2}"), _m["table"] + _m["info"])
+    if _m["check"]:
+        for _i, _x in enumerate(_b):
+            if "vx-check" in _x:
+                _b[_i] = _x.replace("</li></ul></section>", "</li><li><b>%s</b><span>%s</span></li></ul></section>" % _m["check"])
