@@ -22,7 +22,7 @@ KIND = {'X': '⛔ 하지 않기로 한 일', 'H': '⏸ 보류 중', 'Q': '💬 �
 ORDER = 'XHQPAR'
 SAME = [('케이링크', 'k링크'), ('k링크', 'klk'), ('klink', 'klk'),   # '링크'에 K링크가 헛걸리지 않게
         ('스레드', '쓰레드'), ('threads', '쓰레드'), ('인스타그램', '인스타'),
-        ('타이틀', '제목'), ('엠비티아이', 'mbti'), ('유알엘', 'url'), ('팝업창', '팝업'), ('구글시트', '시트'),
+        ('타이틀', '제목'), ('엠비티아이', 'mbti'), ('유알엘', 'url'), ('팝업창', '팝업'), ('구글시트', '시트'), ('먹거리', '맛집'),
         ('글자', 'gja'), ('글씨', 'gsi'), ('글꼴', 'gkk'), ('댓글', 'dgl'), ('한글', 'hgl')]   # '글'에 헛걸리지 않게
 
 
@@ -48,7 +48,7 @@ STOP = set('좀 그 이 저 것 거 수 더 잘 다 다시 지금 오늘 내일 
            '계속 새로 새 어라운드툴 사이트 홈페이지 관련 부분 내용 정도 같은 같이 어떻게 이거 저거 그거 있는 없는 하는 되는 해서 하면 '
            '나오게 되게 있게 하게 수도 있도록 하도록 이걸 그걸 저걸 여기 거기 저기 이번엔 나중 원래 예전 하고 해도'.split())
 OPEN = re.compile(r'\[ \]|진행 전|진행 예정|대기 \|')
-DONE = re.compile(r'완료|적용|반영|배포|올림|고침|추가함|했음|끝')
+DONE = re.compile(r'\[x\]|완료|적용|반영|배포|올림|고침|추가함|했음|끝')
 WRITE = re.compile(r'새로|새글|써줘|써주|쓰자|써봐|써볼|작성|만들|추가|올려|올리')
 ACT = re.compile(r'^(해줘|해주|해봐|하자|할게|해야|바꿔|바꾸|바꿀|변경|넣|빼|만들|올려|올리|올릴|고쳐|고치|줄여|줄이|늘려|늘리|켜|꺼|끄|시작|진행|'
                  r'맞추|맞춰|맞게|합치|합쳐|나누|나눠|통일|적용|추가|삭제|지워|지우|보여|보이|알려|확인|정리|필요|싶|부탁|써줘|써주|작성|수정|개선|검토|찾아|돌려|실행|반영|옮겨|옮기)')
@@ -239,7 +239,7 @@ def ranked(docs, score, low, cap):
 
 
 # ───────── 검토
-def check(q, also='', sheet=None, quiet=False, shown=None):
+def check(q, also='', sheet=None, quiet=False, shown=None, ends=None):
     v = view(q + '\n' + also.replace(',', '\n'))
     rows = ledger()
     hits = []
@@ -281,6 +281,8 @@ def check(q, also='', sheet=None, quiet=False, shown=None):
         for x in more_[:3]:
             have.add(id(x[1])); recs.append(x)
     ended = [x for x in recs if len(about) > 1 and x[1]['src'] != '설계' and not OPEN.search(x[1]['t']) and DONE.search(x[1]['t']) and topic(x[1])[0] >= .75]
+    if ends is not None:
+        ends += [d['t'] for _, d, _ in ended]
     wait = [x for x in recs if x[1]['src'] == '할일' and OPEN.search(x[1]['t']) and re.search(r'대표 (?:확인|컨펌)', x[1]['t'])
             and (topic(x[1])[0] >= .5 or any(' ' + t in x[1]['w'] for t in rare))]
     groups = (('■ 예전 지시·결정', ('결정기록', '업무지시'), 5), ('■ 한 일·업무판', ('일지', '업무판·개선기록', '콘텐츠 표', '설계'), 5),
@@ -405,14 +407,15 @@ def test():
         q, _, also = q.partition(' // ')
         got = check(q, also, quiet=True)
         n += 1
-        if want.startswith('기록='):                 # 대장에는 없어도 기록에서 찾아야 하는 것
-            shown = []
+        if want.startswith(('기록=', '끝=')):       # 기록=: 기록에서 찾아야 하는 것 · 끝=: 이미 끝난 일로 알려야 하는 것
+            kind, _, text = want.partition('=')
+            shown, ends = [], []
             with contextlib.redirect_stdout(io.StringIO()):
-                check(q, also, shown=shown)
-            hit = any(want[3:] in t for t in shown)
+                check(q, also, shown=shown, ends=ends)
+            hit = any(text in t for t in (shown if kind == '기록' else ends))
             ok += hit; bad += not hit
             if not hit:
-                print(f'✗ {q}\n   기록에서 "{want[3:]}" 을(를) 찾지 못함')
+                print(f'✗ {q}\n   ' + ('기록에서' if kind == '기록' else '끝난 일로') + f' "{text}" 을(를) 찾지 못함')
             continue
         miss = [] if want == '없음' else [w for w in re.split(r'[,\s]+', want) if w not in got]
         extra = [g for g in got if g[0] in 'XH'] if want == '없음' else []
