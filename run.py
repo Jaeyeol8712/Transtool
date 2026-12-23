@@ -1,6 +1,7 @@
 # K16 같이 고치기: 실제 사이트·실제 서버로 두 사람 시험 (끝나면 시험 일정은 지운다)
 import subprocess, sys, os, json, re
 subprocess.run([sys.executable,'-m','pip','install','-q','playwright'],check=True); subprocess.run([sys.executable,'-m','playwright','install','--with-deps','chromium','webkit'],check=True,stdout=subprocess.DEVNULL)
+import site, importlib; sys.path.append(site.getusersitepackages()); importlib.invalidate_caches()
 from playwright.sync_api import sync_playwright
 os.makedirs('out',exist_ok=True); R={}; er=[]
 PL="S.plan&&S.plan.days.map(d=>d.stops.map(x=>x.id||x.slot).join('/')).join('|')"
