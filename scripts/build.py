@@ -779,6 +779,9 @@ for _f in ("travel-pyeongchang.html",):
 # 2026-12-23 청남대 글 두 개를 공식 누리집 내용으로 맞춤 (대표 승인 12-23 18:43: 예약 폐지·주차 무료·7세 미만 무료·모노레일 시간)
 for _f in ("travel-cheongju-cheongnamdae.html", "travel-cheongju-attractions.html"):
     PAGES[_f]["updated"] = "2026-12-23"
+# 2026-12-23 달랏 크레이지 하우스 시간·담양 메타세쿼이아길 요금과 상품권 환급을 공식 내용으로 (대표 승인 12-23 23:40)
+for _f in ("travel-dalat-attractions.html", "travel-damyang-attractions.html", "damyang_ticket_family_calculator.html"):
+    PAGES[_f]["updated"] = "2026-12-23"
 
 FOOD = [p for p in PAGES.values() if p["section"] == "food"]
 FOOD_OK = [p for p in FOOD if not p["research"]]
