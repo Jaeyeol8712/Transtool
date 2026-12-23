@@ -1,26 +1,42 @@
-# 2026-12-24 K링크 광주 지역 2차: 명소의 좌표·운영 시간·쉬는 날·요금을 한국관광공사 자료(K-TRIP TIPS)로, 가게 위치는 OSM 으로 확인한다. 막힌 페이지는 우회하지 않는다.
-import urllib.request,urllib.parse,re,os,json,html,time
-os.makedirs('out',exist_ok=True)
-UA={'User-Agent':'aroundtool-klink-check/1.0 (+https://www.aroundtool.com)','Accept-Language':'ko,en'};B='https://www.ktriptips.com'
-def g(u,data=None):
-    for k in range(3):
-        try: return urllib.request.urlopen(urllib.request.Request(u,data=data,headers=UA),timeout=60).read().decode('utf8','replace')
-        except Exception as e: print(u[:70],str(e)[:60]);time.sleep(4*(k+1))
-    return ''
-N=lambda s:re.sub(r'[^0-9A-Za-z가-힣]','',s)
-def txt(s):
-    s=re.sub(r'<(script|style).*?</\1>','',s,flags=re.S);s=html.unescape(re.sub(r'<[^>]+>','|',s));return re.sub(r'\s*\|[|\s]*','|',s)
-def LL(s):
-    co=re.search(r'(3[3-8]\.\d{4,})\D{1,60}(12[4-9]\.\d{4,}|13[01]\.\d{4,})',s);co2=re.search(r'(12[4-9]\.\d{4,}|13[01]\.\d{4,})\D{1,60}(3[3-8]\.\d{4,})',s)
-    return (float(co[1]),float(co[2])) if co else (float(co2[2]),float(co2[1])) if co2 else None
-R={}
-for u in ['/kor/culture/2009775','/kor/tourspot/1621360','/kor/tourspot/2524187','/kor/tourspot/1621447','/kor/tourspot/250450','/kor/tourspot/2946224','/kor/tourspot/1621334','/kor/tourspot/2755042','/kor/tourspot/127539','/kor/tourspot/1621360']:
-    s=g(B+u);time.sleep(.5);x=txt(s);t=re.search(r'<title>(.*?)</title>',s,re.S);ad=re.search(r'\|주소\|([^|]+)',x);i=x.find('|소개정보|');j=x.find('|공통정보|')
-    R[u]=dict(t=t and html.unescape(t[1]).strip(),ad=ad and ad[1],ll=LL(s),ov=x[max(0,i-500):i],info=x[i+6:j][:1500] if i>=0 else '',mod=(re.search(r'최종수정일\|([\d-]+)',x) or [0,0])[1])
-def no(q):
-    try: return [{k:x.get(k) for k in('lat','lon','display_name','type','name')} for x in json.loads(g('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=3&countrycodes=kr&accept-language=ko&q='+urllib.parse.quote(q)))]
-    except Exception as e: return str(e)[:60]
-R['n']={}
-for q in ['함박마을 연수구','연수동 연수구','역삼동 강남구','논현동 강남구','삼성동 강남구','후암동 용산구','용산동2가 용산구','용산역 용산구','서울중앙성원','우사단로 용산구','해운대구청','달맞이길117번가길','속초시청','속초관광수산시장','둔산동 대전 서구','갈마동 대전','봉명동 대전 유성구','신탄진역','제주시청','노형동 제주시','삼도2동 제주시','용담3동 제주시','서귀포시청','월계동 광산구 광주','상무지구 광주','유동 북구 광주','무등산국립공원 광주 북구','강남구청','대종로460번길 대전','수인분당선 연수역','인천글로벌캠퍼스 송도과학로28번길','영동전통시장 강남구']:
-    R['n'][q]=no(q);time.sleep(1.2)
-json.dump(R,open('out/gwangju2.json','w'),ensure_ascii=False)
+# 2026-12-24 광주 장소 사진 후보: 위키미디어 공용(CC0·PD·CC BY·BY-SA)만, 이름 검색 + 좌표 둘레 350m
+import subprocess,sys;subprocess.run([sys.executable,'-m','pip','install','-q','pillow'])
+import json,os,time,urllib.parse
+from concurrent.futures import ThreadPoolExecutor
+from PIL import Image,ImageDraw,ImageFont
+import photos_lib as L
+os.makedirs('out/gjphoto',exist_ok=True);R=json.load(open('photo_q.json'))
+try: F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',26)
+except Exception: F=ImageFont.load_default()
+def geo(la,lo):
+    q=urllib.parse.urlencode({'action':'query','format':'json','generator':'geosearch','ggsnamespace':6,'ggscoord':f'{la}|{lo}','ggsradius':350,'ggslimit':20,'prop':'imageinfo','iiprop':'url|size|extmetadata|mime','iiurlwidth':320})
+    out=[]
+    for pg in json.loads(L.get(L.COMMONS+'?'+q)).get('query',{}).get('pages',{}).values():
+        ii=(pg.get('imageinfo') or [{}])[0];md=ii.get('extmetadata',{});lic=L._lic(md.get('LicenseShortName',{}).get('value'))
+        if not lic or ii.get('mime')!='image/jpeg' or (ii.get('width') or 0)<900: continue
+        a=L.re.sub(r'<[^>]+>','',md.get('Artist',{}).get('value','')).strip() or '작가 미상'
+        out.append({'id':f"commons:{pg['pageid']}",'title':pg['title'].replace('File:',''),'url':ii['url'],'thumb':ii.get('thumburl'),'creator':a[:80],'creator_url':None,'license':lic[0],'license_version':lic[1],'license_url':lic[2],'foreign_landing_url':ii.get('descriptionurl'),'source':'wikimedia','width':ii['width'],'height':ii['height'],'geo':1})
+    return out
+for i,la,lo,qs in R:
+    seen,P=set(),[]
+    def add(rs):
+        for r in rs:
+            if r['id'] not in seen: seen.add(r['id']);P.append(r)
+    for q in qs:
+        for k in range(3):
+            try: add(L.search_commons(q,8));break
+            except Exception as e: print(i,q,str(e)[:60]);time.sleep(5)
+        time.sleep(.6)
+    P=P[:14]
+    try: add(geo(la,lo))
+    except Exception as e: print('geo',i,e)
+    P=P[:20]
+    def dl(r):
+        try: return L.load_img(r['thumb'] or r['url'],320),r
+        except Exception as e: return None
+    X=[x for x in ThreadPoolExecutor(4).map(dl,P) if x]
+    print(i,len(P),len(X))
+    if not X: continue
+    S=Image.new('RGB',(1300,(len(X)+4)//5*200),'white');d=ImageDraw.Draw(S)
+    for n,(t,_) in enumerate(X):
+        t.thumbnail((252,192));x,y=n%5*260+4,n//5*200+4;S.paste(t,(x,y));d.rectangle((x,y,x+44,y+32),fill='black');d.text((x+5,y+2),str(n+1),font=F,fill='yellow')
+    S.save(f'out/gjphoto/{i}.jpg',quality=78);json.dump([r for _,r in X],open(f'out/gjphoto/{i}.json','w'),ensure_ascii=False,indent=1)
