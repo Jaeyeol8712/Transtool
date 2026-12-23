@@ -56,6 +56,7 @@ jobs:
             SN='{"trip":{"start":"2027-01-02","end":"2027-01-03"},"saved":["__test__"],"plan":null}'; SN2='{"trip":{"start":"2027-01-02","end":"2027-01-03"},"saved":["__test__","gj_bulguksa"],"plan":null}'
             CO=$(curl -s -X POST $B/co -H 'Origin: https://www.aroundtool.com' -H 'Content-Type: application/json' -d "{\"n\":\"시험\",\"snap\":$SN}"); CI=$(echo "$CO" | jq -r '.id // empty'); CK=$(echo "$CO" | jq -r '.key // empty'); CU=$(echo "$CO" | jq -r '.u // empty')
             echo "같이 만들기: $(echo "$CO" | jq -c '{v,rev,n:(.people|length),e:.error,s:.status}')"
+            [ -z "$CI" ] && for J in '{"id":"TESTtestTEST","data":{"t":1}}' '{"id":"TESTtest","data":{"t":1},"last_viewed_at":"2026-12-23T00:00:00Z"}'; do echo "표 확인: $(curl -s -X POST "${SUPABASE_URL%/}/rest/v1/trips" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY" -H 'Content-Type: application/json' -d "$J" | jq -c '{code,message}' 2>/dev/null)"; done; curl -s -o /dev/null -X DELETE "${SUPABASE_URL%/}/rest/v1/trips?id=in.(TESTtest,TESTtestTEST)" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY"
             if [ -n "$CI" ]; then
               echo "같이 들어옴: $(cq POST /$CI/join '{"n":"친구"}' | sed 's/ \[.*//' | jq -c '{v,rev,n:(.people|length)}')"
               echo "같이 고침: $(cq PUT /$CI "{\"rev\":1,\"u\":\"$CU\",\"snap\":$SN2,\"ops\":[{\"k\":\"add\",\"id\":\"gj_bulguksa\",\"c\":1}],\"by\":{\"gj_bulguksa\":\"$CU\"}}" | sed 's/ \[.*//' | jq -c '{v,rev,ops:.log[-1].ops}')"
