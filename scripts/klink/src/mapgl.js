@@ -27,6 +27,8 @@ const MapGL = (() => {
     map.on('moveend', () => { if (I === inst && mode === 'region') clusterPins(inst); if (I === inst && (mode === 'korea' || mode === 'world')) declutter(inst); });
     map.on('click', 'dist-fill', e => { if (I !== inst || mode !== 'region' || !ctx.onDistrict) return; const t = e.originalEvent && e.originalEvent.target; if (t && t.closest && t.closest('.gm')) return;
       const f = e.features && e.features[0]; if (f && f.properties.id !== ctx.district && map.getZoom() < 13) ctx.onDistrict(f.properties.id); });
+    /* 작은 지도 칸에서는 출처 글을 5초 뒤 ⓘ로 접는다(누르면 다시 펼쳐진다) */
+    if (el.id === 'rbox') setTimeout(() => { const a = el.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact-show'); if (a) { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } }, 5000);
     insts.set(el, inst);
     return inst;
   }
@@ -99,8 +101,8 @@ const MapGL = (() => {
   function pads() {
     const r = I.el.getBoundingClientRect(), desk = window.innerWidth >= 980;
     const sheet = desk || ctx.noSheet ? 0 : (parseFloat(getComputedStyle(document.getElementById('app')).getPropertyValue('--sheet-px')) || r.height * 0.38);
-    const t = Math.min(desk ? 90 : 116, r.height * .25), b = Math.min(sheet + 24, Math.max(24, r.height - t - 120));
-    return { top: ctx.top != null ? ctx.top + 20 : t, bottom: b, left: 28, right: desk ? 76 : 56 };
+    const t = Math.min(desk ? 90 : 116, r.height * .25), b = r.height < 320 ? 66 : Math.min(sheet + 24, Math.max(24, r.height - t - 120));   // 작은 지도 칸: 아래 출처 글이 장소를 덮지 않게 (2026-12-23)
+    return { top: ctx.top != null ? ctx.top + 20 : t, bottom: b, left: r.height < 320 ? 44 : 28, right: desk ? 76 : 56 };
   }
   const bboxOf = pts => { const b = new maplibregl.LngLatBounds(); pts.forEach(p => b.extend([p[0], p[1]])); return b; };
   function fit(pts, maxZoom, dur = 600) { if (!pts.length) return; I.map.fitBounds(bboxOf(pts), { padding: pads(), maxZoom, duration: dur, pitch: I.is3d ? 55 : 0 }); }
