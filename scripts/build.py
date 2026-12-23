@@ -776,6 +776,9 @@ for _f in ("guide-four-insurance-rates-2026.html", "guide-monthly-net-salary-tab
 # 2026-12-23 업무판 C4: 평창(대관령 양떼목장 월 50,700회 검색) 보강
 for _f in ("travel-pyeongchang.html",):
     PAGES[_f]["updated"] = "2026-12-23"
+# 2026-12-23 청남대 글 두 개를 공식 누리집 내용으로 맞춤 (대표 승인 12-23 18:43: 예약 폐지·주차 무료·7세 미만 무료·모노레일 시간)
+for _f in ("travel-cheongju-cheongnamdae.html", "travel-cheongju-attractions.html"):
+    PAGES[_f]["updated"] = "2026-12-23"
 
 FOOD = [p for p in PAGES.values() if p["section"] == "food"]
 FOOD_OK = [p for p in FOOD if not p["research"]]
