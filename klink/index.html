@@ -3411,6 +3411,7 @@ function dayWindow(plan, i) {
 /* ---------- balanced k-means ---------- */
 function clusterPlaces(P, k, start) {
   if (k <= 1) return [P.slice()];
+  if (!P.length) return Array.from({ length: k }, () => []);   // 2026-12-24 맛집만 담은 여행: 나눌 관광지가 없으면 빈 날로 두고 끼니에 넣는다(전에는 여기서 멈춰 '일정 짜기'가 반응하지 않았다)
   const pts = P.map(id => PBY[id]);
   let cen = []; let far = pts.reduce((b, p) => hav(start, p) > hav(start, b) ? p : b, pts[0]); cen.push({ lat: far.lat, lng: far.lng });
   while (cen.length < k) { let bp = pts[0], bd = -1; for (const p of pts) { const d = Math.min(...cen.map(c => hav(c, p))); if (d > bd) { bd = d; bp = p; } } cen.push({ lat: bp.lat + 1e-5 * cen.length, lng: bp.lng }); }
@@ -4478,7 +4479,7 @@ function bindOverlay() {
     if (o === 'korea') openKorea(); else if (o === 'region') openRegion(S.ui.r);
     else if (o === 'zin') Map2D.zoomBy(1.6); else if (o === 'zout') Map2D.zoomBy(1 / 1.6);
     else if (o === 'mode') { S.ui.mode3d = !S.ui.mode3d; persist(); Map2D.set3d(S.ui.mode3d); b.classList.toggle('on', S.ui.mode3d); b.setAttribute('aria-pressed', S.ui.mode3d); }
-    else if (o === 'flt') { const c = b.dataset.c; ACT.filter(S.ui.filter === c ? 'all' : c); }
+    else if (o === 'flt') { const c = b.dataset.c; const on = S.ui.filter !== c; ACT.filter(on ? c : 'all'); if (on && !isDesk() && !S.ui.sel && S.ui.lvl !== 'korea') ACT.rhList(); }   // 12-24 지도 위 분류를 누르면 아래 목록까지 바로 보이게
     else if (o === 'clr') { S.ui.q = ''; $('#q').value = ''; showSearch(''); } });
   const q = $('#q'); if (q) { q.oninput = () => { S.ui.q = q.value; showSearch(q.value); }; q.onfocus = () => showSearch(q.value); q.onkeydown = e => { if (e.key === 'Escape') { q.blur(); showSearch(''); } }; }
 }
@@ -4487,7 +4488,7 @@ function showSearch(v) {
   const box = $('#sres'), clr = $('[data-o="clr"]'); if (clr) clr.hidden = !v; if (!box) return;
   const q = norm(v.trim()); if (!q) { box.hidden = true; box.innerHTML = ''; return; }
   const hits = PLACES.map(p => { const hay = norm([...Object.values(p.n), ...(p.shop ? Object.values(p.d) : []), ...REGIONS[p.r].t, ...(OVD.countries[REGIONS[p.r].cc] || []), DISTRICTS[p.dist] ? DISTRICTS[p.dist].n.join('') : '', ...Object.values(I18N).map(L => L.cats[p.c])].join('|'));
-    const nm = norm(Object.values(p.n).join('|')); return { p, s: nm.includes(q) ? 2 : hay.includes(q) ? 1 : 0 }; }).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 8);
+    const nm = norm(Object.values(p.n).join('|')); return { p, s: nm.includes(q) ? 2 : hay.includes(q) ? 1 : 0 }; }).filter(x => x.s).sort((a, b) => b.s - a.s || (S.ui.lvl === 'korea' ? 0 : (b.p.r === S.ui.r) - (a.p.r === S.ui.r))).slice(0, 8);   // 12-24 보고 있는 지역의 곳을 먼저
   box.hidden = false;
   box.innerHTML = hits.length ? hits.map(({ p }) => `<button class="prow" data-hit="${p.id}">${cicon(p.c, 'sm')}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc(rn(p.r))} · ${esc(p.shop ? pd(p.id) : dn(p.dist))}</span></span></button>`).join('') : `<div class="empty" style="padding:16px">${esc(T.noResult(v.trim()))}</div>`;
   $$('[data-hit]', box).forEach(b => b.onclick = () => { const id = b.dataset.hit; S.ui.q = ''; box.hidden = true; selectPlace(id); });
@@ -4605,7 +4606,7 @@ function placeRow(p, opts = {}) {
   const tags = [];
   if (p.far) tags.push(`<span class="pill sug">${T.far}</span>`);
   return `<div class="prow ${S.ui.sel === p.id ? 'sel' : ''}"><button class="row grow" style="text-align:left;gap:12px" data-act="place" data-v="${p.id}">${opts.sub ? rowPh(p) : cicon(p.c)}<span class="tx"><span class="nm">${esc(pn(p.id))}</span>
-    <span class="ds">${opts.sub ? esc([T.cats[p.c], feeShort(p)].filter(Boolean).join(' · ')) : esc(pd(p.id))}</span>${tags.length ? `<span class="mt">${tags.join('')}</span>` : ''}</span></button>${heartBtn(p.id)}</div>`;
+    <span class="ds">${opts.sub ? esc([p.shop ? pd(p.id) : T.cats[p.c], feeShort(p)].filter(Boolean).join(' · ')) : esc(pd(p.id))}</span>${tags.length ? `<span class="mt">${tags.join('')}</span>` : ''}</span></button>${heartBtn(p.id)}</div>`;
 }
 function placeInPlan(id) { if (!S.plan) return -1; return S.plan.days.findIndex(d => d.stops.some(s => s.id === id)); }
 /* ---------- 장소 상세: 어라운드툴 명소 안내 + 가이드 코스 (2026-11-12) ---------- */
@@ -5254,7 +5255,8 @@ ACT.expAdd = () => expModal(); ACT.expList = () => expListModal(); ACT.expDay = 
 function panelPlan() {
   if (!S.plan) {
     if (!S.saved.length) return `<h1 class="h1">${T.planTitle}</h1><div class="empty" style="margin-top:20px">${emptyArt('cal')}<b>${T.planEmptyH}</b>${T.planEmpty}<div style="margin-top:16px"><button class="btn" data-act="toMap">${ICONS.map}${T.exploreMap}</button></div></div>`;
-    return `<h1 class="h1">${T.planTitle}</h1><div class="empty" style="margin-top:20px">${emptyArt('magic')}<b>${T.planReadyH(S.saved.length)}</b>${T.planReady}<div style="margin-top:16px"><button class="btn" data-act="genPlan">${ICONS.magic}${T.makePlan(S.saved.length)}</button></div></div>`;
+    return `<h1 class="h1">${T.planTitle}</h1><div class="empty" style="margin-top:20px">${emptyArt('magic')}<b>${T.planReadyH(S.saved.length)}</b>${T.planReady}<div style="margin-top:16px"><button class="btn" data-act="genPlan">${ICONS.magic}${T.makePlan(S.saved.length)}</button></div></div>
+      <div class="sec"><h3>${T.savedTitle}</h3></div><div class="list">${S.saved.map(id => placeRow(PBY[id], { sub: `${esc(rn(PBY[id].r))} · ${esc(PBY[id].shop ? pd(id) : T.cats[PBY[id].c])}` }).replace('prow sel', 'prow')).join('')}</div>`;   // 12-24 무엇을 담았는지 여기서 보고 뺄 수 있게
   }
   const P = S.plan, ds = P.days, n = ds.length, i = clamp(S.ui.day, 0, n - 1), day = ds[i], sc = scheduleDay(P, i);
   document.documentElement.style.setProperty('--lc', LINE[i % LINE.length]);
@@ -6326,7 +6328,7 @@ function crumbBar() {
   const here = (label) => `<span class="cur" aria-current="page">${esc(label)}</span>`;
   if (!p && S.ui.lvl === 'region') parts.push(here(rn(r)));
   else parts.push(`<button data-act="region" data-v="${r}">${esc(rn(r))}</button>`);
-  if (d) { if (!p && S.ui.lvl === 'district') parts.push(here(dn(d))); else parts.push(`<button data-act="district" data-v="${d}">${esc(dn(d))}</button>`); }
+  if (d) { if (!p && S.ui.lvl === 'district') parts.push(here(dn(d))); else parts.push(`<button data-act="district" data-v="${d}">${esc(dn(d).replace(/\s*\(.*\)$/, ''))}</button>`); }
   if (p) parts.push(here(pn(p.id)));
   const up = p ? 'unsel' : S.ui.lvl === 'district' ? 'region' : 'korea';
   return `<nav class="k-crumb" aria-label="path"><button class="k-crumb-up" data-act="${up}" ${up === 'region' ? `data-v="${r}"` : ''} aria-label="${esc(T.back || 'back')}">${ICONS.left}</button><div class="k-crumb-p">${parts.join('<i>›</i>')}</div></nav>`;
@@ -6356,7 +6358,7 @@ const NAVB = {
 };
 window.addEventListener('popstate', () => {
   if (NAVB.leaving) return;
-  if (NAVB.root()) { NAVB.leaving = true; history.back(); setTimeout(() => { NAVB.leaving = false; }, 800); return; }   // 전국 화면에서 뒤로 → K링크 밖으로
+  if (NAVB.root() || (NAVB.entry && S.ui.tab === 'map' && S.ui.sel === NAVB.entry && !document.querySelector('.scrim'))) { NAVB.leaving = true; history.back(); setTimeout(() => { NAVB.leaving = false; }, 800); return; }   // 전국 화면에서 뒤로 → K링크 밖으로 · 글에서 바로 온 장소에서 뒤로 → 그 글로(12-24)
   NAVB.up(); track('klink_back', {});
   setTimeout(NAVB.sync, 0);
 });
@@ -7307,7 +7309,7 @@ function v3AutoDays() {
   if (!S.saved.length || !v3HomeTrip() || (S.course && S.course.days && S.saved.some(id => PBY[id].r === S.course.r))) return 0;
   const t = S.trip, d = DEFAULT().trip; if (!t.auto && (t.pick || t.start !== d.start || t.end !== d.end)) return 0;
   const cur = tripDates().length; let best = null;
-  for (let n = v3MinDays(); n <= 7; n++) { const P = v3Try(n), l = v3LeftN(P) + P.days.filter(x => !x.stops.some(y => y.id && isSaved(y.id))).length;   // 못 넣은 곳 + 담은 곳이 하나도 없는 날
+  for (let n = v3MinDays(); n <= 7; n++) { const P = v3Try(n), l = v3LeftN(P) + P.unsched.filter(u => u.why === 'meals').length * .5 + P.days.filter(x => !x.stops.some(y => y.id && isSaved(y.id))).length;   // 못 넣은 곳 + 담은 곳이 하나도 없는 날 (12-24 담은 맛집이 빠지는 것보다는 하루 늘리는 쪽으로)
     if (!best || l < best.l) best = { n, l }; if (!l) break; }
   if (!best) return 0; t.end = addDays(t.start, best.n - 1); t.auto = 1; return best.n !== cur ? best.n : 0;
 }
@@ -7918,6 +7920,9 @@ function init() {
   else if (h === 'overseas') { S.seenIntro = true; S.ui.scope = 'ov'; }
   else if (h === 'korea') { S.seenIntro = true; S.ui.scope = 'kr'; if (!S.trip.kind) S.trip.kind = 'kr'; }   // 2026-12-14 메인 배너 '국내 전체'
   else if (PBY[h]) { S.seenIntro = true; S.ui.lvl = 'region'; S.ui.r = PBY[h].r; S.ui.scope = isOv(PBY[h].r) ? 'ov' : 'kr'; S.ui.sel = h; }   // 여행 가이드 '명소 안내'에서 바로 이 장소로
+  /* 2026-12-24 글에서 장소·지역 링크로 왔으면 지난번에 보던 탭(마이 여행 등)이 아니라 그 장소를 연다. 새로고침·앞뒤 이동은 보던 화면 그대로 */
+  { const nt = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    if ((PBY[h] || REGIONS[h]) && !course && !mbtiPlan && (!nt.type || nt.type === 'navigate')) { S.ui.tab = 'map'; if (PBY[h]) { S.ui.filter = 'all'; S.ui.sheet = 'half'; try { const u = new URL(document.referrer); if (u.host === location.host && !u.pathname.startsWith('/klink')) NAVB.entry = h; } catch (e) {} } else S.ui.sel = null; } }
   setLang(l); v2First(); setKindTimes(S.trip, tripKind()); buildShell();
   if (S._replan) { delete S._replan; if (S.saved.length) { try { S.plan = generatePlan(); } catch (e) { S.plan = null; } } persist(); }
   if (S.plan && S.plan.days && S.plan.days.some(d => d.stops.some(x => x.id && !PBY[x.id]))) S.plan = S.saved.length ? generatePlan() : null;

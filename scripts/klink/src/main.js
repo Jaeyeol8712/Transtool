@@ -14,6 +14,9 @@ function init() {
   else if (h === 'overseas') { S.seenIntro = true; S.ui.scope = 'ov'; }
   else if (h === 'korea') { S.seenIntro = true; S.ui.scope = 'kr'; if (!S.trip.kind) S.trip.kind = 'kr'; }   // 2026-12-14 메인 배너 '국내 전체'
   else if (PBY[h]) { S.seenIntro = true; S.ui.lvl = 'region'; S.ui.r = PBY[h].r; S.ui.scope = isOv(PBY[h].r) ? 'ov' : 'kr'; S.ui.sel = h; }   // 여행 가이드 '명소 안내'에서 바로 이 장소로
+  /* 2026-12-24 글에서 장소·지역 링크로 왔으면 지난번에 보던 탭(마이 여행 등)이 아니라 그 장소를 연다. 새로고침·앞뒤 이동은 보던 화면 그대로 */
+  { const nt = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    if ((PBY[h] || REGIONS[h]) && !course && !mbtiPlan && (!nt.type || nt.type === 'navigate')) { S.ui.tab = 'map'; if (PBY[h]) { S.ui.filter = 'all'; S.ui.sheet = 'half'; try { const u = new URL(document.referrer); if (u.host === location.host && !u.pathname.startsWith('/klink')) NAVB.entry = h; } catch (e) {} } else S.ui.sel = null; } }
   setLang(l); v2First(); setKindTimes(S.trip, tripKind()); buildShell();
   if (S._replan) { delete S._replan; if (S.saved.length) { try { S.plan = generatePlan(); } catch (e) { S.plan = null; } } persist(); }
   if (S.plan && S.plan.days && S.plan.days.some(d => d.stops.some(x => x.id && !PBY[x.id]))) S.plan = S.saved.length ? generatePlan() : null;

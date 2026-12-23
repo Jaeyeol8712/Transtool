@@ -13,7 +13,7 @@ function crumbBar() {
   const here = (label) => `<span class="cur" aria-current="page">${esc(label)}</span>`;
   if (!p && S.ui.lvl === 'region') parts.push(here(rn(r)));
   else parts.push(`<button data-act="region" data-v="${r}">${esc(rn(r))}</button>`);
-  if (d) { if (!p && S.ui.lvl === 'district') parts.push(here(dn(d))); else parts.push(`<button data-act="district" data-v="${d}">${esc(dn(d))}</button>`); }
+  if (d) { if (!p && S.ui.lvl === 'district') parts.push(here(dn(d))); else parts.push(`<button data-act="district" data-v="${d}">${esc(dn(d).replace(/\s*\(.*\)$/, ''))}</button>`); }
   if (p) parts.push(here(pn(p.id)));
   const up = p ? 'unsel' : S.ui.lvl === 'district' ? 'region' : 'korea';
   return `<nav class="k-crumb" aria-label="path"><button class="k-crumb-up" data-act="${up}" ${up === 'region' ? `data-v="${r}"` : ''} aria-label="${esc(T.back || 'back')}">${ICONS.left}</button><div class="k-crumb-p">${parts.join('<i>›</i>')}</div></nav>`;
@@ -43,7 +43,7 @@ const NAVB = {
 };
 window.addEventListener('popstate', () => {
   if (NAVB.leaving) return;
-  if (NAVB.root()) { NAVB.leaving = true; history.back(); setTimeout(() => { NAVB.leaving = false; }, 800); return; }   // 전국 화면에서 뒤로 → K링크 밖으로
+  if (NAVB.root() || (NAVB.entry && S.ui.tab === 'map' && S.ui.sel === NAVB.entry && !document.querySelector('.scrim'))) { NAVB.leaving = true; history.back(); setTimeout(() => { NAVB.leaving = false; }, 800); return; }   // 전국 화면에서 뒤로 → K링크 밖으로 · 글에서 바로 온 장소에서 뒤로 → 그 글로(12-24)
   NAVB.up(); track('klink_back', {});
   setTimeout(NAVB.sync, 0);
 });

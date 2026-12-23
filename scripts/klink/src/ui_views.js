@@ -215,7 +215,8 @@ ACT.expAdd = () => expModal(); ACT.expList = () => expListModal(); ACT.expDay = 
 function panelPlan() {
   if (!S.plan) {
     if (!S.saved.length) return `<h1 class="h1">${T.planTitle}</h1><div class="empty" style="margin-top:20px">${emptyArt('cal')}<b>${T.planEmptyH}</b>${T.planEmpty}<div style="margin-top:16px"><button class="btn" data-act="toMap">${ICONS.map}${T.exploreMap}</button></div></div>`;
-    return `<h1 class="h1">${T.planTitle}</h1><div class="empty" style="margin-top:20px">${emptyArt('magic')}<b>${T.planReadyH(S.saved.length)}</b>${T.planReady}<div style="margin-top:16px"><button class="btn" data-act="genPlan">${ICONS.magic}${T.makePlan(S.saved.length)}</button></div></div>`;
+    return `<h1 class="h1">${T.planTitle}</h1><div class="empty" style="margin-top:20px">${emptyArt('magic')}<b>${T.planReadyH(S.saved.length)}</b>${T.planReady}<div style="margin-top:16px"><button class="btn" data-act="genPlan">${ICONS.magic}${T.makePlan(S.saved.length)}</button></div></div>
+      <div class="sec"><h3>${T.savedTitle}</h3></div><div class="list">${S.saved.map(id => placeRow(PBY[id], { sub: `${esc(rn(PBY[id].r))} · ${esc(PBY[id].shop ? pd(id) : T.cats[PBY[id].c])}` }).replace('prow sel', 'prow')).join('')}</div>`;   // 12-24 무엇을 담았는지 여기서 보고 뺄 수 있게
   }
   const P = S.plan, ds = P.days, n = ds.length, i = clamp(S.ui.day, 0, n - 1), day = ds[i], sc = scheduleDay(P, i);
   document.documentElement.style.setProperty('--lc', LINE[i % LINE.length]);

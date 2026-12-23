@@ -274,7 +274,7 @@ function v3AutoDays() {
   if (!S.saved.length || !v3HomeTrip() || (S.course && S.course.days && S.saved.some(id => PBY[id].r === S.course.r))) return 0;
   const t = S.trip, d = DEFAULT().trip; if (!t.auto && (t.pick || t.start !== d.start || t.end !== d.end)) return 0;
   const cur = tripDates().length; let best = null;
-  for (let n = v3MinDays(); n <= 7; n++) { const P = v3Try(n), l = v3LeftN(P) + P.days.filter(x => !x.stops.some(y => y.id && isSaved(y.id))).length;   // 못 넣은 곳 + 담은 곳이 하나도 없는 날
+  for (let n = v3MinDays(); n <= 7; n++) { const P = v3Try(n), l = v3LeftN(P) + P.unsched.filter(u => u.why === 'meals').length * .5 + P.days.filter(x => !x.stops.some(y => y.id && isSaved(y.id))).length;   // 못 넣은 곳 + 담은 곳이 하나도 없는 날 (12-24 담은 맛집이 빠지는 것보다는 하루 늘리는 쪽으로)
     if (!best || l < best.l) best = { n, l }; if (!l) break; }
   if (!best) return 0; t.end = addDays(t.start, best.n - 1); t.auto = 1; return best.n !== cur ? best.n : 0;
 }

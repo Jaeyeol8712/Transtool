@@ -108,6 +108,7 @@ function dayWindow(plan, i) {
 /* ---------- balanced k-means ---------- */
 function clusterPlaces(P, k, start) {
   if (k <= 1) return [P.slice()];
+  if (!P.length) return Array.from({ length: k }, () => []);   // 2026-12-24 맛집만 담은 여행: 나눌 관광지가 없으면 빈 날로 두고 끼니에 넣는다(전에는 여기서 멈춰 '일정 짜기'가 반응하지 않았다)
   const pts = P.map(id => PBY[id]);
   let cen = []; let far = pts.reduce((b, p) => hav(start, p) > hav(start, b) ? p : b, pts[0]); cen.push({ lat: far.lat, lng: far.lng });
   while (cen.length < k) { let bp = pts[0], bd = -1; for (const p of pts) { const d = Math.min(...cen.map(c => hav(c, p))); if (d > bd) { bd = d; bp = p; } } cen.push({ lat: bp.lat + 1e-5 * cen.length, lng: bp.lng }); }
