@@ -10,7 +10,8 @@
 올리기  파일을 평소처럼 고친 뒤
         python3 도구/sheet_sync.py diff
         → append 는 append_values(범위 "'<탭>'!A1:C"), update 는 update_values 로 나온 그대로 올린다.
-        올렸으면 그 탭을 다시 받아 pull 하고, diff 가 '바뀐 줄 없음'인지 본다.
+        올렸으면 그 탭을 다시 받아 pull 한다. 시트에 올라가지 않은 줄이 있으면 pull 이 덮어쓰지 않고 멈춘 뒤 그 줄을 보여 준다.
+        (올리지 않고 버릴 때만 pull --force)
 탭 보기  python3 도구/sheet_sync.py tabs
 
 지킬 것: 시트에서 줄을 끼우거나 지우거나 정렬하지 않는다(줄 번호가 밀리면 다른 대화의 고침이 엉뚱한 줄에 들어간다).
@@ -87,8 +88,30 @@ def values(path):
     return d.get('range', ''), d.get('values', [])
 
 
-def pull(files, out):
+def on_disk(out, tab):
+    """이 폴더에 있는 그 탭의 파일들."""
+    names = set()
+    for d, ds, fs in os.walk(out):
+        ds[:] = [x for x in ds if x != '.git']
+        names |= {r for r in (os.path.relpath(os.path.join(d, f), out) for f in fs) if tab_of(r) == tab}
+    return names
+
+
+def unsent(out, tab, had, got):
+    """이 폴더에서 새로 쓰거나 고쳤는데 방금 받은 시트에는 없는 줄."""
+    res = []
+    for name in sorted(set(had) | set(got) | on_disk(out, tab)):
+        fp = os.path.join(out, name)
+        if os.path.exists(fp):
+            old, new = ({l for _, l in d.get(name, [])} for d in (had, got))
+            res += [(name, r[2]) for r in rows_of(name, open(fp, encoding='utf-8').read()) if r[2] not in old and r[2] not in new]
+    return res
+
+
+def pull(files, out, force=False):
     n, state = 0, {}
+    sp = os.path.join(out, '.sheet_state.json')
+    old = json.load(open(sp, encoding='utf-8')) if os.path.exists(sp) else {}
     for p in files:
         rng, v = values(p)
         tab = rng.split('!')[0].strip("'")
@@ -104,14 +127,18 @@ def pull(files, out):
                     sys.exit(f'{tab} 탭 {i}행: 파일 이름이 이 탭에 맞지 않습니다 ({r[0]})')
                 by.setdefault(r[0], []).append((i, r[1], r[2]))
         by = {k: place(x) for k, x in by.items()}
+        state[tab] = by
+    # 모두 확인한 다음에 쓴다(중간에 멈추면 파일과 상태가 어긋난다)
+    lost = [] if force else [x for tab, by in state.items() if tab in old for x in unsent(out, tab, old[tab], by)]
+    if lost:
+        print(f'멈춤: 시트에 아직 올라가지 않은 줄이 {len(lost)}개 있습니다. 파일은 그대로 두었습니다. diff 로 올린 뒤 다시 받으세요.')
+        sys.exit('\n'.join(f'  {f}: {l[:120]}' for f, l in lost[:10]))
+    for by in state.values():
         for name, ls in by.items():
             fp = os.path.join(out, name)
             os.makedirs(os.path.dirname(fp) or '.', exist_ok=True)
             open(fp, 'w', encoding='utf-8').write(text_of([l for _, l in ls]))
             n += 1
-        state[tab] = by
-    sp = os.path.join(out, '.sheet_state.json')
-    old = json.load(open(sp, encoding='utf-8')) if os.path.exists(sp) else {}
     old.update(state)
     json.dump(old, open(sp, 'w', encoding='utf-8'), ensure_ascii=False)
     print(f'탭 {len(files)}개에서 파일 {n}개를 되살렸습니다: {out}')
@@ -121,10 +148,7 @@ def diff(out):
     st = json.load(open(os.path.join(out, '.sheet_state.json'), encoding='utf-8'))
     res = {}
     for tab, had in st.items():
-        names = set(had)
-        for d, ds, fs in os.walk(out):
-            ds[:] = [x for x in ds if x != '.git']
-            names |= {r for r in (os.path.relpath(os.path.join(d, f), out) for f in fs) if tab_of(r) == tab}
+        names = set(had) | on_disk(out, tab)
         add, upd = [], []
         put = lambda i, row: upd.append({'range': f"'{tab}'!A{i}:C{i}", 'values': [row]})
         for name in sorted(names):
@@ -150,10 +174,11 @@ if __name__ == '__main__':
     ap.add_argument('cmd', choices=['pull', 'diff', 'tabs'])
     ap.add_argument('files', nargs='*')
     ap.add_argument('--out', default=ROOT)
+    ap.add_argument('--force', action='store_true')
     a = ap.parse_args()
     if a.cmd == 'tabs':
         print('\n'.join(f'{t}: {", ".join(p)}' for t, p in TABS))
     elif a.cmd == 'pull':
-        pull(a.files, a.out)
+        pull(a.files, a.out, a.force)
     else:
         diff(a.out)
