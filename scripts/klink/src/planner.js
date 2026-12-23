@@ -183,7 +183,7 @@ function insertMeals(plan, idxs, foods, used) {
     if (filled.has(si)) return;
     const { prev, next } = slotPoints(plan, sl.i, plan.days[sl.i].stops, sl.at);
     let best = null, bd = REGIONS[r].sub ? 28 : 55;
-    for (const p of PLACES) { if (p.r !== r || !isFood(p) || used.has(p.id) || taken.has(p.id) || (p.prem && S.trip.budget < 2)) continue;
+    for (const p of PLACES) { if (p.r !== r || !isFood(p) || !shopOk(p) || used.has(p.id) || taken.has(p.id) || (p.prem && S.trip.budget < 2)) continue;
       if (!mealFits(p, sl.slot, plan.days[sl.i].date)) continue; const d = detour(prev, next, p, r) + (p.rsv ? 8 : 0); if (d < bd) { bd = d; best = p.id; } }
     if (best) { used.add(best); filled.set(si, '~' + best); }
   });
@@ -393,7 +393,7 @@ function scheduleDay(plan, i) {
         if (!inSeason(p, day.date)) o.flags.push(['season']); else if (!openOn(p, day.date)) o.flags.push(['closed']);
         else if (b >= p.o[1]) o.flags.push(['shut']); else if (b + dur > p.o[1] + 0.1 && !LAST_IN.has(p.id)) o.flags.push(['late']);
         if (p.best === 'night' && b < 17.5) o.flags.push(['night']); else if (p.best === 'eve' && b < 15.5) o.flags.push(['eve']);
-        if (!isOv(r)) cost += p.cost || (e.k === 'meal' ? 12000 : 0); pos = p; }
+        if (!isOv(r)) cost += p.cost || (e.k === 'meal' && !p.pz ? 12000 : 0); pos = p; }
       else if (!isOv(r)) cost += 12000;
       if (e.sug) o.flags.push(['sug']);
       o.start = b; o.end = b + dur; o.num = ++n;
@@ -435,7 +435,7 @@ const Plan = {
     const day = S.plan.days[i], e = day.stops[si], stay = STAY_BY[S.plan.stays[day.r]];
     const prev = si > 0 ? (PBY[day.stops[si - 1].id] || stay) : stay, next = si < day.stops.length - 1 ? (PBY[day.stops[si + 1].id] || stay) : stay;
     const inPlan = new Set(S.plan.days.flatMap(d => d.stops.map(s => s.id)).filter(Boolean));
-    const c = PLACES.filter(p => p.r === day.r && isFood(p) && !(p.prem && S.trip.budget < 2) && mealFits(p, e.slot || 'lunch', day.date) && (!inPlan.has(p.id) || p.id === e.id))
+    const c = PLACES.filter(p => p.r === day.r && isFood(p) && shopOk(p) && !(p.prem && S.trip.budget < 2) && mealFits(p, e.slot || 'lunch', day.date) && (!inPlan.has(p.id) || p.id === e.id))
       .map(p => [detour(prev, next, p, day.r), p.id]).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]);
     if (!c.length) return false;
     const k = c.indexOf(e.id); e.id = c[(k + 1) % c.length]; e.sug = !isSaved(e.id); persist(); return true;

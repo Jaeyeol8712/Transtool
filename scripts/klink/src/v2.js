@@ -302,7 +302,7 @@ function v2SplashStats() {
   try {
     const n = { kr: [0, 0], ov: [0, 0] };
     Object.keys(REGIONS).forEach(r => { n[isOv(r) ? 'ov' : 'kr'][0]++; });
-    PLACES.forEach(p => { if (REGIONS[p.r]) n[isOv(p.r) ? 'ov' : 'kr'][1]++; });
+    PLACES.forEach(p => { if (REGIONS[p.r] && !p.shop) n[isOv(p.r) ? 'ov' : 'kr'][1]++; });
     const f = x => x.toLocaleString();
     const L = {
       ko: (a, b) => [`국내 <b>${f(a[0])}</b>곳 여행지 추천, 총 <b>${f(a[1])}</b>곳 명소 추천`, `해외 <b>${f(b[0])}</b>곳 여행지 추천, 총 <b>${f(b[1])}</b>곳 명소 추천`],

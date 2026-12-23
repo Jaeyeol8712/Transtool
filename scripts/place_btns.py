@@ -41,8 +41,9 @@ def clean(soup):
     soup.smooth()
 
 
-def run(soup, city=""):
-    """city: 글 속 가게를 지도에서 찾을 때 앞에 붙일 지역 이름(아산·부산 …)"""
+def run(soup, city="", klink=None):
+    """city: 글 속 가게를 지도에서 찾을 때 앞에 붙일 지역 이름(아산·부산 …)
+    klink: 가게 이름 → K링크 장소 id (2026-12-24 대표 지시: 맛집들도 K링크에 들어가게)"""
     clean(soup)
     # 1) 맛집 기록의 가게
     for meta in soup.find_all("p", class_="meta"):
@@ -65,6 +66,12 @@ def run(soup, city=""):
             b.string = "전화하기"
             b["data-nx"] = "tel"
             box.append(b)
+        k = klink(re.sub(r"\s+", "", (h.find(class_="b-ht") or h).get_text())) if klink else None
+        if k:
+            c = _tag(soup, "a", "at-klb", href="/klink/#" + k)
+            c.string = "K링크에서 보기"
+            c["data-nx"] = "klink"
+            box.append(c)
         meta.insert_after(Comment(" at:auto "))
         meta.next_sibling.insert_after(box)
         box.insert_after(Comment(" /at:auto "))

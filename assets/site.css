@@ -2111,6 +2111,9 @@ body:not(.b) .at-table table:is(.b-tight,.b-tiny):not(.b-stack) :is(th,td){paddi
 .at-mapi::before{width:13px;height:13px}
 .at-mapi::after{content:"지도"}
 .at-tel{color:var(--at-brand)!important;text-decoration:underline!important;text-underline-offset:3px;white-space:nowrap}
+/* 2026-12-24 대표 지시: 맛집들도 K링크에 */
+.at-acts{flex-wrap:wrap}
+.at-klb{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 6.500v11M7 12l8.500-5M7 12l8.500 5'/%3E%3Ccircle cx='7' cy='4.500' r='2'/%3E%3Ccircle cx='7' cy='19.500' r='2'/%3E%3Ccircle cx='17.500' cy='6' r='2'/%3E%3Ccircle cx='17.500' cy='18' r='2'/%3E%3C/svg%3E")}
 @media print{.at-acts,.at-mapi{display:none!important}}
 
 /* 2026-12-23 U9 소제목 옆 작은 값이 붙지 않게 · 긴 관련 가이드 접기 */
@@ -2236,6 +2239,7 @@ html.at-big body.b #at-main main main{zoom:1}
 .at-gu-list li:has(.at-gu-do) .x{grid-column:1}
 .at-gu-list .at-gu-do{grid-column:2;grid-row:1/3}
 .at-gu-do{display:flex;gap:6px}
+@media(max-width:480px){.at-gu-list li:has(.at-gu-do a:nth-child(3)) .at-gu-do{grid-column:1/-1;grid-row:3;margin-top:6px}}
 .at-prose .at-gu-do a{display:grid;place-items:center;min-width:46px;min-height:40px;padding:0 10px;border:1px solid var(--at-line);border-radius:10px;background:var(--at-surface);color:var(--at-brand)!important;font-size:14px;font-weight:700;text-decoration:none!important}
 .at-page-head .meta a,.at-box a:not([class]){color:var(--at-brand)}
 /* 2026-12-23 대표 컨펌 T4 홈 짧게 · T5 겹친 목록 빼기 · F2 검색 자동 후보 */

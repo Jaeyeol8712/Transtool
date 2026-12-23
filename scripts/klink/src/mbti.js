@@ -119,7 +119,7 @@ ACT.aiCourseAsk = r => {
 function aiDayCaps(r, nd, per) {
   const keep = { saved: S.saved.slice(), order: S.order.slice(), course: S.course, plan: S.plan, end: S.trip.end };
   try {
-    const sights = PLACES.filter(p => p.r === r && p.c !== 'food' && !p.far), days = [];
+    const sights = PLACES.filter(p => p.r === r && p.c !== 'food' && !p.shop && !p.far), days = [];
     for (let d = 0; d < nd; d++) days.push(sights.slice(d * 6, d * 6 + 6).map(p => p.id));
     const ids = days.flat(); if (!ids.length) return null;
     S.saved = [...S.saved.filter(id => PBY[id].r !== r), ...ids]; savedRegions();
@@ -132,7 +132,10 @@ function aiDayCaps(r, nd, per) {
 async function aiCourse(r, A) {
   const log = src => { const q = A.q || A.wish; if (!q) return; const c = S.aiRes ? S.aiRes.o : S.course; aiLog({ q, region: r, nights: nd - 1, people: +S.trip.people || null, comp: A.comp, wish: A.wish, days: src === 'fail' || !c ? [] : c.days, src, taken: src !== 'fail' && !S.aiRes }); };
   const t = myMbti(), nd = Math.max(1, Math.min(3, tripDates().length || 2));
-  const all = PLACES.filter(p => p.r === r && !p.far).sort((a, b) => (t ? mbtiW(t, b) - mbtiW(t, a) : 0)).slice(0, 40);
+  /* 2026-12-24 맛집: AI 에게 보내는 40곳 가운데 많아야 8곳. 바라는 것에 적은 음식·가게 이름을 먼저, 나머지는 구역이 겹치지 않게 */
+  const shops = (() => { const w = String(A.q || A.wish || ''), L = PLACES.filter(p => p.r === r && p.shop && shopOk(p)), hit = p => [pn(p.id), ...String((p.d && p.d.ko) || '').split(' · ')[0].split(/[·, ()]+/)].some(x => x.length > 1 && w.includes(x)), n = {};
+    return L.map(p => ({ p, k: hit(p) ? -1 : (n[p.dist] = (n[p.dist] || 0) + 1) })).sort((a, b) => a.k - b.k).slice(0, 8).map(x => x.p); })();
+  const all = [...PLACES.filter(p => p.r === r && !p.far && !p.shop).sort((a, b) => (t ? mbtiW(t, b) - mbtiW(t, a) : 0)).slice(0, 40 - shops.length), ...shops];
   try { await loadSpots([r]); } catch (e) {}   // 명소 안내(어라운드툴이 공식 안내로 확인해 쓴 요약)를 AI 근거로
   const per = { relax: 3, normal: 4, full: 5 }[A.pace] || 4, caps = aiDayCaps(r, nd, per);
   const info = p => { const o = (spotOf(p.id).s || {}).one; return String(o || (p.d && p.d.ko) || '').replace(/\s+/g, ' ').slice(0, 90); };
@@ -160,7 +163,7 @@ ACT.mbtiCourse = r => {
   const used = new Set(), cnt = {}, days = [], km = (a, b) => Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 111 * Math.cos(a.lat * Math.PI / 180));
   const best = (L, last) => { let b = null, bs = -1; L.forEach((p, k) => { if (used.has(p.id)) return; const v = (t.w[p.c] || .5) * Math.pow(.62, cnt[p.c] || 0) * (last ? Math.exp(-km(last, p) / 14) : 1) - k * 1e-4; if (v > bs) { bs = v; b = p; } }); return b; };
   const take = (day, p) => { used.add(p.id); cnt[p.c] = (cnt[p.c] || 0) + 1; day.push(p); return p; };
-  const sights = all.filter(p => p.c !== 'food' && (t.night == null || p.c !== 'night')), foods = all.filter(p => p.c === 'food'), nights = all.filter(p => p.c === 'night');
+  const sights = all.filter(p => p.c !== 'food' && !p.shop && (t.night == null || p.c !== 'night')), foods = all.filter(p => p.c === 'food' && shopOk(p)), nights = all.filter(p => p.c === 'night');
   for (let d = 0; d < nd; d++) {
     const day = []; let last = null;
     while (day.length < per) { const p = best(sights, last); if (!p) break; last = take(day, p); }

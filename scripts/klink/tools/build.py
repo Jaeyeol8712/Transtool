@@ -11,6 +11,12 @@ if _bad: sys.exit('글자 표준을 어긴 곳 %d (tools/type_std.py): %s' % (le
 # 2026-12-13 언어 나눠 받기: 본문에는 한국어(+영어 이름, 해외는 현지어 이름)만 싣고, 영어·중국어·일본어 설명/이름은 klink/i18n/<언어>.js 로 나눠
 #   그 언어로 볼 때만 받는다(main 앞의 작은 스크립트가 미리 붙이고, 도중에 언어를 바꾸면 core.js plLoad 가 받아 다시 그린다).
 _P = _jm.load(open(os.path.join(root, 'build', 'places.json'), encoding='utf-8'))
+# 2026-12-24 대표 "맛집들도 K링크에 들어가게": 맛집 글의 가게(build/shops.json, tools/shops.py)는 장소 뒤에 붙인다. '_' 칸은 사이트 빌드(명소 안내)만 쓴다
+_shp = os.path.join(root, 'build', 'shops.json'); _SH = _jm.load(open(_shp, encoding='utf-8')) if os.path.exists(_shp) else []
+_dup = {p['id'] for p in _P} & {p['id'] for p in _SH}
+if _dup: raise SystemExit('맛집과 장소의 id 가 같습니다: ' + ', '.join(sorted(_dup)))
+for _p in _SH: _p.pop('_', None)
+_P += _SH
 # 2026-12-14 해외 장소 중국어·일본어 설명: build_overseas.py 가 places.json 을 다시 만들어도 남도록 따로 두고 여기서 채운다
 _DI = os.path.join(root, 'build', 'desc_i18n.json')
 if os.path.exists(_DI):
@@ -55,6 +61,17 @@ for _l, _pk in _packs.items():
     _iv[_l] = hashlib.md5(_js.encode()).hexdigest()[:8] if 'hashlib' in dir() else ''
 
 _g = json.loads(open(os.path.join(root, 'build', 'geo.json'), encoding='utf-8').read()); _g.pop('diorama', None)   # 3D 거리 모형은 더 쓰지 않는다
+def _dist_of(p):
+    from shapely.geometry import Point as _Pt, Polygon as _P3
+    pt = _Pt(p['lng'], p['lat']); best = (0.02, None)   # 구역 밖이면 2km 안에서 가장 가까운 구역, 그보다 멀면 구역 없음
+    for d in _g['regions'].get(p['r'], {}).get('districts', []):
+        for poly in d.get('g', []):
+            dd = _P3(poly[0]).buffer(0).distance(pt)
+            if dd < best[0]: best = (dd, d['id'])
+    return best[1]
+for _p in _SH:
+    _z = _dist_of(_p)
+    if _z: _g['pd'][_p['id']] = _z
 # 2026-12-05 속도 개선 2단계: 지역 경계선(munis·neigh·water·구역 g)은 klink/geo/<지역>.json 으로 나누고, 목록 카드용 작은 윤곽(thumbs)만 미리 만들어 넣는다
 import math, hashlib
 import re as _re

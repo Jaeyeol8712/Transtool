@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def places():
-    return {p["id"]: p for p in json.load(open(os.path.join(ROOT, "scripts/klink/build/places.json"), encoding="utf-8"))}
+    return {p["id"]: p for f in ("places.json", "shops.json") for p in json.load(open(os.path.join(ROOT, "scripts/klink/build", f), encoding="utf-8"))}
 
 
 def problems(d, P):

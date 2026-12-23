@@ -7,6 +7,8 @@ for (const p of PLACES) { if (p.rsv === undefined) p.rsv = false; if (p.prem ===
 // 해외 도시(어라운드툴 해외 여행 가이드에서 온 지역·공항·숙소 권역). tools/build_overseas.py 가 만든다.
 const OVD = window.__OV__ || { countries: {}, order: [], regions: {}, airports: {}, stays: [] };
 const PBY = Object.fromEntries(PLACES.map(p => [p.id, p]));
+/* 2026-12-24 맛집(shop): 자동으로 권하는 자리(끼니 채우기·AI·성향 코스)에는 영업시간이 확인된 곳만, 예약해야 하는 비싼 집은 직접 고를 때만 */
+const shopOk = p => !p.shop || (!p.est && !p.prem);
 /* 2026-12-23 내가 넣은 장소(목록에 없는 곳). 공유 링크·계정으로도 오므로 칸마다 다시 검사해서 올린다 */
 function myReg(o) {
   for (const x of Object.values(o && typeof o === 'object' ? o : {}).slice(0, 60)) {

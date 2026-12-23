@@ -26,7 +26,7 @@ def main():
     out.sort(key=lambda x: (x["rank"], x["slug"]))
     # 순환 구조(2026-12-19 대표): 이야기 코스에 나오지만 K링크에 아직 없는 장소 → 할 일 목록
     try:
-        known = {p["id"] for p in json.load(open(os.path.join(ROOT, "scripts/klink/build/places.json"), encoding="utf-8"))}
+        known = {p["id"] for f in ("places.json", "shops.json") for p in json.load(open(os.path.join(ROOT, "scripts/klink/build", f), encoding="utf-8"))}
     except Exception:
         known = set()
     todo = []

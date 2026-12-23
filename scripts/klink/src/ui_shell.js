@@ -420,19 +420,21 @@ function navLinks(p) {
   const a = (u, lb, k) => `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener" onclick="track('klink_nav',{app:'${k}'})">${ICONS.pin}<span>${esc(lb)}</span></a>`;
   const btns = isOv(p.r)
     ? a(`https://www.google.com/maps/dir/?api=1&destination=${ll}`, t[3], 'google')
-    : a(`https://map.naver.com/p/search/${encodeURIComponent(nm)}?c=${p.lng},${p.lat},15,0,0,0,dh`, t[1], 'naver') + a(`https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`, t[2], 'kakao');
+    : a(`https://map.naver.com/p/search/${encodeURIComponent(nm)}?c=${p.lng},${p.lat},15,0,0,0,dh`, t[1], 'naver') + a(p.ax ? `https://map.kakao.com/link/search/${encodeURIComponent(p.st)}` : `https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`, t[2], 'kakao');   // ax: 자리를 근처로만 아는 맛집은 주소로 찾는다
   return `<div class="p2-nav"><small>${esc(t[0])}</small><div class="p2-acts">${btns}</div></div>`;
 }
 const offDay = p => p.my ? '' : [p.season && T.season(p.season[0], p.season[1]), p.closed && p.closed.length && p.closed.length < 7 && F.closed(p)].filter(Boolean).join(' · ');   // 12-23 K14: 안내 글이 없는 곳도 쉬는 요일은 보여 준다
 function placeDetail2(id) {
   const { p, lk, items } = p2Data(id), sp = lk.s, F_ = sp ? sp.facts : null, D = DL();
-  const near = PLACES.filter(q => q.r === p.r && q.id !== id).map(q => [hav(p, q), q]).sort((a, b) => a[0] - b[0]).slice(0, 3);
+  let shopN = 0; const near = PLACES.filter(q => q.r === p.r && q.id !== id).map(q => [hav(p, q), q]).sort((a, b) => a[0] - b[0]).filter(x => !x[1].shop || ++shopN < 2).slice(0, 3);   // 12-24 맛집은 한 곳까지
   const nearHtml = near.map(([d, q]) => { const ph = spotOf(q.id).s && spotOf(q.id).s.photo; return `<button class="p2-near" data-act="place" data-v="${q.id}">${ph ? `<img src="${esc(ph.src)}" alt="${esc(ph.alt)}" loading="lazy">` : `<span class="p2-noph" style="background:${CATS[q.c].col}">${catIcon(q.c)}</span>`}<b>${esc(pn(q.id))}</b><small>${esc(T.cats[q.c])} · ${esc(D.km(d < 10 ? d.toFixed(1) : Math.round(d)))}</small></button>`; }).join('');
   const short = v => esc(String(v || '').split(/\s*[·(]/)[0]);
   /* 12-23: 확인 전(est)인 0원은 무료가 아니라 '현지 확인'. 외국어는 사실만 짧게 옮긴다 */
   const fo = feeOf(p), fee = fo.known ? (KOFF() ? factTr(fo.t, 'fee') : fo.t) : T.localCheck, bestL = D[p.best] || D.any;
   const cut1 = v => String(v || '').split(/\s*[·(]/)[0].trim(), wT = F_ && KOFF() ? factTr(cut1(F_.when), 'when') : '';
-  const nums = !F_ ? [[fee, D.fee], [F.dur(p.h * 60), D.stay], [bestL, D.when]]
+  const won = /^(.*?) ?(\d[\d,]*원(?:대|~)?)$/.exec((F_ && F_.fee) || '');
+  const nums = p.shop ? [KOFF() ? [p.cost ? factTr(p.cost.toLocaleString() + '원', 'fee') : FACT_CHECK[S.lang] || FACT_CHECK.en, D.price] : won ? [won[2], won[1]] : ['방문 전 확인', D.price], [F.dur(p.h * 60), D.stay], [F_ ? (KOFF() ? factTr(F_.when, 'when') : F_.when) : bestL, D.when]]
+    : !F_ ? [[fee, D.fee], [F.dur(p.h * 60), D.stay], [bestL, D.when]]
     : KOFF() ? [[factTr(cut1(F_.fee), 'fee'), D.fee], [factTr(cut1(F_.stay), 'stay') || F.dur(p.h * 60), D.stay], [!wT || wT === FACT_CHECK[S.lang] ? bestL : wT, D.when]]
     : [[F_.fee, D.fee], [F_.stay, D.stay], [F_.when, D.when]];
   const tipL = sp && sp.tips && sp.tips.length ? (KOFF() ? ((window.__TIPS__ || {})[id] || []) : sp.tips) : [];
@@ -444,8 +446,9 @@ function placeDetail2(id) {
     <h2 class="p2-name">${esc(pn(id))}</h2><p class="p2-one">${esc(pd(id))}</p>
     ${tipL.length ? `<div class="p2-tips"><h3>${esc(D.tips)}</h3><ol>${tipL.slice(0, 3).map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>` : (!SPOT_DONE[p.r] && (window.__SPOTREG__ || []).includes(p.r) ? `<div class="k-skel" aria-hidden="true"><i style="width:38%"></i><i></i><i style="width:82%"></i></div>` : '')}
     <div class="p2-nums">${nums.map(([v, k]) => `<div><b>${short(v)}</b><small>${k}</small></div>`).join('')}</div>
-    <p class="p2-sub">${(KOFF() ? [stationOf(p), F_ && F_.hours ? factTr(String(F_.hours).split(' · ')[0], 'hours') : offDay(p)] : [p.st || (F_ && F_.access), F_ && F_.hours ? String(F_.hours).split(' · ')[0] : offDay(p)]).filter(Boolean).map(esc).join(' · ')}</p>
-    <div class="p2-acts"><button class="btn ghost k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}">${isSaved(id) ? ICONS.heartF : ICONS.heart}<span>${S.lang === 'ko' ? '여행지 저장' : esc(T.saveBtn)}</span></button></div>
+    ${p.shop ? `<p class="p2-sub">${esc(KOFF() ? stationOf(p) : p.st)}<br>${shopHours(p).replace(/ · /g, ', ').split(/(?<=,) /).filter(Boolean).map(x => `<span style="white-space:nowrap">${esc(x)}</span>`).join(' ')}</p>` : ''}
+    <p class="p2-sub"${p.shop ? ' hidden' : ''}>${(p.shop ? [] : KOFF() ? [stationOf(p), F_ && F_.hours ? factTr(String(F_.hours).split(' · ')[0], 'hours') : offDay(p)] : [p.st || (F_ && F_.access), F_ && F_.hours ? String(F_.hours).split(' · ')[0] : offDay(p)]).filter(Boolean).map(esc).join(' · ')}</p>
+    <div class="p2-acts"><button class="btn ghost k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}">${isSaved(id) ? ICONS.heartF : ICONS.heart}<span>${S.lang === 'ko' ? (p.shop ? '맛집 저장' : '여행지 저장') : esc(T.saveBtn)}</span></button></div>
     ${navLinks(p)}
     ${nearHtml ? `<h3 class="p2-h">${esc(D.near)}</h3><div class="p2-nears">${nearHtml}</div>` : ''}
     ${KOFF() ? '' : p2Posts(lk)}

@@ -1,0 +1,5518 @@
+[
+{
+"id": "eat_hanbakgung",
+"c": "food",
+"r": "incheon",
+"cost": 14000,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "인천 연수구 벚꽃로 114",
+"n": {
+"ko": "한박궁",
+"en": "Hanbakgung",
+"zh": "Hanbakgung",
+"ja": "Hanbakgung"
+},
+"d": {
+"ko": "한정식",
+"en": "Korean set meal",
+"zh": "韩定食",
+"ja": "韓定食"
+},
+"lat": 37.41713,
+"lng": 126.67814,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"막퍼주는 시골집밥 · 한박궁"
+],
+"food": "incheon",
+"hours": "",
+"fee": "한정식 14,000원",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_yeogisonmat",
+"c": "food",
+"r": "incheon",
+"cost": 7900,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "인천 연수구 먼우금로252번길 27-4",
+"n": {
+"ko": "여기손맛국밥",
+"en": "Yeogi Sonmat Gukbap",
+"zh": "Yeogi Sonmat Gukbap",
+"ja": "Yeogi Sonmat Gukbap"
+},
+"d": {
+"ko": "순대국밥",
+"en": "Sundae soup with rice",
+"zh": "血肠汤饭",
+"ja": "スンデクッパ"
+},
+"lat": 37.41916,
+"lng": 126.68094,
+"o": [
+8.0,
+24.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"여기손맛국밥"
+],
+"food": "incheon",
+"hours": "매일 08:00~24:00",
+"fee": "순대국밥 7,900원",
+"tips": [
+"모둠국밥에 곱창이 들어갑니다. 곱창을 싫어하면 일반 순대국밥으로"
+],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_ans_yeonsu",
+"c": "cafe",
+"r": "incheon",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "인천 연수구 청명로3번길 1",
+"n": {
+"ko": "안스베이커리 연수점",
+"en": "Ans Bakery Yeonsu",
+"zh": "Ans Bakery Yeonsu",
+"ja": "Ans Bakery Yeonsu"
+},
+"d": {
+"ko": "베이커리",
+"en": "Bakery",
+"zh": "面包店",
+"ja": "ベーカリー"
+},
+"lat": 37.4164,
+"lng": 126.67387,
+"o": [
+8.0,
+23.0
+],
+"best": "any",
+"meal": null,
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"안스베이커리 연수점"
+],
+"food": "incheon",
+"hours": "매일 08:00~23:00",
+"fee": "",
+"tips": [
+"구름빵, 명장 샌드위치, 빙수가 시그니처",
+"인기 품목은 이른 시간에 소진됩니다"
+],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_forestoutings",
+"c": "cafe",
+"r": "incheon",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "인천 연수구 청량로 145",
+"n": {
+"ko": "포레스트아웃팅스 송도점",
+"en": "Forest Outings Songdo",
+"zh": "Forest Outings Songdo",
+"ja": "Forest Outings Songdo"
+},
+"d": {
+"ko": "베이커리 카페",
+"en": "Bakery café",
+"zh": "面包咖啡馆",
+"ja": "ベーカリーカフェ"
+},
+"lat": 37.42005,
+"lng": 126.65301,
+"o": [
+10.0,
+22.0
+],
+"best": "any",
+"meal": null,
+"h": 1.0,
+"shop": 1,
+"ax": 1,
+"_": {
+"names": [
+"포레스트아웃팅스 송도점"
+],
+"food": "incheon",
+"hours": "매일 10:00~22:00",
+"fee": "",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_namdomakchang",
+"c": "food",
+"r": "incheon",
+"cost": 16000,
+"rsv": false,
+"closed": [
+0
+],
+"prem": false,
+"st": "인천 연수구 청능대로53번길 28",
+"n": {
+"ko": "남도막창구이",
+"en": "Namdo Makchang",
+"zh": "Namdo Makchang",
+"ja": "Namdo Makchang"
+},
+"d": {
+"ko": "막창구이",
+"en": "Grilled makchang (beef or pork tripe)",
+"zh": "烤肥肠",
+"ja": "マクチャン焼き"
+},
+"lat": 37.4186,
+"lng": 126.6743,
+"o": [
+14.5,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"ax": 1,
+"_": {
+"names": [
+"남도막창구이"
+],
+"food": "incheon",
+"hours": "월~토 14:30~22:00 · 일 휴무",
+"fee": "돼지막창 16,000원~",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_upan",
+"c": "food",
+"r": "incheon",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "인천 연수구 청량로 61",
+"n": {
+"ko": "우판등심 인천점",
+"en": "Upan Deungsim Incheon",
+"zh": "Upan Deungsim Incheon",
+"ja": "Upan Deungsim Incheon"
+},
+"d": {
+"ko": "한우 생등심",
+"en": "Hanwoo beef sirloin",
+"zh": "韩牛里脊",
+"ja": "韓牛サーロイン"
+},
+"lat": 37.41397,
+"lng": 126.65852,
+"o": [
+11.0,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"pz": 1,
+"_": {
+"names": [
+"우판등심 인천점"
+],
+"food": "incheon",
+"hours": "매일 11:00~22:00",
+"fee": "",
+"tips": [
+"룸은 미리 예약해야 합니다"
+],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 우판등심 인천점",
+"https://www.ktriptips.com/kor/food/135427"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_yungane",
+"c": "food",
+"r": "incheon",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "인천 연수구 청룡로30번길 2",
+"n": {
+"ko": "윤가네칼국수",
+"en": "Yungane Kalguksu",
+"zh": "Yungane Kalguksu",
+"ja": "Yungane Kalguksu"
+},
+"d": {
+"ko": "바지락칼국수",
+"en": "Clam knife-cut noodles",
+"zh": "蛤蜊刀切面",
+"ja": "アサリカルグクス"
+},
+"lat": 37.42382,
+"lng": 126.65704,
+"o": [
+11.0,
+16.0
+],
+"best": "any",
+"meal": "lunch",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"윤가네칼국수"
+],
+"food": "incheon",
+"hours": "화~일 11:00~16:00 · 월 휴무",
+"fee": "",
+"tips": [
+"주말에는 재료가 떨어져 일찍 닫는 경우가 있으니 늦은 오후 방문은 피할 것",
+"동동주 반 주전자(3,000원)는 메뉴판에 없어서 따로 말해야 합니다"
+],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 윤가네칼국수",
+"https://www.ktriptips.com/kor/food/2907416"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_choegojip",
+"c": "food",
+"r": "incheon",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "인천 연수구 새말로 91",
+"n": {
+"ko": "최고집칼국수 인천점",
+"en": "Choegojip Kalguksu Incheon",
+"zh": "Choegojip Kalguksu Incheon",
+"ja": "Choegojip Kalguksu Incheon"
+},
+"d": {
+"ko": "팥칼국수·바지락칼국수",
+"en": "Red bean and clam knife-cut noodles",
+"zh": "红豆刀切面、蛤蜊刀切面",
+"ja": "小豆カルグクス・アサリカルグクス"
+},
+"lat": 37.41883,
+"lng": 126.67975,
+"o": [
+10.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"최고집칼국수 인천점"
+],
+"food": "incheon",
+"hours": "화~일 10:00~15:00·16:30~20:00 · 월 휴무",
+"fee": "",
+"tips": [
+"주차는 연수역 공영주차장"
+],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_jeongagak",
+"c": "food",
+"r": "incheon",
+"cost": 10000,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "인천 연수구 하모니로 144 A동 2층",
+"n": {
+"ko": "정아각",
+"en": "Jeongagak",
+"zh": "Jeongagak",
+"ja": "Jeongagak"
+},
+"d": {
+"ko": "고기짬뽕",
+"en": "Spicy pork noodle soup",
+"zh": "猪肉炒码面",
+"ja": "豚肉チャンポン"
+},
+"lat": 37.3845,
+"lng": 126.644,
+"o": [
+11.0,
+15.5
+],
+"best": "any",
+"meal": "lunch",
+"h": 1.0,
+"shop": 1,
+"ax": 1,
+"_": {
+"names": [
+"정아각"
+],
+"food": "incheon",
+"hours": "화~일 11:00~15:30 · 월 휴무",
+"fee": "고기짬뽕 10,000원",
+"tips": [
+"매운 게 걱정되면 주문할 때 태국고추를 빼달라고 하세요",
+"A동 2층입니다. 상가 입구에서 동 표시를 먼저 확인하세요"
+],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_moritos",
+"c": "food",
+"r": "incheon",
+"cost": 15000,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "인천 연수구 송도과학로27번길 55 C동 2층",
+"n": {
+"ko": "모리토스타코스 송도점",
+"en": "Moritos Tacos Songdo",
+"zh": "Moritos Tacos Songdo",
+"ja": "Moritos Tacos Songdo"
+},
+"d": {
+"ko": "타코",
+"en": "Tacos",
+"zh": "塔可",
+"ja": "タコス"
+},
+"lat": 37.38748,
+"lng": 126.66367,
+"o": [
+11.0,
+21.33
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"모리토스타코스 송도점"
+],
+"food": "incheon",
+"hours": "매일 11:00~21:20",
+"fee": "2인 세트 30,000원",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_godeat",
+"c": "food",
+"r": "incheon",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "인천 연수구 컨벤시아대로 100 602동",
+"n": {
+"ko": "갓잇 송도점",
+"en": "God Eat Songdo",
+"zh": "God Eat Songdo",
+"ja": "God Eat Songdo"
+},
+"d": {
+"ko": "타코",
+"en": "Tacos",
+"zh": "塔可",
+"ja": "タコス"
+},
+"lat": 37.39427,
+"lng": 126.64721,
+"o": [
+11.0,
+21.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"갓잇 송도점GOD EAT"
+],
+"food": "incheon",
+"hours": "매일 11:00~15:00·16:30~21:30",
+"fee": "",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_songdosikdang",
+"c": "food",
+"r": "incheon",
+"cost": 25000,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "인천 연수구 한나루로196번길 8",
+"n": {
+"ko": "송도식당",
+"en": "Songdo Sikdang",
+"zh": "Songdo Sikdang",
+"ja": "Songdo Sikdang"
+},
+"d": {
+"ko": "산낙지 연포탕",
+"en": "Octopus soup",
+"zh": "章鱼清汤",
+"ja": "手長ダコの鍋"
+},
+"lat": 37.4267,
+"lng": 126.6575,
+"o": [
+11.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"ax": 1,
+"_": {
+"names": [
+"송도식당"
+],
+"food": "incheon",
+"hours": "매일 11:00~21:00",
+"fee": "연포탕 1인 25,000원",
+"tips": [
+"연포탕이 부담되면 낙지덮밥이나 산낙지볶음으로 시작하세요",
+"21시 마감이라 늦은 술자리엔 맞지 않습니다"
+],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_wonju_chueo",
+"c": "food",
+"r": "seoul",
+"cost": 14000,
+"rsv": false,
+"closed": [
+0
+],
+"prem": false,
+"st": "서울 강남구 강남대로110길 6",
+"n": {
+"ko": "강남 원주추어탕",
+"en": "Gangnam Wonju Chueotang",
+"zh": "Gangnam Wonju Chueotang",
+"ja": "Gangnam Wonju Chueotang"
+},
+"d": {
+"ko": "추어탕",
+"en": "Loach soup",
+"zh": "泥鳅汤",
+"ja": "どじょう汁"
+},
+"lat": 37.50404,
+"lng": 127.02545,
+"o": [
+9.5,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"강남 원주추어탕"
+],
+"food": "seoul",
+"hours": "월~금 09:30~22:00, 토 09:30~21:00 · 일 휴무",
+"fee": "추어탕 14,000원",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_nongmin",
+"c": "food",
+"r": "seoul",
+"cost": 11000,
+"rsv": false,
+"closed": [
+0
+],
+"prem": false,
+"st": "서울 강남구 선릉로86길 40-4",
+"n": {
+"ko": "농민백암순대 본점",
+"en": "Nongmin Baegam Sundae",
+"zh": "Nongmin Baegam Sundae",
+"ja": "Nongmin Baegam Sundae"
+},
+"d": {
+"ko": "순대국밥",
+"en": "Sundae soup with rice",
+"zh": "血肠汤饭",
+"ja": "スンデクッパ"
+},
+"lat": 37.50374,
+"lng": 127.05306,
+"o": [
+11.17,
+15.5
+],
+"best": "any",
+"meal": "lunch",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"농민백암순대 본점"
+],
+"food": "seoul",
+"hours": "월~금 11:10~21:00, 토 11:10~15:30 · 일 휴무",
+"fee": "순대국밥 11,000원",
+"tips": [
+"특(13,000원)은 고기 양이 늘어납니다",
+"포장이 됩니다"
+],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_jinmi",
+"c": "food",
+"r": "seoul",
+"cost": 15000,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 강남구 학동로 305-3",
+"n": {
+"ko": "진미평양냉면",
+"en": "Jinmi Pyongyang Naengmyeon",
+"zh": "Jinmi Pyongyang Naengmyeon",
+"ja": "Jinmi Pyongyang Naengmyeon"
+},
+"d": {
+"ko": "평양냉면",
+"en": "Pyongyang cold noodles",
+"zh": "平壤冷面",
+"ja": "平壌冷麺"
+},
+"lat": 37.51612,
+"lng": 127.03594,
+"o": [
+11.0,
+21.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"진미평양냉면"
+],
+"food": "seoul",
+"hours": "매일 11:00~21:30",
+"fee": "평양냉면 15,000원",
+"tips": [
+"별관이 코앞에 있어 본관이 차면 그쪽으로 안내됩니다"
+],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 진미평양냉면",
+"https://www.ktriptips.com/kor/food/2782140"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_jungang_haejang",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 강남구 영동대로86길 17",
+"n": {
+"ko": "중앙해장",
+"en": "Jungang Haejang",
+"zh": "Jungang Haejang",
+"ja": "Jungang Haejang"
+},
+"d": {
+"ko": "곱창전골·해장국",
+"en": "Beef tripe hot pot, hangover soup",
+"zh": "牛肠火锅、醒酒汤",
+"ja": "ホルモン鍋・ヘジャングク"
+},
+"lat": 37.50829,
+"lng": 127.06549,
+"o": [
+11.0,
+21.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"중앙해장"
+],
+"food": "seoul",
+"hours": "화~토 24시간, 일 21:30까지, 월 11:00~24:00",
+"fee": "",
+"tips": [
+"곱창전골이 목적이면 저녁 이른 시간에 가세요",
+"육수는 무한리필이고 우동사리가 무료입니다"
+],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_mandujip",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+0
+],
+"prem": false,
+"st": "서울 강남구 압구정로 338",
+"n": {
+"ko": "만두집",
+"en": "Mandujip",
+"zh": "Mandujip",
+"ja": "Mandujip"
+},
+"d": {
+"ko": "만둣국 · 2026 미쉐린 빕 구르망",
+"en": "Dumpling soup · Michelin Bib Gourmand 2026",
+"zh": "饺子汤 · 2026米其林必比登推介",
+"ja": "マンドゥクク · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.5279,
+"lng": 127.03902,
+"o": [
+12.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"만두집"
+],
+"food": "seoul",
+"hours": "월~토 12:00~20:00 · 일 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 만두집",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/mandujip"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_myeonseoul",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+0
+],
+"prem": false,
+"st": "서울 강남구 선릉로 805",
+"n": {
+"ko": "면서울",
+"en": "Myeon Seoul",
+"zh": "Myeon Seoul",
+"ja": "Myeon Seoul"
+},
+"d": {
+"ko": "자가제면 국수 · 2026 미쉐린 빕 구르망",
+"en": "House-made noodles · Michelin Bib Gourmand 2026",
+"zh": "自制面条 · 2026米其林必比登推介",
+"ja": "自家製麺 · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.52413,
+"lng": 127.03898,
+"o": [
+11.0,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"면서울"
+],
+"food": "seoul",
+"hours": "월~금 11:00~15:00·17:00~22:00, 토 10:30~22:00 · 일 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 면서울",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/myeon-seoul"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_gebang",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+0
+],
+"prem": false,
+"st": "서울 강남구 선릉로131길 17",
+"n": {
+"ko": "게방식당",
+"en": "Gebang Sikdang",
+"zh": "Gebang Sikdang",
+"ja": "Gebang Sikdang"
+},
+"d": {
+"ko": "게장 · 2026 미쉐린 빕 구르망",
+"en": "Marinated crab · Michelin Bib Gourmand 2026",
+"zh": "酱蟹 · 2026米其林必比登推介",
+"ja": "ケジャン · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.51728,
+"lng": 127.03944,
+"o": [
+11.5,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"게방식당"
+],
+"food": "seoul",
+"hours": "월~토 11:30~15:00·17:30~21:00 · 일 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 게방식당",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/gebang-sikdang"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_gomtanglab",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 강남구 테헤란로 517 현대백화점 10층",
+"n": {
+"ko": "곰탕랩",
+"en": "Gomtang Lab",
+"zh": "Gomtang Lab",
+"ja": "Gomtang Lab"
+},
+"d": {
+"ko": "곰탕 · 2026 미쉐린 빕 구르망",
+"en": "Beef bone soup · Michelin Bib Gourmand 2026",
+"zh": "牛骨汤 · 2026米其林必比登推介",
+"ja": "コムタン · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.50849,
+"lng": 127.05956,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"곰탕랩"
+],
+"food": "seoul",
+"hours": "",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 곰탕랩",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/gomtang-lab"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_motungi",
+"c": "food",
+"r": "seoul",
+"cost": 8000,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 강남구 테헤란로1길 20",
+"n": {
+"ko": "모퉁이집",
+"en": "Motungijip",
+"zh": "Motungijip",
+"ja": "Motungijip"
+},
+"d": {
+"ko": "떡라면·칼국수",
+"en": "Ramyeon with rice cakes, knife-cut noodles",
+"zh": "年糕拉面、刀切面",
+"ja": "トッラーメン・カルグクス"
+},
+"lat": 37.49966,
+"lng": 127.02781,
+"o": [
+11.0,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"모퉁이집"
+],
+"food": "seoul",
+"hours": "매일 11:00~22:00",
+"fee": "칼국수 8,000원",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_comfortable",
+"c": "cafe",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 용산구 두텁바위로60길 49",
+"n": {
+"ko": "콤포타블 남산",
+"en": "Komfortable Coffee Namsan",
+"zh": "Komfortable Coffee Namsan",
+"ja": "Komfortable Coffee Namsan"
+},
+"d": {
+"ko": "커피",
+"en": "Coffee",
+"zh": "咖啡",
+"ja": "コーヒー"
+},
+"lat": 37.54922,
+"lng": 126.98335,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": null,
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"콤포타블"
+],
+"food": "seoul",
+"hours": "",
+"fee": "",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_theback",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 용산구 신흥로20길 45",
+"n": {
+"ko": "더백푸드트럭",
+"en": "The 100 Food Truck",
+"zh": "The 100 Food Truck",
+"ja": "The 100 Food Truck"
+},
+"d": {
+"ko": "수제버거",
+"en": "Handmade burgers",
+"zh": "手工汉堡",
+"ja": "手作りバーガー"
+},
+"lat": 37.54751,
+"lng": 126.98404,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"더백푸드트럭"
+],
+"food": "seoul",
+"hours": "",
+"fee": "",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_ssangdaepo",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 용산구 청파로 291",
+"n": {
+"ko": "쌍대포소금구이 본점",
+"en": "Ssangdaepo Sogeumgui",
+"zh": "Ssangdaepo Sogeumgui",
+"ja": "Ssangdaepo Sogeumgui"
+},
+"d": {
+"ko": "삼겹살 소금구이",
+"en": "Grilled pork belly",
+"zh": "盐烤五花肉",
+"ja": "サムギョプサル塩焼き"
+},
+"lat": 37.5456,
+"lng": 126.9702,
+"o": [
+10.0,
+24.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"쌍대포소금구이"
+],
+"food": "seoul",
+"hours": "매일 10:00~24:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 쌍대포소금구이 본점",
+"https://www.ktriptips.com/kor/food/2855553"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_ilmijip",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 용산구 후암로 1-1",
+"n": {
+"ko": "일미집",
+"en": "Ilmijip",
+"zh": "Ilmijip",
+"ja": "Ilmijip"
+},
+"d": {
+"ko": "감자탕",
+"en": "Pork backbone stew",
+"zh": "脊骨土豆汤",
+"ja": "カムジャタン"
+},
+"lat": 37.54618,
+"lng": 126.97828,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"일미집"
+],
+"food": "seoul",
+"hours": "",
+"fee": "",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_youhan",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "서울 용산구 대사관로5길 10-5",
+"n": {
+"ko": "유한",
+"en": "Youhan",
+"zh": "Youhan",
+"ja": "Youhan"
+},
+"d": {
+"ko": "태국 음식 · 2026 미쉐린 빕 구르망",
+"en": "Thai · Michelin Bib Gourmand 2026",
+"zh": "泰国菜 · 2026米其林必比登推介",
+"ja": "タイ料理 · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.5348,
+"lng": 127.0008,
+"o": [
+18.0,
+22.0
+],
+"best": "any",
+"meal": "dinner",
+"h": 1.0,
+"shop": 1,
+"pz": 1,
+"ax": 1,
+"_": {
+"names": [
+"유한",
+"유한Youhan"
+],
+"food": "seoul",
+"hours": "화~금 18:00~24:00, 토·일 11:30~15:00·17:00~22:00 · 월 휴무",
+"fee": "",
+"tips": [
+"골목 안쪽이라 처음엔 길을 헤맬 수 있습니다",
+"와인 추천을 요청하면 요리에 맞춰 골라 줍니다"
+],
+"src": [
+[
+"미쉐린 가이드 — 유한",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/youhan"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_alta",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 용산구 보광로 109",
+"n": {
+"ko": "알트에이",
+"en": "Alt.a",
+"zh": "Alt.a",
+"ja": "Alt.a"
+},
+"d": {
+"ko": "비건 중식 · 2026 미쉐린 빕 구르망",
+"en": "Vegan Chinese · Michelin Bib Gourmand 2026",
+"zh": "素食中餐 · 2026米其林必比登推介",
+"ja": "ヴィーガン中華 · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.53263,
+"lng": 126.99444,
+"o": [
+11.5,
+15.0
+],
+"best": "any",
+"meal": "lunch",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"알트에이"
+],
+"food": "seoul",
+"hours": "매일 11:30~15:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 알트에이",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/alt-a"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_ohilje",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+0,
+6
+],
+"prem": false,
+"st": "서울 용산구 한강대로62다길 29",
+"n": {
+"ko": "오일제",
+"en": "Oilje",
+"zh": "Oilje",
+"ja": "Oilje"
+},
+"d": {
+"ko": "들깨 미역국 백반 · 2026 미쉐린 빕 구르망",
+"en": "Perilla seaweed soup set · Michelin Bib Gourmand 2026",
+"zh": "苏子海带汤套餐 · 2026米其林必比登推介",
+"ja": "エゴマわかめスープ定食 · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.53253,
+"lng": 126.97471,
+"o": [
+9.5,
+13.5
+],
+"best": "any",
+"meal": "lunch",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"오일제"
+],
+"food": "seoul",
+"hours": "월~금 09:30~13:30 · 토·일 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 오일제",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/oilje"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_neungdong",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 용산구 한강대로40길 28",
+"n": {
+"ko": "능동미나리",
+"en": "Neungdong Minari",
+"zh": "Neungdong Minari",
+"ja": "Neungdong Minari"
+},
+"d": {
+"ko": "미나리 곰탕 · 2026 미쉐린 빕 구르망",
+"en": "Beef soup with water parsley · Michelin Bib Gourmand 2026",
+"zh": "水芹牛肉汤 · 2026米其林必比登推介",
+"ja": "セリ入りコムタン · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.5301,
+"lng": 126.97077,
+"o": [
+10.0,
+23.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"ax": 1,
+"_": {
+"names": [
+"능동미나리"
+],
+"food": "seoul",
+"hours": "월~금 10:00~23:00, 토·일 09:30~23:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 능동미나리",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/neungdong-minari"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_anam",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 종로구 북촌로5길 10",
+"n": {
+"ko": "안암",
+"en": "Anam",
+"zh": "Anam",
+"ja": "Anam"
+},
+"d": {
+"ko": "돼지국밥 · 2026 미쉐린 빕 구르망",
+"en": "Pork soup with rice · Michelin Bib Gourmand 2026",
+"zh": "猪肉汤饭 · 2026米其林必比登推介",
+"ja": "テジクッパ · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.57943,
+"lng": 126.98448,
+"o": [
+11.5,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"안암"
+],
+"food": "seoul",
+"hours": "월~수 11:30~15:00·17:00~21:00, 목~일 11:30~21:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 안암",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/anam"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_hwangsaengga",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 종로구 북촌로5길 78",
+"n": {
+"ko": "황생가 칼국수",
+"en": "Hwangsaengga Kalguksu",
+"zh": "Hwangsaengga Kalguksu",
+"ja": "Hwangsaengga Kalguksu"
+},
+"d": {
+"ko": "칼국수·만두 · 2026 미쉐린 빕 구르망",
+"en": "Knife-cut noodles, dumplings · Michelin Bib Gourmand 2026",
+"zh": "刀切面、饺子 · 2026米其林必比登推介",
+"ja": "カルグクス・マンドゥ · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.58014,
+"lng": 126.98068,
+"o": [
+11.0,
+21.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"황생가 칼국수"
+],
+"food": "seoul",
+"hours": "매일 11:00~21:30",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 황생가 칼국수",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/hwangsaengga-kalguksu"
+],
+[
+"K-TRIP TIPS(한국관광공사 자료) — 황생가 칼국수",
+"https://www.ktriptips.com/kor/food/837020"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_samcheong",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 종로구 삼청로 101-1",
+"n": {
+"ko": "삼청동 수제비",
+"en": "Samcheongdong Sujebi",
+"zh": "Samcheongdong Sujebi",
+"ja": "Samcheongdong Sujebi"
+},
+"d": {
+"ko": "수제비 · 2026 미쉐린 빕 구르망",
+"en": "Hand-torn dough soup · Michelin Bib Gourmand 2026",
+"zh": "面片汤 · 2026米其林必比登推介",
+"ja": "スジェビ · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.58454,
+"lng": 126.98193,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"삼청동 수제비"
+],
+"food": "seoul",
+"hours": "매일 11:00~20:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 삼청동 수제비",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/samcheongdong-sujebi"
+],
+[
+"K-TRIP TIPS(한국관광공사 자료) — 삼청동 수제비",
+"https://www.ktriptips.com/kor/food/402994"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_gung",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 종로구 인사동10길 11-3",
+"n": {
+"ko": "개성만두 궁",
+"en": "Gaeseong Mandu Koong",
+"zh": "Gaeseong Mandu Koong",
+"ja": "Gaeseong Mandu Koong"
+},
+"d": {
+"ko": "개성만두 · 2026 미쉐린 빕 구르망",
+"en": "Gaeseong-style dumplings · Michelin Bib Gourmand 2026",
+"zh": "开城饺子 · 2026米其林必比登推介",
+"ja": "開城マンドゥ · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.57429,
+"lng": 126.9854,
+"o": [
+11.5,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"개성만두 궁"
+],
+"food": "seoul",
+"hours": "월~금 11:30~15:00·16:00~20:30, 토 11:30~21:00, 일 11:30~20:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 개성만두 궁",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/gaeseong-mandu-koong"
+],
+[
+"K-TRIP TIPS(한국관광공사 자료) — 개성만두 궁",
+"https://www.ktriptips.com/kor/food/398373"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_mijin",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 종로구 종로 19 르메이에르 1층",
+"n": {
+"ko": "미진",
+"en": "Mijin",
+"zh": "Mijin",
+"ja": "Mijin"
+},
+"d": {
+"ko": "냉메밀국수 · 2026 미쉐린 빕 구르망",
+"en": "Cold buckwheat noodles · Michelin Bib Gourmand 2026",
+"zh": "冷荞麦面 · 2026米其林必比登推介",
+"ja": "冷やしそば · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.57085,
+"lng": 126.97988,
+"o": [
+10.5,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"미진"
+],
+"food": "seoul",
+"hours": "매일 10:30~21:00",
+"fee": "",
+"tips": [
+"르메이에르 종로타운 1층입니다"
+],
+"src": [
+[
+"미쉐린 가이드 — 미진",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/mijin"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_horapa",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": true,
+"closed": [
+0,
+1
+],
+"prem": false,
+"st": "서울 종로구 자하문로 37-1 2층",
+"n": {
+"ko": "호라파",
+"en": "Horapa",
+"zh": "Horapa",
+"ja": "Horapa"
+},
+"d": {
+"ko": "태국 음식 · 2026 미쉐린 빕 구르망",
+"en": "Thai · Michelin Bib Gourmand 2026",
+"zh": "泰国菜 · 2026米其林必比登推介",
+"ja": "タイ料理 · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.5794,
+"lng": 126.9712,
+"o": [
+11.5,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"ax": 1,
+"_": {
+"names": [
+"호라파"
+],
+"food": "seoul",
+"hours": "화~토 11:30~15:00·18:00~22:00 · 일·월 휴무",
+"fee": "",
+"tips": [
+"좌석이 적어 예약이 사실상 필요합니다"
+],
+"src": [
+[
+"미쉐린 가이드 — 호라파",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/horapa"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_yonggeumok",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+0
+],
+"prem": false,
+"st": "서울 종로구 자하문로 41-2",
+"n": {
+"ko": "용금옥",
+"en": "Yonggeumok",
+"zh": "Yonggeumok",
+"ja": "Yonggeumok"
+},
+"d": {
+"ko": "추어탕 · 2026 미쉐린 빕 구르망",
+"en": "Loach soup · Michelin Bib Gourmand 2026",
+"zh": "泥鳅汤 · 2026米其林必比登推介",
+"ja": "どじょう汁 · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.5797,
+"lng": 126.9711,
+"o": [
+11.5,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"ax": 1,
+"_": {
+"names": [
+"용금옥"
+],
+"food": "seoul",
+"hours": "월~금 11:30~15:00·17:00~21:00, 토 11:30~20:00 · 일 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 용금옥",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/yonggeumok"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_andeok",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+1,
+2
+],
+"prem": false,
+"st": "서울 종로구 자하문로17길 18",
+"n": {
+"ko": "안덕",
+"en": "Andeok",
+"zh": "Andeok",
+"ja": "Andeok"
+},
+"d": {
+"ko": "냉국수·만둣국 · 2026 미쉐린 빕 구르망",
+"en": "Cold noodles, dumpling soup · Michelin Bib Gourmand 2026",
+"zh": "冷面条、饺子汤 · 2026米其林必比登推介",
+"ja": "冷麺・マンドゥクク · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.5815,
+"lng": 126.9688,
+"o": [
+11.5,
+15.0
+],
+"best": "any",
+"meal": "lunch",
+"h": 1.0,
+"shop": 1,
+"ax": 1,
+"_": {
+"names": [
+"안덕"
+],
+"food": "seoul",
+"hours": "수~일 11:30~15:00 · 월·화 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 안덕",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/andeok"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_halmaejip",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "서울 종로구 사직로12길 1-5",
+"n": {
+"ko": "할매집",
+"en": "Halmaejip",
+"zh": "Halmaejip",
+"ja": "Halmaejip"
+},
+"d": {
+"ko": "족발 · 2026 미쉐린 빕 구르망",
+"en": "Braised pig's trotters · Michelin Bib Gourmand 2026",
+"zh": "酱猪蹄 · 2026米其林必比登推介",
+"ja": "チョッパル · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.57565,
+"lng": 126.97142,
+"o": [
+17.0,
+21.0
+],
+"best": "any",
+"meal": "dinner",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"할매집"
+],
+"food": "seoul",
+"hours": "화 17:00~21:00, 수~일 11:50~14:00·17:00~21:00 · 월 휴무",
+"fee": "",
+"tips": [
+"골목 안이라 찾기가 조금 어렵습니다"
+],
+"src": [
+[
+"미쉐린 가이드 — 할매집",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/halmaejip"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_daeseongjip",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+0
+],
+"prem": false,
+"st": "서울 종로구 사직로 5",
+"n": {
+"ko": "대성집",
+"en": "Daesungjip",
+"zh": "Daesungjip",
+"ja": "Daesungjip"
+},
+"d": {
+"ko": "도가니탕 · 2026 미쉐린 빕 구르망",
+"en": "Ox knee soup · Michelin Bib Gourmand 2026",
+"zh": "牛膝汤 · 2026米其林必比登推介",
+"ja": "トガニタン · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.57268,
+"lng": 126.9609,
+"o": [
+10.5,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"대성집"
+],
+"food": "seoul",
+"hours": "월~금 10:30~14:30·17:00~20:00, 토 10:30~14:00·17:00~19:00 · 일 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 대성집",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/daesungjip"
+],
+[
+"K-TRIP TIPS(한국관광공사 자료) — 대성집",
+"https://www.ktriptips.com/kor/food/2438867"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_jaha",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "서울 종로구 백석동길 12",
+"n": {
+"ko": "자하 손만두",
+"en": "Jaha Son Mandu",
+"zh": "Jaha Son Mandu",
+"ja": "Jaha Son Mandu"
+},
+"d": {
+"ko": "만두 · 2026 미쉐린 빕 구르망",
+"en": "Dumplings · Michelin Bib Gourmand 2026",
+"zh": "饺子 · 2026米其林必比登推介",
+"ja": "餃子(マンドゥ) · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.59315,
+"lng": 126.96601,
+"o": [
+11.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"pz": 1,
+"_": {
+"names": [
+"자하 손만두"
+],
+"food": "seoul",
+"hours": "화~일 11:00~21:00 · 월 휴무",
+"fee": "",
+"tips": [
+"부암동 언덕이라 버스·택시가 편합니다"
+],
+"src": [
+[
+"미쉐린 가이드 — 자하 손만두",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/jaha-son-mandu"
+],
+[
+"K-TRIP TIPS(한국관광공사 자료) — 자하 손만두",
+"https://www.ktriptips.com/kor/food/834669"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_wooraeok",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "서울 중구 창경궁로 62-29",
+"n": {
+"ko": "우래옥",
+"en": "Woo Lae Oak",
+"zh": "Woo Lae Oak",
+"ja": "Woo Lae Oak"
+},
+"d": {
+"ko": "평양냉면 · 2026 미쉐린 빕 구르망",
+"en": "Pyongyang cold noodles · Michelin Bib Gourmand 2026",
+"zh": "平壤冷面 · 2026米其林必比登推介",
+"ja": "平壌冷麺 · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.56822,
+"lng": 126.99882,
+"o": [
+11.5,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"우래옥"
+],
+"food": "seoul",
+"hours": "화~일 11:30~21:00 · 월 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 우래옥",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/woo-lae-oak"
+],
+[
+"K-TRIP TIPS(한국관광공사 자료) — 우래옥",
+"https://www.ktriptips.com/kor/food/133339"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_pildong",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+0
+],
+"prem": false,
+"st": "서울 중구 서애로 26",
+"n": {
+"ko": "필동면옥",
+"en": "Pildong Myeonok",
+"zh": "Pildong Myeonok",
+"ja": "Pildong Myeonok"
+},
+"d": {
+"ko": "평양냉면 · 2026 미쉐린 빕 구르망",
+"en": "Pyongyang cold noodles · Michelin Bib Gourmand 2026",
+"zh": "平壤冷面 · 2026米其林必比登推介",
+"ja": "平壌冷麺 · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.56039,
+"lng": 126.997,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"필동면옥"
+],
+"food": "seoul",
+"hours": "월~토 11:00~15:00·17:00~20:00 · 일 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 필동면옥",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/pildong-myeonok"
+],
+[
+"K-TRIP TIPS(한국관광공사 자료) — 필동면옥",
+"https://www.ktriptips.com/kor/food/403081"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_yurimmyeon",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+0
+],
+"prem": false,
+"st": "서울 중구 서소문로 139-1",
+"n": {
+"ko": "유림면",
+"en": "Yurimmyeon",
+"zh": "Yurimmyeon",
+"ja": "Yurimmyeon"
+},
+"d": {
+"ko": "메밀국수 · 2026 미쉐린 빕 구르망",
+"en": "Buckwheat noodles · Michelin Bib Gourmand 2026",
+"zh": "荞麦面 · 2026米其林必比登推介",
+"ja": "そば · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.5642,
+"lng": 126.97607,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"유림면"
+],
+"food": "seoul",
+"hours": "월~토 11:00~20:00 · 일 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 유림면",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/yurimmyeon"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_seoryeong",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 중구 소월로 10",
+"n": {
+"ko": "서령",
+"en": "Seoryung",
+"zh": "Seoryung",
+"ja": "Seoryung"
+},
+"d": {
+"ko": "메밀국수 · 2026 미쉐린 빕 구르망",
+"en": "Buckwheat noodles · Michelin Bib Gourmand 2026",
+"zh": "荞麦面 · 2026米其林必比登推介",
+"ja": "そば · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.55852,
+"lng": 126.97545,
+"o": [
+11.0,
+21.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"서령"
+],
+"food": "seoul",
+"hours": "매일 11:00~21:30",
+"fee": "",
+"tips": [
+"남대문시장·서울역에서 걸어서 갈 수 있습니다"
+],
+"src": [
+[
+"미쉐린 가이드 — 서령",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/seoryung"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_geumdwaeji",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 중구 다산로 149",
+"n": {
+"ko": "금돼지식당",
+"en": "Geumdwaeji Sikdang",
+"zh": "Geumdwaeji Sikdang",
+"ja": "Geumdwaeji Sikdang"
+},
+"d": {
+"ko": "돼지고기 구이 · 2026 미쉐린 빕 구르망",
+"en": "Pork barbecue · Michelin Bib Gourmand 2026",
+"zh": "烤猪肉 · 2026米其林必比登推介",
+"ja": "豚焼肉 · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.55714,
+"lng": 127.01181,
+"o": [
+11.5,
+23.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"금돼지식당"
+],
+"food": "seoul",
+"hours": "매일 11:30~23:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 금돼지식당",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/geumdwaeji-sikdang"
+],
+[
+"K-TRIP TIPS(한국관광공사 자료) — 금돼지식당",
+"https://www.ktriptips.com/kor/food/2778424"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_suzu",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 중구 동호로12길 98",
+"n": {
+"ko": "소바키리 스즈",
+"en": "Sobakeeri Suzu",
+"zh": "Sobakeeri Suzu",
+"ja": "Sobakeeri Suzu"
+},
+"d": {
+"ko": "소바 · 2026 미쉐린 빕 구르망",
+"en": "Soba · Michelin Bib Gourmand 2026",
+"zh": "日式荞麦面 · 2026米其林必比登推介",
+"ja": "そば · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.55949,
+"lng": 127.01243,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"소바키리 스즈"
+],
+"food": "seoul",
+"hours": "",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 소바키리 스즈",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/sobakeeri-suzu"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_gosari",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+0,
+1
+],
+"prem": false,
+"st": "서울 중구 퇴계로85길 12-10",
+"n": {
+"ko": "고사리 익스프레스",
+"en": "Gosari Express",
+"zh": "Gosari Express",
+"ja": "Gosari Express"
+},
+"d": {
+"ko": "채식 · 2026 미쉐린 빕 구르망",
+"en": "Vegan · Michelin Bib Gourmand 2026",
+"zh": "素食 · 2026米其林必比登推介",
+"ja": "ヴィーガン · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.56691,
+"lng": 127.01952,
+"o": [
+11.0,
+20.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"고사리 익스프레스"
+],
+"food": "seoul",
+"hours": "화~금 11:00~14:00·17:00~20:30, 토 11:00~20:30 · 일·월 휴무",
+"fee": "",
+"tips": [
+"시장 안에 있어 붉은 차양을 찾으면 됩니다"
+],
+"src": [
+[
+"미쉐린 가이드 — 고사리 익스프레스",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/gosari-express"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_mapook",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 마포구 토정로 312",
+"n": {
+"ko": "마포옥",
+"en": "Mapo Ok",
+"zh": "Mapo Ok",
+"ja": "Mapo Ok"
+},
+"d": {
+"ko": "설렁탕 · 2026 미쉐린 빕 구르망",
+"en": "Seolleongtang (ox bone soup) · Michelin Bib Gourmand 2026",
+"zh": "雪浓汤 · 2026米其林必比登推介",
+"ja": "ソルロンタン · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.53988,
+"lng": 126.94335,
+"o": [
+7.0,
+17.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"마포옥"
+],
+"food": "seoul",
+"hours": "월~금 07:00~21:00, 토·일 07:00~17:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 마포옥",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/mapo-ok"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_yeokjeon",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 마포구 토정로37길 47",
+"n": {
+"ko": "역전회관",
+"en": "Yukjeon Hoekwan",
+"zh": "Yukjeon Hoekwan",
+"ja": "Yukjeon Hoekwan"
+},
+"d": {
+"ko": "바싹불고기 · 2026 미쉐린 빕 구르망",
+"en": "Crispy grilled bulgogi · Michelin Bib Gourmand 2026",
+"zh": "干烤烤肉 · 2026米其林必比登推介",
+"ja": "パサップルコギ · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.54293,
+"lng": 126.94698,
+"o": [
+11.0,
+21.33
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"pz": 1,
+"_": {
+"names": [
+"역전회관"
+],
+"food": "seoul",
+"hours": "월~금 11:00~15:00·17:00~21:50, 토·일 11:00~15:00·16:30~21:20",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 역전회관",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/yukjeon-hoekwan"
+],
+[
+"K-TRIP TIPS(한국관광공사 자료) — 역전회관",
+"https://www.ktriptips.com/kor/food/2438633"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_hwanggeum",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 마포구 마포대로16길 9",
+"n": {
+"ko": "황금콩밭",
+"en": "Hwanggeum Kongbat",
+"zh": "Hwanggeum Kongbat",
+"ja": "Hwanggeum Kongbat"
+},
+"d": {
+"ko": "두부 요리 · 2026 미쉐린 빕 구르망",
+"en": "Tofu dishes · Michelin Bib Gourmand 2026",
+"zh": "豆腐料理 · 2026米其林必比登推介",
+"ja": "豆腐料理 · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.55095,
+"lng": 126.95669,
+"o": [
+11.5,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"황금콩밭"
+],
+"food": "seoul",
+"hours": "월~금 11:30~21:00, 토·일 11:00~21:00",
+"fee": "",
+"tips": [
+"공덕역에서 걸어서 갈 수 있습니다"
+],
+"src": [
+[
+"미쉐린 가이드 — 황금콩밭",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/hwanggeum-kongbat"
+],
+[
+"K-TRIP TIPS(한국관광공사 자료) — 황금콩밭",
+"https://www.ktriptips.com/kor/food/2709706"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_okdongsik",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 마포구 양화로7길 44-10",
+"n": {
+"ko": "옥동식",
+"en": "Okdongsik",
+"zh": "Okdongsik",
+"ja": "Okdongsik"
+},
+"d": {
+"ko": "돼지국밥 · 2026 미쉐린 빕 구르망",
+"en": "Pork soup with rice · Michelin Bib Gourmand 2026",
+"zh": "猪肉汤饭 · 2026米其林必比登推介",
+"ja": "テジクッパ · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.55265,
+"lng": 126.91449,
+"o": [
+11.0,
+20.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"옥동식"
+],
+"food": "seoul",
+"hours": "월~금 11:00~15:00·17:00~22:00, 토·일 11:00~20:30",
+"fee": "",
+"tips": [
+"좌석 10석, 하루 판매량이 정해져 있습니다"
+],
+"src": [
+[
+"미쉐린 가이드 — 옥동식",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/okdongsik"
+],
+[
+"K-TRIP TIPS(한국관광공사 자료) — 옥동식",
+"https://www.ktriptips.com/kor/food/2871220"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_hapjeongok",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+0
+],
+"prem": false,
+"st": "서울 마포구 양화로1길 21 2층",
+"n": {
+"ko": "합정옥",
+"en": "Hapjeongok",
+"zh": "Hapjeongok",
+"ja": "Hapjeongok"
+},
+"d": {
+"ko": "곰탕 · 2026 미쉐린 빕 구르망",
+"en": "Beef bone soup · Michelin Bib Gourmand 2026",
+"zh": "牛骨汤 · 2026米其林必比登推介",
+"ja": "コムタン · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.54959,
+"lng": 126.91046,
+"o": [
+11.0,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"합정옥"
+],
+"food": "seoul",
+"hours": "월~토 11:00~22:00 · 일 휴무",
+"fee": "",
+"tips": [
+"재료가 떨어지면 일찍 문을 닫습니다"
+],
+"src": [
+[
+"미쉐린 가이드 — 합정옥",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/hapjeongok"
+],
+[
+"K-TRIP TIPS(한국관광공사 자료) — 합정옥",
+"https://www.ktriptips.com/kor/food/2871395"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_mipildam",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+1,
+2
+],
+"prem": false,
+"st": "서울 마포구 성지3길 22",
+"n": {
+"ko": "미필담",
+"en": "Mipildam",
+"zh": "Mipildam",
+"ja": "Mipildam"
+},
+"d": {
+"ko": "만둣국 · 2026 미쉐린 빕 구르망",
+"en": "Dumpling soup · Michelin Bib Gourmand 2026",
+"zh": "饺子汤 · 2026米其林必比登推介",
+"ja": "マンドゥクク · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.54662,
+"lng": 126.91421,
+"o": [
+11.5,
+20.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"미필담"
+],
+"food": "seoul",
+"hours": "수~일 11:30~14:30·17:30~20:30 · 월·화 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 미필담",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/mipildam"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_jinjin",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 마포구 월드컵북로1길 60",
+"n": {
+"ko": "진진",
+"en": "Jin Jin",
+"zh": "Jin Jin",
+"ja": "Jin Jin"
+},
+"d": {
+"ko": "중식 · 2026 미쉐린 빕 구르망",
+"en": "Chinese · Michelin Bib Gourmand 2026",
+"zh": "中餐 · 2026米其林必比登推介",
+"ja": "中華料理 · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.55376,
+"lng": 126.91842,
+"o": [
+12.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"pz": 1,
+"ax": 1,
+"_": {
+"names": [
+"진진"
+],
+"food": "seoul",
+"hours": "월~토 11:30~15:00·17:00~21:00, 일 12:00~15:00·17:00~21:30",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 진진",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/jin-jin"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_baseisnice",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": true,
+"closed": [
+1
+],
+"prem": false,
+"st": "서울 마포구 도화2길 20",
+"n": {
+"ko": "베이스 이즈 나이스",
+"en": "Base is Nice",
+"zh": "Base is Nice",
+"ja": "Base is Nice"
+},
+"d": {
+"ko": "채소 요리 · 2026 미쉐린 빕 구르망",
+"en": "Vegetable-focused Korean · Michelin Bib Gourmand 2026",
+"zh": "蔬菜韩餐 · 2026米其林必比登推介",
+"ja": "野菜の韓国料理 · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.53962,
+"lng": 126.94911,
+"o": [
+11.0,
+15.0
+],
+"best": "any",
+"meal": "lunch",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"베이스 이즈 나이스"
+],
+"food": "seoul",
+"hours": "화~일 11:00~15:00 · 월 휴무",
+"fee": "",
+"tips": [
+"예약이 필수입니다"
+],
+"src": [
+[
+"미쉐린 가이드 — 베이스 이즈 나이스",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/base-is-nice"
+],
+[
+"K-TRIP TIPS(한국관광공사 자료) — 베이스 이즈 나이스",
+"https://www.ktriptips.com/kor/food/2931861"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_oreno",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 마포구 독막로8길 16",
+"n": {
+"ko": "오레노 라멘",
+"en": "Oreno Ramen",
+"zh": "Oreno Ramen",
+"ja": "Oreno Ramen"
+},
+"d": {
+"ko": "닭 파이탄 라멘 · 2026 미쉐린 빕 구르망",
+"en": "Chicken paitan ramen · Michelin Bib Gourmand 2026",
+"zh": "鸡白汤拉面 · 2026米其林必比登推介",
+"ja": "鶏白湯ラーメン · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.5472,
+"lng": 126.918,
+"o": [
+11.0,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"ax": 1,
+"_": {
+"names": [
+"오레노 라멘"
+],
+"food": "seoul",
+"hours": "매일 11:00~22:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 오레노 라멘",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/oreno-ramen"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_damtaek",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 마포구 동교로12안길 51",
+"n": {
+"ko": "담택",
+"en": "Damtaek",
+"zh": "Damtaek",
+"ja": "Damtaek"
+},
+"d": {
+"ko": "시오 라멘 · 2026 미쉐린 빕 구르망",
+"en": "Shio ramen · Michelin Bib Gourmand 2026",
+"zh": "盐味拉面 · 2026米其林必比登推介",
+"ja": "塩ラーメン · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.55445,
+"lng": 126.91516,
+"o": [
+11.5,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"담택"
+],
+"food": "seoul",
+"hours": "매일 11:30~21:00 (화~토 15:00~17:00 쉬는 시간)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 담택",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/damtaek"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_sarukame",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 마포구 연남로 15",
+"n": {
+"ko": "사루카메",
+"en": "Sarukame",
+"zh": "Sarukame",
+"ja": "Sarukame"
+},
+"d": {
+"ko": "라멘 · 2026 미쉐린 빕 구르망",
+"en": "Ramen · Michelin Bib Gourmand 2026",
+"zh": "日式拉面 · 2026米其林必比登推介",
+"ja": "ラーメン · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.56107,
+"lng": 126.92268,
+"o": [
+11.5,
+20.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"사루카메"
+],
+"food": "seoul",
+"hours": "매일 11:30~15:00·17:30~20:30",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 사루카메",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/sarukame"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_nishimura",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 마포구 동교로 265 4층",
+"n": {
+"ko": "니시무라멘",
+"en": "Nishimuramen",
+"zh": "Nishimuramen",
+"ja": "Nishimuramen"
+},
+"d": {
+"ko": "라멘 · 2026 미쉐린 빕 구르망",
+"en": "Ramen · Michelin Bib Gourmand 2026",
+"zh": "日式拉面 · 2026米其林必比登推介",
+"ja": "ラーメン · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.56337,
+"lng": 126.92527,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"니시무라멘"
+],
+"food": "seoul",
+"hours": "",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 니시무라멘",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/nishimuramen"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_kyodaiya",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "서울 마포구 성지길 39",
+"n": {
+"ko": "교다이야",
+"en": "Kyodaiya",
+"zh": "Kyodaiya",
+"ja": "Kyodaiya"
+},
+"d": {
+"ko": "사누키 우동 · 2026 미쉐린 빕 구르망",
+"en": "Sanuki udon · Michelin Bib Gourmand 2026",
+"zh": "赞岐乌冬面 · 2026米其林必比登推介",
+"ja": "讃岐うどん · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.54686,
+"lng": 126.91321,
+"o": [
+11.0,
+20.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"교다이야"
+],
+"food": "seoul",
+"hours": "화~일 11:00~15:00·17:00~20:30 · 월 휴무",
+"fee": "",
+"tips": [
+"합정역 근처 주택가에 있습니다"
+],
+"src": [
+[
+"미쉐린 가이드 — 교다이야",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/kyodaiya"
+],
+[
+"K-TRIP TIPS(한국관광공사 자료) — 교다이야",
+"https://www.ktriptips.com/kor/food/2853890"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_nanmyeonbang",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+2
+],
+"prem": false,
+"st": "서울 마포구 동교로12길 16",
+"n": {
+"ko": "서교난면방",
+"en": "Seokyo Nanmyunbang",
+"zh": "Seokyo Nanmyunbang",
+"ja": "Seokyo Nanmyunbang"
+},
+"d": {
+"ko": "난면 · 2026 미쉐린 빕 구르망",
+"en": "Egg noodles · Michelin Bib Gourmand 2026",
+"zh": "鸡蛋面 · 2026米其林必比登推介",
+"ja": "卵麺 · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.55359,
+"lng": 126.91232,
+"o": [
+11.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"서교난면방"
+],
+"food": "seoul",
+"hours": "월·수~금 11:00~15:00·17:30~21:00, 토·일 11:00~15:00·17:00~21:00 · 화 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 서교난면방",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/seokyonanmyunbang"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_ggupdang",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 서초구 강남대로 615",
+"n": {
+"ko": "꿉당",
+"en": "Ggupdang",
+"zh": "Ggupdang",
+"ja": "Ggupdang"
+},
+"d": {
+"ko": "목살 구이 · 2026 미쉐린 빕 구르망",
+"en": "Grilled pork neck · Michelin Bib Gourmand 2026",
+"zh": "烤猪颈肉 · 2026米其林必比登推介",
+"ja": "豚肩ロース焼き · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.5166,
+"lng": 127.019,
+"o": [
+15.0,
+22.83
+],
+"best": "any",
+"meal": "dinner",
+"h": 1.0,
+"shop": 1,
+"pz": 1,
+"ax": 1,
+"_": {
+"names": [
+"꿉당"
+],
+"food": "seoul",
+"hours": "월~금 15:00~22:50, 토·일 12:00~22:50",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 꿉당",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/ggupdang"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_imbyeongju",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "서울 서초구 강남대로37길 65",
+"n": {
+"ko": "임병주 산동 칼국수",
+"en": "Limbyungjoo Sandong Kalguksu",
+"zh": "Limbyungjoo Sandong Kalguksu",
+"ja": "Limbyungjoo Sandong Kalguksu"
+},
+"d": {
+"ko": "칼국수 · 2026 미쉐린 빕 구르망",
+"en": "Knife-cut noodles · Michelin Bib Gourmand 2026",
+"zh": "刀切面 · 2026米其林必比登推介",
+"ja": "カルグクス · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.48459,
+"lng": 127.03002,
+"o": [
+11.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"임병주 산동 칼국수"
+],
+"food": "seoul",
+"hours": "화~금 11:00~21:30, 토·일 11:00~21:00 · 월 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 임병주 산동 칼국수",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/limbyungjoo-sandong-kalguksu"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_subaru",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "서울 서초구 방배중앙로21길 7",
+"n": {
+"ko": "스바루",
+"en": "Subaru",
+"zh": "Subaru",
+"ja": "Subaru"
+},
+"d": {
+"ko": "소바 · 2026 미쉐린 빕 구르망",
+"en": "Soba · Michelin Bib Gourmand 2026",
+"zh": "日式荞麦面 · 2026米其林必比登推介",
+"ja": "そば · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.4925,
+"lng": 126.9861,
+"o": [
+11.5,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"ax": 1,
+"_": {
+"names": [
+"스바루"
+],
+"food": "seoul",
+"hours": "화~일 11:30~15:00·17:30~21:00 · 월 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 스바루",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/subaru"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_yangyang",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 서초구 동광로15길 10",
+"n": {
+"ko": "양양 메밀 막국수",
+"en": "Yangyang Memil Makguksu",
+"zh": "Yangyang Memil Makguksu",
+"ja": "Yangyang Memil Makguksu"
+},
+"d": {
+"ko": "막국수 · 2026 미쉐린 빕 구르망",
+"en": "Buckwheat makguksu noodles · Michelin Bib Gourmand 2026",
+"zh": "荞麦凉面 · 2026米其林必比登推介",
+"ja": "マッククス · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.4927,
+"lng": 126.9881,
+"o": [
+11.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"ax": 1,
+"_": {
+"names": [
+"양양 메밀 막국수"
+],
+"food": "seoul",
+"hours": "매일 11:00~15:00·17:00~21:00",
+"fee": "",
+"tips": [
+"11월에 김장으로 쉬는 기간이 있다고 안내돼 있어 확인이 필요합니다"
+],
+"src": [
+[
+"미쉐린 가이드 — 양양 메밀 막국수",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/yangyang-memil-makguksu"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_samgyejangin",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 서초구 반포대로28길 56-3",
+"n": {
+"ko": "3대 삼계장인",
+"en": "3Dae Samgyejangin",
+"zh": "3Dae Samgyejangin",
+"ja": "3Dae Samgyejangin"
+},
+"d": {
+"ko": "삼계탕 · 2026 미쉐린 빕 구르망",
+"en": "Ginseng chicken soup · Michelin Bib Gourmand 2026",
+"zh": "参鸡汤 · 2026米其林必比登推介",
+"ja": "サムゲタン · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.49136,
+"lng": 127.01159,
+"o": [
+10.75,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"3대 삼계장인"
+],
+"food": "seoul",
+"hours": "매일 10:45~22:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 3대 삼계장인",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/3rd-samgyetang"
+],
+[
+"K-TRIP TIPS(한국관광공사 자료) — 3대 삼계장인",
+"https://www.ktriptips.com/kor/food/2855762"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_gyewol",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 성동구 성덕정3길 8",
+"n": {
+"ko": "계월",
+"en": "Kyewol Gomtang",
+"zh": "Kyewol Gomtang",
+"ja": "Kyewol Gomtang"
+},
+"d": {
+"ko": "닭곰탕 · 2026 미쉐린 빕 구르망",
+"en": "Chicken soup with rice · Michelin Bib Gourmand 2026",
+"zh": "鸡肉汤 · 2026米其林必比登推介",
+"ja": "タッコムタン · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.53954,
+"lng": 127.04758,
+"o": [
+11.0,
+20.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"계월"
+],
+"food": "seoul",
+"hours": "매일 11:00~14:30·17:00~20:30",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 계월",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/kyewol-gomtang"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_maetdol",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+0,
+1
+],
+"prem": false,
+"st": "서울 성동구 성덕정길 63",
+"n": {
+"ko": "맷돌",
+"en": "Mattdol",
+"zh": "Mattdol",
+"ja": "Mattdol"
+},
+"d": {
+"ko": "타코 · 2026 미쉐린 빕 구르망",
+"en": "Tacos · Michelin Bib Gourmand 2026",
+"zh": "塔可 · 2026米其林必比登推介",
+"ja": "タコス · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.5381,
+"lng": 127.0506,
+"o": [
+18.0,
+21.0
+],
+"best": "any",
+"meal": "dinner",
+"h": 1.0,
+"shop": 1,
+"ax": 1,
+"_": {
+"names": [
+"맷돌"
+],
+"food": "seoul",
+"hours": "화~토 18:00~21:00 · 일·월 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 맷돌",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/mattdol"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_jeongin",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "서울 영등포구 국회대로76길 10",
+"n": {
+"ko": "정인면옥",
+"en": "Jungin Myeonok",
+"zh": "Jungin Myeonok",
+"ja": "Jungin Myeonok"
+},
+"d": {
+"ko": "평양냉면 · 2026 미쉐린 빕 구르망",
+"en": "Pyongyang cold noodles · Michelin Bib Gourmand 2026",
+"zh": "平壤冷面 · 2026米其林必比登推介",
+"ja": "平壌冷麺 · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.53066,
+"lng": 126.92156,
+"o": [
+11.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"정인면옥"
+],
+"food": "seoul",
+"hours": "월~금 11:00~15:00·17:00~21:15, 토·일 11:00~15:30·17:00~21:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 정인면옥",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/jungin-myeonok"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_hwahaedang",
+"c": "food",
+"r": "seoul",
+"cost": null,
+"rsv": false,
+"closed": [
+0,
+1
+],
+"prem": false,
+"st": "서울 영등포구 국회대로62길 15",
+"n": {
+"ko": "화해당 여의도점",
+"en": "Hwa Hae Dang Yeouido",
+"zh": "Hwa Hae Dang Yeouido",
+"ja": "Hwa Hae Dang Yeouido"
+},
+"d": {
+"ko": "간장게장 · 2026 미쉐린 빕 구르망",
+"en": "Soy-marinated crab · Michelin Bib Gourmand 2026",
+"zh": "酱油蟹 · 2026米其林必比登推介",
+"ja": "カンジャンケジャン · 2026ミシュラン・ビブグルマン"
+},
+"lat": 37.52709,
+"lng": 126.91693,
+"o": [
+11.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"pz": 1,
+"_": {
+"names": [
+"화해당"
+],
+"food": "seoul",
+"hours": "화~토 11:00~15:00·17:30~21:00 · 일·월 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"미쉐린 가이드 — 화해당 여의도점",
+"https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/hwa-hae-dang"
+],
+[
+"K-TRIP TIPS(한국관광공사 자료) — 화해당 여의도점",
+"https://www.ktriptips.com/kor/food/2855255"
+]
+],
+"checked": "2026-11-03"
+}
+},
+{
+"id": "eat_geodae",
+"c": "food",
+"r": "busan",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "부산 해운대구 해운대해변로 163 상가동",
+"n": {
+"ko": "거대곰탕",
+"en": "Geodae Gomtang",
+"zh": "Geodae Gomtang",
+"ja": "Geodae Gomtang"
+},
+"d": {
+"ko": "한우 곰탕",
+"en": "Hanwoo beef soup",
+"zh": "韩牛牛骨汤",
+"ja": "韓牛コムタン"
+},
+"lat": 35.15836,
+"lng": 129.1497,
+"o": [
+7.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"거대곰탕"
+],
+"food": "busan",
+"hours": "매일 07:00~21:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 거대곰탕",
+"https://www.ktriptips.com/kor/food/2904908"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_subyeon",
+"c": "food",
+"r": "busan",
+"cost": 11000,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "부산 해운대구 구남로 39",
+"n": {
+"ko": "수변최고돼지국밥 해운대점",
+"en": "Subyeon Choego Dwaeji Gukbap Haeundae",
+"zh": "Subyeon Choego Dwaeji Gukbap Haeundae",
+"ja": "Subyeon Choego Dwaeji Gukbap Haeundae"
+},
+"d": {
+"ko": "돼지국밥",
+"en": "Pork soup with rice",
+"zh": "猪肉汤饭",
+"ja": "テジクッパ"
+},
+"lat": 35.1606,
+"lng": 129.1614,
+"o": [
+0.0,
+24.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"ax": 1,
+"_": {
+"names": [
+"수변최고돼지국밥 해운대점"
+],
+"food": "busan",
+"hours": "매일 24시간",
+"fee": "돼지국밥 11,000원대",
+"tips": [
+"항정국밥이 이 집의 간판입니다",
+"1층이 차면 2층으로 안내됩니다"
+],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_amsogalbi",
+"c": "food",
+"r": "busan",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "부산 해운대구 해운대해변로 333",
+"n": {
+"ko": "해운대암소갈비집",
+"en": "Haeundae Amso Galbijip",
+"zh": "Haeundae Amso Galbijip",
+"ja": "Haeundae Amso Galbijip"
+},
+"d": {
+"ko": "소갈비",
+"en": "Beef ribs",
+"zh": "烤牛排骨",
+"ja": "牛カルビ"
+},
+"lat": 35.16316,
+"lng": 129.16642,
+"o": [
+11.5,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"pz": 1,
+"_": {
+"names": [
+"해운대암소갈비집"
+],
+"food": "busan",
+"hours": "매일 11:30~15:00·17:00~22:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 해운대암소갈비집",
+"https://www.ktriptips.com/kor/food/133262"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_moemil",
+"c": "food",
+"r": "busan",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "부산 해운대구 마린시티3로 23 2층",
+"n": {
+"ko": "뫼밀집",
+"en": "Moemiljip",
+"zh": "Moemiljip",
+"ja": "Moemiljip"
+},
+"d": {
+"ko": "메밀국수 · 2026 미쉐린 빕 구르망",
+"en": "Buckwheat noodles · Michelin Bib Gourmand 2026",
+"zh": "荞麦面 · 2026米其林必比登推介",
+"ja": "そば · 2026ミシュラン・ビブグルマン"
+},
+"lat": 35.15658,
+"lng": 129.14694,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"뫼밀집"
+],
+"food": "busan",
+"hours": "",
+"fee": "",
+"tips": [
+"오렌지상가 2층입니다. 상가 입구부터 확인하세요"
+],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_buda",
+"c": "food",
+"r": "busan",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "부산 해운대구 중동1로 36",
+"n": {
+"ko": "부다면옥",
+"en": "Buda Myeonok",
+"zh": "Buda Myeonok",
+"ja": "Buda Myeonok"
+},
+"d": {
+"ko": "냉면·수육 · 미쉐린 빕 구르망",
+"en": "Cold noodles, boiled meat slices · Michelin Bib Gourmand",
+"zh": "冷面、白切肉 · 米其林必比登推介",
+"ja": "冷麺・スユク · ミシュラン・ビブグルマン"
+},
+"lat": 35.1623,
+"lng": 129.1632,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"ax": 1,
+"_": {
+"names": [
+"부다면옥"
+],
+"food": "busan",
+"hours": "화~일 11:00~20:00 · 월 휴무",
+"fee": "",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_milmyeon",
+"c": "food",
+"r": "busan",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "부산 해운대구 중동2로10번길 21",
+"n": {
+"ko": "해운대밀면",
+"en": "Haeundae Milmyeon",
+"zh": "Haeundae Milmyeon",
+"ja": "Haeundae Milmyeon"
+},
+"d": {
+"ko": "밀면",
+"en": "Busan wheat noodles",
+"zh": "釜山小麦冷面",
+"ja": "ミルミョン"
+},
+"lat": 35.1634,
+"lng": 129.1657,
+"o": [
+10.67,
+20.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"해운대밀면"
+],
+"food": "busan",
+"hours": "매일 10:40~20:30",
+"fee": "",
+"tips": [
+"온육수를 먼저 마시는 게 순서입니다"
+],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 해운대밀면",
+"https://www.ktriptips.com/kor/food/2903812"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_haemok",
+"c": "food",
+"r": "busan",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "부산 해운대구 구남로24번길 8",
+"n": {
+"ko": "해목",
+"en": "Haemok",
+"zh": "Haemok",
+"ja": "Haemok"
+},
+"d": {
+"ko": "장어덮밥 (히츠마부시) · 미쉐린 빕 구르망",
+"en": "Grilled eel on rice (hitsumabushi) · Michelin Bib Gourmand",
+"zh": "鳗鱼饭（三吃） · 米其林必比登推介",
+"ja": "ひつまぶし · ミシュラン・ビブグルマン"
+},
+"lat": 35.16182,
+"lng": 129.15965,
+"o": [
+11.0,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"pz": 1,
+"_": {
+"names": [
+"해목"
+],
+"food": "busan",
+"hours": "매일 11:00~22:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 해목",
+"https://www.ktriptips.com/kor/food/2786766"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_nagahama",
+"c": "food",
+"r": "busan",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "부산 해운대구 우동1로 57 1층",
+"n": {
+"ko": "나가하마만게츠",
+"en": "Nagahama Mangetsu",
+"zh": "Nagahama Mangetsu",
+"ja": "Nagahama Mangetsu"
+},
+"d": {
+"ko": "돈코츠 라멘 · 미쉐린 빕 구르망",
+"en": "Tonkotsu ramen · Michelin Bib Gourmand",
+"zh": "豚骨拉面 · 米其林必比登推介",
+"ja": "豚骨ラーメン · ミシュラン・ビブグルマン"
+},
+"lat": 35.16656,
+"lng": 129.15751,
+"o": [
+11.0,
+20.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"나가하마만게츠"
+],
+"food": "busan",
+"hours": "매일 11:00~20:30",
+"fee": "",
+"tips": [
+"빌딩 1층입니다. 우동1로에서 대영빌딩을 먼저 찾으세요"
+],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 나가하마만게츠",
+"https://www.ktriptips.com/kor/food/2859101"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_mori",
+"c": "food",
+"r": "busan",
+"cost": null,
+"rsv": true,
+"closed": [
+1
+],
+"prem": true,
+"st": "부산 해운대구 구남로 21 3층",
+"n": {
+"ko": "모리",
+"en": "Mori",
+"zh": "Mori",
+"ja": "Mori"
+},
+"d": {
+"ko": "일식 코스 (가이세키) · 2026 미쉐린 1스타",
+"en": "Japanese kaiseki course · Michelin one star 2026",
+"zh": "日式怀石料理 · 2026米其林一星",
+"ja": "懐石料理 · 2026ミシュラン1つ星"
+},
+"lat": 35.1621,
+"lng": 129.1603,
+"o": [
+19.0,
+22.0
+],
+"best": "any",
+"meal": "dinner",
+"h": 2.0,
+"shop": 1,
+"pz": 1,
+"ax": 1,
+"_": {
+"names": [
+"Mori모리"
+],
+"food": "busan",
+"hours": "화·수·금 19:00~22:00, 목 19:00~24:00, 토·일 17:00~22:00 · 월 휴무",
+"fee": "",
+"tips": [
+"건물 3층 311호입니다. 상가 입구부터 확인하세요"
+],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_palate",
+"c": "food",
+"r": "busan",
+"cost": null,
+"rsv": true,
+"closed": [
+1,
+2
+],
+"prem": true,
+"st": "부산 해운대구 달맞이길65번길 154 3층",
+"n": {
+"ko": "팔레트",
+"en": "Palate",
+"zh": "Palate",
+"ja": "Palate"
+},
+"d": {
+"ko": "컨템퍼러리 코스 · 2026 미쉐린 1스타",
+"en": "Contemporary course · Michelin one star 2026",
+"zh": "现代料理套餐 · 2026米其林一星",
+"ja": "コンテンポラリーコース · 2026ミシュラン1つ星"
+},
+"lat": 35.157,
+"lng": 129.1782,
+"o": [
+18.0,
+22.0
+],
+"best": "any",
+"meal": "dinner",
+"h": 2.0,
+"shop": 1,
+"pz": 1,
+"ax": 1,
+"_": {
+"names": [
+"Palate팔레트"
+],
+"food": "busan",
+"hours": "수 18:00~22:00, 목~일 12:00~15:00·18:00~22:00 · 월·화 휴무",
+"fee": "",
+"tips": [
+"예약은 매장으로 직접 합니다 (미쉐린 페이지 안내)"
+],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_dancheon",
+"c": "food",
+"r": "sokcho",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "강원 속초시 아바이마을길 17",
+"n": {
+"ko": "단천식당",
+"en": "Dancheon Sikdang",
+"zh": "Dancheon Sikdang",
+"ja": "Dancheon Sikdang"
+},
+"d": {
+"ko": "아바이순대·오징어순대",
+"en": "Abai sundae, stuffed squid",
+"zh": "阿爸依血肠、鱿鱼米肠",
+"ja": "アバイスンデ・イカスンデ"
+},
+"lat": 38.20261,
+"lng": 128.59367,
+"o": [
+8.5,
+19.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"단천식당"
+],
+"food": "gangwon",
+"hours": "매일 08:30~19:00",
+"fee": "",
+"tips": [
+"모둠순대가 이 집 정석입니다. 아바이순대·오징어순대·명태회무침이 함께 나옵니다",
+"식당 안팎에 방문한 인사들의 사진이 걸려 있습니다"
+],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 단천식당",
+"https://www.ktriptips.com/kor/food/579035"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_sindasin",
+"c": "food",
+"r": "sokcho",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "강원 속초시 아바이마을길 22",
+"n": {
+"ko": "신다신",
+"en": "Sindasin",
+"zh": "Sindasin",
+"ja": "Sindasin"
+},
+"d": {
+"ko": "아바이순대·오징어순대",
+"en": "Abai sundae, stuffed squid",
+"zh": "阿爸依血肠、鱿鱼米肠",
+"ja": "アバイスンデ・イカスンデ"
+},
+"lat": 38.20286,
+"lng": 128.59399,
+"o": [
+9.0,
+19.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"신다신"
+],
+"food": "gangwon",
+"hours": "매일 09:00~19:00",
+"fee": "",
+"tips": [
+"가리국밥은 함흥식 소갈비 국밥입니다. 이 마을이 아니면 만나기 어렵습니다"
+],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 신다신",
+"https://www.ktriptips.com/kor/food/1936796"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_88fish",
+"c": "food",
+"r": "sokcho",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "강원 속초시 중앙부두길 71",
+"n": {
+"ko": "88생선구이",
+"en": "88 Saengseongui",
+"zh": "88 Saengseongui",
+"ja": "88 Saengseongui"
+},
+"d": {
+"ko": "생선구이",
+"en": "Grilled fish",
+"zh": "烤鱼",
+"ja": "焼き魚"
+},
+"lat": 38.20376,
+"lng": 128.59196,
+"o": [
+8.5,
+20.25
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"88생선구이"
+],
+"food": "gangwon",
+"hours": "매일 08:30~15:00·16:30~20:15",
+"fee": "",
+"tips": [
+"모듬구이가 이 집 간판입니다. 여러 종류를 한 번에 볼 수 있습니다"
+],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 88생선구이",
+"https://www.ktriptips.com/kor/food/134033"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_bongbread",
+"c": "cafe",
+"r": "sokcho",
+"cost": null,
+"rsv": false,
+"closed": [
+4
+],
+"prem": false,
+"st": "강원 속초시 동해대로 4344-1",
+"n": {
+"ko": "봉브레드",
+"en": "Bong Bread",
+"zh": "Bong Bread",
+"ja": "Bong Bread"
+},
+"d": {
+"ko": "베이커리",
+"en": "Bakery",
+"zh": "面包店",
+"ja": "ベーカリー"
+},
+"lat": 38.20288,
+"lng": 128.56839,
+"o": [
+8.5,
+18.5
+],
+"best": "any",
+"meal": null,
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"봉브레드"
+],
+"food": "gangwon",
+"hours": "월~수·금·토 08:30~20:00, 일 08:30~18:30 · 목 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 봉브레드",
+"https://www.ktriptips.com/kor/food/2839817"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_cheongcho",
+"c": "food",
+"r": "sokcho",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "강원 속초시 엑스포로 12-36",
+"n": {
+"ko": "청초수물회",
+"en": "Cheongchosu Mulhoe",
+"zh": "Cheongchosu Mulhoe",
+"ja": "Cheongchosu Mulhoe"
+},
+"d": {
+"ko": "물회",
+"en": "Cold raw fish soup",
+"zh": "冷汤生鱼片",
+"ja": "ムルフェ"
+},
+"lat": 38.19215,
+"lng": 128.59054,
+"o": [
+10.0,
+20.83
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"청초수물회"
+],
+"food": "gangwon",
+"hours": "매일 10:00~20:50",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 청초수물회",
+"https://www.ktriptips.com/kor/food/1936779"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_saengdaegu",
+"c": "food",
+"r": "sokcho",
+"cost": null,
+"rsv": false,
+"closed": [
+2
+],
+"prem": false,
+"st": "강원 속초시 영랑해안3길 14",
+"n": {
+"ko": "속초생대구",
+"en": "Sokcho Saengdaegu",
+"zh": "Sokcho Saengdaegu",
+"ja": "Sokcho Saengdaegu"
+},
+"d": {
+"ko": "생대구탕",
+"en": "Fresh cod soup",
+"zh": "鲜鳕鱼汤",
+"ja": "生タラ鍋"
+},
+"lat": 38.21473,
+"lng": 128.5962,
+"o": [
+10.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"속초생대구"
+],
+"food": "gangwon",
+"hours": "수~월 10:00~14:30·17:00~20:00 · 화 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 속초생대구",
+"https://www.ktriptips.com/kor/food/2892032"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_namgyeong",
+"c": "food",
+"r": "sokcho",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "강원 속초시 대포항희망길 47",
+"n": {
+"ko": "남경막국수",
+"en": "Namgyeong Makguksu",
+"zh": "Namgyeong Makguksu",
+"ja": "Namgyeong Makguksu"
+},
+"d": {
+"ko": "막국수",
+"en": "Buckwheat makguksu noodles",
+"zh": "荞麦凉面",
+"ja": "マッククス"
+},
+"lat": 38.17281,
+"lng": 128.60637,
+"o": [
+10.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"남경막국수"
+],
+"food": "gangwon",
+"hours": "매일 10:00~21:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 남경막국수",
+"https://www.ktriptips.com/kor/food/2891819"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_ossi",
+"c": "food",
+"r": "daejeon",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "대전 동구 옛신탄진로 13",
+"n": {
+"ko": "오씨칼국수 본점",
+"en": "Ossi Kalguksu",
+"zh": "Ossi Kalguksu",
+"ja": "Ossi Kalguksu"
+},
+"d": {
+"ko": "동죽 칼국수",
+"en": "Clam knife-cut noodles",
+"zh": "蛤蜊刀切面",
+"ja": "貝入りカルグクス"
+},
+"lat": 36.342,
+"lng": 127.42508,
+"o": [
+11.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"오씨칼국수 본점"
+],
+"food": "daejeon",
+"hours": "화~일 11:00~21:00 · 월 휴무",
+"fee": "",
+"tips": [
+"실비 김치를 곁들이세요"
+],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 오씨칼국수 본점",
+"https://www.ktriptips.com/kor/food/2581759"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_sindo",
+"c": "food",
+"r": "daejeon",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "대전 동구 대전로825번길 11",
+"n": {
+"ko": "신도칼국수",
+"en": "Sindo Kalguksu",
+"zh": "Sindo Kalguksu",
+"ja": "Sindo Kalguksu"
+},
+"d": {
+"ko": "칼국수",
+"en": "Knife-cut noodles",
+"zh": "刀切面",
+"ja": "カルグクス"
+},
+"lat": 36.3325,
+"lng": 127.431,
+"o": [
+10.0,
+19.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"신도칼국수"
+],
+"food": "daejeon",
+"hours": "매일 10:00~15:00·17:00~19:30",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 신도칼국수",
+"https://www.ktriptips.com/kor/food/1914224"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_garak",
+"c": "food",
+"r": "daejeon",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "대전 동구 중앙로 218 대전역 2층",
+"n": {
+"ko": "대전역 가락국수",
+"en": "Daejeon Station Garakguksu",
+"zh": "Daejeon Station Garakguksu",
+"ja": "Daejeon Station Garakguksu"
+},
+"d": {
+"ko": "가락국수",
+"en": "Udon-style noodle soup",
+"zh": "粗面条汤",
+"ja": "カラッククス"
+},
+"lat": 36.33225,
+"lng": 127.43465,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"대전역 가락국수"
+],
+"food": "daejeon",
+"hours": "",
+"fee": "",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_taehwajang",
+"c": "food",
+"r": "daejeon",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "대전 동구 중앙로203번길 78",
+"n": {
+"ko": "태화장",
+"en": "Taehwajang",
+"zh": "Taehwajang",
+"ja": "Taehwajang"
+},
+"d": {
+"ko": "짜장면·중식",
+"en": "Black bean noodles, Chinese",
+"zh": "炸酱面、中餐",
+"ja": "ジャージャー麺・中華"
+},
+"lat": 36.33379,
+"lng": 127.42933,
+"o": [
+11.5,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"태화장"
+],
+"food": "daejeon",
+"hours": "매일 11:30~15:00·17:00~21:00 · 첫째·셋째 월요일 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 태화장",
+"https://www.ktriptips.com/kor/food/1807586"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_seongsimdang",
+"c": "cafe",
+"r": "daejeon",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "대전 중구 대종로480번길 15",
+"n": {
+"ko": "성심당 본점",
+"en": "Sungsimdang",
+"zh": "Sungsimdang",
+"ja": "Sungsimdang"
+},
+"d": {
+"ko": "튀김소보로·부추빵",
+"en": "Fried soboro and chive buns",
+"zh": "炸酥粒面包、韭菜面包",
+"ja": "揚げソボロパン・ニラパン"
+},
+"lat": 36.32769,
+"lng": 127.42722,
+"o": [
+8.0,
+22.0
+],
+"best": "any",
+"meal": null,
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"성심당 본점"
+],
+"food": "daejeon",
+"hours": "매일 08:00~22:00",
+"fee": "",
+"tips": [
+"케이크는 케익부띠끄가 별도 매장입니다. 목적에 따라 매장을 고르세요"
+],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 성심당 본점",
+"https://www.ktriptips.com/kor/food/1796079"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_jinrojip",
+"c": "food",
+"r": "daejeon",
+"cost": null,
+"rsv": false,
+"closed": [
+2
+],
+"prem": false,
+"st": "대전 중구 중교로 45-5",
+"n": {
+"ko": "진로집",
+"en": "Jinrojip",
+"zh": "Jinrojip",
+"ja": "Jinrojip"
+},
+"d": {
+"ko": "두부두루치기 · 백년가게",
+"en": "Spicy stir-fried tofu · Government-listed heritage shop",
+"zh": "辣炒豆腐 · 百年老店",
+"ja": "豆腐の辛炒め · 百年店"
+},
+"lat": 36.32588,
+"lng": 127.42469,
+"o": [
+11.5,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"진로집"
+],
+"food": "daejeon",
+"hours": "수~월 11:30~15:00·16:30~22:00 · 화 휴무",
+"fee": "",
+"tips": [
+"두부두루치기에 칼국수 사리를 넣는 것이 대전식 마무리입니다",
+"무김치와 동치미로 매운맛을 눌러가며 드세요"
+],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 진로집",
+"https://www.ktriptips.com/kor/food/2582117"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_gwangcheon",
+"c": "food",
+"r": "daejeon",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "대전 중구 대종로505번길 29",
+"n": {
+"ko": "광천식당",
+"en": "Gwangcheon Sikdang",
+"zh": "Gwangcheon Sikdang",
+"ja": "Gwangcheon Sikdang"
+},
+"d": {
+"ko": "두부두루치기",
+"en": "Spicy stir-fried tofu",
+"zh": "辣炒豆腐",
+"ja": "豆腐の辛炒め"
+},
+"lat": 36.32853,
+"lng": 127.42356,
+"o": [
+10.5,
+21.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"광천식당"
+],
+"food": "daejeon",
+"hours": "화~일 10:30~15:00·17:00~21:30 · 월 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 광천식당",
+"https://www.ktriptips.com/kor/food/1807489"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_taepyeongso",
+"c": "food",
+"r": "daejeon",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "대전 유성구 온천동로65번길 50",
+"n": {
+"ko": "태평소국밥 유성본점",
+"en": "Taepyeong So Gukbap Yuseong",
+"zh": "Taepyeong So Gukbap Yuseong",
+"ja": "Taepyeong So Gukbap Yuseong"
+},
+"d": {
+"ko": "국밥",
+"en": "Beef soup with rice",
+"zh": "牛肉汤饭",
+"ja": "クッパ"
+},
+"lat": 36.35748,
+"lng": 127.35023,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"태평소국밥"
+],
+"food": "daejeon",
+"hours": "",
+"fee": "",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_buchu",
+"c": "food",
+"r": "daejeon",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "대전 대덕구 신탄진로804번길 31",
+"n": {
+"ko": "부추해물칼국수",
+"en": "Buchu Haemul Kalguksu",
+"zh": "Buchu Haemul Kalguksu",
+"ja": "Buchu Haemul Kalguksu"
+},
+"d": {
+"ko": "해물칼국수",
+"en": "Seafood knife-cut noodles",
+"zh": "海鲜刀切面",
+"ja": "海鮮カルグクス"
+},
+"lat": 36.44956,
+"lng": 127.43165,
+"o": [
+11.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"부추해물칼국수"
+],
+"food": "daejeon",
+"hours": "화~일 11:00~21:00 · 월 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 부추해물칼국수",
+"https://www.ktriptips.com/kor/food/2581103"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_mippeun",
+"c": "cafe",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "제주 서귀포시 도원남로 16",
+"n": {
+"ko": "미쁜제과",
+"en": "Mippeun Jegwa",
+"zh": "Mippeun Jegwa",
+"ja": "Mippeun Jegwa"
+},
+"d": {
+"ko": "베이커리 카페",
+"en": "Bakery café",
+"zh": "面包咖啡馆",
+"ja": "ベーカリーカフェ"
+},
+"lat": 33.26913,
+"lng": 126.18013,
+"o": [
+9.0,
+20.0
+],
+"best": "any",
+"meal": null,
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"미쁜제과"
+],
+"food": "jeju",
+"hours": "매일 09:00~20:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 미쁜제과",
+"https://www.ktriptips.com/kor/food/2831622"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_jejumidam",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [
+2
+],
+"prem": false,
+"st": "제주 제주시 가령로 19",
+"n": {
+"ko": "제주미담",
+"en": "Jeju Midam",
+"zh": "Jeju Midam",
+"ja": "Jeju Midam"
+},
+"d": {
+"ko": "고기국수",
+"en": "Jeju pork noodle soup",
+"zh": "济州猪肉汤面",
+"ja": "コギグクス"
+},
+"lat": 33.50235,
+"lng": 126.53728,
+"o": [
+9.0,
+21.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"제주미담"
+],
+"food": "jeju",
+"hours": "수~월 09:00~16:30·17:30~21:30 · 화 휴무 (첫째 주는 수요일도 휴무)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 제주미담",
+"https://www.ktriptips.com/kor/food/2854271"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_ollae",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [
+0
+],
+"prem": false,
+"st": "제주 제주시 귀아랑길 24",
+"n": {
+"ko": "올래국수",
+"en": "Ollae Guksu",
+"zh": "Ollae Guksu",
+"ja": "Ollae Guksu"
+},
+"d": {
+"ko": "고기국수",
+"en": "Jeju pork noodle soup",
+"zh": "济州猪肉汤面",
+"ja": "コギグクス"
+},
+"lat": 33.49146,
+"lng": 126.49719,
+"o": [
+8.0,
+15.08
+],
+"best": "any",
+"meal": "lunch",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"올래국수"
+],
+"food": "jeju",
+"hours": "월~토 08:00~15:05 · 일 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 올래국수",
+"https://www.ktriptips.com/kor/food/1827714"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_ujin",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "제주 제주시 서사로 11",
+"n": {
+"ko": "우진해장국",
+"en": "Ujin Haejangguk",
+"zh": "Ujin Haejangguk",
+"ja": "Ujin Haejangguk"
+},
+"d": {
+"ko": "고사리육개장·몸국",
+"en": "Bracken stew, gulfweed soup",
+"zh": "蕨菜肉汤、马尾藻汤",
+"ja": "ワラビユッケジャン・モムクク"
+},
+"lat": 33.51156,
+"lng": 126.52002,
+"o": [
+6.0,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"우진해장국"
+],
+"food": "jeju",
+"hours": "매일 06:00~22:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 우진해장국",
+"https://www.ktriptips.com/kor/food/2679127"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_sinseoloreum",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "제주 제주시 고마로17길",
+"n": {
+"ko": "신설오름",
+"en": "Sinseol Oreum",
+"zh": "Sinseol Oreum",
+"ja": "Sinseol Oreum"
+},
+"d": {
+"ko": "몸국·돔베고기",
+"en": "Gulfweed soup, boiled pork on a board",
+"zh": "马尾藻汤、砧板白切肉",
+"ja": "モムクク・トンベコギ"
+},
+"lat": 33.50544,
+"lng": 126.54143,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"신설오름"
+],
+"food": "jeju",
+"hours": "",
+"fee": "",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_oneunjeong",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "제주 서귀포시 동문동로 2",
+"n": {
+"ko": "오는정김밥",
+"en": "Oneunjeong Gimbap",
+"zh": "Oneunjeong Gimbap",
+"ja": "Oneunjeong Gimbap"
+},
+"d": {
+"ko": "김밥",
+"en": "Gimbap",
+"zh": "紫菜包饭",
+"ja": "キンパ"
+},
+"lat": 33.24962,
+"lng": 126.56761,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"오는정김밥"
+],
+"food": "jeju",
+"hours": "",
+"fee": "",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_yudong",
+"c": "cafe",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "제주 서귀포시 태평로 406-1",
+"n": {
+"ko": "유동커피",
+"en": "Yudong Coffee",
+"zh": "Yudong Coffee",
+"ja": "Yudong Coffee"
+},
+"d": {
+"ko": "커피",
+"en": "Coffee",
+"zh": "咖啡",
+"ja": "コーヒー"
+},
+"lat": 33.24454,
+"lng": 126.56379,
+"o": [
+8.0,
+18.0
+],
+"best": "any",
+"meal": null,
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"유동커피"
+],
+"food": "jeju",
+"hours": "매일 08:00~18:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 유동커피",
+"https://www.ktriptips.com/kor/food/2833269"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_bonjour",
+"c": "cafe",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [
+2,
+3
+],
+"prem": false,
+"st": "제주 서귀포시 대청로 33",
+"n": {
+"ko": "봉주르마담",
+"en": "Bonjour Madame",
+"zh": "Bonjour Madame",
+"ja": "Bonjour Madame"
+},
+"d": {
+"ko": "베이커리",
+"en": "Bakery",
+"zh": "面包店",
+"ja": "ベーカリー"
+},
+"lat": 33.25277,
+"lng": 126.50333,
+"o": [
+10.0,
+18.0
+],
+"best": "any",
+"meal": null,
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"봉주르마담"
+],
+"food": "jeju",
+"hours": "목~월 10:00~18:00 · 화·수 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 봉주르마담",
+"https://www.ktriptips.com/kor/food/2871913"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_horim",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "제주 서귀포시 칠십리로 78",
+"n": {
+"ko": "호림식당",
+"en": "Horim Sikdang",
+"zh": "Horim Sikdang",
+"ja": "Horim Sikdang"
+},
+"d": {
+"ko": "갈치조림·갈치구이",
+"en": "Braised and grilled hairtail",
+"zh": "炖带鱼、烤带鱼",
+"ja": "太刀魚の煮付け・塩焼き"
+},
+"lat": 33.23971,
+"lng": 126.56433,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"호림식당"
+],
+"food": "jeju",
+"hours": "",
+"fee": "",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_negeori",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "제주 서귀포시 서문로29번길 20",
+"n": {
+"ko": "네거리식당",
+"en": "Negeori Sikdang",
+"zh": "Negeori Sikdang",
+"ja": "Negeori Sikdang"
+},
+"d": {
+"ko": "갈칫국·갈치구이",
+"en": "Hairtail soup, grilled hairtail",
+"zh": "带鱼汤、烤带鱼",
+"ja": "太刀魚スープ・塩焼き"
+},
+"lat": 33.24852,
+"lng": 126.55925,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"네거리식당"
+],
+"food": "jeju",
+"hours": "",
+"fee": "",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_cheonjitgol",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [
+0
+],
+"prem": false,
+"st": "제주 서귀포시 중앙로41번길 4",
+"n": {
+"ko": "천짓골식당",
+"en": "Cheonjitgol Sikdang",
+"zh": "Cheonjitgol Sikdang",
+"ja": "Cheonjitgol Sikdang"
+},
+"d": {
+"ko": "돔베고기",
+"en": "Boiled pork on a board",
+"zh": "砧板白切肉",
+"ja": "トンベコギ"
+},
+"lat": 33.24824,
+"lng": 126.5613,
+"o": [
+17.17,
+21.5
+],
+"best": "any",
+"meal": "dinner",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"천짓골식당"
+],
+"food": "jeju",
+"hours": "월~토 17:10~21:30 · 일 휴무",
+"fee": "",
+"tips": [
+"돔베고기에 몸국을 붙이는 게 이 집 정석입니다"
+],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 천짓골식당",
+"https://www.ktriptips.com/kor/food/2831961"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_ppolsaljip",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "제주 서귀포시 중정로91번길 41",
+"n": {
+"ko": "뽈살집 본점",
+"en": "Ppolsaljip",
+"zh": "Ppolsaljip",
+"ja": "Ppolsaljip"
+},
+"d": {
+"ko": "돼지 뽈살",
+"en": "Grilled pork cheek",
+"zh": "烤猪颊肉",
+"ja": "豚ほほ肉焼き"
+},
+"lat": 33.25083,
+"lng": 126.56285,
+"o": [
+15.0,
+24.0
+],
+"best": "any",
+"meal": "dinner",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"뽈살집"
+],
+"food": "jeju",
+"hours": "매일 15:00~24:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 뽈살집 본점",
+"https://www.ktriptips.com/kor/food/4068781"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_guksubada",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "제주 서귀포시 일주서로 580",
+"n": {
+"ko": "국수바다 본점",
+"en": "Guksu Bada",
+"zh": "Guksu Bada",
+"ja": "Guksu Bada"
+},
+"d": {
+"ko": "고기국수",
+"en": "Jeju pork noodle soup",
+"zh": "济州猪肉汤面",
+"ja": "コギグクス"
+},
+"lat": 33.25299,
+"lng": 126.44721,
+"o": [
+8.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"국수바다"
+],
+"food": "jeju",
+"hours": "매일 08:00~21:00 (쉬는 날은 가게 공지)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 국수바다 본점",
+"https://www.ktriptips.com/kor/food/2753021"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_yeongchun",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "제주 서귀포시 중앙로 154",
+"n": {
+"ko": "영춘반점",
+"en": "Yeongchun Banjeom",
+"zh": "Yeongchun Banjeom",
+"ja": "Yeongchun Banjeom"
+},
+"d": {
+"ko": "짜장면·중식",
+"en": "Black bean noodles, Chinese",
+"zh": "炸酱面、中餐",
+"ja": "ジャージャー麺・中華"
+},
+"lat": 33.25833,
+"lng": 126.56031,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"영춘반점"
+],
+"food": "jeju",
+"hours": "",
+"fee": "",
+"tips": [],
+"src": [],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_yaksuteo",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "제주 서귀포시 중앙로 35",
+"n": {
+"ko": "제주약수터",
+"en": "Jeju Yaksuteo",
+"zh": "Jeju Yaksuteo",
+"ja": "Jeju Yaksuteo"
+},
+"d": {
+"ko": "수제맥주",
+"en": "Craft beer",
+"zh": "精酿啤酒",
+"ja": "クラフトビール"
+},
+"lat": 33.24773,
+"lng": 126.5617,
+"o": [
+17.0,
+24.0
+],
+"best": "any",
+"meal": "dinner",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"제주약수터"
+],
+"food": "jeju",
+"hours": "매일 17:00~24:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 제주약수터",
+"https://www.ktriptips.com/kor/food/2863719"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_wonjokkomak",
+"c": "food",
+"r": "boseong",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "전남 보성군 벌교읍 태백산맥길 1",
+"n": {
+"ko": "원조꼬막식당",
+"en": "Wonjo Kkomak Sikdang",
+"zh": "Wonjo Kkomak Sikdang",
+"ja": "Wonjo Kkomak Sikdang"
+},
+"d": {
+"ko": "꼬막정식",
+"en": "Cockle set meal",
+"zh": "泥蚶套餐",
+"ja": "コマク(ハイガイ)定食"
+},
+"lat": 34.84241,
+"lng": 127.34296,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"원조꼬막식당"
+],
+"food": "jeonnam",
+"hours": "",
+"fee": "",
+"tips": [
+"참꼬막 (통꼬막)과 새꼬막 (전·회무침)의 식감 차이를 비교해 보세요"
+],
+"src": [],
+"checked": "2026-12-24"
+}
+}
+]

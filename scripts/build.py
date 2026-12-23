@@ -475,7 +475,7 @@ def write(p, s):
                 import place_btns
                 _r = nx().reg.get(p)
                 _city = nx().R[_r]["name"] if _r else ""
-                _post = lambda soup: place_btns.run(soup, _city)
+                _post = lambda soup: place_btns.run(soup, _city, (lambda n: (shop_of(n, p) or {}).get("id")) if _pp["section"] in ("food", "gu") else None)
             s = b_layout.apply(s, blog=_blog, post=_post, chips=_pp["section"] in ("food", "gu", "trip", "guide", "tools"))
         if PAGES.get(p, {}).get("section") == "tools" and p != "tools.html":
             import next_links
@@ -2012,6 +2012,48 @@ KLINK_COURSE_ALIAS = {
 KLINK_BULK = set(json.load(open("scripts/klink/build/place_sources.json", encoding="utf-8"))) if os.path.exists("scripts/klink/build/place_sources.json") else set()
 
 
+# ── 맛집 → K링크 (2026-12-24 대표 지시: 맛집들도 K링크에 들어가게) ──
+# 가게는 scripts/klink/build/shops.json(tools/shops.py)에 따로 둔다. 짧은 이름(미진·안암·할매집)이 다른 글에 붙지 않게 자기 맛집 글하고만 잇고,
+# 여행 글의 코스·경비·장소 수(places.json)에는 넣지 않는다.
+SHOPS = json.load(open("scripts/klink/build/shops.json", encoding="utf-8")) if os.path.exists("scripts/klink/build/shops.json") else []
+SHOP_BY = {(p["_"]["food"], re.sub(r"\s+", "", n)): p for p in SHOPS for n in p["_"]["names"] + [p["n"]["ko"]]}
+
+
+def shop_of(name, f):
+    """맛집 글 f 의 가게 이름 → K링크에 있는 가게(없으면 None). 같은 맛집 지역일 때만."""
+    q = PAGES.get(f) or {}
+    return SHOP_BY.get((q.get("region"), re.sub(r"\s+", "", name or ""))) if q.get("section") in ("food", "gu") else None
+
+
+def klink_shops(regions):
+    """around.json 의 spots 가운데 맛집: 영업시간·값·팁과 그 가게가 나오는 맛집 글."""
+    where = {}
+    for q in sorted(FOOD_OK, key=lambda q: (q.get("special") in (True, "True") and str(q.get("prefix", "")).endswith("-winter"), q["file"])):
+        if not os.path.exists(q["file"]):
+            continue
+        for aid, a in re.findall(r'<article class="entry[^"]*"(?: id="([^"]*)")?[^>]*>(.*?)</article>', read(q["file"]), re.S):
+            h = re.search(r"<h2[^>]*>(.*?)</h2>", a, re.S)
+            p = shop_of(html.unescape(re.sub(r"<[^>]+>", "", h.group(1))), q["file"]) if h else None
+            if p and q["file"] not in [x[0] for x in where.setdefault(p["id"], [])]:
+                where[p["id"]].append((q["file"], aid))
+    out = {}
+    for p in SHOPS:
+        x, W = p["_"], where.get(p["id"], [])
+        when = {"lunch": "점심", "dinner": "저녁"}.get(p["meal"], "언제나" if p["c"] == "cafe" else "점심, 저녁")
+        o = {"s": {"one": p["d"]["ko"], "see": [], "facts": {"hours": x["hours"], "fee": x["fee"] or "방문 전 확인", "stay": "약 2시간" if p["h"] > 1 else "약 1시간", "when": when, "access": p["st"]},
+                   "tips": x["tips"], "src": x["src"], "checked": x["checked"], "photo": None, "url": f"{SITE}/{W[0][0]}#{W[0][1]}" if W else None},
+             "f": [{"url": f"{SITE}/{f}" + (f"#{aid}" if aid else ""), "name": PAGES[f].get("name") or PAGES[f]["title"], "desc": ""} for f, aid in W[:2]]}
+        pre = next((PAGES[f].get("prefix") for f, _ in W if not str(PAGES[f].get("prefix", "")).endswith("-winter")), None)
+        g = next((g for g in regions.get(p["r"], {}).get("gus", []) if g["url"].endswith(f"/{pre}.html")), None)
+        if g:
+            o["gu"] = {"gu": g["gu"], "url": g["url"], "count": g["count"], "cats": g["cats"][:4]}
+        out[p["id"]] = {k: v for k, v in o.items() if v}
+    lost = [p["n"]["ko"] for p in SHOPS if p["id"] not in where]
+    if lost:
+        print("K링크 맛집인데 맛집 글에서 못 찾음:", ", ".join(lost))
+    return out
+
+
 def klink_courses(rid, P):
     """여행 가이드의 일정(ul.days)을 K링크 장소 id 순서로 바꾼 추천 코스."""
     f = f"travel-{rid}.html"
@@ -2172,7 +2214,7 @@ def build_klink_data():
                    for g in travel_guides()]
     data = {"site": SITE, "name": NAME, "travel": f"{SITE}/travel.html", "food": f"{SITE}/food.html",
             "counts": {"places": N_PLACES, "gu": N_GU, "trips": len(TRIP_PAGES)}, "regions": regions, "moreTrips": more,
-            "prep": {"tools": prep_tools, "guides": prep_guides}, "spots": klink_spots(regions)}
+            "prep": {"tools": prep_tools, "guides": prep_guides}, "spots": {**klink_spots(regions), **klink_shops(regions)}}
     P, _ = klink_places()
     for rid, r in regions.items():
         r["courses"] = klink_courses(rid, P)
@@ -3468,13 +3510,14 @@ def shop_tels(f):
     return out
 
 
-def shop_do(n, m, gu, tel):
+def shop_do(n, m, gu, tel, f=""):
     """2026-12-23 대표 컨펌 F5: 지역 목록에서 바로 지도·전화."""
     import place_btns
     c = place_btns.CITY.match(m or "")
     q = ((c.group(0) if c else gu) + " " + re.sub(r"\s*\(.*?\)", "", n)).strip()
     return ('<span class="at-gu-do">' + (f'<a href="tel:{tel.replace("-", "")}" data-nx="tel" aria-label="{esc(n)} 전화하기">전화</a>' if tel else "")
-            + f'<a href="{esc(place_btns._map(q))}" data-nx="map" target="_blank" rel="noopener nofollow" aria-label="{esc(n)} 지도에서 보기">지도</a></span>')
+            + f'<a href="{esc(place_btns._map(q))}" data-nx="map" target="_blank" rel="noopener nofollow" aria-label="{esc(n)} 지도에서 보기">지도</a>'
+            + (f'<a href="/klink/#{shop_of(n, f)["id"]}" data-nx="klink" aria-label="{esc(n)} K링크에서 보기">K링크</a>' if shop_of(n, f) else "") + "</span>")
 
 
 def build_gu_hub(p):
@@ -3489,7 +3532,7 @@ def build_gu_hub(p):
         merged = RETIRE.get(q["file"], {}).get("batch") == 2
         if rs:
             tels = shop_tels(q["file"])
-            li = "".join(f'<li><a href="/{q["file"]}"><span class="t">{esc(n)}</span></a>' + (f'<span class="x">{esc(m)}</span>' if m else "") + shop_do(n, m, p["gu"], tels.get(n)) + "</li>" for n, m in rs)
+            li = "".join(f'<li><a href="/{q["file"]}"><span class="t">{esc(n)}</span></a>' + (f'<span class="x">{esc(m)}</span>' if m else "") + shop_do(n, m, p["gu"], tels.get(n), q["file"]) + "</li>" for n, m in rs)
             names.append(f"{q['cat']} {', '.join(n for n, _ in rs[:3])}")
             for n, _ in rs:
                 ld_items.append({"@type": "ListItem", "position": len(ld_items) + 1,

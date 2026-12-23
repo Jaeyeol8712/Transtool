@@ -85,7 +85,7 @@ function autoItems(P) {
   P.days.forEach((d, k) => { const ov = isOv(d.r), rows = scheduleDay(P, k).rows; let mv = 0;
     rows.forEach(r => { if (r.leg && r.leg.cost) mv += r.leg.group ? r.leg.cost : r.leg.cost * n;
       const e = r.e || {}, p = e.id ? PBY[e.id] : null;
-      if (e.k === 'meal' || (p && isFood(p))) { const c = p ? (p.cost || 12000) : 12000; out.push({ key: `${k}:f:${p ? p.id : 'meal' + r.num}`, cat: 'food', d: k, memo: p ? `${pn(p.id)}${S.lang !== 'ko' ? '' : e.slot === 'dinner' ? ' 저녁' : e.k === 'meal' ? ' 점심' : ''}` : S.lang === 'ko' ? '식사' : catL('food'), amt: ov ? null : c * n }); }
+      if (e.k === 'meal' || (p && isFood(p))) { const c = p ? (p.cost || (p.pz ? 0 : 12000)) : 12000; out.push({ key: `${k}:f:${p ? p.id : 'meal' + r.num}`, cat: 'food', d: k, memo: p ? `${pn(p.id)}${S.lang !== 'ko' ? '' : e.slot === 'dinner' ? ' 저녁' : e.k === 'meal' ? ' 점심' : ''}` : S.lang === 'ko' ? '식사' : catL('food'), amt: ov || !c ? null : c * n }); }
       else if (p && p.cost) out.push({ key: `${k}:t:${p.id}`, cat: 'ticket', d: k, memo: S.lang === 'ko' ? `${pn(p.id)} 입장료` : pn(p.id), amt: ov ? null : p.cost * n }); });
     out.push({ key: `${k}:m`, cat: 'move', d: k, memo: S.lang === 'ko' ? '이동 (지하철·버스·택시·기차)' : catL('move'), amt: ov ? null : (Math.round(mv / 100) * 100 || null) });
     if (k < P.days.length - 1) out.push({ key: `${k}:s`, cat: 'stay', d: k, memo: S.lang === 'ko' ? `${rn(d.r)} 숙소 1박` : `${rn(d.r)} ${catL('stay')}`, amt: null }); });
