@@ -41,7 +41,7 @@ for i,la,lo,qs in R:
         for r in rs:
             if r['id'] not in seen: seen.add(r['id']);P.append(r)
     for q in qs:
-        for fn,nm in ((lambda:hits(q),'commons'),(lambda:cat(q),'cat'),(lambda:L.search(q,8),'openverse')):
+        for fn,nm in ((lambda:hits(q),'commons'),(lambda:cat(q),'cat'),*(((lambda:L._search(q,8),'openverse'),) if q==qs[0] or q==qs[-1] else ())):
             try: x=fn(); add(x); print('  ',i[8:],q,nm,len(x))
             except Exception as e: print('  ',i[8:],q,nm,'ERR',str(e)[:80])
             time.sleep(1.2)
