@@ -131,7 +131,7 @@ function setupSheet() {
 
 /* ---------- map tab: navigation ---------- */
 function openKorea(scope) { S.ui.scope = scope || (S.ui.r && isOv(S.ui.r) ? 'ov' : S.ui.r ? 'kr' : (S.ui.scope || 'kr')); S.ui.lvl = 'korea'; S.ui.r = null; S.ui.d = null; S.ui.sel = null; persist(); setSheet('half'); renderChrome(); renderPanel(); renderStage(); }
-function openRegion(r, keepSel) { S.ui.lvl = 'region'; S.ui.r = r; S.ui.scope = isOv(r) ? 'ov' : 'kr'; S.ui.d = null; if (!keepSel) S.ui.sel = null; S.ui.filter = 'all'; persist(); if (S.ui.sheet === 'full') setSheet('half', true); renderChrome(); renderPanel(); renderStage(); }
+function openRegion(r, keepSel) { S.ui.lvl = 'region'; S.ui.r = r; S.ui.scope = isOv(r) ? 'ov' : 'kr'; S.ui.d = null; if (!keepSel) S.ui.sel = null; S.ui.filter = 'all'; S.ui.cond = []; persist(); if (S.ui.sheet === 'full') setSheet('half', true); renderChrome(); renderPanel(); renderStage(); }
 function openDistrict(did) { const d = DISTRICTS[did], ov = isOv(d.r); S.ui.lvl = 'district'; S.ui.r = d.r; S.ui.d = did; S.ui.sel = null; persist(); setSheet('half', true); renderPanel(); renderStage(); }   // 해외는 3D 거리 준비 중 → 2D 지도
 function selectPlace(id, opt = {}) {
   const p = PBY[id]; if (!p) return;
@@ -242,7 +242,7 @@ function panelMap0() {
       ${OVD.order.map(cc => { const rs = OV_IDS.filter(r => REGIONS[r].cc === cc); return rs.length ? `<details class="k-cc"><summary><b>${esc(countryName(cc))}</b><span>${rs.length}</span></summary><div class="k-rcs">${rs.map(chip).join('')}</div></details>` : ''; }).join('')}`;
   }
   const r = S.ui.r, inD = lvl === 'district', ds = GEO.regions[r].districts;
-  const list = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d) && (S.ui.filter === 'all' || p.c === S.ui.filter));
+  const list = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d) && (S.ui.filter === 'all' || p.c === S.ui.filter) && condOk(p));
   const cats = CAT_ORDER.filter(c => PLACES.some(p => p.r === r && (!inD || p.dist === S.ui.d) && p.c === c));
   const head = inD
     ? `<div class="eyebrow"><button data-act="region" data-v="${r}">${esc(rn(r))}</button><span class="sep">›</span><span>${esc(dn(S.ui.d))}</span></div><h1 class="h1">${esc(dn(S.ui.d))}</h1>`
@@ -253,7 +253,9 @@ function panelMap0() {
   const base = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d));
   const cnt = c => base.filter(p => p.c === c).length;
   let top = list, rest = [];
-  if (S.ui.filter === 'all' && list.length > 10) {
+  const cd = condList(), cdN = k => base.filter(COND[k]).length;   // 2026-12-23 대표 컨펌 K13: 무료·비 오는 날·밤
+  if (cd.length) { top = list.slice(0, 20); rest = list.slice(20); }
+  else if (S.ui.filter === 'all' && list.length > 10) {
     const pool = {}; for (const p of list) (pool[p.c] = pool[p.c] || []).push(p);
     for (const c in pool) pool[c].sort((a, b) => (a.far ? 1 : 0) - (b.far ? 1 : 0));
     top = []; const cs = CAT_ORDER.filter(c => pool[c]);
@@ -264,9 +266,9 @@ function panelMap0() {
   }
   return `${head}
     ${inD ? '' : mbtiCourseBtn(r)}
-    <div class="sec"><h3>${rest.length ? (!inD && mbtiOn(r) && S.ui.filter === 'all' ? `${mbtiOn(r).mbti} 떠몽이 추천 장소` : '대표 장소') : (inD ? T.inDistrict : T.allPlaces)}</h3><small>${rest.length ? `${top.length} / ${list.length}` : list.length}</small></div>
-    <div class="chips scroll k-fchips" style="margin-bottom:12px"><button class="chip ${S.ui.filter === 'all' ? 'on' : ''}" data-act="filter" data-v="all">${T.all}<span class="k-fn">${base.length}</span></button>${cats.map(c => `<button class="chip ${S.ui.filter === c ? 'on' : ''}" data-act="filter" data-v="${c}"><span class="ci" style="background:${CATS[c].col}">${catIcon(c)}</span>${T.cats[c]}<span class="k-fn">${cnt(c)}</span></button>`).join('')}</div>
-    <div class="list k-short">${top.map(p => placeRow(p, { sub: ' ' })).join('') || `<div class="empty">${T.noneFilter}</div>`}</div>
+    <div class="sec"><h3>${rest.length && !cd.length ? (!inD && mbtiOn(r) && S.ui.filter === 'all' ? `${mbtiOn(r).mbti} 떠몽이 추천 장소` : '대표 장소') : (inD ? T.inDistrict : T.allPlaces)}</h3><small>${rest.length && !cd.length ? `${top.length} / ${list.length}` : list.length}</small></div>
+    <div class="chips scroll k-fchips" style="margin-bottom:12px"><button class="chip ${S.ui.filter === 'all' && !cd.length ? 'on' : ''}" data-act="filter" data-v="all">${T.all}<span class="k-fn">${base.length}</span></button>${[['free', DL().fFree], ['rain', DL().fRain], ['night', DL().fNight]].map(([k, n]) => [k, n, cdN(k)]).filter(x => x[2] || cd.includes(x[0])).map(([k, n, c]) => `<button class="chip k-cond ${cd.includes(k) ? 'on' : ''}" data-act="cond" data-v="${k}" aria-pressed="${cd.includes(k)}">${esc(n)}<span class="k-fn">${c}</span></button>`).join('')}${cats.map(c => `<button class="chip ${S.ui.filter === c ? 'on' : ''}" data-act="filter" data-v="${c}"><span class="ci" style="background:${CATS[c].col}">${catIcon(c)}</span>${T.cats[c]}<span class="k-fn">${cnt(c)}</span></button>`).join('')}</div>
+    <div class="list k-short">${top.map(p => placeRow(p, { sub: ' ' })).join('') || `<div class="empty">${cd.length ? esc(DL().none) : T.noneFilter}</div>`}</div>
     ${rest.length ? `<details class="k-pmore2"><summary>장소 ${rest.length}곳 더 보기</summary><div class="list k-short">${rest.map(p => placeRow(p, { sub: ' ' })).join('')}</div></details>` : ''}`;
 }
 /* ---------- 디자인 D2 (2026-12-05): 지역 화면 머리 — 커버 사진·한 줄 소개·숫자·추천 코스 바로 담기 ---------- */
@@ -285,7 +287,7 @@ function regionHero(r) {
     <h1 class="h1 rh-name">${esc(rn(r))}</h1>${one ? `<p class="rh-one">${esc(one)}</p>` : ''}
     ${(() => { /* 2026-12-19 대표(2단계): 숫자 대신 '추천 코스 | 장소 | 떠몽이 AI 맞춤' 세 갈래를 바로 보이게 */
       const L = { ko: ['추천 코스 담기', '장소 보기', '떠몽이(A.I) 맞춤'], en: ['Ready route', 'See places', 'AI route'], zh: ['推荐路线', '查看地点', 'AI 定制'], ja: ['おすすめコース', 'スポット', 'AIおまかせ'] }[S.lang] || ['Ready route', 'See places', 'AI route'];
-      return `<div class="rh-tri">${cs.length ? `<button class="rh-t" data-act="loadCourse" data-v="${r}:0">${ICONS.magic}<b>${esc(L[0])}</b><small>${(() => { /* 12-23 S8: '2개'는 고르는 것처럼 읽혀서, 실제로 담길 코스(첫 코스)의 일수·곳 수로 */ const d = cs[0].days.map(x => x.ids.filter(id => PBY[id]).length).filter(Boolean); return esc(`${F.nights(d.length)} · ${T.spots(d.reduce((a, x) => a + x, 0))}`); })()}</small></button>` : ''}<button class="rh-t" data-act="rhList">${ICONS.pin}<b>${esc(L[1])}</b><small>${n}${esc(t[0])}</small></button>${S.lang === 'ko' ? `<button class="rh-t ai" data-act="aiCourseAsk" data-v="${r}"><span class="ai-b">AI</span><b>${esc(L[2])}</b><small>내 성향으로</small></button>` : ''}</div>`; })()}</div>`;
+      return `<div class="rh-tri">${cs.length ? `<button class="rh-t" data-act="loadCourse" data-v="${r}:0">${ICONS.magic}<b>${esc(L[0])}</b><small>${(() => { /* 12-23 S8: '2개'는 고르는 것처럼 읽혀서, 실제로 담길 코스(첫 코스)의 일수·곳 수로 */ const d = cs[0].days.map(x => x.ids.filter(id => PBY[id]).length).filter(Boolean); return esc(`${F.nights(d.length)} · ${T.spots(d.reduce((a, x) => a + x, 0))}`); })()}</small></button>` : ''}<button class="rh-t" data-act="rhList">${ICONS.pin}<b>${esc(L[1])}</b><small>${n}${S.lang === 'en' ? ' ' : ''}${esc(t[0])}</small></button>${S.lang === 'ko' ? `<button class="rh-t ai" data-act="aiCourseAsk" data-v="${r}"><span class="ai-b">AI</span><b>${esc(L[2])}</b><small>내 성향으로</small></button>` : ''}</div>`; })()}</div>`;
 }
 /* ---------- 어라운드툴 연결 ---------- */
 const ext = (url, inner, cls = '') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`;
@@ -315,8 +317,8 @@ function aroundMore() {
 function placeRow(p, opts = {}) {
   const tags = [];
   if (p.far) tags.push(`<span class="pill sug">${T.far}</span>`);
-  return `<div class="prow ${S.ui.sel === p.id ? 'sel' : ''}"><button class="row grow" style="text-align:left;gap:12px" data-act="place" data-v="${p.id}">${cicon(p.c)}<span class="tx"><span class="nm">${esc(pn(p.id))}</span>
-    <span class="ds">${opts.sub || esc(pd(p.id))}</span>${tags.length ? `<span class="mt">${tags.join('')}</span>` : ''}</span></button>${heartBtn(p.id)}</div>`;
+  return `<div class="prow ${S.ui.sel === p.id ? 'sel' : ''}"><button class="row grow" style="text-align:left;gap:12px" data-act="place" data-v="${p.id}">${opts.sub ? rowPh(p) : cicon(p.c)}<span class="tx"><span class="nm">${esc(pn(p.id))}</span>
+    <span class="ds">${opts.sub ? esc([T.cats[p.c], feeShort(p)].filter(Boolean).join(' · ')) : esc(pd(p.id))}</span>${tags.length ? `<span class="mt">${tags.join('')}</span>` : ''}</span></button>${heartBtn(p.id)}</div>`;
 }
 function placeInPlan(id) { if (!S.plan) return -1; return S.plan.days.findIndex(d => d.stops.some(s => s.id === id)); }
 /* ---------- 장소 상세: 어라운드툴 명소 안내 + 가이드 코스 (2026-11-12) ---------- */
@@ -422,28 +424,31 @@ function navLinks(p) {
   return `<div class="p2-nav"><small>${esc(t[0])}</small><div class="p2-acts">${btns}</div></div>`;
 }
 function placeDetail2(id) {
-  const { p, lk, items } = p2Data(id), sp = lk.s, F_ = sp ? sp.facts : null;
+  const { p, lk, items } = p2Data(id), sp = lk.s, F_ = sp ? sp.facts : null, D = DL();
   const near = PLACES.filter(q => q.r === p.r && q.id !== id).map(q => [hav(p, q), q]).sort((a, b) => a[0] - b[0]).slice(0, 3);
-  const nearHtml = near.map(([d, q]) => { const ph = spotOf(q.id).s && spotOf(q.id).s.photo; return `<button class="p2-near" data-act="place" data-v="${q.id}">${ph ? `<img src="${esc(ph.src)}" alt="${esc(ph.alt)}" loading="lazy">` : `<span class="p2-noph" style="background:${CATS[q.c].col}">${catIcon(q.c)}</span>`}<b>${esc(pn(q.id))}</b><small>${esc(T.cats[q.c])} · 약\u00a0${d < 10 ? d.toFixed(1) : Math.round(d)}km</small></button>`; }).join('');
+  const nearHtml = near.map(([d, q]) => { const ph = spotOf(q.id).s && spotOf(q.id).s.photo; return `<button class="p2-near" data-act="place" data-v="${q.id}">${ph ? `<img src="${esc(ph.src)}" alt="${esc(ph.alt)}" loading="lazy">` : `<span class="p2-noph" style="background:${CATS[q.c].col}">${catIcon(q.c)}</span>`}<b>${esc(pn(q.id))}</b><small>${esc(T.cats[q.c])} · ${esc(D.km(d < 10 ? d.toFixed(1) : Math.round(d)))}</small></button>`; }).join('');
   const short = v => esc(String(v || '').split(/\s*[·(]/)[0]);
-  const fee = p.cost === 0 ? '무료' : p.cost ? `${p.cost.toLocaleString()}원` : T.localCheck;
-  const bestL = { am: '오전', eve: '해 질 무렵', night: '밤', any: '언제나' }[p.best] || '언제나';
-  const nums = F_ ? [[F_.fee, '입장료'], [F_.stay, '머무는 시간'], [F_.when, '추천 시간']] : [[fee, '입장료'], [F.dur(p.h * 60), '머무는 시간'], [bestL, '추천 시간']];
+  /* 12-23: 확인 전(est)인 0원은 무료가 아니라 '현지 확인'. 외국어는 사실만 짧게 옮긴다 */
+  const fo = feeOf(p), fee = fo.known ? (KOFF() ? factTr(fo.t, 'fee') : fo.t) : T.localCheck, bestL = D[p.best] || D.any;
+  const cut1 = v => String(v || '').split(/\s*[·(]/)[0].trim(), wT = F_ && KOFF() ? factTr(cut1(F_.when), 'when') : '';
+  const nums = !F_ ? [[fee, D.fee], [F.dur(p.h * 60), D.stay], [bestL, D.when]]
+    : KOFF() ? [[factTr(cut1(F_.fee), 'fee'), D.fee], [factTr(cut1(F_.stay), 'stay') || F.dur(p.h * 60), D.stay], [!wT || wT === FACT_CHECK[S.lang] ? bestL : wT, D.when]]
+    : [[F_.fee, D.fee], [F_.stay, D.stay], [F_.when, D.when]];
+  const tipL = sp && sp.tips && sp.tips.length ? (KOFF() ? ((window.__TIPS__ || {})[id] || []) : sp.tips) : [];
   const di = placeInPlan(id);
   const hph = (sp && sp.photo) || ((spotOf(id).s || {}).photo);   // 디자인 D3: 큰 대표 사진 + 분류·저장 버튼
   const hero = hph ? `<figure class="p2-hero"><img src="${esc(hph.src)}" alt="${esc(hph.alt || pn(id))}" decoding="async"><span class="p2-hcat">${cicon(p.c, 'sm')}${esc(T.cats[p.c] || '')}</span><button class="p2-hsave k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}" aria-label="${esc(T.save || '저장')}">${isSaved(id) ? ICONS.heartF : ICONS.heart}</button><figcaption>${photoCredit(hph)}</figcaption></figure>` : '';
   return `<div class="p2">${hero}
     <div class="p2-path"><button data-act="korea">${esc(isOv(p.r) ? countryName(REGIONS[p.r].cc) : T.korea)}</button> › <button data-act="region" data-v="${p.r}">${esc(rn(p.r))}</button> › <span>${esc(dn(p.dist))}</span></div>
     <h2 class="p2-name">${esc(pn(id))}</h2><p class="p2-one">${esc(pd(id))}</p>
-    ${sp && sp.tips && sp.tips.length ? `<div class="p2-tips"><h3>즐기는 꿀팁</h3><ol>${sp.tips.slice(0, 3).map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>` : (!SPOT_DONE[p.r] && (window.__SPOTREG__ || []).includes(p.r) ? `<div class="k-skel" aria-hidden="true"><i style="width:38%"></i><i></i><i style="width:82%"></i></div>` : '')}
+    ${tipL.length ? `<div class="p2-tips"><h3>${esc(D.tips)}</h3><ol>${tipL.slice(0, 3).map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>` : (!SPOT_DONE[p.r] && (window.__SPOTREG__ || []).includes(p.r) ? `<div class="k-skel" aria-hidden="true"><i style="width:38%"></i><i></i><i style="width:82%"></i></div>` : '')}
     <div class="p2-nums">${nums.map(([v, k]) => `<div><b>${short(v)}</b><small>${k}</small></div>`).join('')}</div>
-    <p class="p2-sub">${[p.st || (F_ && F_.access), F_ && F_.hours && String(F_.hours).split(' · ')[0]].filter(Boolean).map(esc).join(' · ')}</p>
-    <div class="p2-acts"><button class="btn ghost k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}">${isSaved(id) ? ICONS.heartF : ICONS.heart}<span>여행지 저장</span></button></div>
+    <p class="p2-sub">${(KOFF() ? [stationOf(p), F_ && F_.hours && factTr(String(F_.hours).split(' · ')[0], 'hours')] : [p.st || (F_ && F_.access), F_ && F_.hours && String(F_.hours).split(' · ')[0]]).filter(Boolean).map(esc).join(' · ')}</p>
+    <div class="p2-acts"><button class="btn ghost k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}">${isSaved(id) ? ICONS.heartF : ICONS.heart}<span>${S.lang === 'ko' ? '여행지 저장' : esc(T.saveBtn)}</span></button></div>
     ${navLinks(p)}
-    ${nearHtml ? `<h3 class="p2-h">주변 추천 여행지</h3><div class="p2-nears">${nearHtml}</div>` : ''}
-    ${p2Posts(lk)}
-    <h3 class="p2-h p2-line">어라운드툴에서 보기</h3>
-    ${items.map(([k, tag, t, d]) => `<button class="p2-it" onclick="p2Pop('${k}','${id}')"><span class="p2-tag">${tag}</span><span class="tx"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="p2-ar">›</span></button>`).join('')}
+    ${nearHtml ? `<h3 class="p2-h">${esc(D.near)}</h3><div class="p2-nears">${nearHtml}</div>` : ''}
+    ${KOFF() ? '' : p2Posts(lk)}
+    ${KOFF() ? '' : `<h3 class="p2-h p2-line">어라운드툴에서 보기</h3>${items.map(([k, tag, t, d]) => `<button class="p2-it" onclick="p2Pop('${k}','${id}')"><span class="p2-tag">${tag}</span><span class="tx"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="p2-ar">›</span></button>`).join('')}`}
   </div>`;
 }
 function p2Pop(kind, id) {
@@ -635,7 +640,7 @@ function openTrip(focus) {
 /* ---------- actions ---------- */
 const ACT = {
   region: v => openRegion(v), korea: () => openKorea(), district: v => openDistrict(v), scope: v => openKorea(v),
-  filter: v => { S.ui.filter = v; persist(); renderPanel(); Map2D.refresh({ filter: v }); $$('#ovl .legend button').forEach(b => b.classList.toggle('on', b.dataset.c === v)); },
+  filter: v => { S.ui.filter = v; if (v === 'all') S.ui.cond = []; persist(); renderPanel(); Map2D.refresh({ filter: v }); $$('#ovl .legend button').forEach(b => b.classList.toggle('on', b.dataset.c === v)); },
   place: v => selectPlace(v), unsel: () => clearSel(),
   taxi: v => openTaxi(v),
   gotoDay: v => { S.ui.day = +v; go('plan'); },

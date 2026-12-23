@@ -46,8 +46,11 @@ open(os.path.join(os.path.dirname(os.path.abspath(out)), 'places-ov.json'), 'w',
 plov = hashlib.md5(_ovtxt.encode()).hexdigest()[:8]
 _idir = os.path.join(os.path.dirname(os.path.abspath(out)), 'i18n'); os.makedirs(_idir, exist_ok=True)
 _iv = {}
+_tp = os.path.join(root, 'tips_tr.json')   # 2026-12-23 대표 컨펌 K15: 인기 장소 꿀팁의 영어·중국어·일본어. 없는 장소는 외국어 화면에서 꿀팁을 숨긴다
+_tips = _jm.load(open(_tp, encoding='utf-8')) if os.path.exists(_tp) else {}
 for _l, _pk in _packs.items():
-    _js = 'window.__PL_I18N__=window.__PL_I18N__||{};window.__PL_I18N__.' + _l + '=' + _jm.dumps(_pk, ensure_ascii=False, separators=(',', ':')) + ';'
+    _js = 'window.__TIPS__=' + _jm.dumps({k: v[_l] for k, v in _tips.items() if v.get(_l)}, ensure_ascii=False, separators=(',', ':')) + ';' if _tips else ''
+    _js += 'window.__PL_I18N__=window.__PL_I18N__||{};window.__PL_I18N__.' + _l + '=' + _jm.dumps(_pk, ensure_ascii=False, separators=(',', ':')) + ';'
     open(os.path.join(_idir, _l + '.js'), 'w', encoding='utf-8').write(_js)
     _iv[_l] = hashlib.md5(_js.encode()).hexdigest()[:8] if 'hashlib' in dir() else ''
 
@@ -129,11 +132,26 @@ if around != 'null':
         if _f.endswith('.json'): os.remove(os.path.join(_dir, _f))
     for _r, _d in _by.items():
         open(os.path.join(_dir, _r + '.json'), 'w', encoding='utf-8').write(json.dumps(_d, ensure_ascii=False, separators=(',', ':')))
+    # 2026-12-23 대표 컨펌 K12: 장소 목록의 작은 사진(정사각 156px). 없는 것만 만든다
+    try:
+        from PIL import Image as _Im, ImageOps as _Io
+        _ast = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(out))), 'assets', 'photos'); os.makedirs(os.path.join(_ast, 's'), exist_ok=True)
+        for _src in sorted({((_v.get('s') or {}).get('photo') or {}).get('src') or '' for _v in _sp.values()}):
+            _n = os.path.basename(_src); _a, _b = os.path.join(_ast, _n), os.path.join(_ast, 's', _n)
+            if not _src.startswith('/assets/photos/') or not os.path.exists(_a) or os.path.exists(_b): continue
+            with _Im.open(_a) as _i: _Io.fit(_i.convert('RGB'), (156, 156), _Im.LANCZOS, centering=(.5, .45)).save(_b, quality=72, optimize=True)
+    except ImportError: pass
     spotreg = sorted(_by)
     spotv = hashlib.md5(json.dumps(_sp, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:8]
     _A['spots'] = {_id: {'s': {'photo': _v['s']['photo']}} for _id, _v in _sp.items() if (_v.get('s') or {}).get('photo')}
     around = json.dumps(_A, ensure_ascii=False, separators=(',', ':'))
-js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
+js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
+# 2026-12-23: 파일이 달라도 같은 이름을 두 번 만들면 화면이 통째로 안 뜬다 → 그 자리에서 멈춘다
+_seen = {}
+for _f in js:
+    for _k, _ns in _re.findall(r'^(const|let|class|function) (\{?[\w$]+)', src(_f), _re.M):
+        if _ns in _seen and not (_k == 'function' and _seen[_ns][0] == 'function'): raise SystemExit(f'같은 이름이 두 번: {_ns} ({_seen[_ns][1]}, {_f})')
+        _seen.setdefault(_ns, (_k, _f))
 import json as _j
 _P = _j.loads(places_all); _R = {}
 for _p in _P: _R.setdefault(_p['r'], []).append(_p['n']['ko'])

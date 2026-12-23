@@ -648,7 +648,7 @@ a.p2-it{text-decoration:none;color:inherit}
 
 .k-rt{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--white);padding:16px 12px;font:inherit;font-size:var(--f3);text-align:left;cursor:pointer;color:var(--ink)}
 .k-rt b{font-weight:var(--w1)}.k-rt .hrt{display:block;font-size:var(--f5);color:var(--blossom);margin-top:2px}
-.k-short .ds{display:none!important}
+.k-short .ds:empty{display:none!important}
 @media (min-width:980px){.tabtop button{height:52px!important;font-size:var(--f3)!important;font-weight:var(--w2)!important}.tabtop button svg{width:22px!important;height:22px!important}.tabtop{padding-top:14px!important}}
 /* 2026-11-19 왼쪽 패널: 흰 배경, 색 최소화(제목·소제목만 강조) */
 .panel,.panel-in,.tabtop{background:var(--white)!important}
