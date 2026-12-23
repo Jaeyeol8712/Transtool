@@ -20,28 +20,173 @@ def _text(el):
     return re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip()
 
 
+# 2026-12-23 U1 '표를 표답게': 칸 너비를 내용에 맞게 나눠 휴대폰(360px)에서도 표 그대로 보인다.
+# 그래도 안 들어가는 표(낱말이 칸보다 길거나 한 줄이 너무 높아지는 표)만 휴대폰에서 카드로 풀고, PC에서는 늘 표다.
+FIT_W, FIT_PAD = 294, 17          # 360px 화면의 표 너비(카드 안쪽), 칸 좌우 여백
+
+
+# Pretendard 세미볼드 14px 기준 글자 너비
+_PX = {**dict.fromkeys("0234569", 8.9), "1": 6.6, "7": 8.0, "8": 8.8, "%": 13, " ": 3.3, "~": 9, "+": 9, "×": 9, "÷": 9, "=": 9, "→": 13, "↔": 18.2, "—": 13.6,
+       "–": 6.8, "-": 6.3, "(": 5.2, ")": 5.2, "[": 5.2, "]": 5.2, "/": 5, "?": 7.3, "₩": 12.8, "¥": 7.6, "$": 8.7, "&": 9, "<": 9, ">": 9,
+       **dict.fromkeys('ijl', 3.4), **dict.fromkeys('‘’', 3.5), **dict.fromkeys('I', 3.6), **dict.fromkeys('‧', 3.8), **dict.fromkeys('ft', 5.0), **dict.fromkeys('r', 5.3), **dict.fromkeys('“”', 6.6), **dict.fromkeys('•', 6.7), **dict.fromkeys('s', 7.3), **dict.fromkeys('xzJ', 7.5), **dict.fromkeys('kL', 7.6), **dict.fromkeys('acvy', 7.7), **dict.fromkeys('F', 7.8), **dict.fromkeys('e', 7.9), **dict.fromkeys('ouE', 8.1), **dict.fromkeys('hn', 8.2), **dict.fromkeys('gpq', 8.4), **dict.fromkeys('bd', 8.5), **dict.fromkeys('P', 8.6), **dict.fromkeys('RS', 8.7), **dict.fromkeys('BTZ', 8.8), **dict.fromkeys('K', 9.1), **dict.fromkeys('X', 9.3), **dict.fromkeys('Y', 9.4), **dict.fromkeys('ADV', 9.7), **dict.fromkeys('U', 9.9), **dict.fromkeys('CHN', 10.0), **dict.fromkeys('G', 10.1), **dict.fromkeys('OQ', 10.4), **dict.fromkeys('w', 11.3), **dict.fromkeys('…', 11.4), **dict.fromkeys('m', 12.1), **dict.fromkeys('M', 12.2), **dict.fromkeys('W', 13.6), **dict.fromkeys('℃', 15.9), **dict.fromkeys('㎡', 17.7), **dict.fromkeys('㎥', 17.9)}
+
+
+def _px(s, k=1.0):
+    """14px 글자의 너비(k=글자 비율)."""
+    w = 0
+    for ch in s:
+        w += _PX.get(ch) or (12.2 if ord(ch) >= 0x1100 else 4 if ch in ".,:;'|!·°" else 6)
+    return w * k
+
+
+def _lines(txt, room, z=1.0):
+    n = 0
+    for part in txt.split("\n"):
+        x, k = 0, 1
+        for word in part.split():
+            p = _px(word, z)
+            if x and x + 3.6 + p > room:
+                k, x = k + 1, 0
+            x += p + (3.6 if x else 0)
+            if x > room:                       # 칸보다 긴 낱말
+                k += int(x // room)
+                x = x % room
+        n += k
+    return max(n, 1)
+
+
+# 줄바꿈 자리: 1단계는 '(' 앞과 '·' '/' 뒤, 2단계는 '~' '+' 뒤까지
+_BRK = {1: r"(?<=[^\s(])(?=\()|(?<=[·/])(?=\S)", 2: r"(?<=[^\s(])(?=\()|(?<=[·/~+])(?=\S)|(?<=\d-)(?=\d)"}
+
+
+def _words(s, brk):
+    return re.sub(_BRK[brk], " ", s) if brk else s
+
+
+def fit_cols(t, z=1.0, pad=FIT_PAD, brk=0):
+    """(표 그대로 되는지, 칸 너비 %, 가장 높은 줄, 평균 줄 수). 칸 합치기가 있는 표는 None."""
+    rows = []
+    for tr in t.find_all("tr"):
+        cs = tr.find_all(["th", "td"], recursive=False)
+        if any(int(c.get("colspan") or 1) > 1 or int(c.get("rowspan") or 1) > 1 for c in cs):
+            return None
+        rows.append(["\n".join(re.sub(r"\s+", " ", _words(x, brk)).strip() for x in _br_text(c).split("\n")).strip() for c in cs])
+    rows = [r for r in rows if r]
+    n = len(rows[0]) if rows else 0
+    if n < 2 or any(len(r) != n for r in rows):
+        return None
+    need = [max(max((_px(w, z) for w in r[i].split()), default=0) for r in rows) + pad for i in range(n)]
+    need = [max(x, 34) for x in need]
+    full = [max(max(_px(p, z) for p in r[i].split("\n")) for r in rows) + pad for i in range(n)]
+    ok = sum(need) <= FIT_W
+    w = need[:] if ok else [x * FIT_W / sum(need) for x in need]
+    left = FIT_W - sum(w)
+    while left >= 4:                            # 남는 너비는 줄이 가장 많이 줄어드는 칸에
+        cost = lambda ws: sum(max(_lines(r[i], ws[i] - pad, z) for i in range(n)) ** 2 for r in rows)
+        base, best, bi = cost(w), None, None
+        for i in range(n):
+            for step in (8, 24, 48):
+                if step > left or w[i] >= full[i]:
+                    continue
+                ws = w[:]
+                ws[i] += step
+                g = (base - cost(ws)) / step
+                if g > 0 and (best is None or g > best):
+                    best, bi, bs = g, i, step
+        if bi is None:
+            break
+        w[bi] += bs
+        left -= bs
+    tot = sum(w) + max(left, 0)
+    share = max(left, 0) / n
+    w = [x + share for x in w]
+    hs = [max(_lines(r[i], w[i] - pad, z) for i in range(n)) for r in rows]
+    av = sum(hs) / len(hs)
+    if n > 2 and (max(hs) > 6 or av > 3.6):
+        ok = False
+    if n == 2:
+        ok = True
+    pc = [round(x / tot * 100, 1) for x in w]
+    pc[-1] = round(100 - sum(pc[:-1]), 1)
+    return ok, pc, max(hs), av
+
+
+def _br_text(c):
+    return "".join("\n" if getattr(x, "name", None) == "br" else str(x) if isinstance(x, NavigableString) and not isinstance(x, Comment) else "" for x in c.descendants)
+
+
+def _wbr(t, brk=1):
+    """칸 안 글의 '(' 앞과 '·' '/' 뒤에 줄바꿈 자리를 넣는다(글자는 그대로)."""
+    for x in list(t.find_all(string=True)):
+        if isinstance(x, Comment) or not re.search(_BRK[brk], x):
+            continue
+        parts = re.split(_BRK[brk], str(x))
+        new = []
+        for k, q in enumerate(parts):
+            if k:
+                w = BeautifulSoup('<wbr class="b-w"/>', "html.parser").wbr
+                new.append(w.extract())
+            new.append(NavigableString(q))
+        for q in new:
+            x.insert_before(q)
+        x.extract()
+
+
+def _js_filled(t):
+    """계산 결과처럼 화면에서 내용이 바뀌는 표: 너비를 미리 정하지 않는다."""
+    if t.find(lambda x: x.name in ("tbody", "td", "tr", "span", "b", "strong") and x.get("id")):
+        return True
+    return not (t.find("tbody") or t).find("td")
+
+
 def _label_tables(root, blog=False):
     for t in root.find_all("table"):
+        for g in t.find_all("colgroup", class_="b-cg"):
+            g.decompose()
+        cls = [c for c in (t.get("class") or []) if c not in ("b-stack", "b-stack2", "b-tight", "b-tiny", "b-auto", "b-h2", "b-txt")]
         head = t.find("thead")
-        if not head:
-            continue
-        hr = head.find("tr")
-        if not hr:
-            continue
-        names = [_text(c) for c in hr.find_all(["th", "td"])]
+        hr = head.find("tr") if head else None
+        names = [_text(c) for c in hr.find_all(["th", "td"])] if hr else []
+        fit = None if _js_filled(t) or t.find("colgroup") else fit_cols(t)
+        stack, size = False, ""
+        for w in t.find_all("wbr", class_="b-w"):
+            w.decompose()
+        t.smooth()
+        if fit:
+            if not fit[0]:
+                for z, pad, brk, nm in ((1, FIT_PAD, 1, ""), (13 / 14, 11, 0, "b-tight"), (13 / 14, 11, 1, "b-tight"), (12 / 14, 7, 1, "b-tiny"),
+                                        (13 / 14, 11, 2, "b-tight"), (12 / 14, 7, 2, "b-tiny")):
+                    if nm == "b-tiny" and len(names) < 4:      # 12px는 칸이 많은 표에만
+                        continue
+                    f2 = fit_cols(t, z, pad, brk)
+                    if f2 and f2[0]:
+                        fit, size = f2, nm
+                        if brk:
+                            _wbr(t, brk)
+                        break
+            stack = not fit[0] and len(names) > 2
+            g = BeautifulSoup("<colgroup class=\"b-cg\">" + "".join(f'<col style="width:{x:g}%">' for x in fit[1]) + "</colgroup>", "html.parser").colgroup
+            if t.caption:
+                t.caption.insert_after(g)
+            else:
+                t.insert(0, g)
+        elif len(names) >= 2:
+            if _js_filled(t):                               # 화면에서 채우는 숫자표: 작은 글자로 표 그대로(칸 너비는 브라우저가)
+                size = "b-tiny b-auto" if len(names) >= 4 else ""
+                if len(names) > 1 and names[1] == "월 세전":      # 연봉표: 휴대폰에서는 연봉÷12인 '월 세전' 칸을 접어 한 화면에
+                    size += " b-h2"
+                if size and head:
+                    _wbr(head, 2)
+            else:
+                stack = len(names) >= 4
+        tdlong = max((len(_text(c)) for c in t.find_all("td")), default=0)
+        cls += (["b-stack"] if stack else []) + size.split() + (["b-txt"] if tdlong > 14 else [])
+        if cls:
+            t["class"] = cls
+        elif t.has_attr("class"):
+            del t["class"]
         if len(names) < 2:
             continue
-        cls = [c for c in (t.get("class") or []) if c not in ("b-stack", "b-stack2")]
-        # 3열 이하는 일반 표(네이버식 격자), 4열 이상만 카드형으로 쌓음
-        longest = max((len(_text(c)) for c in t.find_all(["td", "th"])), default=0)
-        stack = len(names) >= 4 or longest > 16
-        if blog:
-            # 2026-12-14 블로그형: 칸 내용이 짧으면 4열까지 표 그대로(휴대폰에서도 한눈에)
-            tdlong = max((len(_text(c)) for c in t.find_all("td")), default=0)
-            stack = len(names) >= 5 or tdlong > 12 or longest > 18
-        t["class"] = cls + ((["b-stack"] + (["b-stack2"] if len(names) == 2 else [])) if stack else [])
-        if not t["class"]:
-            del t["class"]
         for tr in (t.find("tbody") or t).find_all("tr", recursive=False):
             for i, c in enumerate(tr.find_all(["th", "td"], recursive=False)):
                 if c.name == "td" and i < len(names) and names[i] and not c.get("data-label"):
@@ -285,7 +430,18 @@ def _chips(soup, toc):
             first.insert_before(nav)
 
 
-def apply(s, blog=False):
+def tables_only(s):
+    """카드형이 아닌 쪽(연수구 등): 표의 칸 너비만 맞춘다."""
+    a, b = s.find(TOP), s.find(BOT)
+    if a < 0 or b < a:
+        return s
+    a += len(TOP)
+    soup = BeautifulSoup(s[a:b], "html.parser")
+    _label_tables(soup)
+    return s[:a] + str(soup) + s[b:]
+
+
+def apply(s, blog=False, post=None):
     if TOP not in s or BOT not in s:
         return s
     a = s.index(TOP) + len(TOP)
@@ -317,6 +473,8 @@ def apply(s, blog=False):
     else:
         for old in soup.find_all("nav", class_="b-chips"):
             old.decompose()
+    if post:
+        post(soup)
     region = str(soup)
     s = s[:a] + region + s[b:]
     # 사이드바 끝 목차 (PC)

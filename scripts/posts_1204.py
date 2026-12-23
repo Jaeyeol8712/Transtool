@@ -14,7 +14,7 @@ SLUG = "lg-fx23wnr-sc5gmr52s"
 POSTS_1204 = [{
  "slug": SLUG, "program": "shopping", "date": D, "kind": "product",
  "updated": "2026-12-08", "mag": True,   # 2026-12-08 잡지형 디자인 + 콘텐츠 고도화 2호
- "product": "LG 트롬 세탁기·건조기 세트 + LG 스타일러 오브제컬렉션 (FX23WNR-2WQ + SC5GMR52S)", "short": "LG 세탁기·건조기·스타일러", "brand": "LG전자", "hands_on": False,
+ "product": "LG 트롬 세탁기·건조기 세트 + LG 스타일러 오브제컬렉션 (FX23WNR-2WQ + SC5GMR52S)", "short": "LG 세탁기·건조기·스타일러", "card": "LG 세탁기·건조기·스타일러 세트", "brand": "LG전자", "hands_on": False,
  "link": "https://naver.me/5Ne4EEfv", "direct": "https://brandconnect.naver.com/affiliates/1024184109136448?channelProductNo=12728898727",
  "cta_hook": "🧺 세탁기·건조기·스타일러를 한 번에, 지금 할인가는 얼마일까?",
  "cta_photo": {"src": f"/assets/shop/{SLUG}/product.jpg", "alt": "LG 오브제 세탁기와 건조기를 위아래로 쌓은 세트(FX23WNR-2WQ)와 LG 스타일러 오브제컬렉션(SC5GMR52S)", "caption": "LG 세탁기·건조기 세트 + 스타일러 — 판매 페이지 이미지"},

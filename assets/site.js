@@ -125,6 +125,11 @@
     for (var k in (extra || {})) p[k] = extra[k];
     if (window.gtag) gtag('event', 'cta_click', p); try { if (window.clarity) { clarity('event', 'cta_click'); clarity('set', 'cta_click', 'yes'); } } catch (e) {}
   };
+  /* 2026-12-23: 이어서 보기·함께 쓰는 계산기·지도·전화를 얼마나 누르는지 */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-nx]');
+    if (a && window.gtag) gtag('event', 'next_click', { next_kind: a.getAttribute('data-nx'), link_url: a.href, transport_type: 'beacon' });
+  }, true);
   if (mobile) {
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[data-web]');
@@ -366,4 +371,82 @@
       });
     }
   }catch(e){}
+})();
+
+/* 2026-12-23 대표 컨펌 U7·U8 계산기 입력 돕기
+   U7: 원 단위 칸 아래에 읽는 금액(1억 2,000만 원)을 보여 주고, 예시 숫자에 쉼표를 넣는다
+   U8: 알림창 대신 비어 있는 칸으로 옮겨 가서 그 자리에 알려 준다 */
+(function () {
+  var box = document.querySelector('.at-tool, main .app');
+  if (!box) return;
+  var labelOf = function (el) {
+    var l = el.id && document.querySelector('label[for="' + el.id + '"]');
+    if (!l) l = el.closest('label');
+    if (!l) { var p = el.parentElement; for (var i = 0; i < 3 && p && !l; i++, p = p.parentElement) l = p.querySelector('label,.lb'); }
+    return (l ? l.textContent : el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim();
+  };
+  var after = function (el, node) {           /* 칸 바로 아래에 놓는다(칸 옆에 단위가 붙은 줄이면 그 줄 아래) */
+    var t = el, d = getComputedStyle(t.parentElement).display;
+    if (/flex|grid/.test(d) && !t.parentElement.matches('.at-tool,.app')) t = t.parentElement;
+    var n = t.nextElementSibling;
+    while (n && n.matches('.at-read,.at-err')) { t = n; n = t.nextElementSibling; }
+    t.insertAdjacentElement('afterend', node);
+  };
+  var won = function (n) {
+    var o = [], u = [[1e12, '조'], [1e8, '억'], [1e4, '만']];
+    n = Math.round(n);
+    for (var i = 0; i < u.length; i++) { var q = Math.floor(n / u[i][0]); if (q) { o.push(q.toLocaleString() + u[i][1]); n -= q * u[i][0]; } }
+    if (n) o.push(n.toLocaleString());
+    return o.join(' ') + ' 원';
+  };
+  var fields = [].slice.call(document.querySelectorAll('.at-tool input, main .app input'));
+  fields.forEach(function (el) {
+    if (!/^(number|text|tel)$/.test(el.type)) return;
+    var ph = el.getAttribute('placeholder') || '';
+    if (/\d{5,}/.test(ph)) el.setAttribute('placeholder', ph.replace(/\d{5,}/g, function (d) { return (+d).toLocaleString(); }));
+    var t = labelOf(el), un = el.parentElement.querySelector('.unit'), u = un ? un.textContent.trim() : '';
+    var isWon = u ? u === '원' : /(?:^|[\s(,·])원(?=[),]|$)/.test(t) && !/만 ?원|원\/|\/원/.test(t);
+    if (!isWon) return;
+    var r = null;
+    var show = function () {
+      var n = parseFloat(String(el.value).replace(/,/g, ''));
+      if (!(n >= 10000)) { if (r) r.hidden = true; return; }
+      if (!r) { r = document.createElement('p'); r.className = 'at-read'; r.setAttribute('aria-live', 'polite'); after(el, r); }
+      r.hidden = false; r.textContent = won(n);
+    };
+    el.addEventListener('input', show); el.addEventListener('change', show);
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('button') && box.contains(e.target)) setTimeout(show, 0); });
+    show();
+  });
+
+  var btn = null;
+  document.addEventListener('click', function (e) { btn = e.target.closest ? e.target.closest('button,input[type=button],input[type=submit]') : null; }, true);
+  var clear = function () { [].forEach.call(document.querySelectorAll('.at-err'), function (x) { x.remove(); }); [].forEach.call(document.querySelectorAll('.at-bad'), function (x) { x.classList.remove('at-bad'); x.removeAttribute('aria-invalid'); }); };
+  var keys = function (t) { return (t.replace(/\(.*?\)/g, ' ').match(/[가-힣A-Za-z0-9]{1,}/g) || []).filter(function (w) { return w.length > 1 || /[키팁]/.test(w); }); };
+  var sys = window.alert;
+  window.alert = function (msg) {
+    msg = String(msg || '');
+    try {
+      clear();
+      var area = (btn && btn.closest('.at-tool, .app')) || box;
+      var fs = [].filter.call(area.querySelectorAll('input,textarea,select'), function (x) { return !/^(checkbox|radio|hidden|button|submit|file)$/.test(x.type) && x.offsetWidth; });
+      var hit = function (x) { return keys(labelOf(x)).some(function (w) { return msg.indexOf(w) >= 0; }); };
+      var must = function (x) { return !/없으면|비워|선택/.test(labelOf(x) + (x.placeholder || '')); };
+      var empty = fs.filter(function (x) { return !String(x.value).trim(); });
+      var el = empty.filter(function (x) { return must(x) && hit(x); })[0] || empty.filter(must)[0] || empty.filter(hit)[0] ||
+        fs.filter(function (x) { return hit(x) && !(parseFloat(x.value) > 0) && x.tagName !== 'SELECT'; })[0];
+      var isEmpty = el && !String(el.value).trim();
+      if (!el) el = fs.filter(hit)[0];
+      var p = document.createElement('p'); p.className = 'at-err'; p.setAttribute('role', 'alert');
+      p.textContent = isEmpty && empty.filter(must).length > 1 ? '이 칸부터 채워 주세요.' : isEmpty ? '이 칸을 채워 주세요.' : msg;
+      if (el) {
+        after(el, p); el.classList.add('at-bad'); el.setAttribute('aria-invalid', 'true');
+        var y = el.getBoundingClientRect(); if (y.top < 120 || y.bottom > innerHeight - 80) scrollBy({ top: y.top - innerHeight / 3, behavior: 'smooth' });
+        try { el.focus({ preventScroll: true }); } catch (x) { el.focus(); }
+        var off = function () { p.remove(); el.classList.remove('at-bad'); el.removeAttribute('aria-invalid'); el.removeEventListener('input', off); el.removeEventListener('change', off); };
+        el.addEventListener('input', off); el.addEventListener('change', off);
+      } else if (btn) { btn.insertAdjacentElement('afterend', p); }
+      else sys.call(window, msg);
+    } catch (x) { sys.call(window, msg); }
+  };
 })();

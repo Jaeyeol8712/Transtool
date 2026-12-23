@@ -236,7 +236,7 @@ def shop():
         ph = next((f'/assets/shop/{s}/{f}' for f in ('thumb.jpg', 'product.jpg', 'og.jpg') if os.path.exists(os.path.join(ROOT, f'assets/shop/{s}/{f}'))), None)
         bt = '여행 비용 알아보기 >>' if p.get('kind') == 'travel' else '제품 가격 알아보기 >>'
         st = f' style="background-image:url({e(ph)})"' if ph else ''
-        return f'<a href="/shop-{e(s)}.html" class="{"x" if i >= 6 else ""}"><span class="ph"{st} role="img" aria-label="{e(p.get("product") or p["title"])}"></span><b>{e(p["title"])}</b><span class="bt">{bt}</span></a>'
+        return f'<a href="/shop-{e(s)}.html" class="{"x" if i >= 6 else ""}"><span class="ph"{st} role="img" aria-label="{e(p.get("product") or p["title"])}"></span><b>{e(p.get("card") or p["title"])}</b><span class="bt">{bt}</span></a>'
     prod = [p for p in live if p.get('kind', 'product') != 'travel']
     trv = [p for p in live if p.get('kind') == 'travel']
     # 2026-12-19 대표: 여행 추천을 왼쪽·먼저 보이게

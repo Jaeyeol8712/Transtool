@@ -390,6 +390,52 @@ def read(p):
 B_SECTIONS = {"food", "tools", "guide", "connect", "trip"}
 
 
+def share_photo(s):
+    """2026-12-23 R2: 본문에 사진이 있으면 공유할 때 로고 대신 그 사진이 뜬다."""
+    if "/assets/og/og-default.png" not in s:
+        return s
+    a, b = s.find("<!-- /at:top -->"), s.find("<!-- at:bottom -->")
+    for tag in re.findall(r"<img\b[^>]*>", s[a:b] if 0 <= a < b else ""):
+        m = re.search(r'src="(/assets/photos/[^"?]+\.(?:jpe?g|png|webp))', tag)
+        wh = img_size(m.group(1)) if m else None
+        if not wh or wh[0] < 600:
+            continue
+        alt = (re.search(r'alt="([^"]*)"', tag) or [0, ""])[1]
+        url = SITE + m.group(1)
+        s = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*/og-default\.png"', lambda x: x.group(1) + url + '"', s)
+        s = re.sub(r'(<meta property="og:image:width" content=")\d+', lambda x: x.group(1) + str(wh[0]), s)
+        s = re.sub(r'(<meta property="og:image:height" content=")\d+', lambda x: x.group(1) + str(wh[1]), s)
+        s = re.sub(r'(<meta property="og:image:alt" content=")[^"]*', lambda x: x.group(1) + alt, s)
+        break
+    return s
+
+
+def faq_match(s):
+    """2026-12-23 R5: 검색용 질문(FAQPage)은 화면에 보이는 질문만 남긴다(구글 안내: 화면에 없는 내용은 넣지 않는다)."""
+    if '"FAQPage"' not in s:
+        return s
+    norm = lambda x: re.sub(r"[^가-힣a-zA-Z0-9]", "", html.unescape(x))
+    seen = norm(re.sub(r"<!--.*?-->|<[^>]+>", " ", re.sub(r"<(script|style)\b.*?</\1>", " ", s, flags=re.S), flags=re.S))
+
+    def one(m):
+        try:
+            d = json.loads(m.group(2))
+        except Exception:
+            return m.group(0)
+        g = d.get("@graph") if isinstance(d, dict) else None
+        xs, hit = (g if isinstance(g, list) else [d]), False
+        for x in list(xs):
+            if isinstance(x, dict) and x.get("@type") == "FAQPage":
+                q = [e for e in x.get("mainEntity", []) if norm(e.get("name", "")) in seen]
+                if len(q) != len(x.get("mainEntity", [])):
+                    hit = True
+                    x["mainEntity"] = q
+                    if not q and g is not None:
+                        g.remove(x)
+        return m.group(1) + json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + m.group(3) if hit else m.group(0)
+    return re.sub(r'(<script type="application/ld\+json"[^>]*>)(.*?)(</script>)', one, s, flags=re.S)
+
+
 def write(p, s):
     d = os.path.dirname(p)
     if d:
@@ -399,7 +445,22 @@ def write(p, s):
         s = drop_unused_fonts(s)
         _blog = is_blog(p)
         if PAGES.get(p, {}).get("section") in B_SECTIONS:
-            s = b_layout.apply(s, blog=_blog)
+            _pp, _post = PAGES[p], None
+            if _pp["section"] == "tools":
+                import next_links
+                s = next_links.drop_calc(s)
+            if _pp["section"] in ("food", "gu", "trip", "guide", "tools"):      # 2026-12-23 U5 전화·지도 버튼
+                import place_btns
+                _r = nx().reg.get(p)
+                _city = nx().R[_r]["name"] if _r else ""
+                _post = lambda soup: place_btns.run(soup, _city)
+            s = b_layout.apply(s, blog=_blog, post=_post)
+        if PAGES.get(p, {}).get("section") == "tools" and p != "tools.html":
+            import next_links
+            _g = next((x[2] for x in TOOL_GROUPS if x[0] == PAGES[p].get("group")), [])
+            s = next_links.put_calc(s, nx().calc_html(p, _g))
+        if p in ("yeonsu.html", "jeonnam-jungbu.html"):
+            s = b_layout.tables_only(s)
         if _blog:
             s = s.replace('<body class="b"', '<body class="b blog"', 1)
         if p == "etc.html":
@@ -413,6 +474,7 @@ def write(p, s):
             s = s.replace('<body class="b"', '<body class="b mag trip"' if _mag_trip else '<body class="b mag"', 1)
             if "family=Noto+Serif+KR" not in s:
                 s = s.replace("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800;900&display=swap">\n</head>', 1)
+        s = faq_match(share_photo(s))
     with open(p, "w", encoding="utf-8") as f:
         f.write(s)
 
@@ -1179,7 +1241,7 @@ def related_html(p):
         head = f"다른 {KINDS[k]} 글"
         more = f'<a class="more" href="/connect.html#{k}">전체 글</a>'
         for q in sorted([x for x in SHOP_LIVE if x["file"] != p["file"]], key=lambda x: kind_of(x) != k)[:6]:
-            rows.append(row("/" + q["file"], q["title"], "여행" if kind_of(q) == "travel" else "제품", "shop", None, "", q["date"], is_new(q["date"])))
+            rows.append(row("/" + q["file"], card_name(q), "여행" if kind_of(q) == "travel" else "제품", "shop", None, "", q["date"], is_new(q["date"])))
         for f in p["post"].get("related", []):
             f = f if f.endswith(".html") else f + ".html"
             if f in PAGES:
@@ -1203,7 +1265,7 @@ def related_html(p):
 
 def side_html():
     key = "".join(row("/" + PAGES[s + ".html"]["file"], PAGES[s + ".html"]["name"], None, "", None, "", None) for s in KEY_TOOLS[:8])
-    shops = "".join(row("/" + q["file"], q["title"], KINDS[kind_of(q)][:2], "shop is-trip" if kind_of(q) == "travel" else "shop", None, "", q["date"], is_new(q["date"])) for q in SHOP_LIVE[:5])
+    shops = "".join(row("/" + q["file"], card_name(q), KINDS[kind_of(q)][:2], "shop is-trip" if kind_of(q) == "travel" else "shop", None, "", q["date"], is_new(q["date"])) for q in SHOP_LIVE[:5])
     regions = "".join(f'<a href="/food.html#r-{rid}">{esc(rshort)} <span>{region_count(rid)}</span></a>'
                       for rid, _, rshort, _ in FOOD_AREAS)
     trips_new = "".join(row("/" + sl + ".html", n, k, "trip", None, "", None) for sl, n, k in TRIP_PAGES[::-1][:5])
@@ -1368,6 +1430,11 @@ def shop_pick(p, n=4):
     return out[:n]
 
 
+def card_name(q):
+    """목록·카드에 보이는 이름. 모델 번호로 시작하는 긴 제목은 posts 의 "card" 로 짧게 쓴다(글 제목은 그대로)."""
+    return (q.get("post") or {}).get("card") or q["title"]
+
+
 def shop_card(q, heading="h3"):
     post = q["post"]
     src, wh = shop_thumb(post)
@@ -1375,7 +1442,7 @@ def shop_card(q, heading="h3"):
     size = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
     img = f'<img src="{esc(src)}" alt="{esc(alt)}"{size} loading="lazy" decoding="async">' if src else ""
     return (f'<li><a class="at-sp-card" href="/{q["file"]}"{track_attr("promo-" + post["slug"], post, "promo", "internal")}><span class="at-sp-img">{img}</span>'
-            f'<span class="at-sp-k">{esc(KINDS[kind_of(q)])}</span><{heading} class="at-sp-t">{esc(q["title"])}</{heading}>'
+            f'<span class="at-sp-k">{esc(KINDS[kind_of(q)])}</span><{heading} class="at-sp-t">{esc(card_name(q))}</{heading}>'
             f'<span class="at-sp-x">{esc(post["keyword"])}</span></a></li>')
 
 
@@ -1628,6 +1695,13 @@ def spot_keys(pl):
     return list(dict.fromkeys([n] + [t for t in toks if len(t) >= 2 and t not in SPOT_GENERIC]))
 
 
+def body_only(s):
+    """글 내용만(2026-12-23): 자동으로 붙는 묶음과 줄바꿈 자리는 빼고 읽는다(K링크 장소 안내가 엉뚱한 글을 집지 않게)."""
+    s = re.sub(r"<!-- at:auto -->.*?<!-- /at:auto -->", "", s, flags=re.S)
+    s = re.sub(r'<nav\b[^>]*at-calc-next.*?</nav>|<p\b[^>]*class="at-acts".*?</p>|<a\b[^>]*class="at-mapi"[^>]*></a>', "", s, flags=re.S)
+    return re.sub(r'<wbr class="b-w"\s*/?>', "", s)
+
+
 _GUIDE = {}
 
 
@@ -1637,7 +1711,7 @@ def guide_parts(f):
         return _GUIDE[f]
     out = None
     if os.path.exists(f):
-        s = re.sub(r"<!-- at:(spots|kcourse) -->.*?<!-- /at:\1 -->", "", read(f), flags=re.S)
+        s = re.sub(r"<!-- at:(spots|kcourse) -->.*?<!-- /at:\1 -->", "", body_only(read(f)), flags=re.S)
         a, b = s.find("<!-- /at:top -->"), s.find("<!-- at:bottom -->")
         soup = BeautifulSoup(s[a:b] if a >= 0 < b else s, "html.parser")
         tx = lambda e: re.sub(r"\s+", " ", e.get_text(" ", strip=True)) if e else ""
@@ -1761,7 +1835,7 @@ _PTXT = {}
 
 def page_text(f):
     if f not in _PTXT:
-        s = read(f) if os.path.exists(f) else ""
+        s = body_only(read(f)) if os.path.exists(f) else ""
         a, b = s.find("<!-- /at:top -->"), s.find("<!-- at:bottom -->")
         s = re.sub(r"<!-- at:(spots|kcourse) -->.*?<!-- /at:\1 -->", "", s[a:b] if a >= 0 < b else s, flags=re.S)
         _PTXT[f] = re.sub(r"\s+", " ", BeautifulSoup(s, "html.parser").get_text(" ")) if s else ""
@@ -2205,8 +2279,31 @@ def inject_klink_preview():
     return n
 
 
+_NX = None
+
+
+def nx():
+    global _NX
+    if _NX is None:
+        import next_links
+        _NX = next_links.Next(PAGES, CALCS, GUIDE_LINKS, TRIP_TOOLS, indexable)
+    return _NX
+
+
+def link_phones():
+    """2026-12-23 U5: 본문 전화번호를 누르면 걸리게."""
+    import place_btns
+    for f, p in PAGES.items():
+        if p["section"] in ("food", "gu", "trip", "guide", "tools", "connect") and os.path.exists(f):
+            s = open(f, encoding="utf-8").read()
+            r = nx().reg.get(f)
+            t = place_btns.tel(s, bool(r and nx().R[r].get("cc") != "kr"))
+            if t != s:
+                open(f, "w", encoding="utf-8").write(t)
+
+
 def bottom_block(p):
-    return (f"<!-- at:bottom -->\n{context_link_html(p)}{klink_cta_html(p)}\n{shop_promo_html(p)}\n{related_html(p)}\n{cross_html(p)}\n</div>\n{side_html()}\n</div>\n</div>\n{footer_html()}\n"
+    return (f"<!-- at:bottom -->\n{context_link_html(p)}{nx().end_html(p['file'])}{klink_cta_html(p)}\n{shop_promo_html(p)}\n{related_html(p)}\n{cross_html(p)}\n</div>\n{side_html()}\n</div>\n</div>\n{footer_html()}\n"
             f'<script src="/assets/site.js?v={JS_V}" defer></script>\n<!-- /at:bottom -->')
 
 
@@ -2879,8 +2976,12 @@ def guide_links_for(slug):
     gs = [g for g in GUIDES if slug in g.get("tools", [])]
     if not gs:
         return ""
-    li = "".join(f'<li><a href="/guide-{g["slug"]}.html">{esc(g["title"])}</a></li>' for g in gs)
-    return f"<h2>관련 가이드</h2><ul>{li}</ul>"
+    li = [f'<li><a href="/guide-{g["slug"]}.html">{esc(g["title"])}</a></li>' for g in gs]
+    more = ""
+    if len(li) > 5:      # 2026-12-23 U9: 길게 늘어지지 않게 4개만 펼쳐 두고 나머지는 접는다
+        more = f'<details class="at-more"><summary>관련 가이드 {len(li) - 4}개 더 보기</summary><ul>{"".join(li[4:])}</ul></details>'
+        li = li[:4]
+    return f"<h2>관련 가이드</h2><ul>{''.join(li)}</ul>{more}"
 
 
 def build_qguide(p):
@@ -2999,7 +3100,7 @@ def build_connect_hub():
             # 목록에는 제휴 링크를 두지 않고 글로 연결합니다 (대가성 표시는 글 안에서만).
             btn = f'<a class="at-cta at-cta-sm" href="/{q["file"]}"{track_attr("hub-" + post["slug"], post, "hub", "internal")}>{"코스 자세히 보기 >>" if kind_of(q) == "travel" else "제품 자세히 보기 >>"}</a>'
             return (f'<li class="at-shop-item">{img}<div class="at-shop-txt"><span class="tag shop">{esc(KINDS[kind_of(q)])}</span>'
-                    f'<a class="t" href="/{q["file"]}">{esc(q["title"])}</a>'
+                    f'<a class="t" href="/{q["file"]}">{esc(card_name(q))}</a>'
                     f'<span class="x">{esc(post["keyword"])} · {short_date(q["date"])}</span>{btn}</div></li>')
         body = (f'<ul class="at-shop-list" data-paginate="5">{"".join(card(q) for q in items)}</ul>'
                 if items else '<p class="at-empty">아직 올라온 글이 없습니다.</p>')
@@ -3063,7 +3164,7 @@ def shop_card_a(q, heading="h3"):
     travel = kind_of(q) == "travel"
     return (f'<li><a class="ah-pick" href="/{q["file"]}"{track_attr("promo-" + post["slug"], post, "promo", "internal")}>'
             f'<span class="ah-pick-img">{img}</span><span class="ah-pick-b">'
-            f'<span class="ah-pick-k">{"여행" if travel else "제품"}</span><{heading} class="ah-pick-t">{esc(q["title"])}</{heading}>'
+            f'<span class="ah-pick-k">{"여행" if travel else "제품"}</span><{heading} class="ah-pick-t">{esc(card_name(q))}</{heading}>'
             f'<span class="ah-pick-x">{esc(shop_points(post))}</span>'
             f'<span class="ah-pick-go">자세히</span></span></a></li>')
 
@@ -3645,6 +3746,17 @@ def sitemap_images(file):
 _BH_PATH = os.path.join(_ROOT, "scripts", "body_hashes.json")
 
 
+def body_hash(s):
+    """2026-12-23: 글 내용(보이는 글과 사진)만 본다. 표 모양·자동으로 붙는 묶음(<!-- at:auto --> … <!-- /at:auto -->)만 바뀐 날은 수정일로 치지 않는다."""
+    a, b = s.find("<!-- /at:top -->"), s.find("<!-- at:bottom -->")
+    body = s[a:b] if a >= 0 and b > a else s
+    body = re.sub(r"<!-- at:auto -->.*?<!-- /at:auto -->", "", body, flags=re.S)
+    pics = re.findall(r'<img[^>]+src="([^"?]+)', body)
+    body = re.sub(r"<(script|style)\b.*?</\1>", " ", body, flags=re.S)
+    body = re.sub(r"\s+", "", re.sub(r"<!--.*?-->|<[^>]+>", " ", body, flags=re.S))
+    return _hl.md5((body + "|" + "|".join(pics)).encode("utf-8")).hexdigest()[:16]
+
+
 def body_date(file):
     """사이트맵 수정일: 공통 영역(상단·하단)을 뺀 본문이 실제로 바뀐 날만 갱신합니다."""
     global _BH
@@ -3656,14 +3768,10 @@ def body_date(file):
     path = os.path.join(_ROOT, file)
     if not os.path.exists(path):
         return None
-    s = open(path, encoding="utf-8").read()
-    a, b = s.find("<!-- /at:top -->"), s.find("<!-- at:bottom -->")
-    body = s[a:b] if a >= 0 and b > a else s
-    body = re.sub(r"\?v=[0-9a-f]{6,}", "", body)
-    body = re.sub(r"\s+", " ", body)
-    h = _hl.md5(body.encode("utf-8")).hexdigest()[:16]
+    h = body_hash(open(path, encoding="utf-8").read())
     old = _BH.get(file)
-    if old and old.get("h") == h:
+    if old and (old.get("h") == h or os.environ.get("BH_KEEP")):   # BH_KEEP=1: 화면 틀만 바꾼 날, 수정일은 그대로 두고 값만 새로 적는다
+        old["h"] = h
         return old["d"]
     d = (old and git_date(file)) or git_date(file) or None
     if old:  # 본문이 바뀜 → 오늘(한국 날짜)
@@ -3817,6 +3925,7 @@ def main():
     build_klink_data()
     inject_klink_course()
     inject_klink_preview()
+    link_phones()
     build_home()
     build_food_hub()
     build_tools_hub()
@@ -3831,6 +3940,12 @@ def main():
     build_llms()
     m = build_search_index()
     import hub_v2; hub_v2.run(ROOT, hub_v2_data())
+    for f in PAGES:      # 화면을 마지막으로 다듬은 뒤, 검색용 질문을 화면과 맞춘다
+        if os.path.exists(f):
+            s = open(f, encoding="utf-8").read()
+            t = faq_match(s)
+            if t != s:
+                open(f, "w", encoding="utf-8").write(t)
     print(f"shop_posts={len(SHOP)} live={len(SHOP_LIVE)}")
     print(f"pages={len(PAGES)} tools={N_TOOLS} food_boards={len(FOOD)} places={N_PLACES} gu={N_GU} sitemap={n} search={m}")
 
