@@ -77,7 +77,7 @@ def parse():
                 elif o.startswith('o='): okey = o[2:]
                 elif o.startswith('x='): p['closed'] = [int(x) for x in o[2:].split(',')]
                 else: raise SystemExit(f'unknown option {o} in {pid}')
-            p['o'] = HOURS[okey]
+            p['o'] = HOURS[okey] if okey in HOURS else [float(x) for x in okey.split('-')]      # o=8-17 처럼 확인한 시간도 받는다(set_facts.py)
             n = names4(rest[0]); p['n'] = dict(zip(['ko', 'zh', 'en', 'ja'], n))
             p['d'] = {'ko': rest[1], 'en': rest[2]}
             d = hav((cur['lat'], cur['lng']), (lat, lng))

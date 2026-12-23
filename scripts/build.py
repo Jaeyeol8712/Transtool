@@ -2237,7 +2237,7 @@ def inject_klink_preview():
         def hrs(h):
             if not h: return ""
             m = int(round(h * 60)); return f"약 {m // 60}시간" + (f" {m % 60}분" if m % 60 else "") if m >= 60 else f"약 {m}분"
-        days_html, ticket, meals, meal_cost, line = [], 0, 0, 0, []
+        days_html, ticket, meals, meal_cost, line, unk = [], 0, 0, 0, [], []
         for d in c["days"]:
             items, foods = [], []
             for pid in d.get("ids", []):
@@ -2248,6 +2248,8 @@ def inject_klink_preview():
                     foods.append(pl)
                 elif pl.get("cost") and not ov:
                     ticket += pl["cost"]; meta.append(f"약 {pl['cost']:,}원")
+                elif pl.get("est") and pl["c"] in ("fun", "palace", "nature", "night") and not ov:      # 2026-12-23: 요금을 아직 확인 못 한 곳은 0원처럼 보이지 않게
+                    unk.append(pl["n"]["ko"]); meta.append("요금 확인 필요")
                 items.append(f'<li>{esc(pl["n"]["ko"])} <span>{esc(" · ".join(meta))}</span></li>')
             if not items: continue
             line.append([PBY[i]["n"]["ko"] for i in d.get("ids", []) if i in PBY])
@@ -2262,10 +2264,12 @@ def inject_klink_preview():
         else:
             tot = ticket + meal_cost
             man = f"약 {tot // 10000}만" + (f" {tot % 10000 // 1000}천" if tot % 10000 >= 1000 else "") + " 원" if tot >= 10000 else f"약 {tot:,}원"
-            cost = (f'<div class="kx-cost"><div class="kx-row"><span>입장료·이용료</span><span>약 {ticket:,}원</span></div>'
+            exc = "교통·숙박, 요금 확인이 필요한 곳" if unk else "교통·숙박"
+            tk = (f"약 {ticket:,}원" if ticket else "무료" if not unk else "곳마다 확인") if not (ticket and unk) else f"약 {ticket:,}원 (확인된 곳만)"
+            cost = (f'<div class="kx-cost"><div class="kx-row"><span>입장료·이용료</span><span>{tk}</span></div>'
                     f'<div class="kx-row"><span>식사 {meals}끼 (한 끼 약 1.2만 원)</span><span>약 {meal_cost:,}원</span></div>'
                     '<div class="kx-row"><span>교통 · 숙박</span><span>출발지·숙소에 따라 K링크에서</span></div>'
-                    f'<div class="kx-tot"><span>1인 예상<small style="display:block;font-weight:600;font-size:12px;color:#7a8394">교통·숙박 제외</small></span><b>{man}</b></div>'
+                    f'<div class="kx-tot"><span>1인 예상<small style="display:block;font-weight:600;font-size:12px;color:#7a8394">{exc} 제외</small></span><b>{man}</b></div>'
                     '<p class="kx-note">예상값이라 실제와 다를 수 있어요. 요금은 바뀔 수 있으니 떠나기 전에 다시 확인해 주세요.</p></div>')
         slug = f[:-5]
         # 2026-12-23 R4: 날짜별 한 줄 → 담기 버튼이 바로 보이게. 시간·요금은 접어 둔다
@@ -2277,7 +2281,7 @@ def inject_klink_preview():
             head = f"{here}{'이' if (ord(here[-1]) - 0xAC00) % 28 else '가'} 들어간 {name} {term} 코스" if here and "가" <= here[-1] <= "힣" else f"{name} {term} 코스에 함께 담기"
             blk = (f'<!-- at:kprev --><section class="b-card kx" id="b-klink" aria-label="K링크 코스"><p class="kx-h">{esc(head)}</p><ol class="kx-l">{rows}</ol>{btn}</section><!-- /at:kprev -->\n')
         else:
-            short = "" if ov else f'<p class="kx-sum">1인 예상 <b>{man}</b><small>교통·숙박 제외 · 예상값이라 실제와 다를 수 있어요</small></p>'
+            short = "" if ov else f'<p class="kx-sum">1인 예상 <b>{man}</b><small>{exc} 제외 · 예상값이라 실제와 다를 수 있어요</small></p>'
             cost = "" if ov else cost.replace('<p class="kx-note">예상값이라 실제와 다를 수 있어요. 요금은', '<p class="kx-note">요금은')
             blk = (f'<!-- at:kprev --><section class="b-card kx" id="b-klink"><h2>K링크로 본 {esc(name)} {esc(term)} 코스{"" if ov else "·예상 경비"}</h2>'
                    f'<ol class="kx-l">{rows}</ol>{short}{btn}'

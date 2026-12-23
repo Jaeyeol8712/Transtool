@@ -463,8 +463,8 @@ A FUK 33.5859 130.4507 130 | 후쿠오카공항|福冈机场|Fukuoka (FUK)|福�
 S bp_s1 33.2796 131.5003 | 벳푸역|别府站|Beppu Station|別府駅 | 벳푸역 · 온천·상점가 도보 | Beppu Stn · baths and arcades on foot
 S bp_s2 33.3160 131.4750 | 칸나와 온천|铁轮温泉|Kannawa Onsen|鉄輪温泉 | 온천 마을 · 역에서 버스 약 20분 | Onsen quarter · about 20 min by bus
 Z bp_z1 | 칸나와 | Kannawa
-P bp_jigoku nature 33.3185 131.4695 2.5 | 벳푸 지옥 온천 순례||Beppu Hells (Jigoku)|別府地獄めぐり | 색이 다른 온천 못을 차례로 둘러보는 코스 | A circuit of vividly coloured hot-spring ponds
-P bp_kannawa fun 33.3155 131.4755 1 | 칸나와 온천 마을||Kannawa Onsen Town|鉄輪温泉 | 김이 오르는 골목과 온천 | Steamy lanes and bathhouses
+P bp_jigoku nature 33.3185 131.4695 2.5 o=8-17 | 벳푸 지옥 온천 순례||Beppu Hells (Jigoku)|別府地獄めぐり | 색이 다른 온천 못을 차례로 둘러보는 코스 | A circuit of vividly coloured hot-spring ponds
+P bp_kannawa fun 33.3155 131.4755 1 o=10-19 | 칸나와 온천 마을||Kannawa Onsen Town|鉄輪温泉 | 김이 오르는 골목과 온천 | Steamy lanes and bathhouses
 P bp_jigokumushi food 33.3170 131.4750 1 | 지옥찜 공방 간나와|地狱蒸工房|Jigoku Mushi Kobo Kannawa|地獄蒸し工房鉄輪 | 온천 증기로 직접 쪄 먹는 체험 | Steam your own food over hot springs
 P bp_umijigoku nature 33.3168 131.4687 0.5 | 우미지고쿠|海地狱|Umi Jigoku|海地獄 | 코발트빛 온천 연못 | Cobalt-blue hot spring pond
 P bp_chinoike nature 33.3275 131.4784 0.5 | 지노이케 지고쿠|血池地狱|Chinoike Jigoku|血の池地獄 | 붉은 온천 연못 | Red hot spring pond
@@ -472,7 +472,7 @@ P bp_kannawa_steam nature 33.3157 131.4741 0.5 | 간나와 김 오르는 거리|
 P bp_tatsumaki nature 33.3270 131.4794 0.25 | 다쓰마키 지고쿠|龙卷地狱|Tatsumaki Jigoku|龍巻地獄 | 간헐천 | Geyser
 P bp_hyotan fun 33.3144 131.4794 1.5 | 효탄 온천|瓢箪温泉|Hyotan Onsen|ひょうたん温泉 | 폭포탕·모래탕 | Waterfall and sand baths
 Z bp_z2 | 벳푸역 | Beppu Station
-P bp_takegawara fun 33.2766 131.5046 1 | 벳푸역 앞 온천·상점가||Baths & arcades near Beppu Stn|別府駅前 | 역 주변 온천과 상점가 | Bathhouses and arcades around the station
+P bp_takegawara fun 33.2766 131.5046 1 o=6.5-22.5 | 벳푸역 앞 온천·상점가||Baths & arcades near Beppu Stn|別府駅前 | 역 주변 온천과 상점가 | Bathhouses and arcades around the station
 P bp_ropeway nature 33.2815 131.4411 1.5 | 벳푸 로프웨이|别府缆车|Beppu Ropeway|別府ロープウェイ | 쓰루미다케 정상 전망 | Cable car up Mt Tsurumi
 P bp_marine fun 33.2599 131.5341 1.5 | 우미타마고 수족관|海卵水族馆|Umitamago Aquarium|うみたまご | 바닷가 수족관 | Seaside aquarium
 P bp_takasaki nature 33.2583 131.5328 1.5 | 다카사키야마 자연동물원|高崎山自然动物园|Takasakiyama Monkey Park|高崎山自然動物園 | 야생 원숭이 공원 | Wild monkey park
@@ -1157,12 +1157,12 @@ P bh_hinagdanan nature 9.6255 123.8009 0.5 | 히나그다난 동굴|希纳格达
 P bh_dumaluan nature 9.5594 123.8077 1 | 두말루안 해변|杜马鲁安海滩|Dumaluan Beach|ドゥマルアンビーチ | 넓은 흰 모래 해변 | Wide white-sand beach
 Z bh_z2 | 로복 | Loboc
 P bh_loboc fun 9.6360 124.0310 1.5 lunch | 로복강||Loboc River| | 강을 따라 가는 배 투어 | Boat tour along the river
-P bh_tarsier nature 9.6650 124.0170 1 | 안경원숭이 보호구역||Tarsier sanctuary| | 작은 안경원숭이를 보는 보호구역 | Sanctuary for tiny tarsiers
+P bh_tarsier nature 9.6915 123.9526 1 o=9-16 | 안경원숭이 보호구역||Tarsier sanctuary| | 작은 안경원숭이를 보는 보호구역 | Sanctuary for tiny tarsiers
 P bh_baclayon palace 9.6230 123.9125 0.5 | 바클라욘 성당|巴克拉永教堂|Baclayon Church|バクラヨン教会 | 오래된 산호석 성당 | Old coral-stone church
 P bh_bloodcompact palace 9.6275 123.8792 0.25 | 혈맹 기념비|血盟纪念碑|Blood Compact Shrine|血盟記念碑 | 스페인-보홀 맹약 기념 | Spanish-Boholano pact monument
 P bh_loboc_cruise food 9.6357 124.0303 1.5 | 로복강 런치 크루즈|罗博克河午餐游船|Loboc River Lunch Cruise|ロボック川ランチクルーズ | 배 위 뷔페 | Buffet on a river boat
 Z bh_z3 | 내륙 | Inland
-P bh_chocolate nature 9.7986 124.1672 1.5 | 초콜릿 힐||Chocolate Hills| | 둥근 언덕이 이어지는 전망 · 차 약 1시간 30분~2시간 | View over rows of rounded hills, 1.5–2 h by car
+P bh_chocolate nature 9.7986 124.1672 1.5 o=6-18 | 초콜릿 힐||Chocolate Hills| | 둥근 언덕이 이어지는 전망 · 차 약 1시간 30분~2시간 | View over rows of rounded hills, 1.5–2 h by car
 P bh_manmade nature 9.8400 124.0400 0.5 | 빌라르 맨메이드 숲|人造森林|Bilar Man-made Forest|人工林 | 마호가니 나무 터널 길 | Mahogany tree tunnel road
 P bh_hanging fun 9.6500 124.0600 0.25 | 대나무 흔들다리|竹吊桥|Hanging Bamboo Bridge|竹の吊り橋 | 강 위 대나무 다리 | Bamboo bridge over the river
 

@@ -1,6 +1,6 @@
 {
  "done": 651,
- "todo": 2901,
+ "todo": 2903,
  "regions": {
   "jeonju": [
    {
@@ -1862,6 +1862,11 @@
    {
     "id": "asan_pinnacle",
     "name": "피나클랜드",
+    "guide": false
+   },
+   {
+    "id": "asan_onyangland",
+    "name": "온양온천랜드",
     "guide": false
    }
   ],
@@ -5862,6 +5867,11 @@
    {
     "id": "hwacheon_yonghwa",
     "name": "이외수 문학관 (감성마을)",
+    "guide": false
+   },
+   {
+    "id": "hwacheon_icecity",
+    "name": "화천 실내얼음조각광장",
     "guide": false
    }
   ],
