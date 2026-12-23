@@ -101,5 +101,18 @@
  "gwangju_acc": "t-gwangju",
  "gwangju_mudeung": "g-gj-bukgu-2",
  "gwangju_yangdong": "m-yangdong",
- "gwangju_tteok": "f-tteokgalbi-3"
+ "gwangju_tteok": "f-tteokgalbi-3",
+ "gwangju_museum": "k-gwangju-museum",
+ "gwangju_cemetery": "k-gwangju-cemetery",
+ "gwangju_minju": "k-gwangju-minju",
+ "gwangju_folk": "k-gwangju-folk",
+ "gwangju_science": "k-gwangju-science",
+ "gwangju_hwanbyeok": "k-gwangju-hwanbyeok",
+ "gwangju_chungjangno": "k-gwangju-chungjangno",
+ "gwangju_cinema": "k-gwangju-cinema",
+ "gwangju_artmuseum": "k-gwangju-artmuseum",
+ "gwangju_jeonil": "k-gwangju-jeonil",
+ "gwangju_lift": "k-gwangju-lift",
+ "gwangju_tower": "k-gwangju-tower",
+ "gwangju_yangnim": "k-gwangju-yangnim"
 }
