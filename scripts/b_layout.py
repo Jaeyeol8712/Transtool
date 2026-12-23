@@ -120,7 +120,9 @@ def _wbr(t, brk=1):
     for x in list(t.find_all(string=True)):
         if isinstance(x, Comment) or not re.search(_BRK[brk], x):
             continue
-        parts = re.split(_BRK[brk], str(x))
+        # 전화번호는 가운데서 끊지 않는다 (2026-12-23)
+        tel = re.sub(r"\b0\d{1,2}-\d{3,4}-\d{4}\b", lambda m: m.group(0).replace("-", "\ue000"), str(x))
+        parts = [q.replace("\ue000", "-") for q in re.split(_BRK[brk], tel)]
         new = []
         for k, q in enumerate(parts):
             if k:
