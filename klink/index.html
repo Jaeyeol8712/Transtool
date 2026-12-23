@@ -4482,10 +4482,10 @@ const norm = s => String(s).toLowerCase().replace(/[\s·・\-'’]/g, '');
 function showSearch(v) {
   const box = $('#sres'), clr = $('[data-o="clr"]'); if (clr) clr.hidden = !v; if (!box) return;
   const q = norm(v.trim()); if (!q) { box.hidden = true; box.innerHTML = ''; return; }
-  const hits = PLACES.map(p => { const hay = norm([...Object.values(p.n), ...REGIONS[p.r].t, ...(OVD.countries[REGIONS[p.r].cc] || []), DISTRICTS[p.dist] ? DISTRICTS[p.dist].n.join('') : '', ...Object.values(I18N).map(L => L.cats[p.c])].join('|'));
+  const hits = PLACES.map(p => { const hay = norm([...Object.values(p.n), ...(p.shop ? Object.values(p.d) : []), ...REGIONS[p.r].t, ...(OVD.countries[REGIONS[p.r].cc] || []), DISTRICTS[p.dist] ? DISTRICTS[p.dist].n.join('') : '', ...Object.values(I18N).map(L => L.cats[p.c])].join('|'));
     const nm = norm(Object.values(p.n).join('|')); return { p, s: nm.includes(q) ? 2 : hay.includes(q) ? 1 : 0 }; }).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 8);
   box.hidden = false;
-  box.innerHTML = hits.length ? hits.map(({ p }) => `<button class="prow" data-hit="${p.id}">${cicon(p.c, 'sm')}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc(rn(p.r))} · ${esc(dn(p.dist))}</span></span></button>`).join('') : `<div class="empty" style="padding:16px">${esc(T.noResult(v.trim()))}</div>`;
+  box.innerHTML = hits.length ? hits.map(({ p }) => `<button class="prow" data-hit="${p.id}">${cicon(p.c, 'sm')}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc(rn(p.r))} · ${esc(p.shop ? pd(p.id) : dn(p.dist))}</span></span></button>`).join('') : `<div class="empty" style="padding:16px">${esc(T.noResult(v.trim()))}</div>`;
   $$('[data-hit]', box).forEach(b => b.onclick = () => { const id = b.dataset.hit; S.ui.q = ''; box.hidden = true; selectPlace(id); });
   if (!hits.length && typeof Req !== 'undefined' && Req.on) box.insertAdjacentHTML('beforeend', Req.button(v.trim()));
   $$('[data-req]', box).forEach(b => b.onclick = e => { e.stopPropagation(); Req.open(b.dataset.req); });
@@ -5677,7 +5677,7 @@ function addStopModal(i) {
         const nr = all.filter(p => !has.has(p.id) && !sv.includes(p) && !p.far).sort((a, b) => km(a) - km(b)).slice(0, sv.length ? 4 : 6);
         box.innerHTML = sec(t.saved, sv.slice(0, 8).map(row).join('')) + sec(t.near, nr.map(row).join(''));
       } else {
-        const hit = all.map(p => { const ns = Object.values(p.n).map(nrm); return { p, s: ns.some(n => n === q) ? 3 : ns.some(n => n.startsWith(q)) ? 2 : ns.some(n => n.includes(q)) ? 1 : 0 }; }).filter(x => x.s).sort((a, b) => b.s - a.s || km(a.p) - km(b.p)).slice(0, 6);
+        const hit = all.map(p => { const ns = Object.values(p.n).map(nrm); return { p, s: ns.some(n => n === q) ? 3 : ns.some(n => n.startsWith(q)) ? 2 : ns.some(n => n.includes(q)) ? 1 : p.shop && nrm(Object.values(p.d || {}).join('|')).includes(q) ? .5 : 0 }; }).filter(x => x.s).sort((a, b) => b.s - a.s || km(a.p) - km(b.p)).slice(0, 6);
         const f = found && found.q === v ? found : null;
         box.innerHTML = (hit.length ? `<div class="list">${hit.map(x => row(x.p)).join('')}</div>` : v.length > 1 ? `<p class="as-none">${esc(t.none(v))}</p>` : '')
           + (v.length < 2 ? '' : `<p class="as-h">${esc(f && f.items && f.items.length ? t.res : t.more)}</p>`
@@ -6827,10 +6827,10 @@ ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el
     const box = document.getElementById('psres'); if (!box) return;
     const q = nrm(v.trim()); if (!q) { box.hidden = true; box.innerHTML = ''; return; }
     const regs = REGION_IDS.filter(r => REGIONS[r] && nrm([rn(r), ...(REGIONS[r].t || [])].join('|')).includes(q)).slice(0, 4);
-    const hits = PLACES.map(p => ({ p, s: nrm(Object.values(p.n).join('|')).includes(q) ? 2 : nrm([...REGIONS[p.r].t, DISTRICTS[p.dist] ? DISTRICTS[p.dist].n.join('') : ''].join('|')).includes(q) ? 1 : 0 })).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 8);
+    const hits = PLACES.map(p => ({ p, s: nrm(Object.values(p.n).join('|')).includes(q) ? 2 : p.shop && nrm(Object.values(p.d || {}).join('|')).includes(q) ? 1.5 : nrm([...REGIONS[p.r].t, DISTRICTS[p.dist] ? DISTRICTS[p.dist].n.join('') : ''].join('|')).includes(q) ? 1 : 0 })).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 8);
     box.hidden = false;
     box.innerHTML = (regs.map(r => `<button class="prow" data-preg="${r}"><span class="k-pin">${ICONS.pin}</span><span class="tx"><span class="nm">${esc(rn(r))}</span><span class="ds">${esc(isOv(r) ? countryName(REGIONS[r].cc) : T.korea)}</span></span></button>`).join('')
-      + hits.map(({ p }) => `<button class="prow" data-phit="${p.id}">${cicon(p.c, 'sm')}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc(rn(p.r))} · ${esc(dn(p.dist))}</span></span></button>`).join(''))
+      + hits.map(({ p }) => `<button class="prow" data-phit="${p.id}">${cicon(p.c, 'sm')}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc(rn(p.r))} · ${esc(p.shop ? pd(p.id) : dn(p.dist))}</span></span></button>`).join(''))
       || `<div class="empty" style="padding:14px">${esc(T.noResult(v.trim()))}</div>`;
     box.querySelectorAll('[data-preg]').forEach(b => b.onclick = () => openRegion(b.dataset.preg));
     box.querySelectorAll('[data-phit]').forEach(b => b.onclick = () => selectPlace(b.dataset.phit));

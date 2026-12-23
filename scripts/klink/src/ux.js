@@ -118,7 +118,7 @@ function addStopModal(i) {
         const nr = all.filter(p => !has.has(p.id) && !sv.includes(p) && !p.far).sort((a, b) => km(a) - km(b)).slice(0, sv.length ? 4 : 6);
         box.innerHTML = sec(t.saved, sv.slice(0, 8).map(row).join('')) + sec(t.near, nr.map(row).join(''));
       } else {
-        const hit = all.map(p => { const ns = Object.values(p.n).map(nrm); return { p, s: ns.some(n => n === q) ? 3 : ns.some(n => n.startsWith(q)) ? 2 : ns.some(n => n.includes(q)) ? 1 : 0 }; }).filter(x => x.s).sort((a, b) => b.s - a.s || km(a.p) - km(b.p)).slice(0, 6);
+        const hit = all.map(p => { const ns = Object.values(p.n).map(nrm); return { p, s: ns.some(n => n === q) ? 3 : ns.some(n => n.startsWith(q)) ? 2 : ns.some(n => n.includes(q)) ? 1 : p.shop && nrm(Object.values(p.d || {}).join('|')).includes(q) ? .5 : 0 }; }).filter(x => x.s).sort((a, b) => b.s - a.s || km(a.p) - km(b.p)).slice(0, 6);
         const f = found && found.q === v ? found : null;
         box.innerHTML = (hit.length ? `<div class="list">${hit.map(x => row(x.p)).join('')}</div>` : v.length > 1 ? `<p class="as-none">${esc(t.none(v))}</p>` : '')
           + (v.length < 2 ? '' : `<p class="as-h">${esc(f && f.items && f.items.length ? t.res : t.more)}</p>`
