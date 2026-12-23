@@ -72,7 +72,7 @@ const PL_T = {
 /* ---------- 2026-12-14 대표: 여행 예산 — 처음에 예산(전체 인원 합계)을 정하고, 일정의 예상 경비와 직접 적은 지출(교통·식비·커피 등)을 빼서 남은 경비를 보여 준다.
    남은 경비로 숙소 1박에 쓸 수 있는 금액을 알려 준다(나중에 아고다 연결 자리). 예상 경비는 국내 일정의 입장료·식사·현지 교통 '약' 값(1인) × 인원. ---------- */
 const EXP_CATS = [['move', '교통', ''], ['food', '식비', ''], ['cafe', '커피·간식', ''], ['ticket', '입장료', ''], ['stay', '숙소', ''], ['shop', '쇼핑', ''], ['etc', '기타', '']];
-const EXP_COL = { move: '#8A63D2', food: '#E07A1F', cafe: '#8B5A2B', ticket: '#2E9E4F', stay: '#2443E8', shop: '#D4537E', etc: '#7A8199' };
+const EXP_COL = { move: '#1D4ED8', food: '#E07A1F', cafe: '#8B5A2B', ticket: '#2E9E4F', stay: '#0D1B3E', shop: '#D4537E', etc: '#7A8199' };
 const manShort = v => { const a = Math.abs(v); return a >= 10000 ? `${(Math.round(a / 1000) / 10).toString().replace(/\.0$/, '')}만` : `${Math.round(a / 100) * 100 > 0 ? (Math.round(a / 100) * 100).toLocaleString() : a.toLocaleString()}원`; };
 function expList() { if (!Array.isArray(S.exp)) S.exp = []; return S.exp; }
 function ppl() { return Math.max(1, +S.trip.people || 1); }
@@ -107,15 +107,28 @@ function budgetCalc(P) {
 }
 function daySpend(P, k) { return expList().filter(e => e.d === k && e.amt != null).reduce((a, e) => a + e.amt, 0); }
 /* 2026-12-19 대표(사용성 1단계): 일정 화면은 날짜별 일정을 먼저, 예산은 한 줄로 접어 두고 누르면 펼친다 */
+/* 12-23 S7: 합계에 없는 돈을 바로 밑에 알려 준다 — 집↔여행지 구간은 요금을 0으로 두고(시간만 어림) 숙소는 직접 넣기 전까지 비어 있다 */
+function budMiss(P) {
+  if (!P || !estOn(P)) return { far: false, stay: false };
+  const L = expList(), typed = L.some(e => !e.auto && e.cat === 'move' && e.amt && (e.d == null || e.d < 0));
+  const far = !typed && P.days.some((d, k) => scheduleDay(P, k).rows.some(r => r.leg && r.leg.far && r.leg.home && !r.leg.cost));
+  return { far, stay: L.some(e => e.cat === 'stay' && e.amt == null) };
+}
+const missTxt = m => m.far && m.stay ? '오가는 길 교통비·숙소비' : m.far ? '오가는 길 교통비' : m.stay ? '숙소비' : '';
+const budNote = P => { const x = missTxt(budMiss(P)); return x ? `${x}는 빠진 예상값이에요` : '예상값이라 실제와 다를 수 있어요'; };
+ACT.expFar = () => expModal(null, { cat: 'move', amt: null, d: null, memo: '왕복 교통' });
+ACT.expStay = () => { const e = expList().find(x => x.cat === 'stay' && x.amt == null); if (e) expModal(e); else expListModal(); };
 function budgetFold(P) {
   const b = budgetCalc(P), over = b.money && b.left < 0;
   const line = b.money ? `예산 ${esc(manShort(b.money))} · ${over ? `${esc(manShort(Math.abs(b.left)))} 넘어요` : `남은 돈 ${esc(manShort(b.left))}`}` : `${ppl()}명 예상 경비 약 ${esc(manShort(b.used))}`;
-  return `<details class="k-bud-d"${S.ui.budOpen ? ' open' : ''}><summary><span class="t"><b>${line}</b><small>예상값이라 실제와 다를 수 있어요</small></span><span class="go">자세히</span></summary>${budgetBox(P)}</details>`;
+  return `<details class="k-bud-d"${S.ui.budOpen ? ' open' : ''}><summary><span class="t"><b>${line}</b><small>${esc(budNote(P))}</small></span><span class="go">자세히</span></summary>${budgetBox(P)}</details>`;
 }
 document.addEventListener('toggle', e => { const d = e.target; if (d && d.classList && d.classList.contains('k-bud-d')) { S.ui.budOpen = d.open; } }, true);
 function budgetBox(P) {
   const b = budgetCalc(P);
-  const blankTxt = b.blank ? `<span class="blank">금액 비어 있는 항목 ${b.blank}개 (숙소 등)</span>` : '';
+  const etcBlank = b.L.filter(e => e.amt == null && e.cat !== 'stay').length, miss = budMiss(P), mt = missTxt(miss);
+  const blankTxt = etcBlank ? `<span class="blank">금액 비어 있는 항목 ${etcBlank}개</span>` : '';
+  const missBox = mt ? `<div class="k-bud-miss"><span>${mt}는 빠져 있어요</span><button type="button" data-act="${miss.far ? 'expFar' : 'expStay'}">${miss.far ? '교통비 넣기' : '숙소비 넣기'}</button></div>` : '';
   const pct = v => Math.max(0, Math.min(100, v / Math.max(b.money || b.used, b.used) * 100)).toFixed(1);
   const segs = EXP_CATS.filter(c => b.by[c[0]]).map(c => [c[0], b.by[c[0]], EXP_COL[c[0]], c[1]]);
   const over = b.money && b.left < 0, today = ymd(new Date()), restDays = Math.max(1, P.days.filter(d => d.date >= today).length || P.days.length), perDay = Math.floor(b.left / restDays / 1000) * 1000;
@@ -123,11 +136,11 @@ function budgetBox(P) {
     <div class="big"><small>${over ? '예산보다' : '남은 돈'}</small><b>${esc(manShort(Math.abs(b.left)))}${over ? ' 넘어요' : ''}</b></div>
     <p class="sub">${over ? '항목을 줄이거나 예산을 늘려 보세요' : `하루 약 ${esc(manShort(perDay))}씩 더 쓸 수 있어요`}${ppl() > 1 ? ` · 1인 약 ${esc(manShort(Math.round(b.used / ppl())))}` : ''}</p>`
     : `<div class="h"><span>${ppl()}명 · 예상 경비</span><button class="lk" data-act="trip">예산 정하기</button></div><div class="big"><small>쓸 돈 약</small><b>${esc(manShort(b.used))}</b></div><p class="sub">예산을 정하면 남은 돈을 알려 드려요${ppl() > 1 ? ` · 1인 약 ${esc(manShort(Math.round(b.used / ppl())))}` : ''}</p>`;
-  return `<section class="k-bud ${over ? 'over' : ''}">${head}
+  return `<section class="k-bud ${over ? 'over' : ''}">${head}${missBox}
     <div class="bar">${segs.map(x => `<i style="width:${pct(x[1])}%;background:${x[2]}"></i>`).join('')}</div>
     <div class="lg"><div>${segs.map(x => `<span><i style="background:${x[2]}"></i>${esc(x[3])} ${esc(manShort(x[1]))}</span>`).join('')}${blankTxt}</div></div>
     <p class="k-bud-warn">⚠ 금액은 일정으로 미리 넣은 예상값이라 실제 비용과 다를 수 있어요. 요금·입장료·메뉴 가격은 날짜와 가게에 따라 바뀌니 떠나기 전에 꼭 다시 확인하고, 실제 쓴 금액으로 고쳐 주세요.</p>
-    ${!estOn(P) ? `<small class="nt">해외 일정은 항목만 넣고 금액은 비워 뒀어요</small>` : `<small class="nt">이동·식비·입장료는 ${ppl()}명 기준 약 값 · 숙소는 금액을 직접 넣어 주세요</small>`}
+    ${!estOn(P) ? `<small class="nt">해외 일정은 항목만 넣고 금액은 비워 뒀어요</small>` : `<small class="nt">현지 이동·식비·입장료는 ${ppl()}명 기준 약 값 · 숙소는 금액을 직접 넣어 주세요</small>`}
     <div class="acts"><button class="btn sm" data-act="expList">항목 보기·고치기 (${b.L.length})</button><button class="btn sm ghost" data-act="expAdd">+ 추가</button>${over && S.trip.budget > 0 ? `<button class="btn sm ghost" data-act="budFit">예산에 맞게 다시 짜기</button>` : ''}</div>
   </section>`;
 }
@@ -137,8 +150,8 @@ function stayAllow(P) {
   const stayPaid = b.by.stay || 0, can = Math.floor((b.left + stayPaid) / nights / 1000) * 1000;
   return `<div class="k-stayallow ${can <= 0 ? 'over' : ''}"><b>${can > 0 ? `남은 경비로 숙소 1박 약 ${esc(manShort(can))}까지` : '숙소에 쓸 예산이 남지 않았어요'}</b><small>${can > 0 ? `${nights}박 · ${ppl()}명 기준${stayPaid ? ' · 넣은 숙소비 포함' : ''} · 예상값이라 실제 숙소 요금과 다를 수 있어요` : '예산을 늘리거나 항목을 줄여 보세요'}</small></div>`;
 }
-function expModal(edit) {
-  const P = S.plan, days = P ? P.days : [], e0 = edit || { cat: 'food', amt: null, d: Math.min(S.ui.day || 0, Math.max(0, days.length - 1)), memo: '' }, st = Object.assign({}, e0);
+function expModal(edit, pre) {
+  const P = S.plan, days = P ? P.days : [], e0 = edit || pre || { cat: 'food', amt: null, d: Math.min(S.ui.day || 0, Math.max(0, days.length - 1)), memo: '' }, st = Object.assign({}, e0);
   const draw = m => {
     m.innerHTML = `<h2 class="h2" style="margin-bottom:4px">${edit ? '항목 고치기' : '항목 추가'}</h2><p class="lead" style="margin-bottom:12px">${edit && edit.auto ? '일정으로 미리 넣은 예상 금액이에요. 실제 쓴 금액으로 고쳐 주세요.' : '교통비·식비·커피처럼 쓸 돈이나 쓴 돈을 적어요'}</p>
       <div class="ex-cats">${EXP_CATS.map(c => `<button data-cat="${c[0]}" class="${st.cat === c[0] ? 'on' : ''}" style="--c:${EXP_COL[c[0]]}">${c[1]}</button>`).join('')}</div>
@@ -351,7 +364,10 @@ function loadCourse(v) {
   const days = c.days.map(d => d.ids.filter(id => PBY[id])).filter(d => d.length), ids = days.flat();   // 장소가 없는 날은 빼고 날짜 수를 맞춘다 (2026-12-05)
   S.saved = [...S.saved.filter(id => PBY[id].r !== r), ...ids]; savedRegions();
   if (S.order.length === 1) S.trip.end = addDays(S.trip.start, days.length - 1);
-  S.course = { r, days }; S.plan = generatePlan(); S.ui.day = 0; persist(); track('klink_course', { region: r }); go('plan'); toast(T.courseLoaded(ids.length));
+  S.course = { r, days }; S.plan = generatePlan(); S.ui.day = 0;
+  const grown = v3CourseFit(); persist(); track('klink_course', { region: r }); go('plan');   /* 12-23 L2 */
+  const inP = new Set(S.plan.days.flatMap(d => d.stops.map(x => x.id))), put = ids.filter(id => inP.has(id)).length;
+  toast(S.lang !== 'ko' ? T.courseLoaded(ids.length) : put < ids.length ? `코스 ${ids.length}곳 중 ${put}곳을 일정에 넣었어요` : grown ? `오가는 길이 길어 ${F.nights(grown)}로 잡고 ${ids.length}곳을 모두 담았어요` : T.courseLoaded(ids.length));
 }
 
 /* 2026-12-18 MBTI 여행 성향 테스트에서 받은 떠몽이 일정을 담고, K링크 일정 엔진으로 교통·숙소·경비까지 다시 계산한다 */
@@ -379,7 +395,7 @@ Object.assign(ACT, {
   ordUp: v => { const o = tripOrder(), k = o.indexOf(v); if (k > 0) { [o[k - 1], o[k]] = [o[k], o[k - 1]]; S.order = o; S.orderManual = true; persist(); renderPanel(); } },
   ordDown: v => { const o = tripOrder(), k = o.indexOf(v); if (k >= 0 && k < o.length - 1) { [o[k + 1], o[k]] = [o[k], o[k + 1]]; S.order = o; S.orderManual = true; persist(); renderPanel(); } },
   ordAuto: () => { S.orderManual = false; persist(); renderPanel(); },
-  genPlan: () => { if (S.ui.tab === 'saved' && S.plan && S.plan.sig === planSig()) { go('plan'); return; } S.plan = generatePlan(); S.ui.day = 0; S.ui.dayOpen = false; persist(); track('klink_plan', { places: S.saved.length }); go('plan'); toast(T.planned); },
+  genPlan: () => { if (S.ui.tab === 'saved' && S.plan && S.plan.sig === planSig()) { go('plan'); return; } const fitN = v3AutoDays(); S.plan = generatePlan(); S.ui.day = 0; S.ui.dayOpen = false; persist(); track('klink_plan', { places: S.saved.length }); go('plan'); toast(fitN && S.lang === 'ko' ? `담은 곳과 오가는 길에 맞춰 ${F.nights(fitN)}로 잡았어요 · 날짜를 누르면 바꿀 수 있어요` : T.planned); },
   day: v => { S.ui.day = +v; S.ui.dayOpen = true; persist(); renderPanel(); if (isDesk()) renderStage(); },
   dayCard: v => { const k = +v, was = S.ui.day === k && S.ui.dayOpen === true; S.ui.day = k; S.ui.dayOpen = !was; persist(); renderPanel(); if (isDesk()) renderStage();
     track('klink_day_card', { open: !was }); if (!was) setTimeout(() => { const c = document.querySelector(`.k-dcard[data-v="${k}"]`); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60); },

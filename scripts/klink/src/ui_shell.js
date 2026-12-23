@@ -285,7 +285,7 @@ function regionHero(r) {
     <h1 class="h1 rh-name">${esc(rn(r))}</h1>${one ? `<p class="rh-one">${esc(one)}</p>` : ''}
     ${(() => { /* 2026-12-19 대표(2단계): 숫자 대신 '추천 코스 | 장소 | 떠몽이 AI 맞춤' 세 갈래를 바로 보이게 */
       const L = { ko: ['추천 코스 담기', '장소 보기', '떠몽이(A.I) 맞춤'], en: ['Ready route', 'See places', 'AI route'], zh: ['推荐路线', '查看地点', 'AI 定制'], ja: ['おすすめコース', 'スポット', 'AIおまかせ'] }[S.lang] || ['Ready route', 'See places', 'AI route'];
-      return `<div class="rh-tri">${cs.length ? `<button class="rh-t" data-act="loadCourse" data-v="${r}:0">${ICONS.magic}<b>${esc(L[0])}</b><small>${cs.length}${esc(S.lang === 'ko' ? '개' : '')}</small></button>` : ''}<button class="rh-t" data-act="rhList">${ICONS.pin}<b>${esc(L[1])}</b><small>${n}${esc(t[0])}</small></button>${S.lang === 'ko' ? `<button class="rh-t ai" data-act="aiCourseAsk" data-v="${r}"><span class="ai-b">AI</span><b>${esc(L[2])}</b><small>내 성향으로</small></button>` : ''}</div>`; })()}</div>`;
+      return `<div class="rh-tri">${cs.length ? `<button class="rh-t" data-act="loadCourse" data-v="${r}:0">${ICONS.magic}<b>${esc(L[0])}</b><small>${(() => { /* 12-23 S8: '2개'는 고르는 것처럼 읽혀서, 실제로 담길 코스(첫 코스)의 일수·곳 수로 */ const d = cs[0].days.map(x => x.ids.filter(id => PBY[id]).length).filter(Boolean); return esc(`${F.nights(d.length)} · ${T.spots(d.reduce((a, x) => a + x, 0))}`); })()}</small></button>` : ''}<button class="rh-t" data-act="rhList">${ICONS.pin}<b>${esc(L[1])}</b><small>${n}${esc(t[0])}</small></button>${S.lang === 'ko' ? `<button class="rh-t ai" data-act="aiCourseAsk" data-v="${r}"><span class="ai-b">AI</span><b>${esc(L[2])}</b><small>내 성향으로</small></button>` : ''}</div>`; })()}</div>`;
 }
 /* ---------- 어라운드툴 연결 ---------- */
 const ext = (url, inner, cls = '') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`;
@@ -621,7 +621,7 @@ function openTrip() {
     $$('[data-kind]', m).forEach(b => b.onclick = () => { t.kind = b.dataset.kind; setKindTimes(t, t.kind); fix(); re(); });
     $$('[data-pace]', m).forEach(b => b.onclick = () => { t.pace = +b.dataset.pace; re(); });
     $$('[data-close]', m).forEach(b => b.onclick = closeModal);
-    $('#t-ok', m).onclick = () => { const kc = S.trip.kind !== t.kind; delete t.diffBack; S.trip = t; if (kc) { S.ui.scope = t.kind === 'ov' ? 'ov' : 'kr'; if (S.ui.lvl !== 'korea' && isOv(S.ui.r) !== (t.kind === 'ov')) { S.ui.lvl = 'korea'; S.ui.r = null; S.ui.d = null; S.ui.sel = null; } } persist(); closeModal(); toast(T.tripSaved); renderAll(true); if (S.ui.tab === 'plan' || isDesk()) renderStage(); };
+    $('#t-ok', m).onclick = () => { const kc = S.trip.kind !== t.kind, was = S.trip; delete t.diffBack; delete t.auto; t.pick = 1; S.trip = t; if (kc) { S.ui.scope = t.kind === 'ov' ? 'ov' : 'kr'; if (S.ui.lvl !== 'korea' && isOv(S.ui.r) !== (t.kind === 'ov')) { S.ui.lvl = 'korea'; S.ui.r = null; S.ui.d = null; S.ui.sel = null; } } const re2 = v3Redate(was); persist(); closeModal(); toast(re2 || T.tripSaved); renderAll(true); if (S.ui.tab === 'plan' || isDesk()) renderStage(); };
   };
   openModal('', m => draw(m));
 }

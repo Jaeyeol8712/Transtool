@@ -56,6 +56,8 @@ function orderPath(ids, start) {
   return seq.map(p => p.id);
 }
 function earliest(p) { let e = p.o[0]; if (p.best === 'night') e = Math.max(e, 18); else if (p.best === 'eve') e = Math.max(e, 16); return e; }
+/* 2026-12-23: o[1]이 '닫는 시간'이 아니라 '마지막 입장 시간'인 곳 — 한라산 영실은 정오까지 들어가면 되는데 정오에 끝나야 하는 것으로 계산해 늘 빠졌다 */
+const LAST_IN = new Set(['jj_halla']);
 function seqCost(seq, start, t0, r) {
   let t = t0, pos = start, cost = 0, lunch = false, dinner = false;
   for (const id of seq) {
@@ -65,7 +67,7 @@ function seqCost(seq, start, t0, r) {
     if (!dinner && (a >= 18.5 || (bucketOf(p) === 3 && a >= 16))) { a += 1.25; dinner = true; }
     const bo = Math.max(a, p.o[0]), b = Math.max(bo, earliest(p));
     cost += m + (pos === start ? 0 : (bo - a) * 60 * 0.8) + (b - bo) * 60 * 0.15 + (bucketOf(p) === 0 && b > 13 ? 40 : 0);
-    const end = b + p.h; if (b >= p.o[1]) cost += 300; else if (end > p.o[1] + 0.1) cost += (end - p.o[1]) * 180;
+    const end = b + p.h; if (b >= p.o[1]) cost += 300; else if (end > p.o[1] + 0.1 && !LAST_IN.has(id)) cost += (end - p.o[1]) * 180;
     t = end; pos = p;
   }
   return cost + Math.max(0, t - 22) * 120;
@@ -285,10 +287,25 @@ function generatePlan() {
       if (plan.days.some(d => d.stops.some(x => x.id === u.id))) { unsched.splice(unsched.indexOf(u), 1); continue; }
       for (const j of idx.slice().sort((a, b) => plan.days[a].stops.length - plan.days[b].stops.length)) {
         if (!openOn(p, plan.days[j].date)) continue;
-        const at = bestInsertAt(plan, j, u.id); plan.days[j].stops.splice(at, 0, { k: isFood(p) ? 'meal' : 'place', id: u.id, slot: 'lunch' });
-        const c = dayOver(plan, j); if (!c.over && !c.late.length) { unsched.splice(unsched.indexOf(u), 1); break; }
-        plan.days[j].stops.splice(at, 1);
+        let ok = false;
+        for (const at of new Set([bestInsertAt(plan, j, u.id), 0])) {   // 가까운 자리가 안 되면 그날 첫 자리도 본다 (오전에만 들어가는 한라산 등, 12-23)
+          plan.days[j].stops.splice(at, 0, { k: isFood(p) ? 'meal' : 'place', id: u.id, slot: 'lunch' });
+          const c = dayOver(plan, j); if (!c.over && !c.late.length) { ok = true; break; }
+          plan.days[j].stops.splice(at, 1);
+        }
+        if (ok) { unsched.splice(unsched.indexOf(u), 1); break; }
       } }
+    // 2026-12-23: 그래도 남으면 자리 바꾸기 — 한 곳을 같은 지역의 다른 날로 옮기면 들어가는지 (빈 날이 있는데도 빠지던 것)
+    const fine = i => { const c = dayOver(plan, i); return !c.over && !c.late.length; };
+    const put = (i, e) => { const st = plan.days[i].stops; for (const at of new Set([bestInsertAt(plan, i, e.id), 0])) { st.splice(at, 0, e); if (openOn(PBY[e.id], plan.days[i].date) && fine(i)) return true; st.splice(at, 1); } return false; };
+    for (const u of unsched.slice()) { const p = PBY[u.id]; if (p.r !== r || u.why !== 'full' || idx.length < 2) continue;
+      swap: for (const j of idx) { if (!openOn(p, plan.days[j].date)) continue;
+        const mv = plan.days[j].stops.filter(x => x.id && S.saved.includes(x.id));
+        for (const out of [...mv.map(x => [x]), ...(mv.length > 1 ? [mv] : [])]) {   // 한 곳씩, 안 되면 그날 담은 곳을 모두 다시 놓아 본다
+          const keep = plan.days.map(d => d.stops.slice()); plan.days[j].stops = plan.days[j].stops.filter(y => !out.includes(y));
+          if (put(j, { k: isFood(p) ? 'meal' : 'place', id: u.id, slot: 'lunch' }) && out.every(x => [...idx.filter(k => k !== j), j].some(k => put(k, x)))) { unsched.splice(unsched.indexOf(u), 1); break swap; }
+          plan.days.forEach((d, i) => { d.stops = keep[i]; });
+        } } }
   }
   const inPlan = new Set(plan.days.flatMap(d => d.stops.map(x => x.id)).filter(Boolean)), seen = new Set();
   plan.unsched = unsched.filter(u => !inPlan.has(u.id) && !seen.has(u.id) && seen.add(u.id));
@@ -374,7 +391,7 @@ function scheduleDay(plan, i) {
           if (prevRow && prevRow.e.k === 'start') { const sh = b - w0; prevRow.start += sh; prevRow.end += sh; }
           else if (b - w0 > 0.3) o.flags.push(['wait', Math.round((b - w0) * 60)]); }
         if (!inSeason(p, day.date)) o.flags.push(['season']); else if (!openOn(p, day.date)) o.flags.push(['closed']);
-        else if (b >= p.o[1]) o.flags.push(['shut']); else if (b + dur > p.o[1] + 0.1) o.flags.push(['late']);
+        else if (b >= p.o[1]) o.flags.push(['shut']); else if (b + dur > p.o[1] + 0.1 && !LAST_IN.has(p.id)) o.flags.push(['late']);
         if (p.best === 'night' && b < 17.5) o.flags.push(['night']); else if (p.best === 'eve' && b < 15.5) o.flags.push(['eve']);
         if (!isOv(r)) cost += p.cost || (e.k === 'meal' ? 12000 : 0); pos = p; }
       else if (!isOv(r)) cost += 12000;

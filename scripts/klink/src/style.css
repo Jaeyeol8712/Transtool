@@ -966,8 +966,8 @@ a.p2-it{text-decoration:none;color:inherit}
 .k-srchips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 12px 12px}.k-srchips .chip{height:32px}
 /* M9 시간대 색 */
 .ent .tm.k-slot{font-family:var(--sans);font-size:13px}
-.tm.s-am{color:#C27A00}.tm.s-lunch,.tm.s-din{color:#D9620F}.tm.s-pm{color:var(--cobalt)}.tm.s-eve{color:#7A4CC2}
-@media (prefers-color-scheme:dark){.tm.s-am{color:#F0B44C}.tm.s-lunch,.tm.s-din{color:#FF9A57}.tm.s-eve{color:#B497F0}}
+.tm.s-am{color:#C27A00}.tm.s-lunch,.tm.s-din{color:#D9620F}.tm.s-pm{color:var(--cobalt)}.tm.s-eve{color:#0D1B3E}
+@media (prefers-color-scheme:dark){.tm.s-am{color:#F0B44C}.tm.s-lunch,.tm.s-din{color:#FF9A57}.tm.s-eve{color:#9DB0FF}}
 @media (max-width:979px){.ent .nm{font-size:16px}.ent .sub{font-size:13px}.ent .bx{padding:13px 8px 13px 14px}}
 /* M11 글자 크게 + 누르는 영역 */
 html.k-big .panel-in{zoom:1.14}
@@ -1127,7 +1127,7 @@ html.k-big .modal{zoom:1.1}
 .k-stayallow.over{background:#FEF3F2}.k-stayallow.over b{color:#B42318}
 .ex-cats{display:flex;flex-wrap:wrap;gap:6px}.ex-cats button{min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
 .ex-cats button.on{background:var(--c);border-color:var(--c);color:#fff}
-.ex-amt{display:flex;align-items:center;gap:6px;margin:12px 0 6px;border:2px solid var(--cobalt);border-radius:12px;padding:0 12px}.ex-amt input{flex:1;border:0;outline:0;font:inherit;font-size:22px;font-weight:800;min-height:50px;background:none}.ex-amt span{font-weight:800;color:var(--mute)}
+.ex-amt{display:flex;align-items:center;gap:6px;margin:12px 0 6px;border:2px solid var(--cobalt);border-radius:12px;padding:0 12px}.ex-amt input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:22px;font-weight:800;min-height:50px;background:none}.ex-amt span{font-weight:800;color:var(--mute)}
 .ex-q{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ex-q button{min-height:34px;padding:0 10px;border-radius:9px;border:0;background:var(--soft);font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
 .ex-row{display:flex;align-items:center;gap:10px;margin:6px 0}.ex-row span{width:40px;flex-shrink:0;font-size:13.5px;font-weight:700;color:var(--mute)}.ex-row select,.ex-row input{flex:1;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:16px;background:var(--white)}
 .ex-err{color:#B42318;font-size:13px;min-height:18px;margin:4px 0}

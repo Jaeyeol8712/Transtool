@@ -34,7 +34,7 @@ const V2T = {
 };
 const VT = () => V2T[S.lang] || V2T.en;
 const V2_CODE = { ko: 'KO', en: 'EN', ja: 'JA', zh: '中文' };
-const V2_COL = ['#2443E8', '#F08A24', '#12A37A', '#8B5CF6', '#D9466F', '#0E8F8E'];
+const V2_COL = ['#2443E8', '#F08A24', '#12A37A', '#0D1B3E', '#D9466F', '#0E8F8E'];
 const V2_PIN = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 23s-7.2-7.2-7.2-12.6a7.2 7.2 0 0114.4 0C19.2 15.8 12 23 12 23z" fill="#fff"/><text x="12" y="13.6" text-anchor="middle" font-size="9.6" font-weight="900" fill="#2443E8" font-family="Pretendard,sans-serif">K</text></svg>';
 const V2_IC = {
   home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-5v-6h-4v6H5a1 1 0 01-1-1z"/></svg>',
@@ -397,7 +397,7 @@ ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el
       body = `<div class="ks-days">${P.days.map((d, k) => { const ids = [...new Set(scheduleDay(P, k).rows.map(o => o.e && o.e.id && PBY[o.e.id] ? o.e.id : null).filter(Boolean))];
         return `<button class="ks-day" data-act="ksDay" data-v="${k}" style="--c:${LINE[k % LINE.length]}"><span class="i">${k + 1}</span><span class="tx"><b>${esc(F.date(d.date))} · ${esc(rn(d.r))}</b><small>${ids.length ? ids.map(pn).map(esc).join(' → ') : esc(t.free)}</small></span></button>`; }).join('')}</div>`;
       if (!fresh) body += `<button class="ks-stale" data-act="genPlan">${esc(t.stale)}</button>`;
-      try { const b = budgetCalc(P); body += `<p class="ks-bud"><b>${ppl()}명 예상 경비 약 ${esc(manShort(b.used))}</b><small>${esc(t.est)}</small></p>`; } catch (e) {}
+      try { const b = budgetCalc(P); body += `<p class="ks-bud"><b>${ppl()}명 예상 경비 약 ${esc(manShort(b.used))}</b><small>${esc(S.lang === 'ko' ? budNote(P) : t.est)}</small></p>`; } catch (e) {}
     } else {
       const ids = S.saved.filter(id => PBY[id]);
       body = `<div class="ks-saved"><small>${esc(t.saved)}</small>${ids.slice(0, 6).map(id => `<button class="ks-pl" data-act="ksPlace" data-v="${id}">${cicon(PBY[id].c, 'sm')}<span>${esc(pn(id))}</span></button>`).join('')}${ids.length > 6 ? `<small>${esc(t.more(ids.length - 6))}</small>` : ''}</div>`;
