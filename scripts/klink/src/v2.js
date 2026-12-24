@@ -364,7 +364,7 @@ setTimeout(() => { try { if (sessionStorage.getItem('klink-reset')) { sessionSto
   const trayUpdate = () => {
     const main = document.querySelector('.main'); if (!main) return;
     let el = document.getElementById('k-tray');
-    const n = S.saved.length, show = n > 0 && !isDesk() && (S.ui.tab === 'home' || (S.ui.tab === 'map' && !S.ui.sel));
+    const n = S.saved.length, show = n > 0 && !isDesk() && (S.ui.tab === 'home' || (S.ui.tab === 'map' && !S.ui.sel && !mvMap()));
     app && app.classList.toggle('has-tray', show);
     if (!show) { if (el) el.hidden = true; return; }
     if (!el) { el = document.createElement('div'); el.id = 'k-tray'; el.className = 'k-tray'; main.appendChild(el); }
@@ -380,9 +380,6 @@ setTimeout(() => { try { if (sessionStorage.getItem('klink-reset')) { sessionSto
   window.addEventListener('resize', () => { try { trayUpdate(); } catch (e) {} });
 }
 
-/* 2026-12-19 지역 화면 '장소 보기' → 장소 목록으로 */
-ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
-
 /* 2026-12-19 대표(3단계): PC 넓은 화면(1280px~)은 목록 · 지도 · 내 일정 3단 — 담는 순간 오른쪽 일정이 늘어나는 게 보이게 */
 {
   const ST = { ko: { h: '내 일정', empty: '아직 담은 곳이 없어요', emptyS: '왼쪽 목록이나 지도에서 마음에 드는 곳을 담아 보세요', quick: '추천 코스로 시작', n: n => `담은 곳 ${n}`, make: '일정 만들기', view: '일정 자세히 보기', prep: '떠나기 전 준비 · 공유', days: '날짜별', free: '아직 비어 있어요', stale: '담은 곳이 바뀌었어요 · 다시 짜기', est: '예상값이라 실제와 다를 수 있어요', saved: '담은 곳', more: n => `외 ${n}곳` },
@@ -390,7 +387,7 @@ ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el
   const sideHtml = () => {
     const t = ST[S.lang] || ST.en, n = S.saved.filter(id => PBY[id]).length, ds = tripDates();
     const head = `<div class="ks-hd"><div>${noDate(S.trip) ? '' : `<small>${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</small>`}<h2>${esc(t.h)}</h2></div>${n ? `<span class="ks-n">${esc(t.n(n))}</span>` : ''}</div>`;
-    if (!n) return head + `<div class="ks-empty"><b>${esc(t.empty)}</b><p>${esc(t.emptyS)}</p><button class="btn soft" data-act="toMap">${esc(t.quick)}</button></div>`;
+    if (!n) return head + `<div class="ks-empty"><b>${esc(t.empty)}</b><p>${esc(t.emptyS)}</p>${S.ui.tab === 'map' ? '' : `<button class="btn soft" data-act="toMap">${esc(t.quick)}</button>`}</div>`;
     const P = S.plan, fresh = P && P.sig === planSig();
     let body = '';
     if (P) {

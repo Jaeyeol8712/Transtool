@@ -1590,14 +1590,6 @@ h1{font-size:var(--f1)}h2,h3{font-size:var(--f2)}b,strong{font-weight:var(--w2)}
 @media (prefers-reduced-motion:reduce){.ai2-av{animation:none}}
 /* 2026-12-19 대표(2단계): 지역 화면 — 사진 얇게, 세 갈래(추천 코스·장소·떠몽이 AI) */
 @media (max-width:979px){.rh-ph{aspect-ratio:auto;height:128px}}
-.rh-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
-.rh-t{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:82px;padding:11px 10px;border:0;border-radius:14px;background:#fff;box-shadow:var(--sh2);text-align:left;font-family:inherit;color:var(--ink)}
-.rh-t svg{width:18px;height:18px;color:#1D4ED8;stroke:#1D4ED8}
-.rh-t b{font-size:var(--f4);font-weight:var(--w1);line-height:1.3;word-break:keep-all;text-wrap:balance}
-.rh-t small{font-size:var(--f5);color:var(--mute)}
-.rh-t.ai{background:#1D4ED8;color:#fff}
-.rh-t.ai small{color:#DCE6FF}
-.rh-t.ai .ai-b{background:#FF5500;color:#fff}
 @media (max-width:979px){.app.has-tray .v2-home .v2-ticket{display:none}}  /* 아래 담은 곳 바와 겹치는 이어 보기 카드는 휴대폰에서 숨김 */
 .k-dcard .tx small.far{display:block;margin-top:2px;font-size:var(--f5);color:#8A93A8;white-space:normal}
 .k-gline span{text-wrap:balance}
@@ -1936,7 +1928,7 @@ small{font-size:var(--f5)}
 @media (min-width:980px){.t2-foot{bottom:-22px;margin-bottom:-22px;padding-bottom:18px}}
 .v3-trip .pk{display:block;font-style:normal}
 /* 목록 이름은 어느 화면이든 같은 단계 */
-.v3-rh-t b,.rh-t b,.rh-t{font-size:var(--f4);font-weight:var(--w2)}
+.v3-rh-t b{font-size:var(--f4);font-weight:var(--w2)}
 .v3-start b,.v3-tno b,.v3-use b,.empty b{font-size:var(--f3);font-weight:var(--w2)}
 .k-chk-n b{font-weight:var(--w1)}
 input::placeholder{font-weight:var(--w3)}
@@ -2068,6 +2060,28 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 @media (prefers-color-scheme:dark){.ev-now{background:#1E2747}}
 
 .p2-dock.ev-dock .k-save.on,.p2-dock.ev-dock .k-save.on svg{color:#1D4ED8!important;fill:none}
+
+/* 12-24 휴대폰 지도 탭: 목록과 지도를 한 번에 하나씩 (mapview.js) */
+.rh-go{margin:14px 0 0;min-height:58px;background:#FF5500;color:#fff;flex-direction:column;gap:1px}.rh-go b{font-size:var(--f3);font-weight:var(--w1)}.rh-go small{font-size:var(--f5);font-weight:var(--w2);color:#fff}
+.v3-re{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 0;padding:12px 14px;border:0;border-radius:16px;background:#EAF0FF;color:#1D4ED8;font-family:inherit;text-align:left}.v3-re img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}.v3-re span{flex:1;min-width:0}.v3-re b{font-size:var(--f4);font-weight:var(--w1);word-break:keep-all}.v3-re svg{width:18px;height:18px;flex:none}
+#mvbox{display:none}
+@media (max-width:979px){
+  #grab{display:none!important}
+  .app.t-map .panel{top:56px;height:calc(100% - 56px);border-radius:0;box-shadow:none;transition:none;visibility:visible}
+  .app.mv-map .panel{visibility:hidden;pointer-events:none}
+  .app.mv-list #mapbox{visibility:hidden}
+  .app.mv-list .panel-in{padding-bottom:96px}.app.mv-list .panel-in:has(.k-hasdock){padding-bottom:40px}
+  #mvbox:not([hidden]){display:block}
+  .mv-pill{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;z-index:36;height:46px;padding:0 20px;border:0;border-radius:999px;background:#0D1B3E;color:#fff;font:var(--w2) var(--f3)/1 inherit;font-family:inherit;display:flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:0 8px 24px rgba(13,27,62,.32)}.mv-pill svg{width:19px;height:19px}
+  .mv-pill .s{display:none}.app.mv-list.has-tray .mv-pill{left:auto;right:10px;bottom:10px;transform:none;width:60px;height:60px;padding:0;border-radius:18px;flex-direction:column;justify-content:center;gap:4px;background:#fff;color:#1D4ED8;font-size:var(--f5);box-shadow:0 8px 24px rgba(13,27,62,.22)}.app.mv-list.has-tray .mv-pill .l{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.app.mv-list.has-tray .mv-pill .s{display:block}.app.mv-list.has-tray .k-tray{right:78px}
+  .mv-cs{position:absolute;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;padding:8px max(16px,calc(50% - 150px)) 14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.mv-cs::-webkit-scrollbar{display:none}
+  #mvbox:has(.mv-cs) .mv-pill{bottom:114px}
+  .mv-c{flex:0 0 300px;max-width:84vw;scroll-snap-align:center;display:flex;align-items:center;gap:8px;min-height:88px;padding:10px 12px;border-radius:18px;background:#fff;box-shadow:0 6px 20px rgba(13,27,62,.18)}.mv-c.on{box-shadow:0 0 0 2px #1D4ED8,0 6px 20px rgba(13,27,62,.18)}
+  .mv-m{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:left;font-family:inherit;color:var(--ink)}.mv-m .tx{min-width:0;display:grid;gap:3px}.mv-m b{font-size:var(--f3);font-weight:var(--w2);line-height:1.3;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mv-m small{font-size:var(--f4);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mv-b{flex:none;height:36px;padding:0 12px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font-family:inherit;font-size:var(--f4);font-weight:var(--w2);display:flex;align-items:center;gap:5px}.mv-b svg{width:18px;height:18px}.mv-b.i{width:40px;height:40px;padding:0;justify-content:center;background:none}.mv-b.i svg{width:21px;height:21px}
+  #mapbox .maplibregl-ctrl-bottom-right{right:auto;left:0;bottom:calc(var(--sheet-h) + 46px);transition:none}#mapbox .maplibregl-ctrl-attrib{max-width:calc(100vw - 84px)}
+}
+@media (max-width:979px){body:has(.app.mv-map) :is(.toast,.k-undo,.co-toast){bottom:calc(var(--tabbar) + var(--safe-b) + 172px)}}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -4091,7 +4105,7 @@ const MapGL = (() => {
     map.on('click', 'dist-fill', e => { if (I !== inst || mode !== 'region' || !ctx.onDistrict) return; const t = e.originalEvent && e.originalEvent.target; if (t && t.closest && t.closest('.gm')) return;
       const f = e.features && e.features[0]; if (f && f.properties.id !== ctx.district && map.getZoom() < 13) ctx.onDistrict(f.properties.id); });
     /* 작은 지도 칸에서는 출처 글을 5초 뒤 ⓘ로 접는다(누르면 다시 펼쳐진다) */
-    if (el.id === 'rbox') setTimeout(() => { const a = el.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact-show'); if (a) { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } }, 5000);
+    if (el.id === 'rbox' || window.innerWidth < 980) setTimeout(() => { const a = el.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact-show'); if (a) { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } }, 5000);
     insts.set(el, inst);
     return inst;
   }
@@ -4416,7 +4430,7 @@ function onGlobalClick(e) {
 }
 function afterSaveChange(id) {
   renderChrome();
-  if (S.ui.tab === 'map') { renderPanel(); Map2D.refresh({ sel: S.ui.sel, filter: S.ui.filter, district: S.ui.lvl === 'district' ? S.ui.d : null }); }
+  if (S.ui.tab === 'map') { renderPanel(); Map2D.refresh({ sel: S.ui.sel || mvSel(), filter: S.ui.filter, district: S.ui.lvl === 'district' ? S.ui.d : null }); }
   else renderPanel();
   if (isDesk() && S.ui.tab !== 'map') renderStage();
 }
@@ -4455,41 +4469,9 @@ function bindPanel() {
   $$('[data-act]', pin).forEach(el => { el.onclick = ev => { ev.stopPropagation(); ACT[el.dataset.act] && ACT[el.dataset.act](el.dataset.v, el, ev); }; });
 }
 
-/* ---------- bottom sheet (mobile, map tab) ---------- */
-function sheetPx(state) { const h = $('.main').getBoundingClientRect().height || window.innerHeight * .8;
-  return state === 'peek' ? 148 : state === 'full' ? Math.round(h - 64) : Math.round(h * .52); }
-function setSheet(state, quiet) {
-  S.ui.sheet = state; app.classList.toggle('sheet-full', state === 'full'); const px = isDesk() ? 0 : sheetPx(state);
-  app.style.setProperty('--sheet-h', px + 'px'); app.style.setProperty('--sheet-px', px);
-  if (!quiet && S.ui.tab === 'map' && Map2D.mode === 'region' && S.ui.sel) { const p = PBY[S.ui.sel]; setTimeout(() => Map2D.focusOn(p.lat, p.lng), 340); }
-}
-function setupSheet() {
-  /* D5 (2026-12-05): 손잡이 드래그 + 빠르게 튕기면 다음 높이로, 목록이 맨 위일 때 아래로 끌면 시트도 내려감 */
-  const g = $('#grab'), ORDER = ['peek', 'half', 'full']; let y0 = 0, h0 = 0, drag = false, src = null, hist = [];
-  const start = (y, from) => { drag = true; src = from; y0 = y; h0 = panel.getBoundingClientRect().height; hist = [[performance.now(), y]]; panel.classList.add('drag'); };
-  const move = y => { const h = clamp(h0 + (y0 - y), 110, sheetPx('full')); app.style.setProperty('--sheet-h', h + 'px'); hist.push([performance.now(), y]); if (hist.length > 6) hist.shift(); };
-  const finish = y => { if (!drag) return; drag = false; panel.classList.remove('drag'); const moved = Math.abs(y - y0);
-    if (moved < 5 && src === 'grab') { setSheet(S.ui.sheet === 'peek' ? 'half' : S.ui.sheet === 'half' ? 'full' : 'half'); return; }
-    const a = hist[0], z = hist[hist.length - 1], v = (z[1] - a[1]) / Math.max(16, z[0] - a[0]); /* px/ms, +면 아래로 */
-    const cur = ORDER.indexOf(S.ui.sheet) < 0 ? 1 : ORDER.indexOf(S.ui.sheet);
-    /* B6 (2026-12-05): 장소 안내에서 맨 아래(peek)보다 더 내리거나, peek에서 아래로 튕기면 장소를 닫고 지역 목록으로 */
-    const hNow = panel.getBoundingClientRect().height;
-    if (S.ui.sel && S.ui.tab === 'map' && (hNow < sheetPx('peek') - 22 || (cur === 0 && v > .45))) { clearSel(); setSheet('half'); track('klink_sheet_close', {}); return; }
-    if (Math.abs(v) > .45) { setSheet(ORDER[clamp(cur + (v < 0 ? 1 : -1), 0, 2)]); return; }
-    const h = panel.getBoundingClientRect().height;
-    setSheet(ORDER.map(k => [k, sheetPx(k)]).sort((p, q) => Math.abs(p[1] - h) - Math.abs(q[1] - h))[0][0]); };
-  g.addEventListener('pointerdown', e => { if (isDesk()) return; start(e.clientY, 'grab'); g.setPointerCapture(e.pointerId); });
-  g.addEventListener('pointermove', e => { if (drag && src === 'grab') move(e.clientY); });
-  g.addEventListener('pointerup', e => finish(e.clientY)); g.addEventListener('pointercancel', e => finish(e.clientY));
-  /* 목록 맨 위에서 아래로 끌기(터치) */
-  let ty = null;
-  pin.addEventListener('touchstart', e => { ty = (!isDesk() && S.ui.tab === 'map' && pin.scrollTop <= 0 && (S.ui.sheet !== 'peek' || S.ui.sel)) ? e.touches[0].clientY : null; }, { passive: true });
-  pin.addEventListener('touchmove', e => { if (ty == null) return; const y = e.touches[0].clientY;
-    if (!drag) { if (y - ty > 12 && pin.scrollTop <= 0) start(ty, 'pin'); else if (ty - y > 6) { ty = null; return; } }
-    if (drag && src === 'pin') { move(y); if (e.cancelable) e.preventDefault(); } }, { passive: false });
-  pin.addEventListener('touchend', e => { if (drag && src === 'pin') finish(e.changedTouches[0].clientY); ty = null; });
-  setSheet(S.ui.sheet || 'half', true);
-}
+/* 2026-12-24: 휴대폰 아래 시트(끌어 올리기)는 없애고 목록·지도를 한 번에 하나씩 크게 → mapview.js */
+function setSheet() { mvSync(); }
+function setupSheet() { mvSync(); }
 
 /* ---------- map tab: navigation ---------- */
 function openKorea(scope) { S.ui.scope = scope || (S.ui.r && isOv(S.ui.r) ? 'ov' : S.ui.r ? 'kr' : (S.ui.scope || 'kr')); S.ui.lvl = 'korea'; S.ui.r = null; S.ui.d = null; S.ui.sel = null; persist(); setSheet('half'); renderChrome(); renderPanel(); renderStage(); }
@@ -4526,7 +4508,7 @@ function renderStage(force) {
   const lvl = S.ui.lvl;
   Map2D.mount(mapbox);
   if (lvl === 'korea') (S.ui.scope === 'ov' ? Map2D.showWorld : Map2D.showKorea)({ onRegion: openRegion });
-  else { Map2D.showRegion(S.ui.r, { district: lvl === 'district' ? S.ui.d : null, sel: S.ui.sel, filter: S.ui.filter, onPlace: id => selectPlace(id), onDistrict: openDistrict, onBg: () => { if (S.ui.sel) clearSel(); } });
+  else { Map2D.showRegion(S.ui.r, { district: lvl === 'district' ? S.ui.d : null, sel: S.ui.sel || mvSel(), filter: S.ui.filter, onPlace: id => mvPick(id), onDistrict: openDistrict, onBg: () => { if (S.ui.sel) clearSel(); } });
     stageR = S.ui.r + '|' + (lvl === 'district' ? S.ui.d : ''); if (S.ui.mode3d) Map2D.set3d(true); }
   ovl.innerHTML = overlayHtml(); bindOverlay();
 }
@@ -4553,7 +4535,7 @@ function bindOverlay() {
     if (o === 'korea') openKorea(); else if (o === 'region') openRegion(S.ui.r);
     else if (o === 'zin') Map2D.zoomBy(1.6); else if (o === 'zout') Map2D.zoomBy(1 / 1.6);
     else if (o === 'mode') { S.ui.mode3d = !S.ui.mode3d; persist(); Map2D.set3d(S.ui.mode3d); b.classList.toggle('on', S.ui.mode3d); b.setAttribute('aria-pressed', S.ui.mode3d); }
-    else if (o === 'flt') { const c = b.dataset.c; const on = S.ui.filter !== c; ACT.filter(on ? c : 'all'); if (on && !isDesk() && !S.ui.sel && S.ui.lvl !== 'korea') ACT.rhList(); }   // 12-24 지도 위 분류를 누르면 아래 목록까지 바로 보이게
+    else if (o === 'flt') { const c = b.dataset.c; const on = S.ui.filter !== c; ACT.filter(on ? c : 'all'); }   // 12-24 지도 위 분류를 누르면 아래 카드도 그 분류만(mapview.js)
     else if (o === 'clr') { S.ui.q = ''; $('#q').value = ''; showSearch(''); } });
   const q = $('#q'); if (q) { q.oninput = () => { S.ui.q = q.value; showSearch(q.value); }; q.onfocus = () => showSearch(q.value); q.onkeydown = e => { if (e.key === 'Escape') { q.blur(); showSearch(''); } }; }
 }
@@ -4595,7 +4577,7 @@ function panelMap0() {
     const chip = r => { const f = PLACES.filter(p => p.r === r && isSaved(p.id)).length; return `<button class="k-rc" data-act="region" data-v="${r}">${ov ? '' : `<span class="k-rc-s">${Map2D.thumb(r)}</span>`}<b>${esc(rn(r))}</b>${f ? `<span class="hrt">✓${f}</span>` : ''}</button>`; };
     const topHtml = `<div class="k-pcs">${TOPR.map(pcard).join('')}</div>`;
     /* 2026-12-19 대표: PC는 지도 검색창을 목록 위로, 지역 칩은 몇 개만 보이고 나머지는 '더 보기' (휴대폰은 검색창이 지도 위에 그대로) */
-    const psearch = isDesk() ? `<label class="k-psearch">${ICONS.search}<input id="pq" type="search" placeholder="${esc(T.searchPh)}" autocomplete="off" enterkeyhint="search"></label><div class="k-psres" id="psres" hidden></div>` : '';
+    const psearch = `<label class="k-psearch">${ICONS.search}<input id="pq" type="search" placeholder="${esc(T.searchPh)}" autocomplete="off" enterkeyhint="search"></label><div class="k-psres" id="psres" hidden></div>`;   // 12-24 휴대폰도 목록이 먼저라 검색창을 목록 위에
     const restR = KR_IDS.filter(r => !TOPR.includes(r)), SHOW = 6;
     const moreTxt = { ko: n => `지역 ${n}곳 더 보기`, en: n => `${n} more regions`, zh: n => `更多 ${n} 个地区`, ja: n => `ほか ${n} 地域` }[S.lang] || (n => `${n} more`);
     if (!ov) return `<h1 class="h1">${T.where}</h1>${psearch}${seg}${topHtml}
@@ -4663,9 +4645,15 @@ function regionHero(r) {
   const t = { ko: ['곳', '추천 코스', '추천 코스 바로 담기'], en: ['places', 'routes', 'Load a ready-made route'], zh: ['个地点', '推荐路线', '直接载入推荐路线'], ja: ['か所', 'おすすめコース', 'おすすめコースを入れる'] }[S.lang] || ['places', 'routes', 'Load a route'];
   return `<div class="rh">${ph ? `<figure class="rh-ph"><img src="${esc(ph.src)}" alt="${esc(ph.alt || rn(r))}" decoding="async"><figcaption>${photoCredit(ph)}</figcaption></figure>` : ''}
     <h1 class="h1 rh-name">${esc(rn(r))}</h1>${one ? `<p class="rh-one">${esc(one)}</p>` : ''}
-    ${(() => { /* 2026-12-19 대표(2단계): 숫자 대신 '추천 코스 | 장소 | 떠몽이 AI 맞춤' 세 갈래를 바로 보이게 */
-      const L = { ko: ['추천 코스 담기', '장소 보기', '떠몽이(A.I) 맞춤'], en: ['Ready route', 'See places', 'AI route'], zh: ['推荐路线', '查看地点', 'AI 定制'], ja: ['おすすめコース', 'スポット', 'AIおまかせ'] }[S.lang] || ['Ready route', 'See places', 'AI route'];
-      return `<div class="rh-tri">${cs.length ? `<button class="rh-t" data-act="loadCourse" data-v="${r}:0">${ICONS.magic}<b>${esc(L[0])}</b><small>${(() => { /* 12-23 S8: '2개'는 고르는 것처럼 읽혀서, 실제로 담길 코스(첫 코스)의 일수·곳 수로 */ return courseSub(r, cs[0]); })()}</small></button>` : ''}<button class="rh-t" data-act="rhList">${ICONS.pin}<b>${esc(L[1])}</b><small>${n}${S.lang === 'en' ? ' ' : ''}${esc(t[0])}</small></button>${S.lang === 'ko' ? `<button class="rh-t ai" data-act="aiCourseAsk" data-v="${r}"><span class="ai-b">AI</span><b>${esc(L[2])}</b><small>내 성향으로</small></button>` : ''}</div>`; })()}</div>`;
+    ${rhGo(r, cs)}</div>`;
+}
+/* 2026-12-24 대표 '여러 개 두면 선택하기 어렵다': 추천 코스·장소 보기·떠몽이 맞춤 셋을 '일정 만들기' 하나로. 추천 코스로 바로 짜고, 취향대로 바꾸기(떠몽이)는 일정 화면에서 */
+function rhGo(r, cs) {
+  if (S.saved.some(id => PBY[id] && PBY[id].r === r)) return '';   // 이 지역에서 담은 곳이 있으면 '담은 곳 · 일정 만들기' 하나만
+  const L = { ko: x => `${x} 일정 만들기`, en: x => `Plan ${x}`, zh: x => `生成${x}行程`, ja: x => `${x}の日程を作る` }[S.lang] || (x => `Plan ${x}`);
+  if (!cs.length) return S.lang === 'ko' ? `<button class="btn block rh-go" data-act="aiCourseAsk" data-v="${r}"><b>떠몽이와 일정 만들기</b></button>` : '';
+  const [n, ...x] = courseSub(r, cs[0]).split(' · ');
+  return `<button class="btn block rh-go" data-act="loadCourse" data-v="${r}:0"><b>${esc(L(n))}</b><small>${x.join(' · ').replace('<br>', ' · ')}</small></button>`;
 }
 /* ---------- 어라운드툴 연결 ---------- */
 const ext = (url, inner, cls = '') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`;
@@ -6458,11 +6446,12 @@ function crumbScroll() { const c = document.querySelector('.k-crumb-p'); if (c) 
 
 /* ---------- B1 휴대폰 뒤로가기 ---------- */
 const NAVB = {
-  root: () => !document.querySelector('.scrim') && S.ui.tab === 'map' && S.ui.lvl === 'korea' && !S.ui.sel,
+  root: () => !document.querySelector('.scrim') && S.ui.tab === 'map' && S.ui.lvl === 'korea' && !S.ui.sel && !mvMap(),
   up() {
     if (document.querySelector('.scrim')) { closeModal(); return; }
     if (S.ui.tab !== 'map') { go('map'); return; }
     if (S.ui.sel) { clearSel(); return; }
+    if (mvMap()) { ACT.mvList(); return; }   // 12-24 지도에서 뒤로 → 목록
     if (S.ui.lvl === 'district') { openRegion(S.ui.r); return; }
     if (S.ui.lvl === 'region') { openKorea(); return; }
   },
@@ -6884,7 +6873,7 @@ setTimeout(() => { try { if (sessionStorage.getItem('klink-reset')) { sessionSto
   const trayUpdate = () => {
     const main = document.querySelector('.main'); if (!main) return;
     let el = document.getElementById('k-tray');
-    const n = S.saved.length, show = n > 0 && !isDesk() && (S.ui.tab === 'home' || (S.ui.tab === 'map' && !S.ui.sel));
+    const n = S.saved.length, show = n > 0 && !isDesk() && (S.ui.tab === 'home' || (S.ui.tab === 'map' && !S.ui.sel && !mvMap()));
     app && app.classList.toggle('has-tray', show);
     if (!show) { if (el) el.hidden = true; return; }
     if (!el) { el = document.createElement('div'); el.id = 'k-tray'; el.className = 'k-tray'; main.appendChild(el); }
@@ -6900,9 +6889,6 @@ setTimeout(() => { try { if (sessionStorage.getItem('klink-reset')) { sessionSto
   window.addEventListener('resize', () => { try { trayUpdate(); } catch (e) {} });
 }
 
-/* 2026-12-19 지역 화면 '장소 보기' → 장소 목록으로 */
-ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
-
 /* 2026-12-19 대표(3단계): PC 넓은 화면(1280px~)은 목록 · 지도 · 내 일정 3단 — 담는 순간 오른쪽 일정이 늘어나는 게 보이게 */
 {
   const ST = { ko: { h: '내 일정', empty: '아직 담은 곳이 없어요', emptyS: '왼쪽 목록이나 지도에서 마음에 드는 곳을 담아 보세요', quick: '추천 코스로 시작', n: n => `담은 곳 ${n}`, make: '일정 만들기', view: '일정 자세히 보기', prep: '떠나기 전 준비 · 공유', days: '날짜별', free: '아직 비어 있어요', stale: '담은 곳이 바뀌었어요 · 다시 짜기', est: '예상값이라 실제와 다를 수 있어요', saved: '담은 곳', more: n => `외 ${n}곳` },
@@ -6910,7 +6896,7 @@ ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el
   const sideHtml = () => {
     const t = ST[S.lang] || ST.en, n = S.saved.filter(id => PBY[id]).length, ds = tripDates();
     const head = `<div class="ks-hd"><div>${noDate(S.trip) ? '' : `<small>${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</small>`}<h2>${esc(t.h)}</h2></div>${n ? `<span class="ks-n">${esc(t.n(n))}</span>` : ''}</div>`;
-    if (!n) return head + `<div class="ks-empty"><b>${esc(t.empty)}</b><p>${esc(t.emptyS)}</p><button class="btn soft" data-act="toMap">${esc(t.quick)}</button></div>`;
+    if (!n) return head + `<div class="ks-empty"><b>${esc(t.empty)}</b><p>${esc(t.emptyS)}</p>${S.ui.tab === 'map' ? '' : `<button class="btn soft" data-act="toMap">${esc(t.quick)}</button>`}</div>`;
     const P = S.plan, fresh = P && P.sig === planSig();
     let body = '';
     if (P) {
@@ -7646,9 +7632,13 @@ function v3Route() {
     const ai = S.course && S.course.ai && S.aiFor ? `<p class="v3-ai"><span class="ai-b sm">AI</span>${ko ? '떠몽이(A.I)가 고른 코스' : 'Picked by AI'}${S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)}` : ''}${S.aiFor.wish ? ` · '${esc(S.aiFor.wish)}'` : ''}</p>` : '';
     const dock = P.fixed ? `<div class="v3-dock"><button type="button" class="btn ghost" data-act="shareTrip">${esc(PSW()[2])}</button><button type="button" class="btn ghost" data-act="v3Unfix">${esc(PSW()[3])}</button></div>`
       : `<div class="v3-dock one"><button type="button" class="btn v3-fixbtn" data-act="v3Fix">${esc(PSW()[5])}</button></div>`;
-    return `<div class="v3-plan">${head}${bar}${coBar()}${ban}${ai}${rt}${v3FitBox()}${cards}${unsH}${budgetFold(P)}${extra}${next}${guestLine()}${dock}</div>`;
+    return `<div class="v3-plan">${head}${bar}${coBar()}${ban}${ai}${rt}${v3FitBox()}${cards}${unsH}${v3AskAgain(P)}${budgetFold(P)}${extra}${next}${guestLine()}${dock}</div>`;
   };
 }
+
+/* 12-24 지역 화면의 '떠몽이 맞춤'이 여기로: 추천 코스를 먼저 보고, 취향에 안 맞으면 떠몽이가 다시 짠다 */
+function v3AskAgain(P) { const r = P.days[0] && P.days[0].r; if (S.lang !== 'ko' || P.fixed || S.co || !r || P.days.some(d => d.r !== r)) return '';
+  return `<button type="button" class="v3-re" data-act="aiCourseAsk" data-v="${r}"><img src="/klink/img/ttmong.webp?v=4" alt="" width="40" height="40" loading="lazy"><span><b>떠몽이가 내 취향대로 다시 짜기</b></span>${ICONS.right}</button>`; }
 
 /* 새 코스는 늘 새 여행으로 (12-19 확정한 여행 → 12-22 임시저장 여행도): 전에는 담아 둔 여행과 한 일정으로 섞였음. 지금 여행은 마이 여행에 남는다 */
 if (!TRIP_KEYS.includes('course')) TRIP_KEYS.push('course');
@@ -8165,6 +8155,78 @@ function evDetail(id) {
     ${can ? `<div class="p2-acts">${pick}${go_}</div>${navLinks(p)}<div class="p2-dock k-dock2 ev-dock">${on ? pick.replace('k-save', 'k-save k-in') : pick}${go_}</div>` : ''}
   </div>`;
 }
+
+</script>
+<script>
+/* =========================================================
+   휴대폰 지도 탭: 한 번에 하나만 크게 (2026-12-24 대표 '시안 1번으로 하자')
+   - 목록(여행지 정보)이 화면 전체로 먼저 나오고, '지도 보기'·'목록 보기' 단추로 오간다. 장소 안내는 늘 화면 전체
+   - 지도에서는 아래에 장소 카드 한 줄. 카드를 넘기면 지도가 따라가고, 핀을 누르면 그 카드로 간다
+   - 상태: S.ui.mv = 'list' | 'map', S.ui.mc = 지도에서 고른 곳. PC(980px~)는 전처럼 목록과 지도가 나란히
+   ========================================================= */
+const MV_T = { ko: ['지도 보기', '목록 보기', '지도', '검색'], en: ['Map', 'List', 'Map', 'Search'], zh: ['看地图', '看列表', '地图', '搜索'], ja: ['地図を見る', 'リストを見る', '地図', '検索'] };
+const mvt = () => MV_T[S.lang] || MV_T.en;
+const MV_LIST = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>';
+S.ui.mv = 'list'; S.ui.mc = null;
+const mvMap = () => !isDesk() && S.ui.tab === 'map' && !S.ui.sel && S.ui.mv === 'map';
+const mvSel = () => mvMap() && S.ui.mc && PBY[S.ui.mc] && PBY[S.ui.mc].r === S.ui.r ? S.ui.mc : null;
+/* 카드에 올릴 곳: 지금 고른 분류·구역의 장소. 핀으로 고른 곳이 있으면 그곳에서 가까운 순서 */
+function mvIds() {
+  const r = S.ui.r; if (!r || S.ui.lvl === 'korea') return [];
+  const near = S.ui.mn && PBY[S.ui.mn] && PBY[S.ui.mn].r === r ? PBY[S.ui.mn] : null;
+  const L = PLACES.concat(evPins(r, S.ui.mc)).filter(p => p.r === r && !p.na && (S.ui.lvl !== 'district' || p.dist === S.ui.d) && (S.ui.filter === 'all' || p.c === S.ui.filter) && condOk(p));
+  if (near) L.sort((a, b) => (a !== near) - (b !== near) || hav(near, a) - hav(near, b)); else L.sort((a, b) => (a.far ? 1 : 0) - (b.far ? 1 : 0));
+  return L.slice(0, 40).map(p => p.id);
+}
+const mvCard = id => { const p = PBY[id], f = p.ev ? evDates(p) : [p.shop ? pd(id) : p.c === 'food' && S.lang === 'ko' ? foodKind(p) : T.cats[p.c], feeShort(p)].filter(Boolean).join(' · ');
+  return `<div class="mv-c ${S.ui.mc === id ? 'on' : ''}" data-id="${id}"><button type="button" class="mv-m" data-mv="${id}">${rowPh(p)}<span class="tx"><b>${esc(pn(id))}</b><small>${esc(f)}</small></span></button>${p.ev && !evCan(p) ? '' : heartBtn(id)}</div>`; };
+let MV_KEY = '', mvT = 0, mvHold = 0;
+function mvSync() {
+  if (!app) return; const on = !isDesk() && S.ui.tab === 'map', m = mvMap(), main = $('.main'); if (!main) return;
+  app.classList.toggle('mv-map', m); app.classList.toggle('mv-list', on && !m); app.classList.toggle('sheet-full', on && !m);
+  let box = $('#mvbox'); if (!box) { box = document.createElement('div'); box.id = 'mvbox'; main.appendChild(box); mvBind(box); }
+  const reg = S.ui.lvl !== 'korea', px = isDesk() ? 0 : reg ? 124 : 24;   // 지도가 화면 맞춤 때 비워 둘 아래쪽
+  app.style.setProperty('--sheet-h', px + 'px'); app.style.setProperty('--sheet-px', isDesk() ? 0 : px + 46);
+  if (!on || S.ui.sel) { box.hidden = true; return; }
+  box.hidden = false; const ids = m ? mvIds() : [], t = mvt(); if (ids.length && S.ui.mc && !ids.includes(S.ui.mc)) S.ui.mc = null;
+  const html = `<button type="button" class="mv-pill" data-mvgo="${m ? 'list' : 'map'}">${m ? MV_LIST : ICONS.map}<span class="l">${esc(m ? t[1] : t[0])}</span><span class="s" aria-hidden="true">${esc(t[2])}</span></button>${ids.length ? `<div class="mv-cs">${ids.map(mvCard).join('')}</div>` : ''}`;
+  if (box._h === html) return;
+  const key = [S.ui.lvl, S.ui.r, S.ui.d, S.ui.filter, (S.ui.cond || []).join(), S.ui.mn].join('|'), o = $('.mv-cs', box), x = o && key === MV_KEY ? o.scrollLeft : 0;
+  box._h = html; box.innerHTML = html; MV_KEY = key; const n = $('.mv-cs', box);
+  if (n) { mvHold = Date.now() + 350; n.scrollLeft = x; if (!x && S.ui.mc) mvTo(S.ui.mc, true); n.addEventListener('scroll', mvScroll, { passive: true }); }
+}
+function mvTo(id, now) { const n = $('.mv-cs'), c = n && n.querySelector(`[data-id="${id}"]`); if (!c) return false;
+  mvHold = Date.now() + (now ? 350 : 900); n.scrollTo({ left: c.offsetLeft - (n.clientWidth - c.offsetWidth) / 2, behavior: now || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return true; }
+function mvMark(id) { S.ui.mc = id; $$('.mv-c').forEach(c => c.classList.toggle('on', c.dataset.id === id)); const b = $('#mvbox'); if (b) b._h = ''; Map2D.refresh({ sel: id }); if (id) Map2D.focusOn(PBY[id].lat, PBY[id].lng); }
+function mvScroll() { clearTimeout(mvT); mvT = setTimeout(() => { const n = $('.mv-cs'); if (!n || Date.now() < mvHold) return;
+  const r = n.getBoundingClientRect(), mid = r.left + r.width / 2, c = $$('.mv-c', n).map(e => { const q = e.getBoundingClientRect(); return [Math.abs(q.left + q.width / 2 - mid), e.dataset.id]; }).sort((a, b) => a[0] - b[0])[0];
+  if (c && c[1] !== S.ui.mc) { mvMark(c[1]); track('klink_map_swipe', {}); } }, 140); }
+/* 지도에서 핀을 누름 */
+function mvPick(id) {
+  if (!mvMap()) { selectPlace(id); return; }
+  if ($(`.mv-c[data-id="${id}"]`)) { mvMark(id); mvTo(id); return; }
+  S.ui.mn = id; S.ui.mc = id; mvSync(); mvMark(id); mvTo(id, true);
+}
+function mvBind(box) {
+  box.addEventListener('click', e => {
+    const g = e.target.closest('[data-mvgo]'), c = e.target.closest('[data-mv]');
+    if (g) { ACT[g.dataset.mvgo === 'map' ? 'mvMap' : 'mvList'](); return; }
+    if (c) { S.ui.mc = c.dataset.mv; selectPlace(c.dataset.mv); } });
+}
+ACT.mvMap = () => { const s = S.ui.sel; if (s && !PBY[s].na) { S.ui.mc = s; S.ui.mn = s; } S.ui.sel = null; S.ui.mv = 'map'; track('klink_view', { view: 'map' }); renderPanel(); mvSync();
+  if (S.ui.lvl === 'korea') return; Map2D.refresh({ sel: mvSel() }); const c = mvSel(); if (c) Map2D.focusOn(PBY[c].lat, PBY[c].lng); };
+ACT.mvList = () => { S.ui.mv = 'list'; track('klink_view', { view: 'list' }); renderPanel(); mvSync(); };
+/* 목록·장소 안내의 돋보기: 지도 위 검색창으로 (최근 본 곳·인기 지역이 바로 보인다) */
+ACT.mvFind = () => { S.ui.sel = null; S.ui.mv = 'map'; renderPanel(); mvSync(); const q = $('#q'); if (q) { q.focus(); showSearch(q.value); } };
+/* 위 경로 줄 오른쪽: 돋보기, 장소 안내에서는 '지도' */
+{ const _cb = crumbBar; crumbBar = function () { const h = _cb.apply(this, arguments); if (!h || isDesk()) return h; const t = mvt(), s = S.ui.sel && PBY[S.ui.sel];
+    return h.replace(/<\/nav>$/, `${s ? (s.na ? '' : `<button type="button" class="mv-b" data-act="mvMap">${ICONS.map}<span>${esc(t[2])}</span></button>`) : `<button type="button" class="mv-b i" data-act="mvFind" aria-label="${esc(t[3])}">${ICONS.search}</button>`}</nav>`); }; }
+{ const _bp = bindPanel; bindPanel = function () { const o = _bp.apply(this, arguments); mvSync(); return o; };
+  const _cs = clearSel; clearSel = function () { const o = _cs.apply(this, arguments); if (mvSel()) { Map2D.refresh({ sel: mvSel() }); mvTo(mvSel(), true); } return o; };
+  const _or = openRegion; openRegion = function (r) { S.ui.mc = null; S.ui.mn = null; return _or.apply(this, arguments); };
+  const _ok = openKorea; openKorea = function () { S.ui.mc = null; S.ui.mn = null; return _ok.apply(this, arguments); };
+  const _od = openDistrict; openDistrict = function () { S.ui.mc = null; S.ui.mn = null; return _od.apply(this, arguments); };
+  const _go = go; go = function (tab) { if (tab !== 'map') S.ui.mv = 'list'; const o = _go.apply(this, arguments); mvSync(); return o; }; }
 
 </script>
 <script>

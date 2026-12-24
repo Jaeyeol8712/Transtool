@@ -28,11 +28,12 @@ function crumbScroll() { const c = document.querySelector('.k-crumb-p'); if (c) 
 
 /* ---------- B1 휴대폰 뒤로가기 ---------- */
 const NAVB = {
-  root: () => !document.querySelector('.scrim') && S.ui.tab === 'map' && S.ui.lvl === 'korea' && !S.ui.sel,
+  root: () => !document.querySelector('.scrim') && S.ui.tab === 'map' && S.ui.lvl === 'korea' && !S.ui.sel && !mvMap(),
   up() {
     if (document.querySelector('.scrim')) { closeModal(); return; }
     if (S.ui.tab !== 'map') { go('map'); return; }
     if (S.ui.sel) { clearSel(); return; }
+    if (mvMap()) { ACT.mvList(); return; }   // 12-24 지도에서 뒤로 → 목록
     if (S.ui.lvl === 'district') { openRegion(S.ui.r); return; }
     if (S.ui.lvl === 'region') { openKorea(); return; }
   },

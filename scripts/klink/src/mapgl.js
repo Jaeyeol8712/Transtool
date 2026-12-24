@@ -28,7 +28,7 @@ const MapGL = (() => {
     map.on('click', 'dist-fill', e => { if (I !== inst || mode !== 'region' || !ctx.onDistrict) return; const t = e.originalEvent && e.originalEvent.target; if (t && t.closest && t.closest('.gm')) return;
       const f = e.features && e.features[0]; if (f && f.properties.id !== ctx.district && map.getZoom() < 13) ctx.onDistrict(f.properties.id); });
     /* 작은 지도 칸에서는 출처 글을 5초 뒤 ⓘ로 접는다(누르면 다시 펼쳐진다) */
-    if (el.id === 'rbox') setTimeout(() => { const a = el.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact-show'); if (a) { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } }, 5000);
+    if (el.id === 'rbox' || window.innerWidth < 980) setTimeout(() => { const a = el.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact-show'); if (a) { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } }, 5000);
     insts.set(el, inst);
     return inst;
   }

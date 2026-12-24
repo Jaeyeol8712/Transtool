@@ -486,9 +486,13 @@ function v3Route() {
     const ai = S.course && S.course.ai && S.aiFor ? `<p class="v3-ai"><span class="ai-b sm">AI</span>${ko ? '떠몽이(A.I)가 고른 코스' : 'Picked by AI'}${S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)}` : ''}${S.aiFor.wish ? ` · '${esc(S.aiFor.wish)}'` : ''}</p>` : '';
     const dock = P.fixed ? `<div class="v3-dock"><button type="button" class="btn ghost" data-act="shareTrip">${esc(PSW()[2])}</button><button type="button" class="btn ghost" data-act="v3Unfix">${esc(PSW()[3])}</button></div>`
       : `<div class="v3-dock one"><button type="button" class="btn v3-fixbtn" data-act="v3Fix">${esc(PSW()[5])}</button></div>`;
-    return `<div class="v3-plan">${head}${bar}${coBar()}${ban}${ai}${rt}${v3FitBox()}${cards}${unsH}${budgetFold(P)}${extra}${next}${guestLine()}${dock}</div>`;
+    return `<div class="v3-plan">${head}${bar}${coBar()}${ban}${ai}${rt}${v3FitBox()}${cards}${unsH}${v3AskAgain(P)}${budgetFold(P)}${extra}${next}${guestLine()}${dock}</div>`;
   };
 }
+
+/* 12-24 지역 화면의 '떠몽이 맞춤'이 여기로: 추천 코스를 먼저 보고, 취향에 안 맞으면 떠몽이가 다시 짠다 */
+function v3AskAgain(P) { const r = P.days[0] && P.days[0].r; if (S.lang !== 'ko' || P.fixed || S.co || !r || P.days.some(d => d.r !== r)) return '';
+  return `<button type="button" class="v3-re" data-act="aiCourseAsk" data-v="${r}"><img src="/klink/img/ttmong.webp?v=4" alt="" width="40" height="40" loading="lazy"><span><b>떠몽이가 내 취향대로 다시 짜기</b></span>${ICONS.right}</button>`; }
 
 /* 새 코스는 늘 새 여행으로 (12-19 확정한 여행 → 12-22 임시저장 여행도): 전에는 담아 둔 여행과 한 일정으로 섞였음. 지금 여행은 마이 여행에 남는다 */
 if (!TRIP_KEYS.includes('course')) TRIP_KEYS.push('course');

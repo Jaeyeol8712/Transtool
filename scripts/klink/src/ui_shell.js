@@ -57,7 +57,7 @@ function onGlobalClick(e) {
 }
 function afterSaveChange(id) {
   renderChrome();
-  if (S.ui.tab === 'map') { renderPanel(); Map2D.refresh({ sel: S.ui.sel, filter: S.ui.filter, district: S.ui.lvl === 'district' ? S.ui.d : null }); }
+  if (S.ui.tab === 'map') { renderPanel(); Map2D.refresh({ sel: S.ui.sel || mvSel(), filter: S.ui.filter, district: S.ui.lvl === 'district' ? S.ui.d : null }); }
   else renderPanel();
   if (isDesk() && S.ui.tab !== 'map') renderStage();
 }
@@ -96,41 +96,9 @@ function bindPanel() {
   $$('[data-act]', pin).forEach(el => { el.onclick = ev => { ev.stopPropagation(); ACT[el.dataset.act] && ACT[el.dataset.act](el.dataset.v, el, ev); }; });
 }
 
-/* ---------- bottom sheet (mobile, map tab) ---------- */
-function sheetPx(state) { const h = $('.main').getBoundingClientRect().height || window.innerHeight * .8;
-  return state === 'peek' ? 148 : state === 'full' ? Math.round(h - 64) : Math.round(h * .52); }
-function setSheet(state, quiet) {
-  S.ui.sheet = state; app.classList.toggle('sheet-full', state === 'full'); const px = isDesk() ? 0 : sheetPx(state);
-  app.style.setProperty('--sheet-h', px + 'px'); app.style.setProperty('--sheet-px', px);
-  if (!quiet && S.ui.tab === 'map' && Map2D.mode === 'region' && S.ui.sel) { const p = PBY[S.ui.sel]; setTimeout(() => Map2D.focusOn(p.lat, p.lng), 340); }
-}
-function setupSheet() {
-  /* D5 (2026-12-05): 손잡이 드래그 + 빠르게 튕기면 다음 높이로, 목록이 맨 위일 때 아래로 끌면 시트도 내려감 */
-  const g = $('#grab'), ORDER = ['peek', 'half', 'full']; let y0 = 0, h0 = 0, drag = false, src = null, hist = [];
-  const start = (y, from) => { drag = true; src = from; y0 = y; h0 = panel.getBoundingClientRect().height; hist = [[performance.now(), y]]; panel.classList.add('drag'); };
-  const move = y => { const h = clamp(h0 + (y0 - y), 110, sheetPx('full')); app.style.setProperty('--sheet-h', h + 'px'); hist.push([performance.now(), y]); if (hist.length > 6) hist.shift(); };
-  const finish = y => { if (!drag) return; drag = false; panel.classList.remove('drag'); const moved = Math.abs(y - y0);
-    if (moved < 5 && src === 'grab') { setSheet(S.ui.sheet === 'peek' ? 'half' : S.ui.sheet === 'half' ? 'full' : 'half'); return; }
-    const a = hist[0], z = hist[hist.length - 1], v = (z[1] - a[1]) / Math.max(16, z[0] - a[0]); /* px/ms, +면 아래로 */
-    const cur = ORDER.indexOf(S.ui.sheet) < 0 ? 1 : ORDER.indexOf(S.ui.sheet);
-    /* B6 (2026-12-05): 장소 안내에서 맨 아래(peek)보다 더 내리거나, peek에서 아래로 튕기면 장소를 닫고 지역 목록으로 */
-    const hNow = panel.getBoundingClientRect().height;
-    if (S.ui.sel && S.ui.tab === 'map' && (hNow < sheetPx('peek') - 22 || (cur === 0 && v > .45))) { clearSel(); setSheet('half'); track('klink_sheet_close', {}); return; }
-    if (Math.abs(v) > .45) { setSheet(ORDER[clamp(cur + (v < 0 ? 1 : -1), 0, 2)]); return; }
-    const h = panel.getBoundingClientRect().height;
-    setSheet(ORDER.map(k => [k, sheetPx(k)]).sort((p, q) => Math.abs(p[1] - h) - Math.abs(q[1] - h))[0][0]); };
-  g.addEventListener('pointerdown', e => { if (isDesk()) return; start(e.clientY, 'grab'); g.setPointerCapture(e.pointerId); });
-  g.addEventListener('pointermove', e => { if (drag && src === 'grab') move(e.clientY); });
-  g.addEventListener('pointerup', e => finish(e.clientY)); g.addEventListener('pointercancel', e => finish(e.clientY));
-  /* 목록 맨 위에서 아래로 끌기(터치) */
-  let ty = null;
-  pin.addEventListener('touchstart', e => { ty = (!isDesk() && S.ui.tab === 'map' && pin.scrollTop <= 0 && (S.ui.sheet !== 'peek' || S.ui.sel)) ? e.touches[0].clientY : null; }, { passive: true });
-  pin.addEventListener('touchmove', e => { if (ty == null) return; const y = e.touches[0].clientY;
-    if (!drag) { if (y - ty > 12 && pin.scrollTop <= 0) start(ty, 'pin'); else if (ty - y > 6) { ty = null; return; } }
-    if (drag && src === 'pin') { move(y); if (e.cancelable) e.preventDefault(); } }, { passive: false });
-  pin.addEventListener('touchend', e => { if (drag && src === 'pin') finish(e.changedTouches[0].clientY); ty = null; });
-  setSheet(S.ui.sheet || 'half', true);
-}
+/* 2026-12-24: 휴대폰 아래 시트(끌어 올리기)는 없애고 목록·지도를 한 번에 하나씩 크게 → mapview.js */
+function setSheet() { mvSync(); }
+function setupSheet() { mvSync(); }
 
 /* ---------- map tab: navigation ---------- */
 function openKorea(scope) { S.ui.scope = scope || (S.ui.r && isOv(S.ui.r) ? 'ov' : S.ui.r ? 'kr' : (S.ui.scope || 'kr')); S.ui.lvl = 'korea'; S.ui.r = null; S.ui.d = null; S.ui.sel = null; persist(); setSheet('half'); renderChrome(); renderPanel(); renderStage(); }
@@ -167,7 +135,7 @@ function renderStage(force) {
   const lvl = S.ui.lvl;
   Map2D.mount(mapbox);
   if (lvl === 'korea') (S.ui.scope === 'ov' ? Map2D.showWorld : Map2D.showKorea)({ onRegion: openRegion });
-  else { Map2D.showRegion(S.ui.r, { district: lvl === 'district' ? S.ui.d : null, sel: S.ui.sel, filter: S.ui.filter, onPlace: id => selectPlace(id), onDistrict: openDistrict, onBg: () => { if (S.ui.sel) clearSel(); } });
+  else { Map2D.showRegion(S.ui.r, { district: lvl === 'district' ? S.ui.d : null, sel: S.ui.sel || mvSel(), filter: S.ui.filter, onPlace: id => mvPick(id), onDistrict: openDistrict, onBg: () => { if (S.ui.sel) clearSel(); } });
     stageR = S.ui.r + '|' + (lvl === 'district' ? S.ui.d : ''); if (S.ui.mode3d) Map2D.set3d(true); }
   ovl.innerHTML = overlayHtml(); bindOverlay();
 }
@@ -194,7 +162,7 @@ function bindOverlay() {
     if (o === 'korea') openKorea(); else if (o === 'region') openRegion(S.ui.r);
     else if (o === 'zin') Map2D.zoomBy(1.6); else if (o === 'zout') Map2D.zoomBy(1 / 1.6);
     else if (o === 'mode') { S.ui.mode3d = !S.ui.mode3d; persist(); Map2D.set3d(S.ui.mode3d); b.classList.toggle('on', S.ui.mode3d); b.setAttribute('aria-pressed', S.ui.mode3d); }
-    else if (o === 'flt') { const c = b.dataset.c; const on = S.ui.filter !== c; ACT.filter(on ? c : 'all'); if (on && !isDesk() && !S.ui.sel && S.ui.lvl !== 'korea') ACT.rhList(); }   // 12-24 지도 위 분류를 누르면 아래 목록까지 바로 보이게
+    else if (o === 'flt') { const c = b.dataset.c; const on = S.ui.filter !== c; ACT.filter(on ? c : 'all'); }   // 12-24 지도 위 분류를 누르면 아래 카드도 그 분류만(mapview.js)
     else if (o === 'clr') { S.ui.q = ''; $('#q').value = ''; showSearch(''); } });
   const q = $('#q'); if (q) { q.oninput = () => { S.ui.q = q.value; showSearch(q.value); }; q.onfocus = () => showSearch(q.value); q.onkeydown = e => { if (e.key === 'Escape') { q.blur(); showSearch(''); } }; }
 }
@@ -236,7 +204,7 @@ function panelMap0() {
     const chip = r => { const f = PLACES.filter(p => p.r === r && isSaved(p.id)).length; return `<button class="k-rc" data-act="region" data-v="${r}">${ov ? '' : `<span class="k-rc-s">${Map2D.thumb(r)}</span>`}<b>${esc(rn(r))}</b>${f ? `<span class="hrt">✓${f}</span>` : ''}</button>`; };
     const topHtml = `<div class="k-pcs">${TOPR.map(pcard).join('')}</div>`;
     /* 2026-12-19 대표: PC는 지도 검색창을 목록 위로, 지역 칩은 몇 개만 보이고 나머지는 '더 보기' (휴대폰은 검색창이 지도 위에 그대로) */
-    const psearch = isDesk() ? `<label class="k-psearch">${ICONS.search}<input id="pq" type="search" placeholder="${esc(T.searchPh)}" autocomplete="off" enterkeyhint="search"></label><div class="k-psres" id="psres" hidden></div>` : '';
+    const psearch = `<label class="k-psearch">${ICONS.search}<input id="pq" type="search" placeholder="${esc(T.searchPh)}" autocomplete="off" enterkeyhint="search"></label><div class="k-psres" id="psres" hidden></div>`;   // 12-24 휴대폰도 목록이 먼저라 검색창을 목록 위에
     const restR = KR_IDS.filter(r => !TOPR.includes(r)), SHOW = 6;
     const moreTxt = { ko: n => `지역 ${n}곳 더 보기`, en: n => `${n} more regions`, zh: n => `更多 ${n} 个地区`, ja: n => `ほか ${n} 地域` }[S.lang] || (n => `${n} more`);
     if (!ov) return `<h1 class="h1">${T.where}</h1>${psearch}${seg}${topHtml}
@@ -304,9 +272,15 @@ function regionHero(r) {
   const t = { ko: ['곳', '추천 코스', '추천 코스 바로 담기'], en: ['places', 'routes', 'Load a ready-made route'], zh: ['个地点', '推荐路线', '直接载入推荐路线'], ja: ['か所', 'おすすめコース', 'おすすめコースを入れる'] }[S.lang] || ['places', 'routes', 'Load a route'];
   return `<div class="rh">${ph ? `<figure class="rh-ph"><img src="${esc(ph.src)}" alt="${esc(ph.alt || rn(r))}" decoding="async"><figcaption>${photoCredit(ph)}</figcaption></figure>` : ''}
     <h1 class="h1 rh-name">${esc(rn(r))}</h1>${one ? `<p class="rh-one">${esc(one)}</p>` : ''}
-    ${(() => { /* 2026-12-19 대표(2단계): 숫자 대신 '추천 코스 | 장소 | 떠몽이 AI 맞춤' 세 갈래를 바로 보이게 */
-      const L = { ko: ['추천 코스 담기', '장소 보기', '떠몽이(A.I) 맞춤'], en: ['Ready route', 'See places', 'AI route'], zh: ['推荐路线', '查看地点', 'AI 定制'], ja: ['おすすめコース', 'スポット', 'AIおまかせ'] }[S.lang] || ['Ready route', 'See places', 'AI route'];
-      return `<div class="rh-tri">${cs.length ? `<button class="rh-t" data-act="loadCourse" data-v="${r}:0">${ICONS.magic}<b>${esc(L[0])}</b><small>${(() => { /* 12-23 S8: '2개'는 고르는 것처럼 읽혀서, 실제로 담길 코스(첫 코스)의 일수·곳 수로 */ return courseSub(r, cs[0]); })()}</small></button>` : ''}<button class="rh-t" data-act="rhList">${ICONS.pin}<b>${esc(L[1])}</b><small>${n}${S.lang === 'en' ? ' ' : ''}${esc(t[0])}</small></button>${S.lang === 'ko' ? `<button class="rh-t ai" data-act="aiCourseAsk" data-v="${r}"><span class="ai-b">AI</span><b>${esc(L[2])}</b><small>내 성향으로</small></button>` : ''}</div>`; })()}</div>`;
+    ${rhGo(r, cs)}</div>`;
+}
+/* 2026-12-24 대표 '여러 개 두면 선택하기 어렵다': 추천 코스·장소 보기·떠몽이 맞춤 셋을 '일정 만들기' 하나로. 추천 코스로 바로 짜고, 취향대로 바꾸기(떠몽이)는 일정 화면에서 */
+function rhGo(r, cs) {
+  if (S.saved.some(id => PBY[id] && PBY[id].r === r)) return '';   // 이 지역에서 담은 곳이 있으면 '담은 곳 · 일정 만들기' 하나만
+  const L = { ko: x => `${x} 일정 만들기`, en: x => `Plan ${x}`, zh: x => `生成${x}行程`, ja: x => `${x}の日程を作る` }[S.lang] || (x => `Plan ${x}`);
+  if (!cs.length) return S.lang === 'ko' ? `<button class="btn block rh-go" data-act="aiCourseAsk" data-v="${r}"><b>떠몽이와 일정 만들기</b></button>` : '';
+  const [n, ...x] = courseSub(r, cs[0]).split(' · ');
+  return `<button class="btn block rh-go" data-act="loadCourse" data-v="${r}:0"><b>${esc(L(n))}</b><small>${x.join(' · ').replace('<br>', ' · ')}</small></button>`;
 }
 /* ---------- 어라운드툴 연결 ---------- */
 const ext = (url, inner, cls = '') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`;
