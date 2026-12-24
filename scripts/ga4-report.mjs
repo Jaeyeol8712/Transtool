@@ -636,13 +636,16 @@ async function siteKpi() {
   let dwell = null;
   try {
     const d0 = add(y, -6), M = ["userEngagementDuration", "activeUsers", "sessions", "engagedSessions", "bounceRate"];
-    const pack = (x) => ({ users: x.m[1], sessions: x.m[2], avgSec: x.m[1] ? Math.round(x.m[0] / x.m[1]) : 0, engRate: x.m[2] ? Math.round(x.m[3] / x.m[2] * 1000) / 10 : 0 });
+    const pack = (x) => ({ users: x.m[1], sessions: x.m[2], avgSec: x.m[1] ? Math.round(x.m[0] / x.m[1]) : 0, engRate: x.m[2] ? Math.round(x.m[3] / x.m[2] * 1000) / 10 : 0, bounce: Math.round(x.m[4] * 1000) / 10 });
     const all = await ga(d0, y, [], M, null, 1);
     const pages = (await ga(d0, y, ["pagePath"], M, null, 1000)).map((x) => ({ page: x.d[0], ...pack(x) }));
     const by = async (dim) => (await ga(d0, y, [dim], M, null, 50)).map((x) => ({ name: x.d[0], ...pack(x) })).sort((a, b) => b.sessions - a.sessions);
     dwell = { range: `${iso(d0)} ~ ${iso(y)}`, note: "평균 참여시간(초)=사용자 1명당 화면을 보고 있던 시간. 글 단위는 세션 5 이상만",
       site: all[0] ? pack(all[0]) : null,
       pages: pages.filter((x) => x.sessions >= 5).sort((a, b) => a.avgSec - b.avgSec || b.sessions - a.sessions).slice(0, 40),
+      // 즉시 이탈: GA4 이탈 = 참여 10초 미만·화면 1개·전환 없음. 시작 글(landingPage) 기준
+      landing: (await ga(d0, y, ["landingPage"], M, null, 1000)).map((x) => ({ page: x.d[0], ...pack(x) })).filter((x) => x.sessions >= 5).sort((a, b) => b.bounce - a.bounce || b.sessions - a.sessions).slice(0, 40),
+      landingChannel: (await ga(d0, y, ["landingPage", "sessionDefaultChannelGroup"], M, null, 2000)).map((x) => ({ page: x.d[0], channel: x.d[1], ...pack(x) })).filter((x) => x.sessions >= 5).sort((a, b) => b.bounce - a.bounce || b.sessions - a.sessions).slice(0, 40),
       topPages: pages.sort((a, b) => b.sessions - a.sessions).slice(0, 15),
       device: await by("deviceCategory"), channel: await by("sessionDefaultChannelGroup"), visitor: await by("newVsReturning") };
   } catch (e) { dwell = { error: e.message }; }
