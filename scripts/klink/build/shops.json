@@ -8432,5 +8432,835 @@
 ],
 "checked": "2026-12-24"
 }
+},
+{
+"id": "eat_mokhwa_asan",
+"c": "food",
+"r": "asan",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "충남 아산시 온주길 28-8",
+"n": {
+"ko": "목화반점",
+"en": "Mokhwa Banjeom",
+"zh": "Mokhwa Banjeom",
+"ja": "Mokhwa Banjeom"
+},
+"d": {
+"ko": "탕수육",
+"en": "Sweet and sour pork",
+"zh": "糖醋肉",
+"ja": "酢豚"
+},
+"lat": 36.76154,
+"lng": 127.01915,
+"o": [
+10.67,
+18.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"목화반점"
+],
+"food": "asan",
+"hours": "화~일 10:40~18:00 · 월 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 목화반점",
+"https://www.ktriptips.com/kor/food/800487"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_15dakgalbi",
+"c": "food",
+"r": "chuncheon",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "강원 춘천시 후만로 77",
+"n": {
+"ko": "1.5닭갈비 본점",
+"en": "1.5 Dakgalbi",
+"zh": "1.5 Dakgalbi",
+"ja": "1.5 Dakgalbi"
+},
+"d": {
+"ko": "닭갈비",
+"en": "Dakgalbi (spicy stir-fried chicken)",
+"zh": "辣炒鸡",
+"ja": "タッカルビ"
+},
+"lat": 37.87635,
+"lng": 127.75313,
+"o": [
+11.0,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"1.5닭갈비 본점"
+],
+"food": "chuncheon",
+"hours": "매일 11:00~22:00 (마지막 주문 20:30) · 매달 넷째 주 수요일 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 1.5닭갈비 본점",
+"https://www.ktriptips.com/kor/food/2914168"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_nanseolheon",
+"c": "food",
+"r": "gangneung",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "강원 강릉시 난설헌로 105",
+"n": {
+"ko": "난설헌메밀촌",
+"en": "Nanseolheon Memilchon",
+"zh": "Nanseolheon Memilchon",
+"ja": "Nanseolheon Memilchon"
+},
+"d": {
+"ko": "막국수",
+"en": "Buckwheat makguksu noodles",
+"zh": "荞麦凉面",
+"ja": "マッククス"
+},
+"lat": 37.7853,
+"lng": 128.90383,
+"o": [
+10.5,
+18.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"난설헌메밀촌"
+],
+"food": "gangneung",
+"hours": "매일 10:30~18:00 · 매월 첫째·셋째 수요일 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 난설헌메밀촌",
+"https://www.ktriptips.com/kor/food/3536590"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_gangneungguksi",
+"c": "food",
+"r": "gangneung",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "강원 강릉시 강릉대로 244",
+"n": {
+"ko": "강릉국시집",
+"en": "Gangneung Guksijip",
+"zh": "Gangneung Guksijip",
+"ja": "Gangneung Guksijip"
+},
+"d": {
+"ko": "칼국수",
+"en": "Knife-cut noodles",
+"zh": "刀切面",
+"ja": "カルグクス"
+},
+"lat": 37.75976,
+"lng": 128.8969,
+"o": [
+17.0,
+24.0
+],
+"best": "any",
+"meal": "dinner",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"강릉국시집"
+],
+"food": "gangneung",
+"hours": "매일 17:00~06:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 강릉국시집",
+"https://www.ktriptips.com/kor/food/3532520"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_hwangnambibim",
+"c": "food",
+"r": "gyeongju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "경북 경주시 첨성로73번길 11",
+"n": {
+"ko": "황남비빔밥",
+"en": "Hwangnam Bibimbap",
+"zh": "Hwangnam Bibimbap",
+"ja": "Hwangnam Bibimbap"
+},
+"d": {
+"ko": "비빔밥",
+"en": "Bibimbap",
+"zh": "拌饭",
+"ja": "ビビンバ"
+},
+"lat": 35.83408,
+"lng": 129.21028,
+"o": [
+10.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"황남비빔밥"
+],
+"food": "gyeongju",
+"hours": "매일 10:00~21:00 (준비 15:30~17:00, 마지막 주문 20:30)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 황남비빔밥",
+"https://www.ktriptips.com/kor/food/2840919"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_hyanghwajeong",
+"c": "food",
+"r": "gyeongju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "경북 경주시 사정로57번길 17",
+"n": {
+"ko": "향화정",
+"en": "Hyanghwajeong",
+"zh": "Hyanghwajeong",
+"ja": "Hyanghwajeong"
+},
+"d": {
+"ko": "비빔밥",
+"en": "Bibimbap",
+"zh": "拌饭",
+"ja": "ビビンバ"
+},
+"lat": 35.83808,
+"lng": 129.20921,
+"o": [
+11.0,
+21.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"향화정"
+],
+"food": "gyeongju",
+"hours": "매일 11:00~21:30 (준비 15:00~17:00, 저녁 마지막 주문 20:30)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 향화정",
+"https://www.ktriptips.com/kor/food/2736673"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_hanulbapsang",
+"c": "food",
+"r": "jeonju",
+"cost": null,
+"rsv": false,
+"closed": [
+3
+],
+"prem": false,
+"st": "전북 전주시 완산구 기린대로 104",
+"n": {
+"ko": "한울밥상",
+"en": "Hanul Bapsang",
+"zh": "Hanul Bapsang",
+"ja": "Hanul Bapsang"
+},
+"d": {
+"ko": "한정식",
+"en": "Korean set meal",
+"zh": "韩定食",
+"ja": "韓定食"
+},
+"lat": 35.81872,
+"lng": 127.15497,
+"o": [
+10.5,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"한울밥상"
+],
+"food": "jeonju",
+"hours": "목~화 10:30~21:00 (준비 15:00~17:00) · 수 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 한울밥상",
+"https://www.ktriptips.com/kor/food/2840189"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_hwasanmulgalbi",
+"c": "food",
+"r": "jeonju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "전북 전주시 완산구 신촌4길 19",
+"n": {
+"ko": "화산물갈비 전주본점",
+"en": "Hwasan Mulgalbi Jeonju",
+"zh": "Hwasan Mulgalbi Jeonju",
+"ja": "Hwasan Mulgalbi Jeonju"
+},
+"d": {
+"ko": "돼지물갈비",
+"en": "Pork mulgalbi (ribs in broth)",
+"zh": "猪肉汤排骨",
+"ja": "豚ムルカルビ"
+},
+"lat": 35.81758,
+"lng": 127.11607,
+"o": [
+11.5,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"화산물갈비 전주본점"
+],
+"food": "jeonju",
+"hours": "매일 11:30~22:00 (평일 준비 15:00~17:00)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 화산물갈비 전주본점",
+"https://www.ktriptips.com/kor/food/2930201"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_neulpureun",
+"c": "food",
+"r": "yeosu",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "전남 여수시 봉산남8길 14",
+"n": {
+"ko": "늘푸른식당 게장백반",
+"en": "Neulpureun Sikdang",
+"zh": "Neulpureun Sikdang",
+"ja": "Neulpureun Sikdang"
+},
+"d": {
+"ko": "게장",
+"en": "Marinated crab",
+"zh": "酱蟹",
+"ja": "ケジャン"
+},
+"lat": 34.73129,
+"lng": 127.72297,
+"o": [
+6.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"늘푸른식당 게장백반"
+],
+"food": "yeosu",
+"hours": "매일 06:00~21:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 늘푸른식당 게장백반",
+"https://www.ktriptips.com/kor/food/2931142"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_guryongpo_yurim",
+"c": "food",
+"r": "pohang",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "경북 포항시 남구 호미로 227-6",
+"n": {
+"ko": "구룡포유림식당",
+"en": "Guryongpo Yurim Sikdang",
+"zh": "Guryongpo Yurim Sikdang",
+"ja": "Guryongpo Yurim Sikdang"
+},
+"d": {
+"ko": "모리국수",
+"en": "Mori noodle soup",
+"zh": "海鲜汤面",
+"ja": "モリ麺"
+},
+"lat": 35.99088,
+"lng": 129.55524,
+"o": [
+11.0,
+18.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"구룡포유림식당"
+],
+"food": "pohang",
+"hours": "매일 11:00~18:00 (재료 소진 시 마감)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 구룡포유림식당",
+"https://www.ktriptips.com/kor/food/2839194"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_hangnamujja",
+"c": "food",
+"r": "tongyeong",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "경남 통영시 동충4길 15",
+"n": {
+"ko": "항남우짜",
+"en": "Hangnam Ujja",
+"zh": "Hangnam Ujja",
+"ja": "Hangnam Ujja"
+},
+"d": {
+"ko": "우짜",
+"en": "Ujja (udon in jajang)",
+"zh": "乌冬炸酱汤",
+"ja": "ウジャ(うどん＋ジャージャー)"
+},
+"lat": 34.84118,
+"lng": 128.42228,
+"o": [
+10.0,
+24.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"항남우짜"
+],
+"food": "tongyeong",
+"hours": "10:00~03:00 · 비정기 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 항남우짜",
+"https://www.ktriptips.com/kor/food/2788054"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_namhaehyangchon",
+"c": "food",
+"r": "namhae",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "경남 남해군 삼동면 동부대로 1278",
+"n": {
+"ko": "남해향촌",
+"en": "Namhae Hyangchon",
+"zh": "Namhae Hyangchon",
+"ja": "Namhae Hyangchon"
+},
+"d": {
+"ko": "음식점",
+"en": "Restaurant",
+"zh": "餐厅",
+"ja": "飲食店"
+},
+"lat": 34.80743,
+"lng": 128.03618,
+"o": [
+9.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"남해향촌"
+],
+"food": "namhae",
+"hours": "매일 09:00~21:00 (마지막 주문 20:00)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 남해향촌",
+"https://www.ktriptips.com/kor/food/2766671"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_pomiaguzzim",
+"c": "food",
+"r": "mokpo",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "전남 목포시 평화로 53-3 1층",
+"n": {
+"ko": "포미아구찜 평화광장점",
+"en": "Pomi Agujjim Peace Plaza",
+"zh": "Pomi Agujjim Peace Plaza",
+"ja": "Pomi Agujjim Peace Plaza"
+},
+"d": {
+"ko": "아귀찜",
+"en": "Braised monkfish",
+"zh": "辣炖鮟鱇鱼",
+"ja": "アンコウの蒸し煮"
+},
+"lat": 34.79615,
+"lng": 126.43061,
+"o": [
+11.0,
+21.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"포미아구찜 평화광장점"
+],
+"food": "mokpo",
+"hours": "화~일 11:00~21:30 (브레이크 15:00~17:00) · 월 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 포미아구찜 평화광장점",
+"https://www.ktriptips.com/kor/food/2876266"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_gunsandaejeon",
+"c": "food",
+"r": "gunsan",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "전북 군산시 내항2길 149",
+"n": {
+"ko": "군산대전횟집",
+"en": "Gunsan Daejeon Hoetjip",
+"zh": "Gunsan Daejeon Hoetjip",
+"ja": "Gunsan Daejeon Hoetjip"
+},
+"d": {
+"ko": "회",
+"en": "Sliced raw fish",
+"zh": "生鱼片",
+"ja": "刺身"
+},
+"lat": 35.99351,
+"lng": 126.70886,
+"o": [
+10.0,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"군산대전횟집"
+],
+"food": "gunsan",
+"hours": "화~일 10:00~22:00 · 월 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 군산대전횟집",
+"https://www.ktriptips.com/kor/food/2904934"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_ttungbo",
+"c": "food",
+"r": "gunsan",
+"cost": null,
+"rsv": false,
+"closed": [
+2
+],
+"prem": false,
+"st": "전북 군산시 오룡로 58-2",
+"n": {
+"ko": "뚱보식당",
+"en": "Ttungbo Sikdang",
+"zh": "Ttungbo Sikdang",
+"ja": "Ttungbo Sikdang"
+},
+"d": {
+"ko": "가정식백반",
+"en": "Home-style set meal",
+"zh": "家常套餐",
+"ja": "家庭料理定食"
+},
+"lat": 35.98228,
+"lng": 126.71007,
+"o": [
+8.0,
+16.0
+],
+"best": "any",
+"meal": "lunch",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"뚱보식당"
+],
+"food": "gunsan",
+"hours": "수~월 08:00~16:00 (재료 소진 시 종료) · 화 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 뚱보식당",
+"https://www.ktriptips.com/kor/food/2904356"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_hyangmi",
+"c": "food",
+"r": "danyang",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "충북 단양군 매포읍 평동4길 5",
+"n": {
+"ko": "향미식당",
+"en": "Hyangmi Sikdang",
+"zh": "Hyangmi Sikdang",
+"ja": "Hyangmi Sikdang"
+},
+"d": {
+"ko": "탕수육",
+"en": "Sweet and sour pork",
+"zh": "糖醋肉",
+"ja": "酢豚"
+},
+"lat": 37.02982,
+"lng": 128.30375,
+"o": [
+11.0,
+19.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"향미식당"
+],
+"food": "danyang",
+"hours": "화~일 11:00~19:00 (마지막 주문 18:40) · 월 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 향미식당",
+"https://www.ktriptips.com/kor/food/2761721"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_sigolsikdang",
+"c": "food",
+"r": "pocheon",
+"cost": null,
+"rsv": false,
+"closed": [
+3
+],
+"prem": false,
+"st": "경기 포천시 신북면 호국로 2006",
+"n": {
+"ko": "시골식당 (포천)",
+"en": "Sigol Sikdang Pocheon",
+"zh": "Sigol Sikdang Pocheon",
+"ja": "Sigol Sikdang Pocheon"
+},
+"d": {
+"ko": "갈치조림·갈치구이",
+"en": "Braised and grilled hairtail",
+"zh": "炖带鱼、烤带鱼",
+"ja": "太刀魚の煮付け・塩焼き"
+},
+"lat": 37.92926,
+"lng": 127.22398,
+"o": [
+5.0,
+15.0
+],
+"best": "any",
+"meal": "lunch",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"시골식당 (포천)"
+],
+"food": "pocheon",
+"hours": "목~화 05:00~15:00 (마지막 주문 14:55) · 수 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 시골식당 (포천)",
+"https://www.ktriptips.com/kor/food/2855916"
+]
+],
+"checked": "2026-12-24"
+}
 }
 ]

@@ -42,6 +42,7 @@ DISH = {   # 음식: (한국어, 영어, 중국어, 일본어)
     "hongge": ("붉은대게 (홍게)", "Red snow crab", "红雪蟹", "紅ズワイガニ"), "hoe": ("회", "Sliced raw fish", "生鱼片", "刺身"), "unknown": ("음식점", "Restaurant", "餐厅", "飲食店"), "hotelres": ("호텔 레스토랑", "Hotel restaurant", "酒店餐厅", "ホテルレストラン"), "ppyeo": ("뼈구이", "Grilled pork bones", "烤猪骨", "骨焼き"), "donkkaseu": ("경양식 돈까스", "Korean-style pork cutlet", "韩式猪排", "韓国式とんかつ"),
     "jejuguk": ("장대국·각재기국·몸국", "Jeju fish soup, gulfweed soup", "济州鱼汤、马尾藻汤", "済州の魚スープ・モムクク"), "dombeguksu": ("고기국수·돔베고기", "Jeju pork noodle soup, boiled pork", "济州猪肉汤面、砧板白切肉", "コギグクス・トンベコギ"), "bunsik": ("집밥·분식", "Home-style and snack dishes", "家常菜、小吃", "家庭料理・粉食"), "heukdwaeji": ("흑돼지", "Jeju black pork", "济州黑猪肉", "黒豚"), "godeungeo": ("고등어회", "Raw mackerel", "鲭鱼生鱼片", "サバの刺身"),
     "hallabulgogi": ("한라산불고기", "Hallasan bulgogi", "汉拿山烤肉", "漢拏山プルコギ"), "haemulramyeon": ("문어해물라면", "Octopus seafood ramyeon", "章鱼海鲜拉面", "タコ海鮮ラーメン"),
+    "tangsuyuk": ("탕수육", "Sweet and sour pork", "糖醋肉", "酢豚"), "dakgalbi": ("닭갈비", "Dakgalbi (spicy stir-fried chicken)", "辣炒鸡", "タッカルビ"), "bibimbap": ("비빔밥", "Bibimbap", "拌饭", "ビビンバ"), "mulgalbi": ("돼지물갈비", "Pork mulgalbi (ribs in broth)", "猪肉汤排骨", "豚ムルカルビ"), "morigukso": ("모리국수", "Mori noodle soup", "海鲜汤面", "モリ麺"), "ujja": ("우짜", "Ujja (udon in jajang)", "乌冬炸酱汤", "ウジャ(うどん＋ジャージャー)"), "agujjim": ("아귀찜", "Braised monkfish", "辣炖鮟鱇鱼", "アンコウの蒸し煮"), "baekban": ("가정식백반", "Home-style set meal", "家常套餐", "家庭料理定食"),
     "ssambap": ("우렁이쌈밥", "Snail ssambap (rice wraps)", "田螺包饭", "タニシのサムパプ"), "ori": ("오리탕", "Duck soup", "鸭汤", "鴨鍋"), "boribap": ("보리밥", "Barley rice with vegetables", "大麦饭", "麦ご飯"), "sushi": ("초밥", "Sushi", "寿司", "寿司"), "chocopie": ("수제 초코파이", "Handmade choco pies", "手工巧克力派", "手作りチョコパイ"), "panini": ("파니니·카페", "Panini, café", "帕尼尼、咖啡", "パニーニ・カフェ"), "tteokgalbi": ("떡갈비", "Tteokgalbi (grilled short rib patties)", "牛肉饼", "トッカルビ"), "gopchang": ("곱창", "Grilled beef intestines", "烤牛肠", "コプチャン"),
 }
 ROWS = """
@@ -219,4 +220,21 @@ eat_jejugwanghae | 제주광해 애월점 | Jeju Gwanghae Aewol | jeju | food | 
 eat_ttungttanji | 뚱딴지 애월본점 | Ttungttanji Aewol | jeju | food | 33.47456,126.35468 | 제주 제주시 애월읍 부룡수길 17 | hallabulgogi | 매일 11:00~23:00 (마지막 주문 22:30) | 11,23 |  |  |  | k2870602 |
 eat_jungmun_ramyeon | 중문해물라면오빠네 본점 | Jungmun Haemul Ramyeon Oppane | jeju | food | 33.25836,126.40808 | 제주 서귀포시 일주서로 962 | haemulramyeon | 매일 10:00~20:30 (마지막 주문 20:00) | 10,20.5 |  |  |  | k2858991 |
 eat_jojoeun | 이조은식당 | Ijoeun Sikdang | jeju | food | 33.25511,126.41613 | 제주 서귀포시 천제연로 97 | galchi | 매일 08:30~22:00 | 8.5,22 |  |  |  | k2843955 |
+eat_mokhwa_asan | 목화반점 | Mokhwa Banjeom | asan | food | 36.76154,127.01915 | 충남 아산시 온주길 28-8 | tangsuyuk | 화~일 10:40~18:00 · 월 휴무 | 10.67,18 | 1 |  |  | k800487 |
+eat_15dakgalbi | 1.5닭갈비 본점 | 1.5 Dakgalbi | chuncheon | food | 37.87635,127.75313 | 강원 춘천시 후만로 77 | dakgalbi | 매일 11:00~22:00 (마지막 주문 20:30) · 매달 넷째 주 수요일 휴무 | 11,22 |  |  |  | k2914168 |
+eat_nanseolheon | 난설헌메밀촌 | Nanseolheon Memilchon | gangneung | food | 37.78530,128.90383 | 강원 강릉시 난설헌로 105 | makguksu | 매일 10:30~18:00 · 매월 첫째·셋째 수요일 휴무 | 10.5,18 |  |  |  | k3536590 |
+eat_gangneungguksi | 강릉국시집 | Gangneung Guksijip | gangneung | food | 37.75976,128.89690 | 강원 강릉시 강릉대로 244 | kalguksu | 매일 17:00~06:00 | 17,24 |  |  |  | k3532520 |
+eat_hwangnambibim | 황남비빔밥 | Hwangnam Bibimbap | gyeongju | food | 35.83408,129.21028 | 경북 경주시 첨성로73번길 11 | bibimbap | 매일 10:00~21:00 (준비 15:30~17:00, 마지막 주문 20:30) | 10,21 |  |  |  | k2840919 |
+eat_hyanghwajeong | 향화정 | Hyanghwajeong | gyeongju | food | 35.83808,129.20921 | 경북 경주시 사정로57번길 17 | bibimbap | 매일 11:00~21:30 (준비 15:00~17:00, 저녁 마지막 주문 20:30) | 11,21.5 |  |  |  | k2736673 |
+eat_hanulbapsang | 한울밥상 | Hanul Bapsang | jeonju | food | 35.81872,127.15497 | 전북 전주시 완산구 기린대로 104 | hanjeong | 목~화 10:30~21:00 (준비 15:00~17:00) · 수 휴무 | 10.5,21 | 3 |  |  | k2840189 |
+eat_hwasanmulgalbi | 화산물갈비 전주본점 | Hwasan Mulgalbi Jeonju | jeonju | food | 35.81758,127.11607 | 전북 전주시 완산구 신촌4길 19 | mulgalbi | 매일 11:30~22:00 (평일 준비 15:00~17:00) | 11.5,22 |  |  |  | k2930201 |
+eat_neulpureun | 늘푸른식당 게장백반 | Neulpureun Sikdang | yeosu | food | 34.73129,127.72297 | 전남 여수시 봉산남8길 14 | gejang | 매일 06:00~21:00 | 6,21 |  |  |  | k2931142 |
+eat_guryongpo_yurim | 구룡포유림식당 | Guryongpo Yurim Sikdang | pohang | food | 35.99088,129.55524 | 경북 포항시 남구 호미로 227-6 | morigukso | 매일 11:00~18:00 (재료 소진 시 마감) | 11,18 |  |  |  | k2839194 |
+eat_hangnamujja | 항남우짜 | Hangnam Ujja | tongyeong | food | 34.84118,128.42228 | 경남 통영시 동충4길 15 | ujja | 10:00~03:00 · 비정기 휴무 | 10,24 |  |  |  | k2788054 |
+eat_namhaehyangchon | 남해향촌 | Namhae Hyangchon | namhae | food | 34.80743,128.03618 | 경남 남해군 삼동면 동부대로 1278 | unknown | 매일 09:00~21:00 (마지막 주문 20:00) | 9,21 |  |  |  | k2766671 |
+eat_pomiaguzzim | 포미아구찜 평화광장점 | Pomi Agujjim Peace Plaza | mokpo | food | 34.79615,126.43061 | 전남 목포시 평화로 53-3 1층 | agujjim | 화~일 11:00~21:30 (브레이크 15:00~17:00) · 월 휴무 | 11,21.5 | 1 |  |  | k2876266 |
+eat_gunsandaejeon | 군산대전횟집 | Gunsan Daejeon Hoetjip | gunsan | food | 35.99351,126.70886 | 전북 군산시 내항2길 149 | hoe | 화~일 10:00~22:00 · 월 휴무 | 10,22 | 1 |  |  | k2904934 |
+eat_ttungbo | 뚱보식당 | Ttungbo Sikdang | gunsan | food | 35.98228,126.71007 | 전북 군산시 오룡로 58-2 | baekban | 수~월 08:00~16:00 (재료 소진 시 종료) · 화 휴무 | 8,16 | 2 |  |  | k2904356 |
+eat_hyangmi | 향미식당 | Hyangmi Sikdang | danyang | food | 37.02982,128.30375 | 충북 단양군 매포읍 평동4길 5 | tangsuyuk | 화~일 11:00~19:00 (마지막 주문 18:40) · 월 휴무 | 11,19 | 1 |  |  | k2761721 |
+eat_sigolsikdang | 시골식당 (포천) | Sigol Sikdang Pocheon | pocheon | food | 37.92926,127.22398 | 경기 포천시 신북면 호국로 2006 | galchi | 목~화 05:00~15:00 (마지막 주문 14:55) · 수 휴무 | 5,15 | 3 |  |  | k2855916 |
 """
