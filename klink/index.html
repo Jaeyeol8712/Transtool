@@ -1536,6 +1536,7 @@ h1{font-size:var(--f1)}h2,h3{font-size:var(--f2)}b,strong{font-weight:var(--w2)}
 /* 2026-12-19 대표: 사용성 1단계 — 예산 한 줄 접기, 오가는 길 따로 */
 .k-dcard .mv .far{font-size:var(--f5);font-weight:var(--w2);color:#8A93A8;white-space:nowrap}
 .k-bud-d{margin:14px 0 0;background:#fff;border-radius:16px;box-shadow:var(--sh2)}
+.k-bud2 .big.none b{font-size:var(--f3);line-height:1.4;word-break:keep-all}
 .k-bud-d>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 16px;cursor:pointer}
 .k-bud-d>summary::-webkit-details-marker{display:none}
 .k-bud-d>summary .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -4965,6 +4966,8 @@ function openTaxi(id) {
 
 /* ---------- trip settings ---------- */
 /* 2026-12-23 K3: 날짜·인원만 먼저 보이고, 출발지·예산·하루 일정은 접어 둔다. 저장 버튼은 늘 아래에 보인다. focus='money'면 예산을 바로 연다 */
+/* 12-24 K46: '일정 확정하기'에서 열면 단추가 하는 일을 그대로 적는다(일수를 바꾸면 확정하지 않으니 '저장하기') */
+const FIX_T = { ko: '이 날짜로 확정하기', en: 'Confirm with these dates', zh: '按此日期确定', ja: 'この日付で確定' };
 function openTrip(focus) {
   let more = focus === 'money';
   const t = JSON.parse(JSON.stringify(S.trip)), ta = tripAir();
@@ -5004,7 +5007,7 @@ function openTrip(focus) {
       <div class="t2-f"><div class="t2-l">하루 일정</div><div class="t2-chips">${T.paces.map((b, i) => `<button class="${t.pace === i ? 'on' : ''}" data-pace="${i}">${b[0]}</button>`).join('')}</div><p class="t2-note">${paceTxt}</p></div>
       <div class="t2-f"><div class="t2-l">${T.kindTitle}</div><div class="segc kindseg">${['kr', 'ov', 'visit'].map(k => `<button class="${t.kind === k ? 'on' : ''}" data-kind="${k}">${T.kinds[k][0]}</button>`).join('')}</div></div>
       </details>
-      <div class="t2-foot"><button class="btn block" id="t-ok">${T.saveTrip}</button></div>`;
+      <div class="t2-foot"><button class="btn block" id="t-ok">${focus === 'fix' && S.plan && S.plan.days.length === n ? FIX_T[S.lang] || FIX_T.en : T.saveTrip}</button></div>`;
     $('.t2-more', m).ontoggle = e => { more = e.target.open; };
     const re = () => { const y = m.scrollTop; draw(m); m.scrollTop = y; };
     $('#t-s', m).onchange = e => { t.start = e.target.value || t.start; if (t.end < t.start) t.end = t.start; if (addDays(t.start, 13) < t.end) t.end = addDays(t.start, 13); re(); };
@@ -5020,8 +5023,9 @@ function openTrip(focus) {
     $$('[data-kind]', m).forEach(b => b.onclick = () => { t.kind = b.dataset.kind; setKindTimes(t, t.kind); fix(); re(); });
     $$('[data-pace]', m).forEach(b => b.onclick = () => { t.pace = +b.dataset.pace; re(); });
     $$('[data-close]', m).forEach(b => b.onclick = closeModal);
-    $('#t-ok', m).onclick = () => { const kc = S.trip.kind !== t.kind, was = S.trip; delete t.diffBack; delete t.auto; t.pick = 1; S.trip = t; if (kc) { S.ui.scope = t.kind === 'ov' ? 'ov' : 'kr'; if (S.ui.lvl !== 'korea' && isOv(S.ui.r) !== (t.kind === 'ov')) { S.ui.lvl = 'korea'; S.ui.r = null; S.ui.d = null; S.ui.sel = null; } } const re2 = v3Redate(was); persist(); closeModal(); toast(re2 || T.tripSaved); renderAll(true); if (S.ui.tab === 'plan' || isDesk()) renderStage();
-      const fx = window.__v3fixAfter; window.__v3fixAfter = 0; if (fx && S.plan && S.plan.days.length === fx) ACT.v3Fix(); };   /* 12-24 K18: '확정하기'에서 온 것이면 이어서 확정(일수가 바뀌면 바뀐 일정을 먼저 보게 둔다) */
+    $('#t-ok', m).onclick = () => { const kc = S.trip.kind !== t.kind, was = S.trip; delete t.diffBack; delete t.auto; t.pick = 1; S.trip = t; if (kc) { S.ui.scope = t.kind === 'ov' ? 'ov' : 'kr'; if (S.ui.lvl !== 'korea' && isOv(S.ui.r) !== (t.kind === 'ov')) { S.ui.lvl = 'korea'; S.ui.r = null; S.ui.d = null; S.ui.sel = null; } } const re2 = v3Redate(was), fx = window.__v3fixAfter, willFix = fx && S.plan && S.plan.days.length === fx; window.__v3fixAfter = 0; persist(); closeModal(); if (!willFix || /다시/.test(re2)) toast(re2 || T.tripSaved); else if (S.lang !== 'ko') toast(PSW()[0]);   /* 한국어는 마이 여행 위의 '일정을 확정했어요' 하나만 */
+      renderAll(true); if (S.ui.tab === 'plan' || isDesk()) renderStage();
+      if (willFix) ACT.v3Fix(); };   /* 12-24 K18: '확정하기'에서 온 것이면 이어서 확정(일수가 바뀌면 바뀐 일정을 먼저 보게 둔다) */
   };
   openModal('', m => { draw(m); if (focus === 'money') setTimeout(() => { const i = $('#t-m', m); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } }, 350); });
 }
@@ -5262,13 +5266,13 @@ ACT.expStay = () => { const e = expList().find(x => x.cat === 'stay' && x.amt ==
 const OV_NOTE = { ko: ['현지 비용은 직접 넣어 주세요', '해외 일정은 예상 금액을 계산하지 않아요'], en: ['Add your own costs', 'Overseas plans have no cost estimate'], zh: ['请自行填写当地费用', '海外行程不计算预计费用'], ja: ['現地の費用は自分で入れてください', '海外の日程は予想額を計算しません'] };
 function budgetFold(P) {
   const b = budgetCalc(P), over = b.money && b.left < 0;
-  if (!b.used && !estOn(P)) { const N = OV_NOTE[S.lang] || OV_NOTE.en; return `<details class="k-bud-d"${S.ui.budOpen ? ' open' : ''}><summary><span class="t"><b>${esc(N[0])}</b><small>${esc(N[1])}</small></span><span class="go">${esc(BT().more)}</span></summary>${budgetBox(P)}</details>`; }   /* 12-24 K22 */
+  if (!b.used && !estOn(P)) { const N = OV_NOTE[S.lang] || OV_NOTE.en; return `<details class="k-bud-d"${S.ui.budOpen ? ' open' : ''}><summary><span class="t"><b>${esc(N[0])}</b><small>${esc(N[1])}</small></span><span class="go">${esc(BT().more)}</span></summary>${budgetBox(P, true)}</details>`; }   /* 12-24 K22 */
   const B = BT(), line = b.money ? (S.lang === 'ko' ? `예산 ${esc(manShort(b.money))} · ${over ? `${esc(manShort(Math.abs(b.left)))} 넘어요` : `남은 돈 ${esc(manShort(b.left))}`}` : esc(over ? B.over(manShort(b.left)) : `${B.left} ${manShort(b.left)}`)) : `${esc(B.est(ppl()))} ${esc(B.about(manShort(b.used)))}`;
   return `<details class="k-bud-d"${S.ui.budOpen ? ' open' : ''}><summary><span class="t"><b>${line}</b><small>${esc(budNote(P))}</small></span><span class="go">${esc(B.more)}</span></summary>${budgetBox(P)}</details>`;
 }
 document.addEventListener('toggle', e => { const d = e.target; if (d && d.classList && d.classList.contains('k-bud-d')) { S.ui.budOpen = d.open; } }, true);
 /* 2026-12-23 대표 "텍스트가 너무 많아 한눈에 안 들어와": 큰 금액 하나 + 쓰는 곳별 줄. 합계에 없는 돈(오가는 교통·숙소)은 문장 대신 같은 표의 빈 줄로 보여 주고 바로 넣게 한다. 주의 문구는 한 줄만 */
-function budgetBox(P) {
+function budgetBox(P, inFold) {
   const b = budgetCalc(P), miss = budMiss(P), n = ppl(), over = b.money && b.left < 0;
   const today = ymd(new Date()), restDays = Math.max(1, P.days.filter(d => d.date >= today).length || P.days.length), perDay = Math.floor(b.left / restDays / 1000) * 1000;
   const won = v => { const t = manShort(v); return S.lang !== 'ko' || t.endsWith('원') ? t : t + '원'; }, B = BT();
@@ -5289,6 +5293,8 @@ function budgetBox(P) {
        <p class="sub">${esc(B.of(won(b.money), won(b.used), !over && perDay > 0 ? won(perDay) : ''))}</p>`
     : `<div class="h"><span>${esc(B.est(n))}</span><button type="button" class="lk" data-act="trip" data-v="money">${esc(B.set)}</button></div>
        <div class="big"><b>${b.used ? esc(B.about(won(b.used))) : esc(B.none)}</b>${one}</div>`;
+  /* 12-24 K45: 해외 일정은 예상 금액이 없다. 아직 넣은 값이 없으면 안내 한 줄과 단추 하나만 */
+  if (!b.used && !estOn(P)) return `<section class="k-bud k-bud2">${b.money ? head : inFold ? '' : `<div class="big none"><b>${esc((OV_NOTE[S.lang] || OV_NOTE.en)[0])}</b></div>`}<div class="acts"><button type="button" class="btn sm" data-act="expAdd">${esc(B.addE)}</button></div></section>`;
   const segs = EXP_CATS.filter(c => b.by[c[0]]);
   return `<section class="k-bud k-bud2 ${over ? 'over' : ''}">${head}
     ${segs.length ? `<div class="bar" aria-hidden="true">${segs.map(c => `<i style="width:${pct(b.by[c[0]])}%;background:${EXP_COL[c[0]]}"></i>`).join('')}</div>` : ''}
@@ -6000,19 +6006,19 @@ ACT.planImage = () => Share.image().catch(e => { console.error(e); toast(shT().f
 /* ---------- 2026-12-05 기능·디자인 2차 (대표 승인 "진행해")
    F3 준비물 체크리스트 · F5 인원 경비 · F6 D-day·오늘 일정 · G1 준비 탭 카드 · G2 저장 목록 사진 ---------- */
 const EX_T = {
-  ko: { chk: '준비물 체크', chkSub: '이 기기에만 저장돼요', add: '추가', ph: '준비물 직접 추가', del: '삭제', dday: n => n > 0 ? `D-${n}` : n === 0 ? 'D-DAY' : '', during: n => `여행 ${n}일차`, today: '오늘 일정 보기', ended: '여행 끝',
+  ko: { chk: '준비물 체크', add: '추가', ph: '준비물 직접 추가', del: '삭제', dday: n => n > 0 ? `D-${n}` : n === 0 ? 'D-DAY' : '', during: n => `여행 ${n}일차`, today: '오늘 일정 보기', ended: '여행 끝',
     per: '1인', tot: n => `${n}명 합계`,
     kr: ['신분증', '휴대폰 충전기·보조배터리', '열차·항공·버스 예매 확인', '숙소 예약 확인', '날씨에 맞는 옷·우산', '상비약', '교통카드'],
     ov: ['여권(유효기간 확인)', '항공권·숙소 예약 확인', '나라별 입국 조건 확인', '환전·해외 결제 카드', '데이터(유심·eSIM·로밍)', '여행자 보험', '멀티 어댑터', '상비약'] },
-  en: { chk: 'Packing checklist', chkSub: 'Saved on this device only', add: 'Add', ph: 'Add your own item', del: 'Delete', dday: n => n > 0 ? `D-${n}` : n === 0 ? 'Today' : '', during: n => `Day ${n} of trip`, today: "See today's plan", ended: 'Trip ended',
+  en: { chk: 'Packing checklist', add: 'Add', ph: 'Add your own item', del: 'Delete', dday: n => n > 0 ? `D-${n}` : n === 0 ? 'Today' : '', during: n => `Day ${n} of trip`, today: "See today's plan", ended: 'Trip ended',
     per: 'Per person', tot: n => `Total for ${n}`,
     kr: ['ID card', 'Phone charger · power bank', 'Train/flight/bus bookings', 'Stay booking', 'Weather-ready clothes · umbrella', 'Basic medicine', 'Transit card'],
     ov: ['Passport (check expiry)', 'Flight & stay bookings', 'Entry rules for the country', 'Cash · overseas card', 'Data (SIM · eSIM · roaming)', 'Travel insurance', 'Plug adapter', 'Basic medicine'] },
-  zh: { chk: '行前清单', chkSub: '仅保存在本设备', add: '添加', ph: '自行添加物品', del: '删除', dday: n => n > 0 ? `D-${n}` : n === 0 ? '今天出发' : '', during: n => `旅行第 ${n} 天`, today: '查看今天行程', ended: '旅行已结束',
+  zh: { chk: '行前清单', add: '添加', ph: '自行添加物品', del: '删除', dday: n => n > 0 ? `D-${n}` : n === 0 ? '今天出发' : '', during: n => `旅行第 ${n} 天`, today: '查看今天行程', ended: '旅行已结束',
     per: '每人', tot: n => `${n} 人合计`,
     kr: ['身份证件', '手机充电器·充电宝', '确认车票·机票', '确认住宿预订', '合适的衣物·雨伞', '常备药', '交通卡'],
     ov: ['护照（确认有效期）', '确认机票·住宿', '确认入境条件', '换汇·境外支付卡', '流量（SIM·eSIM·漫游）', '旅行保险', '转换插头', '常备药'] },
-  ja: { chk: '持ち物チェック', chkSub: 'この端末にだけ保存', add: '追加', ph: '持ち物を追加', del: '削除', dday: n => n > 0 ? `D-${n}` : n === 0 ? '出発日' : '', during: n => `旅行${n}日目`, today: '今日の日程を見る', ended: '旅行終了',
+  ja: { chk: '持ち物チェック', add: '追加', ph: '持ち物を追加', del: '削除', dday: n => n > 0 ? `D-${n}` : n === 0 ? '出発日' : '', during: n => `旅行${n}日目`, today: '今日の日程を見る', ended: '旅行終了',
     per: '1人', tot: n => `${n}人の合計`,
     kr: ['身分証', '充電器・モバイルバッテリー', '列車・航空・バスの予約確認', '宿の予約確認', '天気に合う服・傘', '常備薬', '交通カード'],
     ov: ['パスポート（有効期限を確認）', '航空券・宿の予約確認', '入国条件の確認', '両替・海外で使えるカード', 'データ（SIM・eSIM・ローミング）', '旅行保険', '変換プラグ', '常備薬'] }
@@ -6025,7 +6031,7 @@ function chkItems() { const t = EX(), ov = tripAir().ov, base = (ov ? t.ov : t.k
   return base.concat(chkState().add.map(a => ({ k: a.k, t: a.t, mine: true }))); }
 function chkCard() {
   const t = EX(), it = chkItems(), d = chkState().done, n = it.filter(x => d[x.k]).length;
-  return `<section class="k-chk"><div class="k-chk-hd"><div><h3>${esc(t.chk)}</h3>${!MEMBER && hintOnce('chk') ? `<small>${esc(t.chkSub)}</small>` : ''}</div><span class="k-chk-n"><b>${n}</b>/${it.length}</span></div>
+  return `<section class="k-chk"><div class="k-chk-hd"><div><h3>${esc(t.chk)}</h3></div><span class="k-chk-n"><b>${n}</b>/${it.length}</span></div>
     <div class="k-chk-bar"><i style="width:${it.length ? Math.round(n / it.length * 100) : 0}%"></i></div>
     <ul class="k-chk-l">${it.map(x => `<li class="${d[x.k] ? 'on' : ''}"><button class="k-chk-b" data-act="chk" data-v="${esc(x.k)}" aria-pressed="${!!d[x.k]}"><i>${ICONS.check}</i><span>${esc(x.t)}</span></button>${x.mine ? `<button class="k-chk-x" data-act="chkDel" data-v="${esc(x.k)}" aria-label="${esc(t.del)}">${ICONS.x}</button>` : ''}</li>`).join('')}</ul>
     <form class="k-chk-f" onsubmit="event.preventDefault();ACT.chkAdd(this.q.value)"><input name="q" maxlength="40" placeholder="${esc(t.ph)}" autocomplete="off"><button class="btn sm soft" type="submit">${ICONS.plus}${esc(t.add)}</button></form></section>`;
@@ -7482,7 +7488,7 @@ ACT.v3Seg = v => { if (v === 'prep' && S.ui.planSeg !== 'prep') track('klink_pre
 const v3Sig = () => { try { return JSON.stringify([S.trip && S.trip.start, S.plan.days.map(d => [d.date, d.stops.map(x => x.id)])]); } catch (e) { return ''; } };
 const v3Name = () => { const R = S.plan ? [...new Set(S.plan.days.map(d => d.r))] : tripOrder().filter(Boolean); return `${R.slice(0, 3).map(rn).join(' · ')} ${S.plan ? nn(S.plan.days.length) : ''}`.trim(); };
 ACT.v3Save = () => { if (!S.plan) return; S.plan.savedAt = Date.now(); persist(); renderPanel(); toast(S.lang === 'ko' ? '임시저장했어요 · 마이 여행에서 이어서 볼 수 있어요' : 'Saved as draft'); track('klink_plan_save'); };
-ACT.v3Fix = () => { if (!S.plan) return; if (noDate(S.trip)) { const fn = S.plan.days.length; openTrip(); setTimeout(() => { window.__v3fixAfter = fn; }, 10); toast(S.lang === 'ko' ? '날짜를 정하면 일정이 확정돼요' : ND_T()[0]); return; } S.plan.fixed = true; S.plan.fixSig = v3Sig(); S.plan.savedAt = Date.now(); S.ui.justFixed = v3Name(); S.ui.fixTop = true; persist(); track('klink_plan_fix'); go('mine'); const p = document.getElementById('pin'); if (p) p.scrollTop = 0; };
+ACT.v3Fix = () => { if (!S.plan) return; if (noDate(S.trip)) { const fn = S.plan.days.length; openTrip('fix'); setTimeout(() => { window.__v3fixAfter = fn; }, 10); return; } S.plan.fixed = true; S.plan.fixSig = v3Sig(); S.plan.savedAt = Date.now(); S.ui.justFixed = v3Name(); S.ui.fixTop = true; persist(); track('klink_plan_fix'); go('mine'); const p = document.getElementById('pin'); if (p) p.scrollTop = 0; };
 ACT.v3Unfix = () => { if (!S.plan) return; S.plan.fixed = false; persist(); renderPanel(); toast(S.lang === 'ko' ? '이제 일정을 고칠 수 있어요' : 'Back to draft'); };
 { const _per = persist; persist = function () { try { if (S.plan && S.plan.fixed && S.plan.fixSig && v3Sig() !== S.plan.fixSig) S.plan.fixed = false; } catch (e) {} return _per.apply(this, arguments); }; }
 /* 새 여행: 지금 여행은 마이 여행에 남기고 빈 플래너로. 비회원은 이 탭에서 5개까지(12-14 결정대로 탭을 닫으면 사라짐), 회원은 10개 */

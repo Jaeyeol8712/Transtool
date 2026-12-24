@@ -585,6 +585,8 @@ function openTaxi(id) {
 
 /* ---------- trip settings ---------- */
 /* 2026-12-23 K3: 날짜·인원만 먼저 보이고, 출발지·예산·하루 일정은 접어 둔다. 저장 버튼은 늘 아래에 보인다. focus='money'면 예산을 바로 연다 */
+/* 12-24 K46: '일정 확정하기'에서 열면 단추가 하는 일을 그대로 적는다(일수를 바꾸면 확정하지 않으니 '저장하기') */
+const FIX_T = { ko: '이 날짜로 확정하기', en: 'Confirm with these dates', zh: '按此日期确定', ja: 'この日付で確定' };
 function openTrip(focus) {
   let more = focus === 'money';
   const t = JSON.parse(JSON.stringify(S.trip)), ta = tripAir();
@@ -624,7 +626,7 @@ function openTrip(focus) {
       <div class="t2-f"><div class="t2-l">하루 일정</div><div class="t2-chips">${T.paces.map((b, i) => `<button class="${t.pace === i ? 'on' : ''}" data-pace="${i}">${b[0]}</button>`).join('')}</div><p class="t2-note">${paceTxt}</p></div>
       <div class="t2-f"><div class="t2-l">${T.kindTitle}</div><div class="segc kindseg">${['kr', 'ov', 'visit'].map(k => `<button class="${t.kind === k ? 'on' : ''}" data-kind="${k}">${T.kinds[k][0]}</button>`).join('')}</div></div>
       </details>
-      <div class="t2-foot"><button class="btn block" id="t-ok">${T.saveTrip}</button></div>`;
+      <div class="t2-foot"><button class="btn block" id="t-ok">${focus === 'fix' && S.plan && S.plan.days.length === n ? FIX_T[S.lang] || FIX_T.en : T.saveTrip}</button></div>`;
     $('.t2-more', m).ontoggle = e => { more = e.target.open; };
     const re = () => { const y = m.scrollTop; draw(m); m.scrollTop = y; };
     $('#t-s', m).onchange = e => { t.start = e.target.value || t.start; if (t.end < t.start) t.end = t.start; if (addDays(t.start, 13) < t.end) t.end = addDays(t.start, 13); re(); };
@@ -640,8 +642,9 @@ function openTrip(focus) {
     $$('[data-kind]', m).forEach(b => b.onclick = () => { t.kind = b.dataset.kind; setKindTimes(t, t.kind); fix(); re(); });
     $$('[data-pace]', m).forEach(b => b.onclick = () => { t.pace = +b.dataset.pace; re(); });
     $$('[data-close]', m).forEach(b => b.onclick = closeModal);
-    $('#t-ok', m).onclick = () => { const kc = S.trip.kind !== t.kind, was = S.trip; delete t.diffBack; delete t.auto; t.pick = 1; S.trip = t; if (kc) { S.ui.scope = t.kind === 'ov' ? 'ov' : 'kr'; if (S.ui.lvl !== 'korea' && isOv(S.ui.r) !== (t.kind === 'ov')) { S.ui.lvl = 'korea'; S.ui.r = null; S.ui.d = null; S.ui.sel = null; } } const re2 = v3Redate(was); persist(); closeModal(); toast(re2 || T.tripSaved); renderAll(true); if (S.ui.tab === 'plan' || isDesk()) renderStage();
-      const fx = window.__v3fixAfter; window.__v3fixAfter = 0; if (fx && S.plan && S.plan.days.length === fx) ACT.v3Fix(); };   /* 12-24 K18: '확정하기'에서 온 것이면 이어서 확정(일수가 바뀌면 바뀐 일정을 먼저 보게 둔다) */
+    $('#t-ok', m).onclick = () => { const kc = S.trip.kind !== t.kind, was = S.trip; delete t.diffBack; delete t.auto; t.pick = 1; S.trip = t; if (kc) { S.ui.scope = t.kind === 'ov' ? 'ov' : 'kr'; if (S.ui.lvl !== 'korea' && isOv(S.ui.r) !== (t.kind === 'ov')) { S.ui.lvl = 'korea'; S.ui.r = null; S.ui.d = null; S.ui.sel = null; } } const re2 = v3Redate(was), fx = window.__v3fixAfter, willFix = fx && S.plan && S.plan.days.length === fx; window.__v3fixAfter = 0; persist(); closeModal(); if (!willFix || /다시/.test(re2)) toast(re2 || T.tripSaved); else if (S.lang !== 'ko') toast(PSW()[0]);   /* 한국어는 마이 여행 위의 '일정을 확정했어요' 하나만 */
+      renderAll(true); if (S.ui.tab === 'plan' || isDesk()) renderStage();
+      if (willFix) ACT.v3Fix(); };   /* 12-24 K18: '확정하기'에서 온 것이면 이어서 확정(일수가 바뀌면 바뀐 일정을 먼저 보게 둔다) */
   };
   openModal('', m => { draw(m); if (focus === 'money') setTimeout(() => { const i = $('#t-m', m); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } }, 350); });
 }

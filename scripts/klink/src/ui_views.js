@@ -125,13 +125,13 @@ ACT.expStay = () => { const e = expList().find(x => x.cat === 'stay' && x.amt ==
 const OV_NOTE = { ko: ['현지 비용은 직접 넣어 주세요', '해외 일정은 예상 금액을 계산하지 않아요'], en: ['Add your own costs', 'Overseas plans have no cost estimate'], zh: ['请自行填写当地费用', '海外行程不计算预计费用'], ja: ['現地の費用は自分で入れてください', '海外の日程は予想額を計算しません'] };
 function budgetFold(P) {
   const b = budgetCalc(P), over = b.money && b.left < 0;
-  if (!b.used && !estOn(P)) { const N = OV_NOTE[S.lang] || OV_NOTE.en; return `<details class="k-bud-d"${S.ui.budOpen ? ' open' : ''}><summary><span class="t"><b>${esc(N[0])}</b><small>${esc(N[1])}</small></span><span class="go">${esc(BT().more)}</span></summary>${budgetBox(P)}</details>`; }   /* 12-24 K22 */
+  if (!b.used && !estOn(P)) { const N = OV_NOTE[S.lang] || OV_NOTE.en; return `<details class="k-bud-d"${S.ui.budOpen ? ' open' : ''}><summary><span class="t"><b>${esc(N[0])}</b><small>${esc(N[1])}</small></span><span class="go">${esc(BT().more)}</span></summary>${budgetBox(P, true)}</details>`; }   /* 12-24 K22 */
   const B = BT(), line = b.money ? (S.lang === 'ko' ? `예산 ${esc(manShort(b.money))} · ${over ? `${esc(manShort(Math.abs(b.left)))} 넘어요` : `남은 돈 ${esc(manShort(b.left))}`}` : esc(over ? B.over(manShort(b.left)) : `${B.left} ${manShort(b.left)}`)) : `${esc(B.est(ppl()))} ${esc(B.about(manShort(b.used)))}`;
   return `<details class="k-bud-d"${S.ui.budOpen ? ' open' : ''}><summary><span class="t"><b>${line}</b><small>${esc(budNote(P))}</small></span><span class="go">${esc(B.more)}</span></summary>${budgetBox(P)}</details>`;
 }
 document.addEventListener('toggle', e => { const d = e.target; if (d && d.classList && d.classList.contains('k-bud-d')) { S.ui.budOpen = d.open; } }, true);
 /* 2026-12-23 대표 "텍스트가 너무 많아 한눈에 안 들어와": 큰 금액 하나 + 쓰는 곳별 줄. 합계에 없는 돈(오가는 교통·숙소)은 문장 대신 같은 표의 빈 줄로 보여 주고 바로 넣게 한다. 주의 문구는 한 줄만 */
-function budgetBox(P) {
+function budgetBox(P, inFold) {
   const b = budgetCalc(P), miss = budMiss(P), n = ppl(), over = b.money && b.left < 0;
   const today = ymd(new Date()), restDays = Math.max(1, P.days.filter(d => d.date >= today).length || P.days.length), perDay = Math.floor(b.left / restDays / 1000) * 1000;
   const won = v => { const t = manShort(v); return S.lang !== 'ko' || t.endsWith('원') ? t : t + '원'; }, B = BT();
@@ -152,6 +152,8 @@ function budgetBox(P) {
        <p class="sub">${esc(B.of(won(b.money), won(b.used), !over && perDay > 0 ? won(perDay) : ''))}</p>`
     : `<div class="h"><span>${esc(B.est(n))}</span><button type="button" class="lk" data-act="trip" data-v="money">${esc(B.set)}</button></div>
        <div class="big"><b>${b.used ? esc(B.about(won(b.used))) : esc(B.none)}</b>${one}</div>`;
+  /* 12-24 K45: 해외 일정은 예상 금액이 없다. 아직 넣은 값이 없으면 안내 한 줄과 단추 하나만 */
+  if (!b.used && !estOn(P)) return `<section class="k-bud k-bud2">${b.money ? head : inFold ? '' : `<div class="big none"><b>${esc((OV_NOTE[S.lang] || OV_NOTE.en)[0])}</b></div>`}<div class="acts"><button type="button" class="btn sm" data-act="expAdd">${esc(B.addE)}</button></div></section>`;
   const segs = EXP_CATS.filter(c => b.by[c[0]]);
   return `<section class="k-bud k-bud2 ${over ? 'over' : ''}">${head}
     ${segs.length ? `<div class="bar" aria-hidden="true">${segs.map(c => `<i style="width:${pct(b.by[c[0]])}%;background:${EXP_COL[c[0]]}"></i>`).join('')}</div>` : ''}

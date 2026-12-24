@@ -366,6 +366,7 @@ h1{font-size:var(--f1)}h2,h3{font-size:var(--f2)}b,strong{font-weight:var(--w2)}
 /* 2026-12-19 대표: 사용성 1단계 — 예산 한 줄 접기, 오가는 길 따로 */
 .k-dcard .mv .far{font-size:var(--f5);font-weight:var(--w2);color:#8A93A8;white-space:nowrap}
 .k-bud-d{margin:14px 0 0;background:#fff;border-radius:16px;box-shadow:var(--sh2)}
+.k-bud2 .big.none b{font-size:var(--f3);line-height:1.4;word-break:keep-all}
 .k-bud-d>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 16px;cursor:pointer}
 .k-bud-d>summary::-webkit-details-marker{display:none}
 .k-bud-d>summary .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
