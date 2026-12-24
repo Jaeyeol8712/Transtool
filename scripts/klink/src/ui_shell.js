@@ -245,7 +245,8 @@ function panelMap0() {
     ${rest.length ? `<details class="k-pmore2"><summary>장소 ${rest.length}곳 더 보기</summary><div class="list k-short">${rest.map(p => placeRow(p, { sub: ' ' })).join('')}</div></details>` : ''}`;
 }
 /* ---------- 디자인 D2 (2026-12-05): 지역 화면 머리 — 커버 사진·한 줄 소개·숫자·추천 코스 바로 담기 ---------- */
-const photoCredit = ph => `${T.photoBy || '사진'} ${ph.link ? `<a href="${esc(ph.link)}" target="_blank" rel="noopener nofollow">${esc(ph.by)}</a>` : esc(ph.by || '')}${ph.lic ? ` · ${esc(ph.lic)}` : ''}`;
+const credTr = v => S.lang === 'ko' ? v || '' : String(v || '').replace('퍼블릭 도메인', 'Public domain').replace('작가 미상', 'Unknown');   // 이름은 원문 그대로 둔다
+const photoCredit = ph => `${T.photoBy || '사진'} ${ph.link ? `<a href="${esc(ph.link)}" target="_blank" rel="noopener nofollow">${esc(credTr(ph.by))}</a>` : esc(credTr(ph.by))}${ph.lic ? ` · ${esc(credTr(ph.lic))}` : ''}`;
 function regionCover(r) {
   const pl = PLACES.filter(p => p.r === r);
   const q = pl.find(p => !p.far && (spotOf(p.id).s || {}).photo) || pl.find(p => (spotOf(p.id).s || {}).photo);
@@ -533,7 +534,7 @@ function koreaDetail2() {
     <h3 class="p2-h p2-line">어라운드툴에서 보기</h3>
     ${items.map(([tag, t, d, u]) => `<a class="p2-it" href="${esc(u || '#')}" target="_blank" rel="noopener"><span class="p2-tag">${tag}</span><span class="tx"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="p2-ar">›</span></a>`).join('')}</div>`;
 }
-function stationOf(p) { return /역/.test(p.st) ? stationTr(p.st) : `${rn(p.r)} ${dn(p.dist)}`; }
+function stationOf(p) { const v = /역/.test(p.st) ? stationTr(p.st) : ''; return v && (S.lang === 'ko' || !/[가-힣]/.test(v)) ? v : `${rn(p.r)} ${dn(p.dist)}`; }   // 외국어 화면에 한국어 주소가 섞이지 않게 (2026-12-24)
 const mapUrl = p => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.n.en} ${REGIONS[p.r].t[2]}`)}`;
 // 해외에서 기사님께 보여 줄 현지어 이름과 한마디
 const LOCAL_LANG = { jp: 'ja', tw: 'zh', hk: 'zh', mo: 'zh', cn: 'zh' };

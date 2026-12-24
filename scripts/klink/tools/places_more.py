@@ -275,7 +275,7 @@ yangpyeong_okcheon food yangpyeong 37.5290 127.4900 1 day lunch | 옥천냉면 �
 donghae_chuam nature donghae 37.4791 129.1600 1 am | 추암 촛대바위|湫岩烛台岩|Chuam Candlestick Rock|湫岩ろうそく岩 | 해돋이 명소 바위 · 출렁다리 | Sunrise rock with a suspension bridge | 동해시 촛대바위길 28
 donghae_mureung nature donghae 37.4620 129.0129 2 day | 무릉계곡|武陵溪谷|Mureung Valley|武陵渓谷 | 너럭바위와 폭포 계곡 · 베틀바위 | Valley of broad rocks and waterfalls | 동해시 삼화로 538
 donghae_nongol palace donghae 37.5537 129.1163 1 day | 논골담길|论谷墙路|Nongol-damgil|ノンゴルダムキル | 묵호 언덕 벽화 골목 | Mural alleys on the Mukho hillside | 동해시 논골1길
-donghae_dojjaebi fun donghae 37.5552 129.1191 1 day | 도째비골 스카이밸리|道째比谷天空谷|Dojjaebigol Sky Valley|トッチェビゴル スカイバレー | 바다 위 스카이워크·해랑전망대 | Skywalk and sea-view deck | 동해시 묵호진동
+donghae_dojjaebi fun donghae 37.5552 129.1191 1 day | 도째비골 스카이밸리|鬼怪谷天空谷|Dojjaebigol Sky Valley|トッチェビゴル スカイバレー | 바다 위 스카이워크·해랑전망대 | Skywalk and sea-view deck | 동해시 묵호진동
 donghae_mukho food donghae 37.5399 129.1120 1 day lunch | 묵호항|墨湖港|Mukho Port|墨湖港 | 회·문어 어시장 항구 | Fish-market port for raw fish and octopus | 동해시 묵호진동
 donghae_mangsang nature donghae 37.5923 129.0890 1 day | 망상해수욕장|望祥海水浴场|Mangsang Beach|望祥海水浴場 | 길고 넓은 모래 해변 | Long, wide sandy beach | 동해시 망상동
 donghae_cheongok nature donghae 37.5248 129.1147 1 day | 천곡황금박쥐동굴|天谷黄金蝙蝠洞窟|Cheongok Cave|天谷洞窟 | 시내 한가운데 석회 동굴 | Limestone cave in the middle of town | 동해시 동굴로 50

@@ -7822,5 +7822,2209 @@
 "dl2_baiyu": [
 "俯瞰旅顺港",
 "旅順港を見渡す"
+],
+"seoul_national_folk_museum": [
+"景福宫旁的生活文化博物馆",
+"景福宮の隣にある生活文化の博物館"
+],
+"seoul_namsangol_hanok_village": [
+"五座古韩屋与传统庭园",
+"古い韓屋5棟と伝統庭園"
+],
+"seoul_seodaemun_prison_history": [
+"讲述独立运动伤痛历史的旧监狱",
+"独立運動のつらい歴史を伝える旧監獄"
+],
+"seoul_changgyeonggung_palace": [
+"夜间也开放、适合散步的宫殿",
+"夜も開いていて散策によい宮殿"
+],
+"seoul_war_memorial_korea": [
+"朝鲜战争展厅与户外展场",
+"朝鮮戦争の展示室と屋外展示場"
+],
+"seoul_seoul_botanic_park": [
+"大型温室与湖畔步道",
+"大きな温室と湖の散策路"
+],
+"seoul_mmca_seoul": [
+"三清洞的现代美术馆",
+"三清洞の現代美術館"
+],
+"seoul_seoul_museum_history": [
+"了解首尔变迁的免费博物馆",
+"ソウルの移り変わりを見る無料の博物館"
+],
+"seoul_yeouido_hangang_park": [
+"眺望汉江的宽阔草坪",
+"漢江を眺めて休める広い芝生"
+],
+"seoul_dream_forest": [
+"在旧梦乐园原址建成的大公园",
+"旧ドリームランド跡に作られた大きな公園"
+],
+"seoul_bongeunsa_temple": [
+"COEX对面的都市寺庙",
+"COEXの向かいにある都心の寺"
+],
+"seoul_jongmyo_shrine": [
+"朝鲜王室宗庙，世界遗产",
+"朝鮮王室の霊廟、ユネスコ世界遺産"
+],
+"seoul_seokchon_lake": [
+"乐天世界旁的湖畔步道",
+"ロッテワールド横の湖の散策路"
+],
+"busan_songjeong_beach": [
+"以冲浪闻名的海滩",
+"サーフィンで知られるビーチ"
+],
+"busan_dadaepo_beach": [
+"洛东江尽头的日落海滩",
+"洛東江の河口にある夕日のビーチ"
+],
+"busan_igidae_coastal_walk": [
+"沿岩石海岸行走的国家地质公园步道",
+"岩の海岸を歩く国家地質公園の道"
+],
+"busan_oryukdo_skywalk": [
+"海上玻璃底观景台",
+"海の上のガラス床の展望台"
+],
+"busan_beomeosa_temple": [
+"金井山麓的大寺庙",
+"金井山のふもとの大きな寺"
+],
+"busan_jeoryeong_coastal_walk": [
+"影岛西侧的海边步道",
+"影島の西海岸の散策路"
+],
+"busan_hwangnyeongsan_mountain": [
+"俯瞰釜山市区的山",
+"釜山の街を見下ろす山"
+],
+"busan_busan_citizens_park": [
+"市中心的宽阔公园",
+"都心の真ん中の広い公園"
+],
+"busan_bosu_dong_book": [
+"从避难时期延续至今的旧书店街",
+"避難の時代から続く古書店街"
+],
+"busan_yongdusan_park": [
+"釜山塔所在的老城公园",
+"釜山タワーがある旧市街の公園"
+],
+"busan_cheongsapo_daritdol_observatory": [
+"透明地板的海上观景台",
+"透明な床がある海の展望台"
+],
+"busan_geumjeongsanseong_fortress": [
+"沿金井山山脊修筑的山城",
+"金井山の尾根に築かれた山城"
+],
+"busan_sea_life_busan": [
+"海云台海滩旁的水族馆",
+"海雲台ビーチ横の水族館"
+],
+"busan_korea_national_maritime": [
+"影岛的免费海洋博物馆",
+"影島にある無料の海洋博物館"
+],
+"busan_songdo_beach": [
+"1913年开放的釜山第一座海水浴场",
+"1913年に開いた釜山初の海水浴場"
+],
+"busan_busan_museum_movies": [
+"学习电影原理的体验馆",
+"映画の仕組みを学ぶ体験館"
+],
+"busan_amisan_observatory": [
+"可望洛东江口沙洲的观景台",
+"洛東江河口の砂州が見える展望台"
+],
+"jeju_saryeoni_forest_path": [
+"杉树茂密的林间路",
+"杉が生い茂る森の道"
+],
+"jeju_yongduam_rock": [
+"机场附近的龙头形岩石",
+"空港に近い竜の頭の形の岩"
+],
+"jeju_jeongbang_falls": [
+"直接落入大海的瀑布",
+"海に直接落ちる滝"
+],
+"jeju_cheonjeyeon_falls": [
+"中文地区的三级瀑布",
+"三段に続く中文の滝"
+],
+"jeju_sanbangsan_mountain": [
+"设有山房窟寺的钟形山",
+"山房窟寺がある鐘の形の山"
+],
+"jeju_yongmeori_coast": [
+"层层砂岩绝壁海岸",
+"幾重にも重なる砂岩の断崖海岸"
+],
+"jeju_songaksan_trail": [
+"可望加波岛与马罗岛的海边路",
+"加波島と馬羅島が見える海の道"
+],
+"jeju_saebyeol_oreum": [
+"以秋日芒草闻名的火山丘",
+"秋のススキで知られるオルム"
+],
+"jeju_eco_land_theme": [
+"乘小火车游览熔岩森林的公园",
+"列車でコッチャワルの森を巡る公園"
+],
+"jeju_jeju_stone_park": [
+"济州石头与创世女神传说",
+"済州の石と女神ソルムンデハルマンの物語"
+],
+"jeju_manjanggul_cave": [
+"世界自然遗产熔岩洞窟",
+"世界自然遺産の溶岩洞窟"
+],
+"jeju_halla_arboretum": [
+"观赏济州本土植物的免费植物园",
+"済州の自生植物を見る無料の樹木園"
+],
+"jeju_soesokkak_estuary": [
+"淡水与海水交汇的深潭",
+"淡水と海水が出会う深い淵"
+],
+"jeju_gwangchigi_beach": [
+"眺望城山日出峰的熔岩海滩",
+"城山日出峰を望む溶岩の海岸"
+],
+"jeju_geumneung_beach": [
+"挟才旁边、可望飞扬岛的海滩",
+"飛揚島が見える挟才の隣のビーチ"
+],
+"jeju_hueree_natural_park": [
+"绣球、山茶等四季花节",
+"アジサイや椿など季節ごとの花祭り"
+],
+"jeju_aqua_planet_jeju": [
+"涉地可支的大型水族馆",
+"ソプジコジの大型水族館"
+],
+"jeju_snoopy_garden": [
+"花生漫画主题的室内外花园",
+"ピーナッツがテーマの屋内外の庭園"
+],
+"jeju_gimnyeong_beach": [
+"宽平岩石上铺着细沙的海滩",
+"平らな岩の上に砂が積もったビーチ"
+],
+"jeju_pyoseon_beach": [
+"退潮时格外宽阔的沙滩",
+"干潮時に大きく広がる砂浜"
+],
+"jeju_seongeup_folk_village": [
+"旧旌义县城的茅草屋村",
+"旧旌義県の都の茅葺きの村"
+],
+"jeju_abu_oreum": [
+"环绕凹陷火山口的低矮小丘",
+"くぼんだ火口を一周する低いオルム"
+],
+"jeju_gapado_island": [
+"以春日青麦闻名的低平小岛",
+"春の青麦で知られる平らな島"
+],
+"jeju_marado_island": [
+"韩国最南端的岛",
+"韓国最南端の島"
+],
+"jeju_oedolgae_rock": [
+"独立海中的20米岩柱",
+"海に立つ高さ20mの岩の柱"
+],
+"jeju_st_isidore_ranch": [
+"有异国风泰西封建筑的牧场",
+"異国的なクテシフォン建築がある牧場"
+],
+"jeju_jeju_43_peace": [
+"铭记济州四三事件的纪念公园",
+"済州4・3事件を記憶する追悼公園"
+],
+"jeju_iho_tewoo_beach": [
+"机场附近、有马形灯塔的海滩",
+"馬の形の灯台がある空港近くのビーチ"
+],
+"gyeongju_gyeongju_national_museum": [
+"新罗金冠与圣德大王神钟",
+"新羅の金冠と聖徳大王神鐘"
+],
+"gyeongju_bunhwangsa_temple": [
+"如砌砖般垒石的新罗石塔",
+"レンガのように石を積んだ新羅の石塔"
+],
+"gyeongju_hwangnyongsa_temple_site": [
+"新罗规模最大的寺院遗址",
+"新羅で最も大きかった寺の跡"
+],
+"gyeongju_gyeongju_world": [
+"普门旅游区的游乐园",
+"普門団地の遊園地"
+],
+"gyeongju_gyeongju_expo_park": [
+"有皇龙寺塔造型观景台的公园",
+"皇龍寺の塔をかたどった展望台の公園"
+],
+"gyeongju_tomb_king_munmu": [
+"安葬于海中岩石的王陵",
+"海の岩に葬られた王の墓"
+],
+"gyeongju_yangnam_columnar_joints": [
+"扇形横卧的柱状节理",
+"扇形に横たわる柱状節理"
+],
+"gyeongju_gameunsa_temple_site": [
+"并立的两座新罗三层石塔",
+"並んで立つ新羅の三層石塔2基"
+],
+"gyeongju_poseokjeong_pavilion_site": [
+"流觞曲水的新罗石渠",
+"杯を浮かべた新羅の石の水路"
+],
+"gyeongju_gyeongju_east_palace": [
+"植物园与鸟类展馆",
+"植物園と鳥の展示館"
+],
+"gyeongju_golgulsa_temple": [
+"以禅武道和摩崖佛闻名的寺庙",
+"禅武道と磨崖仏で知られる寺"
+],
+"gyeongju_samneung_pine_forest": [
+"弯曲松树密布的南山山麓",
+"曲がった松が茂る南山のふもと"
+],
+"gyeongju_oreung_royal_tombs": [
+"新罗早期诸王的陵墓",
+"新羅初期の王たちの墓"
+],
+"gangneung_haslla_art_world": [
+"海边山丘上的雕塑公园与美术馆",
+"海の丘の彫刻公園と美術館"
+],
+"gangneung_anbandegi_highland": [
+"海拔1100米的白菜田与观星地",
+"標高1,100mの白菜畑と星空"
+],
+"gangneung_jeongdong_simgok_badabuchae": [
+"沿岩石海岸行走的步道",
+"岩の海岸を歩く遊歩道"
+],
+"gangneung_heo_gyun_heo": [
+"草堂松林中的故居与纪念馆",
+"草堂の松林にある生家と記念館"
+],
+"gangneung_hourglass_park": [
+"正东津海边的巨型沙漏",
+"正東津の浜の大きな砂時計"
+],
+"gangneung_gangneung_solhyang_arboretum": [
+"金刚松林植物园",
+"金剛松の森の樹木園"
+],
+"gangneung_gyeongpo_aquarium": [
+"镜浦湖旁的水族馆",
+"鏡浦湖の隣の水族館"
+],
+"gangneung_arte_museum_gangneung": [
+"光影影像展馆",
+"光と映像で彩る展示館"
+],
+"gangneung_sungeut_beach": [
+"镜浦旁的安静海滩",
+"鏡浦の隣の静かなビーチ"
+],
+"gangneung_gangneung_daedohobu_government": [
+"保存着临瀛馆三门的旧官衙",
+"臨瀛館の三門が残る昔の官庁"
+],
+"sokcho_sokcho_eye_ferris": [
+"海边摩天轮",
+"海辺の大観覧車"
+],
+"sokcho_biseondae_rock": [
+"雪岳山千佛洞溪谷的宽阔岩石",
+"雪岳山・千仏洞渓谷の広い岩"
+],
+"sokcho_cheoksan_foot_bath": [
+"温泉水足浴池",
+"温泉の足湯"
+],
+"sokcho_national_mountain_museum": [
+"韩国登山史",
+"韓国の登山の歴史"
+],
+"sokcho_sokcho_lighthouse_observatory": [
+"一览束草近海的灯塔",
+"束草の海を一望する灯台"
+],
+"sokcho_sokcho_museum": [
+"再现失乡民村落的博物馆",
+"失郷民の村を再現した博物館"
+],
+"sokcho_sangdomun_stone_wall": [
+"前往雪岳山途中的石墙村",
+"雪岳山へ向かう道の石垣の村"
+],
+"sokcho_gwongeumseong_fortress": [
+"乘缆车登上的雪岳山岩峰",
+"ケーブルカーで登る雪岳山の岩峰"
+],
+"sokcho_ulsanbawi_rock": [
+"雪岳山的巨大岩峰",
+"雪岳山の巨大な岩峰"
+],
+"yeosu_geumodo_bireong_gil": [
+"沿海岛悬崖行走的步道",
+"島の断崖に沿って歩く道"
+],
+"yeosu_yeosu_art_land": [
+"海景雕塑公园与天空步道",
+"海を望む彫刻公園とスカイウォーク"
+],
+"yeosu_gosodong_angel_mural": [
+"可望突山大桥的山坡壁画巷",
+"突山大橋が見える丘の壁画の路地"
+],
+"yeosu_museulmok_beach": [
+"鹅卵石与日出的海滩",
+"玉石と日の出の海岸"
+],
+"yeosu_geomundo_island": [
+"灯塔之路优美的远海岛屿",
+"灯台への道が美しい沖合の島"
+],
+"yeosu_yeosu_seonso_shipyard": [
+"相传建造龟船的朝鲜时代船厂遗址",
+"亀甲船を造ったと伝わる朝鮮時代の造船所跡"
+],
+"yeosu_heungguksa_temple": [
+"可与灵鹫山杜鹃同游的寺庙",
+"霊鷲山のツツジと一緒に見る寺"
+],
+"yeosu_jangdo_island": [
+"步行可达的艺术之岛",
+"歩いて渡る芸術の島"
+],
+"yeosu_manseongni_black_sand": [
+"以黑沙闻名的海滩",
+"黒い砂で知られるビーチ"
+],
+"yeosu_bangjukpo_beach": [
+"前往向日庵途中的松林海滩",
+"向日庵へ向かう道の松林のビーチ"
+],
+"jeonju_hanbyeokdang_pavilion": [
+"俯瞰全州川的亭子",
+"全州川を見下ろす東屋"
+],
+"jeonju_jeonju_zoo": [
+"附设小型游乐园的动物园",
+"小さな遊園地がある動物園"
+],
+"jeonju_jeonju_national_museum": [
+"汇集全北文化遗产的博物馆",
+"全北の文化遺産を集めた博物館"
+],
+"jeonju_palbok_art_factory": [
+"由磁带工厂改建的文化空间",
+"カセットテープ工場を改装した文化空間"
+],
+"jeonju_ajung_lake": [
+"有水上步道的湖",
+"水上の散策路がある湖"
+],
+"jeonju_jeonju_nanjang": [
+"用旧物布置的怀旧展馆",
+"昔の品で飾った懐かしの展示館"
+],
+"jeonju_national_intangible_heritage": [
+"无形遗产展览与演出",
+"無形遺産の展示と公演"
+],
+"jeonju_jeolla_gamyeong": [
+"复原的全罗道官署",
+"全羅道を治めた官庁を復元した場所"
+],
+"jeonju_jeonju_arboretum": [
+"道路公社管理的植物园",
+"道路公社が手入れする樹木園"
+],
+"daegu_arc_museum": [
+"河畔造型独特的展馆",
+"川辺に建つ独特な形の展示館"
+],
+"daegu_daegu_national_museum": [
+"大邱庆北文化遗产博物馆",
+"大邱・慶北の文化遺産の博物館"
+],
+"daegu_biseulsan_mountain": [
+"春季杜鹃花海与瑜伽寺",
+"春のツツジの群落と瑜伽寺"
+],
+"daegu_daegu_art_museum": [
+"展出近现代美术的市立美术馆",
+"近現代美術を扱う市立美術館"
+],
+"daegu_dodongseowon_confucian_academy": [
+"列入世界遗产的书院",
+"ユネスコ世界遺産の書院"
+],
+"daegu_daegu_national_science": [
+"适合亲子的体验科学馆",
+"子ども連れによい体験型科学館"
+],
+"daegu_dalseong_park": [
+"建于古土城的都市公园",
+"昔の土城に作られた都心の公園"
+],
+"daegu_song_hae_park": [
+"水库环湖步道与百年水中桥",
+"貯水池の周遊路と百年水中橋"
+],
+"daegu_mabijeong_mural_village": [
+"描绘六七十年代乡村的壁画",
+"1960~70年代の田舎を描いた壁画"
+],
+"daegu_daegu_modern_history": [
+"旧银行建筑里的近代大邱",
+"旧銀行の建物で見る近代の大邱"
+],
+"daegu_arte_suseong_land": [
+"寿城池旁的小型游乐园",
+"寿城池の隣の小さな遊園地"
+],
+"daegu_samunjin_ferry_dock": [
+"钢琴首次传入的洛东江渡口",
+"ピアノが初めて入った洛東江の渡し場"
+],
+"gunsan_sinheung_dong_japanese": [
+"俗称广津家屋的木造住宅",
+"広津家屋と呼ばれる木造住宅"
+],
+"gunsan_jangjado_island": [
+"从大长峰眺望古群山群岛的岛",
+"大長峰から古群山群島を望む島"
+],
+"gunsan_munyeodo_island": [
+"有老鼠屎岛与滩涂的岛",
+"小島と干潟がある島"
+],
+"gunsan_bieunghang_port": [
+"新万金防潮堤起点的港口",
+"セマングム防潮堤が始まる港"
+],
+"gunsan_jinpo_maritime_theme": [
+"参观军舰与飞机的户外公园",
+"軍艦と飛行機を見る屋外公園"
+],
+"gunsan_yi_yeong_chun": [
+"曾是农场主别墅的近代住宅",
+"農場主の別荘だった近代の家"
+],
+"gunsan_gunsan_modern_art": [
+"旧日本第十八银行建筑里的美术馆",
+"旧日本第十八銀行の建物の美術館"
+],
+"pohang_hwanho_park": [
+"设有Space Walk的海边山丘公园",
+"スペースウォークがある海の丘の公園"
+],
+"pohang_yeonorang_seonyeo_theme": [
+"讲述日月传说的海边公园",
+"太陽と月の説話を伝える海辺の公園"
+],
+"pohang_gollyunsan_paragliding_site": [
+"眺望七浦海的山丘",
+"七浦の海が広がる展望の丘"
+],
+"pohang_sabang_memorial_park": [
+"在摆放木船的山丘看海",
+"木の船が置かれた丘から見る海"
+],
+"pohang_naeyeonsan_mountain": [
+"十二瀑布相连的溪谷",
+"12の滝が続く渓谷"
+],
+"pohang_gicheongsan_botanical_garden": [
+"观赏本土野花的私立植物园",
+"在来の野の花を見る私立植物園"
+],
+"pohang_wolpo_beach": [
+"靠近月浦站的海滩",
+"東海線・月浦駅に近いビーチ"
+],
+"pohang_chilpo_beach": [
+"宽阔沙滩与浅海",
+"広い砂浜と浅い海"
+],
+"pohang_janggi_eupseong_walled": [
+"可望东海的古城墙",
+"東の海が見える昔の城郭"
+],
+"pohang_oeosa_temple": [
+"临湖并有吊桥的新罗寺庙",
+"湖とつり橋がある新羅の寺"
+],
+"pohang_pohang_museum_steel": [
+"环湖公园内的钢铁艺术美术馆",
+"環湖公園の中のスチールアート美術館"
+],
+"pohang_homi_peninsula_coastal": [
+"沿悬崖下海边行走的步道",
+"崖の下の海辺を歩く道"
+],
+"namhae_namhae_pyeonbaek_recreation": [
+"扁柏林散步",
+"ヒノキの森の散策"
+],
+"namhae_yi_sun_sin": [
+"建于露梁海战之地观音浦的公园",
+"露梁海戦の海、観音浦に作られた公園"
+],
+"namhae_seomyi_garden": [
+"梯田上的欧式花园",
+"棚田に作られたヨーロッパ風の庭園"
+],
+"namhae_songjeong_solbaram_beach": [
+"松林环抱的宽阔海滩",
+"松林に面した広いビーチ"
+],
+"namhae_mulgeon_ri_windbreak": [
+"德国村下方的海边防风林",
+"ドイツ村の下にある海辺の防風林"
+],
+"namhae_namhae_treasure_island": [
+"可体验天空步道的海景观景台",
+"スカイウォーク体験ができる海の展望台"
+],
+"namhae_namhae_exile_literature": [
+"介绍流放文人作品的文学馆",
+"流刑の文人が残した文学を伝える文学館"
+],
+"namhae_sachon_beach": [
+"细沙小海滩",
+"細かい砂の小さなビーチ"
+],
+"namhae_namhae_sheep_farm": [
+"在海景山丘喂羊",
+"海の見える丘で羊に餌やり"
+],
+"tongyeong_yokjido_island": [
+"有悬崖步道与吊桥的岛",
+"断崖の道とつり橋がある島"
+],
+"tongyeong_somaemuldo_island": [
+"通往灯塔岛的海路",
+"灯台島へ続く海の道"
+],
+"tongyeong_bijindo_island": [
+"两侧临海的珊瑚色海滩",
+"両側が海のサンゴ色のビーチ"
+],
+"tongyeong_hansando_jeseungdang": [
+"李舜臣将军驻守的闲山岛本营",
+"李舜臣将軍がいた閑山島の本営"
+],
+"tongyeong_seopirang_park": [
+"俯瞰江口岸的山丘",
+"江口岸を見下ろす丘"
+],
+"tongyeong_yeonhwado_island": [
+"夏季绣球与龙头海岸",
+"夏のアジサイと竜頭海岸"
+],
+"tongyeong_jangsado_sea_park": [
+"有山茶花与温室的岛屿公园",
+"椿と温室がある島の公園"
+],
+"tongyeong_tongyeong_fisheries_science": [
+"海景优美的水产展馆",
+"海の眺めがよい水産の展示館"
+],
+"tongyeong_tongyeong_city_museum": [
+"旧郡厅建筑里的博物馆",
+"旧郡庁の建物の博物館"
+],
+"tongyeong_saryangdo_island": [
+"以智异望山山脊登山闻名的岛",
+"智異望山の尾根歩きで知られる島"
+],
+"tongyeong_jeon_hyeok_lim": [
+"描绘统营大海的画家美术馆",
+"統営の海を描いた画家の美術館"
+],
+"geoje_geoje_botanic_garden": [
+"玻璃覆盖的大型热带温室",
+"ガラスで覆われた大きな熱帯温室"
+],
+"geoje_gonggoji": [
+"春季水仙盛开的海边农园",
+"春に水仙が咲く海辺の農園"
+],
+"geoje_gujora_beach": [
+"可乘船前往外岛的海滩",
+"外島への船も出るビーチ"
+],
+"geoje_jisimdo_island": [
+"冬季山茶盛开的小岛",
+"冬の椿が咲く小さな島"
+],
+"geoje_wahyeon_beach": [
+"海浪平静的细沙海滩",
+"波が穏やかな細かい砂のビーチ"
+],
+"geoje_geunpo_cave": [
+"在洞窟中拍摄大海的打卡地",
+"洞窟の中から海を撮る写真スポット"
+],
+"geoje_chilcheondo_island": [
+"过桥可达的兜风岛",
+"橋で渡るドライブの島"
+],
+"geoje_myeongsa_beach": [
+"松林与清澈海水的海滩",
+"松林と澄んだ水のビーチ"
+],
+"geoje_okpo_victory_memorial": [
+"纪念李舜臣将军首次胜利的公园",
+"李舜臣将軍の最初の勝利を記念する公園"
+],
+"geoje_geoje_shipbuilding_marine": [
+"学习造船原理的体验馆",
+"船造りの仕組みを学ぶ体験館"
+],
+"geoje_geoje_nature_art": [
+"石附作与盆栽展馆",
+"石付き盆栽を集めた展示館"
+],
+"geoje_yeocha_hongpo_observatory": [
+"可见点点岛屿的海岸路",
+"大小の島が点々と見える海岸の道"
+],
+"geoje_geoje_moso_bamboo": [
+"粗壮毛竹林散步",
+"太い竹の林の散策"
+],
+"andong_nakgang_waterway_park": [
+"有水杉与池塘的森林花园",
+"メタセコイアと池がある森の庭"
+],
+"andong_seonseong_floating_path": [
+"安东湖上的水上步道",
+"安東湖の水の上を歩く道"
+],
+"andong_confucian_land": [
+"体验儒士文化的主题公园",
+"儒者の文化を体験するテーマパーク"
+],
+"andong_yi_yuk_sa": [
+"诗人李陆史的生平与诗作",
+"詩人・李陸史の生涯と詩"
+],
+"andong_hahoe_mask_museum": [
+"河回面具与世界面具",
+"河回の仮面と世界の仮面"
+],
+"andong_chehwajeong_pavilion": [
+"夏季紫薇倒映的池畔亭子",
+"夏のサルスベリが映る池の東屋"
+],
+"andong_gosanjeong_pavilion": [
+"洛东江绝壁前的亭子",
+"洛東江の断崖の前の東屋"
+],
+"andong_jebiwon_stone_buddha": [
+"刻于巨岩的高丽佛像",
+"大きな岩に刻まれた高麗の仏像"
+],
+"andong_mukgye_seowon": [
+"可与晚休亭同游的书院与宗家",
+"晩休亭と一緒に見る書院と宗家"
+],
+"andong_nongam_head_house": [
+"河边的李贤辅宗家",
+"川辺にある李賢輔の宗家"
+],
+"chuncheon_jade_garden": [
+"林中欧式风情植物园",
+"森の中のヨーロッパ風の樹木園"
+],
+"chuncheon_gugok_falls": [
+"冬季冰瀑也很有名的瀑布",
+"冬の氷瀑でも知られる滝"
+],
+"chuncheon_gangchon_rail_park": [
+"沿北汉江行驶的铁路自行车",
+"北漢江に沿って走るレールバイク"
+],
+"chuncheon_chuncheon_national_museum": [
+"展出苍岭寺遗址五百罗汉的博物馆",
+"蒼嶺寺跡の五百羅漢に出会う博物館"
+],
+"chuncheon_animation_museum_toy": [
+"适合亲子的衣岩湖展馆",
+"子ども連れによい衣岩湖の展示館"
+],
+"chuncheon_yungnim_hill_street": [
+"旧市场巷里的小店",
+"昔の市場の路地に並ぶ小さな店"
+],
+"chuncheon_happy_farm": [
+"可望春川湖的山坡牧场",
+"春川湖が見える丘の牧場"
+],
+"chuncheon_gangwon_provincial_flower": [
+"市区附近的植物园与森林博物馆",
+"都心に近い樹木園と森林博物館"
+],
+"chuncheon_deungseon_falls": [
+"狭窄岩谷中的瀑布",
+"狭い岩の峡谷の中の滝"
+],
+"chuncheon_chuncheon_puppet_theater": [
+"木偶剧专用剧场与博物馆",
+"人形劇専用の劇場と博物館"
+],
+"chuncheon_samaksan_mountain": [
+"俯瞰衣岩湖的岩山",
+"衣岩湖を見下ろす岩山"
+],
+"chuncheon_book_printing_museum": [
+"亲手用活字印刷的体验",
+"活字で自分で刷る印刷体験"
+],
+"chuncheon_chuncheon_mullegil_canoe": [
+"在衣岩湖划木制独木舟",
+"衣岩湖で乗る木のカヌー"
+],
+"chuncheon_uiamho_lake": [
+"有自行车道与日落的湖",
+"自転車道と夕日がよい湖"
+],
+"mokpo_mokpo_natural_history": [
+"笠岩旁有恐龙化石的博物馆",
+"笠岩にある恐竜化石の博物館"
+],
+"mokpo_mokpo_dancing_sea": [
+"和平广场前的音乐喷泉，冬季停运",
+"平和広場前の音楽噴水、冬は休止"
+],
+"mokpo_oedaldo_island": [
+"乘船前往的爱情岛",
+"船で行く愛の島"
+],
+"mokpo_mokpo_literature_museum": [
+"朴花城、金祐镇等木浦文人展",
+"朴花城・金祐鎮など木浦の文人の展示"
+],
+"mokpo_nojeokbong_peak": [
+"流传李舜臣将军故事的岩石",
+"李舜臣将軍の話が伝わる岩"
+],
+"mokpo_national_maritime_heritage": [
+"从海中打捞的古船与宝物",
+"海から引き揚げた昔の船と宝物"
+],
+"mokpo_seosan_dong_poem": [
+"有诗与画的山坡小巷",
+"詩と絵がある丘の路地"
+],
+"mokpo_kim_dae_jung": [
+"三鹤岛的纪念馆",
+"三鶴島の記念館"
+],
+"incheon_incheon_landing_operation": [
+"介绍仁川登陆作战的展馆",
+"仁川上陸作戦を伝える展示館"
+],
+"incheon_eurwangni_beach": [
+"靠近机场的日落海滩",
+"空港に近い夕日のビーチ"
+],
+"incheon_yeongjong_seaside_park": [
+"有铁路自行车的永宗岛海滨公园",
+"レールバイクがある永宗島の海の公園"
+],
+"incheon_national_museum_world": [
+"松岛的文字专题博物馆",
+"松島の文字専門の博物館"
+],
+"incheon_museum_korea_emigration": [
+"从1903年夏威夷移民讲起",
+"1903年のハワイ移民からの物語"
+],
+"incheon_wolmi_culture_street": [
+"沿海边行走的游乐园街",
+"海沿いを歩く遊園地通り"
+],
+"incheon_hanagae_beach": [
+"舞衣岛的宽阔滩涂海滩",
+"舞衣島の広い干潟のビーチ"
+],
+"incheon_incheon_national_maritime": [
+"2024年开馆的月尾岛博物馆",
+"2024年に開いた月尾島の博物館"
+],
+"incheon_muuido_island": [
+"过桥步行的环岛步道",
+"橋で渡って歩く島の周遊路"
+],
+"incheon_incheon_open_port": [
+"旧日本第一银行建筑博物馆",
+"旧日本第一銀行の建物の博物館"
+],
+"incheon_wangsan_beach": [
+"乙旺里旁的安静日落海滩",
+"乙旺里の隣の静かな夕日のビーチ"
+],
+"incheon_compact_smart_city": [
+"从开港到松岛的城市史",
+"開港から松島までの都市の歴史"
+],
+"incheon_museum_korean_modern": [
+"由开港场仓库改建的文学馆",
+"開港場の倉庫を改装した文学館"
+],
+"incheon_simnipo_beach": [
+"有鹅耳枥树林的海滩",
+"シデの林があるビーチ"
+],
+"incheon_deokjeokdo_island": [
+"有飞鸟峰与松林海滩的岛",
+"飛鳥峰と松林のビーチがある島"
+],
+"incheon_jayu_park": [
+"开港场山丘上的西式公园",
+"開港場の丘の西洋式公園"
+],
+"incheon_baedari_used_book": [
+"老旧书店留存的小巷",
+"古い古書店が残る路地"
+],
+"danyang_danuri_aquarium": [
+"观赏淡水鱼的大型水族馆",
+"淡水魚を見る大きな水族館"
+],
+"danyang_sobaeksan_national_park": [
+"以杜鹃与雪花闻名的山脊",
+"ツツジと樹氷で知られる尾根"
+],
+"danyang_moss_tunnel": [
+"满墙青苔的拍照地",
+"壁一面に苔が生えた写真スポット"
+],
+"danyang_guinsa_temple": [
+"沿溪谷延伸的天台宗总本山",
+"谷に沿って続く天台宗の総本山"
+],
+"danyang_dodam_garden": [
+"岛潭三峰对岸的江边花田",
+"島潭三峰の対岸にある川辺の花畑"
+],
+"danyang_haseonam_rock": [
+"仙岩溪谷的丹阳八景之一",
+"仙岩渓谷にある丹陽八景の一つ"
+],
+"danyang_suyanggae_light_tunnel": [
+"旧隧道里的灯光展",
+"昔のトンネルを飾る光の展示"
+],
+"danyang_sangseonam_rock": [
+"溪石与流水相映的丹阳八景之一",
+"渓谷の岩と水が調和する丹陽八景の一つ"
+],
+"danyang_jungseonam_rock": [
+"仙岩溪谷中段的宽阔岩石",
+"仙岩渓谷の中ほどの広い岩"
+],
+"danyang_suyanggae_prehistory_museum": [
+"旧石器遗址出土文物",
+"旧石器遺跡から出た遺物"
+],
+"danyang_darian_tourist_site": [
+"小白山入口的溪谷休憩地",
+"小白山の入口の渓谷の休み場"
+],
+"danyang_ondal_cave": [
+"温达山城下的石灰岩洞",
+"温達山城の下の鍾乳洞"
+],
+"gapyeong_ewhawon_garden": [
+"有热带植物的鳖岛温室",
+"熱帯植物があるチャラ島の温室"
+],
+"gapyeong_edelweiss_swiss_theme": [
+"如瑞士村庄般的山丘",
+"スイスの村のように飾った丘"
+],
+"gapyeong_yeoninsan_provincial_park": [
+"春季杜鹃与龙湫溪谷",
+"春のツツジと龍湫渓谷"
+],
+"gapyeong_myeongjisan_mountain": [
+"明智瀑布与红叶之山",
+"明智の滝と紅葉の山"
+],
+"gapyeong_gapyeong_begonia_bird": [
+"四季秋海棠与鸟类花园",
+"一年中ベゴニアと鳥を見る庭園"
+],
+"gapyeong_eobi_valley": [
+"冬季冰瀑也很有名的溪谷",
+"冬の氷瀑でも知られる渓谷"
+],
+"gapyeong_yumyeongsan_mountain": [
+"沿入口池溪谷行走的山",
+"渓谷に沿って歩く山"
+],
+"gapyeong_cheongpyeong_recreation_forest": [
+"可望北汉江的林间路",
+"北漢江が見える森の道"
+],
+"suncheon_waon_beach": [
+"顺天湾滩涂上的日落",
+"順天湾の干潟の上の夕日"
+],
+"suncheon_jogyesan_mountain": [
+"连接仙岩寺与松广寺的山路",
+"仙岩寺と松広寺を結ぶ山道"
+],
+"suncheon_suncheon_japanese_fortress": [
+"丁酉再乱时修筑的城址",
+"丁酉再乱（慶長の役）のとき築かれた城跡"
+],
+"suncheon_suncheon_literature_museum": [
+"介绍金承钰与丁埰琫的茅屋文学馆",
+"金承鈺と丁埰琫に出会う茅葺きの文学館"
+],
+"suncheon_tammae_village": [
+"早春红梅小巷",
+"早春の紅梅の路地"
+],
+"suncheon_suncheon_christian_history": [
+"讲述梅山坡传教史的博物馆",
+"梅山の坂の宣教の歴史を伝える博物館"
+],
+"damyang_yongmaru_trail": [
+"沿潭阳湖行走的木栈道",
+"潭陽湖に沿って歩く木の道"
+],
+"damyang_sigyeongjeong_pavilion": [
+"郑澈《星山别曲》诞生的亭子",
+"鄭澈の「星山別曲」が生まれた東屋"
+],
+"damyang_geumseongsanseong_fortress": [
+"俯瞰潭阳湖的山城",
+"潭陽湖を見下ろす山城"
+],
+"damyang_dambit_art_warehouse": [
+"由粮仓改建的展馆与咖啡馆",
+"穀物倉庫を改装した展示館とカフェ"
+],
+"damyang_jukhwagyeong_garden": [
+"竹与玫瑰交织的花园",
+"竹とバラを組み合わせた庭園"
+],
+"damyang_myeonangjeong_pavilion": [
+"宋纯所建的山丘亭子",
+"宋純が建てた丘の上の東屋"
+],
+"damyang_songgangjeong_pavilion": [
+"郑澈写下《思美人曲》的亭子",
+"鄭澈が「思美人曲」を書いた東屋"
+],
+"damyang_gamagol_yongso_valley": [
+"荣山江发源的溪谷",
+"栄山江が始まる渓谷"
+],
+"damyang_damyang_hot_springs": [
+"金城山城下的温泉",
+"金城山城の下の温泉"
+],
+"ulsan_ulsan_grand_park": [
+"以五月玫瑰园闻名的都市公园",
+"5月のバラ園で知られる都心の公園"
+],
+"ulsan_ilsan_beach": [
+"与大王岩公园相连的都市海滩",
+"大王岩公園に続く都心のビーチ"
+],
+"ulsan_sinhwa_mural_village": [
+"工业区移民村的壁画小巷",
+"工業団地の移住民の村の壁画の路地"
+],
+"ulsan_jujeon_pebble_beach": [
+"随浪滚动的黑色鹅卵石",
+"波に転がる黒い玉石"
+],
+"ulsan_oegosan_onggi_village": [
+"陶瓮匠人聚居的村落",
+"甕器の職人が集まる村"
+],
+"ulsan_ulsan_museum": [
+"从史前到工业城市",
+"先史時代から産業都市まで"
+],
+"ulsan_ulsan_petroglyph_museum": [
+"通俗讲解盘龟台岩刻画的展馆",
+"盤亀台の岩絵を分かりやすく見せる館"
+],
+"ulsan_ganwoljae_pass": [
+"岭南阿尔卑斯的秋日芒草",
+"嶺南アルプスの秋のススキ"
+],
+"ulsan_jinha_beach": [
+"可望鸣仙岛的宽阔海滩",
+"鳴仙島が見える広いビーチ"
+],
+"ulsan_myeongseondo_island": [
+"夜晚灯光点亮的小岛",
+"夜に光で染まる小さな島"
+],
+"ulsan_jakcheonjeong_valley": [
+"宽阔岩石与春日樱花路",
+"広い岩と春の桜並木"
+],
+"ulsan_jangsaengpo_whale_museum": [
+"捕鲸港口的历史",
+"捕鯨の港の歴史"
+],
+"taean_anmyeondo_recreation_forest": [
+"笔直挺拔的安眠松林",
+"まっすぐ伸びた安眠松の森"
+],
+"taean_cheongsan_arboretum": [
+"蒲苇与莲花庭园",
+"パンパスグラスとハスの庭園"
+],
+"taean_mongsanpo_beach": [
+"滩涂体验与松林露营",
+"干潟体験と松林のキャンプ"
+],
+"taean_farm_kamille": [
+"香草园与风车",
+"ハーブ園と風車"
+],
+"taean_padori_beach": [
+"以海蚀洞照片闻名的海滩",
+"海の洞窟の写真で知られるビーチ"
+],
+"taean_sambong_beach": [
+"松林海滨路与海蚀洞",
+"松林の海辺の道と洞窟"
+],
+"taean_anmyeondo_arboretum": [
+"休养林对面的花园",
+"休養林の向かいの庭園"
+],
+"taean_kkujinamugol_beach": [
+"泰安北部的幽静海滩",
+"泰安の北にある落ち着いたビーチ"
+],
+"taean_unyeo_beach": [
+"松林倒映水面的日落地",
+"松林が水に映る夕日の名所"
+],
+"taean_baekhwasan_mountain": [
+"摩崖三尊佛与海景",
+"磨崖三尊仏と海の眺め"
+],
+"yangyang_osaek_mineral_spring": [
+"从岩缝涌出的碳酸泉水",
+"岩の間から湧く炭酸の薬水"
+],
+"yangyang_jujeongol_valley": [
+"南雪岳的红叶溪谷路",
+"南雪岳の紅葉の渓谷の道"
+],
+"yangyang_jukdojeong_jukdo_observatory": [
+"俯瞰冲浪海滩的亭子",
+"サーフィンのビーチを見下ろす東屋"
+],
+"yangyang_namae_port": [
+"有天空步道观景台的港口",
+"スカイウォークの展望台がある港"
+],
+"yangyang_micheongol_recreation_forest": [
+"有禅林院遗址的深谷",
+"禅林院跡がある深い渓谷"
+],
+"yangyang_osan_ri_prehistoric": [
+"新石器村落遗址与芦苇湿地",
+"新石器時代の集落跡と葦の湿地"
+],
+"pyeongchang_herbnara_farm": [
+"蓬坪的香草园",
+"蓬坪のハーブ園"
+],
+"pyeongchang_woljeongsa_fir_forest": [
+"月精寺前的冷杉林路",
+"月精寺の前のモミの森の道"
+],
+"pyeongchang_baengnyong_cave": [
+"由向导带领进入的石灰岩洞",
+"案内付きで入る鍾乳洞"
+],
+"pyeongchang_yukbaekmajigi_highland": [
+"风力发电机与雏菊花田",
+"風力発電機とデイジーの花畑"
+],
+"pyeongchang_daegwallyeong_sky_ranch": [
+"可乘拖拉机马车的宽阔牧场",
+"トラクター馬車に乗る広い牧場"
+],
+"pyeongchang_alpensia_resort": [
+"设有跳台滑雪场的度假村",
+"スキージャンプ台があるリゾート"
+],
+"pyeongchang_muyi_art_center": [
+"由废校改建的雕塑公园与展室",
+"廃校を改装した彫刻公園と展示室"
+],
+"pyeongchang_korea_botanic_garden": [
+"汇集韩国野花的五台山植物园",
+"韓国の花を集めた五台山の植物園"
+],
+"pyeongchang_seonjaryeong_pass": [
+"穿行于风车之间的雪花山脊",
+"風力発電機の間を歩く雪の尾根"
+],
+"pyeongchang_odaesan_national_park": [
+"通往善财路与上院寺的森林",
+"善財の道と上院寺へ続く森"
+],
+"daejeon_ppuri_park": [
+"姓氏雕塑与族谱博物馆",
+"姓氏の造形物と族譜博物館"
+],
+"daejeon_daejeon_museum_art": [
+"屯山文化艺术区的美术馆",
+"屯山文化芸術団地の美術館"
+],
+"daejeon_sikjangsan_observatory": [
+"可赏大田市区夜景的楼阁",
+"大田の街の夜景が広がる楼閣"
+],
+"daejeon_dongchundang_house": [
+"宋浚吉的别堂与古宅",
+"宋浚吉の別堂と古宅"
+],
+"daejeon_daejeon_modern_history": [
+"建于1932年的旧忠南道厅",
+"1932年に建てられた旧忠南道庁"
+],
+"daejeon_sangso_dong_forest": [
+"异国风石塔与冬日冰丘",
+"異国的な石塔と冬の氷の丘"
+],
+"daejeon_geological_museum": [
+"恐龙化石与矿物",
+"恐竜の化石と鉱物"
+],
+"daejeon_currency_museum": [
+"了解韩国货币史的免费博物馆",
+"韓国のお金の歴史を見る無料の博物館"
+],
+"daejeon_bomunsan_mountain": [
+"俯瞰市区的散步山",
+"街を見下ろす散策の山"
+],
+"daejeon_lee_ungno_museum": [
+"顾庵李应鲁的画作与建筑",
+"顧庵・李応魯の絵と建築"
+],
+"suwon_wolhwawon_garden": [
+"中国广东式传统庭园",
+"中国・広東式の伝統庭園"
+],
+"suwon_suwon_hwaseong_museum": [
+"了解华城修筑过程的博物馆",
+"華城を築いた過程を見る博物館"
+],
+"suwon_hwaseong_fortress_trolley": [
+"环游城郭名胜的观光列车",
+"城郭の名所を巡る観光列車"
+],
+"suwon_ilwol_arboretum": [
+"湖畔有温室的植物园",
+"湖の隣に温室がある樹木園"
+],
+"suwon_yeongheung_arboretum": [
+"保留林地地形的都市植物园",
+"森の地形を生かした都心の樹木園"
+],
+"suwon_seoho_park": [
+"正祖时期水库的日落散步",
+"正祖の時代の貯水池の夕日散策"
+],
+"suwon_suwon_museum": [
+"水原历史与韩国书法",
+"水原の歴史と韓国の書芸"
+],
+"suwon_mr_toilet_house": [
+"马桶造型建筑的厕所文化馆",
+"便器の形の建物のトイレ文化展示館"
+],
+"suwon_suwon_museum_art": [
+"华城行宫广场旁的美术馆",
+"華城行宮の広場横の美術館"
+],
+"pocheon_amazing_park": [
+"悬索桥与科学体验",
+"サスペンション橋と科学体験"
+],
+"pocheon_myeongseongsan_mountain": [
+"山井湖上方的秋日芒草地",
+"山井湖の上の秋のススキ野原"
+],
+"pocheon_pyunggang_land": [
+"有高山植物的森林花园",
+"高山植物がある森の庭園"
+],
+"pocheon_gyodong_gamaso": [
+"锅形玄武岩水潭",
+"釜の形の玄武岩の淵"
+],
+"pocheon_unaksan_recreation_forest": [
+"岩山山麓的林中休憩地",
+"岩山のふもとの森の休み場"
+],
+"pocheon_hantangang_geopark_center": [
+"介绍汉滩江玄武岩地貌的展馆",
+"漢灘江の玄武岩地形を伝える展示館"
+],
+"paju_first_garden": [
+"夜间亮灯的主题花园",
+"夜に明かりがともるテーマ庭園"
+],
+"paju_yulgok_arboretum": [
+"有思索之路的免费植物园",
+"思索の道がある無料の樹木園"
+],
+"paju_imjingang_hwangpo_sailboat": [
+"观赏临津江赤壁的船游",
+"臨津江の赤壁を見る船旅"
+],
+"paju_national_folk_museum": [
+"开放展示文物的收藏库",
+"収蔵庫を開放して見せる博物館"
+],
+"paju_paju_samneung_royal": [
+"林间路优美的朝鲜王陵",
+"森の道がよい朝鮮王陵"
+],
+"paju_jangneung_royal_tomb": [
+"仁祖与仁烈王后的王陵",
+"仁祖と仁烈王后の王陵"
+],
+"paju_yulgok_yi_i": [
+"紫云书院与栗谷家族墓",
+"紫雲書院と栗谷の一族の墓"
+],
+"buyeo_muryangsa_temple": [
+"有两层极乐殿的万寿山寺庙",
+"2階建ての極楽殿がある万寿山の寺"
+],
+"buyeo_daejosa_temple": [
+"立有巨大石造弥勒菩萨的寺庙",
+"大きな石造弥勒菩薩が立つ寺"
+],
+"buyeo_shin_dong_yup": [
+"诗人故居旁的文学馆",
+"詩人の生家の隣の文学館"
+],
+"buyeo_songguk_ri_site": [
+"青铜器时代村落遗址",
+"青銅器時代の集落跡"
+],
+"buyeo_seodongyo_theme_park": [
+"拍摄古装剧的百济外景地",
+"時代劇を撮る百済のセット"
+],
+"buyeo_seongheungsan_love_tree": [
+"加林城上的心形榉树",
+"加林城の上のハート形のケヤキ"
+],
+"gongju_jungdong_catholic_church": [
+"1897年建立的公州首座天主堂",
+"1897年に建てられた公州最初の聖堂"
+],
+"gongju_hwangsaebawi_martyrs_shrine": [
+"公山城旁的天主教殉教圣地",
+"公山城の隣のカトリック殉教地"
+],
+"gongju_yugu_hydrangea_garden": [
+"六月绣球盛开的河边路",
+"6月にアジサイが咲く川辺の道"
+],
+"gongju_pulkkot_literature_museum": [
+"欣赏罗泰柱诗作的小屋",
+"羅泰柱の詩に出会う家"
+],
+"gongju_gyeryongsan_pottery_village": [
+"传承铁画粉青的陶艺村",
+"鉄絵粉青を受け継ぐ陶芸村"
+],
+"gongju_sinwonsa_temple": [
+"有鸡龙山山神祭坛中岳坛的寺庙",
+"鶏龍山の山神を祀る中岳壇がある寺"
+],
+"gongju_yeonmisan_nature_art": [
+"林中的自然美术作品",
+"森の中に置かれた自然美術の作品"
+],
+"gongju_donghaksa_temple": [
+"以樱花路闻名的鸡龙山寺庙",
+"桜並木で知られる鶏龍山の寺"
+],
+"boryeong_gaehwa_art_park": [
+"雕塑公园与香草园",
+"彫刻公園とハーブランド"
+],
+"boryeong_wonsando_island": [
+"经海底隧道前往的岛",
+"海底トンネルで渡る島"
+],
+"boryeong_chungcheong_naval_fortress": [
+"从永保亭眺望鳌川港",
+"永保亭から見る鰲川港"
+],
+"boryeong_boryeong_undersea_tunnel": [
+"连接大川港与元山岛的隧道故事",
+"大川港と元山島を結ぶ海底トンネルの話"
+],
+"boryeong_sapsido_island": [
+"有环岛步道与海边泉水的岛",
+"周遊路と海辺の湧き水がある島"
+],
+"boryeong_ocheon_port": [
+"以江珧闻名的港口",
+"タイラギで知られる港"
+],
+"boryeong_oeyeondo_island": [
+"有常绿树林的远海岛",
+"常緑樹の林がある沖の島"
+],
+"boryeong_boryeong_mugunghwa_arboretum": [
+"扁柏林与木槿花园",
+"ヒノキの森とムクゲの庭園"
+],
+"samcheok_isabu_lion_park": [
+"可望湫岩海的亲子公园",
+"湫岩の海が見える家族向けの公園"
+],
+"samcheok_deokbongsan_coastal_trail": [
+"过独木桥可达的岩岛步道",
+"一本橋の先にある岩の島の道"
+],
+"samcheok_dogye_glass_world": [
+"观赏并制作玻璃工艺的体验馆",
+"ガラス工芸を見て作る体験館"
+],
+"samcheok_yonghwa_beach": [
+"海上缆车经过的清澈海滩",
+"海上ケーブルカーが通る澄んだビーチ"
+],
+"samcheok_samcheok_rose_park": [
+"五月五十川玫瑰",
+"5月の五十川のバラ"
+],
+"samcheok_jungyeongmyo_tomb": [
+"金刚松林中的王室祖先墓",
+"金剛松の森にある王室の先祖の墓"
+],
+"samcheok_miin_falls": [
+"碧玉色水潭与红色峡谷",
+"翡翠色の水と赤い峡谷"
+],
+"samcheok_chogok_yonggul_candlestick": [
+"沿海上栈道看奇岩",
+"海の上のデッキを歩く奇岩の海岸"
+],
+"samcheok_maengbang_beach": [
+"春季油菜花与长沙滩",
+"春の菜の花と長い砂浜"
+],
+"donghae_hanseom_beach": [
+"与感性海边路相连的小海滩",
+"海辺の散策路に続く小さなビーチ"
+],
+"donghae_mureung_byeolyucheonji": [
+"石灰石矿区的翠绿湖泊",
+"石灰石の鉱山にできたエメラルドの湖"
+],
+"donghae_mukho_lighthouse": [
+"论谷墙路顶端的灯塔",
+"ノンゴルダムキルの頂上の灯台"
+],
+"donghae_samhwasa_temple": [
+"武陵溪谷中的千年古刹",
+"武陵渓谷の中の千年の古刹"
+],
+"donghae_eodal_beach": [
+"有彩虹防波堤的小海滩",
+"虹色の防波堤がある小さなビーチ"
+],
+"donghae_daejin_beach": [
+"可冲浪的安静海滩",
+"サーフィンを楽しむ静かなビーチ"
+],
+"yeongwol_donggang_museum_photography": [
+"摄影之村宁越的专业博物馆",
+"写真の村・寧越の専門博物館"
+],
+"yeongwol_beopheungsa_temple": [
+"供奉佛舍利的寂灭宝宫",
+"仏舎利を祀る寂滅宝宮"
+],
+"yeongwol_yoseonam_rocks": [
+"水流磨出的圆形壶穴",
+"水の流れが削った丸い甌穴"
+],
+"yeongwol_eorayeon_gorge": [
+"东江著名的河湾",
+"東江で指折りの川の曲がり"
+],
+"yeongwol_bodeoksa_temple": [
+"守护庄陵的寺庙",
+"荘陵を守った寺"
+],
+"yeongwol_gwanpungheon_hall": [
+"端宗度过最后时光的官衙",
+"端宗が最期を過ごした官庁"
+],
+"yeongwol_young_wol_y": [
+"有红竹装置的艺术空间",
+"赤い竹の造形物があるアート空間"
+],
+"jeongseon_gariwangsan_cable_car": [
+"登上海拔1381米下峰的缆车",
+"標高1,381mの下峰まで上るケーブルカー"
+],
+"jeongseon_manhangjae_pass": [
+"可驾车登上的野花与雪花山口",
+"車で上れる野の花と樹氷の峠"
+],
+"jeongseon_jeongamsa_temple": [
+"有水玛瑙塔的寂灭宝宫",
+"水瑪瑙塔がある寂滅宝宮"
+],
+"jeongseon_morundae_cliff": [
+"画岩八景的绝壁与古松",
+"画岩八景の断崖と老松"
+],
+"jeongseon_time_capsule_park": [
+"电影《我的野蛮女友》中的松树",
+"映画「猟奇的な彼女」の松の木"
+],
+"hadong_starway_hadong": [
+"可望平沙里原野的星形观景台",
+"平沙里の野が見える星形の展望台"
+],
+"hadong_hadong_cable_car": [
+"从金鳌山眺望多岛海的缆车",
+"金鰲山から多島海を見るケーブルカー"
+],
+"hadong_chilbulsa_temple": [
+"以亚字房暖炕闻名的智异山寺庙",
+"亜字房のオンドルで知られる智異山の寺"
+],
+"hadong_pyeongsari_park": [
+"蟾津江沙滩休憩地",
+"蟾津江の砂浜の休み場"
+],
+"hadong_hadong_zipline": [
+"从金鳌山滑向大海的高空滑索",
+"金鰲山から海へ下るジップワイヤー"
+],
+"tokyo_koishikawa_korakuen": [
+"东京巨蛋旁的江户时代庭园",
+"東京ドームの隣の江戸時代の庭園"
+],
+"tokyo_national_museum_western": [
+"勒·柯布西耶设计的上野美术馆",
+"ル・コルビュジエが設計した上野の美術館"
+],
+"tokyo_hie_shrine": [
+"赤坂的红色鸟居阶梯",
+"赤坂の朱色の鳥居の階段"
+],
+"tokyo_national_art_center": [
+"波浪形玻璃建筑的美术馆",
+"波形のガラス建築の美術館"
+],
+"tokyo_inokashira_park": [
+"吉祥寺的池畔公园",
+"吉祥寺の池のある公園"
+],
+"tokyo_yomiuriland": [
+"冬季灯饰也很有名的游乐园",
+"冬のイルミネーションでも知られる遊園地"
+],
+"tokyo_kasai_rinkai_park": [
+"有摩天轮与水族馆的海滨公园",
+"大観覧車と水族館がある海の公園"
+],
+"tokyo_mount_takao": [
+"可乘缆车登上的近郊山",
+"ケーブルカーで登る近郊の山"
+],
+"tokyo_sanrio_puroland": [
+"与凯蒂猫见面的室内主题乐园",
+"ハローキティに会える屋内テーマパーク"
+],
+"tokyo_zojoji_temple": [
+"背后可见东京塔的寺庙",
+"後ろに東京タワーが見える寺"
+],
+"osaka_mozu_tombs": [
+"有仁德天皇陵的世界遗产",
+"仁徳天皇陵がある世界遺産"
+],
+"osaka_tennoji_zoo": [
+"新世界旁的都市动物园",
+"新世界の隣の都心の動物園"
+],
+"osaka_osaka_museum_history": [
+"俯瞰大阪城的博物馆",
+"大阪城を見下ろす博物館"
+],
+"osaka_national_museum_art": [
+"中之岛的地下现代美术馆",
+"中之島の地下にある現代美術館"
+],
+"osaka_osaka_museum_housing": [
+"再现江户时代大阪街道的展览",
+"江戸時代の大阪の町を再現した展示"
+],
+"osaka_isshinji_temple": [
+"有现代风山门的寺庙",
+"現代的な山門がある寺"
+],
+"osaka_expocity": [
+"有摩天轮与NIFREL的综合商场",
+"観覧車とニフレルがある複合施設"
+],
+"osaka_osaka_science_museum": [
+"有天象厅的科学馆",
+"プラネタリウムがある科学館"
+],
+"osaka_sakishima_building_observatory": [
+"可望大阪湾的高层观景台",
+"大阪湾が見える高い展望台"
+],
+"osaka_katsuoji_temple": [
+"寺内摆满达摩",
+"境内を埋めるだるま"
+],
+"osaka_rinku_town": [
+"关西机场前的奥特莱斯与海滨",
+"関西空港前のアウトレットと浜辺"
+],
+"kyoto_eikando_temple": [
+"以红叶闻名的寺庙",
+"紅葉で知られる寺"
+],
+"kyoto_shorenin_temple": [
+"有大樟树的安静寺庙",
+"大きなクスノキがある静かな寺"
+],
+"kyoto_chionin_temple": [
+"巨大的三门",
+"巨大な三門"
+],
+"kyoto_maruyama_park": [
+"祇园旁以垂枝樱闻名的公园",
+"しだれ桜で知られる祇園の隣の公園"
+],
+"kyoto_daigoji_temple": [
+"樱花与五重塔的世界遗产",
+"桜と五重塔の世界遺産"
+],
+"kyoto_saihoji_moss_temple": [
+"需预约的苔寺",
+"予約して入る苔の寺"
+],
+"kyoto_daikakuji_temple": [
+"临大泽池的嵯峨野寺庙",
+"大沢池に面した嵯峨野の寺"
+],
+"kyoto_amanohashidate": [
+"横贯海面的松林沙洲",
+"海を横切る松並木の砂州"
+],
+"kyoto_kyoto_imperial_palace": [
+"旧皇宫与宽阔公园",
+"旧皇居と広い公園"
+],
+"kyoto_sanzenin_temple": [
+"大原的苔藓庭园",
+"大原の苔の庭"
+],
+"kyoto_ninnaji_temple": [
+"晚开的御室樱",
+"遅咲きの御室桜"
+],
+"kyoto_toei_kyoto_studio": [
+"漫步时代剧街道的主题公园",
+"時代劇の町を歩くテーマパーク"
+],
+"kyoto_nishi_honganji": [
+"列入世界遗产的大寺庙",
+"世界遺産の大きな寺"
+],
+"kyoto_higashi_honganji": [
+"京都站附近的大型木造佛堂",
+"京都駅に近い大きな木造の御堂"
+],
+"kyoto_kyoto_international_manga": [
+"旧校舍里的漫画墙",
+"漫画の壁がある旧校舎"
+],
+"kyoto_kyoto_national_museum": [
+"三十三间堂对面的博物馆",
+"三十三間堂の向かいの博物館"
+],
+"kyoto_katsura_imperial_villa": [
+"需随讲解参观的庭园离宫",
+"案内付きで見る庭園の離宮"
+],
+"fukuoka_fukuoka_asian_art": [
+"博多河畔城的亚洲现代美术馆",
+"博多リバレインのアジア現代美術館"
+],
+"fukuoka_sumiyoshi_shrine": [
+"从博多站步行可达的古老神社",
+"博多駅から歩いて行ける古い神社"
+],
+"fukuoka_hakozaki_shrine": [
+"以九月放生会闻名的神社",
+"9月の放生会で知られる神社"
+],
+"fukuoka_marine_world_uminonakamichi": [
+"有海豚表演的水族馆",
+"イルカショーがある水族館"
+],
+"fukuoka_lalaport_fukuoka": [
+"立有实物大高达的商场",
+"実物大ガンダムが立つショッピングモール"
+],
+"fukuoka_fukuoka_city_museum": [
+"展出金印的百道博物馆",
+"金印を展示する百道の博物館"
+],
+"fukuoka_fukuoka_art_museum": [
+"大濠公园旁的美术馆",
+"大濠公園の隣の美術館"
+],
+"fukuoka_fukuoka_paypay_dome": [
+"软银鹰队的棒球场",
+"ソフトバンクホークスの球場"
+],
+"fukuoka_hakata_port_tower": [
+"免费登塔的港口观景台",
+"無料で上れる港の展望台"
+],
+"fukuoka_ohori_park_japanese": [
+"有池塘与茶室的庭园",
+"池と茶室がある庭園"
+],
+"fukuoka_yusentei_park": [
+"赏池品抹茶的庭园",
+"池を眺めて抹茶を飲む庭園"
+],
+"fukuoka_nanzoin_temple": [
+"长41米的青铜卧佛",
+"長さ41mの青銅の涅槃像"
+],
+"fukuoka_homangu_kamado_shrine": [
+"太宰府山麓的结缘神社",
+"太宰府の山のふもとの縁結びの神社"
+],
+"sapporo_hokkaido_shrine": [
+"与圆山公园相连的神宫",
+"円山公園に続く神宮"
+],
+"sapporo_nakajima_park": [
+"有池塘与西洋馆的都市公园",
+"池と洋館がある都心の公園"
+],
+"sapporo_maruyama_zoo": [
+"可看北极熊与大象的动物园",
+"ホッキョクグマとゾウを見る動物園"
+],
+"sapporo_former_hokkaido_government": [
+"被称为“红砖”的红砖建筑",
+"赤れんがと呼ばれる建物"
+],
+"sapporo_historical_village_hokkaido": [
+"迁建开拓时代建筑的村落",
+"開拓時代の建物を移した村"
+],
+"sapporo_hokkaido_museum": [
+"阿伊努文化与北海道历史",
+"アイヌ文化と北海道の歴史"
+],
+"sapporo_lake_shikotsu": [
+"水质清澈的火山口湖",
+"水が澄んだカルデラ湖"
+],
+"sapporo_takino_suzuran_hillside": [
+"春赏花冬滑雪橇的国营公园",
+"春の花と冬のそりを楽しむ国営公園"
+],
+"sapporo_hokkaido_museum_modern": [
+"以玻璃工艺闻名的美术馆",
+"ガラス工芸で知られる美術館"
+],
+"sapporo_hill_buddha": [
+"安藤忠雄设计的薰衣草山丘大佛",
+"安藤忠雄が設計したラベンダーの丘の大仏"
+],
+"sapporo_sapporo_art_park": [
+"林中户外雕塑美术馆",
+"森の中の野外彫刻美術館"
+],
+"sapporo_hoheikyo_dam": [
+"以十月红叶闻名的峡谷水坝",
+"10月の紅葉で知られる峡谷のダム"
+],
+"sapporo_otaru_aquarium": [
+"可看海豹与企鹅的水族馆",
+"アザラシとペンギンを見る水族館"
+],
+"sapporo_yoichi_distillery": [
+"参观需预约的威士忌酒厂",
+"見学は予約が必要なウイスキー蒸溜所"
+],
+"okinawa_okinawa_prefectural_museum": [
+"汇集冲绳自然与历史",
+"沖縄の自然と歴史を一か所で"
+],
+"okinawa_naminoue_shrine": [
+"海滩悬崖上的神社",
+"浜辺の崖の上の神社"
+],
+"okinawa_fukushuen_garden": [
+"那霸的中式庭园",
+"那覇の中国式庭園"
+],
+"okinawa_cape_zanpa": [
+"白色灯塔与悬崖日落",
+"白い灯台と崖の夕日"
+],
+"okinawa_ryukyu_mura": [
+"古琉球民居与传统表演",
+"昔の琉球の民家と伝統芸能"
+],
+"okinawa_bios_hill": [
+"可乘湖上游船的亚热带森林",
+"湖の遊覧船に乗る亜熱帯の森"
+],
+"okinawa_nakagusuku_castle_ruins": [
+"可望大海的世界遗产城址",
+"海が見える世界遺産の城跡"
+],
+"okinawa_katsuren_castle_ruins": [
+"山丘上曲线城墙的世界遗产",
+"丘の上の曲線の城壁、世界遺産"
+],
+"okinawa_tokashiki_island": [
+"从那霸乘船前往的庆良间岛屿",
+"那覇から船で行く慶良間の島"
+],
+"okinawa_zamami_island": [
+"古座间味海滩的清澈海水",
+"古座間味ビーチの澄んだ海"
+],
+"okinawa_umikaji_terrace_senaga": [
+"可看飞机与日落的白色商店街",
+"飛行機と夕日が見える白い店の並び"
+],
+"okinawa_cape_maeda": [
+"青洞浮潜的出发地",
+"青の洞窟シュノーケリングの出発地"
+],
+"okinawa_okinawa_peace_memorial": [
+"铭记冲绳战役的海边公园",
+"沖縄戦を記憶する海辺の公園"
+],
+"okinawa_himeyuri_monument": [
+"悼念战争中遇难学生之地",
+"戦争で亡くなった生徒を悼む場所"
+],
+"okinawa_cape_chinen_park": [
+"东海岸视野开阔的山丘",
+"東の海が大きく開けた丘"
+],
+"okinawa_kudaka_island": [
+"被称为神之岛的骑行岛",
+"神の島と呼ばれる自転車の島"
+],
+"okinawa_dmm_kariyushi_aquarium": [
+"靠近机场的室内水族馆",
+"空港に近い屋内水族館"
+],
+"okinawa_sesoko_island": [
+"过桥可达的白沙滩",
+"橋で渡る白い砂浜"
+],
+"okinawa_nago_castle_park": [
+"以一月下旬樱花闻名的山丘",
+"1月末の桜で知られる丘"
+],
+"okinawa_daisekirinzan": [
+"北端的奇岩与林间路",
+"北の端の奇岩と森の道"
+],
+"taipei_lin_family_garden": [
+"板桥的清代庭园",
+"板橋にある清の時代の庭園"
+],
+"taipei_daan_forest_park": [
+"市中心的宽阔森林公园",
+"都心の広い森の公園"
+],
+"taipei_martyrs_shrine": [
+"每整点举行交接仪式的祠堂",
+"毎正時に交代式が行われる祠"
+],
+"taipei_taipei_fine_arts": [
+"观赏现代美术的白色建筑",
+"現代美術を見る白い建物"
+],
+"taipei_dalongdong_baoan_temple": [
+"色彩华丽的道教庙宇",
+"華やかな彩色の道教寺院"
+],
+"taipei_taipei_confucius_temple": [
+"保安宫旁的孔庙",
+"保安宮の隣の孔子廟"
+],
+"taipei_national_taiwan_museum": [
+"二二八公园内最古老的博物馆",
+"228公園の中の最も古い博物館"
+],
+"taipei_xingtian_temple": [
+"供奉关公、香客众多的庙宇",
+"関羽を祀る参拝客の多い寺院"
+],
+"taipei_wulai_hot_spring": [
+"有瀑布与小火车的温泉村",
+"滝とトロッコ列車がある温泉の村"
+],
+"taipei_yingge_ceramics_museum": [
+"陶瓷小镇莺歌的博物馆",
+"陶器の町・鶯歌の博物館"
+],
+"taipei_sanxia_old_street": [
+"红砖商店街与牛角面包",
+"赤レンガの商店街と牛角パン"
+],
+"hongkong_west_kowloon_cultural": [
+"欣赏海港日落的草坪公园",
+"港の夕日を見る芝生の公園"
+],
+"hongkong_hong_kong_palace": [
+"展出北京故宫文物的博物馆",
+"北京・故宮の文物を見る博物館"
+],
+"hongkong_hong_kong_museum": [
+"香港旧街道与历史展",
+"香港の昔の街並みと歴史の展示"
+],
+"hongkong_hong_kong_museum_2": [
+"尖沙咀海边的美术馆",
+"尖沙咀の海辺の美術館"
+],
+"hongkong_lamma_island": [
+"连接海鲜村的海岛步道",
+"海鮮の村を結ぶ島の散策路"
+],
+"hongkong_hong_kong_park": [
+"有观鸟园与茶具馆的公园",
+"鳥の温室と茶器博物館がある公園"
+],
+"hongkong_central_market": [
+"由1930年代街市改建的商场",
+"1930年代の市場を改装した商業施設"
+],
+"hongkong_aberdeen": [
+"可乘舢板的渔港",
+"サンパンに乗る漁港"
+],
+"hongkong_shek_o_beach": [
+"与龙脊相连的海滩村落",
+"ドラゴンズバックに続くビーチの村"
+],
+"hongkong_sai_kung": [
+"海鲜街与离岛渡船",
+"海鮮通りと島へ渡る船"
+],
+"hongkong_ten_thousand_buddhas": [
+"金色佛像排列的阶梯路",
+"金色の仏像が並ぶ階段の道"
+],
+"hongkong_lantau_peak": [
+"以日出登山闻名的山峰",
+"日の出登山で知られる峰"
+],
+"hongkong_hong_kong_wetland": [
+"观赏候鸟与红树林的公园",
+"渡り鳥とマングローブを見る公園"
+],
+"danang_hai_van_pass": [
+"连接岘港与顺化的海边山路",
+"ダナンとフエを結ぶ海の峠道"
+],
+"danang_love_bridge_dhc": [
+"有心形灯与鲤鱼化龙像的河边",
+"ハートの灯りと鯉の竜の像がある川辺"
+],
+"danang_cham_islands": [
+"从会安乘船前往的浮潜岛",
+"ホイアンから船で行くシュノーケリングの島"
+],
+"nhatrang_alexandre_yersin_museum": [
+"发现鼠疫杆菌的医生耶尔森的博物馆",
+"ペスト菌を見つけた医師イェルサンの博物館"
+],
+"nhatrang_doc_let_beach": [
+"北部平静的浅海滩",
+"北側の穏やかで浅いビーチ"
+],
+"nhatrang_ba_ho_waterfall": [
+"攀登三处水潭的溪谷",
+"3つの滝つぼを登る渓谷"
+],
+"nhatrang_dien_khanh_citadel": [
+"古城门留存的城池",
+"昔の城門が残る城"
+],
+"nhatrang_bai_dai_beach": [
+"金兰机场方向的长沙滩",
+"カムラン空港側の長いビーチ"
+],
+"nhatrang_hon_ba_nature": [
+"清凉山路与耶尔森故居",
+"涼しい山道とイェルサンの旧宅"
+],
+"hanoi_st_josephs_cathedral": [
+"老城旁的哥特式教堂",
+"旧市街の隣のゴシック様式の教会"
+],
+"hanoi_vietnamese_womens_museum": [
+"女性生活与历史展",
+"女性の暮らしと歴史の展示"
+],
+"hanoi_imperial_citadel_thang": [
+"河内旧皇宫，世界遗产",
+"ハノイの昔の王宮、ユネスコ世界遺産"
+],
+"hanoi_ba_dinh_square": [
+"胡志明陵前的广场",
+"ホーチミン廟の前の広場"
+],
+"hanoi_vietnam_fine_arts": [
+"漆画与佛教雕塑",
+"漆絵と仏教彫刻"
+],
+"hanoi_vietnam_military_history": [
+"展出战机与坦克的博物馆",
+"戦闘機と戦車を展示する博物館"
+],
+"hanoi_quan_thanh_temple": [
+"西湖旁的大型铜像",
+"西湖の隣の大きな銅像"
+],
+"hanoi_duong_lam_ancient": [
+"红土砖房留存的古村",
+"ラテライトの家が残る古い村"
+],
+"hanoi_hoa_lu_ancient": [
+"宁平的10世纪古都",
+"ニンビンにある10世紀の古都"
+],
+"hanoi_bai_dinh_pagoda": [
+"宁平的大型佛寺",
+"ニンビンの巨大な仏教寺院"
+],
+"phuquoc_ong_lang_beach": [
+"安静的岩石海滩",
+"静かな岩のビーチ"
+],
+"phuquoc_phu_quoc_national": [
+"岛北部的热带森林",
+"島の北側の熱帯林"
+],
+"phuquoc_suoi_tranh_waterfall": [
+"沿林间路前往的小瀑布",
+"森の道を歩いて行く小さな滝"
+],
+"phuquoc_long_beach_bai": [
+"岛西侧的长日落海滩",
+"島の西側の長い夕日のビーチ"
+],
+"phuquoc_ganh_dau_cape": [
+"可望柬埔寨的西北端",
+"カンボジアが見える北西の端"
+],
+"phuquoc_vung_bau_beach": [
+"西北部的幽静海滩",
+"北西側の静かなビーチ"
+],
+"bangkok_wat_traimit": [
+"唐人街的黄金佛像",
+"チャイナタウンの黄金の仏像"
+],
+"bangkok_wat_paknam_phasi": [
+"翠绿玻璃塔与大佛",
+"エメラルド色のガラスの塔と大仏"
+],
+"bangkok_wat_ratchanatdaram": [
+"有37座尖塔的金属宫殿",
+"37の尖塔があるローハ・プラサート"
+],
+"bangkok_democracy_monument": [
+"叻差当能大道的象征",
+"ラーチャダムヌーン通りの象徴"
+],
+"bangkok_talat_noi": [
+"有壁画与咖啡馆的老巷",
+"壁画とカフェがある古い路地"
+],
+"bangkok_sea_life_bangkok": [
+"暹罗百丽宫地下的水族馆",
+"サイアムパラゴン地下の水族館"
+],
+"bangkok_bangkok_art_culture": [
+"暹罗的现代艺术空间",
+"サイアムの現代アート空間"
+],
+"bangkok_bang_krachao": [
+"骑行游览的河畔绿地",
+"自転車で巡る川辺の緑地"
+],
+"bangkok_moca_bangkok": [
+"汇集泰国现代艺术的美术馆",
+"タイの現代美術を集めた美術館"
+],
+"bangkok_safari_world": [
+"乘车游览的动物园与表演",
+"車で巡る動物園とショー"
+],
+"bangkok_siam_amazing_park": [
+"附设水上乐园的游乐园",
+"ウォーターパークがある遊園地"
+],
+"bangkok_ko_kret": [
+"有孟族陶艺村的河中岛",
+"モン族の陶器の村がある川の島"
+],
+"cebu_olango_island": [
+"有候鸟保护区的岛",
+"渡り鳥の保護区がある島"
+],
+"cebu_malapascua_island": [
+"以长尾鲨潜水闻名的岛",
+"オナガザメのダイビングで知られる島"
+],
+"cebu_bantayan_island": [
+"白沙滩的悠闲海岛",
+"白い砂浜ののんびりした島"
+],
+"cebu_cebu_ocean_park": [
+"市区的大型水族馆",
+"市内の大型水族館"
+],
+"cebu_yap_sandiego_ancestral": [
+"17世纪华商的宅邸",
+"17世紀に建てられた中国系商人の家"
+],
+"cebu_sumilon_island": [
+"奥斯洛布近海的沙洲",
+"オスロブ沖の砂州"
+],
+"cebu_osmena_peak": [
+"尖峰连绵的宿务最高峰",
+"とがった峰が連なるセブの最高峰"
+],
+"cebu_tumalog_falls": [
+"奥斯洛布附近如帘般的瀑布",
+"オスロブ近くのカーテンのような滝"
+],
+"bali_tegenungan_waterfall": [
+"乌布附近的瀑布",
+"ウブドに近い滝"
+],
+"bali_besakih_temple": [
+"阿贡山麓的巴厘岛母庙",
+"アグン山のふもと、バリの母なる寺院"
+],
+"bali_ulun_danu_beratan": [
+"仿佛漂浮湖上的寺庙",
+"湖に浮かぶような寺院"
+],
+"bali_lempuyang_temple": [
+"可望阿贡山的天堂之门",
+"アグン山が見える天国の門"
+],
+"bali_jatiluwih_rice_terraces": [
+"列入世界遗产的广阔梯田",
+"世界遺産の広大な棚田"
+],
+"bali_mount_batur": [
+"以日出登山闻名的火山",
+"日の出登山で知られる火山"
+],
+"bali_tirta_gangga": [
+"有锦鲤池的水上宫殿",
+"鯉の池がある水の宮殿"
+],
+"bali_bali_safari_park": [
+"乘车观赏动物的公园",
+"車に乗って動物を見る公園"
+],
+"bali_taman_ayun_temple": [
+"护城河环绕的王室寺庙",
+"堀に囲まれた王室の寺院"
+],
+"bali_sekumpul_waterfall": [
+"北部山谷的多股瀑布",
+"北部の谷のいくつもの滝"
+],
+"bali_penglipuran_village": [
+"竹林旁的整洁传统村",
+"竹林の隣のきれいな伝統村"
+],
+"bali_nusa_dua_beach": [
+"度假村聚集的平静海滩",
+"リゾートが集まる穏やかな海"
+],
+"bali_melasti_beach": [
+"沿悬崖路而下的白沙滩",
+"崖の道を下りる白い砂浜"
+],
+"bali_sanur_beach": [
+"有自行车道的平静海滩",
+"自転車道がある穏やかなビーチ"
+],
+"bali_nusa_lembongan": [
+"红树林与恶魔的眼泪",
+"マングローブとデビルズティアーズ"
+],
+"bali_goa_lawah_temple": [
+"蝙蝠洞前的海边寺庙",
+"コウモリの洞窟の前の海の寺院"
 ]
 }
