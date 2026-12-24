@@ -2501,6 +2501,18 @@ def page_ld(p, extra=None):
     return {"@context": "https://schema.org", "@graph": graph}
 
 
+# 2026-12-24 옛 주소 정리(대표 승인, 시범 3쪽): 7~8월에 .html 없는 주소로 사이트맵·canonical을 올려 같은 글이 두 주소로 남음.
+# GitHub Pages는 301이 안 되므로 .html 없는 주소로 들어온 때만 정식 주소로 넘긴다. noindex·robots 차단은 정식 글까지 빠지니 쓰지 않는다.
+OLD_URL_MOVE = ("acquisition_tax_calculator.html", "character_counter.html", "spacing_checker.html")
+
+
+def old_url_move(f):
+    if f not in OLD_URL_MOVE:
+        return ""
+    return (f'<script>if(location.hostname==="www.aroundtool.com"&&location.pathname==="/{f[:-5]}")'
+            f'location.replace("/{f}"+location.search+location.hash)</script>\n')
+
+
 def head_block(p, robots=None):
     f = p["file"]
     u = url_of(f)
@@ -2524,7 +2536,7 @@ def head_block(p, robots=None):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{u}">
-<meta name="robots" content="{robots}">
+{old_url_move(f)}<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#2443E8">
 <meta name="naver-site-verification" content="{NAVER_VERIFY}">
 <meta name="msvalidate.01" content="14B6BD6C2AF11B0D12515414F9FCDD11">
