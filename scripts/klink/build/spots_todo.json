@@ -1,6 +1,6 @@
 {
- "done": 1038,
- "todo": 2544,
+ "done": 1040,
+ "todo": 2542,
  "regions": {
   "jeonju": [
    {
@@ -4868,11 +4868,6 @@
   ],
   "tokyo": [
    {
-    "id": "tk_ameyoko",
-    "name": "아메요코 시장",
-    "guide": false
-   },
-   {
     "id": "tk_yanaka",
     "name": "야나카 긴자",
     "guide": false
@@ -5798,11 +5793,6 @@
    {
     "id": "sp_tenguyama",
     "name": "덴구야마 로프웨이",
-    "guide": true
-   },
-   {
-    "id": "sp_otaru_sushi",
-    "name": "오타루 스시 거리",
     "guide": true
    },
    {

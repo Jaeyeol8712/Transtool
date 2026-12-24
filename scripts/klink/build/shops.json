@@ -10041,5 +10041,199 @@
 ],
 "checked": "2026-12-24"
 }
+},
+{
+"id": "eat_mukhyang",
+"c": "food",
+"r": "andong",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "경북 안동시 경동로 220",
+"n": {
+"ko": "묵향",
+"en": "Mukhyang",
+"zh": "Mukhyang",
+"ja": "Mukhyang"
+},
+"d": {
+"ko": "한우 생등심",
+"en": "Hanwoo beef sirloin",
+"zh": "韩牛里脊",
+"ja": "韓牛サーロイン"
+},
+"lat": 36.5732,
+"lng": 128.68535,
+"o": [
+11.0,
+21.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"묵향"
+],
+"food": "andong",
+"hours": "매일 11:00~21:30 (마지막 주문 20:30)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 묵향",
+"https://www.ktriptips.com/kor/food/1693775"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_kongirang",
+"c": "food",
+"r": "chuncheon",
+"cost": null,
+"rsv": false,
+"closed": [
+3
+],
+"prem": false,
+"st": "강원 춘천시 사우벌길 15",
+"n": {
+"ko": "소양강농원 콩이랑두부랑",
+"en": "Soyanggang Nongwon Kongirang",
+"zh": "Soyanggang Nongwon Kongirang",
+"ja": "Soyanggang Nongwon Kongirang"
+},
+"d": {
+"ko": "두부 요리",
+"en": "Tofu dishes",
+"zh": "豆腐料理",
+"ja": "豆腐料理"
+},
+"lat": 37.90838,
+"lng": 127.73207,
+"o": [
+10.5,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"소양강농원 콩이랑두부랑"
+],
+"food": "chuncheon",
+"hours": "목~화 10:30~21:00 (준비 15:00~17:00, 마지막 주문 20:00) · 수 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 소양강농원 콩이랑두부랑",
+"https://www.ktriptips.com/kor/food/2893930"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_hwangtae_tongnamu",
+"c": "food",
+"r": "pyeongchang",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "강원 평창군 대관령면 경강로 5098",
+"n": {
+"ko": "황태통나무집식당",
+"en": "Hwangtae Tongnamujip",
+"zh": "Hwangtae Tongnamujip",
+"ja": "Hwangtae Tongnamujip"
+},
+"d": {
+"ko": "더덕구이",
+"en": "Grilled deodeok (bellflower root)",
+"zh": "烤沙参",
+"ja": "トドクのグイ"
+},
+"lat": 37.68654,
+"lng": 128.69474,
+"o": [
+7.0,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"황태통나무집식당"
+],
+"food": "pyeongchang",
+"hours": "매일 07:00~22:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 황태통나무집식당",
+"https://www.ktriptips.com/kor/food/2783799"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_hwangtaechon",
+"c": "food",
+"r": "pyeongchang",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "강원 평창군 대관령면 송전길 14",
+"n": {
+"ko": "대관령황태촌",
+"en": "Daegwallyeong Hwangtaechon",
+"zh": "Daegwallyeong Hwangtaechon",
+"ja": "Daegwallyeong Hwangtaechon"
+},
+"d": {
+"ko": "황태구이정식",
+"en": "Grilled dried pollack set",
+"zh": "烤黄太鱼套餐",
+"ja": "ファンテ焼き定食"
+},
+"lat": 37.66486,
+"lng": 128.70923,
+"o": [
+7.0,
+19.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"대관령황태촌"
+],
+"food": "pyeongchang",
+"hours": "매일 07:00~19:00 (마지막 주문 18:40)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 대관령황태촌",
+"https://www.ktriptips.com/kor/food/135473"
+]
+],
+"checked": "2026-12-24"
+}
 }
 ]

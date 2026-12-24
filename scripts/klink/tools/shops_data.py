@@ -44,6 +44,7 @@ DISH = {   # 음식: (한국어, 영어, 중국어, 일본어)
     "hallabulgogi": ("한라산불고기", "Hallasan bulgogi", "汉拿山烤肉", "漢拏山プルコギ"), "haemulramyeon": ("문어해물라면", "Octopus seafood ramyeon", "章鱼海鲜拉面", "タコ海鮮ラーメン"),
     "tangsuyuk": ("탕수육", "Sweet and sour pork", "糖醋肉", "酢豚"), "dakgalbi": ("닭갈비", "Dakgalbi (spicy stir-fried chicken)", "辣炒鸡", "タッカルビ"), "bibimbap": ("비빔밥", "Bibimbap", "拌饭", "ビビンバ"), "mulgalbi": ("돼지물갈비", "Pork mulgalbi (ribs in broth)", "猪肉汤排骨", "豚ムルカルビ"), "morigukso": ("모리국수", "Mori noodle soup", "海鲜汤面", "モリ麺"), "ujja": ("우짜", "Ujja (udon in jajang)", "乌冬炸酱汤", "ウジャ(うどん＋ジャージャー)"), "agujjim": ("아귀찜", "Braised monkfish", "辣炖鮟鱇鱼", "アンコウの蒸し煮"), "baekban": ("가정식백반", "Home-style set meal", "家常套餐", "家庭料理定食"),
     "jjimdak": ("안동찜닭","Andong jjimdak (braised chicken)","安东炖鸡","安東チムタク"),
+    "hwangtae": ("황태구이정식","Grilled dried pollack set","烤黄太鱼套餐","ファンテ焼き定食"), "deodeok": ("더덕구이","Grilled deodeok (bellflower root)","烤沙参","トドクのグイ"),
     "ssambap": ("우렁이쌈밥", "Snail ssambap (rice wraps)", "田螺包饭", "タニシのサムパプ"), "ori": ("오리탕", "Duck soup", "鸭汤", "鴨鍋"), "boribap": ("보리밥", "Barley rice with vegetables", "大麦饭", "麦ご飯"), "sushi": ("초밥", "Sushi", "寿司", "寿司"), "chocopie": ("수제 초코파이", "Handmade choco pies", "手工巧克力派", "手作りチョコパイ"), "panini": ("파니니·카페", "Panini, café", "帕尼尼、咖啡", "パニーニ・カフェ"), "tteokgalbi": ("떡갈비", "Tteokgalbi (grilled short rib patties)", "牛肉饼", "トッカルビ"), "gopchang": ("곱창", "Grilled beef intestines", "烤牛肠", "コプチャン"),
 }
 ROWS = """
@@ -254,4 +255,8 @@ eat_unakmountain | 운악산의뜰 | Unaksan Euitteul | pocheon | food | 37.9205
 eat_8beon | 8번식당 | 8beon Sikdang | daegu | food | 35.87236,128.58689 | 대구 중구 서성로13길 8 | gukbap | 월~토 10:00~21:30 (마지막 주문 21:00), 일 10:00~20:30 | 10,21.5 |  |  |  | k2778496 |
 eat_imo | 이모식당 | Imo Sikdang | daegu | food | 35.87224,128.58689 | 대구 중구 서성로13길 9 | sundaeguk | 화~일 10:00~20:00 · 월 휴무 | 10,20 | 1 |  |  | k2866206 |
 eat_jingogae | 진고개식당 | Jingogae Sikdang | pyeongchang | food | 37.70273,128.60241 | 강원 평창군 진부면 진고개로 406-4 | boribap | 매일 11:30~20:00 (마지막 주문 19:00) | 11.5,20 |  |  |  | k2793338 |
+eat_mukhyang | 묵향 | Mukhyang | andong | food | 36.57320,128.68535 | 경북 안동시 경동로 220 | hanwoo | 매일 11:00~21:30 (마지막 주문 20:30) | 11,21.5 |  |  |  | k1693775 |
+eat_kongirang | 소양강농원 콩이랑두부랑 | Soyanggang Nongwon Kongirang | chuncheon | food | 37.90838,127.73207 | 강원 춘천시 사우벌길 15 | dubu | 목~화 10:30~21:00 (준비 15:00~17:00, 마지막 주문 20:00) · 수 휴무 | 10.5,21 | 3 |  |  | k2893930 |
+eat_hwangtae_tongnamu | 황태통나무집식당 | Hwangtae Tongnamujip | pyeongchang | food | 37.68654,128.69474 | 강원 평창군 대관령면 경강로 5098 | deodeok | 매일 07:00~22:00 | 7,22 |  |  |  | k2783799 |
+eat_hwangtaechon | 대관령황태촌 | Daegwallyeong Hwangtaechon | pyeongchang | food | 37.66486,128.70923 | 강원 평창군 대관령면 송전길 14 | hwangtae | 매일 07:00~19:00 (마지막 주문 18:40) | 7,19 |  |  |  | k135473 |
 """
