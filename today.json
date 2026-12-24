@@ -1,30 +1,30 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "reports": [
   {
    "type": "daily",
-   "file": "reports/daily-2026-12-23.html",
-   "title": "일간 보고서 · 2026-12-23(수)",
+   "file": "reports/daily-2026-12-24.html",
+   "title": "일간 보고서 · 2026-12-24(목)",
    "kpi": {
+    "views": 15,
+    "viewers": 13,
+    "clicks": 4,
+    "clickers": 3
+   },
+   "prev": {
     "views": 18,
     "viewers": 13,
     "clicks": 4,
     "clickers": 4
    },
-   "prev": {
-    "views": 16,
-    "viewers": 14,
-    "clicks": 1,
-    "clickers": 1
-   },
    "ai": {
-    "sessions": 12,
-    "users": 11,
+    "sessions": 10,
+    "users": 9,
     "sources": [
      {
       "name": "chatgpt.com",
-      "sessions": 9,
-      "users": 8
+      "sessions": 7,
+      "users": 6
      },
      {
       "name": "perplexity",
@@ -34,11 +34,6 @@
     ]
    },
    "site": {
-    "20261217": {
-     "views": 116,
-     "users": 101,
-     "sessions": 108
-    },
     "20261218": {
      "views": 205,
      "users": 97,
@@ -68,18 +63,14 @@
      "views": 315,
      "users": 160,
      "sessions": 183
+    },
+    "20261224": {
+     "views": 303,
+     "users": 172,
+     "sessions": 187
     }
    },
    "days7": [
-    {
-     "key": "20261217",
-     "label": "12.17(목)",
-     "views": 18,
-     "viewers": 18,
-     "clicks": 2,
-     "clickers": 2,
-     "site": 116
-    },
     {
      "key": "20261218",
      "label": "12.18(금)",
@@ -133,6 +124,15 @@
      "clicks": 4,
      "clickers": 4,
      "site": 315
+    },
+    {
+     "key": "20261224",
+     "label": "12.24(목)",
+     "views": 15,
+     "viewers": 13,
+     "clicks": 4,
+     "clickers": 3,
+     "site": 303
     }
    ],
    "weeks8": [
@@ -210,57 +210,62 @@
      "key": "202652",
      "label": "12.21~(진행 중)",
      "done": false,
-     "views": 42,
-     "viewers": 35,
-     "clicks": 5,
-     "clickers": 5,
-     "site": 668
+     "views": 57,
+     "viewers": 48,
+     "clicks": 9,
+     "clickers": 8,
+     "site": 971
     }
    ],
    "clickSrc7": [
     {
      "channel": "Organic Search",
      "keyword": "(검색어 미전달)",
-     "clicks": 8
+     "clicks": 9
     },
     {
      "channel": "Direct",
      "keyword": "(직접·내부)",
+     "clicks": 1
+    },
+    {
+     "channel": "Unassigned",
+     "keyword": "(검색어 미전달)",
      "clicks": 1
     }
    ],
    "topPosts": [
     {
      "post": "갤럭시 S26 울트라 512GB 자급제 가격",
-     "views": 6,
-     "clicks": 2
+     "views": 7,
+     "clicks": 3
     },
     {
      "post": "동유럽 3개국 여행 코스 추천 정리",
-     "views": 16,
-     "clicks": 1
+     "views": 15,
+     "clicks": 2
     },
     {
-     "post": "이탈리아 스위스 9일 여행 코스 추천",
+     "post": "대학생 노트북 추천 인강용 사무용 가격",
      "views": 3,
-     "clicks": 1
+     "clicks": 2
     }
    ],
    "sources": [
     {
      "name": "m.search.naver.com / referral",
-     "sessions": 40,
-     "users": 37
-    },
-    {
-     "name": "naver / organic",
-     "sessions": 20,
-     "users": 20
+     "sessions": 36,
+     "users": 34
     },
     {
      "name": "(direct) / (none)",
-     "sessions": 9,
-     "users": 8
+     "sessions": 17,
+     "users": 16
+    },
+    {
+     "name": "naver / organic",
+     "sessions": 12,
+     "users": 12
     },
     {
      "name": "daum / organic",
@@ -273,36 +278,30 @@
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "east-europe-3countries",
-     "sessions": 16
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
-     "post": "food-waste-disposer",
-     "sessions": 8
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
-     "post": "navien-water-mat",
-     "sessions": 5
+     "sessions": 15
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "galaxy-s26-ultra",
-     "sessions": 4
+     "sessions": 5
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "queens-collagen-rg3",
-     "sessions": 4
+     "post": "food-waste-disposer",
+     "sessions": 5
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "galaxy-z-fold8-256",
+     "sessions": 3
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "navien-water-mat",
      "sessions": 3
     },
     {
@@ -315,6 +314,12 @@
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "majangdong-hanwoo-gift",
+     "sessions": 2
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "queens-collagen-rg3",
      "sessions": 2
     }
    ],
