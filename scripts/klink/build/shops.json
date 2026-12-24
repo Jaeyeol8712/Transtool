@@ -9262,5 +9262,784 @@
 ],
 "checked": "2026-12-24"
 }
+},
+{
+"id": "eat_yetgoeul",
+"c": "food",
+"r": "gyeongju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "경북 경주시 숲머리길 132",
+"n": {
+"ko": "옛고을토속순두부",
+"en": "Yetgoeul Sundubu",
+"zh": "Yetgoeul Sundubu",
+"ja": "Yetgoeul Sundubu"
+},
+"d": {
+"ko": "두부 요리",
+"en": "Tofu dishes",
+"zh": "豆腐料理",
+"ja": "豆腐料理"
+},
+"lat": 35.84146,
+"lng": 129.25053,
+"o": [
+9.5,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"옛고을토속순두부"
+],
+"food": "gyeongju",
+"hours": "매일 09:30~20:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 옛고을토속순두부",
+"https://www.ktriptips.com/kor/food/2904285"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_yetjeong",
+"c": "food",
+"r": "gyeongju",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "경북 경주시 숲머리길 120",
+"n": {
+"ko": "옛정",
+"en": "Yetjeong",
+"zh": "Yetjeong",
+"ja": "Yetjeong"
+},
+"d": {
+"ko": "한정식",
+"en": "Korean set meal",
+"zh": "韩定食",
+"ja": "韓定食"
+},
+"lat": 35.84105,
+"lng": 129.24931,
+"o": [
+11.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"옛정"
+],
+"food": "gyeongju",
+"hours": "화~일 11:00~21:00 (준비 15:00~17:00, 마지막 주문 20:00) · 월 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 옛정",
+"https://www.ktriptips.com/kor/food/2840380"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_jorongbak",
+"c": "food",
+"r": "yeosu",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "전남 여수시 통제영2길 8-9",
+"n": {
+"ko": "조롱박",
+"en": "Jorongbak",
+"zh": "Jorongbak",
+"ja": "Jorongbak"
+},
+"d": {
+"ko": "아귀찜",
+"en": "Braised monkfish",
+"zh": "辣炖鮟鱇鱼",
+"ja": "アンコウの蒸し煮"
+},
+"lat": 34.7408,
+"lng": 127.73333,
+"o": [
+10.0,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"조롱박"
+],
+"food": "yeosu",
+"hours": "매일 10:00~22:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 조롱박",
+"https://www.ktriptips.com/kor/food/2925083"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_sunsimwon",
+"c": "food",
+"r": "yeosu",
+"cost": null,
+"rsv": false,
+"closed": [
+5
+],
+"prem": false,
+"st": "전남 여수시 교동남1길 5-17",
+"n": {
+"ko": "순심원",
+"en": "Sunsimwon",
+"zh": "Sunsimwon",
+"ja": "Sunsimwon"
+},
+"d": {
+"ko": "짜장면·중식",
+"en": "Black bean noodles, Chinese",
+"zh": "炸酱面、中餐",
+"ja": "ジャージャー麺・中華"
+},
+"lat": 34.73977,
+"lng": 127.73446,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"순심원"
+],
+"food": "yeosu",
+"hours": "토~목 11:00~20:00 (준비 15:00~17:00, 목 11:00~15:00) · 금 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 순심원",
+"https://www.ktriptips.com/kor/food/2752500"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_haedonghoe",
+"c": "food",
+"r": "pohang",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "경북 포항시 북구 대신로26번길 12",
+"n": {
+"ko": "해동회수산",
+"en": "Haedong Hoesusan",
+"zh": "Haedong Hoesusan",
+"ja": "Haedong Hoesusan"
+},
+"d": {
+"ko": "회",
+"en": "Sliced raw fish",
+"zh": "生鱼片",
+"ja": "刺身"
+},
+"lat": 36.04625,
+"lng": 129.36935,
+"o": [
+9.5,
+21.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"해동회수산"
+],
+"food": "pohang",
+"hours": "매일 09:30~21:30",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 해동회수산",
+"https://www.ktriptips.com/kor/food/2929394"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_123gimbap",
+"c": "food",
+"r": "tongyeong",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "경남 통영시 통영해안로 233-1",
+"n": {
+"ko": "123할매김밥",
+"en": "123 Halmae Gimbap",
+"zh": "123 Halmae Gimbap",
+"ja": "123 Halmae Gimbap"
+},
+"d": {
+"ko": "김밥",
+"en": "Gimbap",
+"zh": "紫菜包饭",
+"ja": "キンパ"
+},
+"lat": 34.84052,
+"lng": 128.42155,
+"o": [
+11.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"est": 1,
+"_": {
+"names": [
+"123할매김밥"
+],
+"food": "tongyeong",
+"hours": "",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 123할매김밥",
+"https://www.ktriptips.com/kor/food/2572306"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_myeongin",
+"c": "food",
+"r": "mokpo",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "전남 목포시 하당로30번길 14",
+"n": {
+"ko": "명인집",
+"en": "Myeonginjip",
+"zh": "Myeonginjip",
+"ja": "Myeonginjip"
+},
+"d": {
+"ko": "갈치조림·갈치구이",
+"en": "Braised and grilled hairtail",
+"zh": "炖带鱼、烤带鱼",
+"ja": "太刀魚の煮付け・塩焼き"
+},
+"lat": 34.79886,
+"lng": 126.42223,
+"o": [
+11.0,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"명인집"
+],
+"food": "mokpo",
+"hours": "매일 11:00~22:00 (준비 16:00~17:00)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 명인집",
+"https://www.ktriptips.com/kor/food/1841405"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_yuseong",
+"c": "food",
+"r": "mokpo",
+"cost": null,
+"rsv": false,
+"closed": [
+3
+],
+"prem": false,
+"st": "전남 목포시 청호로219번길 34-15",
+"n": {
+"ko": "유성횟집",
+"en": "Yuseong Hoetjip",
+"zh": "Yuseong Hoetjip",
+"ja": "Yuseong Hoetjip"
+},
+"d": {
+"ko": "회",
+"en": "Sliced raw fish",
+"zh": "生鱼片",
+"ja": "刺身"
+},
+"lat": 34.80798,
+"lng": 126.36559,
+"o": [
+11.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"유성횟집"
+],
+"food": "mokpo",
+"hours": "목~화 11:00~21:00 (일 11:30~) · 수 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 유성횟집",
+"https://www.ktriptips.com/kor/food/1985851"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_gyeongnam",
+"c": "food",
+"r": "danyang",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "충북 단양군 단양읍 고수동굴길 4-2",
+"n": {
+"ko": "경남식당",
+"en": "Gyeongnam Sikdang",
+"zh": "Gyeongnam Sikdang",
+"ja": "Gyeongnam Sikdang"
+},
+"d": {
+"ko": "떡갈비",
+"en": "Tteokgalbi (grilled short rib patties)",
+"zh": "牛肉饼",
+"ja": "トッカルビ"
+},
+"lat": 36.98838,
+"lng": 128.38219,
+"o": [
+8.5,
+19.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"경남식당"
+],
+"food": "danyang",
+"hours": "매일 08:30~19:00 (마지막 주문 18:30)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 경남식당",
+"https://www.ktriptips.com/kor/food/2857693"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_borigotgan",
+"c": "food",
+"r": "danyang",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "충북 단양군 가곡면 사평3길 6-1",
+"n": {
+"ko": "보리곳간",
+"en": "Bori Gotgan",
+"zh": "Bori Gotgan",
+"ja": "Bori Gotgan"
+},
+"d": {
+"ko": "가정식백반",
+"en": "Home-style set meal",
+"zh": "家常套餐",
+"ja": "家庭料理定食"
+},
+"lat": 37.02615,
+"lng": 128.38486,
+"o": [
+10.0,
+19.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"보리곳간"
+],
+"food": "danyang",
+"hours": "매일 10:00~19:00 (준비 15:00~16:30)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 보리곳간",
+"https://www.ktriptips.com/kor/food/2857930"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_cheonggiwa",
+"c": "food",
+"r": "andong",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "경북 안동시 풍천면 전서로 214-6",
+"n": {
+"ko": "청기와민속식당",
+"en": "Cheonggiwa Minsok Sikdang",
+"zh": "Cheonggiwa Minsok Sikdang",
+"ja": "Cheonggiwa Minsok Sikdang"
+},
+"d": {
+"ko": "안동찜닭",
+"en": "Andong jjimdak (braised chicken)",
+"zh": "安东炖鸡",
+"ja": "安東チムタク"
+},
+"lat": 36.54936,
+"lng": 128.52667,
+"o": [
+9.0,
+19.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"청기와민속식당"
+],
+"food": "andong",
+"hours": "매일 09:00~19:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 청기와민속식당",
+"https://www.ktriptips.com/kor/food/2679320"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_eruwha",
+"c": "food",
+"r": "jeonju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "전북 전주시 완산구 고사평5길 25",
+"n": {
+"ko": "에루화",
+"en": "Eruwha",
+"zh": "Eruwha",
+"ja": "Eruwha"
+},
+"d": {
+"ko": "떡갈비",
+"en": "Tteokgalbi (grilled short rib patties)",
+"zh": "牛肉饼",
+"ja": "トッカルビ"
+},
+"lat": 35.83702,
+"lng": 127.10732,
+"o": [
+11.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"에루화"
+],
+"food": "jeonju",
+"hours": "매일 11:00~21:00 (마지막 주문 20:20)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 에루화",
+"https://www.ktriptips.com/kor/food/1985795"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_unakmountain",
+"c": "food",
+"r": "pocheon",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "경기 포천시 일동면 화동로599번길 38",
+"n": {
+"ko": "운악산의뜰",
+"en": "Unaksan Euitteul",
+"zh": "Unaksan Euitteul",
+"ja": "Unaksan Euitteul"
+},
+"d": {
+"ko": "오리탕",
+"en": "Duck soup",
+"zh": "鸭汤",
+"ja": "鴨鍋"
+},
+"lat": 37.92054,
+"lng": 127.3059,
+"o": [
+9.5,
+21.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"운악산의뜰"
+],
+"food": "pocheon",
+"hours": "화~일 09:30~21:30 · 월 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 운악산의뜰",
+"https://www.ktriptips.com/kor/food/1983374"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_8beon",
+"c": "food",
+"r": "daegu",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "대구 중구 서성로13길 8",
+"n": {
+"ko": "8번식당",
+"en": "8beon Sikdang",
+"zh": "8beon Sikdang",
+"ja": "8beon Sikdang"
+},
+"d": {
+"ko": "국밥",
+"en": "Beef soup with rice",
+"zh": "牛肉汤饭",
+"ja": "クッパ"
+},
+"lat": 35.87236,
+"lng": 128.58689,
+"o": [
+10.0,
+21.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"8번식당"
+],
+"food": "daegu",
+"hours": "월~토 10:00~21:30 (마지막 주문 21:00), 일 10:00~20:30",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 8번식당",
+"https://www.ktriptips.com/kor/food/2778496"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_imo",
+"c": "food",
+"r": "daegu",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "대구 중구 서성로13길 9",
+"n": {
+"ko": "이모식당",
+"en": "Imo Sikdang",
+"zh": "Imo Sikdang",
+"ja": "Imo Sikdang"
+},
+"d": {
+"ko": "순대국밥",
+"en": "Sundae soup with rice",
+"zh": "血肠汤饭",
+"ja": "スンデクッパ"
+},
+"lat": 35.87224,
+"lng": 128.58689,
+"o": [
+10.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"이모식당"
+],
+"food": "daegu",
+"hours": "화~일 10:00~20:00 · 월 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 이모식당",
+"https://www.ktriptips.com/kor/food/2866206"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_jingogae",
+"c": "food",
+"r": "pyeongchang",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "강원 평창군 진부면 진고개로 406-4",
+"n": {
+"ko": "진고개식당",
+"en": "Jingogae Sikdang",
+"zh": "Jingogae Sikdang",
+"ja": "Jingogae Sikdang"
+},
+"d": {
+"ko": "보리밥",
+"en": "Barley rice with vegetables",
+"zh": "大麦饭",
+"ja": "麦ご飯"
+},
+"lat": 37.70273,
+"lng": 128.60241,
+"o": [
+11.5,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"진고개식당"
+],
+"food": "pyeongchang",
+"hours": "매일 11:30~20:00 (마지막 주문 19:00)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 진고개식당",
+"https://www.ktriptips.com/kor/food/2793338"
+]
+],
+"checked": "2026-12-24"
+}
 }
 ]

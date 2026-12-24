@@ -43,6 +43,7 @@ DISH = {   # 음식: (한국어, 영어, 중국어, 일본어)
     "jejuguk": ("장대국·각재기국·몸국", "Jeju fish soup, gulfweed soup", "济州鱼汤、马尾藻汤", "済州の魚スープ・モムクク"), "dombeguksu": ("고기국수·돔베고기", "Jeju pork noodle soup, boiled pork", "济州猪肉汤面、砧板白切肉", "コギグクス・トンベコギ"), "bunsik": ("집밥·분식", "Home-style and snack dishes", "家常菜、小吃", "家庭料理・粉食"), "heukdwaeji": ("흑돼지", "Jeju black pork", "济州黑猪肉", "黒豚"), "godeungeo": ("고등어회", "Raw mackerel", "鲭鱼生鱼片", "サバの刺身"),
     "hallabulgogi": ("한라산불고기", "Hallasan bulgogi", "汉拿山烤肉", "漢拏山プルコギ"), "haemulramyeon": ("문어해물라면", "Octopus seafood ramyeon", "章鱼海鲜拉面", "タコ海鮮ラーメン"),
     "tangsuyuk": ("탕수육", "Sweet and sour pork", "糖醋肉", "酢豚"), "dakgalbi": ("닭갈비", "Dakgalbi (spicy stir-fried chicken)", "辣炒鸡", "タッカルビ"), "bibimbap": ("비빔밥", "Bibimbap", "拌饭", "ビビンバ"), "mulgalbi": ("돼지물갈비", "Pork mulgalbi (ribs in broth)", "猪肉汤排骨", "豚ムルカルビ"), "morigukso": ("모리국수", "Mori noodle soup", "海鲜汤面", "モリ麺"), "ujja": ("우짜", "Ujja (udon in jajang)", "乌冬炸酱汤", "ウジャ(うどん＋ジャージャー)"), "agujjim": ("아귀찜", "Braised monkfish", "辣炖鮟鱇鱼", "アンコウの蒸し煮"), "baekban": ("가정식백반", "Home-style set meal", "家常套餐", "家庭料理定食"),
+    "jjimdak": ("안동찜닭","Andong jjimdak (braised chicken)","安东炖鸡","安東チムタク"),
     "ssambap": ("우렁이쌈밥", "Snail ssambap (rice wraps)", "田螺包饭", "タニシのサムパプ"), "ori": ("오리탕", "Duck soup", "鸭汤", "鴨鍋"), "boribap": ("보리밥", "Barley rice with vegetables", "大麦饭", "麦ご飯"), "sushi": ("초밥", "Sushi", "寿司", "寿司"), "chocopie": ("수제 초코파이", "Handmade choco pies", "手工巧克力派", "手作りチョコパイ"), "panini": ("파니니·카페", "Panini, café", "帕尼尼、咖啡", "パニーニ・カフェ"), "tteokgalbi": ("떡갈비", "Tteokgalbi (grilled short rib patties)", "牛肉饼", "トッカルビ"), "gopchang": ("곱창", "Grilled beef intestines", "烤牛肠", "コプチャン"),
 }
 ROWS = """
@@ -237,4 +238,20 @@ eat_gunsandaejeon | 군산대전횟집 | Gunsan Daejeon Hoetjip | gunsan | food 
 eat_ttungbo | 뚱보식당 | Ttungbo Sikdang | gunsan | food | 35.98228,126.71007 | 전북 군산시 오룡로 58-2 | baekban | 수~월 08:00~16:00 (재료 소진 시 종료) · 화 휴무 | 8,16 | 2 |  |  | k2904356 |
 eat_hyangmi | 향미식당 | Hyangmi Sikdang | danyang | food | 37.02982,128.30375 | 충북 단양군 매포읍 평동4길 5 | tangsuyuk | 화~일 11:00~19:00 (마지막 주문 18:40) · 월 휴무 | 11,19 | 1 |  |  | k2761721 |
 eat_sigolsikdang | 시골식당 (포천) | Sigol Sikdang Pocheon | pocheon | food | 37.92926,127.22398 | 경기 포천시 신북면 호국로 2006 | galchi | 목~화 05:00~15:00 (마지막 주문 14:55) · 수 휴무 | 5,15 | 3 |  |  | k2855916 |
+eat_yetgoeul | 옛고을토속순두부 | Yetgoeul Sundubu | gyeongju | food | 35.84146,129.25053 | 경북 경주시 숲머리길 132 | dubu | 매일 09:30~20:00 | 9.5,20 |  |  |  | k2904285 |
+eat_yetjeong | 옛정 | Yetjeong | gyeongju | food | 35.84105,129.24931 | 경북 경주시 숲머리길 120 | hanjeong | 화~일 11:00~21:00 (준비 15:00~17:00, 마지막 주문 20:00) · 월 휴무 | 11,21 | 1 |  |  | k2840380 |
+eat_jorongbak | 조롱박 | Jorongbak | yeosu | food | 34.74080,127.73333 | 전남 여수시 통제영2길 8-9 | agujjim | 매일 10:00~22:00 | 10,22 |  |  |  | k2925083 |
+eat_sunsimwon | 순심원 | Sunsimwon | yeosu | food | 34.73977,127.73446 | 전남 여수시 교동남1길 5-17 | jjajang | 토~목 11:00~20:00 (준비 15:00~17:00, 목 11:00~15:00) · 금 휴무 | 11,20 | 5 |  |  | k2752500 |
+eat_haedonghoe | 해동회수산 | Haedong Hoesusan | pohang | food | 36.04625,129.36935 | 경북 포항시 북구 대신로26번길 12 | hoe | 매일 09:30~21:30 | 9.5,21.5 |  |  |  | k2929394 |
+eat_123gimbap | 123할매김밥 | 123 Halmae Gimbap | tongyeong | food | 34.84052,128.42155 | 경남 통영시 통영해안로 233-1 | gimbap |  |  |  |  |  | k2572306 |
+eat_myeongin | 명인집 | Myeonginjip | mokpo | food | 34.79886,126.42223 | 전남 목포시 하당로30번길 14 | galchi | 매일 11:00~22:00 (준비 16:00~17:00) | 11,22 |  |  |  | k1841405 |
+eat_yuseong | 유성횟집 | Yuseong Hoetjip | mokpo | food | 34.80798,126.36559 | 전남 목포시 청호로219번길 34-15 | hoe | 목~화 11:00~21:00 (일 11:30~) · 수 휴무 | 11,21 | 3 |  |  | k1985851 |
+eat_gyeongnam | 경남식당 | Gyeongnam Sikdang | danyang | food | 36.98838,128.38219 | 충북 단양군 단양읍 고수동굴길 4-2 | tteokgalbi | 매일 08:30~19:00 (마지막 주문 18:30) | 8.5,19 |  |  |  | k2857693 |
+eat_borigotgan | 보리곳간 | Bori Gotgan | danyang | food | 37.02615,128.38486 | 충북 단양군 가곡면 사평3길 6-1 | baekban | 매일 10:00~19:00 (준비 15:00~16:30) | 10,19 |  |  |  | k2857930 |
+eat_cheonggiwa | 청기와민속식당 | Cheonggiwa Minsok Sikdang | andong | food | 36.54936,128.52667 | 경북 안동시 풍천면 전서로 214-6 | jjimdak | 매일 09:00~19:00 | 9,19 |  |  |  | k2679320 |
+eat_eruwha | 에루화 | Eruwha | jeonju | food | 35.83702,127.10732 | 전북 전주시 완산구 고사평5길 25 | tteokgalbi | 매일 11:00~21:00 (마지막 주문 20:20) | 11,21 |  |  |  | k1985795 |
+eat_unakmountain | 운악산의뜰 | Unaksan Euitteul | pocheon | food | 37.92054,127.30590 | 경기 포천시 일동면 화동로599번길 38 | ori | 화~일 09:30~21:30 · 월 휴무 | 9.5,21.5 | 1 |  |  | k1983374 |
+eat_8beon | 8번식당 | 8beon Sikdang | daegu | food | 35.87236,128.58689 | 대구 중구 서성로13길 8 | gukbap | 월~토 10:00~21:30 (마지막 주문 21:00), 일 10:00~20:30 | 10,21.5 |  |  |  | k2778496 |
+eat_imo | 이모식당 | Imo Sikdang | daegu | food | 35.87224,128.58689 | 대구 중구 서성로13길 9 | sundaeguk | 화~일 10:00~20:00 · 월 휴무 | 10,20 | 1 |  |  | k2866206 |
+eat_jingogae | 진고개식당 | Jingogae Sikdang | pyeongchang | food | 37.70273,128.60241 | 강원 평창군 진부면 진고개로 406-4 | boribap | 매일 11:30~20:00 (마지막 주문 19:00) | 11.5,20 |  |  |  | k2793338 |
 """
