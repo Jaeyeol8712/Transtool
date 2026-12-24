@@ -354,6 +354,9 @@
     var ph = el.getAttribute('placeholder') || '';
     if (/\d{5,}/.test(ph)) el.setAttribute('placeholder', ph.replace(/\d{5,}/g, function (d) { return (+d).toLocaleString(); }));
     var t = labelOf(el), un = el.parentElement.querySelector('.unit'), u = un ? un.textContent.trim() : '';
+    if (!un && el.type !== 'checkbox' && el.offsetWidth > 130) {   /* 2026-12-24 E8: 단위를 칸 안에 크게 */
+      if (/만 ?원/.test(t)) el.classList.add('at-u-man'); else if (/(?:^|[\s(,·])원(?=[),]|$)/.test(t)) el.classList.add('at-u-won');
+    }
     var isWon = u ? u === '원' : /(?:^|[\s(,·])원(?=[),]|$)/.test(t) && !/만 ?원|원\/|\/원/.test(t);
     if (!isWon) return;
     var r = null;
@@ -366,6 +369,32 @@
     el.addEventListener('input', show); el.addEventListener('change', show);
     document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('button') && box.contains(e.target)) setTimeout(show, 0); });
     show();
+  });
+
+  /* 2026-12-24 E9: 고르는 자리에 어려운 말 풀이 한 줄. 문자열은 칸 아래, 묶음은 고른 것에 따라 바뀐다 */
+  var pg = location.pathname.replace(/^\/|\.html$/g, ''), TIP = {
+    loan_calculator: { principal: '빌리는 돈', method: { equal_payment: '매달 내는 돈(원금+이자)이 같아요', equal_principal: '원금을 똑같이 나눠 갚아 매달 내는 돈이 줄어요', lump_sum: '매달 이자만 내고 끝나는 날 원금을 한 번에 갚아요' } },
+    loan_refinance_calculator: { lrF: '정한 날보다 먼저 갚을 때 내는 수수료' },
+    prepayment_penalty_calculator: { amount: '정한 날보다 먼저 갚는 돈' },
+    dsr_calculator: { oldLoan: '1년 동안 갚는 원금과 이자를 더한 돈', newLoan: '1년 동안 갚을 원금과 이자를 더한 돈' },
+    ltv_calculator: { priorDebt: '이 집에 먼저 잡혀 있는 빚과 세입자 보증금' },
+    car_installment_calculator: { ciD: '살 때 먼저 내는 돈' },
+    deposit_interest_calculator: { diT: { '단리': '처음 넣은 돈에만 이자가 붙어요', '월복리': '매달 붙은 이자에도 이자가 붙어요' } },
+    jeonwolse_conversion_calculator: { jwRate: '보증금을 월세로 바꿀 때 쓰는 1년 비율' },
+    four_insurance_calculator: { fiPay: '세금을 떼기 전 월급에서 식대 같은 비과세를 뺀 돈' },
+    freelancer_tax_calculator: { preTax: '돈을 받을 때 미리 떼인 세금', expRate: '번 돈에서 쓴 돈으로 인정해 주는 비율' },
+    property_tax_calculator: { ptPrice: '나라에서 매기는 집값. 실제 사고파는 값과 달라요' },
+    comprehensive_property_tax_calculator: { cpPrice: '나라에서 매기는 집값. 실제 사고파는 값과 달라요' },
+    capital_gains_tax_calculator: { cgExp: '집을 사고팔 때 쓴 돈으로 인정되는 비용' },
+    vat_calculator: { vtMode: { 0: '부가세 10%가 빠진 금액을 넣어요', 1: '부가세 10%가 들어 있는 금액을 넣어요' } },
+    monthly_rent_tax_credit_calculator: { mrPay: '1년 급여에서 비과세를 뺀 돈' }, medical_expense_tax_credit_calculator: { mePay: '1년 급여에서 비과세를 뺀 돈' }, pension_savings_tax_credit_calculator: { psPay: '1년 급여에서 비과세를 뺀 돈' }
+  }[pg] || {};
+  Object.keys(TIP).forEach(function (id) {
+    var el = document.getElementById(id), v = TIP[id]; if (!el) return;
+    var p = document.createElement('p'); p.className = 'at-tip'; p.id = 'tip-' + id; after(el, p); el.setAttribute('aria-describedby', p.id);
+    if (typeof v === 'string') { p.textContent = v; return; }
+    var set = function () { var o = el.options[el.selectedIndex]; p.textContent = v[el.value] || (o && v[o.textContent.trim()]) || v[el.selectedIndex] || ''; };
+    el.addEventListener('change', set); set();
   });
 
   var btn = null;
@@ -609,26 +638,34 @@
   if (!crumb || !h1 || !doc.querySelector('main, article') || doc.body.classList.contains('hub2') || /^\/(index|search|404|sitemap|about|privacy|terms|contact|editorial|story|klink)?(\.html|\/|$)/.test(location.pathname)) return;
   var box = doc.createElement('div'); box.className = 'at-do';
   var name = doc.title.split(' | ')[0].split(' — ')[0].trim(), path = location.pathname;
-  var btn = function (label, html, f) { var b = doc.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', label); b.title = label; b.innerHTML = html; b.addEventListener('click', function () { f(b); }); box.appendChild(b); return b; };
+  var btn = function (label, short, html, f) { var b = doc.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', label); b.title = label; b.innerHTML = html + '<small aria-hidden="true">' + short + '</small>'; b.addEventListener('click', function () { f(b); }); box.appendChild(b); return b; };
   var root = doc.documentElement;
-  var g = btn('글자 크게', '<span aria-hidden="true">가</span>', function (b) {
+  var g = btn('글자 크게', '글자 크게', '<span aria-hidden="true">가</span>', function (b) {
     var on = root.classList.toggle('at-big'); b.setAttribute('aria-pressed', on); try { on ? localStorage.setItem('at_big', '1') : localStorage.removeItem('at_big'); } catch (e) {} ev('text_big', { on: on ? 1 : 0 });
   });
   g.setAttribute('aria-pressed', root.classList.contains('at-big'));
   var has = saved.some(function (x) { return x.u === path; });
-  var s = btn('나중에 볼 글로 담기', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>', function (b) {
+  var s = btn('나중에 볼 글로 담기', '담기', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>', function (b) {
     var a = (get('at_saved') || []).filter(function (x) { return x.u !== path; }), on = b.getAttribute('aria-pressed') !== 'true';
     if (on) a.unshift({ u: path, n: name, t: Date.now() });
     put('at_saved', a.length ? a.slice(0, 50) : null); b.setAttribute('aria-pressed', on); say(on ? '홈에서 다시 볼 수 있어요' : '담기를 풀었어요'); ev('article_save', { on: on ? 1 : 0 });
   });
   s.setAttribute('aria-pressed', has);
-  btn('공유하기', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M6 12v7h12v-7"/></svg>', function () {
+  btn('공유하기', '공유', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M6 12v7h12v-7"/></svg>', function () {
     var u = location.origin + path; ev('article_share', { method: navigator.share ? 'share' : 'copy' });
     if (navigator.share) { navigator.share({ title: name, url: u }).catch(function () {}); return; }
     var done = function () { say('링크를 복사했어요'); };
     if (navigator.clipboard) navigator.clipboard.writeText(u).then(done, function () { say(u); }); else say(u);
   });
   crumb.appendChild(box);
+
+  /* 2026-12-24 F15: 글 끝에 '틀린 정보 알리기' — 메일 제목에 글 이름과 주소를 채워 준다 */
+  var end = doc.querySelector('.at-layout main') || doc.querySelector('.at-layout article');
+  if (end) {
+    var rp = doc.createElement('p'), ra = doc.createElement('a'); rp.className = 'at-report'; ra.textContent = '틀린 정보 알리기';
+    ra.href = 'mailto:aroundtool2026@gmail.com?subject=' + encodeURIComponent('[정보 오류] ' + name) + '&body=' + encodeURIComponent('페이지: ' + location.origin + path + '\n틀린 부분: \n맞는 내용(근거가 있으면 함께): \n');
+    ra.addEventListener('click', function () { ev('report_error', {}); }); rp.appendChild(ra); end.appendChild(rp);
+  }
 })();
 
 /* 2026-12-23 대표 컨펌 F2: 검색창을 누르면 자동 후보를 받는다 */
@@ -636,7 +673,7 @@
   var on = function (e) {
     var i = e.target; if (!i.matches || !i.matches('input[name="q"][type="search"]')) return;
     document.removeEventListener('focusin', on);
-    var s = document.createElement('script'); s.src = '/assets/suggest.js?v=1223'; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = '/assets/suggest.js?v=1224'; document.head.appendChild(s);
   };
   document.addEventListener('focusin', on);
 })();

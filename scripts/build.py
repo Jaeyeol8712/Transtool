@@ -363,7 +363,7 @@ FAQ_HOME = [
     ("어라운드툴은 어떤 사이트인가요?",
      "여행을 가볍게 준비하도록 돕는 사이트입니다. 가고 싶은 곳을 저장하면 날짜별 동선과 숙소 위치를 짜 주는 여행 플래너 K링크를 중심으로, 국내외 여행 코스 가이드, 광고·협찬을 배제하고 선정 근거를 밝힌 지역 맛집 기록, 환율·여행 경비 같은 계산기를 무료로 제공합니다. 회원가입 없이 모든 페이지를 이용할 수 있습니다."),
     ("K링크는 무엇인가요?",
-     "지도에서 가고 싶은 관광지·맛집을 저장하면 거리와 운영 시간을 따져 날짜별 동선과 숙소 위치를 추천하는 여행 일정 플래너입니다. 국내·해외 모두 실제 지도에서 고르고, 3D 버튼으로 건물을 입체로 볼 수 있습니다. 여행 가이드·맛집 기록과 서로 연결돼 있습니다."),
+     "지도에서 가고 싶은 관광지·맛집을 저장하면 거리와 운영 시간을 따져 날짜별 동선과 숙소 위치를 추천하는 여행 일정 플래너입니다. 국내·해외 모두 실제 지도에서 고릅니다. 여행 가이드·맛집 기록과 서로 연결돼 있습니다."),
     ("계산 결과를 그대로 믿어도 되나요?",
      "계산기는 최신 법령과 요율을 반영하지만 결과는 참고용 추정치이며 법적 효력이 없습니다. 각 계산기 페이지에 계산 기준과 공식을 적어 두었으니, 급여명세서·고지서·금융기관 안내와 함께 확인하세요."),
     ("맛집은 어떤 기준으로 고르나요?",
@@ -818,7 +818,8 @@ def gu_count(prefix):
 
 
 def region_count(rid):
-    return sum(gu_count(pre) for r, _, _, gus in FOOD_AREAS if r == rid for pre, _ in gus)
+    # 2026-12-24 U10: '겨울 메뉴'는 다른 구 가게를 다시 모은 것이라 빼야 맛집 화면·전체 수와 맞는다(서울 124 → 78)
+    return sum(gu_count(pre) for r, _, _, gus in FOOD_AREAS if r == rid for pre, _ in gus if pre != "seoul-winter")
 
 
 # 각 페이지의 최종 SEO 제목·설명
@@ -988,20 +989,20 @@ def crumbs_for(p):
     elif s == "gu":
         c += [("맛집", "/food.html"), (p["region_short"], f"/food.html#r-{p['region']}"), (p["gu"], None)]
     elif s == "tools":
-        c += [("생활툴", "/tools.html"), (p["group_name"], f"/tools.html#g-{p['group']}"), (p["name"], None)]
+        c += [("계산기", "/tools.html"), (p["group_name"], f"/tools.html#g-{p['group']}"), (p["name"], None)]
     elif s == "trip":
         c += [("여행", "/travel.html"), (p["name"], None)]
     elif s == "guide":
         c += [("가이드", "/etc.html"), (p["name"], None)]
     elif s == "connect":
         k = kind_of(p)
-        c += [("추천 모음", "/connect.html"), (KINDS[k], f"/connect.html#{k}"), (p["name"], None)]
+        c += [("추천", "/connect.html"), (KINDS[k], f"/connect.html#{k}"), (p["name"], None)]
     elif s == "test":
         c += [("여행", "/travel.html"), (p["name"], None)]
     elif s in ("info",):
         c += [(p["name"], None)]
-    elif s.startswith("hub-") or s == "util":
-        c += [(p["name"], None)]
+    elif s.startswith("hub-") or s == "util":   # 2026-12-24 U14: 길 표시는 메뉴 이름과 같게(제목·주소는 그대로)
+        c += [({"hub-food": "맛집", "hub-tools": "계산기", "hub-guide": "가이드", "hub-connect": "추천"}.get(s, p["name"]), None)]
     return c
 
 
@@ -1142,7 +1143,8 @@ def row(href, title, tag=None, tagcls="", cnt=None, cntcls="", date=None, new=Fa
 
 
 def is_new(date):
-    return date >= "2026-10-01"
+    # 2026-12-24 U11: 쓴 지 14일 안의 글만 새 글
+    return str(date) >= (datetime.now(timezone(timedelta(hours=9))) - timedelta(days=14)).strftime("%Y-%m-%d")
 
 
 GUIDE_LINKS = {  # 가이드 ↔ 계산기
@@ -2427,6 +2429,22 @@ def nx():
     return _NX
 
 
+def trip_dates():
+    """2026-12-24 F18: 여행 글 제목 아래에 최종 수정일. 이미 갖고 있는 날짜(dateModified)를 그대로 보여 주기만 한다."""
+    for f, p in PAGES.items():
+        if p["section"] != "trip" or not os.path.exists(f):
+            continue
+        s = open(f, encoding="utf-8").read()
+        t = re.sub(r'<p class="b-upd">.*?</p>', "", s)
+        i = t.find("<!-- /at:top -->")
+        m = re.compile(r'<div class="head[^"]*">\s*<div class="in">.*?</p>', re.S).search(t, i)
+        d = str(p.get("updated") or p["date"])
+        if m and m.end() - i < 4000:
+            t = t[:m.end()] + f'<p class="b-upd">최종 수정 <time datetime="{d}">{d.replace("-", ".")}</time></p>' + t[m.end():]
+        if t != s:
+            open(f, "w", encoding="utf-8").write(t)
+
+
 def link_phones():
     """2026-12-23 U5: 본문 전화번호를 누르면 걸리게."""
     import place_btns
@@ -3353,7 +3371,7 @@ def build_home():
     news = "".join(f'<li><a href="/{q["file"]}"><span class="t"><span class="ah-tag">{sec_tag[q["section"]]}</span><span class="tt">{esc(q.get("title") or q["name"])}</span></span>'
                    f'<time datetime="{up_time(q)[0]}">{up_time(q)[1]}</time></a></li>' for q in latest)
     ups = "".join(f'<li><a href="{u}"><span class="t">{esc(t)}</span><time datetime="{d}">{short_date(d)}</time></a></li>' for d, tag, t, u in UPDATES[:4])
-    faq_home = [(q, a if True else a.replace("국내·해외 모두 실제 지도에서 고르고, 3D 버튼으로 건물을 입체로 볼 수 있습니다. ", "")) for q, a in FAQ_HOME if not q.startswith(("계산 결과", "입력한 값"))]
+    faq_home = [(q, a) for q, a in FAQ_HOME if not q.startswith(("계산 결과", "입력한 값"))]
     faqs = "".join(f"<details><summary>{esc(q)}</summary><div class=\"a\"><p>{esc(a)}</p></div></details>" for q, a in faq_home)
     # ── 2026-11-12 대표 지시: 여행 중심 개편. K링크가 맨 위, 여행·맛집이 그다음, 계산기·추천·가이드는 여행을 돕는 서브 ──
     # ── 2026-12-14 대표 지시: 지역 칩 나열 대신 눈에 띄는 배너 박스(숫자 + 인기 여행지 + 국내·해외 전체 보기) ──
@@ -3416,7 +3434,7 @@ def build_home():
   {tsits}
 </section>
 <section class="ah-sec" aria-labelledby="ah-picks">
-  <div class="ah-head"><h2 id="ah-picks">여행 추천</h2><a href="/connect.html">전체 {len(SHOP_LIVE)}개</a></div>
+  <div class="ah-head"><h2 id="ah-picks">여행 상품 고르기</h2><a href="/connect.html#travel">전체 {len(trav or SHOP_LIVE)}개</a></div>
   <ul class="ah-picks">{picks}</ul>
 </section>
 <div class="ah-row">
@@ -3519,7 +3537,7 @@ def shop_do(n, m, gu, tel, f=""):
     q = ((c.group(0) if c else gu) + " " + re.sub(r"\s*\(.*?\)", "", n)).strip()
     return ('<span class="at-gu-do">' + (f'<a href="tel:{tel.replace("-", "")}" data-nx="tel" aria-label="{esc(n)} 전화하기">전화</a>' if tel else "")
             + f'<a href="{esc(place_btns._map(q))}" data-nx="map" target="_blank" rel="noopener nofollow" aria-label="{esc(n)} 지도에서 보기">지도</a>'
-            + (f'<a href="/klink/#{shop_of(n, f)["id"]}" data-nx="klink" aria-label="{esc(n)} K링크에서 보기">K링크</a>' if shop_of(n, f) else "") + "</span>")
+            + (f'<a href="/klink/#{shop_of(n, f)["id"]}" data-nx="klink" aria-label="{esc(n)} 일정에 담기">일정에 담기</a>' if shop_of(n, f) else "") + "</span>")
 
 
 def build_gu_hub(p):
@@ -4111,6 +4129,13 @@ def build_suggest(items):
         pop = json.load(open(os.path.join(ROOT, "scripts/hub_popular.json"), encoding="utf-8"))["impressions"]
     except Exception:
         pop = {}
+    try:   # 2026-12-24 F17: 사이트 검색용 K링크 장소(해외 포함)
+        kp = json.load(open(os.path.join(ROOT, "scripts/klink/build/places.json"), encoding="utf-8"))
+        sp = json.load(open(os.path.join(ROOT, "story/places.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "story/places.json")) else {}
+        sp.update({q["id"]: [q["n"].get("ko") or q["n"].get("en"), q["r"]] for q in kp})   # 이야기 쪽 목록에는 맛집이 있고 해외가 없다
+        write("assets/search-places.json", json.dumps(sp, ensure_ascii=False, separators=(",", ":")))
+    except FileNotFoundError:
+        pass
     keep.sort(key=lambda x: -pop.get(x[1].strip("/").replace(".html", ""), 0))
     write("assets/suggest.json", json.dumps(keep, ensure_ascii=False, separators=(",", ":")))
 
@@ -4190,6 +4215,7 @@ def main():
     inject_klink_course()
     inject_klink_preview()
     link_phones()
+    trip_dates()
     build_home()
     build_food_hub()
     build_tools_hub()

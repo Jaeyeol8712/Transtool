@@ -41,6 +41,9 @@
     for (i = 1; i <= a.length; i++) { var d = p[0], low = p[0] = i; for (j = 1; j <= b.length; j++) { var t = p[j]; p[j] = Math.min(p[j] + 1, p[j - 1] + 1, d + (a[i - 1] === b[j - 1] ? 0 : 1)); d = t; if (p[j] < low) low = p[j]; } if (low > max) return max + 1; }
     return p[b.length];
   };
+  var low = function (s) { return String(s).toLowerCase(); };
+  /* 2026-12-24 F17: 사람들이 부르는 이름 → 사이트에 있는 이름. n 이 있으면 따로 쓴 글이 없어 가까운 곳을 보여 준다 */
+  var NICK = [[/^(남산|서울|엔서울|n서울)타워$/, '남산서울타워'], [/^(롯데타워|서울스카이|시그니엘)$/, '롯데월드타워'], [/^(usj|유니버설(스튜디오)?(재팬|오사카)?|오사카유니버설(스튜디오)?)$/, '유니버설 스튜디오 재팬', '오사카'], [/^(도쿄디즈니(랜드|씨)?|디즈니(랜드|씨))$/, '도쿄 디즈니리조트', '도쿄'], [/^(대구|83)타워$/, '이월드'], [/^광화문(광장)?$/, '경복궁'], [/^(63빌딩|63스퀘어)$/, '여의도', '서울'], [/^(에버랜드|캐리비안베이)$/, '', '수원']];
   /* 같은 뜻으로 쓰는 말: 어느 쪽으로 쳐도 둘 다 찾는다 */
   var SAME = [['렌트카', '렌터카'], ['까페', '카페'], ['후쿠오까', '후쿠오카'], ['오사까', '오사카'], ['교오토', '교토'], ['동경', '도쿄'], ['싱가폴', '싱가포르'], ['푸켓', '푸껫'], ['북해도', '홋카이도', '삿포로'], ['대만', '타이베이'], ['장가계', '장자제'],
     ['청도맥주', '칭다오'], ['복비', '중개보수'], ['월급', '실수령'], ['최저시급', '최저임금'], ['시급', '최저임금'], ['디데이', '날짜계산'], ['떡볶기', '떡볶이'], ['여비', '경비'], ['비용', '경비'], ['가볼만한곳', '명소'], ['볼거리', '명소'], ['놀거리', '명소'], ['숙소', '호텔'], ['환전', '환율'], ['먹거리', '맛집'], ['공휴일', '연휴'], ['띄어쓰기', '맞춤법'], ['글자수', '글자수세기'], ['몸무게', 'bmi'], ['비만도', 'bmi'], ['로또', '복권']];
@@ -49,13 +52,13 @@
   var WEAK = { '추천': 1, '정리': 1, '후기': 1, '가격': 1, '비용': 1, '여행': 1, '맛집': 1, '계산기': 1, '계산': 1, '코스': 1, '일정': 1, '방법': 1, '국내': 1, '해외': 1 };
 
   var get = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
-  Promise.all([get('/assets/search-index.json'), get('/story/places.json')]).then(function (R) {
+  Promise.all([get('/assets/search-index.json'), get('/assets/search-places.json')]).then(function (R) {
     var items = R[0], PL = R[1] || {};
     if (!items) { info.textContent = '검색을 불러오지 못했어요. 잠시 뒤 다시 해 주세요.'; return; }
     var reg = {}, docs = [];
     items.forEach(function (it) { if (it.r) reg[it.r] = it.n; });
-    items.forEach(function (it) { docs.push({ t: it.t, u: it.u, d: it.d || '', s: it.s, h: it.h, a: norm(it.t), b: norm(it.t + ' ' + it.k + ' ' + (it.d || '')) }); });
-    Object.keys(PL).forEach(function (id) { var x = PL[id], n = reg[x[1]] || ''; docs.push({ t: x[0], u: '/klink/#' + id, d: n ? n + ' · K링크 지도에서 보기' : 'K링크 지도에서 보기', s: 'K링크 장소', a: norm(x[0]), b: norm(x[0] + ' ' + n), p: 1, r: x[1] }); });
+    items.forEach(function (it) { docs.push({ t: it.t, u: it.u, d: it.d || '', s: it.s, h: it.h, a: norm(it.t), b: norm(it.t + ' ' + it.k + ' ' + (it.d || '')), w: low(it.t + ' ' + it.k + ' ' + (it.d || '')) }); });
+    Object.keys(PL).forEach(function (id) { var x = PL[id], n = reg[x[1]] || ''; docs.push({ t: x[0], u: '/klink/#' + id, d: n ? n + ' · K링크 지도에서 보기' : 'K링크 지도에서 보기', s: 'K링크 장소', a: norm(x[0]), b: norm(x[0] + ' ' + n), w: low(x[0] + ' ' + n), p: 1, r: x[1] }); });
     /* 낱말 모음(오타 찾기·붙여 쓴 말 나누기) */
     var W = {};
     items.forEach(function (it) { (it.t + ' ' + it.k).split(/[^0-9A-Za-z가-힣]+/).forEach(function (w) { w = norm(w); if (w.length > 1) W[w] = (W[w] || 0) + 1; }); });
@@ -89,7 +92,8 @@
     var theme = null, rest = q;
     TH.some(function (x) { if (x[1].test(q)) { theme = x[0]; rest = q.replace(x[1], ' '); return true; } return false; });
     if (theme) { rest = rest.replace(/갈 ?만한 ?곳|가볼 ?만한 ?곳|갈만한데|여행지|여행|곳|추천|코스|장소|국내|해외/g, ' ').replace(/\s+/g, ' ').trim(); if (/^[은는이가을를에서로의과와랑]$/.test(rest)) rest = ''; }
-    var src = theme && rest ? rest : q;
+    var src = theme && rest ? rest : q, near = '', nick = '';
+    NICK.some(function (x) { if (x[0].test(norm(q))) { nick = x[1] || x[2]; near = x[1] ? '' : x[2]; src = nick; return true; } return false; });
     if (/^[A-Za-z\s]+$/.test(q) && !df(norm(q))) { var h = hangul(q); if (/^[가-힣\s]+$/.test(h)) { src = h; fixed = true; } }
     /* '강릉 1박2일'처럼 숫자로 시작하는 말은 앞뒤 띄어쓰기를 가리지 않는다 */
     var terms = parse(src.replace(/(\d)\s*박\s*(\d)\s*일/g, '$1박$2일'));
@@ -99,9 +103,11 @@
     var full = norm(terms.join(''));
     var score = function (d) {
       if (!main || at(d.b, main) < 0) return 0;
+      if (RN[main] && !(ALT[main] || [main]).some(function (w) { return d.w.indexOf(w) >= 0; })) return 0;   /* '다낭'이 '밤바다 낭만포차'에 걸리지 않게 */
       var s = 0; terms.forEach(function (t) { var i = at(d.a, t); if (i >= 0) s += wt[t] * (i === 0 ? 3.4 : 3); else if (at(d.b, t) >= 0) s += wt[t]; });
       if (d.a === full || d.a === main) s += 6; else if (d.a.indexOf(full) >= 0) s += 3;
       if (d.p) s *= .8;
+      if (terms.length === 1 && RN[main] && d.u === '/travel-' + RN[main] + '.html') s += 30;   /* F16: 지역 이름만 넣으면 그 지역 여행 글이 맨 위 */
       return s;
     };
     var hits = docs.map(function (d) { return { d: d, s: score(d) }; }).filter(function (x) { return x.s > 0; });
@@ -123,7 +129,7 @@
       var C = {}; hits.forEach(function (x) { var k = kind(x.d); C[k] = (C[k] || 0) + 1; });
       var show = hits.filter(function (x) { return cur === '전체' || kind(x.d) === cur; }), pc = 0;
       if (cur === '전체') show = show.filter(function (x) { return !x.d.p || ++pc <= 6; });     /* 장소는 6곳만 먼저, 나머지는 장소 칩에서 */
-      info.innerHTML = '<b>' + esc(fixed ? terms.join(' ') : q) + '</b> ' + hits.length.toLocaleString() + '건' + (fixed ? ' <span class="fx">‘' + esc(q) + '’로 찾은 결과</span>' : '');
+      info.innerHTML = '<b>' + esc(nick || (fixed ? terms.join(' ') : q)) + '</b> ' + hits.length.toLocaleString() + '건' + (near ? ' <span class="fx">‘' + esc(q) + '’ 글은 없어 가까운 ' + esc(near) + '을 보여 드려요</span>' : fixed || nick ? ' <span class="fx">‘' + esc(q) + '’ 검색 결과</span>' : '');
       if (tabs) { var ks = ORDER.filter(function (k) { return C[k]; }); tabs.innerHTML = ks.length > 1 ? ['전체'].concat(ks).map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === cur) + '">' + k + (k === '전체' ? '' : ' <i>' + C[k].toLocaleString() + '</i>') + '</button>'; }).join('') : ''; }
       if (!hits.length) { box.innerHTML = '<li class="at-empty"><b>찾은 글이 없어요</b><span>지역이나 음식 이름만 짧게 넣어 보세요</span><span class="tr">' + ['오사카 여행', '환율', '부산 맛집', '연봉 실수령액'].map(function (w) { return '<a href="/search.html?q=' + encodeURIComponent(w) + '">' + w + '</a>'; }).join('') + '</span></li>'; return; }
       box.innerHTML = show.slice(0, lim).map(function (x) { return '<li><a href="' + esc(x.d.u) + '"><span class="u">' + esc(kind(x.d)) + '</span><b>' + mk(x.d.t) + '</b>' + (x.d.d ? '<small>' + mk(x.d.d) + '</small>' : '') + '</a></li>'; }).join('') +
@@ -140,7 +146,7 @@
       get(API + (before ? '?before=' + encodeURIComponent(before) : '')).then(function (j) {
         var a = (j && j.data) || []; st = st.concat(a);
         if (a.length === 20 && ++seen < 5) return more(a[19].created_at);
-        var add = st.map(function (x) { return { t: x.title, u: '/story/?id=' + x.id, d: '', s: '이야기', a: norm(x.title), b: norm(x.title + ' ' + (reg[x.region] || '')) }; })
+        var add = st.map(function (x) { return { t: x.title, u: '/story/?id=' + x.id, d: '', s: '이야기', a: norm(x.title), b: norm(x.title + ' ' + (reg[x.region] || '')), w: low(x.title + ' ' + (reg[x.region] || '')) }; })
           .map(function (d) { return { d: d, s: score(d) * .9 }; }).filter(function (x) { return x.s > 0; });
         if (add.length) { hits = hits.concat(add).sort(function (a, b) { return b.s - a.s; }); draw(); }
       });

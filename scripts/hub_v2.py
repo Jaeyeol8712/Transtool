@@ -181,7 +181,7 @@ def food(h):
         if cur is None or '전체 보기' not in r or not c:
             continue
         gu = re.search(r'class="tag[^"]*">([^<]+)', r).group(1)
-        if '메뉴' in gu:
+        if '메뉴' in gu or c.group(1) == '0':   # 12-24 U10: '광주 남구 0곳'처럼 빈 버튼은 넣지 않는다
             continue
         cur[1].append((gu, re.search(r'href="([^"]+)"', r).group(1), f'{c.group(1)}곳'))
     groups = [g for g in groups if g[1]]

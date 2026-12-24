@@ -17,6 +17,8 @@
     L.forEach(function (x, i) {
       var k = only ? x.c.indexOf(n) : x.n.indexOf(n), s = -1;
       if (k === 0) s = 3; else if (k > 0) s = 2; else if (!only && w.length > 1 && w.every(function (y) { return x.n.indexOf(y) >= 0; })) s = 1.5;
+      if (k > 0 && !only && x.t.toLowerCase().indexOf(q.trim().toLowerCase()) < 0 && !/\s/.test(q.trim()) && q.length < 4) s = -1;   /* '다낭' ≠ 밤바다 낭만 */
+      if (s === 3 && x.s === '여행' && /^\/travel-[a-z]+\.html$/.test(x.u) && n.length > 1) s = 3.6;   /* 12-24 F16: 지역 여행 글을 먼저 */
       if (s > 0) o.push({ x: x, s: s + (x.s === 'K링크' ? -.6 : 0) - Math.min(.5, x.n.length / 60) - i / 4000 });
     });
     return o.sort(function (a, b) { return b.s - a.s; }).slice(0, 7).map(function (y) { return y.x; });

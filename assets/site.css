@@ -2239,7 +2239,7 @@ html.at-big body.b #at-main main main{zoom:1}
 .at-gu-list li:has(.at-gu-do) .x{grid-column:1}
 .at-gu-list .at-gu-do{grid-column:2;grid-row:1/3}
 .at-gu-do{display:flex;gap:6px}
-@media(max-width:480px){.at-gu-list li:has(.at-gu-do a:nth-child(3)) .at-gu-do{grid-column:1/-1;grid-row:3;margin-top:6px}}
+@media(max-width:480px){.at-gu-list li:has(.at-gu-do a:nth-child(2)) .at-gu-do{grid-column:1/-1;grid-row:3;margin-top:6px}}
 .at-prose .at-gu-do a{display:grid;place-items:center;min-width:46px;min-height:40px;padding:0 10px;border:1px solid var(--at-line);border-radius:10px;background:var(--at-surface);color:var(--at-brand)!important;font-size:14px;font-weight:700;text-decoration:none!important}
 .at-page-head .meta a,.at-box a:not([class]){color:var(--at-brand)}
 /* 2026-12-23 대표 컨펌 T4 홈 짧게 · T5 겹친 목록 빼기 · F2 검색 자동 후보 */
@@ -2283,3 +2283,18 @@ body .hub-list.all a:is(.nc,.nm),body .hub-list a:is(.nc,.nm),body .hub-tiles.al
 body .hub-more[style*="none"]{display:none!important}
 @media(min-width:44rem){body .ah-regs li:has(.is-all){grid-column:1/-1}}
 html body .at-list .t .n{vertical-align:-3px!important;position:static}
+
+/* 2026-12-24 업무판: U12 글 위 버튼 이름 · F15 틀린 정보 알리기 · F18 최종 수정일 · E8 금액 단위 · E9 말 풀이 */
+html body .at-do button{width:auto;min-width:46px;height:46px;padding:4px 4px 2px;border-radius:12px;grid-template-rows:24px auto;gap:1px}
+html body .at-do button small{font:600 12px/1.2 var(--at-font);color:var(--at-sub);white-space:nowrap}
+html body .at-do button[aria-pressed=true] small{color:var(--at-brand)}
+html body .at-report{margin:24px 0 8px!important;text-align:center}
+html body .at-report a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--at-line);border-radius:999px;background:var(--at-surface);color:var(--at-ink)!important;font-size:14px;font-weight:600;text-decoration:none!important}
+html body .at-content>.head p.b-upd,html body.b .at-content>.head p.b-upd{margin:8px 0 0!important;font-size:13px!important;line-height:1.5!important;color:var(--at-sub)!important}
+html body :is(.at-tool,.app) input.at-u-won,html body :is(.at-tool,.app) input.at-u-man{background-repeat:no-repeat!important;background-position:right 14px center!important;appearance:textfield;-moz-appearance:textfield}
+html body :is(.at-tool,.app) input.at-u-won{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='24'%3E%3Ctext x='20' y='18' text-anchor='end' font-family='Pretendard,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif' font-size='17' font-weight='700' fill='%23475569'%3E%EC%9B%90%3C/text%3E%3C/svg%3E")!important;padding-right:44px!important}
+html body :is(.at-tool,.app) input.at-u-man{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='24'%3E%3Ctext x='44' y='18' text-anchor='end' font-family='Pretendard,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif' font-size='17' font-weight='700' fill='%23475569'%3E%EB%A7%8C %EC%9B%90%3C/text%3E%3C/svg%3E")!important;padding-right:68px!important}
+html body :is(.at-tool,.app) :is(.at-u-won,.at-u-man)::-webkit-inner-spin-button,html body :is(.at-tool,.app) :is(.at-u-won,.at-u-man)::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+html body .at-content .head .n .nb{display:inline-block}
+html body .at-tool .at-tip{margin:-6px 2px 16px!important}
+html body .at-tip{margin:6px 0 0;font-size:14px!important;line-height:1.5!important;color:var(--at-sub)!important;word-break:keep-all}
