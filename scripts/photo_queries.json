@@ -4376,5 +4376,113 @@
  "p24-cj-sangdang": [
   "Sangdangsanseong Cheongju",
   "Sangdang fortress"
+ ],
+ "s24-sp-clock": [
+  "Sapporo Clock Tower",
+  "Sapporo tokeidai"
+ ],
+ "s24-sp-susukino": [
+  "Susukino Sapporo night",
+  "Ganso Sapporo Ramen Yokocho"
+ ],
+ "s24-sp-orgel": [
+  "Otaru Music Box Museum",
+  "Otaru Orgel Doh"
+ ],
+ "s24-sp-jogai": [
+  "Sapporo Jogai Market",
+  "Sapporo Curb Market"
+ ],
+ "s24-fk-station": [
+  "JR Hakata City station",
+  "Hakata Station building"
+ ],
+ "s24-fk-canal": [
+  "Canal City Hakata",
+  "Canal City Fukuoka"
+ ],
+ "s24-fk-yatai": [
+  "Nakasu yatai Fukuoka",
+  "Fukuoka yatai food stalls"
+ ],
+ "s24-fk-omotesando": [
+  "Dazaifu Omotesando street",
+  "Dazaifu Starbucks street"
+ ],
+ "s24-fk-kyuhaku": [
+  "Kyushu National Museum",
+  "Kyushu National Museum building"
+ ],
+ "s24-fk-tenjin": [
+  "Tenjin underground shopping mall Fukuoka",
+  "Tenjin Chikagai"
+ ],
+ "s24-mp-cable": [
+  "Mokpo Marine Cable Car",
+  "Mokpo cable car"
+ ],
+ "s24-mp-yudal": [
+  "Yudalsan Mokpo",
+  "Yudal mountain Mokpo"
+ ],
+ "s24-mp-modern": [
+  "Mokpo Modern History Museum",
+  "Former Japanese Consulate in Mokpo"
+ ],
+ "s24-mp-gatbawi": [
+  "Gatbawi Mokpo",
+  "Gatbawi Rock Mokpo"
+ ],
+ "s24-mp-port": [
+  "Mokpo harbor view",
+  "Mokpo city"
+ ],
+ "s24-hc-trout": [
+  "Hwacheon Sancheoneo Ice Festival",
+  "Hwacheon ice fishing festival"
+ ],
+ "s24-hc-paro": [
+  "Paroho Hwacheon",
+  "Lake Paro Hwacheon"
+ ],
+ "s24-hc-town": [
+  "Hwacheon Gangwon",
+  "Hwacheon river"
+ ],
+ "s24-gs-rail": [
+  "Gyeongam-dong railroad village Gunsan",
+  "Gunsan railroad town"
+ ],
+ "s24-gs-dongguksa": [
+  "Dongguksa Gunsan",
+  "Dongguksa temple"
+ ],
+ "s24-gs-seonyudo": [
+  "Seonyudo Gunsan",
+  "Seonyudo island beach"
+ ],
+ "s24-ph-homigot": [
+  "Homigot Pohang",
+  "Homigot hand sculpture"
+ ],
+ "s24-ph-guryongpo": [
+  "Guryongpo Japanese house street",
+  "Guryongpo Pohang"
+ ],
+ "s24-ph-jukdo": [
+  "Jukdo Market Pohang",
+  "Pohang Jukdo fish market"
+ ],
+ "s24-pc-fir": [
+  "Woljeongsa fir forest",
+  "Woljeongsa forest path"
+ ],
+ "s24-pc-sheep": [
+  "Daegwallyeong sheep ranch",
+  "Daegwallyeong Sheep Farm winter"
+ ],
+ "s24-pc-sangwonsa": [
+  "Sangwonsa Pyeongchang",
+  "Sangwonsa Odaesan"
  ]
 }
