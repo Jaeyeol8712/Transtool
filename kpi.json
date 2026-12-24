@@ -233,7 +233,7 @@
    "position": 17.9
   }
  ],
- "made": "2026-12-24T02:25:26.543Z",
+ "made": "2026-12-24T03:10:51.666Z",
  "range": "2026-12-17 ~ 2026-12-23",
  "prevRange": "2026-12-10 ~ 2026-12-16",
  "cur": {
@@ -2786,6 +2786,627 @@
     "avgSec": 0,
     "engRate": 0,
     "bounce": 100
+   }
+  ]
+ },
+ "geo": {
+  "range": "2026-12-22 ~ 2026-12-24",
+  "byDate": {
+   "20261222": [
+    {
+     "country": "South Korea",
+     "sessions": 120,
+     "users": 110,
+     "avgSec": 66,
+     "engRate": 71.7
+    },
+    {
+     "country": "China",
+     "sessions": 11,
+     "users": 11,
+     "avgSec": 0,
+     "engRate": 0
+    },
+    {
+     "country": "United States",
+     "sessions": 9,
+     "users": 9,
+     "avgSec": 9,
+     "engRate": 33.3
+    },
+    {
+     "country": "Hong Kong",
+     "sessions": 2,
+     "users": 1,
+     "avgSec": 3,
+     "engRate": 50
+    },
+    {
+     "country": "Sweden",
+     "sessions": 2,
+     "users": 2,
+     "avgSec": 7,
+     "engRate": 100
+    },
+    {
+     "country": "Vietnam",
+     "sessions": 2,
+     "users": 1,
+     "avgSec": 0,
+     "engRate": 0
+    },
+    {
+     "country": "Ireland",
+     "sessions": 1,
+     "users": 1,
+     "avgSec": 0,
+     "engRate": 0
+    },
+    {
+     "country": "Japan",
+     "sessions": 1,
+     "users": 1,
+     "avgSec": 22,
+     "engRate": 100
+    }
+   ],
+   "20261223": [
+    {
+     "country": "South Korea",
+     "sessions": 115,
+     "users": 91,
+     "avgSec": 72,
+     "engRate": 67.8
+    },
+    {
+     "country": "United States",
+     "sessions": 30,
+     "users": 30,
+     "avgSec": 0,
+     "engRate": 3.3
+    },
+    {
+     "country": "Germany",
+     "sessions": 9,
+     "users": 9,
+     "avgSec": 0,
+     "engRate": 0
+    },
+    {
+     "country": "China",
+     "sessions": 8,
+     "users": 8,
+     "avgSec": 0,
+     "engRate": 0
+    },
+    {
+     "country": "Hong Kong",
+     "sessions": 3,
+     "users": 3,
+     "avgSec": 0,
+     "engRate": 0
+    },
+    {
+     "country": "India",
+     "sessions": 3,
+     "users": 3,
+     "avgSec": 0,
+     "engRate": 0
+    },
+    {
+     "country": "Poland",
+     "sessions": 3,
+     "users": 3,
+     "avgSec": 0,
+     "engRate": 0
+    },
+    {
+     "country": "United Kingdom",
+     "sessions": 3,
+     "users": 3,
+     "avgSec": 0,
+     "engRate": 0
+    }
+   ],
+   "20261224": [
+    {
+     "country": "United States",
+     "sessions": 32,
+     "users": 32,
+     "avgSec": 0,
+     "engRate": 0
+    },
+    {
+     "country": "South Korea",
+     "sessions": 25,
+     "users": 21,
+     "avgSec": 52,
+     "engRate": 56
+    },
+    {
+     "country": "Germany",
+     "sessions": 3,
+     "users": 3,
+     "avgSec": 0,
+     "engRate": 0
+    },
+    {
+     "country": "Ireland",
+     "sessions": 2,
+     "users": 2,
+     "avgSec": 4,
+     "engRate": 50
+    },
+    {
+     "country": "Hong Kong",
+     "sessions": 1,
+     "users": 1,
+     "avgSec": 0,
+     "engRate": 0
+    },
+    {
+     "country": "India",
+     "sessions": 1,
+     "users": 1,
+     "avgSec": 0,
+     "engRate": 0
+    },
+    {
+     "country": "Netherlands",
+     "sessions": 1,
+     "users": 1,
+     "avgSec": 0,
+     "engRate": 0
+    },
+    {
+     "country": "Poland",
+     "sessions": 1,
+     "users": 1,
+     "avgSec": 0,
+     "engRate": 0
+    }
+   ]
+  },
+  "foreign": [
+   {
+    "country": "United States",
+    "city": "Chicago",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 34,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "Germany",
+    "city": "Frankfurt am Main",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 11,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "United States",
+    "city": "(not set)",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 9,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "United States",
+    "city": "",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 7,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "Hong Kong",
+    "city": "Hong Kong",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 4,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "China",
+    "city": "(not set)",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 3,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "China",
+    "city": "Beijing",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "1600x1600",
+    "sessions": 3,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "Poland",
+    "city": "Warsaw",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 3,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "United Kingdom",
+    "city": "London",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 3,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "United States",
+    "city": "Boardman",
+    "source": "facebook.com / referral",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "2000x2000",
+    "sessions": 3,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "United States",
+    "city": "Santa Clara",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 3,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "China",
+    "city": "Changsha",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 2,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "Hong Kong",
+    "city": "Hong Kong",
+    "source": "(direct) / (none)",
+    "device": "mobile",
+    "browser": "Safari (in-app)",
+    "screen": "440x956",
+    "sessions": 2,
+    "engaged": 1,
+    "sec": 3
+   },
+   {
+    "country": "India",
+    "city": "(not set)",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 2,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "Sweden",
+    "city": "Lulea",
+    "source": "facebook.com / referral",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "2000x2000",
+    "sessions": 2,
+    "engaged": 2,
+    "sec": 14
+   },
+   {
+    "country": "United States",
+    "city": "Aspen",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 2,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "United States",
+    "city": "Forest City",
+    "source": "facebook.com / referral",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "2000x2000",
+    "sessions": 2,
+    "engaged": 2,
+    "sec": 10
+   },
+   {
+    "country": "United States",
+    "city": "Forest City",
+    "source": "m.facebook.com / referral",
+    "device": "mobile",
+    "browser": "Safari",
+    "screen": "440x956",
+    "sessions": 2,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "United States",
+    "city": "Fort Worth",
+    "source": "m.facebook.com / referral",
+    "device": "mobile",
+    "browser": "Chrome",
+    "screen": "412x915",
+    "sessions": 2,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "Vietnam",
+    "city": "Ho Chi Minh City",
+    "source": "naver / organic",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "2731x1152",
+    "sessions": 2,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "(not set)",
+    "city": "(not set)",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "1920x1080",
+    "sessions": 1,
+    "engaged": 1,
+    "sec": 96
+   },
+   {
+    "country": "Canada",
+    "city": "Coquitlam",
+    "source": "bing / organic",
+    "device": "desktop",
+    "browser": "Edge",
+    "screen": "1366x768",
+    "sessions": 1,
+    "engaged": 1,
+    "sec": 15
+   },
+   {
+    "country": "China",
+    "city": "(not set)",
+    "source": "(direct) / (none)",
+    "device": "mobile",
+    "browser": "Android Webview",
+    "screen": "393x851",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "China",
+    "city": "Chengdu",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "China",
+    "city": "Guiyang",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "China",
+    "city": "Harbin",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "China",
+    "city": "Ili",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "China",
+    "city": "Qingdao",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "China",
+    "city": "Shanghai",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "China",
+    "city": "Shenzhen",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "China",
+    "city": "Suzhou",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "China",
+    "city": "Xilingol League",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "1600x1600",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 1
+   },
+   {
+    "country": "China",
+    "city": "Zhengzhou",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "China",
+    "city": "Zhuhai",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "France",
+    "city": "Marseille",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "Germany",
+    "city": "Berlin",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "India",
+    "city": "Hinganghat",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "India",
+    "city": "Kolkata",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "Ireland",
+    "city": "Dublin",
+    "source": "facebook.com / referral",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "2000x2000",
+    "sessions": 1,
+    "engaged": 1,
+    "sec": 7
+   },
+   {
+    "country": "Ireland",
+    "city": "Dublin",
+    "source": "m.facebook.com / referral",
+    "device": "mobile",
+    "browser": "Chrome",
+    "screen": "412x915",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
    }
   ]
  }
