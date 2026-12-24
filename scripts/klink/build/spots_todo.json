@@ -1,6 +1,6 @@
 {
- "done": 1030,
- "todo": 2552,
+ "done": 1038,
+ "todo": 2544,
  "regions": {
   "jeonju": [
    {
@@ -5043,11 +5043,6 @@
     "guide": false
    },
    {
-    "id": "tk_tsukiji",
-    "name": "츠키지 장외시장",
-    "guide": false
-   },
-   {
     "id": "tk_ramenst",
     "name": "도쿄역 라멘 스트리트",
     "guide": false
@@ -5112,11 +5107,6 @@
    {
     "id": "os_kizu",
     "name": "기즈 시장",
-    "guide": false
-   },
-   {
-    "id": "os_tsuruhashi",
-    "name": "쓰루하시 시장",
     "guide": false
    },
    {
@@ -5604,11 +5594,6 @@
     "guide": false
    },
    {
-    "id": "fk_nagahama",
-    "name": "나가하마 라멘 거리",
-    "guide": false
-   },
-   {
     "id": "fk_tenjinyatai",
     "name": "텐진 야타이",
     "guide": true
@@ -5726,11 +5711,6 @@
     "guide": false
    },
    {
-    "id": "sp_jogai",
-    "name": "삿포로 장외시장",
-    "guide": true
-   },
-   {
     "id": "sp_moerenuma",
     "name": "모에레누마 공원",
     "guide": false
@@ -5837,11 +5817,6 @@
    }
   ],
   "okinawa": [
-   {
-    "id": "ok_makishi",
-    "name": "마키시 공설시장",
-    "guide": false
-   },
    {
     "id": "ok_tsuboya",
     "name": "쓰보야 야치문 거리",
@@ -6113,11 +6088,6 @@
    }
   ],
   "beppu": [
-   {
-    "id": "bp_jigokumushi",
-    "name": "지옥찜 공방 간나와",
-    "guide": false
-   },
    {
     "id": "bp_umijigoku",
     "name": "우미지고쿠",
@@ -7186,11 +7156,6 @@
   ],
   "danang": [
    {
-    "id": "dn_conmarket",
-    "name": "꼰 시장",
-    "guide": false
-   },
-   {
     "id": "dn_church",
     "name": "다낭 대성당 (핑크 성당)",
     "guide": true
@@ -7223,11 +7188,6 @@
    {
     "id": "dn_banhxeo",
     "name": "반쎄오·넴루이",
-    "guide": false
-   },
-   {
-    "id": "dn_helio",
-    "name": "헬리오 야시장",
     "guide": false
    },
    {
