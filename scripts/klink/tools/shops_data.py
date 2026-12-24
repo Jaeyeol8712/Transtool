@@ -41,6 +41,7 @@ DISH = {   # 음식: (한국어, 영어, 중국어, 일본어)
     "pocha": ("포차·술집", "Korean pub", "韩式小酒馆", "ポチャ(居酒屋)"), "kebab": ("레바논식 케밥", "Lebanese kebab", "黎巴嫩烤肉卷", "レバノン式ケバブ"), "saltbread": ("소금빵", "Salt bread", "盐面包", "塩パン"), "italian": ("이탈리아 음식", "Italian", "意大利菜", "イタリア料理"), "jorim": ("생선조림", "Braised fish", "炖鱼", "魚の煮付け"), "makgeolli": ("막걸리빵", "Makgeolli bread", "米酒面包", "マッコリパン"), "daepae": ("대패삼겹살·시오야끼", "Thin-sliced pork belly", "薄切五花肉", "薄切りサムギョプサル"),
     "hongge": ("붉은대게 (홍게)", "Red snow crab", "红雪蟹", "紅ズワイガニ"), "hoe": ("회", "Sliced raw fish", "生鱼片", "刺身"), "unknown": ("음식점", "Restaurant", "餐厅", "飲食店"), "hotelres": ("호텔 레스토랑", "Hotel restaurant", "酒店餐厅", "ホテルレストラン"), "ppyeo": ("뼈구이", "Grilled pork bones", "烤猪骨", "骨焼き"), "donkkaseu": ("경양식 돈까스", "Korean-style pork cutlet", "韩式猪排", "韓国式とんかつ"),
     "jejuguk": ("장대국·각재기국·몸국", "Jeju fish soup, gulfweed soup", "济州鱼汤、马尾藻汤", "済州の魚スープ・モムクク"), "dombeguksu": ("고기국수·돔베고기", "Jeju pork noodle soup, boiled pork", "济州猪肉汤面、砧板白切肉", "コギグクス・トンベコギ"), "bunsik": ("집밥·분식", "Home-style and snack dishes", "家常菜、小吃", "家庭料理・粉食"), "heukdwaeji": ("흑돼지", "Jeju black pork", "济州黑猪肉", "黒豚"), "godeungeo": ("고등어회", "Raw mackerel", "鲭鱼生鱼片", "サバの刺身"),
+    "hallabulgogi": ("한라산불고기", "Hallasan bulgogi", "汉拿山烤肉", "漢拏山プルコギ"), "haemulramyeon": ("문어해물라면", "Octopus seafood ramyeon", "章鱼海鲜拉面", "タコ海鮮ラーメン"),
     "ssambap": ("우렁이쌈밥", "Snail ssambap (rice wraps)", "田螺包饭", "タニシのサムパプ"), "ori": ("오리탕", "Duck soup", "鸭汤", "鴨鍋"), "boribap": ("보리밥", "Barley rice with vegetables", "大麦饭", "麦ご飯"), "sushi": ("초밥", "Sushi", "寿司", "寿司"), "chocopie": ("수제 초코파이", "Handmade choco pies", "手工巧克力派", "手作りチョコパイ"), "panini": ("파니니·카페", "Panini, café", "帕尼尼、咖啡", "パニーニ・カフェ"), "tteokgalbi": ("떡갈비", "Tteokgalbi (grilled short rib patties)", "牛肉饼", "トッカルビ"), "gopchang": ("곱창", "Grilled beef intestines", "烤牛肠", "コプチャン"),
 }
 ROWS = """
@@ -210,4 +211,12 @@ eat_mosalmul | 모살물 | Mosalmul | jeju | food | 33.4998,126.5313? | 제주 �
 eat_mokhwa | 목화백화점 뽕뽕스넥 | Mokhwa Ppongppong Snack | jeju | food | 33.2483,126.561? | 제주 서귀포시 | bunsik | | | | | | |
 eat_nammaene | 남매네흑돼지 | Nammaene Heukdwaeji | jeju | food | 33.2483,126.561? | 제주 서귀포시 | heukdwaeji | | | | | pz | |
 eat_giheung | 기흥어물 | Giheung Eomul | jeju | food | 33.2483,126.561? | 제주 서귀포시 | godeungeo | | | | | pz | |
+eat_hamdeokhoechun | 함덕회춘 | Hamdeok Hoechun | jeju | food | 33.54313,126.66248 | 제주 제주시 조천읍 신북로 489 | hanjeong | 화~일 10:30~21:00 (준비시간 15:00~17:00) · 월 휴무 | 10.5,21 | 1 |  |  | k2854403 |
+eat_woljeongribbap | 월정리갈비밥 | Woljeongri Galbibap | jeju | food | 33.55489,126.79681 | 제주 제주시 구좌읍 월정7길 46 | heukdwaeji | 매일 11:00~19:30 (브레이크타임 14:30~17:00) | 11,19.5 |  |  |  | k2779435 |
+eat_geuriunbada | 그리운바다성산포 | Geuriun Bada Seongsanpo | jeju | food | 33.46989,126.92999 | 제주 서귀포시 성산읍 성산등용로 94 | godeungeo | 수~월 09:00~21:30 (마지막 주문 20:30) · 화 휴무 | 9,21.5 | 2 |  |  | k2859164 |
+eat_haewat | 해왓 | Haewat | jeju | food | 33.43852,126.91717 | 제주 서귀포시 성산읍 신고로 30-1 | galchi | 목~화 09:00~21:00 (마지막 주문 19:50) · 수 휴무 | 9,21 | 3 |  |  | k2755470 |
+eat_jejugwanghae | 제주광해 애월점 | Jeju Gwanghae Aewol | jeju | food | 33.48775,126.39043 | 제주 제주시 애월읍 애월해안로 867 | galchi | 매일 10:00~20:00 (마지막 주문 19:00, 재료 소진 시 조기 마감) | 10,20 |  |  |  | k2758900 |
+eat_ttungttanji | 뚱딴지 애월본점 | Ttungttanji Aewol | jeju | food | 33.47456,126.35468 | 제주 제주시 애월읍 부룡수길 17 | hallabulgogi | 매일 11:00~23:00 (마지막 주문 22:30) | 11,23 |  |  |  | k2870602 |
+eat_jungmun_ramyeon | 중문해물라면오빠네 본점 | Jungmun Haemul Ramyeon Oppane | jeju | food | 33.25836,126.40808 | 제주 서귀포시 일주서로 962 | haemulramyeon | 매일 10:00~20:30 (마지막 주문 20:00) | 10,20.5 |  |  |  | k2858991 |
+eat_jojoeun | 이조은식당 | Ijoeun Sikdang | jeju | food | 33.25511,126.41613 | 제주 서귀포시 천제연로 97 | galchi | 매일 08:30~22:00 | 8.5,22 |  |  |  | k2843955 |
 """

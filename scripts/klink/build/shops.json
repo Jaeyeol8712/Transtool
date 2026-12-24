@@ -8042,5 +8042,395 @@
 "src": [],
 "checked": "2026-12-24"
 }
+},
+{
+"id": "eat_hamdeokhoechun",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [
+1
+],
+"prem": false,
+"st": "제주 제주시 조천읍 신북로 489",
+"n": {
+"ko": "함덕회춘",
+"en": "Hamdeok Hoechun",
+"zh": "Hamdeok Hoechun",
+"ja": "Hamdeok Hoechun"
+},
+"d": {
+"ko": "한정식",
+"en": "Korean set meal",
+"zh": "韩定食",
+"ja": "韓定食"
+},
+"lat": 33.54313,
+"lng": 126.66248,
+"o": [
+10.5,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"함덕회춘"
+],
+"food": "jeju",
+"hours": "화~일 10:30~21:00 (준비시간 15:00~17:00) · 월 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 함덕회춘",
+"https://www.ktriptips.com/kor/food/2854403"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_woljeongribbap",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "제주 제주시 구좌읍 월정7길 46",
+"n": {
+"ko": "월정리갈비밥",
+"en": "Woljeongri Galbibap",
+"zh": "Woljeongri Galbibap",
+"ja": "Woljeongri Galbibap"
+},
+"d": {
+"ko": "흑돼지",
+"en": "Jeju black pork",
+"zh": "济州黑猪肉",
+"ja": "黒豚"
+},
+"lat": 33.55489,
+"lng": 126.79681,
+"o": [
+11.0,
+19.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"월정리갈비밥"
+],
+"food": "jeju",
+"hours": "매일 11:00~19:30 (브레이크타임 14:30~17:00)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 월정리갈비밥",
+"https://www.ktriptips.com/kor/food/2779435"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_geuriunbada",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [
+2
+],
+"prem": false,
+"st": "제주 서귀포시 성산읍 성산등용로 94",
+"n": {
+"ko": "그리운바다성산포",
+"en": "Geuriun Bada Seongsanpo",
+"zh": "Geuriun Bada Seongsanpo",
+"ja": "Geuriun Bada Seongsanpo"
+},
+"d": {
+"ko": "고등어회",
+"en": "Raw mackerel",
+"zh": "鲭鱼生鱼片",
+"ja": "サバの刺身"
+},
+"lat": 33.46989,
+"lng": 126.92999,
+"o": [
+9.0,
+21.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"그리운바다성산포"
+],
+"food": "jeju",
+"hours": "수~월 09:00~21:30 (마지막 주문 20:30) · 화 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 그리운바다성산포",
+"https://www.ktriptips.com/kor/food/2859164"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_haewat",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [
+3
+],
+"prem": false,
+"st": "제주 서귀포시 성산읍 신고로 30-1",
+"n": {
+"ko": "해왓",
+"en": "Haewat",
+"zh": "Haewat",
+"ja": "Haewat"
+},
+"d": {
+"ko": "갈치조림·갈치구이",
+"en": "Braised and grilled hairtail",
+"zh": "炖带鱼、烤带鱼",
+"ja": "太刀魚の煮付け・塩焼き"
+},
+"lat": 33.43852,
+"lng": 126.91717,
+"o": [
+9.0,
+21.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"해왓"
+],
+"food": "jeju",
+"hours": "목~화 09:00~21:00 (마지막 주문 19:50) · 수 휴무",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 해왓",
+"https://www.ktriptips.com/kor/food/2755470"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_jejugwanghae",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "제주 제주시 애월읍 애월해안로 867",
+"n": {
+"ko": "제주광해 애월점",
+"en": "Jeju Gwanghae Aewol",
+"zh": "Jeju Gwanghae Aewol",
+"ja": "Jeju Gwanghae Aewol"
+},
+"d": {
+"ko": "갈치조림·갈치구이",
+"en": "Braised and grilled hairtail",
+"zh": "炖带鱼、烤带鱼",
+"ja": "太刀魚の煮付け・塩焼き"
+},
+"lat": 33.48775,
+"lng": 126.39043,
+"o": [
+10.0,
+20.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"제주광해 애월점"
+],
+"food": "jeju",
+"hours": "매일 10:00~20:00 (마지막 주문 19:00, 재료 소진 시 조기 마감)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 제주광해 애월점",
+"https://www.ktriptips.com/kor/food/2758900"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_ttungttanji",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "제주 제주시 애월읍 부룡수길 17",
+"n": {
+"ko": "뚱딴지 애월본점",
+"en": "Ttungttanji Aewol",
+"zh": "Ttungttanji Aewol",
+"ja": "Ttungttanji Aewol"
+},
+"d": {
+"ko": "한라산불고기",
+"en": "Hallasan bulgogi",
+"zh": "汉拿山烤肉",
+"ja": "漢拏山プルコギ"
+},
+"lat": 33.47456,
+"lng": 126.35468,
+"o": [
+11.0,
+23.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"뚱딴지 애월본점"
+],
+"food": "jeju",
+"hours": "매일 11:00~23:00 (마지막 주문 22:30)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 뚱딴지 애월본점",
+"https://www.ktriptips.com/kor/food/2870602"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_jungmun_ramyeon",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "제주 서귀포시 일주서로 962",
+"n": {
+"ko": "중문해물라면오빠네 본점",
+"en": "Jungmun Haemul Ramyeon Oppane",
+"zh": "Jungmun Haemul Ramyeon Oppane",
+"ja": "Jungmun Haemul Ramyeon Oppane"
+},
+"d": {
+"ko": "문어해물라면",
+"en": "Octopus seafood ramyeon",
+"zh": "章鱼海鲜拉面",
+"ja": "タコ海鮮ラーメン"
+},
+"lat": 33.25836,
+"lng": 126.40808,
+"o": [
+10.0,
+20.5
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"중문해물라면오빠네 본점"
+],
+"food": "jeju",
+"hours": "매일 10:00~20:30 (마지막 주문 20:00)",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 중문해물라면오빠네 본점",
+"https://www.ktriptips.com/kor/food/2858991"
+]
+],
+"checked": "2026-12-24"
+}
+},
+{
+"id": "eat_jojoeun",
+"c": "food",
+"r": "jeju",
+"cost": null,
+"rsv": false,
+"closed": [],
+"prem": false,
+"st": "제주 서귀포시 천제연로 97",
+"n": {
+"ko": "이조은식당",
+"en": "Ijoeun Sikdang",
+"zh": "Ijoeun Sikdang",
+"ja": "Ijoeun Sikdang"
+},
+"d": {
+"ko": "갈치조림·갈치구이",
+"en": "Braised and grilled hairtail",
+"zh": "炖带鱼、烤带鱼",
+"ja": "太刀魚の煮付け・塩焼き"
+},
+"lat": 33.25511,
+"lng": 126.41613,
+"o": [
+8.5,
+22.0
+],
+"best": "any",
+"meal": "any",
+"h": 1.0,
+"shop": 1,
+"_": {
+"names": [
+"이조은식당"
+],
+"food": "jeju",
+"hours": "매일 08:30~22:00",
+"fee": "",
+"tips": [],
+"src": [
+[
+"K-TRIP TIPS(한국관광공사 자료) — 이조은식당",
+"https://www.ktriptips.com/kor/food/2843955"
+]
+],
+"checked": "2026-12-24"
+}
 }
 ]
