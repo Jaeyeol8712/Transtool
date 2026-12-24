@@ -123,7 +123,7 @@ Object.assign(I18N.ko, {
   flightsHome: '출발·도착', flightsHomeSub: '집에서 가까운 역', fromSt: '출발역', fromT: '출발 시각', backSt: '돌아오는 역', backT: '돌아오는 시각',
   eFrom: ap => `${ap} 출발`, eBack: ap => `${ap} 도착`,
   whereLead: '지역을 고르면 실제 지도가 펼쳐져요. 핀을 눌러 정보를 보고, 마음에 들면 ♥로 저장하세요.',
-  regionLead: '핀을 누르면 자세히 볼 수 있어요. 3D 버튼을 누르면 건물이 입체로 보여요.', regionLeadOv: '핀을 누르면 자세히 볼 수 있어요. 3D 버튼을 누르면 건물이 입체로 보여요.',
+  regionLead: '핀을 누르면 자세히 볼 수 있어요.', regionLeadOv: '핀을 누르면 자세히 볼 수 있어요.',
   pickDistrictSub: '구역별로 보기', distLead2d: '이 구역의 장소예요. 마음에 들면 ♥로 저장하세요.', distLead3d: '이 구역의 장소예요. 마음에 들면 ♥로 저장하세요.',
   view3d: '3D로 보기', view2d: '평면으로 보기',
   introP: '실제 지도에서 가고 싶은 곳을 저장하면, 거리와 운영 시간을 따져 날짜별 동선과 숙소 위치를 추천해요. 정보는 어라운드툴 여행 가이드·맛집 기록·명소 안내에서 와요.'
@@ -134,7 +134,7 @@ Object.assign(I18N.zh, {
   flightsHome: '出发·返回', flightsHomeSub: '离家近的车站', fromSt: '出发车站', fromT: '出发时间', backSt: '返回车站', backT: '返回时间',
   eFrom: ap => `${ap} 出发`, eBack: ap => `到达 ${ap}`,
   whereLead: '选择地区后会显示真实地图。点击图钉查看详情，喜欢就用 ♥ 收藏。',
-  regionLead: '点击图钉查看详情。按 3D 按钮可以看到立体建筑。', regionLeadOv: '点击图钉查看详情。按 3D 按钮可以看到立体建筑。',
+  regionLead: '点击图钉查看详情。', regionLeadOv: '点击图钉查看详情。',
   pickDistrictSub: '按区域查看', distLead2d: '这个区域的地点。喜欢就用 ♥ 收藏。', distLead3d: '这个区域的地点。喜欢就用 ♥ 收藏。',
   view3d: '3D 查看', view2d: '平面查看',
   introP: '在真实地图上收藏想去的地方，我们会根据距离和营业时间推荐每天的路线和住宿区域。信息来自 AroundTool 的旅行指南、美食记录和景点介绍。'
@@ -145,7 +145,7 @@ Object.assign(I18N.en, {
   flightsHome: 'Departure & return', flightsHomeSub: 'Your nearest station', fromSt: 'From', fromT: 'Leave at', backSt: 'Back to', backT: 'Back by',
   eFrom: ap => `Leave ${ap}`, eBack: ap => `Arrive ${ap}`,
   whereLead: 'Pick a region to open a real map. Tap a pin for details and ♥ the places you like.',
-  regionLead: 'Tap a pin for details. Press 3D to see buildings in 3D.', regionLeadOv: 'Tap a pin for details. Press 3D to see buildings in 3D.',
+  regionLead: 'Tap a pin for details.', regionLeadOv: 'Tap a pin for details.',
   pickDistrictSub: 'By area', distLead2d: 'Places in this area. ♥ the ones you like.', distLead3d: 'Places in this area. ♥ the ones you like.',
   view3d: 'View in 3D', view2d: 'Flat view',
   introP: 'Save places on a real map and we plan daily routes and where to stay from distances and opening hours. Info comes from AroundTool travel guides, food notes and spot guides.'
@@ -156,7 +156,7 @@ Object.assign(I18N.ja, {
   flightsHome: '出発・帰り', flightsHomeSub: '家から近い駅', fromSt: '出発駅', fromT: '出発時刻', backSt: '帰りの駅', backT: '帰りの到着時刻',
   eFrom: ap => `${ap} 出発`, eBack: ap => `${ap} 到着`,
   whereLead: '地域を選ぶと実際の地図が開きます。ピンをタップして詳細を見て、気に入ったら♥で保存。',
-  regionLead: 'ピンをタップすると詳しく見られます。3Dボタンで建物が立体になります。', regionLeadOv: 'ピンをタップすると詳しく見られます。3Dボタンで建物が立体になります。',
+  regionLead: 'ピンをタップすると詳しく見られます。', regionLeadOv: 'ピンをタップすると詳しく見られます。',
   pickDistrictSub: 'エリア別に見る', distLead2d: 'このエリアの場所です。気に入ったら♥で保存。', distLead3d: 'このエリアの場所です。気に入ったら♥で保存。',
   view3d: '3Dで見る', view2d: '平面で見る',
   introP: '実際の地図で行きたい場所を保存すると、距離と営業時間から日ごとのルートと宿泊エリアを提案します。情報はAroundToolの旅行ガイド・グルメ記録・スポット案内から。'

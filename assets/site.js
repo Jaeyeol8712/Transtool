@@ -375,6 +375,7 @@
   var pg = location.pathname.replace(/^\/|\.html$/g, ''), TIP = {
     loan_calculator: { principal: '빌리는 돈', method: { equal_payment: '매달 내는 돈(원금+이자)이 같아요', equal_principal: '원금을 똑같이 나눠 갚아 매달 내는 돈이 줄어요', lump_sum: '매달 이자만 내고 끝나는 날 원금을 한 번에 갚아요' } },
     loan_refinance_calculator: { lrF: '정한 날보다 먼저 갚을 때 내는 수수료' },
+    jeonse_loan_interest_calculator: { jlA: '전세 보증금 가운데 은행에서 빌리는 돈' },
     prepayment_penalty_calculator: { amount: '정한 날보다 먼저 갚는 돈' },
     dsr_calculator: { oldLoan: '1년 동안 갚는 원금과 이자를 더한 돈', newLoan: '1년 동안 갚을 원금과 이자를 더한 돈' },
     ltv_calculator: { priorDebt: '이 집에 먼저 잡혀 있는 빚과 세입자 보증금' },
