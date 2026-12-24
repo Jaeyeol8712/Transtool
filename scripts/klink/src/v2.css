@@ -938,3 +938,4 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
   .v3-dock .btn{height:40px;padding:0 20px;border-radius:12px;box-shadow:0 6px 16px rgba(13,27,62,.18)}
 }
 .p2-chk{display:flex;align-items:flex-start;gap:6px;margin:8px 0 0;font-size:var(--f4);font-weight:var(--w2);line-height:1.4;color:#1D4ED8;word-break:keep-all}.p2-chk svg{flex:none;margin-top:2px}
+.k-from{border:0;background:none;padding:6px 0;margin:-6px 0;font:inherit;font-weight:var(--w2);color:#1D4ED8;cursor:pointer;text-align:left}

@@ -2047,6 +2047,13 @@ def klink_links(pl, zone, gus):
 # 2026-12-14 (아이디어 37) 가이드 일정 낱말 → K링크 장소 id (이름이 달라 자동으로 못 잇는 것만, 같은 장소인 경우만)
 KLINK_COURSE_ALIAS = {
     "yangpyeong": {"양평역 시장": "yangpyeong_market"},
+    # 2026-12-25 대표 '코스가 K링크에는 없는지': 글의 코스에 적혀 있고 K링크에도 있는데 이름이 달라 빠지던 곳 (도구/course_gaps.py 로 다시 찾는다)
+    "boracay": {"디몰": "br_dmall"}, "boseong": {"율포 바다": "boseong_yulpo"}, "busan": {"송정": "busan_songjeong_beach", "해변열차": "bs_blueline", "스카이캡슐": "bs_blueline", "광안리": "bs_gwangan"}, "boryeong": {"굴단지": "boryeong_cheonbuk"}, "daegu": {"앞산 전망대": "dg_apsan"},
+    "jeju": {"함덕": "jj_hamdeok", "금능": "jeju_geumneung_beach"}, "jecheon": {"문화재단지": "jc_cheongpung"}, "jinju": {"남강 야경": "jinju_namgang"},
+    "pattaya": {"꼬란": "pt_kohlarn"}, "seoul": {"명동": "mdfood", "한강공원 노을": "hangang"}, "taean": {"꽃지": "taean_kkotji"},
+    "taebaek": {"유일사": "taebaek_taebaeksan", "천제단": "taebaek_taebaeksan"}, "muju": {"향적봉": "muju_deogyusan"}, "taipei": {"샹산": "tp_xiangshan", "예류": "tp_yehliu"},
+    "tongyeong": {"루지": "ty_luge"}, "ulleungdo": {"저동": "ulleungdo_jeodong"}, "yeosu": {"시장": "ys_market"}, "hiroshima": {"미센산": "hs_misen"},
+    "nagasaki": {"짬뽕": "nk_champon"}, "takamatsu": {"우동": "tm_udon"}, "kotakinabalu": {"사피": "kk_sapi"},
 }
 
 
@@ -2213,9 +2220,10 @@ def klink_courses0(rid, P, loose=False):
                     return p["id"]
         for k, v in KLINK_COURSE_ALIAS.get(rid, {}).items():
             if k in tok:
+                ali.add(v)
                 return v
         return None
-    out, cur = [], None
+    out, cur, ali = [], None, set()   # ali: 별칭으로 이은 곳. 대표 코스를 고를 때는 세지 않는다
     for plan, dn, dt, dc in g["days"]:
         if not cur or cur["t"] != plan:
             cur = {"t": plan, "url": f"{SITE}/{f}", "days": []}
@@ -2227,7 +2235,7 @@ def klink_courses0(rid, P, loose=False):
                 ids.append(i)
         cur["days"].append({"d": dn, "t": dt, "ids": ids})
     # 2026-12-23 한꺼번에 넣은 장소(place_sources.json) 때문에 글에 보이는 대표 코스가 바뀌지 않게, 코스를 고를 때는 그 전부터 있던 장소로 센다(담기는 장소에는 새 장소도 들어감)
-    out = [c for c in out if sum(i not in KLINK_BULK for d in c["days"] for i in d["ids"]) >= 3] or [c for c in out if sum(len(d["ids"]) for d in c["days"]) >= 3]
+    out = [c for c in out if sum(i not in KLINK_BULK and (i not in ali or rid in ("taebaek", "yangpyeong")) for d in c["days"] for i in d["ids"]) >= 3] or [c for c in out if sum(len(d["ids"]) for d in c["days"]) >= 3]
     return out or klink_auto_course(rid, P)
 
 

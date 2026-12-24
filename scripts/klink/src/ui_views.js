@@ -42,6 +42,10 @@ function slotLbl(o, prev) {
   const s = slotOf(o); return prev && !['arrive', 'depart'].includes(prev.e.k) && slotOf(prev) === s ? '' : s; }
 function modeLabel(leg) { const k = { walk: 'mWalk', subway: 'mSubway', taxi: 'mTaxi', car: 'mCar', rail: 'mRail', flight: 'mFlight', airport: 'mAirport' }[leg.mode];
   return leg.ov && T[k + 'Ov'] ? T[k + 'Ov'] : T[k]; }
+/* 12-25 K54: 출발지를 고르기 전에는 '서울 출발'로 정해진 것처럼 보이지 않게. 계산은 서울 기준으로 하고 그렇다고 적는다 */
+const FROM_T = { ko: ['출발지 정하기', a => `지금은 ${a} 출발로 계산했어요`], en: ['Set where you leave from', a => `Calculated from ${a} for now`], zh: ['选择出发地', a => `目前按从${a}出发计算`], ja: ['出発地を決める', a => `今は${a}出発で計算しています`] };
+ACT.tripFrom = () => openTrip('from');
+const fromAsk = () => S.trip.kind !== 'visit' && tripAir().home && tripAir().arr === 'SEL' && !S.trip.fromOk && !(S.plan && S.plan.fixed) && !S.co;
 function entryName(o) {
   const e = o.e;
   switch (e.k) {
@@ -91,6 +95,9 @@ function autoItems(P) {
       const e = r.e || {}, p = e.id ? PBY[e.id] : null;
       if (e.k === 'meal' || (p && isFood(p))) { const c = p ? (p.cost || (p.pz ? 0 : 12000)) : 12000; out.push({ key: `${k}:f:${p ? p.id : 'meal' + r.num}`, cat: 'food', d: k, memo: p ? `${pn(p.id)}${S.lang !== 'ko' ? '' : e.slot === 'dinner' ? ' 저녁' : e.k === 'meal' ? ' 점심' : ''}` : S.lang === 'ko' ? '식사' : catL('food'), amt: ov || !c ? null : c * n }); }
       else if (p && p.cost) out.push({ key: `${k}:t:${p.id}`, cat: cafeCost(p) ? 'cafe' : 'ticket', d: k, memo: S.lang === 'ko' && !cafeCost(p) ? `${pn(p.id)} 입장료` : pn(p.id), amt: ov ? null : p.cost * n }); });
+    /* 12-25 K55: 여행 글의 1인 예상과 같은 기준. 하루 두 끼로 세고, 일정에 식당이 모자라면 근처 식당 값을 더한다 */
+    const eat = out.filter(x => x.d === k && x.cat === 'food').length, more = 2 - eat;
+    if (!ov && more > 0 && d.stops.length) out.push({ key: `${k}:f:more`, cat: 'food', d: k, memo: S.lang === 'ko' ? `식사 ${more}끼 (근처 식당)` : catL('food'), amt: 12000 * more * n });
     out.push({ key: `${k}:m`, cat: 'move', d: k, memo: S.lang === 'ko' ? '이동 (지하철·버스·택시·기차)' : catL('move'), amt: ov ? null : (Math.round(mv / 100) * 100 || null) });
     if (k < P.days.length - 1) out.push({ key: `${k}:s`, cat: 'stay', d: k, memo: S.lang === 'ko' ? `${rn(d.r)} 숙소 1박` : `${rn(d.r)} ${catL('stay')}`, amt: null }); });
   return out;
@@ -251,7 +258,7 @@ function panelPlan() {
     const icon = sp ? ({ arrive: tripAir().home ? 'rail' : 'plane', depart: tripAir().home ? 'rail' : 'plane', transfer: (o.leg && o.leg.mode === 'flight') ? 'plane' : 'rail', checkout: 'house', stay: 'house', start: 'house', end: 'house' }[e.k]) : null;
     tl += `<div class="ent ${sp ? 'sp' : ''} ${e.k === 'meal' ? 'meal' : ''} ${k === 0 ? 'first' : ''} ${k === last ? 'last' : ''}">
       <div class="tm">${slotLbl(o, rows[k - 1])}</div><div class="rl"><i>${sp ? ICONS[icon] : (o.num || '')}</i></div>
-      <div class="bx">${p ? `<button class="tx" style="text-align:left" data-act="openPlace" data-v="${p.id}">` : '<div class="tx">'}<div class="nm">${esc(entryName(o))}</div>${sub ? `<div class="sub">${sub}</div>` : ''}${p && S.course && S.course.ai && S.aiWhy && S.aiWhy[p.id] ? `<div class="ai-why"><span class="ai-b sm">AI</span>${esc(S.aiWhy[p.id])}</div>` : ''}${tags ? `<div class="tags">${tags}</div>` : ''}${p ? '</button>' : '</div>'}
+      <div class="bx">${p ? `<button class="tx" style="text-align:left" data-act="openPlace" data-v="${p.id}">` : '<div class="tx">'}<div class="nm">${o.e.k === 'arrive' && fromAsk() ? `<button type="button" class="k-from" data-act="tripFrom">${esc(FROM_T[S.lang][0])} ›</button></div><div class="sub">${esc(FROM_T[S.lang][1](an(o.e.ap)))}</div><div hidden>` : ''}${esc(entryName(o))}</div>${sub ? `<div class="sub">${sub}</div>` : ''}${p && S.course && S.course.ai && S.aiWhy && S.aiWhy[p.id] ? `<div class="ai-why"><span class="ai-b sm">AI</span>${esc(S.aiWhy[p.id])}</div>` : ''}${tags ? `<div class="tags">${tags}</div>` : ''}${p ? '</button>' : '</div>'}
       ${!sp ? `<button class="more" data-act="stopMenu" data-v="${e.si}" aria-label="${T.more}">${ICONS.more}</button>` : ''}</div></div>`;
   });
   const uns = P.unsched.filter(u => PBY[u.id]);

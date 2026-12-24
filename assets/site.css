@@ -2315,3 +2315,8 @@ section.b-card.kx#b-klink{padding:18px 16px;border-radius:20px}
 @media (min-width:980px){.at-sum{display:none}}
 @media print{.at-sum{display:none}}
 @media (max-width:420px){body.b .app .stepper{gap:4px!important}body.b .app .stepper .v{white-space:nowrap;padding-left:0!important;padding-right:0!important;min-width:52px;display:flex;align-items:center;justify-content:center}body.b .app .stepper button{width:40px}}
+/* 2026-12-25 T11: 여행 글의 1인 금액은 끊기지 않게. 좁은 화면에서는 인원 단추를 아래 줄로 */
+.kx .kx-sum b{white-space:nowrap}
+@media (max-width:26rem){.kx .kx-sum{grid-template-columns:minmax(0,1fr)}.kx .kx-p{justify-self:start}}
+/* 2026-12-25 U18: 여행·가이드 목록의 제목 자리를 다른 메뉴와 맞춘다 */
+@media (max-width:43.99rem){html body.hub2:not(.b) .at-content>.head~main{padding:0 16px!important}}

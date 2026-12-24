@@ -73,7 +73,7 @@ function renderChrome() {
   $('#langs').innerHTML = LANGS.map(([k, , s]) => `<button role="radio" aria-checked="${k === S.lang}" class="${k === S.lang ? 'on' : ''}" data-lang="${k}" lang="${HTML_LANG[k]}">${s}</button>`).join('');
   $$('#langs [data-lang]').forEach(b => b.onclick = () => { if (b.dataset.lang !== S.lang) { setLang(b.dataset.lang); renderAll(true); } });
   const badge = n => n ? `<span class="badge">${n}</span>` : '';
-  const items = TABS.map(([k, ic]) => ({ k, ic, label: T['tab_' + k], b: k === 'plan' ? badge(S.saved.length) : '' }));
+  const items = TABS.map(([k, ic]) => ({ k, ic, label: T['tab_' + k], b: k === 'plan' ? badge(S.plan && S.plan.fixed ? 0 : S.saved.length) : '' }));
   const onT = k => S.ui.tab === k || (k === 'mine' && S.ui.tab === 'saved') || (k === 'plan' && S.ui.tab === 'prep');
   $('#tabbar').innerHTML = items.map(t => `<button class="${onT(t.k) ? 'on' : ''}" data-tab="${t.k}" aria-current="${onT(t.k) ? 'page' : 'false'}">${V2_IC[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
   $('#tabtop').innerHTML = items.map(t => `<button class="${onT(t.k) ? 'on' : ''}" data-tab="${t.k}" aria-current="${onT(t.k) ? 'page' : 'false'}">${V2_IC[t.ic]}<span>${t.label}</span>${t.b}</button>`).join('');
@@ -592,7 +592,7 @@ function openTaxi(id) {
 /* 12-24 K46: '일정 확정하기'에서 열면 단추가 하는 일을 그대로 적는다(일수를 바꾸면 확정하지 않으니 '저장하기') */
 const FIX_T = { ko: '이 날짜로 확정하기', en: 'Confirm with these dates', zh: '按此日期确定', ja: 'この日付で確定' };
 function openTrip(focus) {
-  let more = focus === 'money';
+  let more = focus === 'money' || focus === 'from', seen = more;
   const t = JSON.parse(JSON.stringify(S.trip)), ta = tripAir();
   t.arr = ta.arr; t.dep = ta.dep; t.kind = tripKind();   // 이번 여행 나라의 공항(국내 여행은 역)으로 맞춘다
   const homeNow = () => ta.cc === 'kr' && t.kind === 'kr';
@@ -631,7 +631,7 @@ function openTrip(focus) {
       <div class="t2-f"><div class="t2-l">${T.kindTitle}</div><div class="segc kindseg">${['kr', 'ov', 'visit'].map(k => `<button class="${t.kind === k ? 'on' : ''}" data-kind="${k}">${T.kinds[k][0]}</button>`).join('')}</div></div>
       </details>
       <div class="t2-foot"><button class="btn block" id="t-ok">${focus === 'fix' && S.plan && S.plan.days.length === n ? FIX_T[S.lang] || FIX_T.en : T.saveTrip}</button></div>`;
-    $('.t2-more', m).ontoggle = e => { more = e.target.open; };
+    $('.t2-more', m).ontoggle = e => { more = e.target.open; if (more) seen = true; };
     const re = () => { const y = m.scrollTop; draw(m); m.scrollTop = y; };
     $('#t-s', m).onchange = e => { t.start = e.target.value || t.start; if (t.end < t.start) t.end = t.start; if (addDays(t.start, 13) < t.end) t.end = addDays(t.start, 13); re(); };
     $('#t-e', m).onchange = e => { t.end = e.target.value || t.end; if (t.end < t.start) t.end = t.start; if (addDays(t.start, 13) < t.end) t.end = addDays(t.start, 13); re(); };
@@ -646,7 +646,7 @@ function openTrip(focus) {
     $$('[data-kind]', m).forEach(b => b.onclick = () => { t.kind = b.dataset.kind; setKindTimes(t, t.kind); fix(); re(); });
     $$('[data-pace]', m).forEach(b => b.onclick = () => { t.pace = +b.dataset.pace; re(); });
     $$('[data-close]', m).forEach(b => b.onclick = closeModal);
-    $('#t-ok', m).onclick = () => { const kc = S.trip.kind !== t.kind, was = S.trip; delete t.diffBack; delete t.auto; t.pick = 1; S.trip = t; if (kc) { S.ui.scope = t.kind === 'ov' ? 'ov' : 'kr'; if (S.ui.lvl !== 'korea' && isOv(S.ui.r) !== (t.kind === 'ov')) { S.ui.lvl = 'korea'; S.ui.r = null; S.ui.d = null; S.ui.sel = null; } } const re2 = v3Redate(was), fx = window.__v3fixAfter, willFix = fx && S.plan && S.plan.days.length === fx; window.__v3fixAfter = 0; persist(); closeModal(); if (!willFix || /다시/.test(re2)) toast(re2 || T.tripSaved); else if (S.lang !== 'ko') toast(PSW()[0]);   /* 한국어는 마이 여행 위의 '일정을 확정했어요' 하나만 */
+    $('#t-ok', m).onclick = () => { const kc = S.trip.kind !== t.kind, was = S.trip; delete t.diffBack; delete t.auto; t.pick = focus === 'from' && noDate(was) && t.start === was.start && t.end === was.end ? 0 : 1; if (seen) t.fromOk = 1; S.trip = t; if (kc) { S.ui.scope = t.kind === 'ov' ? 'ov' : 'kr'; if (S.ui.lvl !== 'korea' && isOv(S.ui.r) !== (t.kind === 'ov')) { S.ui.lvl = 'korea'; S.ui.r = null; S.ui.d = null; S.ui.sel = null; } } const re2 = v3Redate(was), fx = window.__v3fixAfter, willFix = fx && S.plan && S.plan.days.length === fx; window.__v3fixAfter = 0; persist(); closeModal(); if (!willFix || /다시/.test(re2)) toast(re2 || T.tripSaved); else if (S.lang !== 'ko') toast(PSW()[0]);   /* 한국어는 마이 여행 위의 '일정을 확정했어요' 하나만 */
       renderAll(true); if (S.ui.tab === 'plan' || isDesk()) renderStage();
       if (willFix) ACT.v3Fix(); };   /* 12-24 K18: '확정하기'에서 온 것이면 이어서 확정(일수가 바뀌면 바뀐 일정을 먼저 보게 둔다) */
   };

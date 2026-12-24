@@ -18,6 +18,65 @@
   "one": "흰 벽 건물에 카페와 가게가 모인 거리입니다.",
   "tips": []
  },
+ "boryeong_cheonbuk": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "낮",
+   "access": "보령시 천북면 장은리",
+   "hours": "가게마다 다름 · 쉬는 날도 가게마다 다름",
+   "fee": "가게마다 다름"
+  },
+  "src": [
+   [
+    "K-TRIP TIPS — 보령 천북굴단지",
+    "https://www.ktriptips.com/kor/tourspot/1892320"
+   ]
+  ],
+  "checked": "2026-12-25",
+  "k": 1,
+  "one": "굴 요리 식당이 바닷가를 따라 모인 곳입니다. 굴은 겨울이 제철입니다.",
+  "tips": []
+ },
+ "boseong_teamuseum": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "낮",
+   "access": "보성군 보성읍 녹차로 775",
+   "hours": "10:00~17:00 (입장 마감 16:30) · 월요일 휴관",
+   "fee": "어른 1,000원"
+  },
+  "src": [
+   [
+    "K-TRIP TIPS — 한국차박물관",
+    "https://www.ktriptips.com/kor/tourspot/2470539"
+   ]
+  ],
+  "checked": "2026-12-25",
+  "k": 1,
+  "one": "차의 역사와 문화를 보고 배우는 박물관입니다. 대한다원과 가깝습니다.",
+  "tips": [
+   "1월 1일과 설·추석 당일에도 쉽니다."
+  ]
+ },
+ "busan_millak_park": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "해 질 무렵",
+   "access": "부산시 수영구 민락동 110-19",
+   "hours": "상시 개방 · 연중무휴",
+   "fee": "무료"
+  },
+  "src": [
+   [
+    "K-TRIP TIPS — 민락수변공원",
+    "https://www.ktriptips.com/kor/tourspot/126799"
+   ]
+  ],
+  "checked": "2026-12-25",
+  "k": 1,
+  "one": "광안리해수욕장 옆 바닷가 공원입니다. 광안대교 야경이 보입니다.",
+  "tips": []
+ },
  "gn_gyeongpoho": {
   "facts": {
    "stay": "약 1시간",
@@ -80,6 +139,25 @@
   "tips": [
    "주민이 사는 마을이니 집 안을 함부로 들여다보지 마세요."
   ]
+ },
+ "incheon_wolmido": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "해 질 무렵",
+   "access": "인천시 제물포구 월미문화로 36",
+   "hours": "상시 개방 · 연중무휴",
+   "fee": "무료 · 놀이기구는 따로"
+  },
+  "src": [
+   [
+    "K-TRIP TIPS — 월미도",
+    "https://www.ktriptips.com/kor/tourspot/127585"
+   ]
+  ],
+  "checked": "2026-12-25",
+  "k": 1,
+  "one": "바다를 따라 문화의 거리와 놀이공원, 식당이 이어지는 곳입니다.",
+  "tips": []
  },
  "jn_hyanggyo": {
   "facts": {
@@ -231,5 +309,24 @@
   "tips": [
    "월요일이 공휴일이면 다음 날 쉽니다. 설·추석 당일도 쉽니다."
   ]
+ },
+ "taebaek_cheoram": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "낮",
+   "access": "태백시 동태백로 406",
+   "hours": "10:00~17:00 · 첫째·셋째 월요일 휴관",
+   "fee": "무료"
+  },
+  "src": [
+   [
+    "K-TRIP TIPS — 철암탄광역사촌",
+    "https://www.ktriptips.com/eng/culture/4237482"
+   ]
+  ],
+  "checked": "2026-12-25",
+  "k": 1,
+  "one": "옛 탄광촌의 상가 건물을 남겨 전시 공간으로 쓰는 마을입니다.",
+  "tips": []
  }
 }

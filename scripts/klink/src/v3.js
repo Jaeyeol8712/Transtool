@@ -314,7 +314,7 @@ ACT.v3Seg = v => { if (v === 'prep' && S.ui.planSeg !== 'prep') track('klink_pre
 const v3Sig = () => { try { return JSON.stringify([S.trip && S.trip.start, S.plan.days.map(d => [d.date, d.stops.map(x => x.id)])]); } catch (e) { return ''; } };
 const v3Name = () => { const R = S.plan ? [...new Set(S.plan.days.map(d => d.r))] : tripOrder().filter(Boolean); return `${R.slice(0, 3).map(rn).join(' · ')} ${S.plan ? nn(S.plan.days.length) : ''}`.trim(); };
 ACT.v3Save = () => { if (!S.plan) return; S.plan.savedAt = Date.now(); persist(); renderPanel(); toast(S.lang === 'ko' ? '임시저장했어요 · 마이 여행에서 이어서 볼 수 있어요' : 'Saved as draft'); track('klink_plan_save'); };
-ACT.v3Fix = () => { if (!S.plan) return; if (noDate(S.trip)) { const fn = S.plan.days.length; openTrip('fix'); setTimeout(() => { window.__v3fixAfter = fn; }, 10); return; } S.plan.fixed = true; S.plan.fixSig = v3Sig(); S.plan.savedAt = Date.now(); S.ui.justFixed = v3Name(); S.ui.fixTop = true; persist(); track('klink_plan_fix'); go('mine'); const p = document.getElementById('pin'); if (p) p.scrollTop = 0; };
+ACT.v3Fix = () => { if (!S.plan) return; if (noDate(S.trip)) { const fn = S.plan.days.length; openTrip('fix'); setTimeout(() => { window.__v3fixAfter = fn; }, 10); return; } S.plan.fixed = true; S.plan.fixSig = v3Sig(); S.plan.savedAt = Date.now(); S.ui.justFixed = v3Name(); S.ui.fixTop = true; S.ui.calM = null; persist(); track('klink_plan_fix'); go('mine'); const p = document.getElementById('pin'); if (p) p.scrollTop = 0; };
 ACT.v3Unfix = () => { if (!S.plan) return; S.plan.fixed = false; persist(); renderPanel(); toast(S.lang === 'ko' ? '이제 일정을 고칠 수 있어요' : 'Back to draft'); };
 { const _per = persist; persist = function () { try { if (S.plan && S.plan.fixed && S.plan.fixSig && v3Sig() !== S.plan.fixSig) S.plan.fixed = false; } catch (e) {} return _per.apply(this, arguments); }; }
 /* 새 여행: 지금 여행은 마이 여행에 남기고 빈 플래너로. 비회원은 이 탭에서 5개까지(12-14 결정대로 탭을 닫으면 사라짐), 회원은 10개 */
@@ -352,7 +352,10 @@ ACT.v3TripCal = id => {
     m.querySelector('#k-cal-g').onclick = () => { track('klink_calendar', { kind: 'google' }); setTimeout(closeModal, 200); };
   });
 };
-ACT.v3Cal = v => { S.ui.calM = (S.ui.calM || 0) + (+v); renderPanel(); };
+ACT.v3Cal = v => { S.ui.calM = v3CalM() + (+v); renderPanel(); };
+/* 12-25 K52: 달력은 가장 가까운 여행이 있는 달부터 보인다(확정하고 나면 '이 달에는 여행이 없어요'가 나오던 것). 화살표로 넘긴 뒤에는 그 달 그대로 */
+function v3CalM() { if (S.ui.calM != null) return S.ui.calM; const t0 = ymd(new Date()), L = [{ trip: S.trip, plan: S.plan, saved: S.saved }, ...tripList().filter(x => x.id !== tripId())].filter(x => x.trip && !noDate(x.trip) && (x.plan || (x.saved || []).length) && x.trip.end >= t0).map(x => x.trip.start).sort();
+  if (!L.length || L[0] <= t0) return 0; const a = toDate(L[0]), b = new Date(); return (a.getFullYear() - b.getFullYear()) * 12 + a.getMonth() - b.getMonth(); }
 ACT.v3CalView = v => { S.ui.myView = v; persist(); renderPanel(); };
 
 /* ---------- 위쪽 줄(모든 K링크 화면 같은 자리): 로고 › K링크 · 로그인/닉네임 · 언어 (2026-12-19 대표) ---------- */
@@ -397,7 +400,7 @@ function k3Top() {
       const ask = S.ui.delAsk === x.id;
       return `<div class="v3-tw${f ? ' has-ac' : ''}"><button type="button" class="v3-trip" data-act="v3Open" data-v="${esc(x.id)}"><span class="ph" style="${ph ? `background-image:url('${esc(ph)}')` : ''}"></span><span class="tx"><span class="bd ${f ? '' : 'tmp'}">${esc(bd)}</span><b>${esc(nm(x))}</b><small>${x.trip ? (noDate(x.trip) ? '날짜 안 정함' : esc(F.date(x.trip.start)) + ' – ' + esc(F.date(x.trip.end))) : ''}${pk ? `<i class="pk">${esc(pk)}</i>` : ''}</small></span><span class="go">›</span></button><button type="button" class="v3-del${ask ? ' ask' : ''}" data-act="v3Del" data-v="${esc(x.id)}" aria-label="${esc(nm(x))} 삭제">${ask ? '정말 삭제' : '삭제'}</button>${f ? `<div class="v3-tac"><button type="button" class="btn" data-act="v3Open" data-v="${esc(x.id)}">일정 보기</button><button type="button" class="btn ghost" data-act="v3TripPrep" data-v="${esc(x.id)}">준비물</button><button type="button" class="btn ghost" data-act="v3TripCal" data-v="${esc(x.id)}">달력에 넣기</button><button type="button" class="btn ghost" data-act="v3TripShare" data-v="${esc(x.id)}">공유</button></div>` : ''}</div>`; };
     /* 여행 달력 */
-    const base = new Date(); base.setDate(1); base.setMonth(base.getMonth() + (S.ui.calM || 0));
+    const base = new Date(); base.setDate(1); base.setMonth(base.getMonth() + v3CalM());
     const Y = base.getFullYear(), M = base.getMonth(), first = new Date(Y, M, 1).getDay(), days = new Date(Y, M + 1, 0).getDate();
     const cells = []; for (let k = 0; k < 42; k++) { const dt = new Date(Y, M, 1 - first + k); cells.push(dt); if (k >= 34 && dt.getMonth() !== M && dt.getDay() === 6) break; }
     const hit = dk => trips.filter(x => x.trip && !noDate(x.trip) && x.trip.start <= dk && dk <= x.trip.end);

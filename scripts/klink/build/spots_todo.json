@@ -1,6 +1,6 @@
 {
- "done": 1051,
- "todo": 2531,
+ "done": 1056,
+ "todo": 2535,
  "regions": {
   "jeonju": [
    {
@@ -240,6 +240,11 @@
     "id": "gunsan_gunsan_modern_art",
     "name": "군산근대미술관",
     "guide": false
+   },
+   {
+    "id": "gunsan_leesungdang",
+    "name": "이성당",
+    "guide": true
    }
   ],
   "mokpo": [
@@ -1175,6 +1180,11 @@
     "id": "busan_amisan_observatory",
     "name": "아미산전망대",
     "guide": false
+   },
+   {
+    "id": "busan_marinecity",
+    "name": "마린시티",
+    "guide": true
    }
   ],
   "jeju": [
@@ -2357,6 +2367,11 @@
     "id": "hongcheon_market",
     "name": "홍천중앙시장",
     "guide": false
+   },
+   {
+    "id": "hongcheon_oceanworld",
+    "name": "오션월드",
+    "guide": true
    }
   ],
   "gangjin": [
@@ -3013,6 +3028,11 @@
     "id": "ulleungdo_jeodong",
     "name": "저동항",
     "guide": false
+   },
+   {
+    "id": "ulleungdo_samseonam",
+    "name": "삼선암",
+    "guide": true
    }
   ],
   "sancheong": [
