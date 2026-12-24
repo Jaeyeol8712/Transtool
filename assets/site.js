@@ -579,6 +579,11 @@
       (app ? box.querySelector('.col-l .card') || box : box).insertAdjacentElement('afterbegin', note);
     }
   }
+  /* 2026-12-24 대표 컨펌 U16: 날짜·인원이 이미 들어 있는 계산기는 열자마자 답을 보여 준다(값을 바꾸면 E2 처럼 따라 바뀐다) */
+  if (!app && !ran.length && /\/(week_number|sleep|okinawa_rentcar_cost|nami_island_ticket_family|macau_pataca_budget|chuncheon_skywalk_cable_ticket|cny_beijing_budget|andong_trip_budget|mokpo_trip_budget|gapyeong_ticket_combo|paju_gondola_ticket|myr_kualalumpur_budget|hkd_hongkong_budget|sgd_singapore_budget|namhae_trip_budget|beppu_jigoku_fee|hourly_monthly_wage|damyang_ticket_family|sogeumsan_ticket_family|php_manila_budget)_calculator/.test(location.pathname)) {
+    var b0 = btns.filter(seen)[0];
+    if (b0) { press(b0); if (!fail && out().length) { ran.push(b0); bar(); } }
+  }
 })();
 
 /* 2026-12-23 대표 컨펌 E6: 계산기 목록 맨 위에 이 기기에서 최근 쓴 계산기 3개 */
@@ -678,3 +683,6 @@
   };
   document.addEventListener('focusin', on);
 })();
+
+/* 2026-12-24 R6: 끝난 행사 줄은 다음 빌드 전이라도 숨긴다(한국 날짜) */
+(function () { var d = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); [].forEach.call(document.querySelectorAll('.kx-ev[data-end]'), function (a) { if (a.getAttribute('data-end') < d) a.hidden = true; }); })();

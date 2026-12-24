@@ -276,7 +276,7 @@ function generatePlan() {
             if (loadD(j) - loadOf(PBY[other]) + loadOf(p) > W[j].cap + 20) continue;
             for (let k = 0; k < dayIds.length; k++) { if (k === j || conflicts([other], idx[k]) || loadD(k) + loadOf(PBY[other]) > W[k].cap + 20) continue;
               dayIds[j].splice(dayIds[j].indexOf(other), 1); dayIds[k].push(other); bj = j; break outer; } } } }
-      if (bj >= 0) dayIds[bj].push(id); else unsched.push({ id, why: conflicts([id], idx[0]) && idx.every(i => conflicts([id], i)) ? 'closed' : 'full' }); }
+      if (bj >= 0) dayIds[bj].push(id); else unsched.push({ id, why: !idx.some(i => openOn(PBY[id], plan.days[i].date)) ? 'closed' : idx.every(i => conflicts([id], i)) ? 'eve' : 'full' }); }   // 12-24 K40: 저녁에 여는 곳인데 저녁 시간이 없는 것을 '휴무'라고 하지 않는다
     idx.forEach((i, j) => { plan.days[i].stops = ordD(dayIds[j], j, W[j].start).map(id => ({ k: 'place', id })); });
     insertMeals(plan, idx, F, new Set(used));
     fitRegion(plan, idx, unsched);

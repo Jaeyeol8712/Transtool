@@ -36,7 +36,7 @@ function visits(x) {
   return g.a.filter(a => PBY[a[0]]).map(a => { const d = a[1] ? a[1].slice(0, 10) : '', i = d ? Math.round((toDate(d) - toDate(x.trip.start)) / 864e5) : -1, pk = plan.find(s => s.id === a[0]);
     return { id: a[0], t: a[1] ? a[1].slice(11, 16) : '', d: d || (pk ? pk.date : x.trip.start), k: i >= 0 && i < n ? i : pk ? pk.k : 0, at: a[1] || (pk ? pk.date + 'T99' : '~') }; }).sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0);
 }
-const nameOf = x => { const R = [...new Set(x.plan.days.map(d => d.r))]; return `${R.slice(0, 3).map(rn).join(' · ')} ${F.nights(x.plan.days.length)}`; };
+const nameOf = x => { const R = [...new Set(x.plan.days.map(d => d.r))]; return `${R.slice(0, 3).map(rn).join(' · ')} ${nn(x.plan.days.length, x.trip)}`; };
 const datesOf = x => `${F.date(x.trip.start)} – ${F.date(x.trip.end)}`;
 const kmOf = A => { let s = 0; for (let i = 1; i < A.length; i++) { const a = xy(A[i - 1].id), b = xy(A[i].id); if (a && b) { const d = hav(a, b); if (d < 200) s += d * 1.3; } } return Math.round(s); };   // 1.3: K링크가 길 거리를 어림할 때 쓰는 값
 const done = (fn, ev, p) => { fn(); persist(); renderPanel(); if (ev) track(ev, p || {}); };
@@ -208,7 +208,7 @@ Object.assign(ACT, {
   tlReview: v => { if (TLG.demo) { toast('체험 화면에서는 후기를 쓰지 않아요'); return; } const x = refOf(v); if (!x) return; const A = visits(x), g = logOf(x), m = MYT(), rs = [...new Set(A.map(a => PBY[a.id].r))], ks = [...new Set(A.map(a => a.k))].sort((a, b) => a - b);
     const lines = ks.map(k => `${k + 1}일차 · ${F.date(addDays(x.trip.start, k))} · ${A.filter(a => a.k === k).map(a => pn(a.id)).join(' → ')}`), ns = A.filter(a => (g.n || {})[a.id]).map(a => `- ${pn(a.id)}: ${g.n[a.id]}`);
     const b = ['■ 다녀온 코스 (K링크 나만의 여행에서 불러왔어요)', ...lines, '', ...(ns.length ? ['■ 남긴 한 줄', ...ns, ''] : []), '■ 가장 좋았던 곳과 이유', '', '', '■ 아쉬웠던 점', '', '', '■ 다음에 가는 사람에게 팁 (이동·시간·비용)', '', ''].join('\n');
-    try { const old = JSON.parse(localStorage.getItem('story_draft') || 'null'); if (old && old.b && old.b.trim() && old.from !== 'klink' && !confirm(m.draftQ)) return; localStorage.setItem('story_draft', JSON.stringify({ t: m.rvT(rs.slice(0, 3).map(krName).join('·'), F.nights(x.plan.days.length)).replace(/\s+/g, ' ').slice(0, 60), r: rs[0] || '', b, from: 'klink' })); } catch (e) {}
+    try { const old = JSON.parse(localStorage.getItem('story_draft') || 'null'); if (old && old.b && old.b.trim() && old.from !== 'klink' && !confirm(m.draftQ)) return; localStorage.setItem('story_draft', JSON.stringify({ t: m.rvT(rs.slice(0, 3).map(krName).join('·'), nn(x.plan.days.length, x.trip)).replace(/\s+/g, ' ').slice(0, 60), r: rs[0] || '', b, from: 'klink' })); } catch (e) {}
     track('klink_review_start', { member: MEMBER, n: A.length }); LEAVING_OK = true; location.href = '/story/?write=1'; }
 });
 /* ---------- 그린 뒤: 크기 맞추기·사진·지도 ---------- */

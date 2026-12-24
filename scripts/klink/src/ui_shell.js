@@ -254,16 +254,16 @@ function regionCover(r) {
 /* 12-24 K17: 버튼에 적는 일수·곳 수를 실제로 담았을 때의 일정과 같게. 담는 과정을 한 번 해 보고(화면은 그대로) 되돌린다 */
 const CSUB = {};
 function courseSub(r, c) {
-  const days = c.days.map(x => x.ids.filter(id => PBY[id])).filter(x => x.length), ids = days.flat(), k = [r, S.lang, S.trip.start, S.trip.pace, S.trip.arr, S.trip.arrT, S.trip.depT, S.trip.kind, S.saved.length ? 1 : 0].join('|');
+  const days = crsDays(c), ids = days.flat(), k = [r, S.lang, S.trip.start, S.trip.pace, S.trip.arr, S.trip.arrT, S.trip.depT, S.trip.kind, S.saved.length ? 1 : 0].join('|');
   if (CSUB[k]) return CSUB[k];
   const keep = ['trip', 'saved', 'order', 'course', 'plan', 'orderManual', 'stayOv'].map(x => [x, S[x] === undefined ? undefined : JSON.parse(JSON.stringify(S[x]))]);
   let n = days.length, sug = 0;
-  try { S.saved = ids.slice(); S.order = []; savedRegions(); S.trip.end = addDays(S.trip.start, days.length - 1); S.course = { r, days }; S.plan = generatePlan();
-    v3CourseFit(); if (S.plan.unsched.some(u => u.why !== 'closed' && ids.includes(u.id))) { S.trip.end = addDays(S.trip.start, days.length - 1); S.course = { r, days, exact: true, shut: true }; S.plan = generatePlan(); }
+  try { S.saved = ids.slice(); S.order = []; savedRegions(); S.trip.end = addDays(S.trip.start, days.length - 1); crsLate(c); S.course = { r, days }; S.plan = generatePlan();
+    if (!c.n) v3CourseFit(); if (S.plan.unsched.some(u => u.why !== 'closed' && ids.includes(u.id))) { S.trip.end = addDays(S.trip.start, days.length - 1); S.course = { r, days, exact: true, shut: true }; S.plan = generatePlan(); }
     n = S.plan.days.length; sug = S.plan.days.flatMap(d => d.stops).filter(x => x.id && !ids.includes(x.id)).length;
   } catch (e) { console.error(e); } finally { keep.forEach(([x, v]) => { S[x] = v; }); }
   const more = { ko: `식당 ${sug}곳 추천`, en: `+${sug} places to eat`, zh: `另荐餐厅 ${sug} 家`, ja: `おすすめの店 ${sug}` }[S.lang] || `+${sug}`;
-  return CSUB[k] = esc(`${F.nights(n)} · ${T.spots(ids.length)}`) + (sug ? `<br>${esc(more)}` : '');
+  return CSUB[k] = esc(`${nn(n, { late: c.late ? c.n : 0 })} · ${T.spots(ids.length)}`) + (sug ? `<br>${esc(more)}` : '');
 }
 function regionHero(r) {
   const ph = regionCover(r), ar = aroundRegion(r) || {}, n = PLACES.filter(p => p.r === r).length;

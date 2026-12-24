@@ -2298,3 +2298,7 @@ html body :is(.at-tool,.app) :is(.at-u-won,.at-u-man)::-webkit-inner-spin-button
 html body .at-content .head .n .nb{display:inline-block}
 html body .at-tool .at-tip{margin:-6px 2px 16px!important}
 html body .at-tip{margin:6px 0 0;font-size:14px!important;line-height:1.5!important;color:var(--at-sub)!important;word-break:keep-all}
+/* 2026-12-24 R6 여행 글 코스 상자의 지역 행사 한 줄 */
+.kx .kx-ev{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;min-height:48px;padding:10px 2px;margin-top:4px;border-top:1px solid #e3e8f4;text-decoration:none!important;color:#0D1B3E!important;font-size:15px;line-height:1.4;word-break:keep-all}.kx .kx-ev b{font-weight:700}.kx .kx-ev span{color:#C24100;font-weight:600;font-size:14px}.kx .kx-ev::after{content:none}
+.kx .kx-ev[hidden]{display:none}
+section.b-card.kx#b-klink{padding:18px 16px;border-radius:20px}

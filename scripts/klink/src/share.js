@@ -84,7 +84,7 @@ Share.image = async function () {
   x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H);
   let y = pad;
   x.fillStyle = '#111827'; x.font = `800 56px ${FF}`; x.fillText(T.planTitle || 'My plan', pad, y + 50); y += 80;
-  x.fillStyle = '#6b7280'; x.font = `500 32px ${FF}`; x.fillText(`${F.date(ds[0].date)} – ${F.date(ds[ds.length - 1].date)} · ${F.nights(ds.length)}`, pad, y + 30); y += 70;
+  x.fillStyle = '#6b7280'; x.font = `500 32px ${FF}`; x.fillText(`${F.date(ds[0].date)} – ${F.date(ds[ds.length - 1].date)} · ${nn(ds.length)}`, pad, y + 30); y += 70;
   for (const { b, rs, h } of laid) {
     x.fillStyle = b.c; x.fillRect(pad, y + 8, 10, h - 40);
     x.fillStyle = '#111827'; x.font = `800 38px ${FF}`; x.fillText(b.h, pad + 32, y + 44); let yy = y + 96;

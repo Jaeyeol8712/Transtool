@@ -1975,6 +1975,35 @@ def link_keys(pl):
     return [k for k in spot_keys(pl) if len(k) >= 3 and k not in K_LINK_GENERIC and k not in names and k not in PLACE_KEY_SKIP.get(pl["id"], ())]
 
 
+_PREG = {}
+
+
+def page_regions(fl):
+    """2026-12-24 K38: 글이 어느 K링크 지역 이야기인지(주소와 제목·이름에 나온 지역). 못 정하면 빈 집합."""
+    if fl not in _PREG:
+        r = klink_region_of_detail(fl) or klink_region_of(PAGES[fl])
+        out = {r} if r else set()
+        if not out:
+            key = re.sub(r"^(season|guide|travel)-|\.html$", "", fl).replace("_", "-") + "-"
+            hit = [i for i in list(KLINK_REGIONS) + list(KLINK_OV) if key.startswith(i + "-")]
+            out |= {max(hit, key=len)} if hit else set()
+            nm = " ".join(str(PAGES[fl].get(k) or "") for k in ("title", "name", "cat"))
+            out |= {i for i, v in KLINK_REGIONS.items() if re.search(r"(?<![가-힣])" + re.escape(v[0]), nm)} | {i for i, v in KLINK_OV.items() if re.search(r"(?<![가-힣])" + re.escape(v["name"]), nm)}
+        _PREG[fl] = out
+    return _PREG[fl]
+
+
+def same_region(pl, fl):
+    """장소와 같은 지역 글만 잇는다. 지역을 알 수 없는 글은 장소 이름 전체(네 글자 이상)가 나올 때만, 제철·맛집 글은 국내 장소에만."""
+    rs = page_regions(fl)
+    if rs:
+        return pl["r"] in rs
+    if pl["r"] in KLINK_OV and fl.startswith("season-"):
+        return False
+    nm = re.sub(r"\s+", "", pl["n"]["ko"])
+    return len(nm) >= 4 and nm in re.sub(r"\s+", "", PAGES[fl].get("title", "") + page_text(fl))
+
+
 def klink_links(pl, zone, gus):
     """이 장소를 다룬 어라운드툴 글: f 맛집·제철 글, t 다른 여행 글, gu 이 구의 맛집 기록."""
     ks, o = link_keys(pl), {}
@@ -1983,6 +2012,8 @@ def klink_links(pl, zone, gus):
         def ranked(files, need):
             sc = []
             for fl in files:
+                if not same_region(pl, fl):
+                    continue
                 t, body = PAGES[fl].get("title", ""), page_text(fl)
                 for bad in [b for b in ALIAS_FALSE if not any(b in k for k in ks)]:  # 2026-11-27: 다른 낱말 속 이름(오사카에서 → 사카에, 신포국제시장 → 국제시장)
                     t, body = t.replace(bad, " "), body.replace(bad, " ")
@@ -2058,8 +2089,94 @@ def klink_shops(regions):
     return out
 
 
+# 2026-12-24 K37: 글의 일정 낱말 → K링크 장소. '한시장'↔'한 시장'처럼 띄어쓰기가 다르거나 이름이 짧은 곳, 섬 투어처럼 부르는 말이 다른 곳
+KLINK_FILL_ALIAS = {
+    "tokyo": {"신주쿠 저녁": "tk_kabukicho"}, "fukuoka": {"텐진 쇼핑": "fk_tenjin"},
+    "hongkong": {"침사추이": "hk_avenue", "야경": "hk_symphony", "몽콕": "hk_mongkok"}, "shanghai": {"티엔즈팡": "sh_tianzifang"},
+    "nhatrang": {"호핑투어": "nt_hopping"}, "hanoi": {"구시가지": "hn_36"}, "hochiminh": {"카페 거리": "hc_apartment"},
+    "bangkok": {"왕궁": "bk_palace", "왓포": "bk_watpho", "왓아룬": "bk_watarun", "루프톱": "bk_sky", "짜뚜짝": "bk_chatuchak"},
+    "cebu": {"쇼핑": "cb_ayala"}, "guam": {"투몬": "gm_tumon_night", "남부 드라이브": "gm_umatac"},
+    "bali": {"케착": "bl_kecak"}, "phuket": {"빠통": "pk_patong", "빅붓다": "pk_bigbuddha"}, "boracay": {"섬 호핑": "br_crystalcove"},
+    "busan": {"광안리": "bs_gwangan", "해변열차": "bs_blueline"}, "daejeon": {"장태산": "dj_jangtae", "원도심": "daejeon_bread"},
+    "kualalumpur": {"쇼핑": "kl_pavilion"}, "dalat": {"크레이지 하우스": "dl_crazyhouse", "죽림사": "dl_truclam"},
+}
+
+
+def klink_fill(rid, c, P):
+    """2026-12-24 K37 (대표 컨펌): 글은 '3박 5일'인데 이어진 장소가 적어 당일치기로 담기던 코스를 글의 날수대로 채운다.
+    글에 나온 곳은 그날 그대로 두고, 빈자리만 그날 동선에서 가까운 K링크 장소로 채운다. 글 본문은 바꾸지 않는다.
+    날수 = 박 + 1. 밤에 도착하는 'N박 N+2일'(late)은 첫날을 비워 두고 마지막 날을 밤 비행 전까지 쓴다."""
+    import math
+    m = re.search(r"(\d+)박\s*(\d+)일", c["t"])
+    if not m or c.get("auto"):
+        return c
+    n, late = int(m[1]) + 1, int(m[2]) > int(m[1]) + 1
+    if sum(1 for d in c["days"] if d["ids"]) >= n:
+        return c
+    mine = [p for p in P if p["r"] == rid]
+    by = {p["id"]: p for p in mine}
+    days = [dict(d, ids=[i for i in d["ids"] if i in by]) for d in c["days"][:n]]
+    while len(days) < n:
+        days.append({"d": f"DAY {len(days) + 1}", "t": "출발", "ids": []})
+    late = late and not days[0]["ids"]
+    km = lambda a, b: math.hypot((a[0] - b[0]) * 111, (a[1] - b[1]) * 111 * math.cos(math.radians(a[0])))
+    near = [p for p in mine if not p.get("far")] or mine
+    pt = lambda p: (p["lat"], p["lng"])
+    hub = pt(max(near, key=lambda p: sum(km(pt(p), pt(q)) < 3 for q in near)))
+    used = {i for d in days for i in d["ids"]}
+    old = {"hwacheon_trout", "sp_snowfest", "nk_chinatown_lantern"}
+    def ok(p):
+        return (p["id"] not in used and p["id"] not in old and p["c"] not in ("food", "cafe") and not p.get("na") and not p.get("season") and not p.get("closed")
+                and p.get("h", 1) <= 2.5 and not re.search(r"일요|토요|주말", p["n"]["ko"]))
+    bare = lambda s: re.sub(r"\s|[·()].*", "", s)
+    for k, d in enumerate(days):
+        if late and k == 0:
+            continue
+        last = k == n - 1
+        have = [by[i] for i in d["ids"]]
+        hrs = sum(p.get("h", 1) for p in have)
+        want = (2 if int(m[2]) > n else 1) if last else 2 if k == 0 else 3
+        if any(p.get("far") for p in have) and hrs >= 2.5 or any(p.get("h", 1) >= 4 for p in have):   # 먼 곳·하루 투어는 그대로
+            want = len(have)
+        at = (sum(p["lat"] for p in have) / len(have), sum(p["lng"] for p in have) / len(have)) if have else hub
+        while len(d["ids"]) < want and hrs < 5:
+            names = [bare(by[i]["n"]["ko"]) for i in used]
+            kinds = [by[i]["c"] for i in d["ids"]]
+            L = []
+            for p in mine:
+                x = km(at, pt(p))
+                if not ok(p) or x > 12 or (last and (p.get("o") or [9])[0] > 14) or hrs + p.get("h", 1) > 6.5:
+                    continue
+                b = bare(p["n"]["ko"])
+                if any(b[:4] == q[:4] or (len(b) > 2 and b in q) or (len(q) > 2 and q in b) for q in names):
+                    continue
+                L.append((x + (3 if p["id"] in KLINK_BULK else 0) + (0 if p["id"] in SPOTS else 2) + 2 * kinds.count(p["c"]), p["id"]))
+            if not L:
+                break
+            q = by[min(L)[1]]
+            d["ids"].append(q["id"]); used.add(q["id"]); hrs += q.get("h", 1)
+        # 글에 나온 곳은 글의 순서 그대로, 채운 곳은 저녁에 여는 곳이면 맨 뒤, 아니면 저녁 장소 앞에
+        eve = lambda i: by[i].get("best") in ("eve", "night") or (by[i].get("o") or [9])[0] >= 16 or bool(re.search(r"쇼$|댄스|밤거리|야시장|나이트|야경", by[i]["n"]["ko"]))
+        own = [p["id"] for p in have]
+        add = sorted([i for i in d["ids"] if i not in own], key=lambda i: (eve(i), i == "pk_bangla", (by[i].get("o") or [9])[0] if eve(i) else 0))
+        cut = next((k for k, i in enumerate(own) if eve(i)), len(own))
+        d["ids"] = own[:cut] + [i for i in add if not eve(i)] + own[cut:] + [i for i in add if eve(i)]
+    return dict(c, days=days, n=n, **({"late": 1} if late else {}))
+
+
 def klink_courses(rid, P):
-    """여행 가이드의 일정(ul.days)을 K링크 장소 id 순서로 바꾼 추천 코스."""
+    """여행 가이드의 일정(ul.days)을 K링크 장소 id 순서로 바꾼 추천 코스. 날수가 모자라면 klink_fill 로 채운다."""
+    cs = klink_courses0(rid, P)
+    if not cs or cs[0].get("auto"):
+        return cs
+    m = re.search(r"(\d+)박", cs[0]["t"])
+    if m and sum(1 for d in cs[0]["days"] if d["ids"]) < int(m[1]) + 1:
+        L = [c for c in klink_courses0(rid, P, True) if c["t"] == cs[0]["t"]]
+        cs = [klink_fill(rid, L[0] if L else cs[0], P)] + cs[1:]
+    return cs
+
+
+def klink_courses0(rid, P, loose=False):
     f = f"travel-{rid}.html"
     g = guide_parts(f) if f in PAGES else None
     if not g or not g["days"]:
@@ -2067,6 +2184,15 @@ def klink_courses(rid, P):
     mine = sorted([p for p in P if p["r"] == rid], key=lambda p: p["id"] in KLINK_BULK)   # '수족관'처럼 짧은 말은 전부터 있던 장소와 먼저 잇는다
     def match(tok):
         tok = tok.strip()
+        if loose:
+            b = re.sub(r"\s+", "", tok)
+            for p in mine:
+                nm = re.sub(r"\s+", "", p["n"]["ko"])
+                if len(nm) >= 3 and (nm in b or (len(b) >= 3 and b in nm and p["c"] != "food")):
+                    return p["id"]
+            for k, v in KLINK_FILL_ALIAS.get(rid, {}).items():
+                if k in tok:
+                    return v
         core = re.sub(r"\s*(산책|야경|구경|관람|투어|출발|도착)$", "", tok)
         for p in mine:
             nm = p["n"]["ko"]
@@ -2327,6 +2453,26 @@ def inject_klink_course():
     return n
 
 
+_KEV = None
+
+
+def klink_event_line(rid, slug):
+    """2026-12-24 R6 (대표 컨펌): 그 지역에 넉 달 안에 열리는 행사(날짜 확정)를 코스 상자 끝에 한 줄로. 끝나면 다음 빌드에서 빠지고, 그 전에도 화면에서 숨는다(site.js data-end)."""
+    global _KEV
+    import datetime as dt
+    if _KEV is None:
+        f = "scripts/klink/build/events.json"
+        _KEV = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else []
+    now = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date()
+    L = [e for e in _KEV if e["r"] == rid and e["ev"].get("s") and e["ev"]["e"] >= now.isoformat() and e["ev"]["s"] <= (now + dt.timedelta(days=120)).isoformat()]
+    out = ""
+    for e in sorted(L, key=lambda e: e["ev"]["s"])[:2]:
+        a, b = (dt.date.fromisoformat(e["ev"][k]) for k in ("s", "e"))
+        when = f"{a.month}월 {a.day}일" + ("" if a == b else f"~{b.day}일" if a.month == b.month else f"~{b.month}월 {b.day}일")
+        out += f'<a class="kx-ev" href="/klink/#{e["id"]}" data-end="{e["ev"]["e"]}" data-klink-from="{slug}" data-klink-kind="event"><b>{esc(e["n"]["ko"])}</b> <span>{when}</span></a>'
+    return out
+
+
 def inject_klink_preview():
     """2026-12-17 대표 지시(샘플 확인 후 '적용해'): 지역 여행 글 요약 상자 아래 'K링크로 본 코스·예상 경비' 상자.
     K링크 추천 코스(첫 코스, #course-<지역>-0 과 같음)를 날짜별로 보이고, 국내는 입장료(places.json cost)와
@@ -2354,7 +2500,7 @@ def inject_klink_preview():
             if not h: return ""
             m = int(round(h * 60)); return f"약 {m // 60}시간" + (f" {m % 60}분" if m % 60 else "") if m >= 60 else f"약 {m}분"
         days_html, ticket, meals, meal_cost, line, unk = [], 0, 0, 0, [], []
-        for d in c["days"]:
+        for dk, d in enumerate(c["days"]):
             items, foods = [], []
             for pid in d.get("ids", []):
                 pl = PBY.get(pid)
@@ -2368,7 +2514,7 @@ def inject_klink_preview():
                     unk.append(pl["n"]["ko"]); meta.append("요금 확인 필요")
                 items.append(f'<li>{esc(pl["n"]["ko"])} <span>{esc(" · ".join(meta))}</span></li>')
             if not items: continue
-            line.append([PBY[i]["n"]["ko"] for i in d.get("ids", []) if i in PBY])
+            line.append((dk + 1 if c.get("late") else len(line) + 1, [PBY[i]["n"]["ko"] for i in d.get("ids", []) if i in PBY]))
             k = max(2, len(foods)); meals += k
             meal_cost += sum(x.get("cost") or 12000 for x in foods) + 12000 * (k - len(foods))
             days_html.append(f'<div class="kx-day"><p class="kx-d">{esc(d.get("d", ""))}{" · " + esc(d["t"]) if d.get("t") else ""}</p><ol>{"".join(items)}</ol></div>')
@@ -2389,7 +2535,7 @@ def inject_klink_preview():
                     '<p class="kx-note">예상값이라 실제와 다를 수 있어요. 요금은 바뀔 수 있으니 떠나기 전에 다시 확인해 주세요.</p></div>')
         slug = f[:-5]
         # 2026-12-23 R4: 날짜별 한 줄 → 담기 버튼이 바로 보이게. 시간·요금은 접어 둔다
-        rows = "".join(f'<li><b>{k + 1}일</b><span>{esc(" → ".join(x))}</span></li>' for k, x in enumerate(line))
+        rows = ("<li><b>1일</b><span>밤 도착</span></li>" if c.get("late") else "") + "".join(f'<li><b>{k}일</b><span>{esc(" → ".join(x))}</span></li>' for k, x in line)
         term = c["t"].split(" — ")[0]
         btn = f'<a class="kx-btn" href="/klink/#course-{rid}-0" data-klink-from="{slug}" data-klink-kind="{"detail" if mini else "preview"}">이 코스 담기</a>'
         if mini:
@@ -2405,6 +2551,7 @@ def inject_klink_preview():
                    f'<ol class="kx-l">{rows}</ol>{short}{btn}'
                    f'<details class="kx-more"><summary>{"머무는 시간" if ov else "머무는 시간·요금"} 보기</summary>{"".join(days_html)}{cost}</details>'
                    f'<a class="kx-btn2" href="/klink/#{rid}" data-klink-from="{slug}" data-klink-kind="region">{esc(name)} 장소 직접 고르기 ›</a></section><!-- /at:kprev -->\n')
+        blk = blk.replace("</section><!-- /at:kprev -->", klink_event_line(rid, slug) + "</section><!-- /at:kprev -->")
         i = s.find("b-sum")
         j = s.find("<section", i) if i >= 0 else s.find('<section class="b-card')
         if j < 0:
@@ -4264,6 +4411,7 @@ def main():
         if os.path.exists(f):
             s = open(f, encoding="utf-8").read()
             t = number_heads(faq_match(s))
+            t = re.sub(r'(<p class="eyebrow">[^<]*?) · 카테고리 \d+(</p>)', r"\1\2", t)      # 2026-12-24 U17: 우리끼리 쓰던 번호는 읽는 사람에게 뜻이 없다
             if t != s:
                 open(f, "w", encoding="utf-8").write(t)
     print(f"shop_posts={len(SHOP)} live={len(SHOP_LIVE)}")

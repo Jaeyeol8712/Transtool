@@ -339,11 +339,18 @@ function panelPlan() {
     <div class="stickycta"><button class="btn block" data-act="toPrep">${ICONS.ticket}${T.toPrep}</button></div>`;
 }
 /* ---------- 여행 준비: 어라운드툴 계산기·가이드가 정보를 댄다 ---------- */
+const PREP_CC = [['ph', /필리핀/], ['cn', /위안화|중국/], ['vn', /베트남/], ['th', /바트|태국/], ['my', /말레이시아/], ['sg', /싱가포르/], ['hk', /홍콩/], ['mo', /마카오/], ['tw', /대만/], ['gu', /괌/], ['jp', /일본|JR|Visit Japan|비짓재팬/], ['id', /발리|인도네시아/], ['xx', /영국|미국|ESTA|ETA|솅겐|유럽|호주/]];
+const PREP_REG = [[/남이섬/, ['gapyeong', 'chuncheon']], [/롯데월드/, ['seoul']], [/이월드/, ['daegu']], [/소금산/, ['wonju']]];
 function prepItems() {
-  const pr = AROUND && AROUND.prep; if (!pr) return { tools: [], guides: [] };
+  const pr = AROUND && AROUND.prep; if (!pr) return { mine: () => 0, tools: [], guides: [] };
   const ta = tripAir(), fit = x => x.when === 'all' || x.when === ta.cc || (x.when === 'ov' && ta.ov);
-  const rank = x => x.when === ta.cc ? 0 : x.when === 'all' ? 2 : 1;
-  return { tools: pr.tools.filter(fit).sort((a, b) => rank(a) - rank(b)), guides: pr.guides.filter(fit).sort((a, b) => rank(a) - rank(b)) };
+  /* 12-24 K39: 다른 나라 돈·입국 글과 다른 지역 계산기는 빼고, 우리 여행지 것은 맨 앞으로 */
+  const R = S.plan ? [...new Set(S.plan.days.map(d => d.r))] : savedRegions(), ccs = R.map(r => REGIONS[r] && REGIONS[r].cc || 'kr');
+  const ccOf = n => (PREP_CC.find(z => z[1].test(n)) || [])[0], regOf = n => REGION_IDS.filter(r => { const w = REGIONS[r].t[0]; return w && w.length > 1 && w !== '고성' && n.includes(w); }).concat((PREP_REG.find(z => z[0].test(n)) || [0, []])[1]);
+  const mineOf = x => { const g = regOf(x.name), c = ccOf(x.name); return g.length ? g.some(r => R.includes(r)) ? 2 : c && ccs.includes(c) ? 1 : -1 : c ? ccs.includes(c) ? 1 : -1 : 0; };
+  const fit0 = fit, fit2 = x => fit0(x) && (!R.length || mineOf(x) >= 0);
+  const rank = x => mineOf(x) > 0 && R.length ? -mineOf(x) : x.when === ta.cc ? 0 : x.when === 'all' ? 2 : 1;
+  return { mine: mineOf, tools: pr.tools.filter(fit2).sort((a, b) => rank(a) - rank(b)), guides: pr.guides.filter(fit2).sort((a, b) => rank(a) - rank(b)) };
 }
 const prepRow = (x, ic) => ext(x.url, `<span class="cicon sm" style="background:var(--at)">${ICONS[ic]}</span><span class="tx"><b lang="ko">${esc(x.name)}</b>${x.desc ? `<small lang="ko">${esc(x.desc.length > 46 ? x.desc.slice(0, 45) + '…' : x.desc)}</small>` : ''}</span>${ICONS.right}`, 'arow');
 function prepCard(max) {
@@ -353,8 +360,7 @@ function prepCard(max) {
 function panelPrep() {
   const it = prepItems(), P = S.plan, R = P ? [...new Set(P.days.map(d => d.r))] : savedRegions();
   const keys = tripAir().ov ? ['환율', '여권', '입국', '면세'] : ['KTX', '호텔', '주유', '통행료'];
-  const mineN = R.map(r => REGIONS[r] && REGIONS[r].t[0]).filter(Boolean), otherN = Object.keys(REGIONS).filter(r => !R.includes(r)).map(r => REGIONS[r].t[0]).filter(w => w && w.length > 1);
-  const sc = x => { const k = keys.findIndex(w => x.name.includes(w)); return (k < 0 ? 99 : k) + (mineN.some(w => x.name.includes(w)) ? -10 : 0) + (otherN.some(w => x.name.includes(w)) ? 200 : 0); };
+  const sc = x => { const k = keys.findIndex(w => x.name.includes(w)); return (k < 0 ? 99 : k) + (it.mine(x) > 0 ? -100 * it.mine(x) : 0); };
   const tools = it.tools.slice().sort((a, b) => sc(a) - sc(b)), top = tools.slice(0, 3), restT = tools.slice(3);
   const tIc = n => /KTX|열차|기차/.test(n) ? 'rail' : /호텔|숙소|숙박/.test(n) ? 'house' : /주유|통행료|자가용|렌터카/.test(n) ? 'taxi' : /환율|환전/.test(n) ? 'globe' : /여권|입국|항공/.test(n) ? 'plane' : 'ticket';
   const tile = x => ext(x.url, `<span class="k-pti">${ICONS[tIc(x.name)]}</span><b lang="ko">${esc(x.name)}</b>`, 'k-ptile');
@@ -388,13 +394,19 @@ function courseCards(r) {
     <ol class="crs-d">${c.days.map((d, i) => `<li style="--lc:${LINE[i % LINE.length]}"><span class="n">${i + 1}</span><span class="s">${d.ids.filter(id => PBY[id]).map(id => esc(pn(id))).join(' → ') || `<em lang="ko">${esc(d.t)}</em>`}</span></li>`).join('')}</ol>
     <div class="crs-a"><button class="btn sm" data-act="loadCourse" data-v="${r}:${k}">${ICONS.magic}${T.courseLoad}</button>${c.url ? ext(c.url, T.courseOpen, 'btn sm ghost') : ''}</div></div>`).join('')}</div>`;
 }
+/* 12-24 K37: 추천 코스의 날들. 밤에 도착하는 코스(late: 3박 5일)는 첫날을 비워 두고 도착 22시·출국 23시로 */
+function crsDays(c) { const D = c.days.map(d => d.ids.filter(id => PBY[id])); return D.filter((d, i) => d.length || (c.late && !i)); }
+function lateOff(t) { if (!t || !t.late) return; delete t.late; if (t.arrT === 22 && t.depT === 23) { t.arrT = t.kind === 'kr' ? 8 : 10; t.depT = t.kind === 'kr' ? 21 : 19; } }
+function crsLate(c) { lateOff(S.trip); if (c.late) { S.trip.arrT = 22; S.trip.depT = 23; S.trip.late = c.n; } }
+/* 밤에 떠나 새벽에 닿는 여행은 '3박 5일'로 부른다. 날수를 바꾸면 보통 이름으로 */
+function nn(n, t) { t = t || S.trip; const s = F.nights(n); return t && t.late === n && S.lang !== 'en' ? s.replace(/\d+(?=[일天日]$)/, String(n + 1)) : s; }
 function loadCourse(v) {
   const [r, k] = v.split(':'), c = ((aroundRegion(r) || {}).courses || []).filter(c => c.days.some(d => d.ids.some(id => PBY[id])))[+k]; if (!c) return;
-  const days = c.days.map(d => d.ids.filter(id => PBY[id])).filter(d => d.length), ids = days.flat();   // 장소가 없는 날은 빼고 날짜 수를 맞춘다 (2026-12-05)
+  const days = crsDays(c), ids = days.flat(); crsLate(c);   // 장소가 없는 날은 빼고 날짜 수를 맞춘다 (2026-12-05)
   S.saved = [...S.saved.filter(id => PBY[id].r !== r), ...ids]; savedRegions();
   if (S.order.length === 1) S.trip.end = addDays(S.trip.start, days.length - 1);
   S.course = { r, days }; S.plan = generatePlan(); S.ui.day = 0;
-  let grown = v3CourseFit();
+  let grown = c.n ? 0 : v3CourseFit();
   /* 2026-12-24 대표: 시간이 모자란다고 코스의 명소를 빼지 않고 글에 적힌 순서·날짜 그대로 담는다(12-22 결정과 같게). 그날 쉬는 곳만 '못 넣은 곳'으로 남긴다 */
   if (S.order.length === 1 && S.plan.unsched.some(u => u.why !== 'closed' && ids.includes(u.id))) { grown = 0; S.trip.end = addDays(S.trip.start, days.length - 1); S.course = { r, days, exact: true, shut: true }; S.plan = generatePlan(); }
   persist(); track('klink_course', { region: r }); go('plan');   /* 12-23 L2 */
