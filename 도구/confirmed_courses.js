@@ -33,5 +33,7 @@ const { chromium } = require('playwright'), fs = require('fs');
   const T = Object.entries(v).sort((a, b) => b[1] - a[1]).slice(0, +top || 20), S = new Set(); let vis = 0, cs = 0, done = 0;
   T.forEach(([r, n]) => { const m = new Map(by[r].flatMap(x => x.miss.map(y => [y[0], y]))); m.forEach((y, i) => S.add(i)); vis += n; cs += by[r].length; done += by[r].filter(x => !x.miss.length).length;
     console.log(`- ${by[r][0].nm}: 코스 ${by[r].length}개 중 ${by[r].filter(x => !x.miss.length).length}개 확인${m.size ? ` · 남은 ${m.size}곳: ` + [...m.values()].map(y => `${y[1]}(${[y[2], y[3]].filter(Boolean).join('·')})`).join(', ') : ''}`); });
+  const nx = new Map(); T.forEach(([r]) => by[r].forEach(x => x.miss.forEach(y => nx.set(y[0], [y, r])))); C.filter(x => x.miss.length && x.miss.length < 3).forEach(x => x.miss.forEach(y => nx.has(y[0]) || nx.set(y[0], [y, x.r])));
+  console.log('다음에 확인할 곳 12: ' + [...nx.values()].slice(0, 12).map(([y, r]) => `${y[0]} ${by[r][0].nm} ${y[1]}(${[y[2], y[3]].filter(Boolean).join('·')})`).join(' / '));
   console.log(`상위 ${T.length}개 지역 = 여행 글 검색 방문의 ${Math.round(vis / tot * 100)}% · 코스 ${cs}개 중 ${done}개 확인 · 남은 장소 ${S.size}곳 · 채우면 전체 ${full(S)}개, 1~2곳 남은 코스까지(${new Set([...S, ...near]).size}곳) ${full(new Set([...S, ...near]))}개`);
 })();
