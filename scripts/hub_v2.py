@@ -55,7 +55,7 @@ gs.forEach(function(g,i){var n=0;g.querySelectorAll('a').forEach(function(a){var
 var em=g.querySelector('.hub-no');if(on.length&&!n){if(!em){em=document.createElement('p');em.className='hub-no';em.textContent='조건에 맞는 곳이 없어요. 조건을 하나 풀어 보세요.';g.appendChild(em)}}else if(em)em.remove()});
 if(on.length&&window.gtag)gtag('event','hub_cond',{cond:on.join('+')});more()};
 cb.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');cond()})})}
-var hh=location.hash.slice(1);if(hh){tb.forEach(function(b){if(b.getAttribute('data-h')===hh)b.click()})}more();})();</script>"""
+var go=function(){var hh=location.hash.slice(1);if(hh==='r-season'&&/food/.test(location.pathname)){location.replace('/season.html');return}if(hh)tb.forEach(function(b){if(b.getAttribute('data-h')===hh)b.click()})};go();addEventListener('hashchange',go);more();})();</script>"""
 
 POP = {}
 
@@ -78,9 +78,13 @@ def a_list(items, key, hidden, cls='hub-list'):
     return f'<div class="{cls} hub-g" data-k="{key}"' + (' hidden' if hidden else '') + '>' + ''.join(out) + '</div>'
 
 
+# 2026-12-24 E10: 메뉴의 /tools.html#g-trip 같은 주소가 그 분류를 연다(번호는 build.py TOOL_GROUPS)
+TAB_ID = {'재테크·부동산': 'g-money', '노동·구직': 'g-labor', '생활·건강': 'g-life', '여행': 'g-trip', '텍스트': 'g-text'}
+
+
 def tabs(groups, cls='hub-list'):
     t = '<div class="hub-tabs" role="tablist">' + ''.join(
-        f'<button type="button" class="{"on" if i == 0 else ""}" data-t="g{i}">{e(g)} {len(v)}</button>' for i, (g, v) in enumerate(groups)) + '</div>'
+        f'<button type="button" class="{"on" if i == 0 else ""}" data-t="g{i}"{f' data-h="{TAB_ID[g]}"' if g in TAB_ID else ''}>{e(g)} {len(v)}</button>' for i, (g, v) in enumerate(groups)) + '</div>'
     return t + ''.join(a_list(v, f'g{i}', i > 0, cls) for i, (g, v) in enumerate(groups)) + '<button type="button" class="hub-more">더 보기</button>'
 
 

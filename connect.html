@@ -150,6 +150,6 @@ gs.forEach(function(g,i){var n=0;g.querySelectorAll('a').forEach(function(a){var
 var em=g.querySelector('.hub-no');if(on.length&&!n){if(!em){em=document.createElement('p');em.className='hub-no';em.textContent='조건에 맞는 곳이 없어요. 조건을 하나 풀어 보세요.';g.appendChild(em)}}else if(em)em.remove()});
 if(on.length&&window.gtag)gtag('event','hub_cond',{cond:on.join('+')});more()};
 cb.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');cond()})})}
-var hh=location.hash.slice(1);if(hh){tb.forEach(function(b){if(b.getAttribute('data-h')===hh)b.click()})}more();})();</script>
+var go=function(){var hh=location.hash.slice(1);if(hh==='r-season'&&/food/.test(location.pathname)){location.replace('/season.html');return}if(hh)tb.forEach(function(b){if(b.getAttribute('data-h')===hh)b.click()})};go();addEventListener('hashchange',go);more();})();</script>
 </body>
 </html>

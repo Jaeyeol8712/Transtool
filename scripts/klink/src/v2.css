@@ -920,3 +920,20 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
   #mapbox .maplibregl-ctrl-bottom-right{right:auto;left:0;bottom:calc(var(--sheet-h) + 46px);transition:none}#mapbox .maplibregl-ctrl-attrib{max-width:calc(100vw - 84px)}
 }
 @media (max-width:979px){body:has(.app.mv-map) :is(.toast,.k-undo,.co-toast){bottom:calc(var(--tabbar) + var(--safe-b) + 172px)}}
+
+/* 12-24 K49 설날·추석 한 줄 */
+.v3-holi{margin:8px 0 10px;padding:9px 12px;border-radius:12px;background:#FFF4ED;color:#9A3412;font-size:var(--f4);font-weight:var(--w2);line-height:1.45;word-break:keep-all}
+/* 12-24 K51 휴대폰을 눕혔을 때: 아래 메뉴·담은 곳 바·확정 버튼을 낮고 좁게 해서 화면을 덜 가린다 */
+@media (max-width:979px) and (max-height:480px) and (orientation:landscape){
+  .app{--tabbar:42px}
+  .tabbar button{flex-direction:row;gap:6px}
+  .tabbar button svg{width:18px;height:18px}
+  .tabbar .badge{top:2px}
+  .k-tray{left:auto;right:10px;bottom:8px;min-height:44px;padding:4px 4px 4px 14px;border-radius:14px;max-width:320px}
+  .k-tray .tx small{display:none}
+  .k-tray .go{height:36px;padding:0 12px}
+  .app.has-tray .panel-in{padding-bottom:60px}
+  .v3-dock{padding:6px 0;background:none;justify-content:end;grid-template-columns:auto auto}
+  .v3-dock.one{grid-template-columns:auto}
+  .v3-dock .btn{height:40px;padding:0 20px;border-radius:12px;box-shadow:0 6px 16px rgba(13,27,62,.18)}
+}

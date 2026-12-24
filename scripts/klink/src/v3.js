@@ -474,7 +474,7 @@ function v3Route() {
       if (k !== i) { const stops = d.stops.filter(q => q.id && PBY[q.id]);
         return `<button type="button" class="v3-day" data-act="v3Day" data-v="${k}" style="${c}" aria-expanded="false"><b>${tt}</b><span>${esc(stops.slice(0, 2).map(q => pn(q.id)).join(' → ') || (ko ? '자유 일정' : 'Free'))}${stops.length > 2 ? ' …' : ''} ›</span></button>`; }
       const sc = scheduleDay(P, k), m = daySpend(P, k), sub = [sc.inMin ? `${W[8]} ${F.dur(sc.inMin)}` : '', m ? (ko ? '하루 경비 약 ' + manShort(m).replace(/만$/, '만원') : '~' + manShort(m)) : '', R1 > 1 ? rn(d.r) : ''].filter(Boolean).join(' · ');
-      return `<section class="v3-day on" style="${c}"><div class="h"><b>${tt}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>
+      return `<section class="v3-day on" style="${c}"><div class="h"><b>${tt}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>${v3Holi(d)}
         ${tl || `<p class="v3-none">${ko ? '아직 장소가 없어요' : 'No places yet'}</p>`}
         <button type="button" class="v3-add" data-act="addStop" data-v="${k}">＋ ${esc(W[0])}</button>
         <div class="v3-xb">${isDesk() ? '' : xb('map', W[1])}${send ? xb('send', W[2]) : ''}${xb('more', W[3])}</div>
@@ -490,6 +490,12 @@ function v3Route() {
     return `<div class="v3-plan">${head}${bar}${coBar()}${ban}${ai}${rt}${v3FitBox()}${cards}${unsH}${v3AskAgain(P)}${budgetFold(P)}${extra}${next}${guestLine()}${dock}</div>`;
   };
 }
+
+/* 12-24 K49: 국내 여행에 설날·추석이 끼면 그날 한 줄. 곳마다 쉬는지는 확인하지 못했으니 쉰다고 단정하지 않는다. 날짜: 관공서 공휴일(해마다 더한다) */
+const HOLI = { '2027-02-07': 0, '2027-09-15': 1 };
+function v3Holi(d) { const h = noDate(S.trip) || isOv(d.r) ? undefined : HOLI[d.date]; if (h === undefined) return '';
+  const N = { ko: ['설날', '추석'], en: ['Seollal (Lunar New Year)', 'Chuseok'], zh: ['春节', '中秋节'], ja: ['旧正月（ソルラル）', '秋夕（チュソク）'] }[S.lang] || ['Seollal', 'Chuseok'], n = N[h];
+  return `<p class="v3-holi">${esc({ ko: `${n}에는 쉬는 곳이 있으니 확인하세요`, en: `Some places close on ${n}. Please check first.`, zh: `${n}当天部分场所休息，请先确认`, ja: `${n}は休みの所があります。事前にご確認ください` }[S.lang] || `Some places close on ${n}. Please check first.`)}</p>`; }
 
 /* 12-24 지역 화면의 '떠몽이 맞춤'이 여기로: 추천 코스를 먼저 보고, 취향에 안 맞으면 떠몽이가 다시 짠다 */
 function v3AskAgain(P) { const r = P.days[0] && P.days[0].r; if (S.lang !== 'ko' || P.fixed || S.co || !r || P.days.some(d => d.r !== r)) return '';

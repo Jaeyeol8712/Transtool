@@ -4262,8 +4262,9 @@ THEME_RX = {
     "kid": r"아이(?:와|랑|가|도|를| |·)|어린이|유아|가족", "par": r"부모님|어르신|휠체어|효도", "free": r"무료\s?(?:관람|입장|개방|이용|전망)|(?:입장|관람)(?:료)?(?:은|는|도)?\s?(?:모두 )?무료",
     "rain": r"비 오는|비가 오|실내|우천", "snow": r"눈썰매|눈꽃|스키|썰매", "lny": r"설 연휴|설날|명절", "date": r"데이트|연인|커플|야경",
     "night": r"야경|밤바다|야시장|조명", "spa": r"온천|스파|찜질", "win": r"겨울|눈꽃|스키|동계", "solo": r"혼자|1인 여행|혼밥", "sun": r"해돋이|일출|해맞이",
+    "day": r"당일치기|당일 (?:코스|여행|일정)|당일로", "ski": r"스키장|스키(?!야키|야)|스노보드", "spr": r"벚꽃|유채|봄꽃|매화|봄 ?여행", "sum": r"해수욕|물놀이|피서|여름 ?여행", "aut": r"단풍|억새|가을 ?여행",   # 12-24 F22
 }
-THEME_MIN = {"free": 2, "kid": 4, "win": 4, "rain": 2, "night": 3, "date": 3}
+THEME_MIN = {"free": 2, "kid": 4, "win": 4, "rain": 2, "night": 3, "date": 3, "day": 2, "ski": 5, "spr": 4, "sum": 4, "aut": 4}
 _TH = {}
 
 
@@ -4323,6 +4324,36 @@ def build_suggest(items):
     write("assets/suggest.json", json.dumps(keep, ensure_ascii=False, separators=(",", ":")))
 
 
+EV_ALIAS = {"Stray Kids": "스트레이키즈 스키즈", "방탄소년단": "BTS 비티에스 방탄", "아이브": "IVE", "에이티즈": "ATEEZ", "투모로우바이투게더": "TXT 투바투", "엔하이픈": "ENHYPEN", "NCT WISH": "엔시티 위시", "BOYNEXTDOOR": "보이넥스트도어 보넥도",
+            "베이비몬스터": "BABYMONSTER 베몬", "빅뱅": "BIGBANG", "아이유": "IU", "제로베이스원": "ZB1 제베원", "캣츠아이": "KATSEYE", "플레이브": "PLAVE", "태연": "TAEYEON 소녀시대", "마마무": "MAMAMOO", "에픽하이": "EPIK HIGH", "씨엔블루": "CNBLUE",
+            "슈퍼주니어": "슈주", "골든디스크": "시상식 골디", "EXO": "엑소", "온유": "ONEW 샤이니", "태용": "TAEYONG NCT", "킥플립": "KICKFLIP"}
+
+
+def event_items():
+    """2026-12-24 F21 (대표 컨펌): K링크 행사·K팝 공연을 사이트 검색에서도 찾는다. e=끝나는 날(지나면 search.js 가 뺀다), b=시작하는 날(가까운 것부터)."""
+    import datetime as dt
+    f = os.path.join(KLINK_DIR, "events.json")
+    if not os.path.exists(f):
+        return []
+    R = json.load(open(os.path.join(KLINK_DIR, "regions.json"), encoding="utf-8"))
+    nm = {x["id"]: x["name"] for x in (R if isinstance(R, list) else R.values())}
+    out = []
+    for x in json.load(open(f, encoding="utf-8")):
+        ev, r = x["ev"], nm.get(x["r"], "")
+        if ev.get("s"):
+            a, b = (dt.date.fromisoformat(ev[k]) for k in ("s", "e"))
+            when = f"{a.year}년 {a.month}월 {a.day}일" + ("" if a == b else f"~{b.day}일" if a.month == b.month else f"~{b.month}월 {b.day}일")
+        else:
+            when = "날짜 발표 전"
+        al = " ".join(v for k, v in EV_ALIAS.items() if k.lower() in x["n"]["ko"].lower())
+        it = {"t": x["n"]["ko"], "u": f'/klink/#{x["id"]}', "d": " · ".join(filter(None, [when, r, x["d"]["ko"]])), "s": "행사·공연",
+              "k": f'{r} {"K팝 케이팝 콘서트 공연" if ev.get("kp") else "행사 축제"} {al}'.strip()}
+        if ev.get("s"):
+            it["b"], it["e"] = ev["s"], ev["e"]
+        out.append(it)
+    return out
+
+
 def build_search_index():
     items = []
     for q in all_index_pages():
@@ -4342,13 +4373,14 @@ def build_search_index():
         if q["section"] in ("trip", "food", "gu", "guide"):
             th = dict(page_themes(q["file"]))
             if q["section"] != "trip":      # 무료·비 오는 날은 여행 글에서만 뜻이 있다
-                th = {k: v for k, v in th.items() if k not in ("free", "rain", "win", "night")}
+                th = {k: v for k, v in th.items() if k not in ("free", "rain", "win", "night", "day", "ski", "spr", "sum", "aut")}
             if th:
                 items[-1]["h"] = th
     # 2026-12-23 U2: K링크 지역(지도로 바로 가기). r=지역 id, n=이름 — 장소 검색에도 지역 이름으로 쓴다
     _R = json.load(open(os.path.join(KLINK_DIR, "regions.json"), encoding="utf-8"))
     for x in (_R if isinstance(_R, list) else _R.values()):
         items.append({"t": f"{x['name']} 지도에서 일정 짜기", "u": f"/klink/#{x['id']}", "d": "", "s": "K링크 장소", "k": x["name"], "r": x["id"], "n": x["name"]})
+    items += event_items()
     write("assets/search-index.json", json.dumps(items, ensure_ascii=False, separators=(",", ":")))
     build_suggest(items)
     return len(items)

@@ -364,7 +364,8 @@ setTimeout(() => { try { if (sessionStorage.getItem('klink-reset')) { sessionSto
   const trayUpdate = () => {
     const main = document.querySelector('.main'); if (!main) return;
     let el = document.getElementById('k-tray');
-    const n = S.saved.length, show = n > 0 && !isDesk() && (S.ui.tab === 'home' || (S.ui.tab === 'map' && !S.ui.sel && !mvMap()));
+    const n = S.saved.length, cont = S.lang === 'ko' && S.plan && !S.aiRes && S.plan.sig === planSig();   /* 12-24 K50: 홈에 '이어서 보기'가 있으면 같은 곳으로 가는 바는 숨긴다 */
+    const show = n > 0 && !isDesk() && ((S.ui.tab === 'home' && !cont) || (S.ui.tab === 'map' && !S.ui.sel && !mvMap()));
     app && app.classList.toggle('has-tray', show);
     if (!show) { if (el) el.hidden = true; return; }
     if (!el) { el = document.createElement('div'); el.id = 'k-tray'; el.className = 'k-tray'; main.appendChild(el); }

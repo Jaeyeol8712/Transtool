@@ -165,6 +165,8 @@ function mealFits(p, slot, date) {
   if (p.meal === 'dinner' && slot !== 'dinner') return false;
   const t = slot === 'lunch' ? 12.5 : 18.75; return p.o[0] <= t && p.o[1] >= t + 0.75;
 }
+/* 야시장은 점심으로 권하지 않는다 */
+function nightOnly(p, slot) { return slot === 'lunch' && /야시장|나이트 ?(?:바자|마켓)|밤도깨비/.test(p.n.ko || ''); }
 function detour(prev, next, p, r) { return legBetween(prev, p, r).min + legBetween(p, next, r).min - legBetween(prev, next, r).min; }
 function insertMeals(plan, idxs, foods, used) {
   const all = [];
@@ -184,9 +186,9 @@ function insertMeals(plan, idxs, foods, used) {
   all.forEach((sl, si) => {
     if (filled.has(si)) return;
     const { prev, next } = slotPoints(plan, sl.i, plan.days[sl.i].stops, sl.at);
-    let best = null, bd = REGIONS[r].sub ? 28 : 55;
+    let best = null, bd = REGIONS[r].sub ? 28 : 55; const okFar = p => hav(prev, p) + hav(p, next) - hav(prev, next) <= 8;   /* 12-24 K48: 앞뒤 장소에서 8km 넘게 돌아가야 하면 권하지 않는다(경주 불국사→시내 식당→석굴암) */
     for (const p of PLACES) { if (p.r !== r || !isFood(p) || !shopOk(p) || used.has(p.id) || taken.has(p.id) || (p.prem && S.trip.budget < 2)) continue;
-      if (!mealFits(p, sl.slot, plan.days[sl.i].date)) continue; const d = detour(prev, next, p, r) + (p.rsv ? 8 : 0); if (d < bd) { bd = d; best = p.id; } }
+      if (!mealFits(p, sl.slot, plan.days[sl.i].date) || !okFar(p) || nightOnly(p, sl.slot)) continue; const d = detour(prev, next, p, r) + (p.rsv ? 8 : 0); if (d < bd) { bd = d; best = p.id; } }
     if (best) { used.add(best); filled.set(si, '~' + best); }
   });
   // insert (descending index per day)
@@ -199,6 +201,9 @@ function insertMeals(plan, idxs, foods, used) {
       plan.days[i].stops.splice(sl.at, 0, { k: 'meal', slot: sl.slot, id, sug });
     }
   }
+  /* 12-24 K48: 점심과 저녁이 나란히 놓이면 권한 식당이 실제 앞뒤와 멀 수 있다. 넣은 뒤 한 번 더 본다 */
+  for (const i of idxs) { const st = plan.days[i].stops, stay = STAY_BY[plan.stays[r]], at = (k, s) => { for (k += s; k >= 0 && k < st.length; k += s) if (st[k].id) return PBY[st[k].id]; return stay; };
+    st.forEach((x, k) => { if (!x.sug || !x.id) return; const a = at(k, -1), b = at(k, 1), p = PBY[x.id]; if (a && b && hav(a, p) + hav(p, b) - hav(a, b) > 8) { used.delete(x.id); x.id = null; x.sug = false; } }); }
   return leftovers;
 }
 

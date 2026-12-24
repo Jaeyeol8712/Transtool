@@ -2091,6 +2091,23 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 }
 @media (max-width:979px){body:has(.app.mv-map) :is(.toast,.k-undo,.co-toast){bottom:calc(var(--tabbar) + var(--safe-b) + 172px)}}
 
+/* 12-24 K49 설날·추석 한 줄 */
+.v3-holi{margin:8px 0 10px;padding:9px 12px;border-radius:12px;background:#FFF4ED;color:#9A3412;font-size:var(--f4);font-weight:var(--w2);line-height:1.45;word-break:keep-all}
+/* 12-24 K51 휴대폰을 눕혔을 때: 아래 메뉴·담은 곳 바·확정 버튼을 낮고 좁게 해서 화면을 덜 가린다 */
+@media (max-width:979px) and (max-height:480px) and (orientation:landscape){
+  .app{--tabbar:42px}
+  .tabbar button{flex-direction:row;gap:6px}
+  .tabbar button svg{width:18px;height:18px}
+  .tabbar .badge{top:2px}
+  .k-tray{left:auto;right:10px;bottom:8px;min-height:44px;padding:4px 4px 4px 14px;border-radius:14px;max-width:320px}
+  .k-tray .tx small{display:none}
+  .k-tray .go{height:36px;padding:0 12px}
+  .app.has-tray .panel-in{padding-bottom:60px}
+  .v3-dock{padding:6px 0;background:none;justify-content:end;grid-template-columns:auto auto}
+  .v3-dock.one{grid-template-columns:auto}
+  .v3-dock .btn{height:40px;padding:0 20px;border-radius:12px;box-shadow:0 6px 16px rgba(13,27,62,.18)}
+}
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zj3h69kfyh");</script>
@@ -3554,6 +3571,8 @@ function mealFits(p, slot, date) {
   if (p.meal === 'dinner' && slot !== 'dinner') return false;
   const t = slot === 'lunch' ? 12.5 : 18.75; return p.o[0] <= t && p.o[1] >= t + 0.75;
 }
+/* 야시장은 점심으로 권하지 않는다 */
+function nightOnly(p, slot) { return slot === 'lunch' && /야시장|나이트 ?(?:바자|마켓)|밤도깨비/.test(p.n.ko || ''); }
 function detour(prev, next, p, r) { return legBetween(prev, p, r).min + legBetween(p, next, r).min - legBetween(prev, next, r).min; }
 function insertMeals(plan, idxs, foods, used) {
   const all = [];
@@ -3573,9 +3592,9 @@ function insertMeals(plan, idxs, foods, used) {
   all.forEach((sl, si) => {
     if (filled.has(si)) return;
     const { prev, next } = slotPoints(plan, sl.i, plan.days[sl.i].stops, sl.at);
-    let best = null, bd = REGIONS[r].sub ? 28 : 55;
+    let best = null, bd = REGIONS[r].sub ? 28 : 55; const okFar = p => hav(prev, p) + hav(p, next) - hav(prev, next) <= 8;   /* 12-24 K48: 앞뒤 장소에서 8km 넘게 돌아가야 하면 권하지 않는다(경주 불국사→시내 식당→석굴암) */
     for (const p of PLACES) { if (p.r !== r || !isFood(p) || !shopOk(p) || used.has(p.id) || taken.has(p.id) || (p.prem && S.trip.budget < 2)) continue;
-      if (!mealFits(p, sl.slot, plan.days[sl.i].date)) continue; const d = detour(prev, next, p, r) + (p.rsv ? 8 : 0); if (d < bd) { bd = d; best = p.id; } }
+      if (!mealFits(p, sl.slot, plan.days[sl.i].date) || !okFar(p) || nightOnly(p, sl.slot)) continue; const d = detour(prev, next, p, r) + (p.rsv ? 8 : 0); if (d < bd) { bd = d; best = p.id; } }
     if (best) { used.add(best); filled.set(si, '~' + best); }
   });
   // insert (descending index per day)
@@ -3588,6 +3607,9 @@ function insertMeals(plan, idxs, foods, used) {
       plan.days[i].stops.splice(sl.at, 0, { k: 'meal', slot: sl.slot, id, sug });
     }
   }
+  /* 12-24 K48: 점심과 저녁이 나란히 놓이면 권한 식당이 실제 앞뒤와 멀 수 있다. 넣은 뒤 한 번 더 본다 */
+  for (const i of idxs) { const st = plan.days[i].stops, stay = STAY_BY[plan.stays[r]], at = (k, s) => { for (k += s; k >= 0 && k < st.length; k += s) if (st[k].id) return PBY[st[k].id]; return stay; };
+    st.forEach((x, k) => { if (!x.sug || !x.id) return; const a = at(k, -1), b = at(k, 1), p = PBY[x.id]; if (a && b && hav(a, p) + hav(p, b) - hav(a, b) > 8) { used.delete(x.id); x.id = null; x.sug = false; } }); }
   return leftovers;
 }
 
@@ -6902,7 +6924,8 @@ setTimeout(() => { try { if (sessionStorage.getItem('klink-reset')) { sessionSto
   const trayUpdate = () => {
     const main = document.querySelector('.main'); if (!main) return;
     let el = document.getElementById('k-tray');
-    const n = S.saved.length, show = n > 0 && !isDesk() && (S.ui.tab === 'home' || (S.ui.tab === 'map' && !S.ui.sel && !mvMap()));
+    const n = S.saved.length, cont = S.lang === 'ko' && S.plan && !S.aiRes && S.plan.sig === planSig();   /* 12-24 K50: 홈에 '이어서 보기'가 있으면 같은 곳으로 가는 바는 숨긴다 */
+    const show = n > 0 && !isDesk() && ((S.ui.tab === 'home' && !cont) || (S.ui.tab === 'map' && !S.ui.sel && !mvMap()));
     app && app.classList.toggle('has-tray', show);
     if (!show) { if (el) el.hidden = true; return; }
     if (!el) { el = document.createElement('div'); el.id = 'k-tray'; el.className = 'k-tray'; main.appendChild(el); }
@@ -7649,7 +7672,7 @@ function v3Route() {
       if (k !== i) { const stops = d.stops.filter(q => q.id && PBY[q.id]);
         return `<button type="button" class="v3-day" data-act="v3Day" data-v="${k}" style="${c}" aria-expanded="false"><b>${tt}</b><span>${esc(stops.slice(0, 2).map(q => pn(q.id)).join(' → ') || (ko ? '자유 일정' : 'Free'))}${stops.length > 2 ? ' …' : ''} ›</span></button>`; }
       const sc = scheduleDay(P, k), m = daySpend(P, k), sub = [sc.inMin ? `${W[8]} ${F.dur(sc.inMin)}` : '', m ? (ko ? '하루 경비 약 ' + manShort(m).replace(/만$/, '만원') : '~' + manShort(m)) : '', R1 > 1 ? rn(d.r) : ''].filter(Boolean).join(' · ');
-      return `<section class="v3-day on" style="${c}"><div class="h"><b>${tt}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>
+      return `<section class="v3-day on" style="${c}"><div class="h"><b>${tt}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>${v3Holi(d)}
         ${tl || `<p class="v3-none">${ko ? '아직 장소가 없어요' : 'No places yet'}</p>`}
         <button type="button" class="v3-add" data-act="addStop" data-v="${k}">＋ ${esc(W[0])}</button>
         <div class="v3-xb">${isDesk() ? '' : xb('map', W[1])}${send ? xb('send', W[2]) : ''}${xb('more', W[3])}</div>
@@ -7665,6 +7688,12 @@ function v3Route() {
     return `<div class="v3-plan">${head}${bar}${coBar()}${ban}${ai}${rt}${v3FitBox()}${cards}${unsH}${v3AskAgain(P)}${budgetFold(P)}${extra}${next}${guestLine()}${dock}</div>`;
   };
 }
+
+/* 12-24 K49: 국내 여행에 설날·추석이 끼면 그날 한 줄. 곳마다 쉬는지는 확인하지 못했으니 쉰다고 단정하지 않는다. 날짜: 관공서 공휴일(해마다 더한다) */
+const HOLI = { '2027-02-07': 0, '2027-09-15': 1 };
+function v3Holi(d) { const h = noDate(S.trip) || isOv(d.r) ? undefined : HOLI[d.date]; if (h === undefined) return '';
+  const N = { ko: ['설날', '추석'], en: ['Seollal (Lunar New Year)', 'Chuseok'], zh: ['春节', '中秋节'], ja: ['旧正月（ソルラル）', '秋夕（チュソク）'] }[S.lang] || ['Seollal', 'Chuseok'], n = N[h];
+  return `<p class="v3-holi">${esc({ ko: `${n}에는 쉬는 곳이 있으니 확인하세요`, en: `Some places close on ${n}. Please check first.`, zh: `${n}当天部分场所休息，请先确认`, ja: `${n}は休みの所があります。事前にご確認ください` }[S.lang] || `Some places close on ${n}. Please check first.`)}</p>`; }
 
 /* 12-24 지역 화면의 '떠몽이 맞춤'이 여기로: 추천 코스를 먼저 보고, 취향에 안 맞으면 떠몽이가 다시 짠다 */
 function v3AskAgain(P) { const r = P.days[0] && P.days[0].r; if (S.lang !== 'ko' || P.fixed || S.co || !r || P.days.some(d => d.r !== r)) return '';
