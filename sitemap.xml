@@ -2487,7 +2487,9 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-andong.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/m-andong-jjimdak.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/andong-ad-hahoe.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-asan-onyang-oncheon.html</loc>
@@ -2729,6 +2731,8 @@
   <url>
     <loc>https://www.aroundtool.com/travel-danang.html</loc>
     <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-danang-hai-van-pass.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-dn-japanbridge.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-dn-mykhe.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-dn-han.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-dn-dragon.jpg</image:loc></image:image>
@@ -2927,7 +2931,9 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-hongkong.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-hk-harbourcity.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-hongkong-west-kowloon-cultural.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-incheon-attractions.html</loc>
@@ -3473,7 +3479,9 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-tongyeong.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/m-tongyeong-jungang.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-tongyeong-cablecar.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-ulleungdo.html</loc>

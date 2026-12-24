@@ -6802,7 +6802,7 @@
    {
     "id": "hk_knutsford",
     "name": "너츠포드 테라스",
-    "guide": false
+    "guide": true
    },
    {
     "id": "hk_symphony",
@@ -6812,7 +6812,7 @@
    {
     "id": "hk_skyline",
     "name": "스카이 100 전망대",
-    "guide": false
+    "guide": true
    },
    {
     "id": "hk_nathan",

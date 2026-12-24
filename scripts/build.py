@@ -785,6 +785,9 @@ for _f in ("travel-dalat-attractions.html", "travel-damyang-attractions.html", "
 # 2026-12-24 토정비결: 애니메이션 화면·계산 바로잡음(태세수 19)·풀이와 표 보강 (대표 지시)
 PAGES["tojeong_bigyeol_2027.html"].update(updated="2026-12-24", og="/assets/og/tojeong-2027.jpg", og_alt="붉은 양과 다섯 봉우리 그림의 2027 토정비결")
 PAGES["sinnyeon_unse.html"].update(updated="2026-12-24", og="/assets/og/sinnyeon-2027.jpg", og_alt="열두 띠가 해를 둘러싼 2027 신년운세 그림")
+# 2026-12-24 간판 글 보강(대표 지시: 다낭·홍콩·통영·안동 먼저): 요금·시간 표, 계산 예시, 근거 (블로그형)
+for _f in ("travel-danang.html", "travel-hongkong.html", "travel-tongyeong.html", "travel-andong.html"):
+    PAGES[_f]["updated"] = "2026-12-24"
 
 FOOD = [p for p in PAGES.values() if p["section"] == "food"]
 FOOD_OK = [p for p in FOOD if not p["research"]]
