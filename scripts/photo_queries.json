@@ -3912,5 +3912,469 @@
   "apartment parking lot cars Korea",
   "parked cars Seoul street",
   "Korean license plate car"
+ ],
+ "p24-nt-hopping": [
+  "Hon Mun island Nha Trang",
+  "Nha Trang bay islands boat"
+ ],
+ "p24-nt-mud": [
+  "Thap Ba hot spring Nha Trang",
+  "Nha Trang mud bath"
+ ],
+ "p24-nt-night": [
+  "Nha Trang night market",
+  "Nha Trang night street"
+ ],
+ "p24-tp-shifen": [
+  "Shifen Old Street lantern railway",
+  "Shifen Waterfall Pingxi"
+ ],
+ "p24-tp-jiufen": [
+  "Jiufen Old Street teahouse",
+  "Jiufen A-Mei Tea House"
+ ],
+ "p24-tp-palace": [
+  "National Palace Museum Taipei",
+  "National Palace Museum building"
+ ],
+ "p24-taebaek-ski": [
+  "O2 Resort Taebaek",
+  "Taebaek ski"
+ ],
+ "p24-taebaek-coal": [
+  "Taebaek Coal Museum",
+  "Taebaek Coal Museum exhibition"
+ ],
+ "p24-taebaek-baramui": [
+  "Maebongsan Taebaek wind turbines",
+  "Taebaek highland cabbage field"
+ ],
+ "p24-taebaek-taebaeksan": [
+  "Taebaeksan Cheonjedan",
+  "Taebaeksan winter snow"
+ ],
+ "p24-muju-taekwondo": [
+  "Taekwondowon Muju",
+  "Muju Taekwondowon"
+ ],
+ "p24-muju-gucheondong": [
+  "Gucheondong valley Muju",
+  "Deogyusan valley Baengnyeonsa"
+ ],
+ "p24-muju-jeoksang": [
+  "Jeoksangsan fortress Muju",
+  "Anguksa Muju"
+ ],
+ "p24-cm-nightbazaar": [
+  "Chiang Mai Night Bazaar",
+  "Chiang Mai night market"
+ ],
+ "p24-cm-wat-chiang-man": [
+  "Wat Chiang Man",
+  "Wat Chiang Man elephant chedi"
+ ],
+ "p24-hk-avenue": [
+  "Avenue of Stars Hong Kong",
+  "Tsim Sha Tsui promenade"
+ ],
+ "p24-hk-symphony": [
+  "Victoria Harbour night skyline",
+  "Hong Kong Symphony of Lights"
+ ],
+ "p24-hk-ferry": [
+  "Star Ferry Hong Kong",
+  "Star Ferry pier Central"
+ ],
+ "p24-hk-central": [
+  "Central Hong Kong street tram",
+  "Central Mid-Levels escalator"
+ ],
+ "p24-sp-tvtower": [
+  "Sapporo TV Tower",
+  "Sapporo TV Tower Odori"
+ ],
+ "p24-sp-odori": [
+  "Odori Park Sapporo",
+  "Odori Park summer"
+ ],
+ "p24-sp-moiwa": [
+  "Mount Moiwa Sapporo night view",
+  "Moiwayama Ropeway"
+ ],
+ "p24-sp-otaru": [
+  "Otaru Canal",
+  "Otaru Canal evening"
+ ],
+ "p24-fk-station": [
+  "Hakata Station",
+  "JR Hakata City"
+ ],
+ "p24-fk-canal": [
+  "Canal City Hakata",
+  "Canal City Hakata interior"
+ ],
+ "p24-os-shinsaibashi": [
+  "Shinsaibashi-suji shopping street",
+  "Shinsaibashi Osaka"
+ ],
+ "p24-os-hep": [
+  "HEP Five ferris wheel",
+  "HEP Five Umeda"
+ ],
+ "p24-hc-benthanh": [
+  "Ben Thanh Market",
+  "Ben Thanh Market Saigon"
+ ],
+ "p24-hc-post": [
+  "Saigon Central Post Office",
+  "Ho Chi Minh City Post Office interior"
+ ],
+ "p24-hc-palace": [
+  "Independence Palace Ho Chi Minh City",
+  "Reunification Palace"
+ ],
+ "p24-pq-chua-ho": [
+  "Ho Quoc Pagoda Phu Quoc",
+  "Chua Ho Quoc"
+ ],
+ "p24-bh-dumaluan": [
+  "Dumaluan Beach Panglao",
+  "Panglao beach Bohol"
+ ],
+ "p24-bh-virgin": [
+  "Virgin Island Panglao sandbar",
+  "Bohol sandbar"
+ ],
+ "p24-kl-aquaria": [
+  "Aquaria KLCC",
+  "Aquaria KLCC tunnel"
+ ],
+ "p24-sn-memorial": [
+  "American Memorial Park Saipan",
+  "Saipan American Memorial"
+ ],
+ "p24-sn-micro": [
+  "Micro Beach Saipan",
+  "Saipan beach lagoon"
+ ],
+ "p24-bl-jimbaran": [
+  "Jimbaran Beach",
+  "Jimbaran Bali sunset"
+ ],
+ "p24-bl-seminyak": [
+  "Seminyak Beach",
+  "Seminyak Bali beach"
+ ],
+ "p24-bl-padang": [
+  "Padang Padang Beach",
+  "Padang Padang Bali"
+ ],
+ "p24-bl-uluwatu": [
+  "Uluwatu Temple",
+  "Pura Luhur Uluwatu cliff"
+ ],
+ "p24-pk-bangla": [
+  "Bangla Road Patong",
+  "Bangla Road Phuket"
+ ],
+ "p24-pk-patong": [
+  "Patong Beach",
+  "Patong Beach Phuket"
+ ],
+ "p24-pk-phiphi": [
+  "Phi Phi Islands viewpoint",
+  "Maya Bay Phi Phi"
+ ],
+ "p24-br-puka": [
+  "Puka Shell Beach Boracay",
+  "Puka Beach Boracay"
+ ],
+ "p24-kk-jesselton": [
+  "Jesselton Point Kota Kinabalu",
+  "Jesselton Point ferry"
+ ],
+ "p24-kk-manukan": [
+  "Manukan Island Sabah",
+  "Manukan Island beach"
+ ],
+ "p24-dl-datanla": [
+  "Datanla Falls Da Lat",
+  "Datanla waterfall"
+ ],
+ "p24-sh-nanjing": [
+  "Nanjing Road Shanghai",
+  "Nanjing Road pedestrian night"
+ ],
+ "p24-sh-yuyuan": [
+  "Yuyuan Garden Shanghai",
+  "Yu Garden bazaar"
+ ],
+ "p24-sh-pearl": [
+  "Oriental Pearl Tower",
+  "Lujiazui skyline Oriental Pearl"
+ ],
+ "p24-qd-church": [
+  "St. Michael's Cathedral Qingdao",
+  "Qingdao Catholic church"
+ ],
+ "p24-qd-beer": [
+  "Tsingtao Beer Museum",
+  "Tsingtao Brewery Qingdao"
+ ],
+ "p24-mc-cotai": [
+  "Cotai Strip Macau",
+  "Cotai Strip night Venetian"
+ ],
+ "p24-my-dogo": [
+  "Dogo Onsen Honkan",
+  "Dogo Onsen"
+ ],
+ "p24-my-castle": [
+  "Matsuyama Castle Ehime",
+  "Matsuyama Castle tenshu"
+ ],
+ "p24-kg-tenmonkan": [
+  "Tenmonkan Kagoshima",
+  "Tenmonkan arcade"
+ ],
+ "p24-kg-shiroyama": [
+  "Shiroyama Kagoshima view",
+  "Sakurajima from Shiroyama"
+ ],
+ "p24-kg-sakurajima": [
+  "Sakurajima volcano",
+  "Sakurajima Kagoshima"
+ ],
+ "p24-kg-sengan": [
+  "Sengan-en Kagoshima",
+  "Senganen garden"
+ ],
+ "p24-sz-sunpu": [
+  "Sunpu Castle Shizuoka",
+  "Sunpu Castle Park"
+ ],
+ "p24-sz-toro": [
+  "Toro ruins Shizuoka",
+  "Toro Site"
+ ],
+ "p24-sz-nihondaira": [
+  "Nihondaira Mount Fuji",
+  "Nihondaira"
+ ],
+ "p24-sz-kunozan": [
+  "Kunozan Toshogu",
+  "Kunozan Toshogu Shrine"
+ ],
+ "p24-tm-ritsurin": [
+  "Ritsurin Garden",
+  "Ritsurin Park Takamatsu"
+ ],
+ "p24-tm-arcade": [
+  "Takamatsu Marugamemachi arcade",
+  "Marugamemachi shopping street"
+ ],
+ "p24-tm-naoshima": [
+  "Naoshima pumpkin",
+  "Naoshima Miyanoura port"
+ ],
+ "p24-tm-kotohira": [
+  "Kotohira-gu",
+  "Kotohiragu Konpira stairs"
+ ],
+ "p24-nk-inasa": [
+  "Nagasaki night view Inasayama",
+  "Mount Inasa Nagasaki"
+ ],
+ "p24-nk-oura": [
+  "Oura Church Nagasaki",
+  "Oura Cathedral"
+ ],
+ "p24-hs-dome": [
+  "Atomic Bomb Dome",
+  "Hiroshima Genbaku Dome"
+ ],
+ "p24-kh-dome": [
+  "Formosa Boulevard Station Dome of Light",
+  "Dome of Light Kaohsiung"
+ ],
+ "p24-kh-cijin": [
+  "Cijin Island Kaohsiung",
+  "Cijin beach lighthouse"
+ ],
+ "p24-kh-lotus": [
+  "Dragon and Tiger Pagodas",
+  "Lotus Pond Kaohsiung"
+ ],
+ "p24-kh-pier2-art": [
+  "Pier-2 Art Center",
+  "Pier-2 Kaohsiung"
+ ],
+ "p24-tc-museum": [
+  "National Taiwan Museum of Fine Arts",
+  "Taichung art museum"
+ ],
+ "p24-bj-hutong": [
+  "Nanluoguxiang",
+  "Beijing hutong Nanluoguxiang"
+ ],
+ "p24-cc-skywalk": [
+  "Soyanggang Skywalk Chuncheon",
+  "Chuncheon Uiamho"
+ ],
+ "p24-inje-birch": [
+  "Inje birch forest",
+  "Wondaeri birch forest"
+ ],
+ "p24-inje-baekdamsa": [
+  "Baekdamsa",
+  "Baekdamsa temple Seorak"
+ ],
+ "p24-dy-manchunha": [
+  "Mancheonha Skywalk Danyang",
+  "Danyang skywalk Namhan River"
+ ],
+ "p24-ty-dongpirang": [
+  "Dongpirang village Tongyeong",
+  "Dongpirang mural"
+ ],
+ "p24-tongyeong-ganguan": [
+  "Gangguan port Tongyeong",
+  "Tongyeong harbor"
+ ],
+ "p24-gp-jarasum": [
+  "Jaraseom Gapyeong",
+  "Jarasum island"
+ ],
+ "p24-ic-gaehangjang": [
+  "Incheon Open Port area",
+  "Incheon Jungang-dong Japanese bank building"
+ ],
+ "p24-nh-boriam": [
+  "Boriam Namhae",
+  "Geumsan Namhae"
+ ],
+ "p24-nh-darangi": [
+  "Gacheon Darangi village",
+  "Namhae terraced rice"
+ ],
+ "p24-sc-abai": [
+  "Abai Village Sokcho",
+  "Sokcho gaetbae ferry"
+ ],
+ "p24-sc-yeongnang": [
+  "Yeongnangho Sokcho",
+  "Yeongnangho Lake"
+ ],
+ "p24-gn-gyeongpoho": [
+  "Gyeongpoho",
+  "Gyeongpo Lake Gangneung"
+ ],
+ "p24-insa": [
+  "Insadong street Seoul",
+  "Ssamziegil"
+ ],
+ "p24-dg-modern": [
+  "Daegu Gyesan Cathedral",
+  "Cheongna Hill Daegu"
+ ],
+ "p24-dj-jangtae": [
+  "Jangtaesan recreational forest",
+  "Jangtaesan metasequoia"
+ ],
+ "p24-jc-cablecar": [
+  "Cheongpungho cable car Jecheon",
+  "Cheongpungho Jecheon"
+ ],
+ "p24-jc-baeron": [
+  "Baeron Holy Ground Jecheon",
+  "Baeron Shrine Jecheon"
+ ],
+ "p24-pyeongchang-sangwonsa": [
+  "Sangwonsa Pyeongchang",
+  "Odaesan Sangwonsa bell"
+ ],
+ "p24-pyeongchang-sheep": [
+  "Daegwallyeong sheep ranch",
+  "Daegwallyeong Sheep Farm"
+ ],
+ "p24-pyeongchang-balwang": [
+  "Balwangsan Yongpyong",
+  "Yongpyong gondola"
+ ],
+ "p24-cheorwon-jiktang": [
+  "Jiktang Falls Cheorwon",
+  "Hantangang Cheorwon"
+ ],
+ "p24-cheorwon-birds": [
+  "Cheorwon red-crowned crane",
+  "Cheorwon crane"
+ ],
+ "p24-ulleungdo-gwaneumdo": [
+  "Gwaneumdo Ulleungdo",
+  "Gwaneumdo bridge"
+ ],
+ "p24-ulleungdo-nari": [
+  "Nari Basin Ulleungdo",
+  "Nari Bunji"
+ ],
+ "p24-ulleungdo-haean": [
+  "Ulleungdo coastal trail Dodong",
+  "Dodong Port Ulleungdo"
+ ],
+ "p24-yeongdeok-haemaji": [
+  "Yeongdeok sunrise park",
+  "Changpo lighthouse Yeongdeok"
+ ],
+ "p24-yeongdeok-windfarm": [
+  "Yeongdeok Wind Farm",
+  "Yeongdeok wind turbines"
+ ],
+ "p24-yeongdeok-goesi": [
+  "Goesi village Yeongdeok",
+  "Yeongdeok hanok village"
+ ],
+ "p24-samcheok-jangho": [
+  "Jangho Port Samcheok",
+  "Jangho beach Samcheok"
+ ],
+ "p24-taean-sinduri": [
+  "Sinduri dune Taean",
+  "Sinduri coastal sand dune"
+ ],
+ "p24-taean-chollipo": [
+  "Chollipo Arboretum",
+  "Cheollipo Arboretum"
+ ],
+ "p24-taean-mallipo": [
+  "Mallipo Beach Taean",
+  "Mallipo"
+ ],
+ "p24-goseong-hwajinpo": [
+  "Hwajinpo Goseong",
+  "Hwajinpo lake beach"
+ ],
+ "p24-goseong-geonbongsa": [
+  "Geonbongsa Goseong",
+  "Geonbongsa temple"
+ ],
+ "p24-yangpyeong-semiwon": [
+  "Semiwon Yangpyeong",
+  "Semiwon lotus"
+ ],
+ "p24-wj-sogeumsan": [
+  "Sogeumsan suspension bridge Wonju",
+  "Sogeumsan Ganhyeon"
+ ],
+ "p24-wj-museumsan": [
+  "Museum SAN Wonju",
+  "Museum San Tadao Ando"
+ ],
+ "p24-wj-guryongsa": [
+  "Guryongsa Wonju",
+  "Chiaksan Guryongsa"
+ ],
+ "p24-cj-sangdang": [
+  "Sangdangsanseong Cheongju",
+  "Sangdang fortress"
  ]
 }
