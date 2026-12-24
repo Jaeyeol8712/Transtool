@@ -1,72 +1,104 @@
 [
  {
-  "id": "v_hwajeong",
-  "lat": 37.5866,
-  "lng": 127.0257,
+  "id": "v_sgindoor",
+  "lat": 1.3006,
+  "lng": 103.8744,
+  "wd": [
+   "Singapore Indoor Stadium"
+  ],
   "ov": {
    "bbox": [
-    37.557,
-    126.996,
-    37.617,
-    127.056
+    1.281,
+    103.854,
+    1.321,
+    103.894
    ],
-   "re": "화정체육관|Hwajeong|화정"
+   "re": "Singapore Indoor Stadium"
   }
  },
  {
-  "id": "v_kbsbusan",
-  "lat": 35.1447,
-  "lng": 129.1088,
+  "id": "v_kharena",
+  "lat": 22.669,
+  "lng": 120.302,
+  "wd": [
+   "Kaohsiung Arena"
+  ],
   "ov": {
    "bbox": [
-    35.115,
-    129.079,
-    35.175,
-    129.139
+    22.649,
+    120.282,
+    22.689,
+    120.322
    ],
-   "re": "KBS"
+   "re": "巨蛋|Kaohsiung Arena"
   }
  },
  {
-  "id": "v_kbsarena",
-  "lat": 37.556,
-  "lng": 126.848,
+  "id": "v_moa",
+  "lat": 14.5318,
+  "lng": 120.9837,
+  "wd": [
+   "Mall of Asia Arena"
+  ],
   "ov": {
    "bbox": [
-    37.526,
-    126.818,
-    37.586,
-    126.878
+    14.512,
+    120.964,
+    14.552,
+    121.004
    ],
-   "re": "KBS"
+   "re": "Mall of Asia Arena|MOA Arena"
   }
  },
  {
-  "id": "v_ticketlink",
-  "lat": 37.519,
-  "lng": 127.1262,
+  "id": "v_yokoarena",
+  "lat": 35.5123,
+  "lng": 139.62,
+  "wd": [
+   "Yokohama Arena"
+  ],
   "ov": {
    "bbox": [
-    37.489,
-    127.096,
-    37.549,
-    127.156
+    35.492,
+    139.6,
+    35.532,
+    139.64
    ],
-   "re": "핸드볼|티켓링크|Handball"
+   "re": "横浜アリーナ"
   }
  },
  {
-  "id": "v_vec",
-  "lat": 21.09,
-  "lng": 105.87,
+  "id": "v_awe",
+  "lat": 22.3215,
+  "lng": 113.9425,
+  "wd": [
+   "AsiaWorld-Expo"
+  ],
   "ov": {
    "bbox": [
-    21.06,
-    105.84,
-    21.12,
-    105.9
+    22.302,
+    113.922,
+    22.341,
+    113.962
    ],
-   "re": "Triển lãm|Exhibition|Exposition"
+   "re": "AsiaWorld|亞洲國際博覽館"
+  }
+ },
+ {
+  "id": "v_hkc",
+  "lat": 22.3012,
+  "lng": 114.182,
+  "wd": [
+   "Hong Kong Coliseum"
+  ],
+  "ov": {
+   "bbox": [
+    22.281,
+    114.162,
+    22.321,
+    114.202
+   ],
+   "re": "Hong Kong Coliseum|香港體育館"
   }
  }
 ]
