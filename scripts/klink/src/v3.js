@@ -155,6 +155,7 @@ const thT = x => S.lang === 'ko' ? x.title : x.region ? `${rn(x.region)} ${F.nig
 const thS = x => S.lang === 'ko' ? (x.sub || '') : (x.days ? x.days.flat() : (x.picks || []).map(q => q[1])).filter(id => PBY[id]).slice(0, 3).map(pn).join(' · ');
 function panelTheme(part) {
   const head = (typeof v2Head === 'function' ? v2Head() : '');
+  if (!part && typeof EU !== 'undefined' && EU.all) return `<div class="v3-theme">${head}${euPage()}</div>`;   // 12-24 K41 다가오는 행사 모두 보기
   if (!THEMES) { loadThemes().then(() => { if (S.ui.tab === 'theme') renderPanel(); }); return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">${esc(TL().h)}</h1><p class="v3-load">${esc(TL().load)}</p></div>`; }
   /* 2026-12-22 대표: 인기 카드 하나는 크게, 그 아래는 늘어지지 않게 — 전체·국내·해외 + 테마로 나누고 작은 사진 타일 6개씩 */
   const side = x => x.region ? (isOv(x.region) ? 'abr' : 'dom') : (/국내/.test(x.title) ? 'dom' : '');
@@ -181,7 +182,7 @@ function panelTheme(part) {
   const rg = q && !top ? REGION_IDS.find(r => REGIONS[r] && REGIONS[r].t.some(n => v3Nrm(n) === v3Nrm(q))) : null;
   const none = q ? `<div class="v3-tno"><b>${esc(TL().noQ(q))}</b><p>${esc(TL().noS)}</p>${TL().ask ? `<button type="button" class="btn" data-act="v3ThemeAsk">${esc(TL().ask)}</button>` : ''}${rg ? `<button type="button" class="btn ghost" data-act="region" data-v="${rg}">${esc(TL().map(rn(rg)))}</button>` : ''}</div>` : `<p class="v3-load">${esc(TL().no)}</p>`;
   const body = `${seg}${top ? chips : ''}
-    ${top ? card(top) : none}
+    ${top ? card(top) : none}${!q && !cur && typeof euHome === 'function' ? euHome(g) : ''}
     ${rest.length ? `<h2 class="v3-h2">${esc(q ? TL().found(rest.length) : TL().other(rest.length))}</h2><div class="v3-tiles">${rest.slice((p - 1) * 6, p * 6).map(tile).join('')}</div>${pager}` : ''}`;
   if (part) return body;
   return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">${esc(TL().h)}</h1>

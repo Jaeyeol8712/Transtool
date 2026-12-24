@@ -522,7 +522,7 @@ async function siteKpi() {
       try {
         const S = { pick: "klink_(save|course|theme_take|ai_take|event_save|event_plan|mbti)", plan: "klink_(plan|course|theme_take|ai_take|event_plan|mbti)", fix: "klink_plan_fix", keep: "klink_(share_create|share_copy|share_native|plan_image|calendar|send)" };
         for (const k in S) flow[k] = await who(S[k]);
-        const U = { ai: "klink_ai_(ask|course)", theme: "klink_theme_view", event: "klink_event_(save|plan)", map: "klink_(view|map_swipe)", mbti: "klink_mbti(_pick)?" };
+        const U = { ai: "klink_ai_(ask|course)", theme: "klink_theme_view", event: "klink_event_(save|plan|list|open)", map: "klink_(view|map_swipe)", mbti: "klink_mbti(_pick)?" };
         for (const k in U) use[k] = await who(U[k]);
       } catch (e) { flow.error = e.message; }
       return { views: m[0], users: m[1], fromSite, fromTravel, events: ev, flow, use };

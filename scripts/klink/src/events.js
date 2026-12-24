@@ -115,3 +115,35 @@ function evDetail(id) {
     ${can ? `<div class="p2-acts">${pick}${go_}</div>${navLinks(p)}<div class="p2-dock k-dock2 ev-dock">${on ? pick.replace('k-save', 'k-save k-in') : pick}${go_}</div>` : ''}
   </div>`;
 }
+
+/* ---------- 2026-12-24 K41 다가오는 행사 (대표 승인 시안): 테마 화면에 3개, '모두 보기'는 달별 ----------
+   날짜가 정해진 행사만. 여는 중인 것은 끝나는 날이 가까운 순, 나머지는 시작하는 날 순 */
+const EU = { all: 0, g: '', from: null, pos: null };
+const EU_T = { ko: { h: '다가오는 행사', all: n => `${n}개 모두 보기`, now: '지금 열려요', on: ['진행', '중'], m: m => `${m}월`, y: y => `${y}년 `, back: '테마' }, en: { h: 'Upcoming events', all: n => `See all ${n}`, now: 'On now', on: ['On', 'now'], m: m => MON[m - 1], y: y => `${y} `, back: 'Themes' },
+  zh: { h: '近期活动', all: n => `查看全部 ${n} 个`, now: '正在举办', on: ['进行', '中'], m: m => `${m}月`, y: y => `${y}年 `, back: '主题' }, ja: { h: 'これからのイベント', all: n => `${n}件すべて見る`, now: '開催中', on: ['開催', '中'], m: m => `${m}月`, y: y => `${y}年 `, back: 'テーマ' } };
+const euT = () => EU_T[S.lang] || EU_T.en, euOn = p => p.ev.s <= evToday();
+const euList = g => { const L = EVENTS.filter(p => evLive(p) && (!g || isOv(p.r) === (g === 'abr'))); return [L.filter(euOn).sort((a, b) => a.ev.e.localeCompare(b.ev.e)), L.filter(p => !euOn(p)).sort((a, b) => a.ev.s.localeCompare(b.ev.s))]; };
+const euRow = p => { const t = euT(), d = toDate(p.ev.s), on = euOn(p); return `<button type="button" class="eu-r" data-act="euOpen" data-v="${p.id}"><span class="eu-d${on ? ' on' : ''}">${on ? `<b>${t.on.map(esc).join('<br>')}</b>` : `<small>${esc(t.m(d.getMonth() + 1))}</small><b>${d.getDate()}</b>`}</span><span class="tx"><b>${esc(pn(p.id))}</b><span>${esc(rn(p.r))} · ${esc(evDates(p))}</span></span></button>`; };
+function euHome(g) {
+  const [A, B] = euList(g), n = A.length + B.length, t = euT(); if (!n) return '';
+  const L = A.slice(0, 1); L.push(...B.slice(0, 3 - L.length)); A.slice(1).forEach(p => { if (L.length < 3) L.push(p); });
+  return `<section class="eu"><div class="eu-h"><h2 class="v3-h2">${esc(t.h)}</h2>${n > L.length ? `<button type="button" data-act="euAll" data-v="${g || ''}">${esc(t.all(n))} ›</button>` : ''}</div>${L.map(euRow).join('')}</section>`;
+}
+function euPage() {
+  const t = euT(), [A, B] = euList(EU.g), M = new Map(), Y = new Date().getFullYear(), N = g => { const x = euList(g); return x[0].length + x[1].length; };
+  B.forEach(p => { const k = p.ev.s.slice(0, 7); M.set(k, (M.get(k) || []).concat(p)); });
+  const first = B.length ? +B[0].ev.s.slice(0, 4) : Y, lab = k => `${+k.slice(0, 4) > first ? t.y(k.slice(0, 4)) : ''}${t.m(+k.slice(5))}`;
+  const sec = (h, L) => `<h2 class="eu-m">${esc(h)}</h2>${L.map(euRow).join('')}`;
+  return `<button type="button" class="eu-b" data-act="euBack">${ICONS.left}<span>${esc(t.back)}</span></button><h1 class="v2-h1 sm">${esc(t.h)}</h1>
+    <div class="v3-gseg" role="tablist" aria-label="${esc(TL().seg.join(' · '))}">${[['', 0], ['dom', 1], ['abr', 2]].map(([k, i]) => `<button type="button" role="tab" aria-selected="${k === EU.g}" class="${k === EU.g ? 'on' : ''}" data-act="euG" data-v="${k}">${esc(TL().seg[i])} ${N(k)}</button>`).join('')}</div>
+    <div class="eu">${A.length ? sec(t.now, A) : ''}${[...M].map(([k, L]) => sec(lab(k), L)).join('')}</div><p class="ev-may">${esc(evw().may)}</p>`;
+}
+const euScroll = v => { const i = document.querySelector('.panel-in'); if (!v) return [panel.scrollTop, i ? i.scrollTop : 0, pin.scrollTop]; panel.scrollTop = v[0]; if (i) i.scrollTop = v[1]; pin.scrollTop = v[2]; };
+ACT.euAll = g => { EU.home = euScroll(); EU.all = 1; EU.g = g || ''; renderPanel(); euScroll([0, 0, 0]); track('klink_event_list', {}); };
+ACT.euG = g => { EU.g = g || ''; renderPanel(); };
+ACT.euBack = () => { EU.all = 0; renderPanel(); euScroll(EU.home || [0, 0, 0]); };
+ACT.euOpen = id => { EU.from = id; EU.pos = euScroll(); track('klink_event_open', { event: id }); selectPlace(id); };
+/* 행사 안내에서 뒤로 → 보던 행사 목록 자리로 */
+const euReturn = () => { if (!EU.from || S.ui.tab !== 'map' || S.ui.sel !== EU.from) return false; const v = EU.pos; EU.from = null; S.ui.sel = null; S.ui.tab = 'theme'; persist(); renderAll(); euScroll(v); return true; };
+{ const _g = go; go = function (tab) { if (tab === 'theme') EU.all = 0; EU.from = null; return _g.apply(this, arguments); };
+  const _u = ACT.unsel; ACT.unsel = function () { return euReturn() ? undefined : _u.apply(this, arguments); }; }

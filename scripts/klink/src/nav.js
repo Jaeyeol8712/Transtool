@@ -31,7 +31,9 @@ const NAVB = {
   root: () => !document.querySelector('.scrim') && S.ui.tab === 'map' && S.ui.lvl === 'korea' && !S.ui.sel && !mvMap(),
   up() {
     if (document.querySelector('.scrim')) { closeModal(); return; }
+    if (S.ui.tab === 'theme' && EU.all) { ACT.euBack(); return; }
     if (S.ui.tab !== 'map') { go('map'); return; }
+    if (euReturn()) return;   // 12-24 K41 행사 목록에서 연 행사 → 목록으로
     if (S.ui.sel) { clearSel(); return; }
     if (mvMap()) { ACT.mvList(); return; }   // 12-24 지도에서 뒤로 → 목록
     if (S.ui.lvl === 'district') { openRegion(S.ui.r); return; }

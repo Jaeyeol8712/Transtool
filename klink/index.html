@@ -2057,6 +2057,12 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 .ev-may{font-size:var(--f5);color:var(--mute);margin:10px 0 0}
 .ev-fit{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:10px}.ev-fit div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;font-size:var(--f4);line-height:1.5}.ev-fit b{color:#C24100;font-weight:var(--w2);white-space:nowrap}.ev-fit span{word-break:keep-all;text-wrap:pretty}.ev-fit strong{color:#1D4ED8;font-weight:var(--w1)}
 .p2-acts .ev-go{grid-column:1/-1;background:#FF5500;color:#fff;font-weight:var(--w1)}.p2-dock .ev-go{flex:1;background:#FF5500!important;color:#fff!important;font-weight:var(--w1)}.p2-dock.ev-dock .k-save{flex:0 0 auto;padding:0 14px;white-space:nowrap}
+.eu-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:24px}.eu-h .v3-h2{margin:0!important}.eu-h button{border:0;background:none;min-height:44px;padding:0 0 0 12px;font:inherit;font-size:var(--f4);font-weight:var(--w2);color:#1D4ED8;white-space:nowrap;cursor:pointer}
+.eu-r{display:flex;align-items:center;gap:14px;width:100%;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.eu-h+.eu-r,.eu-m+.eu-r{border-top:0}
+.eu-d{flex:none;width:52px;height:56px;border-radius:14px;background:#EEF3FF;color:#1D4ED8;display:grid;place-content:center;text-align:center;line-height:1.2}.eu-d small{font-size:var(--f5);font-weight:var(--w2)}.eu-d b{font-size:var(--f2);font-weight:var(--w1)}.eu-d.on{background:#FF5500;color:#fff}.eu-d.on b{font-size:var(--f4)}
+.eu-r .tx{flex:1;min-width:0}.eu-r .tx b{display:block;font-size:var(--f3);font-weight:var(--w2);line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}.eu-r .tx span{display:block;margin-top:2px;font-size:var(--f4);color:var(--mute);word-break:keep-all}
+.eu-m{font-size:var(--f3);font-weight:var(--w1);margin:22px 0 2px}.eu-b{display:inline-flex;align-items:center;gap:4px;min-height:44px;border:0;background:none;padding:0 12px 0 0;font:inherit;font-size:var(--f4);font-weight:var(--w2);color:var(--mute);cursor:pointer}.eu-b svg{width:18px;height:18px}
+.eu-r:focus-visible,.eu-h button:focus-visible,.eu-b:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
 @media (prefers-color-scheme:dark){.ev-now{background:#1E2747}}
 
 .p2-dock.ev-dock .k-save.on,.p2-dock.ev-dock .k-save.on svg{color:#1D4ED8!important;fill:none}
@@ -6462,7 +6468,9 @@ const NAVB = {
   root: () => !document.querySelector('.scrim') && S.ui.tab === 'map' && S.ui.lvl === 'korea' && !S.ui.sel && !mvMap(),
   up() {
     if (document.querySelector('.scrim')) { closeModal(); return; }
+    if (S.ui.tab === 'theme' && EU.all) { ACT.euBack(); return; }
     if (S.ui.tab !== 'map') { go('map'); return; }
+    if (euReturn()) return;   // 12-24 K41 행사 목록에서 연 행사 → 목록으로
     if (S.ui.sel) { clearSel(); return; }
     if (mvMap()) { ACT.mvList(); return; }   // 12-24 지도에서 뒤로 → 목록
     if (S.ui.lvl === 'district') { openRegion(S.ui.r); return; }
@@ -7314,6 +7322,7 @@ const thT = x => S.lang === 'ko' ? x.title : x.region ? `${rn(x.region)} ${F.nig
 const thS = x => S.lang === 'ko' ? (x.sub || '') : (x.days ? x.days.flat() : (x.picks || []).map(q => q[1])).filter(id => PBY[id]).slice(0, 3).map(pn).join(' · ');
 function panelTheme(part) {
   const head = (typeof v2Head === 'function' ? v2Head() : '');
+  if (!part && typeof EU !== 'undefined' && EU.all) return `<div class="v3-theme">${head}${euPage()}</div>`;   // 12-24 K41 다가오는 행사 모두 보기
   if (!THEMES) { loadThemes().then(() => { if (S.ui.tab === 'theme') renderPanel(); }); return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">${esc(TL().h)}</h1><p class="v3-load">${esc(TL().load)}</p></div>`; }
   /* 2026-12-22 대표: 인기 카드 하나는 크게, 그 아래는 늘어지지 않게 — 전체·국내·해외 + 테마로 나누고 작은 사진 타일 6개씩 */
   const side = x => x.region ? (isOv(x.region) ? 'abr' : 'dom') : (/국내/.test(x.title) ? 'dom' : '');
@@ -7340,7 +7349,7 @@ function panelTheme(part) {
   const rg = q && !top ? REGION_IDS.find(r => REGIONS[r] && REGIONS[r].t.some(n => v3Nrm(n) === v3Nrm(q))) : null;
   const none = q ? `<div class="v3-tno"><b>${esc(TL().noQ(q))}</b><p>${esc(TL().noS)}</p>${TL().ask ? `<button type="button" class="btn" data-act="v3ThemeAsk">${esc(TL().ask)}</button>` : ''}${rg ? `<button type="button" class="btn ghost" data-act="region" data-v="${rg}">${esc(TL().map(rn(rg)))}</button>` : ''}</div>` : `<p class="v3-load">${esc(TL().no)}</p>`;
   const body = `${seg}${top ? chips : ''}
-    ${top ? card(top) : none}
+    ${top ? card(top) : none}${!q && !cur && typeof euHome === 'function' ? euHome(g) : ''}
     ${rest.length ? `<h2 class="v3-h2">${esc(q ? TL().found(rest.length) : TL().other(rest.length))}</h2><div class="v3-tiles">${rest.slice((p - 1) * 6, p * 6).map(tile).join('')}</div>${pager}` : ''}`;
   if (part) return body;
   return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">${esc(TL().h)}</h1>
@@ -8168,6 +8177,38 @@ function evDetail(id) {
     ${can ? `<div class="p2-acts">${pick}${go_}</div>${navLinks(p)}<div class="p2-dock k-dock2 ev-dock">${on ? pick.replace('k-save', 'k-save k-in') : pick}${go_}</div>` : ''}
   </div>`;
 }
+
+/* ---------- 2026-12-24 K41 다가오는 행사 (대표 승인 시안): 테마 화면에 3개, '모두 보기'는 달별 ----------
+   날짜가 정해진 행사만. 여는 중인 것은 끝나는 날이 가까운 순, 나머지는 시작하는 날 순 */
+const EU = { all: 0, g: '', from: null, pos: null };
+const EU_T = { ko: { h: '다가오는 행사', all: n => `${n}개 모두 보기`, now: '지금 열려요', on: ['진행', '중'], m: m => `${m}월`, y: y => `${y}년 `, back: '테마' }, en: { h: 'Upcoming events', all: n => `See all ${n}`, now: 'On now', on: ['On', 'now'], m: m => MON[m - 1], y: y => `${y} `, back: 'Themes' },
+  zh: { h: '近期活动', all: n => `查看全部 ${n} 个`, now: '正在举办', on: ['进行', '中'], m: m => `${m}月`, y: y => `${y}年 `, back: '主题' }, ja: { h: 'これからのイベント', all: n => `${n}件すべて見る`, now: '開催中', on: ['開催', '中'], m: m => `${m}月`, y: y => `${y}年 `, back: 'テーマ' } };
+const euT = () => EU_T[S.lang] || EU_T.en, euOn = p => p.ev.s <= evToday();
+const euList = g => { const L = EVENTS.filter(p => evLive(p) && (!g || isOv(p.r) === (g === 'abr'))); return [L.filter(euOn).sort((a, b) => a.ev.e.localeCompare(b.ev.e)), L.filter(p => !euOn(p)).sort((a, b) => a.ev.s.localeCompare(b.ev.s))]; };
+const euRow = p => { const t = euT(), d = toDate(p.ev.s), on = euOn(p); return `<button type="button" class="eu-r" data-act="euOpen" data-v="${p.id}"><span class="eu-d${on ? ' on' : ''}">${on ? `<b>${t.on.map(esc).join('<br>')}</b>` : `<small>${esc(t.m(d.getMonth() + 1))}</small><b>${d.getDate()}</b>`}</span><span class="tx"><b>${esc(pn(p.id))}</b><span>${esc(rn(p.r))} · ${esc(evDates(p))}</span></span></button>`; };
+function euHome(g) {
+  const [A, B] = euList(g), n = A.length + B.length, t = euT(); if (!n) return '';
+  const L = A.slice(0, 1); L.push(...B.slice(0, 3 - L.length)); A.slice(1).forEach(p => { if (L.length < 3) L.push(p); });
+  return `<section class="eu"><div class="eu-h"><h2 class="v3-h2">${esc(t.h)}</h2>${n > L.length ? `<button type="button" data-act="euAll" data-v="${g || ''}">${esc(t.all(n))} ›</button>` : ''}</div>${L.map(euRow).join('')}</section>`;
+}
+function euPage() {
+  const t = euT(), [A, B] = euList(EU.g), M = new Map(), Y = new Date().getFullYear(), N = g => { const x = euList(g); return x[0].length + x[1].length; };
+  B.forEach(p => { const k = p.ev.s.slice(0, 7); M.set(k, (M.get(k) || []).concat(p)); });
+  const first = B.length ? +B[0].ev.s.slice(0, 4) : Y, lab = k => `${+k.slice(0, 4) > first ? t.y(k.slice(0, 4)) : ''}${t.m(+k.slice(5))}`;
+  const sec = (h, L) => `<h2 class="eu-m">${esc(h)}</h2>${L.map(euRow).join('')}`;
+  return `<button type="button" class="eu-b" data-act="euBack">${ICONS.left}<span>${esc(t.back)}</span></button><h1 class="v2-h1 sm">${esc(t.h)}</h1>
+    <div class="v3-gseg" role="tablist" aria-label="${esc(TL().seg.join(' · '))}">${[['', 0], ['dom', 1], ['abr', 2]].map(([k, i]) => `<button type="button" role="tab" aria-selected="${k === EU.g}" class="${k === EU.g ? 'on' : ''}" data-act="euG" data-v="${k}">${esc(TL().seg[i])} ${N(k)}</button>`).join('')}</div>
+    <div class="eu">${A.length ? sec(t.now, A) : ''}${[...M].map(([k, L]) => sec(lab(k), L)).join('')}</div><p class="ev-may">${esc(evw().may)}</p>`;
+}
+const euScroll = v => { const i = document.querySelector('.panel-in'); if (!v) return [panel.scrollTop, i ? i.scrollTop : 0, pin.scrollTop]; panel.scrollTop = v[0]; if (i) i.scrollTop = v[1]; pin.scrollTop = v[2]; };
+ACT.euAll = g => { EU.home = euScroll(); EU.all = 1; EU.g = g || ''; renderPanel(); euScroll([0, 0, 0]); track('klink_event_list', {}); };
+ACT.euG = g => { EU.g = g || ''; renderPanel(); };
+ACT.euBack = () => { EU.all = 0; renderPanel(); euScroll(EU.home || [0, 0, 0]); };
+ACT.euOpen = id => { EU.from = id; EU.pos = euScroll(); track('klink_event_open', { event: id }); selectPlace(id); };
+/* 행사 안내에서 뒤로 → 보던 행사 목록 자리로 */
+const euReturn = () => { if (!EU.from || S.ui.tab !== 'map' || S.ui.sel !== EU.from) return false; const v = EU.pos; EU.from = null; S.ui.sel = null; S.ui.tab = 'theme'; persist(); renderAll(); euScroll(v); return true; };
+{ const _g = go; go = function (tab) { if (tab === 'theme') EU.all = 0; EU.from = null; return _g.apply(this, arguments); };
+  const _u = ACT.unsel; ACT.unsel = function () { return euReturn() ? undefined : _u.apply(this, arguments); }; }
 
 </script>
 <script>
