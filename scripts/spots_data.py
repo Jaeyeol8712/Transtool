@@ -7096,3 +7096,15 @@ SPOTS.update({
   'tips': ['영업시간과 쉬는 날이 가게마다 달라 가게 공식 사이트에서 최신 정보를 확인하세요.', '문의는 오타루 관광협회(0134-33-2510)예요.'],
   'src': [('홋카이도 공식 관광 — Otaru Sushi Street', 'https://www.visit-hokkaido.jp/en/spot/detail_10107.html')], 'checked': '2026-12-24', 'photo': None},
 })
+
+# 2026-12-24 확인한 시간·쉬는 날·요금 (klink/tools/confirm.py 가 spots_confirm.json 에 쌓는다). 이미 있는 안내는 그 줄만 바꾸고 출처를 앞에 더한다.
+_cf = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "spots_confirm.json")
+if _os.path.exists(_cf):
+    with open(_cf, encoding="utf-8") as _fh:
+        for _i, _v in _json.load(_fh).items():
+            if _i not in SPOTS:
+                SPOTS[_i] = {"see": [], "photo": None, **_v}
+                continue
+            _new = {u for _, u in _v["src"]}
+            SPOTS[_i] = {**SPOTS[_i], **{k: x for k, x in _v.items() if k not in ("facts", "src", "k")},
+                         "facts": {**SPOTS[_i]["facts"], **_v["facts"]}, "src": list(_v["src"]) + [x for x in SPOTS[_i].get("src", []) if x[1] not in _new]}

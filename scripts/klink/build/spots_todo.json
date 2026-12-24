@@ -1,6 +1,6 @@
 {
- "done": 1040,
- "todo": 2542,
+ "done": 1051,
+ "todo": 2531,
  "regions": {
   "jeonju": [
    {
@@ -11,11 +11,6 @@
    {
     "id": "jn_jaman",
     "name": "자만벽화마을",
-    "guide": false
-   },
-   {
-    "id": "jn_hyanggyo",
-    "name": "전주향교",
     "guide": false
    },
    {
@@ -172,16 +167,6 @@
    {
     "id": "gn_seongyojang",
     "name": "선교장",
-    "guide": true
-   },
-   {
-    "id": "gn_jeongdongjin",
-    "name": "정동진",
-    "guide": true
-   },
-   {
-    "id": "gn_gyeongpoho",
-    "name": "경포호",
     "guide": true
    },
    {
@@ -790,11 +775,6 @@
   ],
   "gyeongju": [
    {
-    "id": "gyeongju_yangdong",
-    "name": "양동마을",
-    "guide": true
-   },
-   {
     "id": "gyeongju_woljeonggyo",
     "name": "월정교",
     "guide": true
@@ -1134,11 +1114,6 @@
    }
   ],
   "asan": [
-   {
-    "id": "asan_jijunghae",
-    "name": "지중해마을",
-    "guide": true
-   },
    {
     "id": "asan_pinnacle",
     "name": "피나클랜드",
@@ -2608,38 +2583,8 @@
   ],
   "muju": [
    {
-    "id": "muju_deogyusan",
-    "name": "덕유산 곤돌라",
-    "guide": true
-   },
-   {
-    "id": "muju_gucheondong",
-    "name": "무주구천동 계곡",
-    "guide": false
-   },
-   {
-    "id": "muju_bandi",
-    "name": "반디랜드",
-    "guide": true
-   },
-   {
-    "id": "muju_wine",
-    "name": "머루와인동굴",
-    "guide": true
-   },
-   {
-    "id": "muju_taekwondo",
-    "name": "태권도원",
-    "guide": false
-   },
-   {
     "id": "muju_jeoksang",
     "name": "적상산 전망대",
-    "guide": false
-   },
-   {
-    "id": "muju_market",
-    "name": "무주반딧불장터",
     "guide": false
    }
   ],

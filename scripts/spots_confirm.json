@@ -1,0 +1,235 @@
+{
+ "asan_jijunghae": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "해 질 무렵",
+   "access": "아산시 탕정면 탕정면로8번길",
+   "hours": "거리는 상시 개방 · 여는 시간은 가게마다 다름",
+   "fee": "무료"
+  },
+  "src": [
+   [
+    "K-TRIP TIPS — 지중해마을",
+    "https://www.ktriptips.com/kor/tourspot/2606741"
+   ]
+  ],
+  "checked": "2026-12-24",
+  "k": 1,
+  "one": "흰 벽 건물에 카페와 가게가 모인 거리입니다.",
+  "tips": []
+ },
+ "gn_gyeongpoho": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "낮",
+   "access": "강릉시 저동 경포호 일대",
+   "hours": "상시 개방 · 연중무휴",
+   "fee": "무료"
+  },
+  "src": [
+   [
+    "K-TRIP TIPS — 경포호",
+    "https://www.ktriptips.com/kor/tourspot/127975"
+   ]
+  ],
+  "checked": "2026-12-24",
+  "k": 1,
+  "one": "경포해변 옆에 있는 호수입니다. 둘레길을 걷거나 자전거로 돌아봅니다.",
+  "tips": []
+ },
+ "gn_jeongdongjin": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "오전",
+   "access": "강릉시 강동면 정동역길 17 (정동진역)",
+   "hours": "상시 개방 · 연중무휴",
+   "fee": "무료"
+  },
+  "src": [
+   [
+    "K-TRIP TIPS — 정동진해변",
+    "https://www.ktriptips.com/kor/tourspot/128757"
+   ]
+  ],
+  "checked": "2026-12-24",
+  "k": 1,
+  "one": "기차역 바로 앞에 바다가 펼쳐지는 곳입니다. 해돋이 명소입니다.",
+  "tips": []
+ },
+ "gyeongju_yangdong": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "낮",
+   "access": "경주시 강동면 양동마을길 134",
+   "hours": "10~3월 09:00~18:00 (매표 마감 17:00), 4~9월 09:00~19:00 (매표 마감 18:00) · 연중무휴",
+   "fee": "어른 4,000원"
+  },
+  "src": [
+   [
+    "경주시 — 양동마을 관람 안내",
+    "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4838"
+   ],
+   [
+    "K-TRIP TIPS — 양동마을",
+    "https://www.ktriptips.com/kor/tourspot/129518"
+   ]
+  ],
+  "checked": "2026-12-24",
+  "k": 1,
+  "one": "옛집이 언덕을 따라 모여 있는 양반 마을입니다. 유네스코 세계유산입니다.",
+  "tips": [
+   "주민이 사는 마을이니 집 안을 함부로 들여다보지 마세요."
+  ]
+ },
+ "jn_hyanggyo": {
+  "facts": {
+   "stay": "약 45분",
+   "when": "낮",
+   "access": "전주시 완산구 향교길 139",
+   "hours": "겨울 10:00~17:00, 여름 09:00~18:00 · 월요일 휴관",
+   "fee": "무료"
+  },
+  "src": [
+   [
+    "K-TRIP TIPS — 전주향교",
+    "https://www.ktriptips.com/kor/tourspot/147684"
+   ]
+  ],
+  "checked": "2026-12-24",
+  "k": 1,
+  "one": "조선 시대에 유학을 가르치던 곳입니다. 한옥마을에서 걸어서 갈 수 있습니다.",
+  "tips": [
+   "월요일이 공휴일이면 다음 날 쉽니다."
+  ]
+ },
+ "muju_bandi": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "낮",
+   "access": "무주군 설천면 무설로 1324",
+   "hours": "11~2월 09:00~17:00, 그 밖 09:00~18:00 (매표 마감 1시간 전) · 월요일 휴관",
+   "fee": "어른 5,000원 · 천문과학관은 따로 3,000원"
+  },
+  "src": [
+   [
+    "무주군 — 반디랜드 이용 안내",
+    "https://tour.muju.go.kr/bandiland/contents.do?key=404"
+   ],
+   [
+    "K-TRIP TIPS — 반디랜드",
+    "https://www.ktriptips.com/kor/tourspot/129561"
+   ]
+  ],
+  "checked": "2026-12-24",
+  "k": 1,
+  "one": "반딧불이를 주제로 한 무주의 전시 공간입니다. 곤충박물관과 천문과학관이 함께 있습니다.",
+  "tips": [
+   "천문과학관은 11~2월 13:00~21:00에 엽니다. 별을 보려면 저녁에 가세요."
+  ]
+ },
+ "muju_deogyusan": {
+  "facts": {
+   "stay": "약 2시간",
+   "when": "낮",
+   "access": "무주군 설천면 만선로 185",
+   "hours": "겨울 평일 올라가기 09:00~16:00, 내려오기 16:30까지 (주말 시간은 063-320-7381)",
+   "fee": "왕복 어른 27,000원 · 소인 22,000원"
+  },
+  "src": [
+   [
+    "무주덕유산리조트 — 관광 곤도라",
+    "https://www.mdysresort.com/gondora/intro_gon.asp"
+   ]
+  ],
+  "checked": "2026-12-24",
+  "k": 1,
+  "one": "덕유산 설천봉까지 오르는 곤돌라입니다. 내려서 약 20분 걸으면 향적봉입니다.",
+  "tips": [
+   "10~2월 주말·공휴일은 14일 전 17시부터 미리 예약합니다."
+  ]
+ },
+ "muju_gucheondong": {
+  "facts": {
+   "stay": "약 2시간",
+   "when": "낮",
+   "access": "무주군 설천면 구천동로",
+   "hours": "입산 11~3월 05:00~14:00, 4~10월 04:00~15:00 (구간마다 다름) · 연중무휴",
+   "fee": "무료 (국립공원 입장료 없음)"
+  },
+  "src": [
+   [
+    "K-TRIP TIPS — 덕유산국립공원",
+    "https://www.ktriptips.com/kor/tourspot/126238"
+   ]
+  ],
+  "checked": "2026-12-24",
+  "k": 1,
+  "one": "덕유산국립공원의 긴 계곡입니다. 어사길을 따라 물소리를 들으며 걷습니다.",
+  "tips": []
+ },
+ "muju_market": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "낮",
+   "access": "무주군 무주읍 장터로",
+   "hours": "상설 10:00~20:00 · 오일장(1·6일) 07:00~18:00 · 쉬는 날은 가게마다 다름",
+   "fee": "가게마다 다름"
+  },
+  "src": [
+   [
+    "K-TRIP TIPS — 무주반딧불시장",
+    "https://www.ktriptips.com/kor/shopping/132297"
+   ]
+  ],
+  "checked": "2026-12-24",
+  "k": 1,
+  "one": "무주읍에 있는 시장입니다. 끝자리가 1·6일인 날에는 오일장이 섭니다.",
+  "tips": []
+ },
+ "muju_taekwondo": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "낮",
+   "access": "무주군 설천면 무설로 1482",
+   "hours": "10:00~18:00 (입장 마감 17:00) · 월요일 휴관",
+   "fee": "무료 · 모노레일 4,000원"
+  },
+  "src": [
+   [
+    "무주군 — 태권도원",
+    "https://tour.muju.go.kr/reserveuser/selectTourCntntsDetail.do?key=488&tourNo=1066"
+   ]
+  ],
+  "checked": "2026-12-24",
+  "k": 1,
+  "one": "태권도를 주제로 한 넓은 공간입니다. 전시를 보고 모노레일로 전망대에 오를 수 있습니다.",
+  "tips": [
+   "1월 1일과 설·추석 당일, 그 전날에도 쉽니다."
+  ]
+ },
+ "muju_wine": {
+  "facts": {
+   "stay": "약 45분",
+   "when": "낮",
+   "access": "무주군 적상면 산성로 359",
+   "hours": "11~3월 10:00~16:30, 4~10월 10:00~17:30 · 월요일 휴관",
+   "fee": "어른 2,000원"
+  },
+  "src": [
+   [
+    "무주군 — 머루와인동굴 이용 안내",
+    "https://tour.muju.go.kr/cave/contents.do?key=365"
+   ],
+   [
+    "K-TRIP TIPS — 머루와인동굴",
+    "https://www.ktriptips.com/kor/tourspot/778333"
+   ]
+  ],
+  "checked": "2026-12-24",
+  "k": 1,
+  "one": "터널을 꾸며 만든 와인 동굴입니다. 무주 머루로 만든 와인을 만날 수 있습니다.",
+  "tips": [
+   "월요일이 공휴일이면 다음 날 쉽니다. 설·추석 당일도 쉽니다."
+  ]
+ }
+}
