@@ -53,7 +53,7 @@ function buildShell() {
 }
 function onGlobalClick(e) {
   const sv = e.target.closest('[data-save]');
-  if (sv) { e.stopPropagation(); const id = sv.dataset.save; const back = isSaved(id) ? undoSnap() : null, added = toggleSave(id); if (added) toast(T.saved1); else undoBar(T.unsaved1, back); afterSaveChange(id); return; }
+  if (sv) { e.stopPropagation(); const id = sv.dataset.save; const back = isSaved(id) ? undoSnap() : null, added = toggleSave(id); if (added) { if (!(PBY[id] && PBY[id].ev && evAdded(id))) toast(T.saved1); } else undoBar(T.unsaved1, back); afterSaveChange(id); return; }
 }
 function afterSaveChange(id) {
   renderChrome();
@@ -203,10 +203,10 @@ const PLACE_ALIAS = { namsan: '남산타워 서울타워 엔서울타워', lotte
 function showSearch(v) {
   const box = $('#sres'), clr = $('[data-o="clr"]'); if (clr) clr.hidden = !v; if (!box) return;
   const q = norm(v.trim()); if (!q) { box.hidden = true; box.innerHTML = ''; return; }
-  const hits = PLACES.map(p => { const hay = norm([...Object.values(p.n), ...(p.shop ? Object.values(p.d) : []), ...REGIONS[p.r].t, ...(OVD.countries[REGIONS[p.r].cc] || []), DISTRICTS[p.dist] ? DISTRICTS[p.dist].n.join('') : '', ...Object.values(I18N).map(L => L.cats[p.c])].join('|'));
+  const hits = PLACES.concat(evFind()).map(p => { const hay = norm([...Object.values(p.n), ...(p.shop ? Object.values(p.d) : []), ...REGIONS[p.r].t, ...(OVD.countries[REGIONS[p.r].cc] || []), DISTRICTS[p.dist] ? DISTRICTS[p.dist].n.join('') : '', ...Object.values(I18N).map(L => L.cats[p.c])].join('|'));
     const nm = norm(Object.values(p.n).join('|') + '|' + (PLACE_ALIAS[p.id] || '')); return { p, s: nm.includes(q) ? 2 : hay.includes(q) ? 1 : 0 }; }).filter(x => x.s).sort((a, b) => b.s - a.s || (S.ui.lvl === 'korea' ? 0 : (b.p.r === S.ui.r) - (a.p.r === S.ui.r))).slice(0, 8);   // 12-24 보고 있는 지역의 곳을 먼저
   box.hidden = false;
-  box.innerHTML = hits.length ? hits.map(({ p }) => `<button class="prow" data-hit="${p.id}">${cicon(p.c, 'sm')}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc(rn(p.r))} · ${esc(p.shop ? pd(p.id) : dn(p.dist))}</span></span></button>`).join('') : `<div class="empty" style="padding:16px">${esc(T.noResult(v.trim()))}</div>`;
+  box.innerHTML = hits.length ? hits.map(({ p }) => `<button class="prow" data-hit="${p.id}">${cicon(p.c, 'sm')}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc(rn(p.r))} · ${esc(p.ev ? evDates(p) : p.shop ? pd(p.id) : dn(p.dist))}</span></span></button>`).join('') : `<div class="empty" style="padding:16px">${esc(T.noResult(v.trim()))}</div>`;
   $$('[data-hit]', box).forEach(b => b.onclick = () => { const id = b.dataset.hit; S.ui.q = ''; box.hidden = true; selectPlace(id); });
   if (!hits.length && typeof Req !== 'undefined' && Req.on) box.insertAdjacentHTML('beforeend', Req.button(v.trim()));
   $$('[data-req]', box).forEach(b => b.onclick = e => { e.stopPropagation(); Req.open(b.dataset.req); });
@@ -270,6 +270,7 @@ function panelMap0() {
   }
   return `${head}
     ${inD ? '' : mbtiCourseBtn(r)}
+    ${!inD && S.ui.filter === 'all' && !cd.length ? evSection(r) : ''}
     <div class="sec"><h3>${rest.length && !cd.length ? (!inD && mbtiOn(r) && S.ui.filter === 'all' ? `${mbtiOn(r).mbti} 떠몽이 추천 장소` : '대표 장소') : (inD ? T.inDistrict : T.allPlaces)}</h3><small>${rest.length && !cd.length ? `${top.length} / ${list.length}` : list.length}</small></div>
     <div class="chips scroll k-fchips" style="margin-bottom:12px"><button class="chip ${S.ui.filter === 'all' && !cd.length ? 'on' : ''}" data-act="filter" data-v="all">${T.all}<span class="k-fn">${base.length}</span></button>${[['free', DL().fFree], ['rain', DL().fRain], ['night', DL().fNight]].map(([k, n]) => [k, n, cdN(k)]).filter(x => x[2] || cd.includes(x[0])).map(([k, n, c]) => `<button class="chip k-cond ${cd.includes(k) ? 'on' : ''}" data-act="cond" data-v="${k}" aria-pressed="${cd.includes(k)}">${esc(n)}<span class="k-fn">${c}</span></button>`).join('')}${cats.map(c => `<button class="chip ${S.ui.filter === c ? 'on' : ''}" data-act="filter" data-v="${c}"><span class="ci" style="background:${CATS[c].col}">${catIcon(c)}</span>${T.cats[c]}<span class="k-fn">${cnt(c)}</span></button>`).join('')}</div>
     <div class="list k-short">${top.map(p => placeRow(p, { sub: ' ' })).join('') || `<div class="empty">${cd.length ? esc(DL().none) : T.noneFilter}</div>`}</div>

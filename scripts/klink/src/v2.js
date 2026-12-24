@@ -430,10 +430,10 @@ ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el
     const box = document.getElementById('psres'); if (!box) return;
     const q = nrm(v.trim()); if (!q) { box.hidden = true; box.innerHTML = ''; return; }
     const regs = REGION_IDS.filter(r => REGIONS[r] && nrm([rn(r), ...(REGIONS[r].t || [])].join('|')).includes(q)).slice(0, 4);
-    const hits = PLACES.map(p => ({ p, s: nrm(Object.values(p.n).join('|') + '|' + (PLACE_ALIAS[p.id] || '')).includes(q) ? 2 : p.shop && nrm(Object.values(p.d || {}).join('|')).includes(q) ? 1.5 : nrm([...REGIONS[p.r].t, DISTRICTS[p.dist] ? DISTRICTS[p.dist].n.join('') : ''].join('|')).includes(q) ? 1 : 0 })).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 8);
+    const hits = PLACES.concat(evFind()).map(p => ({ p, s: nrm(Object.values(p.n).join('|') + '|' + (PLACE_ALIAS[p.id] || '')).includes(q) ? 2 : p.shop && nrm(Object.values(p.d || {}).join('|')).includes(q) ? 1.5 : nrm([...REGIONS[p.r].t, DISTRICTS[p.dist] ? DISTRICTS[p.dist].n.join('') : ''].join('|')).includes(q) ? 1 : 0 })).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 8);
     box.hidden = false;
     box.innerHTML = (regs.map(r => `<button class="prow" data-preg="${r}"><span class="k-pin">${ICONS.pin}</span><span class="tx"><span class="nm">${esc(rn(r))}</span><span class="ds">${esc(isOv(r) ? countryName(REGIONS[r].cc) : T.korea)}</span></span></button>`).join('')
-      + hits.map(({ p }) => `<button class="prow" data-phit="${p.id}">${cicon(p.c, 'sm')}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc(rn(p.r))} · ${esc(p.shop ? pd(p.id) : dn(p.dist))}</span></span></button>`).join(''))
+      + hits.map(({ p }) => `<button class="prow" data-phit="${p.id}">${cicon(p.c, 'sm')}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc(rn(p.r))} · ${esc(p.ev ? evDates(p) : p.shop ? pd(p.id) : dn(p.dist))}</span></span></button>`).join(''))
       || `<div class="empty" style="padding:14px">${esc(T.noResult(v.trim()))}</div>`;
     box.querySelectorAll('[data-preg]').forEach(b => b.onclick = () => openRegion(b.dataset.preg));
     box.querySelectorAll('[data-phit]').forEach(b => b.onclick = () => selectPlace(b.dataset.phit));

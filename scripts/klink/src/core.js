@@ -7,6 +7,8 @@ for (const p of PLACES) { if (p.rsv === undefined) p.rsv = false; if (p.prem ===
 // 해외 도시(어라운드툴 해외 여행 가이드에서 온 지역·공항·숙소 권역). tools/build_overseas.py 가 만든다.
 const OVD = window.__OV__ || { countries: {}, order: [], regions: {}, airports: {}, stays: [] };
 const PBY = Object.fromEntries(PLACES.map(p => [p.id, p]));
+/* 12-24 지역 행사(events.js): PBY 에만 넣고 PLACES 에는 넣지 않는다 */
+const EVENTS = (window.__EVENTS__ || []).filter(p => { Object.assign(p, { rsv: false, prem: false, closed: [], meal: null, cost: p.cost === undefined ? null : p.cost, est: p.est || null }); PBY[p.id] = p; return true; });
 /* 2026-12-24 맛집(shop): 자동으로 권하는 자리(끼니 채우기·AI·성향 코스)에는 영업시간이 확인된 곳만, 예약해야 하는 비싼 집은 직접 고를 때만 */
 const shopOk = p => !p.shop || (!p.est && !p.prem);
 /* 2026-12-23 내가 넣은 장소(목록에 없는 곳). 공유 링크·계정으로도 오므로 칸마다 다시 검사해서 올린다 */
@@ -553,7 +555,7 @@ const countryName = cc => OVD.countries[cc] ? tr4(OVD.countries[cc]) : T.korea;
 const DISTRICTS = {};
 { const _di = {}; for (const reg of Object.values(GEO.regions)) for (const d of reg.districts) { d.ids = []; _di[d.id] = d; } for (const p of PLACES) { const d = _di[GEO.pd[p.id]]; if (d) d.ids.push(p.id); } }   // 2026-12-13: 구역 장소 목록은 pd 로 페이지에서 만든다(가볍게)
 for (const [r, reg] of Object.entries(GEO.regions)) for (const d of reg.districts) DISTRICTS[d.id] = Object.assign({ r }, d);
-for (const p of PLACES) p.dist = GEO.pd[p.id];
+for (const p of PLACES) p.dist = GEO.pd[p.id]; for (const p of EVENTS) p.dist = GEO.pd[p.id];
 /* 2026-12-14 가볍게: 해외 장소는 klink/places-ov.json 에서 따로 받아 PLACES·PBY·구역에 붙인다.
    저장된 여행·주소에 해외가 있으면 받은 뒤 시작하고(main.js), 아니면 시작 후 바로 받아 둔다. 받기 전 해외 동작은 받은 뒤 이어서 한다. */
 let OV_READY = !window.__PLOV__, OV_WAIT = [];
@@ -580,7 +582,9 @@ function ovLoad(cb) {
 // build.py가 만드는 /klink/around-lite.json(2026-12-13: 페이지에 넣지 않고 따로 받아 첫 화면을 가볍게).
 let AROUND = window.__AROUND__ || null;
 const JEJU_SI = { jj_city: '제주시', jj_aewol: '제주시', jj_hallim: '제주시', jj_halla: '제주시', jj_andeok: '서귀포시', jj_jungmun: '서귀포시', jj_seogwipo: '서귀포시', jj_seongsan: '서귀포시' };
-const aroundRegion = r => (AROUND && AROUND.regions && AROUND.regions[r]) || null;
+const aroundRegion = r => { const a = (AROUND && AROUND.regions && AROUND.regions[r]) || null;
+  if (a && !a._ev) { a._ev = 1; for (const c of a.courses || []) for (const d of c.days) d.ids = d.ids.filter(id => !(PBY[id] && PBY[id].ev && !evLive(PBY[id]))); }   // 끝난 행사는 추천 코스에서도 뺀다
+  return a; };
 function aroundGu(did) {
   const d = DISTRICTS[did], ar = d && aroundRegion(d.r); if (!ar || !ar.gus.length) return null;
   const name = JEJU_SI[did] || d.n[0];

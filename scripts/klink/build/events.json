@@ -1,0 +1,1178 @@
+[
+{
+"id": "hwacheon_trout",
+"r": "hwacheon",
+"c": "fun",
+"n": {
+"ko": "화천 산천어축제",
+"en": "Hwacheon Sancheoneo Ice Festival",
+"zh": "华川山鳟鱼庆典",
+"ja": "華川ヤマメ祭り"
+},
+"d": {
+"ko": "얼음 위에서 산천어를 낚는 겨울 축제",
+"en": "Ice fishing for mountain trout",
+"zh": "在冰面上钓山鳟鱼的冬季庆典",
+"ja": "氷の上でヤマメを釣る冬祭り"
+},
+"o": [
+9,
+18
+],
+"best": "am",
+"h": 3.0,
+"st": "화천군 화천읍 산천어길 137 일원",
+"ev": {
+"s": "2027-01-09",
+"e": "2027-01-31",
+"fee": [
+"성인 25,000원 (15,000원은 상품권 등으로 환원)",
+"Adult ₩25,000 (₩15,000 returned as vouchers)",
+"成人 25,000韩元（返还 15,000韩元代金券）",
+"大人 25,000ウォン（15,000ウォン分を還元）"
+],
+"hours": "09:00~18:00 · 밤낚시 18:00~21:00",
+"src": [
+"문화체육관광부 지역축제",
+"https://www.mcst.go.kr/site/s_culture/festival/festivalList.jsp"
+],
+"tel": "1688-3005",
+"chk": "2026-12-24"
+},
+"lat": 38.106,
+"lng": 127.706,
+"cost": 25000,
+"old": 1
+},
+{
+"id": "ev_pyeongchang_trout",
+"r": "pyeongchang",
+"c": "fun",
+"n": {
+"ko": "평창송어축제",
+"en": "Pyeongchang Trout Festival",
+"zh": "平昌鳟鱼庆典",
+"ja": "平昌マス祭り"
+},
+"d": {
+"ko": "꽁꽁 언 강에서 즐기는 송어 얼음낚시",
+"en": "Ice fishing for trout on a frozen river",
+"zh": "在冰封河面上体验钓鳟鱼",
+"ja": "凍った川でマスの氷上釣り"
+},
+"o": [
+9,
+17
+],
+"best": "am",
+"h": 3.0,
+"st": "평창군 진부면 오대천 일원",
+"ev": {
+"s": "2027-01-08",
+"e": "2027-02-09",
+"hours": "09:00~17:00",
+"src": [
+"문화체육관광부 지역축제",
+"https://www.mcst.go.kr/site/s_culture/festival/festivalList.jsp"
+],
+"tel": "033-336-4000",
+"chk": "2026-12-24"
+},
+"lat": 37.6365,
+"lng": 128.5575,
+"est": 1
+},
+{
+"id": "ev_cheorwon_ice",
+"r": "cheorwon",
+"c": "nature",
+"n": {
+"ko": "철원 한탄강 얼음트레킹 축제",
+"en": "Cheorwon Hantangang Ice Trekking",
+"zh": "铁原汉滩江冰上徒步庆典",
+"ja": "鉄原・漢灘江 氷上トレッキング祭り"
+},
+"d": {
+"ko": "언 강 위와 물윗길을 걷는 겨울 트레킹",
+"en": "Walk along the frozen Hantangang gorge",
+"zh": "沿冰封的汉滩江峡谷徒步",
+"ja": "凍った漢灘江の峡谷を歩く"
+},
+"o": [
+10,
+17
+],
+"best": "any",
+"h": 2.5,
+"st": "철원군 한탄강 물윗길 일원",
+"ev": {
+"s": "2027-01-16",
+"e": "2027-02-14",
+"hours": "10:00~17:00",
+"src": [
+"문화체육관광부 지역축제",
+"https://www.mcst.go.kr/site/s_culture/festival/festivalList.jsp"
+],
+"tel": "033-455-7072",
+"chk": "2026-12-24"
+},
+"lat": 38.20658,
+"lng": 127.27022,
+"est": 1
+},
+{
+"id": "ev_pocheon_dongjanggun",
+"r": "pocheon",
+"c": "fun",
+"n": {
+"ko": "포천 백운계곡 동장군축제",
+"en": "Pocheon Baegun Valley Winter Festival",
+"zh": "抱川白云溪谷冬将军庆典",
+"ja": "抱川・白雲渓谷 冬将軍祭り"
+},
+"d": {
+"ko": "얼음기둥과 눈썰매, 얼음낚시",
+"en": "Ice pillars, sledding and ice fishing",
+"zh": "冰柱、雪橇与冰钓",
+"ja": "氷柱、そり、氷上釣り"
+},
+"o": [
+9,
+17
+],
+"best": "any",
+"h": 2.5,
+"st": "포천시 이동면 백운계곡 일원",
+"ev": {
+"s": "2026-12-24",
+"e": "2027-02-09",
+"hours": "09:00~17:00",
+"src": [
+"문화체육관광부 지역축제",
+"https://www.mcst.go.kr/site/s_culture/festival/festivalList.jsp"
+],
+"tel": "031-536-9917",
+"chk": "2026-12-24"
+},
+"lat": 38.0708,
+"lng": 127.4062,
+"est": 1
+},
+{
+"id": "ev_seoul_lantern",
+"r": "seoul",
+"c": "night",
+"n": {
+"ko": "서울빛초롱축제",
+"en": "Seoul Lantern Festival",
+"zh": "首尔灯笼节",
+"ja": "ソウルランタンフェスティバル"
+},
+"d": {
+"ko": "밤 물길을 밝히는 등불 조형물",
+"en": "Glowing lantern art along the stream",
+"zh": "点亮夜晚水岸的灯笼艺术",
+"ja": "夜の水辺を照らすランタンアート"
+},
+"o": [
+18,
+23
+],
+"best": "night",
+"h": 1.0,
+"st": "서울 종로구 청계천 일원",
+"ev": {
+"s": "2026-12-11",
+"e": "2027-01-31",
+"hours": "18:00~23:00",
+"src": [
+"문화체육관광부 지역축제",
+"https://www.mcst.go.kr/site/s_culture/festival/festivalList.jsp"
+],
+"tel": "02-3788-8168",
+"chk": "2026-12-24"
+},
+"lat": 37.5692,
+"lng": 126.9779,
+"est": 1
+},
+{
+"id": "ev_seoul_light_gwanghwamun",
+"r": "seoul",
+"c": "night",
+"n": {
+"ko": "서울라이트 광화문",
+"en": "Seoul Light Gwanghwamun",
+"zh": "首尔之光·光化门",
+"ja": "ソウルライト光化門"
+},
+"d": {
+"ko": "광화문에 펼쳐지는 빛 공연",
+"en": "Light show on Gwanghwamun Gate",
+"zh": "在光化门上演的灯光秀",
+"ja": "光化門に映し出される光のショー"
+},
+"o": [
+18,
+23
+],
+"best": "night",
+"h": 0.75,
+"st": "서울 종로구 광화문광장 일원",
+"ev": {
+"s": "2026-12-11",
+"e": "2027-01-10",
+"hours": "18:00~23:00",
+"src": [
+"문화체육관광부 지역축제",
+"https://www.mcst.go.kr/site/s_culture/festival/festivalList.jsp"
+],
+"tel": "02-2133-1936",
+"chk": "2026-12-24"
+},
+"lat": 37.5757,
+"lng": 126.9769,
+"est": 1
+},
+{
+"id": "ev_haeundae_light",
+"r": "busan",
+"c": "night",
+"n": {
+"ko": "해운대 빛축제",
+"en": "Haeundae Lighting Festival",
+"zh": "海云台灯光节",
+"ja": "海雲台光祭り"
+},
+"d": {
+"ko": "해변과 거리를 수놓는 겨울 불빛",
+"en": "Winter lights by the beach",
+"zh": "点缀海滩与街道的冬日灯光",
+"ja": "海辺と通りを彩る冬の灯り"
+},
+"o": [
+18,
+23
+],
+"best": "night",
+"h": 1.0,
+"st": "부산 해운대구 해운대해수욕장 일원",
+"ev": {
+"s": "2026-11-28",
+"e": "2027-01-10",
+"hours": "18:00~23:00",
+"src": [
+"문화체육관광부 지역축제",
+"https://www.mcst.go.kr/site/s_culture/festival/festivalList.jsp"
+],
+"tel": "051-749-4062",
+"chk": "2026-12-24"
+},
+"lat": 35.1592,
+"lng": 129.1601,
+"est": 1
+},
+{
+"id": "ev_gwangbok_tree",
+"r": "busan",
+"c": "night",
+"n": {
+"ko": "광복로 겨울빛 트리축제",
+"en": "Gwangbok-ro Winter Tree Festival",
+"zh": "光复路冬日圣诞树庆典",
+"ja": "光復路 冬のツリー祭り"
+},
+"d": {
+"ko": "원도심 거리를 채우는 대형 트리와 조명",
+"en": "Giant trees and lights downtown",
+"zh": "老城街道上的巨型圣诞树与灯饰",
+"ja": "旧市街を彩る大きなツリーと灯り"
+},
+"o": [
+17.5,
+22.5
+],
+"best": "night",
+"h": 1.0,
+"st": "부산 중구 광복로 일원",
+"ev": {
+"s": "2026-12-04",
+"e": "2027-01-31",
+"hours": "17:30~22:30",
+"src": [
+"문화체육관광부 지역축제",
+"https://www.mcst.go.kr/site/s_culture/festival/festivalList.jsp"
+],
+"tel": "051-600-4085",
+"chk": "2026-12-24"
+},
+"lat": 35.0995,
+"lng": 129.0305,
+"est": 1
+},
+{
+"id": "ev_gongju_chestnut",
+"r": "gongju",
+"c": "food",
+"n": {
+"ko": "겨울공주 군밤축제",
+"en": "Gongju Roasted Chestnut Festival",
+"zh": "公州烤栗子庆典",
+"ja": "公州 焼き栗祭り"
+},
+"d": {
+"ko": "공주 알밤을 불에 구워 먹는 겨울 축제",
+"en": "Roast local chestnuts over the fire",
+"zh": "围炉烤公州栗子的冬季庆典",
+"ja": "名産の栗を焼いて味わう冬祭り"
+},
+"o": [
+10,
+18
+],
+"best": "any",
+"h": 2.0,
+"st": "충남 공주시",
+"ev": {
+"s": "2027-01-20",
+"e": "2027-01-24",
+"hours": "11:00~20:00",
+"src": [
+"문화체육관광부 지역축제",
+"https://www.mcst.go.kr/site/s_culture/festival/festivalList.jsp"
+],
+"tel": "041-840-8401",
+"chk": "2026-12-24"
+},
+"na": 1,
+"est": 1
+},
+{
+"id": "ev_sangju_gotgam",
+"r": "sangju",
+"c": "food",
+"n": {
+"ko": "상주곶감축제",
+"en": "Sangju Dried Persimmon Festival",
+"zh": "尚州柿饼庆典",
+"ja": "尚州 干し柿祭り"
+},
+"d": {
+"ko": "설 앞두고 열리는 상주 곶감 장터",
+"en": "Dried persimmon market before Lunar New Year",
+"zh": "春节前的尚州柿饼集市",
+"ja": "旧正月前の干し柿市"
+},
+"o": [
+10,
+18
+],
+"best": "any",
+"h": 2.0,
+"st": "경북 상주시",
+"ev": {
+"s": "2027-01-22",
+"e": "2027-01-24",
+"hours": "10:00~18:00",
+"src": [
+"문화체육관광부 지역축제",
+"https://www.mcst.go.kr/site/s_culture/festival/festivalList.jsp"
+],
+"tel": "054-537-7529",
+"chk": "2026-12-24"
+},
+"na": 1,
+"est": 1
+},
+{
+"id": "ev_yeongdong_gotgam",
+"r": "yeongdong",
+"c": "food",
+"n": {
+"ko": "영동곶감축제",
+"en": "Yeongdong Dried Persimmon Festival",
+"zh": "永同柿饼庆典",
+"ja": "永同 干し柿祭り"
+},
+"d": {
+"ko": "영동 곶감과 겨울 먹거리 장터",
+"en": "Dried persimmons and winter treats",
+"zh": "永同柿饼与冬季美食集市",
+"ja": "干し柿と冬の味の市"
+},
+"o": [
+10,
+18
+],
+"best": "any",
+"h": 2.0,
+"st": "충북 영동군",
+"ev": {
+"s": "2027-01-22",
+"e": "2027-01-24",
+"hours": "10:00~18:00",
+"src": [
+"문화체육관광부 지역축제",
+"https://www.mcst.go.kr/site/s_culture/festival/festivalList.jsp"
+],
+"tel": "043-745-8922",
+"chk": "2026-12-24"
+},
+"na": 1,
+"est": 1
+},
+{
+"id": "ev_seoul_jazz",
+"r": "seoul",
+"c": "fun",
+"n": {
+"ko": "서울재즈페스티벌",
+"en": "Seoul Jazz Festival",
+"zh": "首尔爵士音乐节",
+"ja": "ソウルジャズフェスティバル"
+},
+"d": {
+"ko": "올림픽공원에서 사흘 동안 열리는 봄 음악 축제",
+"en": "Three days of music at Olympic Park",
+"zh": "在奥林匹克公园举办的三天春季音乐节",
+"ja": "オリンピック公園で3日間の春の音楽祭"
+},
+"o": [
+12,
+22
+],
+"best": "eve",
+"h": 5.0,
+"st": "서울 송파구 올림픽공원",
+"ev": {
+"s": "2027-05-21",
+"e": "2027-05-23",
+"fee": [
+"유료 (가격·예매일 발표 전)",
+"Ticketed (prices not announced)",
+"收费（票价未公布）",
+"有料（料金は未発表）"
+],
+"chk": "2026-12-24"
+},
+"lat": 37.5207,
+"lng": 127.1215,
+"est": 1
+},
+{
+"id": "ev_taebaek_snow",
+"r": "taebaek",
+"c": "nature",
+"n": {
+"ko": "태백산 눈축제",
+"en": "Taebaeksan Snow Festival",
+"zh": "太白山雪节",
+"ja": "太白山雪祭り"
+},
+"d": {
+"ko": "큰 눈 조각과 눈썰매장",
+"en": "Giant snow sculptures and sledding",
+"zh": "大型雪雕与雪橇场",
+"ja": "大きな雪像とそり遊び"
+},
+"o": [
+10,
+18
+],
+"best": "any",
+"h": 2.0,
+"st": "태백시 태백산국립공원 일원",
+"ev": {
+"prev": [
+"2026-01-31",
+"2026-02-08"
+],
+"chk": "2026-12-24"
+},
+"na": 1,
+"est": 1
+},
+{
+"id": "ev_daegwallyeong_snow",
+"r": "pyeongchang",
+"c": "nature",
+"n": {
+"ko": "대관령눈꽃축제",
+"en": "Daegwallyeong Snow Festival",
+"zh": "大关岭雪花庆典",
+"ja": "大関嶺雪花祭り"
+},
+"d": {
+"ko": "대관령에서 열리는 눈 조각 축제",
+"en": "Snow sculptures in the Daegwallyeong highlands",
+"zh": "在大关岭举行的雪雕庆典",
+"ja": "大関嶺で開かれる雪像の祭り"
+},
+"o": [
+10,
+18
+],
+"best": "any",
+"h": 2.0,
+"st": "평창군 대관령면 일원",
+"ev": {
+"prev": [
+"2026-02-13",
+"2026-02-22"
+],
+"chk": "2026-12-24"
+},
+"na": 1,
+"est": 1
+},
+{
+"id": "ev_jeju_fire",
+"r": "jeju",
+"c": "fun",
+"n": {
+"ko": "제주들불축제",
+"en": "Jeju Fire Festival",
+"zh": "济州野火节",
+"ja": "済州野焼き祭り"
+},
+"d": {
+"ko": "새별오름에서 봄을 맞는 축제",
+"en": "Welcoming spring at Saebyeol Oreum",
+"zh": "在晓星岳迎接春天的庆典",
+"ja": "セビョルオルムで春を迎える祭り"
+},
+"o": [
+10,
+18
+],
+"best": "any",
+"h": 2.0,
+"st": "제주시 애월읍 새별오름 일원",
+"ev": {
+"prev": [
+"2026-03-09",
+"2026-03-14"
+],
+"chk": "2026-12-24"
+},
+"na": 1,
+"est": 1
+},
+{
+"id": "ev_gwangyang_maehwa",
+"r": "gwangyang",
+"c": "nature",
+"n": {
+"ko": "광양매화축제",
+"en": "Gwangyang Maehwa Festival",
+"zh": "光阳梅花节",
+"ja": "光陽梅祭り"
+},
+"d": {
+"ko": "섬진강 언덕을 덮는 매화",
+"en": "Plum blossoms above the Seomjin River",
+"zh": "覆满蟾津江畔山坡的梅花",
+"ja": "蟾津江の丘を覆う梅の花"
+},
+"o": [
+10,
+18
+],
+"best": "any",
+"h": 2.0,
+"st": "광양시 다압면 매화마을 일원",
+"ev": {
+"prev": [
+"2026-03-13",
+"2026-03-22"
+],
+"chk": "2026-12-24"
+},
+"na": 1,
+"est": 1
+},
+{
+"id": "ev_gurye_sansuyu",
+"r": "gurye",
+"c": "nature",
+"n": {
+"ko": "구례산수유꽃축제",
+"en": "Gurye Sansuyu Festival",
+"zh": "求礼山茱萸花节",
+"ja": "求礼サンシュユ祭り"
+},
+"d": {
+"ko": "지리산 아래를 물들이는 노란 산수유꽃",
+"en": "Yellow cornelian blossoms below Jirisan",
+"zh": "染黄智异山脚的山茱萸花",
+"ja": "智異山の麓を黄色く染める花"
+},
+"o": [
+10,
+18
+],
+"best": "any",
+"h": 2.0,
+"st": "구례군 산동면 지리산온천관광지 일원",
+"ev": {
+"prev": [
+"2026-03-14",
+"2026-03-22"
+],
+"chk": "2026-12-24"
+},
+"na": 1,
+"est": 1
+},
+{
+"id": "ev_gangneung_danoje",
+"r": "gangneung",
+"c": "palace",
+"n": {
+"ko": "강릉단오제",
+"en": "Gangneung Danoje Festival",
+"zh": "江陵端午祭",
+"ja": "江陵端午祭"
+},
+"d": {
+"ko": "유네스코 인류무형문화유산에 오른 단오 축제",
+"en": "UNESCO-listed Dano festival",
+"zh": "列入联合国教科文组织非遗的端午庆典",
+"ja": "ユネスコ無形文化遺産の端午祭"
+},
+"o": [
+10,
+18
+],
+"best": "any",
+"h": 2.0,
+"st": "강릉시 남대천 일원",
+"ev": {
+"prev": [
+"2026-06-15",
+"2026-06-22"
+],
+"chk": "2026-12-24"
+},
+"na": 1,
+"est": 1
+},
+{
+"id": "ev_boryeong_mud",
+"r": "boryeong",
+"c": "fun",
+"n": {
+"ko": "보령머드축제",
+"en": "Boryeong Mud Festival",
+"zh": "保宁泥浆节",
+"ja": "保寧マッドフェスティバル"
+},
+"d": {
+"ko": "대천해수욕장에서 즐기는 여름 머드 체험",
+"en": "Summer mud fun at Daecheon Beach",
+"zh": "在大川海水浴场体验夏日泥浆",
+"ja": "大川ビーチで楽しむ夏の泥遊び"
+},
+"o": [
+10,
+18
+],
+"best": "any",
+"h": 2.0,
+"st": "보령시 대천해수욕장 일원",
+"ev": {
+"prev": [
+"2026-07-24",
+"2026-08-09"
+],
+"chk": "2026-12-24"
+},
+"na": 1,
+"est": 1
+},
+{
+"id": "ev_cebu_sinulog",
+"r": "cebu",
+"c": "fun",
+"n": {
+"ko": "세부 시눌로그 축제",
+"en": "Sinulog Festival",
+"zh": "宿务圣婴节",
+"ja": "シヌログ祭り"
+},
+"d": {
+"ko": "북소리와 춤으로 거리를 채우는 대행진",
+"en": "Grand parade of drums and dance",
+"zh": "鼓声与舞蹈的盛大游行",
+"ja": "太鼓と踊りの大パレード"
+},
+"o": [
+8.5,
+19
+],
+"best": "am",
+"h": 4.0,
+"st": "세부 시티 스포츠 센터 일원",
+"ev": {
+"s": "2027-01-17",
+"e": "2027-01-17",
+"hours": "대행진 08:30 무렵 시작 (바뀔 수 있음)",
+"chk": "2026-12-24"
+},
+"lat": 10.3006,
+"lng": 123.8956,
+"est": 1
+},
+{
+"id": "ev_kobe_luminarie",
+"r": "kobe",
+"c": "night",
+"n": {
+"ko": "고베 루미나리에",
+"en": "Kobe Luminarie",
+"zh": "神户光之祭典",
+"ja": "神戸ルミナリエ"
+},
+"d": {
+"ko": "지진 희생자를 기리는 빛의 축제",
+"en": "Festival of light in memory of the 1995 quake",
+"zh": "悼念地震遇难者的灯光祭典",
+"ja": "震災の記憶をつなぐ光の祭典"
+},
+"o": [
+17,
+21.5
+],
+"best": "night",
+"h": 1.5,
+"st": "고베 메리켄파크·히가시유엔치·옛 외국인 거류지",
+"ev": {
+"s": "2027-01-29",
+"e": "2027-02-07",
+"fee": [
+"메리켄파크 일부만 유료 (500~1,500엔)",
+"Free except part of Meriken Park (¥500–1,500)",
+"仅美利坚公园部分区域收费（500~1,500日元）",
+"メリケンパークの一部のみ有料（500~1,500円）"
+],
+"hours": "해 질 무렵~21:30",
+"src": [
+"고베시",
+"https://www.city.kobe.lg.jp/a64051/284690987078.html"
+],
+"chk": "2026-12-24"
+},
+"lat": 34.6826,
+"lng": 135.1867,
+"est": 1
+},
+{
+"id": "sp_snowfest",
+"r": "sapporo",
+"c": "nature",
+"n": {
+"ko": "삿포로 눈축제",
+"en": "Sapporo Snow Festival",
+"zh": "札幌雪祭",
+"ja": "さっぽろ雪まつり"
+},
+"d": {
+"ko": "오도리 공원을 채우는 큰 눈 조각과 얼음 조각",
+"en": "Giant snow and ice sculptures at Odori Park",
+"zh": "大通公园里的巨型雪雕与冰雕",
+"ja": "大通公園に並ぶ大雪像と氷像"
+},
+"o": [
+10,
+22
+],
+"best": "eve",
+"h": 2.0,
+"st": "삿포로 오도리·스스키노·쓰도무",
+"ev": {
+"s": "2027-02-04",
+"e": "2027-02-11",
+"fee": [
+"무료",
+"Free",
+"免费",
+"無料"
+],
+"src": [
+"삿포로 관광 누리집",
+"https://www.sapporo.travel/"
+],
+"chk": "2026-12-24"
+},
+"lat": 43.0599,
+"lng": 141.3475,
+"cost": 0,
+"old": 1
+},
+{
+"id": "ev_otaru_snowlight",
+"r": "sapporo",
+"c": "night",
+"n": {
+"ko": "오타루 눈빛거리",
+"en": "Otaru Snow Light Path",
+"zh": "小樽雪灯之路",
+"ja": "小樽雪あかりの路"
+},
+"d": {
+"ko": "운하와 옛 철길에 켜는 촛불",
+"en": "Candles along the canal and old railway",
+"zh": "点亮运河与旧铁道的烛光",
+"ja": "運河と旧線路にともるキャンドル"
+},
+"o": [
+10,
+18
+],
+"best": "any",
+"h": 2.0,
+"st": "오타루 운하 일원",
+"ev": {
+"prev": [
+"2026-02-07",
+"2026-02-14"
+],
+"src": [
+"홋카이도 관광기구",
+"https://www.visit-hokkaido.jp/event/detail_11004.html"
+],
+"chk": "2026-12-24"
+},
+"na": 1,
+"est": 1
+},
+{
+"id": "nk_chinatown_lantern",
+"r": "nagasaki",
+"c": "night",
+"n": {
+"ko": "나가사키 랜턴 페스티벌",
+"en": "Nagasaki Lantern Festival",
+"zh": "长崎灯会",
+"ja": "長崎ランタンフェスティバル"
+},
+"d": {
+"ko": "차이나타운과 시내를 밝히는 등불 약 1만 5천 개",
+"en": "About 15,000 lanterns across the city",
+"zh": "约1.5万盏灯笼点亮唐人街与市区",
+"ja": "約1万5千個のランタンが街を彩る"
+},
+"o": [
+12,
+22
+],
+"best": "night",
+"h": 1.5,
+"st": "나가사키 신치 중화가·주오 공원 일원",
+"ev": {
+"s": "2027-02-05",
+"e": "2027-02-21",
+"fee": [
+"무료",
+"Free",
+"免费",
+"無料"
+],
+"chk": "2026-12-24"
+},
+"lat": 32.7415,
+"lng": 129.8753,
+"cost": 0,
+"old": 1
+},
+{
+"id": "ev_tokyo_marathon",
+"r": "tokyo",
+"c": "fun",
+"n": {
+"ko": "도쿄마라톤",
+"en": "Tokyo Marathon",
+"zh": "东京马拉松",
+"ja": "東京マラソン"
+},
+"d": {
+"ko": "도청에서 도쿄역까지 달리는 도심 대회 · 참가 신청은 끝남",
+"en": "City race to Tokyo Station; entries closed",
+"zh": "从都厅跑到东京站的城市赛事，报名已截止",
+"ja": "都庁から東京駅まで走る大会・エントリーは終了"
+},
+"o": [
+9,
+16
+],
+"best": "am",
+"h": 1.5,
+"st": "도쿄역 앞 결승점",
+"ev": {
+"s": "2027-03-07",
+"e": "2027-03-07",
+"hours": "출발 09:10",
+"src": [
+"도쿄마라톤 공식",
+"https://www.marathon.tokyo/en/about/outline/"
+],
+"chk": "2026-12-24"
+},
+"lat": 35.6815,
+"lng": 139.7645,
+"est": 1
+},
+{
+"id": "ev_bangkok_songkran",
+"r": "bangkok",
+"c": "fun",
+"n": {
+"ko": "방콕 송끄란",
+"en": "Songkran in Bangkok",
+"zh": "曼谷泼水节",
+"ja": "バンコクのソンクラーン"
+},
+"d": {
+"ko": "태국 새해에 벌어지는 거리 물놀이",
+"en": "Street water fights for Thai New Year",
+"zh": "泰国新年的街头泼水",
+"ja": "タイ正月の水かけ祭り"
+},
+"o": [
+11,
+22
+],
+"best": "any",
+"h": 3.0,
+"st": "방콕 카오산 로드·실롬 로드 일원",
+"ev": {
+"s": "2027-04-13",
+"e": "2027-04-15",
+"fee": [
+"무료",
+"Free",
+"免费",
+"無料"
+],
+"src": [
+"태국관광청 소식",
+"https://www.tatnews.org/songkran-festival/"
+],
+"every": 1,
+"chk": "2026-12-24"
+},
+"lat": 13.7589,
+"lng": 100.4974,
+"cost": 0
+},
+{
+"id": "ev_chiangmai_songkran",
+"r": "chiangmai",
+"c": "fun",
+"n": {
+"ko": "치앙마이 송끄란",
+"en": "Songkran in Chiang Mai",
+"zh": "清迈泼水节",
+"ja": "チェンマイのソンクラーン"
+},
+"d": {
+"ko": "옛 성 둘레 해자에서 즐기는 물놀이와 불상 행렬",
+"en": "Water fights by the old moat, Buddha procession",
+"zh": "古城护城河畔的泼水与佛像游行",
+"ja": "旧市街の堀での水かけと仏像行列"
+},
+"o": [
+9,
+21
+],
+"best": "any",
+"h": 3.0,
+"st": "치앙마이 구시가 해자·타페 게이트 일원",
+"ev": {
+"s": "2027-04-13",
+"e": "2027-04-15",
+"fee": [
+"무료",
+"Free",
+"免费",
+"無料"
+],
+"src": [
+"태국관광청 소식",
+"https://www.tatnews.org/songkran-festival/"
+],
+"every": 1,
+"chk": "2026-12-24"
+},
+"lat": 18.7878,
+"lng": 98.9933,
+"cost": 0
+},
+{
+"id": "ev_takayama_spring",
+"r": "takayama",
+"c": "palace",
+"n": {
+"ko": "봄 다카야마 마쓰리",
+"en": "Takayama Spring Festival",
+"zh": "春季高山祭",
+"ja": "春の高山祭"
+},
+"d": {
+"ko": "화려한 수레와 꼭두각시 공연",
+"en": "Ornate floats and puppet shows",
+"zh": "华丽花车与人偶表演",
+"ja": "豪華な屋台とからくり奉納"
+},
+"o": [
+9.5,
+20.5
+],
+"best": "any",
+"h": 2.5,
+"st": "다카야마 히에 신사·옛 거리 일원",
+"ev": {
+"s": "2027-04-14",
+"e": "2027-04-15",
+"fee": [
+"무료",
+"Free",
+"免费",
+"無料"
+],
+"hours": "수레 09:30~ · 밤 축제 첫날 18:00~20:30 (2026년 기준)",
+"src": [
+"기후현 관광연맹",
+"https://www.kankou-gifu.jp/event/detail_8488.html"
+],
+"every": 1,
+"chk": "2026-12-24"
+},
+"lat": 36.1387,
+"lng": 137.2597,
+"cost": 0
+},
+{
+"id": "ev_hakata_yamakasa",
+"r": "fukuoka",
+"c": "palace",
+"n": {
+"ko": "하카타 기온 야마카사",
+"en": "Hakata Gion Yamakasa",
+"zh": "博多祇园山笠",
+"ja": "博多祇園山笠"
+},
+"d": {
+"ko": "장식 가마 전시와 15일 새벽 가마 달리기",
+"en": "Decorated floats; the dawn race is on July 15",
+"zh": "装饰山笠展出，15日凌晨奔跑",
+"ja": "飾り山笠と15日早朝の追い山笠"
+},
+"o": [
+9,
+21
+],
+"best": "any",
+"h": 1.5,
+"st": "후쿠오카 구시다 신사 일원",
+"ev": {
+"s": "2027-07-01",
+"e": "2027-07-15",
+"fee": [
+"무료 (지정석은 유료)",
+"Free (reserved seats extra)",
+"免费（指定席收费）",
+"無料（桟敷席は有料）"
+],
+"hours": "가마 달리기 7월 15일 04:59",
+"src": [
+"후쿠오카현 관광",
+"https://www.crossroadfukuoka.jp/event/11429"
+],
+"every": 1,
+"pk": "2027-07-15",
+"chk": "2026-12-24"
+},
+"lat": 33.5931,
+"lng": 130.4107,
+"est": 1
+},
+{
+"id": "ev_gion_matsuri",
+"r": "kyoto",
+"c": "palace",
+"n": {
+"ko": "교토 기온마쓰리",
+"en": "Gion Matsuri",
+"zh": "京都祇园祭",
+"ja": "祇園祭"
+},
+"d": {
+"ko": "7월 17일과 24일에 큰 수레가 시내를 도는 축제",
+"en": "Float processions on July 17 and 24",
+"zh": "7月17日与24日山鉾巡游",
+"ja": "7月17日と24日の山鉾巡行"
+},
+"o": [
+9,
+21
+],
+"best": "any",
+"h": 2.0,
+"st": "교토 야사카 신사·시조 거리 일원",
+"ev": {
+"s": "2027-07-01",
+"e": "2027-07-31",
+"hours": "수레 행진 7월 17일·24일 오전",
+"src": [
+"교토 관광 누리집",
+"https://ja.kyoto.travel/event/major/gion/"
+],
+"every": 1,
+"pk": "2027-07-17",
+"chk": "2026-12-24"
+},
+"lat": 35.0036,
+"lng": 135.7783,
+"est": 1
+},
+{
+"id": "ev_tenjin_matsuri",
+"r": "osaka",
+"c": "palace",
+"n": {
+"ko": "오사카 덴진마쓰리",
+"en": "Tenjin Matsuri",
+"zh": "大阪天神祭",
+"ja": "天神祭"
+},
+"d": {
+"ko": "25일 밤 배 행렬과 불꽃놀이",
+"en": "Boat procession and fireworks on July 25",
+"zh": "25日夜的船队巡游与烟花",
+"ja": "25日夜の船渡御と奉納花火"
+},
+"o": [
+8,
+22
+],
+"best": "eve",
+"h": 3.0,
+"st": "오사카 텐만구·오카와강 일원",
+"ev": {
+"s": "2027-07-24",
+"e": "2027-07-25",
+"hours": "24일 전야 · 25일 배 행렬과 불꽃놀이",
+"src": [
+"오사카 관광국",
+"https://osaka-info.jp/event/osakatenmangu-tenjinsai/"
+],
+"every": 1,
+"pk": "2027-07-25",
+"chk": "2026-12-24"
+},
+"lat": 34.6961,
+"lng": 135.5128,
+"est": 1
+}
+]

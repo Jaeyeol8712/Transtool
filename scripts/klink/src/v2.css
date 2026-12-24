@@ -886,3 +886,15 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 .heart::after{content:"";position:absolute;inset:-5px}
 .p2-acts .k-save,.p2-acts .k-save svg{color:#1D4ED8}.k-save.on{border-color:#C9D7FB!important;color:#1D4ED8!important}.k-save.on svg{color:#1D4ED8!important;fill:none}
 .hrt,.m-label .hrt,.w-label .hrt,.k-rt .hrt,.k-rc .hrt{color:#1D4ED8;font-weight:var(--w2)}.g-pin .d em{background:#1D4ED8}
+
+/* 12-24 지역 행사 */
+.ev-rt{display:grid;justify-items:end;gap:6px;flex:none}.ev-s{font-style:normal;font-size:var(--f5);font-weight:var(--w2);color:#1D4ED8;white-space:nowrap}.ev-s.no{color:var(--mute)}
+.ev-now{background:#EEF3FF;border-radius:18px;padding:14px 4px 4px;margin:18px 0 4px}.ev-now .t{display:flex;align-items:center;gap:7px;padding:0 14px;font-size:var(--f4);font-weight:var(--w2);color:#1D4ED8}.ev-now .t svg{width:18px;height:18px}
+.ev-d .ev-wait{font-size:var(--f4);font-weight:var(--w2);color:#C24100;background:#FFF1E8;border-radius:12px;padding:10px 14px;margin:0 0 4px}
+.ev-i{display:grid;gap:10px;margin:14px 0 0}.ev-i div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;font-size:var(--f4);line-height:1.5}.ev-i dt{color:var(--mute)}.ev-i dd{margin:0;font-weight:var(--w2);word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}.ev-i a{color:#1D4ED8;text-decoration:none;white-space:nowrap}
+.ev-may{font-size:var(--f5);color:var(--mute);margin:10px 0 0}
+.ev-fit{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:10px}.ev-fit div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;font-size:var(--f4);line-height:1.5}.ev-fit b{color:#C24100;font-weight:var(--w2);white-space:nowrap}.ev-fit span{word-break:keep-all;text-wrap:pretty}.ev-fit strong{color:#1D4ED8;font-weight:var(--w1)}
+.p2-acts .ev-go{grid-column:1/-1;background:#FF5500;color:#fff;font-weight:var(--w1)}.p2-dock .ev-go{flex:1;background:#FF5500!important;color:#fff!important;font-weight:var(--w1)}.p2-dock.ev-dock .k-save{flex:0 0 auto;padding:0 14px;white-space:nowrap}
+@media (prefers-color-scheme:dark){.ev-now{background:#1E2747}}
+
+.p2-dock.ev-dock .k-save.on,.p2-dock.ev-dock .k-save.on svg{color:#1D4ED8!important;fill:none}

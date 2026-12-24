@@ -45,6 +45,9 @@ _P = [{k: v for k, v in p.items() if not (k in _DEF and v == _DEF[k])} for p in 
 # 2026-12-14 가볍게: 해외 장소는 페이지에 싣지 않고 klink/places-ov.json 으로 나눠, 시작 직후(또는 해외가 필요할 때) 받는다
 _POV = [p for p in _P if p['r'] in _ovr]
 places_all = _jm.dumps(_P, ensure_ascii=False, separators=(',', ':'))   # 명소 안내 파일·검색용 정적 목록은 해외까지 모두
+_evp = os.path.join(root, 'build', 'events.json'); _EV = _jm.load(open(_evp, encoding='utf-8')) if os.path.exists(_evp) else []   # 2026-12-24 지역 행사(tools/events_data.py)
+_evo = {p['id'] for p in _EV if p.pop('old', 0)}; _POV = [p for p in _POV if p['id'] not in _evo]; _P = [p for p in _P if p['id'] not in _evo]
+events = _jm.dumps(_EV, ensure_ascii=False, separators=(',', ':'))
 _P = [p for p in _P if p['r'] not in _ovr]
 places = _jm.dumps(_P, ensure_ascii=False, separators=(',', ':'))
 _ovtxt = _jm.dumps(_POV, ensure_ascii=False, separators=(',', ':'))
@@ -69,7 +72,7 @@ def _dist_of(p):
             dd = _P3(poly[0]).buffer(0).distance(pt)
             if dd < best[0]: best = (dd, d['id'])
     return best[1]
-for _p in _SH:
+for _p in _SH + [p for p in _EV if p.get('lat')]:
     _z = _dist_of(_p)
     if _z: _g['pd'][_p['id']] = _z
 # 2026-12-05 속도 개선 2단계: 지역 경계선(munis·neigh·water·구역 g)은 klink/geo/<지역>.json 으로 나누고, 목록 카드용 작은 윤곽(thumbs)만 미리 만들어 넣는다
@@ -162,7 +165,7 @@ if around != 'null':
     spotv = hashlib.md5(json.dumps(_sp, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:8]
     _A['spots'] = {_id: {'s': {'photo': _v['s']['photo']}} for _id, _v in _sp.items() if (_v.get('s') or {}).get('photo')}
     around = json.dumps(_A, ensure_ascii=False, separators=(',', ':'))
-js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'triplog.js', 'co.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
+js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'triplog.js', 'co.js', 'events.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
 # 2026-12-23: 파일이 달라도 같은 이름을 두 번 만들면 화면이 통째로 안 뜬다 → 그 자리에서 멈춘다
 _seen = {}
 for _f in js:
@@ -217,7 +220,7 @@ html = f'''<!DOCTYPE html>
 <div id="k3boot" aria-hidden="true"><img src="/assets/brand/aroundtool-logo.webp" alt="" width="124" height="39"><i></i></div>
 {static}
 <script>(function(){{try{{var l=null;try{{l=(JSON.parse(localStorage.getItem('klink-v3')||'{{}}')||{{}}).lang}}catch(e){{}}if(!l&&!/^#course-/.test(location.hash)){{var n=(navigator.language||'en').toLowerCase();l=n.indexOf('zh')==0?'zh':n.indexOf('ja')==0?'ja':n.indexOf('ko')==0?'ko':'en'}}if(l&&l!=='ko'&&{_ivj}[l])document.write('<script src="/klink/i18n/'+l+'.js?v='+{_ivj}[l]+'"><\\/script>')}}catch(e){{}}}})();window.__PL_IV__={_ivj};</script>
-<script>window.__PLACES__={places};window.__GEO__={geo};window.__OV__={ov};window.__AROUND__=null;window.__SPOTREG__={json.dumps(spotreg)};window.__SPOTV__='{spotv}';window.__GEOV__='{geov}';window.__PLOV__='{plov}';window.__TRIPV__='{tripv}';</script>
+<script>window.__PLACES__={places};window.__EVENTS__={events};window.__GEO__={geo};window.__OV__={ov};window.__AROUND__=null;window.__SPOTREG__={json.dumps(spotreg)};window.__SPOTV__='{spotv}';window.__GEOV__='{geov}';window.__PLOV__='{plov}';window.__TRIPV__='{tripv}';</script>
 ''' + '\n'.join(f'<script>\n{src(f)}\n</script>' for f in js) + '\n</body>\n</html>\n'
 open(out, 'w', encoding='utf-8').write(html)
 print('bytes', len(html.encode('utf-8')))

@@ -120,8 +120,8 @@ const SW_T = { ko: { del: '빼기', add: '일정에 넣기', undo: '되돌리기
 const SWT = () => SW_T[S.lang] || SW_T.en;
 /* 12-24 K23: 장소를 빼거나 담기를 풀었을 때 5초 동안 '되돌리기' */
 function undoSnap() { const keys = ['saved', 'order', 'plan', 'course', 'exp', 'expDel'], z = JSON.stringify(keys.map(k => S[k] === undefined ? null : S[k])); return () => { JSON.parse(z).forEach((v, i) => { S[keys[i]] = v == null && ['plan', 'course'].includes(keys[i]) ? null : v == null ? undefined : v; }); persist(); renderAll(); if (isDesk()) renderStage(); }; }
-function undoBar(msg, fn) { $$('.k-undo').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'k-undo'; d.setAttribute('role', 'status');
-  d.innerHTML = `<span>${esc(msg)}</span>${fn ? `<button>${esc(SWT().undo)}</button>` : ''}`; document.body.appendChild(d);
+function undoBar(msg, fn, lab) { $$('.k-undo').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'k-undo'; d.setAttribute('role', 'status');
+  d.innerHTML = `<span>${esc(msg)}</span>${fn ? `<button>${esc(lab || SWT().undo)}</button>` : ''}`; document.body.appendChild(d);
   if (fn) d.querySelector('button').onclick = () => { d.remove(); fn(); }; setTimeout(() => d.remove(), 4500); }
 {
   let s = null;
