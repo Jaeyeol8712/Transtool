@@ -586,6 +586,28 @@ async function siteKpi() {
       rows: det.map((x) => ({ page: x.d[0], link: x.d[1], source: x.d[2], keyword: (!x.d[3] || x.d[3] === "(not set)") ? "" : x.d[3], device: x.d[4], city: x.d[5], browser: x.d[6], hour: x.d[7].slice(8), clicks: x.m[0] }))
         .sort((a, b) => a.hour.localeCompare(b.hour)) };
   } catch (e) { keyClicks = { error: e.message }; }
+  // 2026-12-24 대표 지시: 로그인 시작(story_login_start, 카카오/구글) 수 — 가입 완료가 아니라 시도 수. method 는 GA4 맞춤 측정기준(customEvent:method)이 없으면 합계만.
+  let logins = null;
+  try {
+    const LF = { filter: { fieldName: "eventName", stringFilter: { value: "story_login_start" } } };
+    const s7 = add(y, -6);
+    const daily = await ga(s7, y, ["date"], ["eventCount", "totalUsers"], LF, 20);
+    logins = { date: iso(y), note: "story_login_start(로그인 버튼 누름) 기준. 실제 가입 완료 수 아님",
+      daily: daily.map((x) => ({ date: x.d[0], events: x.m[0], users: x.m[1] })).sort((a, b) => a.date.localeCompare(b.date)) };
+    try {
+      const byM = await ga(s7, y, ["date", "customEvent:method"], ["eventCount"], LF, 100);
+      logins.byMethod = byM.map((x) => ({ date: x.d[0], method: x.d[1], events: x.m[0] })).sort((a, b) => a.date.localeCompare(b.date));
+    } catch (e) { logins.byMethodError = e.message.slice(0, 120); }
+  } catch (e) { logins = { error: e.message }; }
+  // 2026-12-24 대표 지시: 직접((direct) / (none)) 유입 세션 상세 — 출처는 알 수 없고, 시작 글·기기·브라우저·지역·신규/재방문으로 좁혀 본다
+  let directDetail = null;
+  try {
+    const DF = { filter: { fieldName: "sessionSourceMedium", stringFilter: { value: "(direct) / (none)" } } };
+    const det = await ga(y, y, ["landingPage", "deviceCategory", "browser", "city", "newVsReturning"], ["sessions", "totalUsers"], DF, 500);
+    const top = (i, n = 8) => { const m = {}; det.forEach((x) => { m[x.d[i]] = (m[x.d[i]] || 0) + x.m[0]; }); return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => ({ name: k, sessions: v })); };
+    directDetail = { date: iso(y), total: det.reduce((a, x) => a + x.m[0], 0), landing: top(0), device: top(1), browser: top(2), city: top(3), visitor: top(4),
+      rows: det.sort((a, b) => b.m[0] - a.m[0]).slice(0, 30).map((x) => ({ page: x.d[0], device: x.d[1], browser: x.d[2], city: x.d[3], visitor: x.d[4], sessions: x.m[0], users: x.m[1] })) };
+  } catch (e) { directDetail = { error: e.message }; }
   const g = {};
   try {
     const last = add(kstToday(), -3), t = await token();
@@ -628,7 +650,7 @@ async function siteKpi() {
     organic: { cur: chCur["Organic Search"] || 0, prev: chPrev["Organic Search"] || 0 }, channels: { cur: chCur, prev: chPrev },
     daily: series.map((x) => ({ date: x.d[0], users: x.m[0], sessions: x.m[1] })).sort((a, b) => a.date.localeCompare(b.date)),
     landing: land.map((x) => ({ page: x.d[0], sessions: x.m[0] })), google: g,
-    ai: { cur: aiCur, prev: aiPrev }, klink, media, gscDaily, naverTop, keyClicks };
+    ai: { cur: aiCur, prev: aiPrev }, klink, media, gscDaily, naverTop, keyClicks, logins, directDetail };
 }
 
 // ───────── 실행 ─────────
