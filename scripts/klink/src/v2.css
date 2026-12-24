@@ -804,7 +804,7 @@ html:lang(en) .v3-day .ent,html:lang(en) .v3-day .seg{grid-template-columns:62px
 .k-rph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .k-short .prow{padding-top:9px;padding-bottom:9px}
 .k-short .prow>.row>.cicon{width:52px;height:52px;border-radius:12px}
-.k-short .prow .ds{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k-short .prow .ds{word-break:keep-all}
 .chip.k-cond.on{background:var(--ink);color:#fff}
 .chip.k-cond.on .k-fn{color:#fff}
 

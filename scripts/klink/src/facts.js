@@ -76,7 +76,7 @@ function feeOf(p) {
 const FEE_RX = /(?:(어른|성인|일반|대인)[^\d,·]{0,8}?)?((?:RM|NT\$|HK\$|S\$|MOP|PHP|USD|₱|\$) ?\d[\d,]*|\d[\d,]*(?:원|엔|페소|밧|바트|위안|동(?=[\s·,(]|$)|루피아|킵|달러|유로|링깃))/;
 const feeShort = p => { if (p.my || ['food', 'cafe', 'shop'].includes(p.c)) return ''; const f = feeOf(p); if (!f.known) return ''; if (f.free) return DL().free;
   const m = FEE_RX.exec(String(f.t).replace(/\([^)]*\)/g, '')); if (!m) return '';
-  const t = `${m[1] ? m[1] + ' ' : ''}${m[2].trim().replace(/,$/, '')}`, o = KOFF() ? factTr(t, 'fee') : t; return o.length > 18 || o === FACT_CHECK[S.lang] ? '' : o; };
+  const t = `${m[1] ? m[1] + ' ' : ''}${/약 ?$/.test(m.input.slice(0, m.index + m[0].length - m[2].length)) ? '약 ' : ''}${m[2].trim().replace(/,$/, '')}`, o = KOFF() ? factTr(t, 'fee') : t; return o.length > 18 || o === FACT_CHECK[S.lang] ? '' : o.replace(/ /g, '\u00a0'); };
 /* 조건: 무료(확인된 곳만) · 비 오는 날(실내) · 밤 */
 const INDOOR = /박물관|미술관|기념관|과학관|아쿠아|수족관|도서관|체험관|문학관|역사관|문화관|전시관|전시장|홍보관|뮤지엄|갤러리|백화점|쇼핑몰|이온몰|면세|실내|온천|스파|찜질|지하상가|극장|공연장|동굴|온실|키즈|천문|스타필드|코엑스|돈키호테|신세계|현대 ?서울|터미널 21|센트럴월드|몰$| 몰 /;
 const COND = {
