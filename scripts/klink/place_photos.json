@@ -282,5 +282,12 @@
  "tm_ritsurin": "p24-tm-ritsurin",
  "tp_jiufen": "p24-tp-jiufen",
  "tp_palace": "p24-tp-palace",
- "tp_shifen": "p24-tp-shifen"
+ "tp_shifen": "p24-tp-shifen",
+ "sp_orgel": "s24-sp-orgel",
+ "fk_station": "fk24-station",
+ "fk_yatai": "fk24-yatai",
+ "mp_modern": "s24-mp-modern",
+ "mp_gatbawi": "s24-mp-gatbawi",
+ "gs_seonyudo": "s24-gs-seonyudo",
+ "hwacheon_trout": "s24-hc-trout"
 }

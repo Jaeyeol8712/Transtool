@@ -377,7 +377,7 @@ function viewPost(id){
     art.appendChild(h('div',{class:'meta'},[rname(p.region)?(RN[p.region]?link('/story/?region='+p.region,'chip',[RN[p.region]]):h('span',{class:'chip',text:rname(p.region)})):null,p.author_pic?h('img',{class:'av',src:p.author_pic,alt:''}):null,h('span',{text:p.author||'여행자'}),h('span',{text:'· '+ago(p.created_at)+' · 조회 '+p.views}),stBadge(p.status)]));
     if(isOp(p))klinkBtn(p);
     if(isOp(p))art.appendChild(h('p',{class:'opnote',text:'최근 인기 여행지 · 어라운드툴 운영자가 공식 관광 안내를 바탕으로 고른 추천 코스예요. 직접 다녀온 후기가 아니에요.'}));
-    var rich=isOp(p)&&/\[\[사진\d/.test(p.body||'');
+    var rich=isOp(p);   /* 2026-12-24 본문에 사진이 없는 운영자 글도 소제목·목록으로 보인다 */
     if(rich){if(p.photos&&p.photos[0])art.appendChild(h('div',{class:'ph'},[h('img',{src:p.photos[0],alt:p.title,loading:'eager'})]));art.appendChild(opBody(p))}
     else{var ph=h('div',{class:'ph'});(p.photos||[]).forEach(function(u,i){ph.appendChild(h('img',{src:u,alt:p.title+' 사진 '+(i+1),loading:i?'lazy':'eager'}))});
     if(p.photos&&p.photos.length)art.appendChild(ph);
