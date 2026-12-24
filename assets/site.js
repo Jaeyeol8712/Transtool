@@ -518,6 +518,36 @@
   box.addEventListener('input', again); box.addEventListener('change', again);
   if (app) box.addEventListener('click', function (e) { if (e.isTrusted && e.target.closest('.col-l button')) again({ isTrusted: true, target: e.target }); });
 
+  /* 2026-12-24 대표 확정 E11(시안 1): 긴 계산기는 결과가 화면 아래에 있는 동안 합계를 화면 아래에 붙여 보여 준다. 휴대폰·태블릿만 */
+  (function () {
+    var el = null, wait = 0;
+    var man = function (t) { return t.replace(/(\d[\d,]*)원/g, function (m, n) { n = +n.replace(/,/g, ''); return n >= 1e5 ? Math.round(n / 1e4).toLocaleString() + '만원' : m; }); };
+    var sum = function () {                  /* [작은 글자, 큰 글자] */
+      var r = out()[0]; if (!r || r.classList.contains('at-old')) return null;
+      var n = r.querySelector('.total-num');
+      if (n) { var cap = (r.querySelector('h2 .n') || {}).textContent || '', lab = (r.querySelector('.total-lab') || {}).textContent || '', v = n.textContent.trim().replace(/\s+/g, ' '), rg = /~/.test(v); if (rg) v = '약 ' + man(v).replace(/만원 ?~ ?/, '만~'); return /[1-9]/.test(v) ? [[cap.split(' · ')[0].replace(/박(\d)/, '박 $1'), lab.replace(/당$/, '')].filter(Boolean).join(' · '), v] : null; }
+      var L = r.innerText.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+      if (L.length < 2 || L[0].length > 30 || L[1].length > 60 || !/[1-9]/.test(L[1])) return null;
+      return [L[0].replace(/\s*\([^()]*\)$/, ''), L[1].replace(/\s*\(.*$/, '')];
+    };
+    var draw = function () {
+      wait = 0;
+      var r = innerWidth < 980 && out()[0], q = r && r.getBoundingClientRect(), b = box.getBoundingClientRect(), x = null;
+      if (r && q.top - b.top > 900 && q.top > innerHeight - 40 && b.top < innerHeight * .6) x = sum();
+      if (!x) { if (el) el.hidden = true; return; }
+      if (!el) {
+        el = document.createElement('div'); el.className = 'at-sum'; el.innerHTML = '<p><small></small><b></b></p><button type="button">내역 보기</button>'; document.body.appendChild(el);
+        el.lastChild.addEventListener('click', function () { var o = out()[0]; if (!o) return; scrollBy({ top: o.getBoundingClientRect().top - 76, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); if (window.gtag) gtag('event', 'calc_sum', { calc: location.pathname }); });
+      }
+      var sm = el.querySelector('small'), bb = el.querySelector('b');
+      if (sm.textContent !== x[0]) sm.textContent = x[0]; if (bb.textContent !== x[1]) bb.textContent = x[1]; el.hidden = false;
+    };
+    var ask = function () { if (!wait) wait = requestAnimationFrame(draw); };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+    if (window.MutationObserver) new MutationObserver(ask).observe(box, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+    ask();
+  })();
+
   var typed = function (x) { return x.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|file|range|color|hidden)$/.test(x.type); };
   var nextEmpty = function (el) {
     var a = [].filter.call(box.querySelectorAll('input'), function (x) { return typed(x) && seen(x); }), b = btnFor(el);
