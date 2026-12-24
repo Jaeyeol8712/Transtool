@@ -2512,7 +2512,7 @@ def inject_klink_preview():
                     foods.append(pl)
                 elif pl.get("cost") and not ov:
                     ticket += pl["cost"]; meta.append(f"약 {pl['cost']:,}원")
-                elif pl.get("est") and pl["c"] in ("fun", "palace", "nature", "night") and not ov:      # 2026-12-23: 요금을 아직 확인 못 한 곳은 0원처럼 보이지 않게
+                elif pl.get("est") and not pl.get("fee") and pl["c"] in ("fun", "palace", "nature", "night") and not ov:      # 2026-12-23: 요금을 아직 확인 못 한 곳은 0원처럼 보이지 않게
                     unk.append(pl["n"]["ko"]); meta.append("요금 확인 필요")
                 items.append(f'<li>{esc(pl["n"]["ko"])} <span>{esc(" · ".join(meta))}</span></li>')
             if not items: continue

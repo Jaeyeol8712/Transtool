@@ -38,7 +38,7 @@ const FACT_W = [
   ['어른', 'adult', '成人', '大人'], ['성인', 'adult', '成人', '大人'], ['대인', 'adult', '成人', '大人'], ['일반', 'adult', '成人', '一般'], ['청소년', 'teen', '青少年', '中高生'], ['어린이', 'child', '儿童', '子ども'], ['왕복', 'round trip', '往返', '往復'], ['편도', 'one way', '单程', '片道'], ['무료', 'Free', '免费', '無料'], ['유료', 'Paid', '收费', '有料'], ['상시', 'Always open', '全天', '常時'], ['낮', 'daytime', '白天', '昼'], ['밤', 'night', '夜晚', '夜']
 ];
 const MON_EN = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const FREE_RX = /^(?:입장 |해변 (?:이용 )?|거리 |경내 |관람 |둘러보기 |참배 |통행 |산책 |골목 산책 |공원 |외관 |전시 |상설전시 )?무료|^입장료 없음/;
+const FREE_RX = /^(?:입장 |해변 (?:이용 )?|거리 |절터 |경내 |관람 |둘러보기 |참배 |통행 |산책 |골목 산책 |공원 |외관 |전시 |상설전시 )?무료|^입장료 없음/;
 function factTr(v, kind) {
   let s = String(v || '').trim(); if (!KOFF() || !/[가-힣]/.test(s)) return s;
   const L = S.lang, j = { en: 1, zh: 2, ja: 3 }[L] || 1;
@@ -67,12 +67,13 @@ function shopHours(p) {
 /* 요금: 공식 안내 글 → 확인된 값 → 모르면 빈칸. est(확인 전)인데 0원이면 무료가 아니라 '모름'이다 */
 function feeOf(p) {
   const sp = spotOf(p.id).s, f = sp && sp.facts && sp.facts.fee;
-  if (f) { const free = FREE_RX.test(f); return { free, known: free || !/^확인 필요|방문 전 확인|안내 없음|표기 없음/.test(f), t: f }; }
+  const unk = f && !FREE_RX.test(f) && /^확인 필요|방문 전 확인|안내 없음|표기 없음/.test(f), v = f && !unk ? f : p.fee || f;   /* 2026-12-24 K43: 명소 안내에 요금이 없으면 따로 확인한 요금(places.json fee)을 쓴다 */
+  if (v) { const free = FREE_RX.test(v); return { free, known: free || v === p.fee || !unk, t: v }; }
   if (p.cost > 0) return { free: false, known: true, t: `약 ${p.cost.toLocaleString()}원` };
   if (p.cost === 0 && !p.est) return { free: true, known: true, t: '무료' };
   return { free: false, known: false, t: '' };
 }
-const FEE_RX = /(?:(어른|성인|일반|대인)[^\d,·]{0,8}?)?((?:RM|NT\$|HK\$|S\$|MOP|PHP|USD|₱|\$) ?\d[\d,]*|\d[\d,]*(?:원|엔|페소|밧|바트|위안|동(?=[\s·,(]|$)|루피아|달러|유로|링깃))/;
+const FEE_RX = /(?:(어른|성인|일반|대인)[^\d,·]{0,8}?)?((?:RM|NT\$|HK\$|S\$|MOP|PHP|USD|₱|\$) ?\d[\d,]*|\d[\d,]*(?:원|엔|페소|밧|바트|위안|동(?=[\s·,(]|$)|루피아|킵|달러|유로|링깃))/;
 const feeShort = p => { if (p.my || ['food', 'cafe', 'shop'].includes(p.c)) return ''; const f = feeOf(p); if (!f.known) return ''; if (f.free) return DL().free;
   const m = FEE_RX.exec(String(f.t).replace(/\([^)]*\)/g, '')); if (!m) return '';
   const t = `${m[1] ? m[1] + ' ' : ''}${m[2].trim().replace(/,$/, '')}`, o = KOFF() ? factTr(t, 'fee') : t; return o.length > 18 || o === FACT_CHECK[S.lang] ? '' : o; };
