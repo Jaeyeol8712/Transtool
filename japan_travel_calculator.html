@@ -327,7 +327,7 @@ body.b .bar-fill{display:block;height:100%;min-width:4px}
 </div>
 </div>
 <!-- ══ 오른쪽 ══ -->
-<div class="col-r">
+<div class="col-r" id="trip-result">
 <div class="card">
 <h2><span class="b-ht">예상 경비<span class="n" id="trip-cap"></span></span></h2>
 <div class="card-body">
@@ -738,5 +738,8 @@ body.b .bar-fill{display:block;height:100%;min-width:4px}
 </div></footer>
 <script src="/assets/site.js?v=e367f4d3" defer></script>
 <!-- /at:bottom -->
+<a class="mbar" id="mbar" href="#trip-result" data-nx="jp-result-bar" aria-label="예상 경비 결과로 이동"><span><small>예상 경비 1인당</small><br><b id="mbar-n"></b></span><span>결과 보기 ↓</span></a>
+<style>.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;align-items:center;justify-content:space-between;gap:.75rem;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));background:var(--brand);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 -2px 10px rgba(0,0,0,.18)}.mbar.show{display:flex}.mbar small{font-weight:500;opacity:.92}.mbar b{font-size:1.15rem}@media (min-width:56rem){.mbar,.mbar.show{display:none}}</style>
+<script>(function(){var bar=document.getElementById("mbar"),n=document.getElementById("mbar-n"),per=document.getElementById("per"),res=document.getElementById("trip-result"),ft=document.querySelector("footer");if(!bar||!n||!per||!res)return;function cp(){var t=per.textContent.trim();n.textContent=t;bar.dataset.ok=(t&&t!=="0원")?"1":"";up()}var vis={};function up(){bar.classList.toggle("show",!!bar.dataset.ok&&!vis.r&&!vis.f)}try{new MutationObserver(cp).observe(per,{childList:true,characterData:true,subtree:true});if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target===res?"r":"f"]=e.isIntersecting});up()});io.observe(res);if(ft)io.observe(ft)}}catch(e){}cp()})();</script>
 </body>
 </html>
