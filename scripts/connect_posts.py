@@ -1162,3 +1162,38 @@ for _p in POSTS:
         for _i, _x in enumerate(_b):
             if "vx-check" in _x:
                 _b[_i] = _x.replace("</li></ul></section>", "</li><li><b>%s</b><span>%s</span></li></ul></section>" % _m["check"])
+
+# 2026-12-24 추천 잡지형 고도화(블로그형) — 풀리오 목 어깨 두드림 마사지기·시드니 6일 일주·갤럭시탭 S12 울트라
+# 근거: 식약처 의료기기 소비자 안전사용(mfds.go.kr/wpge/m_529/de050901l001.do),
+#       주한 호주대사관 ETA 안내(southkorea.embassy.gov.au/seol/ETA601.html)·호주 내무부 ETA 601 안내(immi.homeaffairs.gov.au),
+#       삼성전자 호주 뉴스룸 갤럭시 탭 S12 시리즈 발표(news.samsung.com/au, 2026-09-30 게시). 모두 2026-12-23~24 확인.
+_MAG_1224 = {
+    "pulio-neck-shoulder-tapping": dict(
+        first="풀리오 목 어깨 두드림 마사지기 상세페이지에 ‘의료기기’ 표시가 있다면, 식약처 안내대로 허가번호를 확인하고 사용설명서를 읽은 뒤 쓰세요.",
+        table="<h2>마사지기 의료기기 표시 확인표</h2><p>식약처 의료기기 소비자 안전사용 안내에서 옮겼어요. 이 안내는 의료기기 전반에 대한 것이라, 마사지기가 의료기기인지는 상세페이지 표시로 확인해야 해요.</p><div class='at-table'><table><thead><tr><th>확인할 것</th><th>식약처 안내</th></tr></thead><tbody><tr><td>허가 표시</td><td>허가번호·‘의료기기’ 문구</td></tr><tr><td>허가 조회</td><td>의료기기 제품 정보방</td></tr><tr><td>사용 목적</td><td>적힌 목적으로만</td></tr><tr><td>사용 전</td><td>사용설명서 읽기</td></tr><tr><td>몸 상태</td><td>필요하면 의사 상담</td></tr><tr><td>이상 반응</td><td>식약처에 알리기</td></tr></tbody></table></div>",
+        info="<h2>허가번호는 이렇게 맞춰 보세요</h2><p>식약처는 허가받은 의료기기에 허가번호와 ‘의료기기’ 문구가 표시되어 있으니 확인하라고 해요. 의료기기 제품 정보방에서 허가 현황과 제품 정보를 조회할 수 있어요. 상세페이지의 번호와 조회 결과가 같은지 보세요.</p><h2>몸 상태가 걱정되면 먼저 상담하세요</h2><p>식약처는 건강상태를 자주 확인하고, 필요하면 의사와 상담하라고 안내해요. 쓰다가 의도하지 않은 부작용이 생기면 식약처에 알리라고도 해요.</p><p>원문은 <a href='https://mfds.go.kr/wpge/m_529/de050901l001.do' rel='noopener' target='_blank'>식약처 의료기기 소비자 안전사용</a>에서 볼 수 있어요.</p>",
+        check=None),
+    "sydney-6days": dict(
+        first="시드니 6일 일주 여행은 한국 여권이면 호주 ETA를 앱으로 미리 받아야 하고, 입국할 때마다 최대 3개월까지 머물 수 있어요.",
+        table="<h2>시드니 6일 일차별 동선표</h2><p>이 글 그림에서 정리한 동선을 한 표로 모았어요. 이동 시간은 시드니 시내 기준이에요.</p><div class='at-table'><table><thead><tr><th>일차</th><th>동선</th><th>이동</th></tr></thead><tbody><tr><td>1일차</td><td>서큘러 키·오페라하우스</td><td>공항 약 20분</td></tr><tr><td>2일차</td><td>하버 브리지·식물원</td><td>시내</td></tr><tr><td>3일차</td><td>본다이 비치</td><td>약 35분</td></tr><tr><td>4일차</td><td>블루마운틴</td><td>약 2시간</td></tr><tr><td>5일차</td><td>맨리·타롱가</td><td>페리 12~30분</td></tr><tr><td>6일차</td><td>달링 하버·귀국</td><td>시내</td></tr></tbody></table></div>",
+        info="<h2>ETA는 앱으로만 신청해요</h2><p>주한 호주대사관은 대한민국 국민이 관광, 친척·지인 방문, 사업 방문으로 최대 3개월 머물 때 ETA를 쓴다고 안내해요. 신청은 호주 ETA 앱으로 하고, 앱은 App Store와 Google Play에서 무료로 받을 수 있어요.</p><h2>12개월 동안 여러 번 올 수 있어요</h2><p>호주 내무부는 ETA로 12개월 동안 호주를 방문할 수 있고, 입국마다 최대 3개월까지 머물 수 있다고 안내해요. 수수료와 승인 시간은 신청 화면에서 직접 확인하세요.</p><p>원문은 <a href='https://southkorea.embassy.gov.au/seol/ETA601.html' rel='noopener' target='_blank'>주한 호주대사관 ETA 안내</a>와 <a href='https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601' rel='noopener' target='_blank'>호주 내무부 ETA 601 안내</a>예요.</p>",
+        check=("입국 허가", "출발 전에 ETA 앱으로 신청했는지")),
+    "galaxy-tab-s12-ultra": dict(
+        first="갤럭시탭 S12 울트라는 삼성 발표 기준 14.6형 120Hz 화면에 두께 5.1mm, 무게 692g(Wi-Fi), 배터리 11,600mAh와 45W 충전을 갖췄어요.",
+        table="<h2>갤럭시탭 S12 울트라 vs S12+ 사양표</h2><p>삼성전자 호주 뉴스룸 발표(2026년 9월 30일)에서 옮겼어요. 국내 판매 구성과 다를 수 있어요.</p><div class='at-table'><table><thead><tr><th>항목</th><th>S12+</th><th>S12 울트라</th></tr></thead><tbody><tr><td>화면</td><td>12.6형</td><td>14.6형</td></tr><tr><td>해상도</td><td>2800×1752</td><td>2960×1848</td></tr><tr><td>무게(Wi-Fi)</td><td>553g</td><td>692g</td></tr><tr><td>두께</td><td>5.3mm</td><td>5.1mm</td></tr><tr><td>배터리</td><td>10,600mAh</td><td>11,600mAh</td></tr><tr><td>충전</td><td>45W</td><td>45W</td></tr></tbody></table></div>",
+        info="<h2>Wi-Fi형과 5G형은 무게가 조금 달라요</h2><p>삼성 발표에서 울트라는 Wi-Fi형 692g, 5G형 695g이에요. 무선 연결 규격도 울트라는 Wi-Fi 7, S12+는 Wi-Fi 6E로 달라요.</p><h2>배터리 시간은 시험 조건 값이에요</h2><p>삼성은 동영상 재생 최대 시간을 울트라 23시간, S12+ 21시간으로 안내하면서 연구소 시험 조건이라고 밝혔어요. 실제 사용에서는 밝기와 앱에 따라 달라질 수 있어요.</p><p>원문은 <a href='https://news.samsung.com/au/samsung-introduces-galaxy-tab-s12-series-the-ultimate-productivity-powerhouse-built-for-growth' rel='noopener' target='_blank'>삼성전자 호주 뉴스룸 발표</a>예요.</p>",
+        check=None),
+}
+for _p in POSTS:
+    _m = _MAG_1224.get(_p["slug"])
+    if not _m:
+        continue
+    _p["updated"] = "2026-12-24"
+    _p["mag"] = True
+    _b = _p["body"]
+    _b.insert(1, _m["first"])
+    _b.insert(_b.index("{img2}"), _m["table"] + _m["info"])
+    if _m["check"]:
+        for _i, _x in enumerate(_b):
+            if "vx-check" in _x:
+                _b[_i] = _x.replace("</li></ul></section>", "</li><li><b>%s</b><span>%s</span></li></ul></section>" % _m["check"])
