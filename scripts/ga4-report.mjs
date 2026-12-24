@@ -608,6 +608,30 @@ async function siteKpi() {
     directDetail = { date: iso(y), total: det.reduce((a, x) => a + x.m[0], 0), landing: top(0), device: top(1), browser: top(2), city: top(3), visitor: top(4),
       rows: det.sort((a, b) => b.m[0] - a.m[0]).slice(0, 30).map((x) => ({ page: x.d[0], device: x.d[1], browser: x.d[2], city: x.d[3], visitor: x.d[4], sessions: x.m[0], users: x.m[1] })) };
   } catch (e) { directDetail = { error: e.message }; }
+  // 2026-12-24 대표 지시: 실제 가입 수(카카오/구글) — Supabase 회원 DB. 이메일 등 개인정보는 읽어도 저장하지 않고 날짜·가입 방식만 센다.
+  let signups = null;
+  try {
+    const SU = (process.env.SUPABASE_URL || "").replace(/\/+$/, "").replace(/\/rest\/v1$/, ""), SK = process.env.SUPABASE_SECRET_KEY || "";
+    if (!SU || !SK) throw new Error("SUPABASE_URL/SUPABASE_SERVICE_KEY 비밀값 없음");
+    const users = [];
+    for (let pg = 1; pg <= 20; pg++) {
+      const r = await fetch(`${SU}/auth/v1/admin/users?page=${pg}&per_page=1000`, { headers: { apikey: SK, Authorization: "Bearer " + SK } });
+      if (!r.ok) throw new Error(`Supabase ${r.status}`);
+      const part = (await r.json()).users || [];
+      users.push(...part);
+      if (part.length < 1000) break;
+    }
+    const kst = (t) => iso(new Date(new Date(t).getTime() + 9 * 36e5));
+    const days = []; for (let i = 6; i >= 0; i--) days.push(iso(add(y, -i)));
+    const daily = days.map((d) => ({ date: d, kakao: 0, google: 0, other: 0, total: 0 }));
+    for (const u of users) {
+      if (!u.created_at) continue;
+      const row = daily.find((x) => x.date === kst(u.created_at)); if (!row) continue;
+      const pv = (u.app_metadata && u.app_metadata.provider) || "kakao";
+      row[pv === "kakao" ? "kakao" : pv === "google" ? "google" : "other"]++; row.total++;
+    }
+    signups = { date: iso(y), note: "Supabase 회원 DB 기준 가입 완료(한국 날짜)", totalMembers: users.length, daily };
+  } catch (e) { signups = { error: String(e.message).slice(0, 120) }; }
   const g = {};
   try {
     const last = add(kstToday(), -3), t = await token();
@@ -650,7 +674,7 @@ async function siteKpi() {
     organic: { cur: chCur["Organic Search"] || 0, prev: chPrev["Organic Search"] || 0 }, channels: { cur: chCur, prev: chPrev },
     daily: series.map((x) => ({ date: x.d[0], users: x.m[0], sessions: x.m[1] })).sort((a, b) => a.date.localeCompare(b.date)),
     landing: land.map((x) => ({ page: x.d[0], sessions: x.m[0] })), google: g,
-    ai: { cur: aiCur, prev: aiPrev }, klink, media, gscDaily, naverTop, keyClicks, logins, directDetail };
+    ai: { cur: aiCur, prev: aiPrev }, klink, media, gscDaily, naverTop, keyClicks, logins, directDetail, signups };
 }
 
 // ───────── 실행 ─────────
