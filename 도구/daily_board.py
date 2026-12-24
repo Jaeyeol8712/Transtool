@@ -60,6 +60,30 @@ def day_doc(k, day, site=None, sheet=None):
     n = k.get('naverTop') or {}
     if n.get('top'):
         d['naver'] = {'date': n.get('date', ''), 'top': [{'p': r['page'], 'name': name(site, r['page']), 's': r['sessions'], 'u': r['users']} for r in n['top'][:10]]}
+    w = k.get('dwell') or {}
+    if w.get('site'):
+        CH = {'Organic Search': '검색', 'Direct': '직접', 'Organic Social': 'SNS', 'AI Assistant': 'AI', 'Referral': '다른 사이트', 'Unassigned': '알 수 없음'}
+        VI = {'new': '신규', 'returning': '재방문'}
+        g = lambda kind, rows, f: [{'g': kind, 'name': f(r['name']), 'u': r['users'], 'avg': r['avgSec'], 'b': r['bounce']} for r in rows if r.get('users')]
+        chmax = {}
+        for r in w.get('landingChannel', []):
+            if r['page'] not in chmax or r['sessions'] > chmax[r['page']]['sessions']:
+                chmax[r['page']] = r
+        ok = lambda r: r['page'] not in ('', '(not set)')
+        bounce = [{'p': r['page'], 'name': name(site, r['page']), 's': r['sessions'], 'b': r['bounce'], 'avg': r['avgSec'],
+                   'ch': CH.get(chmax.get(r['page'], {}).get('channel', ''), chmax.get(r['page'], {}).get('channel', ''))} for r in w.get('landing', []) if ok(r)][:5]
+        ns = sum(r['sessions'] for r in w.get('landing', []) if not ok(r))
+        hi = [r for r in bounce if r['b'] >= 80]
+        conc = hi and sum(1 for r in hi if r['ch'] in ('SNS', '직접')) * 2 >= len(hi) and all(r['avg'] <= 2 for r in hi)
+        why = ('참여시간 1초 안팎·이탈 80% 이상이 SNS·직접 유입에 몰려 있어 앱 안 링크 미리보기나 봇 접속 가능성이 있습니다(단정은 아닙니다).' if conc else
+               ('이탈이 여러 유입 채널에 고르게 퍼져 글 첫 화면 문제 가능성이 있습니다(단정은 아닙니다).' if hi else '이탈 80% 이상인 글은 없습니다.'))
+        if ns:
+            why += ' 시작 글을 알 수 없는 세션 %d건은 따로 뺐습니다.' % ns
+        a_, b_ = w['range'].split(' ~ ')
+        d['dwell'] = {'from': a_, 'to': b_, 'site': {'u': w['site']['users'], 'avg': w['site']['avgSec'], 'b': w['site']['bounce']},
+                      'groups': g('기기', w.get('device', []), lambda x: DEV.get(x, x)) + g('유입', w.get('channel', []), lambda x: CH.get(x, x)) + g('방문자', [r for r in w.get('visitor', []) if r['name'] in VI], lambda x: VI.get(x, x)),
+                      'short': [{'p': r['page'], 'name': name(site, r['page']), 'u': r['users'], 'avg': r['avgSec'], 'b': r['bounce']} for r in w.get('pages', []) if ok(r)][:5],
+                      'bounce': bounce, 'why': why}
     if sheet:
         v = json.load(open(sheet, encoding='utf-8')).get('values', [])[1:]
         v = [r for r in v if len(r) > 1 and r[1].startswith('http') and (len(r) < 6 or r[5].strip().upper() != 'TRUE')]
