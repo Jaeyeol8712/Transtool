@@ -782,6 +782,8 @@ for _f in ("travel-cheongju-cheongnamdae.html", "travel-cheongju-attractions.htm
 # 2026-12-23 달랏 크레이지 하우스 시간·담양 메타세쿼이아길 요금과 상품권 환급을 공식 내용으로 (대표 승인 12-23 23:40)
 for _f in ("travel-dalat-attractions.html", "travel-damyang-attractions.html", "damyang_ticket_family_calculator.html"):
     PAGES[_f]["updated"] = "2026-12-23"
+# 2026-12-24 토정비결: 애니메이션 화면·계산 바로잡음(태세수 19)·풀이와 표 보강 (대표 지시)
+PAGES["tojeong_bigyeol_2027.html"].update(updated="2026-12-24", og="/assets/og/tojeong-2027.jpg", og_alt="붉은 양과 다섯 봉우리 그림의 2027 토정비결")
 
 FOOD = [p for p in PAGES.values() if p["section"] == "food"]
 FOOD_OK = [p for p in FOOD if not p["research"]]
@@ -2998,7 +3000,7 @@ def faq_html(pairs, title="자주 묻는 질문"):
     return f'<h2 id="faq">{title}</h2><div class="at-faq">{items}</div>'
 
 
-EMBED_H = {"character_counter": 620, "spell_checker": 720, "spacing_checker": 640, "percent_calculator": 420,
+EMBED_H = {"tojeong_bigyeol_2027": 760, "character_counter": 620, "spell_checker": 720, "spacing_checker": 640, "percent_calculator": 420,
            "pyeong_calculator": 330, "exchange_rate_calculator": 640, "freelancer_tax_calculator": 760,
            "lotto_generator": 560, "qr_generator": 640, "loan_calculator": 720, "electricity_bill_calculator": 720}
 
