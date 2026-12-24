@@ -1,0 +1,49 @@
+name: GA4 에 묻기 (수동)
+
+# 필요한 숫자만 한 번 물어보고, 답은 묻는 쪽 공개키로 잠가 ga4-ask 브랜치에 저장합니다 (읽기 전용).
+on:
+  workflow_dispatch:
+    inputs:
+      q:
+        description: "GA4 runReport 본문 묶음(JSON)"
+        required: true
+      pub:
+        description: "답을 잠글 공개키(SPKI DER, base64)"
+        required: true
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 구글 인증
+        id: gauth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/analytics.readonly
+      - name: 묻기
+        run: node scripts/ga4-ask.mjs
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          Q: ${{ inputs.q }}
+          PUB: ${{ inputs.pub }}
+      - name: 저장
+        run: |
+          cp _ask/answer.json /tmp/answer.json
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin ga4-ask; then git checkout -q -f -B ga4-ask FETCH_HEAD; else git checkout -q --orphan ga4-ask; git rm -rq --cached . 2>/dev/null || true; fi
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/answer.json .
+          git add -A && git commit -qm "답 [skip ci]" && git push -q origin ga4-ask
