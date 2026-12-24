@@ -1,0 +1,316 @@
+[
+ {
+  "id": "v_sgindoor",
+  "ours": [
+   1.3006,
+   103.8744
+  ],
+  "osm": null,
+  "wd": {
+   "q": "Singapore Indoor Stadium",
+   "qid": "Q618988",
+   "label": "싱가포르 실내체육관",
+   "desc": "sports arena and performance venue in Singapore",
+   "lat": 1.3005555555555555,
+   "lng": 103.87444444444445,
+   "d": 0.01
+  },
+  "ov": {
+   "re": "Singapore Indoor Stadium",
+   "count": 4,
+   "top": [
+    {
+     "name": "Singapore Indoor Stadium",
+     "kind": "leisure=stadium",
+     "lat": 1.30084,
+     "lng": 103.8744218,
+     "d": 0.03,
+     "n": 0
+    },
+    {
+     "name": "Singapore Indoor Stadium Open Air Car Park K",
+     "kind": "amenity=parking",
+     "lat": 1.3009968,
+     "lng": 103.8750471,
+     "d": 0.08,
+     "n": 0
+    },
+    {
+     "name": "Opposite Singapore Indoor Stadium",
+     "kind": "",
+     "lat": 1.3009101,
+     "lng": 103.875778,
+     "d": 0.16,
+     "n": 0
+    },
+    {
+     "name": "Opposite Singapore Indoor Stadium",
+     "kind": "amenity=taxi",
+     "lat": 1.3013445,
+     "lng": 103.8757619,
+     "d": 0.17,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "v_kharena",
+  "ours": [
+   22.669,
+   120.302
+  ],
+  "osm": null,
+  "wd": {
+   "q": "Kaohsiung Arena",
+   "qid": "Q701154",
+   "label": "Kaohsiung Arena",
+   "desc": "arena in Zhuyin District, Kaohsiung City, Taiwan",
+   "lat": 22.6686073,
+   "lng": 120.3019101,
+   "d": 0.04
+  },
+  "ov": {
+   "re": "巨蛋|Kaohsiung Arena",
+   "count": 20,
+   "top": [
+    {
+     "name": "漢神巨蛋",
+     "kind": "",
+     "lat": 22.6692973,
+     "lng": 120.3032306,
+     "d": 0.13,
+     "n": 0
+    },
+    {
+     "name": "漢神巨蛋大門",
+     "kind": "",
+     "lat": 22.6699679,
+     "lng": 120.303051,
+     "d": 0.15,
+     "n": 0
+    },
+    {
+     "name": "漢神巨蛋",
+     "kind": "",
+     "lat": 22.6692914,
+     "lng": 120.3035703,
+     "d": 0.16,
+     "n": 0
+    },
+    {
+     "name": "漢神巨蛋機車地下停車場入口",
+     "kind": "amenity=motorcycle_parking",
+     "lat": 22.6679088,
+     "lng": 120.3008355,
+     "d": 0.17,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "v_moa",
+  "ours": [
+   14.5318,
+   120.9837
+  ],
+  "osm": null,
+  "wd": {
+   "q": "Mall of Asia Arena",
+   "qid": "Q6743990",
+   "label": "SM 몰 오브 아시아 아레나",
+   "desc": "indoor arena in Bay City, Philippines",
+   "lat": 14.531944,
+   "lng": 120.983611,
+   "d": 0.02
+  },
+  "ov": {
+   "re": "Mall of Asia Arena|MOA Arena",
+   "count": 4,
+   "top": [
+    {
+     "name": "Mall of Asia Arena Ticketing",
+     "kind": "shop=ticket",
+     "lat": 14.5317047,
+     "lng": 120.9840047,
+     "d": 0.03,
+     "n": 0
+    },
+    {
+     "name": "SM Mall of Asia Arena",
+     "kind": "leisure=stadium",
+     "lat": 14.5322477,
+     "lng": 120.9837402,
+     "d": 0.05,
+     "n": 0
+    },
+    {
+     "name": "MOA Arena Extension",
+     "kind": "",
+     "lat": 14.5311616,
+     "lng": 120.983797,
+     "d": 0.07,
+     "n": 0
+    },
+    {
+     "name": "Mall of Asia Arena Parking",
+     "kind": "amenity=parking",
+     "lat": 14.5307908,
+     "lng": 120.9835574,
+     "d": 0.11,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "v_yokoarena",
+  "ours": [
+   35.5123,
+   139.62
+  ],
+  "osm": null,
+  "wd": {
+   "q": "Yokohama Arena",
+   "qid": "Q1196914",
+   "label": "요코하마 아레나",
+   "desc": "indoor arena located in Yokohama, Japan",
+   "lat": 35.512389,
+   "lng": 139.620056,
+   "d": 0.01
+  },
+  "ov": {
+   "re": "横浜アリーナ",
+   "count": 7,
+   "top": [
+    {
+     "name": "横浜アリーナ",
+     "kind": "leisure=stadium",
+     "lat": 35.5122725,
+     "lng": 139.6201919,
+     "d": 0.02,
+     "n": 0
+    },
+    {
+     "name": "横浜アリーナ前",
+     "kind": "",
+     "lat": 35.5115574,
+     "lng": 139.6204629,
+     "d": 0.09,
+     "n": 0
+    },
+    {
+     "name": "横浜アリーナ前",
+     "kind": "",
+     "lat": 35.5113208,
+     "lng": 139.6206057,
+     "d": 0.12,
+     "n": 0
+    },
+    {
+     "name": "LA.PRYLE新横浜②（横浜アリーナ側）",
+     "kind": "amenity=bicycle_rental",
+     "lat": 35.5118748,
+     "lng": 139.6213787,
+     "d": 0.13,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "v_awe",
+  "ours": [
+   22.3215,
+   113.9425
+  ],
+  "osm": null,
+  "wd": {
+   "q": "AsiaWorld-Expo",
+   "qid": "Q4806334",
+   "label": "AsiaWorld-Expo",
+   "desc": "major convention and exhibition facility in Hong Kong",
+   "lat": 22.32136446128948,
+   "lng": 113.94375298172237,
+   "d": 0.13
+  },
+  "ov": {
+   "re": "AsiaWorld|亞洲國際博覽館",
+   "count": 20,
+   "top": [
+    {
+     "name": "博覽館 AsiaWorld-Expo",
+     "kind": "railway=station",
+     "lat": 22.3219881,
+     "lng": 113.9422214,
+     "d": 0.06,
+     "n": 0
+    },
+    {
+     "name": "博覽館 AsiaWorld-Expo",
+     "kind": "railway=stop",
+     "lat": 22.3219972,
+     "lng": 113.9422192,
+     "d": 0.06,
+     "n": 0
+    },
+    {
+     "name": "博覽館 AsiaWorld-Expo",
+     "kind": "",
+     "lat": 22.3219775,
+     "lng": 113.9422758,
+     "d": 0.06,
+     "n": 0
+    },
+    {
+     "name": "亞洲國際博覽館 AsiaWorld-Expo",
+     "kind": "amenity=exhibition_centre",
+     "lat": 22.3214385,
+     "lng": 113.9432482,
+     "d": 0.08,
+     "n": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "v_hkc",
+  "ours": [
+   22.3012,
+   114.182
+  ],
+  "osm": null,
+  "wd": {
+   "q": "Hong Kong Coliseum",
+   "qid": "Q835531",
+   "label": "Hong Kong Coliseum",
+   "desc": "multi-purpose indoor arena, in Hung Hom Bay, Kowloon, Hong Kong",
+   "lat": 22.3015,
+   "lng": 114.182,
+   "d": 0.03
+  },
+  "ov": {
+   "re": "Hong Kong Coliseum|香港體育館",
+   "count": 2,
+   "top": [
+    {
+     "name": "香港體育館 Hong Kong Coliseum",
+     "kind": "leisure=stadium",
+     "lat": 22.3012826,
+     "lng": 114.1819584,
+     "d": 0.01,
+     "n": 0
+    },
+    {
+     "name": "香港體育館 Hong Kong Coliseum",
+     "kind": "",
+     "lat": 22.3014132,
+     "lng": 114.1820508,
+     "d": 0.02,
+     "n": 0
+    }
+   ]
+  }
+ }
+]
