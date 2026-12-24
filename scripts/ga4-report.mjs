@@ -668,6 +668,18 @@ async function siteKpi() {
       topPages: pages.sort((a, b) => b.sessions - a.sessions).slice(0, 15),
       device: await by("deviceCategory"), channel: await by("sessionDefaultChannelGroup"), visitor: await by("newVsReturning") };
   } catch (e) { dwell = { error: e.message }; }
+  // 2026-12-24 대표 질문: 해외 유입 진단 — 최근 3일(오늘 포함) 국가별, 한국 밖 방문의 출처·기기·화면크기. 오늘 값은 집계 중이라 조금 바뀔 수 있다.
+  let geo = null;
+  try {
+    const g0 = add(y, -1), g1 = kstToday();
+    const byC = await ga(g0, g1, ["date", "country"], ["sessions", "activeUsers", "userEngagementDuration", "engagedSessions"], null, 400);
+    const NK = { notExpression: { filter: { fieldName: "country", stringFilter: { value: "South Korea" } } } };
+    const det = await ga(g0, g1, ["country", "city", "sessionSourceMedium", "deviceCategory", "browser", "screenResolution"], ["sessions", "engagedSessions", "userEngagementDuration"], NK, 300);
+    const mapC = {}; byC.forEach((x) => { const k = x.d[0]; (mapC[k] = mapC[k] || []).push({ country: x.d[1], sessions: x.m[0], users: x.m[1], avgSec: x.m[1] ? Math.round(x.m[2] / x.m[1]) : 0, engRate: x.m[0] ? Math.round(x.m[3] / x.m[0] * 1000) / 10 : 0 }); });
+    Object.keys(mapC).forEach((k) => { mapC[k].sort((a, b) => b.sessions - a.sessions); mapC[k] = mapC[k].slice(0, 8); });
+    geo = { range: `${iso(g0)} ~ ${iso(g1)}`, byDate: mapC,
+      foreign: det.sort((a, b) => b.m[0] - a.m[0]).slice(0, 40).map((x) => ({ country: x.d[0], city: x.d[1], source: x.d[2], device: x.d[3], browser: x.d[4], screen: x.d[5], sessions: x.m[0], engaged: x.m[1], sec: x.m[2] })) };
+  } catch (e) { geo = { error: e.message }; }
   const g = {};
   try {
     const last = add(kstToday(), -3), t = await token();
@@ -710,7 +722,7 @@ async function siteKpi() {
     organic: { cur: chCur["Organic Search"] || 0, prev: chPrev["Organic Search"] || 0 }, channels: { cur: chCur, prev: chPrev },
     daily: series.map((x) => ({ date: x.d[0], users: x.m[0], sessions: x.m[1] })).sort((a, b) => a.date.localeCompare(b.date)),
     landing: land.map((x) => ({ page: x.d[0], sessions: x.m[0] })), google: g,
-    ai: { cur: aiCur, prev: aiPrev }, klink, media, gscDaily, naverTop, keyClicks, logins, directDetail, people, signups, dwell };
+    ai: { cur: aiCur, prev: aiPrev }, klink, media, gscDaily, naverTop, keyClicks, logins, directDetail, people, signups, dwell, geo };
 }
 
 // ───────── 실행 ─────────
