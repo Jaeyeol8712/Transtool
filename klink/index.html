@@ -7685,7 +7685,7 @@ function v3Route() {
     const ai = S.course && S.course.ai && S.aiFor ? `<p class="v3-ai"><span class="ai-b sm">AI</span>${ko ? '떠몽이(A.I)가 고른 코스' : 'Picked by AI'}${S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)}` : ''}${S.aiFor.wish ? ` · '${esc(S.aiFor.wish)}'` : ''}</p>` : '';
     const dock = P.fixed ? `<div class="v3-dock"><button type="button" class="btn ghost" data-act="shareTrip">${esc(PSW()[2])}</button><button type="button" class="btn ghost" data-act="v3Unfix">${esc(PSW()[3])}</button></div>`
       : `<div class="v3-dock one"><button type="button" class="btn v3-fixbtn" data-act="v3Fix">${esc(PSW()[5])}</button></div>`;
-    return `<div class="v3-plan">${head}${bar}${coBar()}${ban}${ai}${rt}${v3FitBox()}${cards}${unsH}${v3AskAgain(P)}${budgetFold(P)}${extra}${next}${guestLine()}${dock}</div>`;
+    return `<div class="v3-plan">${head}${bar}${coBar()}${ban}${ai}${rt}${evMissBox(P)}${v3FitBox()}${cards}${unsH}${v3AskAgain(P)}${budgetFold(P)}${extra}${next}${guestLine()}${dock}</div>`;
   };
 }
 
@@ -8102,10 +8102,10 @@ async function coBoot() {
    - 행사는 PBY 에는 있고 PLACES 에는 없다(core.js): 대표 장소·추천·떠몽이·장소 수에는 끼지 않고, 지역 화면 '이곳의 행사'와 검색·지도 핀에만 나온다
    - 날짜가 정해진 행사만 담을 수 있다. 끝난 행사는 저절로 사라진다. 날짜는 planner.js inSeason 이 지킨다
    ========================================================= */
-const EVW = { ko: { h: '이곳의 행사', mine: '내 여행 날짜에 열려요', ok: '날짜 확정', on: '진행 중', no: '발표 전', until: d => `${d}까지`, last: (y, d) => `${y}년에는 ${d}`, when: '기간', where: '장소', fee: '요금', hours: '시간', chk: '확인한 날', src: '보기', check: '확인 필요', wait: '올해 날짜가 아직 나오지 않았어요', fit: n => `행사에 맞춘 ${n}`, go: d => `${d}부터 일정 만들기`, set: d => `여행 날짜를 ${d}부터로 맞췄어요`, off: '여행 날짜에는 열리지 않아요', move: '행사 날짜로', may: '일정은 주최 쪽 사정으로 바뀔 수 있어요', more: n => `행사 ${n}개 더 보기`, md: (m, d) => `${m}월 ${d}일` },
-  en: { h: 'Events here', mine: 'On during your trip', ok: 'Dates set', on: 'On now', no: 'Not announced', until: d => `Until ${d}`, last: (y, d) => `In ${y}: ${d}`, when: 'Dates', where: 'Place', fee: 'Fee', hours: 'Hours', chk: 'Checked', src: 'source', check: 'Check before you go', wait: 'This year’s dates are not out yet', fit: n => `Plan around it: ${n}`, go: d => `Plan from ${d}`, set: d => `Trip now starts ${d}`, off: 'Not on during your trip', move: 'Use event dates', may: 'Dates may change', more: n => `${n} more events`, md: (m, d) => `${MON[m - 1]} ${d}` },
-  zh: { h: '当地活动', mine: '旅行期间正好举办', ok: '日期已定', on: '进行中', no: '未公布', until: d => `至${d}`, last: (y, d) => `${y}年为 ${d}`, when: '日期', where: '地点', fee: '费用', hours: '时间', chk: '确认日期', src: '查看', check: '请在出发前确认', wait: '今年日期尚未公布', fit: n => `配合活动的${n}`, go: d => `从${d}开始安排行程`, set: d => `旅行日期已改为${d}起`, off: '旅行期间不举办', move: '改为活动日期', may: '日程可能变动', more: n => `更多活动 ${n} 个`, md: (m, d) => `${m}月${d}日` },
-  ja: { h: 'ここのイベント', mine: '旅行中に開催', ok: '日程決定', on: '開催中', no: '発表前', until: d => `${d}まで`, last: (y, d) => `${y}年は ${d}`, when: '期間', where: '場所', fee: '料金', hours: '時間', chk: '確認日', src: '見る', check: '訪問前に確認', wait: '今年の日程はまだ発表されていません', fit: n => `イベントに合わせた${n}`, go: d => `${d}から日程を作る`, set: d => `旅行の日付を${d}からに合わせました`, off: '旅行中は開催されません', move: 'イベントの日付に', may: '日程は変わることがあります', more: n => `ほか ${n} 件`, md: (m, d) => `${m}月${d}日` } };
+const EVW = { ko: { h: '이곳의 행사', mine: '내 여행 날짜에 열려요', ok: '날짜 확정', on: '진행 중', no: '발표 전', until: d => `${d}까지`, last: (y, d) => `${y}년에는 ${d}`, when: '기간', where: '장소', fee: '요금', hours: '시간', chk: '확인한 날', src: '보기', check: '확인 필요', wait: '올해 날짜가 아직 나오지 않았어요', fit: n => `행사에 맞춘 ${n}`, go: d => `${d}부터 일정 만들기`, set: d => `여행 날짜를 ${d}부터로 맞췄어요`, off: '여행 날짜에는 열리지 않아요', move: '행사 날짜로', with: x => typeof x === 'number' ? `담아 둔 행사 ${x}개도 일정에 넣었어요` : `${x}도 일정에 넣었어요`, miss: (n, d) => `${n} · ${d}에 열려요`, may: '일정은 주최 쪽 사정으로 바뀔 수 있어요', more: n => `행사 ${n}개 더 보기`, md: (m, d) => `${m}월 ${d}일` },
+  en: { h: 'Events here', mine: 'On during your trip', ok: 'Dates set', on: 'On now', no: 'Not announced', until: d => `Until ${d}`, last: (y, d) => `In ${y}: ${d}`, when: 'Dates', where: 'Place', fee: 'Fee', hours: 'Hours', chk: 'Checked', src: 'source', check: 'Check before you go', wait: 'This year’s dates are not out yet', fit: n => `Plan around it: ${n}`, go: d => `Plan from ${d}`, set: d => `Trip now starts ${d}`, off: 'Not on during your trip', move: 'Use event dates', with: x => typeof x === 'number' ? `Added your ${x} events too` : `Added ${x} too`, miss: (n, d) => `${n} · on ${d}`, may: 'Dates may change', more: n => `${n} more events`, md: (m, d) => `${MON[m - 1]} ${d}` },
+  zh: { h: '当地活动', mine: '旅行期间正好举办', ok: '日期已定', on: '进行中', no: '未公布', until: d => `至${d}`, last: (y, d) => `${y}年为 ${d}`, when: '日期', where: '地点', fee: '费用', hours: '时间', chk: '确认日期', src: '查看', check: '请在出发前确认', wait: '今年日期尚未公布', fit: n => `配合活动的${n}`, go: d => `从${d}开始安排行程`, set: d => `旅行日期已改为${d}起`, off: '旅行期间不举办', move: '改为活动日期', with: x => typeof x === 'number' ? `已将收藏的${x}个活动加入行程` : `已将${x}加入行程`, miss: (n, d) => `${n} · 举办日期 ${d}`, may: '日程可能变动', more: n => `更多活动 ${n} 个`, md: (m, d) => `${m}月${d}日` },
+  ja: { h: 'ここのイベント', mine: '旅行中に開催', ok: '日程決定', on: '開催中', no: '発表前', until: d => `${d}まで`, last: (y, d) => `${y}年は ${d}`, when: '期間', where: '場所', fee: '料金', hours: '時間', chk: '確認日', src: '見る', check: '訪問前に確認', wait: '今年の日程はまだ発表されていません', fit: n => `イベントに合わせた${n}`, go: d => `${d}から日程を作る`, set: d => `旅行の日付を${d}からに合わせました`, off: '旅行中は開催されません', move: 'イベントの日付に', with: x => typeof x === 'number' ? `保存したイベント${x}件も日程に入れました` : `${x}も日程に入れました`, miss: (n, d) => `${n} · 開催 ${d}`, may: '日程は変わることがあります', more: n => `ほか ${n} 件`, md: (m, d) => `${m}月${d}日` } };
 const evw = () => EVW[S.lang] || EVW.en;
 const evToday = () => ymd(new Date());
 const evLive = p => !!(p.ev && p.ev.s && p.ev.e >= evToday());
@@ -8183,20 +8183,101 @@ ACT.evPlan = id => {
 function evMove(p) { const n = tripDates().length || 1; S.trip.start = evStart(p, n); S.trip.end = addDays(S.trip.start, n - 1); S.trip.nd = 0; }
 function evAdded(id) {
   const p = PBY[id], w = evw(); if (!evLive(p)) return false; track('klink_event_save', { event: id });
-  if (!noDate(S.trip) && evHit(p, S.trip.start, S.trip.end)) return false;
-  const was = JSON.stringify(S.trip), done = () => { persist(); renderAll(true); };
-  if (noDate(S.trip)) { evMove(p); persist(); undoBar(w.set(evMD(S.trip.start)), () => { S.trip = JSON.parse(was); done(); }); return true; }
+  const was = JSON.stringify(S.trip), pl = S.plan ? JSON.stringify(S.plan) : '', fresh = evFresh(id), done = () => { persist(); renderAll(true); };
+  if (!noDate(S.trip) && evHit(p, S.trip.start, S.trip.end)) { if (fresh) { evInto(id); persist(); } return false; }
+  if (noDate(S.trip)) { evMove(p); if (fresh) evInto(id); persist(); undoBar(w.set(evMD(S.trip.start)), () => { S.trip = JSON.parse(was); if (pl) S.plan = JSON.parse(pl); done(); }); return true; }
   if (S.plan && S.plan.fixed) { undoBar(w.off); return true; }
-  undoBar(w.off, () => { evMove(p); done(); toast(w.set(evMD(S.trip.start))); }, w.move); return true;
+  undoBar(w.off, () => { evMove(p); if (fresh) evInto(id); done(); toast(w.set(evMD(S.trip.start))); }, w.move); return true;
 }
+/* ---------- 2026-12-24 대표: 담은 콘서트·축제가 일정에서 빠지지 않게 ----------
+   행사는 날짜가 정해져 있어 다른 장소보다 먼저 자리를 준다. 시간이 모자라면 다른 장소를 같은 지역의 다른 날로 옮기고, 그래도 안 되면 그 장소를 '못 넣은 곳'에 둔다 */
+function evPut(P, id) {
+  const p = PBY[id], kp = evKp(p), at = P.days.findIndex(d => d.stops.some(x => x.id === id));
+  const idx = P.days.map((d, i) => i).filter(i => P.days[i].r === p.r && openOn(p, P.days[i].date)), mid = idx.filter(i => !P.days[i].last), pk = idx.filter(i => P.days[i].date === p.ev.pk);
+  const D = pk.length ? pk : kp && mid.length ? mid : idx;   // 공연은 밤에 끝나니 돌아오는 날은 되도록 피한다
+  if (!D.length) { if (at >= 0) P.days[at].stops = P.days[at].stops.filter(x => x.id !== id); if (!P.unsched.some(u => u.id === id)) P.unsched.push({ id, why: 'season' }); return false; }
+  const after = at < 0 ? 0 : P.days[at].stops.slice(P.days[at].stops.findIndex(x => x.id === id) + 1).filter(x => x.k === 'place').length;
+  if (at >= 0 && D.includes(at) && !(kp && after)) { if (kp) { const q = P.days[at].stops, n = q.findIndex(x => x.id === id); P.days[at].stops = q.filter((x, k) => k <= n || (x.id && isSaved(x.id))); }   // 공연이 끝난 뒤에 권하는 저녁 식사는 넣지 않는다
+    P.unsched = P.unsched.filter(u => u.id !== id); return true; }
+  const exact = !!(S.course && S.course.exact), base = P.days.map(d => d.stops.filter(x => x.id !== id)), un0 = P.unsched.filter(u => u.id !== id); let best = null;
+  const try1 = i => {
+    P.days.forEach((d, k) => { d.stops = base[k].slice(); }); P.unsched = un0.slice();
+    const st = P.days[i].stops, e = { k: 'place', id }, same = P.days.map((d, k) => k).filter(k => k !== i && P.days[k].r === p.r); let cost = 0;
+    P.days[i].stops = [e]; const c0 = dayOver(P, i), alone = c0.over || c0.late.length; P.days[i].stops = st;   // 이 행사만 있어도 그날 안에 못 끝나면 다른 곳을 빼도 소용없다
+    if (alone) cost += 8;
+    if (kp) st.push(e); else if (p.best === 'am') st.unshift(e); else st.splice(bestInsertAt(P, i, id), 0, e);
+    for (let g = 0; g < 14 && !alone; g++) {
+      const c = dayOver(P, i); if (!c.over && !c.late.length) break;
+      const S_ = P.days[i].stops, sug = S_.filter(x => x.k === 'meal' && x.sug).pop(), mv = S_.filter(x => x.id && x.id !== id && !(PBY[x.id].ev) && x.k === 'place');
+      if (sug && (!mv.length || sug.slot === 'dinner')) { S_.splice(S_.indexOf(sug), 1); continue; }
+      if (!mv.length) { const m = S_.filter(x => x.id !== id && x.k === 'meal' && !(x.id && isSaved(x.id))).pop(); if (!m) break; S_.splice(S_.indexOf(m), 1); continue; }
+      const v = mv.sort((a, b) => bucketOf(PBY[b.id]) - bucketOf(PBY[a.id]) || (TOP.has(a.id) - TOP.has(b.id)) || hav(p, PBY[b.id]) - hav(p, PBY[a.id]))[0]; S_.splice(S_.indexOf(v), 1); cost += 1;
+      let ok = false;
+      for (const k of same.slice().sort((a, b) => P.days[a].stops.length - P.days[b].stops.length)) { const q = P.days[k].stops, n = bestInsertAt(P, k, v.id); if (!openOn(PBY[v.id], P.days[k].date)) continue;
+        q.splice(n, 0, v); const c2 = dayOver(P, k); if ((!c2.over && !c2.late.length) || (exact && !c2.late.some(o => o.e.id === v.id))) { ok = true; break; } q.splice(n, 1); }
+      if (!ok) { P.unsched.push({ id: v.id, why: 'full' }); cost += 10; }
+    }
+    if (P.days[i].last) cost += kp ? 5 : 1; const nb = P.days[i].stops.filter(x => x.id && x.id !== id); cost += nb.length * .1 + (nb.length ? Math.min(6, nb.reduce((a, x) => a + hav(p, PBY[x.id]), 0) / nb.length * .15) : 0);
+    if (!best || cost < best.cost) best = { cost, st: P.days.map(d => d.stops), un: P.unsched };
+  };
+  D.forEach(try1); P.days.forEach((d, k) => { d.stops = best.st[k]; }); P.unsched = best.un; if (best.cost >= 8) P.evTight = 1; return true;
+}
+/* 행사를 넣느라 코스의 장소가 밀려났고 날짜를 직접 고른 여행이 아니면 하루를 늘려 빈 날에 행사를 둔다 */
+function evRoom(id) {
+  const P = S.plan, C = S.course, p = PBY[id]; if (!P || S.trip.pick || S.co || !C || !C.days || C.days.length !== P.days.length || P.days.length > 5 || P.days.some(d => d.r !== C.r)) return false;
+  if (!P.evTight && !P.unsched.some(u => u.why === 'full')) return false;
+  const bad = X => X.unsched.length * 10 + (X.evTight ? 8 : 0), t0 = JSON.stringify(S.trip), n = P.days.length + 1; let best = { s: bad(P), P, C, t: t0 };
+  for (const st of new Set([evStart(p, n), addDays(p.ev.s, -1), p.ev.s])) { if (st <= evToday()) continue;
+    for (let k = 0; k < n; k++) { const d = addDays(st, k); if (d < p.ev.s || d > p.ev.e || (evKp(p) && k === n - 1)) continue;
+      S.trip = Object.assign(JSON.parse(t0), { start: st, end: addDays(st, n - 1), nd: 0 }); S.course = Object.assign({}, C, { days: [...C.days.slice(0, k), [], ...C.days.slice(k)] }); const Q = generatePlan(), s = bad(Q); if (s < best.s) best = { s, P: Q, C: S.course, t: JSON.stringify(S.trip) }; if (!s) break; }
+    if (!best.s) break; }
+  const free = X => X.days.filter(d => !d.stops.some(x => x.id && isSaved(x.id))).length;
+  if (best.P !== P && free(best.P)) {   /* 늘린 뒤에도 빈 날이 남으면 코스 순서를 지키며 고르게 나눈다(행사 날은 반만) */
+    S.trip = JSON.parse(best.t); const F = C.days.flat(), e = best.P.days.findIndex(d => d.stops.some(x => x.id === id)), W = best.P.days.map((d, i) => i === e ? .5 : 1), sum = W.reduce((a, b) => a + b, 0), D = W.map(() => []);
+    let acc = 0, k = 0; W.forEach((w, i) => { acc += w; const to = i === W.length - 1 ? F.length : Math.round(F.length * acc / sum); while (k < to) D[i].push(F[k++]); });
+    for (const ds of [D, []]) { S.course = Object.assign({}, C, { days: ds }); const Q = generatePlan(); if (bad(Q) <= best.s && free(Q) < free(best.P)) { best = { s: bad(Q), P: Q, C: S.course, t: best.t }; break; } }   // [] = 순서대로는 안 나뉘면(밤 명소가 돌아오는 날에 걸림 등) 자동으로 나눈다
+  }
+  S.trip = JSON.parse(best.t); S.course = best.C; S.plan = best.P; S.plan.sig = planSig(); return best.P !== P;
+}
+const evSaved = () => S.saved.filter(id => PBY[id] && PBY[id].ev && evLive(PBY[id]));
+{ const _ge = generatePlan;
+  generatePlan = function () {
+    let P = _ge.apply(this, arguments); const L = evSaved(); if (!P || !L.length || noDate(S.trip)) return P;
+    const miss = X => L.filter(id => evHit(PBY[id], S.trip.start, S.trip.end) && !X.days.some(d => d.r === PBY[id].r && openOn(PBY[id], d.date))).length;
+    /* 여러 지역 여행: 행사 날에 그 지역에 있도록 지역 순서를 바꿔 본다 */
+    const R = [...new Set(P.days.map(d => d.r))]; let m = miss(P);
+    if (m && !S.orderManual && R.length > 1 && R.length < 5) { const o = S.order; for (const pm of permutations(R.length)) { S.order = pm.map(k => R[k]); S.orderManual = true; let Q = null; try { Q = _ge.apply(this, arguments); } finally { S.order = o; S.orderManual = false; } const k = Q ? miss(Q) : 99; if (k < m) { m = k; P = Q; if (!k) break; } } P.sig = planSig(); }
+    L.forEach(id => evPut(P, id)); return P; }; }
+/* 방금 행사를 담기 전까지 일정이 담은 곳과 맞았는지. 맞았으면 다시 짜지 않고 그 일정에 넣는다(손으로 바꾼 순서를 지킨다) */
+function evFresh(id) { if (!S.plan || S.plan.fixed) return false; const sv = S.saved, o = S.order.slice(); try { S.saved = sv.filter(x => x !== id); savedRegions(); return S.plan.sig === planSig(); } finally { S.saved = sv; S.order = o; savedRegions(); } }
+function evInto(id) { const ds = tripDates(); if (S.plan.days.length !== ds.length || !S.plan.days.some(d => d.r === PBY[id].r)) { S.plan = generatePlan(); return; } S.plan.days.forEach((d, i) => { d.date = ds[i]; }); delete S.plan.evTight; evPut(S.plan, id); S.plan.sig = planSig(); evRoom(id); }
 /* 추천 코스·테마에 행사가 들어 있고 날짜를 안 정했으면 행사 날짜로 */
 function evAlign() {
   if (!noDate(S.trip) || !S.plan) return; const p = S.saved.map(id => PBY[id]).find(x => x && evLive(x)); if (!p) return;
   evMove(p); S.plan = generatePlan(); persist(); renderAll(); setTimeout(() => toast(evw().set(evMD(S.trip.start))), 0);
 }
-{ const _lc = loadCourse; loadCourse = function () { const o = _lc.apply(this, arguments); evAlign(); return o; };
-  const _tt = v3TakeTheme; v3TakeTheme = function (x) { if (x && x.days) x = Object.assign({}, x, { days: x.days.map(d => d.filter ? d.filter(i => !(PBY[i] && PBY[i].ev && !evLive(PBY[i]))) : d) }); const o = _tt.call(this, x); evAlign(); return o; };
+/* 행사를 먼저 담고 추천 코스를 담으면 같은 지역 행사를 새 여행에 함께 넣는다. 행사만 담아 둔 여행이면 따로 남기지 않는다. 이미 짠 여행의 행사는 옮기지 않는다 */
+function evCarry(rs, key, fn) {
+  const L = S.plan || S.co ? [] : evSaved().filter(id => rs.includes(PBY[id].r)); if (!L.length) return fn();
+  const had = tripList().some(t => t.id !== tripId() && t.course && (t.course.key === key || t.course.story === key)), only = !had && S.saved.length === L.length, sv = S.saved, od = S.order, t0 = tripId();
+  if (only) { S.saved = []; S.order = []; }
+  const o = fn(); if (!S.plan || (only ? !S.saved.length : tripId() === t0)) { if (only && !S.saved.length) { S.saved = sv; S.order = od; } return o; }
+  if (S.plan.fixed) return o;
+  const add = L.filter(id => !isSaved(id)); if (!add.length) return o; S.saved = S.saved.concat(add); savedRegions();
+  const p = PBY[add[0]], n = S.plan.days.length; if (noDate(S.trip) || !add.every(id => evHit(PBY[id], S.trip.start, S.trip.end)) || (evKp(p) && n > 1 && S.trip.end === p.ev.s && !S.trip.pick)) evMove(p);
+  if (S.course && S.course.exact) S.course = Object.assign({}, S.course, { shut: true });
+  const ds = tripDates(); if (ds.length === n) { S.plan.days.forEach((d, i) => { d.date = ds[i]; }); delete S.plan.evTight; add.forEach(id => evPut(S.plan, id)); S.plan.sig = planSig(); evRoom(add[0]); } else S.plan = generatePlan();
+  persist(); renderAll(); setTimeout(() => toast(evw().with(add.length > 1 ? add.length : pn(add[0]))), 0); return o;
+}
+{ const _lc = loadCourse; loadCourse = function (v) { const a = arguments; return evCarry([String(v).split(':')[0]], v, () => { const o = _lc.apply(this, a); evAlign(); return o; }); };
+  const _tt = v3TakeTheme; v3TakeTheme = function (x) { if (x && x.days) x = Object.assign({}, x, { days: x.days.map(d => d.filter ? d.filter(i => !(PBY[i] && PBY[i].ev && !evLive(PBY[i]))) : d) });
+    return evCarry(x && x.days ? [...new Set(x.days.flat().map(i => PBY[i] && PBY[i].r).filter(Boolean))] : [], x && x.id, () => { const o = _tt.call(this, x); evAlign(); return o; }); };
+  const _at = ACT.v3Take; ACT.v3Take = function () { const a = arguments; return evCarry(S.aiRes && S.aiRes.o ? [S.aiRes.o.r] : [], '-', () => _at.apply(this, a)); };
   const _pd = placeDetail2; placeDetail2 = function (id) { return PBY[id] && PBY[id].ev ? evDetail(id) : _pd.apply(this, arguments); }; }
+/* 여행 날짜와 안 맞아 못 넣은 행사: 플래너에 까닭과 '행사 날짜로' 단추 */
+function evMissBox(P) { if (!P || P.fixed || S.co) return ''; const w = evw();
+  return evSaved().filter(id => !P.days.some(d => d.stops.some(x => x.id === id))).slice(0, 2).map(id => `<div class="v3-fit ev-miss"><span class="t">${esc(w.miss(pn(id), evDates(PBY[id])))}</span><button type="button" class="g" data-act="evDate" data-v="${id}">${esc(w.move)}</button></div>`).join(''); }
+ACT.evDate = id => { evMove(PBY[id]); S.plan = generatePlan(); S.ui.day = Math.max(0, S.plan.days.findIndex(d => d.stops.some(x => x.id === id))); persist(); renderAll(); toast(evw().set(evMD(S.trip.start))); };
 function evDetail(id) {
   const p = PBY[id], v = p.ev, w = evw(), li = Math.max(0, ['ko', 'en', 'zh', 'ja'].indexOf(S.lang)), ko = S.lang === 'ko', on = isSaved(id), can = evCan(p);
   if (isOv(p.r) && !OV_READY) ovLoad(() => { if (S.ui.sel === id) renderPanel(); });
