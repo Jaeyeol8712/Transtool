@@ -233,7 +233,7 @@
    "position": 17.9
   }
  ],
- "made": "2026-12-24T00:10:56.216Z",
+ "made": "2026-12-24T00:41:34.468Z",
  "range": "2026-12-17 ~ 2026-12-23",
  "prevRange": "2026-12-10 ~ 2026-12-16",
  "cur": {
@@ -771,39 +771,33 @@
     "impressions": 11,
     "clicks": 0,
     "position": 17.9
+   },
+   {
+    "date": "2026-12-22",
+    "impressions": 6,
+    "clicks": 0,
+    "position": 5
    }
   ],
-  "topDate": "2026-12-21",
+  "topDate": "2026-12-22",
   "top": [
    {
-    "page": "/",
-    "impressions": 5,
+    "page": "/tojeong_bigyeol_2027.html",
+    "impressions": 4,
     "clicks": 0,
-    "position": 19.6
+    "position": 3.5
    },
    {
-    "page": "/tojeong_bigyeol_2027.html",
+    "page": "/",
     "impressions": 3,
     "clicks": 0,
-    "position": 4.3
-   },
-   {
-    "page": "/about.html",
-    "impressions": 2,
-    "clicks": 0,
-    "position": 6
+    "position": 2.3
    },
    {
     "page": "/airport_departure_time_calculator.html",
     "impressions": 2,
     "clicks": 0,
-    "position": 4
-   },
-   {
-    "page": "/airport_transport_compare_calculator.html",
-    "impressions": 2,
-    "clicks": 0,
-    "position": 3
+    "position": 12.5
    },
    {
     "page": "/caffeine_intake_calculator.html",
@@ -815,7 +809,7 @@
     "page": "/chuncheon_skywalk_cable_ticket_calculator.html",
     "impressions": 2,
     "clicks": 0,
-    "position": 6
+    "position": 5
    },
    {
     "page": "/damyang_ticket_family_calculator.html",
@@ -827,13 +821,25 @@
     "page": "/freelancer_tax_calculator",
     "impressions": 2,
     "clicks": 0,
-    "position": 7.5
+    "position": 6
    },
    {
     "page": "/klink/",
     "impressions": 2,
     "clicks": 0,
-    "position": 8.5
+    "position": 7
+   },
+   {
+    "page": "/lotto_generator",
+    "impressions": 2,
+    "clicks": 0,
+    "position": 9
+   },
+   {
+    "page": "/prepayment_penalty_calculator",
+    "impressions": 2,
+    "clicks": 0,
+    "position": 8
    }
   ]
  },
@@ -961,7 +967,18 @@
     "users": 2
    }
   ],
-  "byMethodError": "GA4 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Did you mean customEvent:link_id? Field customEvent:method is no"
+  "byMethod": [
+   {
+    "date": "20261220",
+    "method": "(not set)",
+    "events": 2
+   },
+   {
+    "date": "20261223",
+    "method": "(not set)",
+    "events": 3
+   }
+  ]
  },
  "directDetail": {
   "date": "2026-12-23",
@@ -1342,6 +1359,62 @@
     "visitor": "returning",
     "sessions": 1,
     "users": 1
+   }
+  ]
+ },
+ "signups": {
+  "date": "2026-12-23",
+  "note": "Supabase 회원 DB 기준 가입 완료(한국 날짜)",
+  "totalMembers": 4,
+  "daily": [
+   {
+    "date": "2026-12-17",
+    "kakao": 0,
+    "google": 0,
+    "other": 0,
+    "total": 0
+   },
+   {
+    "date": "2026-12-18",
+    "kakao": 0,
+    "google": 0,
+    "other": 0,
+    "total": 0
+   },
+   {
+    "date": "2026-12-19",
+    "kakao": 0,
+    "google": 0,
+    "other": 0,
+    "total": 0
+   },
+   {
+    "date": "2026-12-20",
+    "kakao": 0,
+    "google": 0,
+    "other": 0,
+    "total": 0
+   },
+   {
+    "date": "2026-12-21",
+    "kakao": 0,
+    "google": 0,
+    "other": 0,
+    "total": 0
+   },
+   {
+    "date": "2026-12-22",
+    "kakao": 0,
+    "google": 0,
+    "other": 0,
+    "total": 0
+   },
+   {
+    "date": "2026-12-23",
+    "kakao": 1,
+    "google": 0,
+    "other": 0,
+    "total": 1
    }
   ]
  }
