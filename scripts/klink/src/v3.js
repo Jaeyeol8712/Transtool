@@ -203,11 +203,12 @@ ACT.v3ThemeSel = id => { S.ui.themeSel = id; renderPanel(); const e = document.g
   generatePlan = function () {
     const P = _gp.apply(this, arguments), C = S.course;
     if (!P || !C || !C.exact || C.days.length !== P.days.length || P.days.some(d => d.r !== C.r)) return P;
-    const D = C.days.map(d => d.filter(id => S.saved.includes(id) && PBY[id])), has = new Set(D.flat());
+    const shut = C.shut ? P.unsched.filter(u => u.why === 'closed') : [], off = new Set(shut.map(u => u.id));   // shut: 추천 코스(12-24)는 그날 쉬는 곳을 넣지 않고 알린다
+    const D = C.days.map(d => d.filter(id => S.saved.includes(id) && PBY[id] && !off.has(id))), has = new Set(D.flat());
     if (!has.size) return P;
-    S.saved.forEach(id => { if (!has.has(id) && PBY[id] && PBY[id].r === C.r) D.reduce((a, d) => d.length < a.length ? d : a).push(id); });
+    S.saved.forEach(id => { if (!has.has(id) && !off.has(id) && PBY[id] && PBY[id].r === C.r) D.reduce((a, d) => d.length < a.length ? d : a).push(id); });
     P.days.forEach((d, i) => { let m = 0; d.stops = D[i].map(id => isFood(PBY[id]) ? { k: 'meal', id, slot: PBY[id].meal === 'dinner' || m++ ? 'dinner' : 'lunch' } : { k: 'place', id }); });
-    P.unsched = []; return P;
+    P.unsched = shut; return P;
   }; }
 function v3TakeTheme(x, fromStory) {
   if (!x || !x.days || !x.days.length) return false;

@@ -388,7 +388,10 @@ function loadCourse(v) {
   S.saved = [...S.saved.filter(id => PBY[id].r !== r), ...ids]; savedRegions();
   if (S.order.length === 1) S.trip.end = addDays(S.trip.start, days.length - 1);
   S.course = { r, days }; S.plan = generatePlan(); S.ui.day = 0;
-  const grown = v3CourseFit(); persist(); track('klink_course', { region: r }); go('plan');   /* 12-23 L2 */
+  let grown = v3CourseFit();
+  /* 2026-12-24 대표: 시간이 모자란다고 코스의 명소를 빼지 않고 글에 적힌 순서·날짜 그대로 담는다(12-22 결정과 같게). 그날 쉬는 곳만 '못 넣은 곳'으로 남긴다 */
+  if (S.order.length === 1 && S.plan.unsched.some(u => u.why !== 'closed' && ids.includes(u.id))) { grown = 0; S.trip.end = addDays(S.trip.start, days.length - 1); S.course = { r, days, exact: true, shut: true }; S.plan = generatePlan(); }
+  persist(); track('klink_course', { region: r }); go('plan');   /* 12-23 L2 */
   const inP = new Set(S.plan.days.flatMap(d => d.stops.map(x => x.id))), put = ids.filter(id => inP.has(id)).length;
   toast(S.lang !== 'ko' ? T.courseLoaded(ids.length) : put < ids.length ? `코스 ${ids.length}곳 중 ${put}곳을 일정에 넣었어요` : grown ? `오가는 길이 길어 ${F.nights(grown)}로 잡고 ${ids.length}곳을 모두 담았어요` : T.courseLoaded(ids.length));
 }
