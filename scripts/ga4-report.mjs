@@ -632,6 +632,20 @@ async function siteKpi() {
     }
     signups = { date: iso(y), note: "Supabase 회원 DB 기준 가입 완료(한국 날짜)", totalMembers: users.length, daily };
   } catch (e) { signups = { error: String(e.message).slice(0, 120) }; }
+  // 2026-12-24 대표 지시: 체류시간 분석 — 최근 7일 평균 참여시간(사용자 1명당 초). GA4 는 개인 단위를 주지 않아 글·기기·채널·신규/재방문으로 나눈다.
+  let dwell = null;
+  try {
+    const d0 = add(y, -6), M = ["userEngagementDuration", "activeUsers", "sessions", "engagedSessions", "bounceRate"];
+    const pack = (x) => ({ users: x.m[1], sessions: x.m[2], avgSec: x.m[1] ? Math.round(x.m[0] / x.m[1]) : 0, engRate: x.m[2] ? Math.round(x.m[3] / x.m[2] * 1000) / 10 : 0 });
+    const all = await ga(d0, y, [], M, null, 1);
+    const pages = (await ga(d0, y, ["pagePath"], M, null, 1000)).map((x) => ({ page: x.d[0], ...pack(x) }));
+    const by = async (dim) => (await ga(d0, y, [dim], M, null, 50)).map((x) => ({ name: x.d[0], ...pack(x) })).sort((a, b) => b.sessions - a.sessions);
+    dwell = { range: `${iso(d0)} ~ ${iso(y)}`, note: "평균 참여시간(초)=사용자 1명당 화면을 보고 있던 시간. 글 단위는 세션 5 이상만",
+      site: all[0] ? pack(all[0]) : null,
+      pages: pages.filter((x) => x.sessions >= 5).sort((a, b) => a.avgSec - b.avgSec || b.sessions - a.sessions).slice(0, 40),
+      topPages: pages.sort((a, b) => b.sessions - a.sessions).slice(0, 15),
+      device: await by("deviceCategory"), channel: await by("sessionDefaultChannelGroup"), visitor: await by("newVsReturning") };
+  } catch (e) { dwell = { error: e.message }; }
   const g = {};
   try {
     const last = add(kstToday(), -3), t = await token();
@@ -674,7 +688,7 @@ async function siteKpi() {
     organic: { cur: chCur["Organic Search"] || 0, prev: chPrev["Organic Search"] || 0 }, channels: { cur: chCur, prev: chPrev },
     daily: series.map((x) => ({ date: x.d[0], users: x.m[0], sessions: x.m[1] })).sort((a, b) => a.date.localeCompare(b.date)),
     landing: land.map((x) => ({ page: x.d[0], sessions: x.m[0] })), google: g,
-    ai: { cur: aiCur, prev: aiPrev }, klink, media, gscDaily, naverTop, keyClicks, logins, directDetail, signups };
+    ai: { cur: aiCur, prev: aiPrev }, klink, media, gscDaily, naverTop, keyClicks, logins, directDetail, signups, dwell };
 }
 
 // ───────── 실행 ─────────
