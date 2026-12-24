@@ -7563,6 +7563,13 @@ ACT.v3Del = id => {
   if (id === tripId()) { const base = DEFAULT(); TRIP_KEYS.forEach(k => { S[k] = base[k] !== undefined ? base[k] : (k === 'orderManual' ? false : undefined); }); S.course = null; S.check = undefined; S.tripId = null; tripId(); S.ui.day = 0; S.ui.sel = null; }
   persist(); renderAll(); toast('여행을 지웠어요'); };
 
+/* 2026-12-24 해외를 보다가 국내 곳만 담으면(또는 반대) 여행 종류를 담은 곳에 맞춘다. 전에는 국내 일정이 '인천공항 도착 · 입국 심사'로 짜였다. 섞어 담은 여행과 방한 여행(visit)은 그대로 */
+{ const _gk = generatePlan;
+  generatePlan = function () {
+    const n = S.saved.length, o = S.saved.filter(id => PBY[id] && isOv(PBY[id].r)).length, k = !n ? '' : !o ? 'kr' : o === n ? 'ov' : '';
+    if (k && S.lang === 'ko' && S.trip.kind && S.trip.kind !== 'visit' && S.trip.kind !== k) { S.trip.kind = k; setKindTimes(S.trip, k); }
+    return _gk.apply(this, arguments); }; }
+
 </script>
 <script>
 'use strict';
