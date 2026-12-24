@@ -233,7 +233,7 @@
    "position": 17.9
   }
  ],
- "made": "2026-12-23T23:51:22.115Z",
+ "made": "2026-12-24T00:10:56.216Z",
  "range": "2026-12-17 ~ 2026-12-23",
  "prevRange": "2026-12-10 ~ 2026-12-16",
  "cur": {
@@ -943,6 +943,405 @@
     "browser": "Whale Browser",
     "hour": "21",
     "clicks": 1
+   }
+  ]
+ },
+ "logins": {
+  "date": "2026-12-23",
+  "note": "story_login_start(로그인 버튼 누름) 기준. 실제 가입 완료 수 아님",
+  "daily": [
+   {
+    "date": "20261220",
+    "events": 2,
+    "users": 1
+   },
+   {
+    "date": "20261223",
+    "events": 3,
+    "users": 2
+   }
+  ],
+  "byMethodError": "GA4 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Did you mean customEvent:link_id? Field customEvent:method is no"
+ },
+ "directDetail": {
+  "date": "2026-12-23",
+  "total": 82,
+  "landing": [
+   {
+    "name": "/",
+    "sessions": 9
+   },
+   {
+    "name": "/klink",
+    "sessions": 8
+   },
+   {
+    "name": "/daejeon-junggu-durus.html",
+    "sessions": 3
+   },
+   {
+    "name": "/discount_rate_calculator.html",
+    "sessions": 3
+   },
+   {
+    "name": "/guide-saipan-entry.html",
+    "sessions": 3
+   },
+   {
+    "name": "/gwangju-gwangsan-cafe.html",
+    "sessions": 3
+   },
+   {
+    "name": "/japan_travel_calculator.html",
+    "sessions": 3
+   },
+   {
+    "name": "/travel-namhae-german-village.html",
+    "sessions": 3
+   }
+  ],
+  "device": [
+   {
+    "name": "desktop",
+    "sessions": 68
+   },
+   {
+    "name": "mobile",
+    "sessions": 14
+   }
+  ],
+  "browser": [
+   {
+    "name": "Chrome",
+    "sessions": 70
+   },
+   {
+    "name": "Samsung Internet",
+    "sessions": 11
+   },
+   {
+    "name": "Safari",
+    "sessions": 1
+   }
+  ],
+  "city": [
+   {
+    "name": "",
+    "sessions": 18
+   },
+   {
+    "name": "Chicago",
+    "sessions": 17
+   },
+   {
+    "name": "Incheon",
+    "sessions": 12
+   },
+   {
+    "name": "Frankfurt am Main",
+    "sessions": 8
+   },
+   {
+    "name": "Seoul",
+    "sessions": 5
+   },
+   {
+    "name": "Hong Kong",
+    "sessions": 3
+   },
+   {
+    "name": "Beijing",
+    "sessions": 3
+   },
+   {
+    "name": "Warsaw",
+    "sessions": 2
+   }
+  ],
+  "visitor": [
+   {
+    "name": "new",
+    "sessions": 68
+   },
+   {
+    "name": "returning",
+    "sessions": 11
+   },
+   {
+    "name": "",
+    "sessions": 3
+   }
+  ],
+  "rows": [
+   {
+    "page": "/",
+    "device": "mobile",
+    "browser": "Samsung Internet",
+    "city": "Incheon",
+    "visitor": "returning",
+    "sessions": 3,
+    "users": 1
+   },
+   {
+    "page": "/",
+    "device": "mobile",
+    "browser": "Samsung Internet",
+    "city": "Seoul",
+    "visitor": "returning",
+    "sessions": 2,
+    "users": 1
+   },
+   {
+    "page": "/daejeon-junggu-durus.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Chicago",
+    "visitor": "new",
+    "sessions": 2,
+    "users": 2
+   },
+   {
+    "page": "/discount_rate_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Chicago",
+    "visitor": "new",
+    "sessions": 2,
+    "users": 2
+   },
+   {
+    "page": "/guide-saipan-entry.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Chicago",
+    "visitor": "new",
+    "sessions": 2,
+    "users": 2
+   },
+   {
+    "page": "/gwangju-gwangsan-cafe.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "",
+    "visitor": "new",
+    "sessions": 2,
+    "users": 2
+   },
+   {
+    "page": "/japan_travel_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "",
+    "visitor": "new",
+    "sessions": 2,
+    "users": 2
+   },
+   {
+    "page": "/klink",
+    "device": "mobile",
+    "browser": "Samsung Internet",
+    "city": "Seoul",
+    "visitor": "returning",
+    "sessions": 2,
+    "users": 1
+   },
+   {
+    "page": "/travel-namhae-german-village.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Hong Kong",
+    "visitor": "new",
+    "sessions": 2,
+    "users": 2
+   },
+   {
+    "page": "/travel-okinawa-churaumi.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Chicago",
+    "visitor": "new",
+    "sessions": 2,
+    "users": 2
+   },
+   {
+    "page": "/travel-paju-attractions.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "",
+    "visitor": "new",
+    "sessions": 2,
+    "users": 2
+   },
+   {
+    "page": "/",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Incheon",
+    "visitor": "returning",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Suzhou",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/",
+    "device": "mobile",
+    "browser": "Samsung Internet",
+    "city": "Incheon",
+    "visitor": "",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/",
+    "device": "mobile",
+    "browser": "Samsung Internet",
+    "city": "Incheon",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/daejeon-junggu-durus.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Warsaw",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/date_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/date_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Chicago",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/date_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Frankfurt am Main",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/discount_rate_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Frankfurt am Main",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/etc.html",
+    "device": "mobile",
+    "browser": "Samsung Internet",
+    "city": "Seoul",
+    "visitor": "",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/four_insurance_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/guide-saipan-entry.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Marseille",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/gwangju-gwangsan-cafe.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Chicago",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/holiday_leave_planner.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/holiday_leave_planner.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Xilingol League",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/japan_travel_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Frankfurt am Main",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/klink",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/klink",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Incheon",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/klink",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Incheon",
+    "visitor": "returning",
+    "sessions": 1,
+    "users": 1
    }
   ]
  }
