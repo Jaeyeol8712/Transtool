@@ -5,6 +5,7 @@
 - s·e 는 주최 쪽·관광 기관이 발표한 날짜만. 아직이면 비우고 prev 에 지난 날짜를 적는다(화면: '발표 전', 담기 없음).
 - 해마다 날짜가 같은 행사는 every=1. 끝난 행사는 화면에서 저절로 사라진다 → 다음 해 날짜로 고친다.
 - 자리를 모르면 lat·lng 를 비운다(핀·담기 없음, 정보만). 확인 못 한 값은 비워 두면 '확인 필요'로 보인다.
+- K팝 공연은 아래 kc() 로 적는다(kp=1): 화면 'K팝' 칸에 모이고, 사이트 여행 글에는 나가지 않는다(build.py klink_event_line). 예매처 주소는 넣지 않는다.
 - old=1: places.json 에도 있는 장소(저장한 기록이 사라지지 않게 id 를 그대로 쓴다)."""
 import json, os, re, datetime
 MC = ('문화체육관광부 지역축제', 'https://www.mcst.go.kr/site/s_culture/festival/festivalList.jsp')
@@ -79,6 +80,97 @@ E = [
  ev('ev_tenjin_matsuri', 'osaka', 'palace', ['오사카 덴진마쓰리', 'Tenjin Matsuri', '大阪天神祭', '天神祭'], ['25일 밤 배 행렬과 불꽃놀이', 'Boat procession and fireworks on July 25', '25日夜的船队巡游与烟花', '25日夜の船渡御と奉納花火'], '오사카 텐만구·오카와강 일원',
     '2027-07-24', '2027-07-25', at=(34.6961, 135.5128), o=(8, 22), best='eve', h=3.0, hours='24일 전야 · 25일 배 행렬과 불꽃놀이', pk='2027-07-25', src=('오사카 관광국', 'https://osaka-info.jp/event/osakatenmangu-tenjinsai/'), every=1),
 ]
+# ── K팝 공연 (2026-12-24 대표 지시). 소속사·공연 발표를 옮긴 보도와 공연 일정 모음에서 확인한 날짜만. 시간·요금은 확인한 것만 적는다 ──
+SO = ('Soompi 공연 일정 모음', 'https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more')
+KT = ('코리아타임스', 'https://www.koreatimes.co.kr/entertainment/k-pop/20261220/k-pop-acts-fill-seouls-biggest-venues-to-open-2027')
+V = {  # 공연장: 지역, 한국어(주소 대신), 영문 이름, 좌표(OpenStreetMap·위키데이터 확인 2026-12-24)
+ 'gocheok': ('seoul', '서울 구로구 고척스카이돔', 'Gocheok Sky Dome', (37.49833, 126.86667)), 'kspo': ('seoul', '서울 송파구 올림픽공원 KSPO DOME', 'KSPO DOME, Olympic Park', (37.51916, 127.12751)),
+ 'ticketlink': ('seoul', '서울 송파구 올림픽공원 티켓링크 라이브 아레나', 'ticketLINK Live Arena, Olympic Park', (37.51735, 127.1264)), 'hwajeong': ('seoul', '서울 성북구 고려대학교 화정체육관', 'Korea University Hwajeong Gymnasium', (37.59254, 127.0249)),
+ 'kbsarena': ('seoul', '서울 강서구 KBS아레나', 'KBS Arena', (37.5568, 126.84792)), 'inspire': ('incheon', '인천 영종도 인스파이어 네이버 아레나', 'NAVER ARENA at INSPIRE', (37.46676, 126.39059)),
+ 'munhak': ('incheon', '인천문학경기장 주경기장', 'Incheon Munhak Stadium', (37.43498, 126.6907)), 'kbsbusan': ('busan', '부산 수영구 KBS부산홀', 'KBS Busan Hall', (35.14513, 129.10884)),
+ 'tokyodome': ('tokyo', '도쿄돔', 'Tokyo Dome', (35.70556, 139.75194)), 'mufg': ('tokyo', '도쿄 MUFG 스타디움(국립경기장)', 'MUFG Stadium (National Stadium)', (35.6778, 139.7145)), 'kyocera': ('osaka', '교세라돔 오사카', 'Kyocera Dome Osaka', (34.6693, 135.4761)),
+ 'nagai': ('osaka', '오사카 얀마 스타디움 나가이', 'Yanmar Stadium Nagai', (34.61389, 135.51833)), 'paypay': ('fukuoka', '후쿠오카 미즈호 PayPay돔', 'Mizuho PayPay Dome Fukuoka', (33.59528, 130.36222)), 'nagoya': ('nagoya', '나고야 반테린돔', 'Vantelin Dome Nagoya', (35.18598, 136.94731)),
+ 'premist': ('sapporo', '삿포로 다이와하우스 프레미스트 돔', 'Daiwa House Premist Dome', (43.01517, 141.40977)), 'nissan': ('yokohama', '요코하마 닛산 스타디움', 'Nissan Stadium', (35.51004, 139.60625)), 'yokoarena': ('yokohama', '요코하마 아레나', 'Yokohama Arena', (35.51239, 139.62006)),
+ 'tpedome': ('taipei', '타이베이돔', 'Taipei Dome', (25.04233, 121.5601)), 'khstadium': ('kaohsiung', '가오슝 국가체육장', 'Kaohsiung National Stadium', (22.70278, 120.295)), 'kharena': ('kaohsiung', '가오슝 아레나', 'Kaohsiung Arena', (22.66861, 120.30191)),
+ 'kaitak': ('hongkong', '홍콩 카이탁 스타디움', 'Kai Tak Stadium', (22.32214, 114.19736)), 'awe': ('hongkong', '홍콩 아시아월드 아레나', 'AsiaWorld-Arena', (22.32144, 113.94325)), 'hkc': ('hongkong', '홍콩 콜리세움', 'Hong Kong Coliseum', (22.3015, 114.182)),
+ 'rajama': ('bangkok', '방콕 라차망칼라 국립경기장', 'Rajamangala National Stadium', (13.75541, 100.62213)), 'impact': ('bangkok', '방콕 임팩트 아레나', 'IMPACT Arena', (13.91327, 100.54795)),
+ 'sgnat': ('singapore', '싱가포르 국립경기장', 'Singapore National Stadium', (1.30441, 103.87426)), 'sgin': ('singapore', '싱가포르 실내경기장', 'Singapore Indoor Stadium', (1.30084, 103.87442)), 'bukit': ('kualalumpur', '쿠알라룸푸르 부킷잘릴 국립경기장', 'Bukit Jalil National Stadium', (3.05467, 101.69117)),
+ 'moa': ('manila', '마닐라 SM 몰 오브 아시아 아레나', 'SM Mall of Asia Arena', (14.53194, 120.98361)), 'vec': ('hanoi', '하노이 VEC 야외 무대', 'VEC outdoor stage, Hanoi', (21.08649, 105.86266)),
+}
+TK = ['유료 (예매처에서 확인)', 'Ticketed (check the official seller)', '收费（请在官方售票处确认）', '有料（公式販売元で確認）']
+def kc(key, who, v, s, e, t=None, src=SO, enc=0, days=None, fee=None, hours=None, pk=None, r=None, st=None, at=None, name=None, ko=None, o=(17, 21.5)):
+    """o: 도착~끝(일정이 공연 시작 뒤에 도착하지 않게 좁게 잡는다), who: 화면 이름(문자 하나면 네 언어 같음, 아니면 [ko, en, zh, ja]), t: 공연 제목, enc: 앙코르, days: 이어지지 않는 날 [ko, en, zh, ja]"""
+    w = [who] * 4 if isinstance(who, str) else who
+    r_, st_, en_, at_ = V[v] if v else (r, st, None, at)
+    n = name or [w[0] + ' 콘서트', w[1] + ' Concert', w[2] + ' 演唱会', w[3] + ' コンサート']
+    d = [f'‘{t}’' + (' 앙코르' if enc else '') + ' 공연', f'“{t}”' + (' encore' if enc else ''), f'“{t}”' + ('安可场' if enc else ''), f'「{t}」' + ('アンコール公演' if enc else '')] if t else [ko or 'K팝 공연', '', '', '']
+    if days: d = [d[i] + ' · ' + days[i] for i in range(4)]
+    if en_: d = [d[0]] + [(x + ' · ' if x else '') + en_ for x in d[1:]]
+    x = ev('kp_' + key, r_, 'fun', n, d, st_, s, e, at=at_, o=o, best='eve', h=3.0, fee=fee or TK, hours=hours, src=src, pk=pk)
+    x['ev']['kp'] = 1; return x
+IUN = ['아이유', 'IU', 'IU', 'IU']; TYN = ['태연', 'TAEYEON', '泰妍', 'テヨン']; TXT = ['투모로우바이투게더', 'TXT', 'TXT', 'TXT']; BMN = ['베이비몬스터', 'BABYMONSTER', 'BABYMONSTER', 'BABYMONSTER']; BND = 'BOYNEXTDOOR'
+YH = ('빅히트 뮤직 발표(연합뉴스)', 'https://www.koreancenter.or.kr/news/articleView.html?idxno=1453565')
+KP = [
+ # 국내
+ kc('skz_seoul', 'Stray Kids', 'gocheok', '2027-01-01', '2027-01-02', 'RUN IT SEOUL SPECIAL', ('JYP 발표 보도', 'https://news.jkn.co.kr/post/1121192')),
+ kc('mamamoo_seoul', ['마마무', 'MAMAMOO', 'MAMAMOO', 'MAMAMOO'], 'ticketlink', '2027-01-02', '2027-01-03', '4WARD', KT),
+ kc('exokase_seoul', 'EXO-KASE', 'hwajeong', '2027-01-09', '2027-01-10', 'SILENT CITY'),
+ kc('sjde_incheon', ['슈퍼주니어-D&E', 'Super Junior-D&E', 'Super Junior-D&E', 'Super Junior-D&E'], 'inspire', '2027-01-09', '2027-01-10', 'D&ESTIVAL: THE 15/15'),
+ kc('wish_seoul', 'NCT WISH', 'gocheok', '2027-01-14', '2027-01-16', 'INTO THE WISH : Face Our WISH', ('NCT WISH 공식 공지', 'https://weverse.io/nctwish/notice/40039'), fee=['일반석 165,000원 · VIP 220,000원', 'Standard ₩165,000 · VIP ₩220,000', '普通席 165,000韩元 · VIP 220,000韩元', '一般席 165,000ウォン · VIP 220,000ウォン'], hours='14일 19:00 · 15일 18:00 · 16일 17:00', o=(16.5, 20.5)),
+ kc('taeyeon_seoul', TYN, 'kspo', '2027-01-15', '2027-01-17', 'F.L.Y.', ('헤럴드뮤즈', 'https://heraldmuse.com/article/10941678')),
+ kc('ateez_incheon', ['에이티즈', 'ATEEZ', 'ATEEZ', 'ATEEZ'], 'inspire', '2027-01-22', '2027-01-24', 'ZERO TO ALL'),
+ kc('plave_seoul', ['플레이브', 'PLAVE', 'PLAVE', 'PLAVE'], 'gocheok', '2027-01-22', '2027-01-24', 'KEEP IT MANIC', KT, enc=1),
+ kc('epikhigh_seoul', ['에픽하이', 'Epik High', 'Epik High', 'Epik High'], 'kspo', '2027-01-22', '2027-01-24', None, KT),
+ kc('sj83z_busan', ['슈퍼주니어-83z', 'Super Junior-83z', 'Super Junior-83z', 'Super Junior-83z'], 'kbsbusan', '2027-01-23', '2027-01-24', '1983'),
+ kc('ive_seoul', ['아이브', 'IVE', 'IVE', 'IVE'], 'kspo', '2027-01-29', '2027-01-31', 'SHOW WHAT I AM', ('스타쉽 발표(iMBC연예)', 'https://enews.imbc.com/M/Detail/525509'), enc=1),
+ kc('kickflip_seoul', ['킥플립', 'KickFlip', 'KickFlip', 'KickFlip'], 'kbsarena', '2027-01-29', '2027-01-31', 'KICK OFF THE WALL'),
+ kc('evan_incheon', 'EVAN', 'inspire', '2027-01-30', '2027-01-31', 'EVERLASTING'),
+ kc('katseye_seoul', ['캣츠아이', 'KATSEYE', 'KATSEYE', 'KATSEYE'], 'kspo', '2027-02-04', '2027-02-04', 'THE WILDWORLD TOUR'),
+ kc('zb1_seoul', ['제로베이스원', 'ZEROBASEONE', 'ZEROBASEONE', 'ZEROBASEONE'], 'hwajeong', '2027-02-05', '2027-02-07', 'INTO THE V'),
+ kc('taeyong_seoul', ['태용', 'TAEYONG', 'TAEYONG', 'TAEYONG'], 'ticketlink', '2027-02-20', '2027-02-21', 'TY TRACK II – PA:JANG'),
+ kc('cnblue_seoul', ['씨엔블루', 'CNBLUE', 'CNBLUE', 'CNBLUE'], 'kspo', '2027-02-20', '2027-02-21', None, ('스포츠월드', 'https://www.sportsworldi.com/newsView/20261029514591')),
+ kc('onew_seoul', ['온유', 'ONEW', 'ONEW', 'ONEW'], None, '2027-03-05', '2027-03-07', 'ONEW THE LIVE : SOAR', r='seoul', st='서울'),
+ kc('babymonster_seoul', BMN, 'kspo', '2027-05-07', '2027-05-09', 'CHOOM'),
+ kc('bnd_incheon', BND, 'munhak', '2027-05-29', '2027-05-30', 'KNOCK ON Vol.2', enc=1),
+ # 해외
+ kc('txt_tokyo', TXT, 'tokyodome', '2027-01-07', '2027-01-08', 'STEAL THE WIND'),
+ kc('gda_hanoi', '', 'vec', '2027-01-09', '2027-01-10', None, ('뉴스핌', 'https://www.newspim.com/news/view/20260904000453'), name=['골든디스크어워즈', 'Golden Disc Awards', '金唱片奖', 'ゴールデンディスクアワード'], ko='K팝 시상식'),
+ kc('bigbang_kl', ['빅뱅', 'BIGBANG', 'BIGBANG', 'BIGBANG'], 'bukit', '2027-01-09', '2027-01-09', 'XX : COSMOS'),
+ kc('bnd_hk', BND, 'awe', '2027-01-16', '2027-01-16', 'KNOCK ON Vol.2'),
+ kc('skz_bangkok', 'Stray Kids', 'impact', '2027-01-16', '2027-01-17', 'RUN IT'),
+ kc('iu_bangkok', IUN, 'rajama', '2027-01-16', '2027-01-17', 'A Known Person'),
+ kc('bnd_singapore', BND, 'sgin', '2027-01-23', '2027-01-23', 'KNOCK ON Vol.2'),
+ kc('katseye_yokohama', ['캣츠아이', 'KATSEYE', 'KATSEYE', 'KATSEYE'], 'yokoarena', '2027-01-27', '2027-01-27', 'THE WILDWORLD TOUR'),
+ kc('katseye_manila', ['캣츠아이', 'KATSEYE', 'KATSEYE', 'KATSEYE'], 'moa', '2027-01-29', '2027-01-30', 'THE WILDWORLD TOUR'),
+ kc('txt_osaka', TXT, 'kyocera', '2027-01-30', '2027-01-31', 'STEAL THE WIND'),
+ kc('bnd_bangkok', BND, 'impact', '2027-01-30', '2027-01-30', 'KNOCK ON Vol.2'),
+ kc('katseye_hk', ['캣츠아이', 'KATSEYE', 'KATSEYE', 'KATSEYE'], 'awe', '2027-02-01', '2027-02-01', 'THE WILDWORLD TOUR'),
+ kc('enhypen_fukuoka', ['엔하이픈', 'ENHYPEN', 'ENHYPEN', 'ENHYPEN'], 'paypay', '2027-02-06', '2027-02-07', 'BLOOD SAGA'),
+ kc('katseye_singapore', ['캣츠아이', 'KATSEYE', 'KATSEYE', 'KATSEYE'], 'sgin', '2027-02-10', '2027-02-10', 'THE WILDWORLD TOUR'),
+ kc('katseye_bangkok', ['캣츠아이', 'KATSEYE', 'KATSEYE', 'KATSEYE'], 'impact', '2027-02-12', '2027-02-12', 'THE WILDWORLD TOUR'),
+ kc('iu_kaohsiung', IUN, 'khstadium', '2027-02-13', '2027-02-14', 'A Known Person'),
+ kc('enhypen_osaka', ['엔하이픈', 'ENHYPEN', 'ENHYPEN', 'ENHYPEN'], 'kyocera', '2027-02-19', '2027-02-20', 'BLOOD SAGA'),
+ kc('txt_nagoya', TXT, 'nagoya', '2027-02-20', '2027-02-21', 'STEAL THE WIND'),
+ kc('bigbang_kaohsiung', ['빅뱅', 'BIGBANG', 'BIGBANG', 'BIGBANG'], 'khstadium', '2027-02-26', '2027-02-28', 'XX : COSMOS'),
+ kc('taeyeon_bangkok', TYN, 'impact', '2027-02-27', '2027-02-27', 'F.L.Y.'),
+ kc('bts_hk', ['방탄소년단', 'BTS', 'BTS', 'BTS'], 'kaitak', '2027-03-04', '2027-03-07', 'ARIRANG', days=['3월 4·6·7일', 'Mar 4, 6, 7', '3月4·6·7日', '3月4·6·7日'], pk='2027-03-06', hours='19:30', o=(18.5, 22.5)),
+ kc('txt_kaohsiung', TXT, 'kharena', '2027-03-05', '2027-03-07', 'STEAL THE WIND'),
+ kc('iu_singapore', IUN, 'sgnat', '2027-03-06', '2027-03-07', 'A Known Person'),
+ kc('skz_singapore', 'Stray Kids', 'sgin', '2027-03-06', '2027-03-07', 'RUN IT'),
+ kc('enhypen_singapore', ['엔하이픈', 'ENHYPEN', 'ENHYPEN', 'ENHYPEN'], 'sgnat', '2027-03-14', '2027-03-14', 'BLOOD SAGA'),
+ kc('taeyeon_hk', TYN, 'hkc', '2027-03-27', '2027-03-28', 'F.L.Y.'),
+ kc('iu_kl', IUN, 'bukit', '2027-03-27', '2027-03-28', 'A Known Person'),
+ kc('bts_sapporo', ['방탄소년단', 'BTS', 'BTS', 'BTS'], 'premist', '2027-03-27', '2027-03-28', 'ARIRANG', YH),
+ kc('taeyeon_taipei', TYN, 'tpedome', '2027-04-03', '2027-04-03', 'F.L.Y.'),
+ kc('iu_tokyo', IUN, 'tokyodome', '2027-04-07', '2027-04-08', 'A Known Person'),
+ kc('bts_tokyo1', ['방탄소년단', 'BTS', 'BTS', 'BTS'], 'mufg', '2027-04-08', '2027-04-11', 'ARIRANG', YH, days=['4월 8·10·11일', 'Apr 8, 10, 11', '4月8·10·11日', '4月8·10·11日'], pk='2027-04-10'),
+ kc('iu_taipei', IUN, 'tpedome', '2027-04-17', '2027-04-18', 'A Known Person'),
+ kc('skz_yokohama', 'Stray Kids', 'nissan', '2027-04-24', '2027-04-25', 'RUN IT'),
+ kc('iu_hk', IUN, 'kaitak', '2027-04-24', '2027-04-25', 'A Known Person'),
+ kc('bts_tokyo2', ['방탄소년단', 'BTS', 'BTS', 'BTS'], 'mufg', '2027-04-24', '2027-04-28', 'ARIRANG', YH, days=['4월 24·25·27·28일', 'Apr 24, 25, 27, 28', '4月24·25·27·28日', '4月24·25·27·28日'], pk='2027-04-24'),
+ kc('skz_osaka', 'Stray Kids', 'nagai', '2027-05-04', '2027-05-05', 'RUN IT'),
+]
+E += KP
 def main():
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'build'); bad = []
     P = {p['id']: p for p in json.load(open(os.path.join(root, 'places.json'), encoding='utf-8'))}

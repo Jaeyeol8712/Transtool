@@ -13,12 +13,14 @@ const evLive = p => !!(p.ev && p.ev.s && p.ev.e >= evToday());
 /* 발표 전인 행사는 지난번 날짜로 보아 올해 것도 지났을 때(2주 뒤)까지만 보인다 */
 const evShow = p => evLive(p) || !!(p.ev && p.ev.prev && addDays(`${+p.ev.prev[1].slice(0, 4) + 1}${p.ev.prev[1].slice(4)}`, 14) >= evToday());
 const evCan = p => evLive(p) && !p.na;
+const evKp = p => !!(p.ev && p.ev.kp);   // K팝 공연 (2026-12-24 대표 지시)
 const evHit = (p, a, b) => evLive(p) && p.ev.s <= b && p.ev.e >= a;
 const evOf = r => EVENTS.filter(p => p.r === r && evShow(p)).sort((a, b) => (evLive(b) - evLive(a)) || String(a.ev.s || a.ev.prev[0]).localeCompare(String(b.ev.s || b.ev.prev[0])));
+EVENTS.filter(evKp).forEach(p => { PLACE_ALIAS[p.id] = `K팝 케이팝 kpop k-pop concert ${p.d.ko} ${p.st}`; });   // 'k팝'·공연 제목·공연장으로도 찾게
 const evMine = r => noDate(S.trip) || S.trip.end < evToday() ? [] : evOf(r).filter(p => evCan(p) && !isSaved(p.id) && evHit(p, S.trip.start, S.trip.end));
 const evFind = () => EVENTS.filter(evShow);
 /* 지도 핀: 담은 것, 보고 있는 것, 여행 날짜에 열리는 것, 두 달 안에 열리는 것 */
-const evPins = (r, sel) => EVENTS.filter(p => p.r === r && !p.na && (p.id === sel || isSaved(p.id) || (evLive(p) && (noDate(S.trip) ? p.ev.s <= addDays(evToday(), 60) : evHit(p, S.trip.start, S.trip.end)))));
+const evPins = (r, sel) => EVENTS.filter(p => p.r === r && !p.na && (p.id === sel || isSaved(p.id) || (evLive(p) && (noDate(S.trip) ? !evKp(p) && p.ev.s <= addDays(evToday(), 60) : evHit(p, S.trip.start, S.trip.end)))));
 const evD = (s, y) => { const d = toDate(s), k = S.lang === 'ko' ? '.' : '/'; return `${y ? d.getFullYear() + k : ''}${d.getMonth() + 1}${k}${d.getDate()} (${T.wd[d.getDay()]})`; };
 const evMD = s => { const d = toDate(s); return evw().md(d.getMonth() + 1, d.getDate()); };
 function evDates(p, long) {
@@ -33,16 +35,16 @@ const evRow = p => `<div class="prow ev-r ${S.ui.sel === p.id ? 'sel' : ''}"><bu
 /* 지역 화면: '내 여행 날짜에 열려요' + '이곳의 행사' */
 function evSection(r) {
   const L = evOf(r); if (!L.length) return '';
-  const w = evw(), M = evMine(r).slice(0, 2), R_ = L.filter(p => !M.includes(p)), A = R_.slice(0, 3), B = R_.slice(3);
+  const w = evw(), mine = evMine(r), M = mine.filter(p => !evKp(p)).slice(0, 2).concat(mine.filter(evKp).slice(0, 2)), R_ = L.filter(p => !M.includes(p));
+  const box = (h, X) => { const A = X.slice(0, 3), B = X.slice(3); return A.length ? `<div class="sec"><h3>${esc(h)}</h3><small>${X.length}</small></div><div class="list">${A.map(evRow).join('')}</div>${B.length ? `<details class="k-pmore2"><summary>${esc(w.more(B.length))}</summary><div class="list">${B.map(evRow).join('')}</div></details>` : ''}` : ''; };
   return `${M.length ? `<div class="ev-now"><div class="t">${ICONS.cal}<span>${esc(w.mine)}</span></div>${M.map(evRow).join('')}</div>` : ''}
-    ${A.length ? `<div class="sec"><h3>${esc(w.h)}</h3><small>${L.length}</small></div><div class="list">${A.map(evRow).join('')}</div>` : ''}
-    ${B.length ? `<details class="k-pmore2"><summary>${esc(w.more(B.length))}</summary><div class="list">${B.map(evRow).join('')}</div></details>` : ''}`;
+    ${box(w.h, R_.filter(p => !evKp(p)))}${box(euT().kph, R_.filter(evKp))}`;
 }
 /* 여행 시작일: 행사 안에 여행이 들어가면 토요일 먼저, 하루 이틀짜리 행사면 하루 앞서 도착 */
 function evStart(p, n) {
   if (p.ev.pk && p.ev.pk > evToday()) { const d = addDays(p.ev.pk, n > 1 ? -1 : 0); if (d > evToday()) return d; }
   const from = p.ev.s > addDays(evToday(), 1) ? p.ev.s : addDays(evToday(), 1), last = addDays(p.ev.e, 1 - n);
-  if (last < from) { const b = addDays(from, -1); return n > 1 && b > evToday() ? b : from; }
+  if (last < from) { const b = addDays(from, -1); return n > (evKp(p) ? 2 : 1) && b > evToday() ? b : from; }   // 밤에 끝나는 공연은 돌아오는 날에 두지 않는다
   for (let d = from, k = 0; k < 7 && d <= last; d = addDays(d, 1), k++) if (toDate(d).getDay() === 6) return d;
   return from;
 }
@@ -54,8 +56,8 @@ function evApply(id) {
   days = days.slice(0, cap).map(d => d.slice()); if (!days.length) days = [[]];
   const n = days.length, st = evStart(p, n), okDay = i => { const d = addDays(st, i); return p.ev.pk && p.ev.pk >= st && p.ev.pk <= addDays(st, n - 1) ? d === p.ev.pk : d >= p.ev.s && d <= p.ev.e; };
   const far = d => d.length ? d.reduce((a, i) => a + hav(p, PBY[i]), 0) / d.length : 0;
-  const C = days.map((d, i) => i).filter(okDay).sort((a, b) => far(days[a]) - far(days[b])), k = C.length ? C[0] : 0;
-  const room = p.h >= 2.5 ? 2 : 3; days[k] = days[k].map(i => [hav(p, PBY[i]), i]).sort((a, b) => a[0] - b[0]).slice(0, room).map(x => x[1]).sort((a, b) => days[k].indexOf(a) - days[k].indexOf(b));
+  const late = i => evKp(p) && n > 1 && i === n - 1 ? 1 : 0, C = days.map((d, i) => i).filter(okDay).sort((a, b) => late(a) - late(b) || far(days[a]) - far(days[b])), k = C.length ? C[0] : 0;
+  const room = p.h >= 2.5 && !evKp(p) ? 2 : 3; if (evKp(p)) days[k] = days[k].filter(i => PBY[i].best !== 'night'); days[k] = days[k].map(i => [hav(p, PBY[i]), i]).sort((a, b) => a[0] - b[0]).slice(0, room).map(x => x[1]).sort((a, b) => days[k].indexOf(a) - days[k].indexOf(b));
   if (p.best === 'am') days[k].unshift(id); else days[k].push(id);
   S.saved = days.flat(); S.order = []; savedRegions();
   Object.assign(S.trip, { start: st, end: addDays(st, n - 1), nd: 0 }); if (S.trip.kind !== 'visit') { S.trip.kind = ov ? 'ov' : 'kr'; setKindTimes(S.trip, S.trip.kind); }
@@ -110,7 +112,7 @@ function evDetail(id) {
     <h2 class="p2-name">${esc(pn(id))}</h2><p class="p2-one">${esc(pd(id))}</p>
     ${v.s ? '' : `<p class="ev-wait">${esc(w.wait)}</p>`}
     <dl class="ev-i">${rows.map(([a, b, u, n]) => `<div><dt>${esc(a)}</dt><dd>${u && !n ? `<a href="${esc(u)}">${esc(b)}</a>` : esc(b)}${u && n ? ` · <a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(n)} ›</a>` : ''}</dd></div>`).join('')}</dl>
-    <p class="ev-may">${esc(w.may)}</p>
+    <p class="ev-may">${esc(w.may)}${evKp(p) ? '<br>' + esc(euT().kpn) : ''}</p>
     ${fit ? `<h3 class="p2-h">${esc(w.fit(F.nights(fit.n)))}</h3><div class="ev-fit">${fit.days.map((d, i) => `<div><b>${esc(T.day(i + 1))}</b><span>${d.map(x => x === id ? `<strong>${esc(pn(x))}</strong>` : esc(pn(x))).join(' → ')}</span></div>`).join('')}</div>` : ''}
     ${can ? `<div class="p2-acts">${pick}${go_}</div>${navLinks(p)}<div class="p2-dock k-dock2 ev-dock">${on ? pick.replace('k-save', 'k-save k-in') : pick}${go_}</div>` : ''}
   </div>`;
@@ -119,14 +121,16 @@ function evDetail(id) {
 /* ---------- 2026-12-24 K41 다가오는 행사 (대표 승인 시안): 테마 화면에 3개, '모두 보기'는 달별 ----------
    날짜가 정해진 행사만. 여는 중인 것은 끝나는 날이 가까운 순, 나머지는 시작하는 날 순 */
 const EU = { all: 0, g: '', from: null, pos: null };
-const EU_T = { ko: { h: '다가오는 행사', all: n => `${n}개 모두 보기`, now: '지금 열려요', on: ['진행', '중'], m: m => `${m}월`, y: y => `${y}년 `, back: '테마' }, en: { h: 'Upcoming events', all: n => `See all ${n}`, now: 'On now', on: ['On', 'now'], m: m => MON[m - 1], y: y => `${y} `, back: 'Themes' },
-  zh: { h: '近期活动', all: n => `查看全部 ${n} 个`, now: '正在举办', on: ['进行', '中'], m: m => `${m}月`, y: y => `${y}年 `, back: '主题' }, ja: { h: 'これからのイベント', all: n => `${n}件すべて見る`, now: '開催中', on: ['開催', '中'], m: m => `${m}月`, y: y => `${y}年 `, back: 'テーマ' } };
+const EU_T = { ko: { h: '다가오는 행사', all: n => `${n}개 모두 보기`, now: '지금 열려요', on: ['진행', '중'], m: m => `${m}월`, y: y => `${y}년 `, back: '테마', kp: 'K팝', kph: 'K팝 공연', kpn: '예매와 매진 여부는 공식 예매처에서 확인하세요' }, en: { h: 'Upcoming events', all: n => `See all ${n}`, now: 'On now', on: ['On', 'now'], m: m => MON[m - 1], y: y => `${y} `, back: 'Themes', kp: 'K-pop', kph: 'K-pop concerts', kpn: 'Check tickets with the official seller' },
+  zh: { h: '近期活动', all: n => `查看全部 ${n} 个`, now: '正在举办', on: ['进行', '中'], m: m => `${m}月`, y: y => `${y}年 `, back: '主题', kp: 'K-pop', kph: 'K-pop 演出', kpn: '门票请在官方售票处确认' }, ja: { h: 'これからのイベント', all: n => `${n}件すべて見る`, now: '開催中', on: ['開催', '中'], m: m => `${m}月`, y: y => `${y}年 `, back: 'テーマ', kp: 'K-POP', kph: 'K-POP公演', kpn: 'チケットは公式販売元で確認してください' } };
 const euT = () => EU_T[S.lang] || EU_T.en, euOn = p => p.ev.s <= evToday();
-const euList = g => { const L = EVENTS.filter(p => evLive(p) && (!g || isOv(p.r) === (g === 'abr'))); return [L.filter(euOn).sort((a, b) => a.ev.e.localeCompare(b.ev.e)), L.filter(p => !euOn(p)).sort((a, b) => a.ev.s.localeCompare(b.ev.s))]; };
+const euList = g => { const L = EVENTS.filter(p => evLive(p) && (!g || (g === 'kp' ? evKp(p) : isOv(p.r) === (g === 'abr')))); return [L.filter(euOn).sort((a, b) => a.ev.e.localeCompare(b.ev.e)), L.filter(p => !euOn(p)).sort((a, b) => a.ev.s.localeCompare(b.ev.s))]; };
 const euRow = p => { const t = euT(), d = toDate(p.ev.s), on = euOn(p); return `<button type="button" class="eu-r" data-act="euOpen" data-v="${p.id}"><span class="eu-d${on ? ' on' : ''}">${on ? `<b>${t.on.map(esc).join('<br>')}</b>` : `<small>${esc(t.m(d.getMonth() + 1))}</small><b>${d.getDate()}</b>`}</span><span class="tx"><b>${esc(pn(p.id))}</b><span>${esc(rn(p.r))} · ${esc(evDates(p))}</span></span></button>`; };
 function euHome(g) {
   const [A, B] = euList(g), n = A.length + B.length, t = euT(); if (!n) return '';
-  const L = A.slice(0, 1); L.push(...B.slice(0, 3 - L.length)); A.slice(1).forEach(p => { if (L.length < 3) L.push(p); });
+  /* 세 줄: 여는 중 하나, 다가올 행사 하나, K팝 공연 하나. 모자라면 가까운 순으로 채운다 */
+  const L = A.slice(0, 1), b = B.filter(p => !evKp(p))[0], k = B.filter(evKp)[0]; [b, k, ...B, ...A].forEach(p => { if (p && L.length < 3 && !L.includes(p)) L.push(p); });
+  const o = [...A, ...B]; L.sort((x, y) => o.indexOf(x) - o.indexOf(y));
   return `<section class="eu"><div class="eu-h"><h2 class="v3-h2">${esc(t.h)}</h2>${n > L.length ? `<button type="button" data-act="euAll" data-v="${g || ''}">${esc(t.all(n))} ›</button>` : ''}</div>${L.map(euRow).join('')}</section>`;
 }
 function euPage() {
@@ -135,8 +139,8 @@ function euPage() {
   const first = B.length ? +B[0].ev.s.slice(0, 4) : Y, lab = k => `${+k.slice(0, 4) > first ? t.y(k.slice(0, 4)) : ''}${t.m(+k.slice(5))}`;
   const sec = (h, L) => `<h2 class="eu-m">${esc(h)}</h2>${L.map(euRow).join('')}`;
   return `<button type="button" class="eu-b" data-act="euBack">${ICONS.left}<span>${esc(t.back)}</span></button><h1 class="v2-h1 sm">${esc(t.h)}</h1>
-    <div class="v3-gseg" role="tablist" aria-label="${esc(TL().seg.join(' · '))}">${[['', 0], ['dom', 1], ['abr', 2]].map(([k, i]) => `<button type="button" role="tab" aria-selected="${k === EU.g}" class="${k === EU.g ? 'on' : ''}" data-act="euG" data-v="${k}">${esc(TL().seg[i])} ${N(k)}</button>`).join('')}</div>
-    <div class="eu">${A.length ? sec(t.now, A) : ''}${[...M].map(([k, L]) => sec(lab(k), L)).join('')}</div><p class="ev-may">${esc(evw().may)}</p>`;
+    <div class="v3-gseg eu-seg" role="tablist" aria-label="${esc(TL().seg.concat(t.kp).join(' · '))}">${[['', 0], ['dom', 1], ['abr', 2], ['kp', 3]].map(([k, i]) => `<button type="button" role="tab" aria-selected="${k === EU.g}" class="${k === EU.g ? 'on' : ''}" data-act="euG" data-v="${k}">${esc(i > 2 ? t.kp : TL().seg[i])} ${N(k)}</button>`).join('')}</div>
+    <div class="eu">${A.length ? sec(t.now, A) : ''}${[...M].map(([k, L]) => sec(lab(k), L)).join('')}</div><p class="ev-may">${esc(evw().may)}${EU.g === 'kp' ? '<br>' + esc(t.kpn) : ''}</p>`;
 }
 const euScroll = v => { const i = document.querySelector('.panel-in'); if (!v) return [panel.scrollTop, i ? i.scrollTop : 0, pin.scrollTop]; panel.scrollTop = v[0]; if (i) i.scrollTop = v[1]; pin.scrollTop = v[2]; };
 ACT.euAll = g => { EU.home = euScroll(); EU.all = 1; EU.g = g || ''; renderPanel(); euScroll([0, 0, 0]); track('klink_event_list', {}); };

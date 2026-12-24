@@ -1174,5 +1174,2417 @@
 "lat": 34.6961,
 "lng": 135.5128,
 "est": 1
+},
+{
+"id": "kp_skz_seoul",
+"r": "seoul",
+"c": "fun",
+"n": {
+"ko": "Stray Kids 콘서트",
+"en": "Stray Kids Concert",
+"zh": "Stray Kids 演唱会",
+"ja": "Stray Kids コンサート"
+},
+"d": {
+"ko": "‘RUN IT SEOUL SPECIAL’ 공연",
+"en": "“RUN IT SEOUL SPECIAL” · Gocheok Sky Dome",
+"zh": "“RUN IT SEOUL SPECIAL” · Gocheok Sky Dome",
+"ja": "「RUN IT SEOUL SPECIAL」 · Gocheok Sky Dome"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "서울 구로구 고척스카이돔",
+"ev": {
+"s": "2027-01-01",
+"e": "2027-01-02",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"JYP 발표 보도",
+"https://news.jkn.co.kr/post/1121192"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.49833,
+"lng": 126.86667,
+"est": 1
+},
+{
+"id": "kp_mamamoo_seoul",
+"r": "seoul",
+"c": "fun",
+"n": {
+"ko": "마마무 콘서트",
+"en": "MAMAMOO Concert",
+"zh": "MAMAMOO 演唱会",
+"ja": "MAMAMOO コンサート"
+},
+"d": {
+"ko": "‘4WARD’ 공연",
+"en": "“4WARD” · ticketLINK Live Arena, Olympic Park",
+"zh": "“4WARD” · ticketLINK Live Arena, Olympic Park",
+"ja": "「4WARD」 · ticketLINK Live Arena, Olympic Park"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "서울 송파구 올림픽공원 티켓링크 라이브 아레나",
+"ev": {
+"s": "2027-01-02",
+"e": "2027-01-03",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"코리아타임스",
+"https://www.koreatimes.co.kr/entertainment/k-pop/20261220/k-pop-acts-fill-seouls-biggest-venues-to-open-2027"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.51735,
+"lng": 127.1264,
+"est": 1
+},
+{
+"id": "kp_exokase_seoul",
+"r": "seoul",
+"c": "fun",
+"n": {
+"ko": "EXO-KASE 콘서트",
+"en": "EXO-KASE Concert",
+"zh": "EXO-KASE 演唱会",
+"ja": "EXO-KASE コンサート"
+},
+"d": {
+"ko": "‘SILENT CITY’ 공연",
+"en": "“SILENT CITY” · Korea University Hwajeong Gymnasium",
+"zh": "“SILENT CITY” · Korea University Hwajeong Gymnasium",
+"ja": "「SILENT CITY」 · Korea University Hwajeong Gymnasium"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "서울 성북구 고려대학교 화정체육관",
+"ev": {
+"s": "2027-01-09",
+"e": "2027-01-10",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.59254,
+"lng": 127.0249,
+"est": 1
+},
+{
+"id": "kp_sjde_incheon",
+"r": "incheon",
+"c": "fun",
+"n": {
+"ko": "슈퍼주니어-D&E 콘서트",
+"en": "Super Junior-D&E Concert",
+"zh": "Super Junior-D&E 演唱会",
+"ja": "Super Junior-D&E コンサート"
+},
+"d": {
+"ko": "‘D&ESTIVAL: THE 15/15’ 공연",
+"en": "“D&ESTIVAL: THE 15/15” · NAVER ARENA at INSPIRE",
+"zh": "“D&ESTIVAL: THE 15/15” · NAVER ARENA at INSPIRE",
+"ja": "「D&ESTIVAL: THE 15/15」 · NAVER ARENA at INSPIRE"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "인천 영종도 인스파이어 네이버 아레나",
+"ev": {
+"s": "2027-01-09",
+"e": "2027-01-10",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.46676,
+"lng": 126.39059,
+"est": 1
+},
+{
+"id": "kp_wish_seoul",
+"r": "seoul",
+"c": "fun",
+"n": {
+"ko": "NCT WISH 콘서트",
+"en": "NCT WISH Concert",
+"zh": "NCT WISH 演唱会",
+"ja": "NCT WISH コンサート"
+},
+"d": {
+"ko": "‘INTO THE WISH : Face Our WISH’ 공연",
+"en": "“INTO THE WISH : Face Our WISH” · Gocheok Sky Dome",
+"zh": "“INTO THE WISH : Face Our WISH” · Gocheok Sky Dome",
+"ja": "「INTO THE WISH : Face Our WISH」 · Gocheok Sky Dome"
+},
+"o": [
+16.5,
+20.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "서울 구로구 고척스카이돔",
+"ev": {
+"s": "2027-01-14",
+"e": "2027-01-16",
+"fee": [
+"일반석 165,000원 · VIP 220,000원",
+"Standard ₩165,000 · VIP ₩220,000",
+"普通席 165,000韩元 · VIP 220,000韩元",
+"一般席 165,000ウォン · VIP 220,000ウォン"
+],
+"hours": "14일 19:00 · 15일 18:00 · 16일 17:00",
+"src": [
+"NCT WISH 공식 공지",
+"https://weverse.io/nctwish/notice/40039"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.49833,
+"lng": 126.86667,
+"est": 1
+},
+{
+"id": "kp_taeyeon_seoul",
+"r": "seoul",
+"c": "fun",
+"n": {
+"ko": "태연 콘서트",
+"en": "TAEYEON Concert",
+"zh": "泰妍 演唱会",
+"ja": "テヨン コンサート"
+},
+"d": {
+"ko": "‘F.L.Y.’ 공연",
+"en": "“F.L.Y.” · KSPO DOME, Olympic Park",
+"zh": "“F.L.Y.” · KSPO DOME, Olympic Park",
+"ja": "「F.L.Y.」 · KSPO DOME, Olympic Park"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "서울 송파구 올림픽공원 KSPO DOME",
+"ev": {
+"s": "2027-01-15",
+"e": "2027-01-17",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"헤럴드뮤즈",
+"https://heraldmuse.com/article/10941678"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.51916,
+"lng": 127.12751,
+"est": 1
+},
+{
+"id": "kp_ateez_incheon",
+"r": "incheon",
+"c": "fun",
+"n": {
+"ko": "에이티즈 콘서트",
+"en": "ATEEZ Concert",
+"zh": "ATEEZ 演唱会",
+"ja": "ATEEZ コンサート"
+},
+"d": {
+"ko": "‘ZERO TO ALL’ 공연",
+"en": "“ZERO TO ALL” · NAVER ARENA at INSPIRE",
+"zh": "“ZERO TO ALL” · NAVER ARENA at INSPIRE",
+"ja": "「ZERO TO ALL」 · NAVER ARENA at INSPIRE"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "인천 영종도 인스파이어 네이버 아레나",
+"ev": {
+"s": "2027-01-22",
+"e": "2027-01-24",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.46676,
+"lng": 126.39059,
+"est": 1
+},
+{
+"id": "kp_plave_seoul",
+"r": "seoul",
+"c": "fun",
+"n": {
+"ko": "플레이브 콘서트",
+"en": "PLAVE Concert",
+"zh": "PLAVE 演唱会",
+"ja": "PLAVE コンサート"
+},
+"d": {
+"ko": "‘KEEP IT MANIC’ 앙코르 공연",
+"en": "“KEEP IT MANIC” encore · Gocheok Sky Dome",
+"zh": "“KEEP IT MANIC”安可场 · Gocheok Sky Dome",
+"ja": "「KEEP IT MANIC」アンコール公演 · Gocheok Sky Dome"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "서울 구로구 고척스카이돔",
+"ev": {
+"s": "2027-01-22",
+"e": "2027-01-24",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"코리아타임스",
+"https://www.koreatimes.co.kr/entertainment/k-pop/20261220/k-pop-acts-fill-seouls-biggest-venues-to-open-2027"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.49833,
+"lng": 126.86667,
+"est": 1
+},
+{
+"id": "kp_epikhigh_seoul",
+"r": "seoul",
+"c": "fun",
+"n": {
+"ko": "에픽하이 콘서트",
+"en": "Epik High Concert",
+"zh": "Epik High 演唱会",
+"ja": "Epik High コンサート"
+},
+"d": {
+"ko": "K팝 공연",
+"en": "KSPO DOME, Olympic Park",
+"zh": "KSPO DOME, Olympic Park",
+"ja": "KSPO DOME, Olympic Park"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "서울 송파구 올림픽공원 KSPO DOME",
+"ev": {
+"s": "2027-01-22",
+"e": "2027-01-24",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"코리아타임스",
+"https://www.koreatimes.co.kr/entertainment/k-pop/20261220/k-pop-acts-fill-seouls-biggest-venues-to-open-2027"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.51916,
+"lng": 127.12751,
+"est": 1
+},
+{
+"id": "kp_sj83z_busan",
+"r": "busan",
+"c": "fun",
+"n": {
+"ko": "슈퍼주니어-83z 콘서트",
+"en": "Super Junior-83z Concert",
+"zh": "Super Junior-83z 演唱会",
+"ja": "Super Junior-83z コンサート"
+},
+"d": {
+"ko": "‘1983’ 공연",
+"en": "“1983” · KBS Busan Hall",
+"zh": "“1983” · KBS Busan Hall",
+"ja": "「1983」 · KBS Busan Hall"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "부산 수영구 KBS부산홀",
+"ev": {
+"s": "2027-01-23",
+"e": "2027-01-24",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 35.14513,
+"lng": 129.10884,
+"est": 1
+},
+{
+"id": "kp_ive_seoul",
+"r": "seoul",
+"c": "fun",
+"n": {
+"ko": "아이브 콘서트",
+"en": "IVE Concert",
+"zh": "IVE 演唱会",
+"ja": "IVE コンサート"
+},
+"d": {
+"ko": "‘SHOW WHAT I AM’ 앙코르 공연",
+"en": "“SHOW WHAT I AM” encore · KSPO DOME, Olympic Park",
+"zh": "“SHOW WHAT I AM”安可场 · KSPO DOME, Olympic Park",
+"ja": "「SHOW WHAT I AM」アンコール公演 · KSPO DOME, Olympic Park"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "서울 송파구 올림픽공원 KSPO DOME",
+"ev": {
+"s": "2027-01-29",
+"e": "2027-01-31",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"스타쉽 발표(iMBC연예)",
+"https://enews.imbc.com/M/Detail/525509"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.51916,
+"lng": 127.12751,
+"est": 1
+},
+{
+"id": "kp_kickflip_seoul",
+"r": "seoul",
+"c": "fun",
+"n": {
+"ko": "킥플립 콘서트",
+"en": "KickFlip Concert",
+"zh": "KickFlip 演唱会",
+"ja": "KickFlip コンサート"
+},
+"d": {
+"ko": "‘KICK OFF THE WALL’ 공연",
+"en": "“KICK OFF THE WALL” · KBS Arena",
+"zh": "“KICK OFF THE WALL” · KBS Arena",
+"ja": "「KICK OFF THE WALL」 · KBS Arena"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "서울 강서구 KBS아레나",
+"ev": {
+"s": "2027-01-29",
+"e": "2027-01-31",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.5568,
+"lng": 126.84792,
+"est": 1
+},
+{
+"id": "kp_evan_incheon",
+"r": "incheon",
+"c": "fun",
+"n": {
+"ko": "EVAN 콘서트",
+"en": "EVAN Concert",
+"zh": "EVAN 演唱会",
+"ja": "EVAN コンサート"
+},
+"d": {
+"ko": "‘EVERLASTING’ 공연",
+"en": "“EVERLASTING” · NAVER ARENA at INSPIRE",
+"zh": "“EVERLASTING” · NAVER ARENA at INSPIRE",
+"ja": "「EVERLASTING」 · NAVER ARENA at INSPIRE"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "인천 영종도 인스파이어 네이버 아레나",
+"ev": {
+"s": "2027-01-30",
+"e": "2027-01-31",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.46676,
+"lng": 126.39059,
+"est": 1
+},
+{
+"id": "kp_katseye_seoul",
+"r": "seoul",
+"c": "fun",
+"n": {
+"ko": "캣츠아이 콘서트",
+"en": "KATSEYE Concert",
+"zh": "KATSEYE 演唱会",
+"ja": "KATSEYE コンサート"
+},
+"d": {
+"ko": "‘THE WILDWORLD TOUR’ 공연",
+"en": "“THE WILDWORLD TOUR” · KSPO DOME, Olympic Park",
+"zh": "“THE WILDWORLD TOUR” · KSPO DOME, Olympic Park",
+"ja": "「THE WILDWORLD TOUR」 · KSPO DOME, Olympic Park"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "서울 송파구 올림픽공원 KSPO DOME",
+"ev": {
+"s": "2027-02-04",
+"e": "2027-02-04",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.51916,
+"lng": 127.12751,
+"est": 1
+},
+{
+"id": "kp_zb1_seoul",
+"r": "seoul",
+"c": "fun",
+"n": {
+"ko": "제로베이스원 콘서트",
+"en": "ZEROBASEONE Concert",
+"zh": "ZEROBASEONE 演唱会",
+"ja": "ZEROBASEONE コンサート"
+},
+"d": {
+"ko": "‘INTO THE V’ 공연",
+"en": "“INTO THE V” · Korea University Hwajeong Gymnasium",
+"zh": "“INTO THE V” · Korea University Hwajeong Gymnasium",
+"ja": "「INTO THE V」 · Korea University Hwajeong Gymnasium"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "서울 성북구 고려대학교 화정체육관",
+"ev": {
+"s": "2027-02-05",
+"e": "2027-02-07",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.59254,
+"lng": 127.0249,
+"est": 1
+},
+{
+"id": "kp_taeyong_seoul",
+"r": "seoul",
+"c": "fun",
+"n": {
+"ko": "태용 콘서트",
+"en": "TAEYONG Concert",
+"zh": "TAEYONG 演唱会",
+"ja": "TAEYONG コンサート"
+},
+"d": {
+"ko": "‘TY TRACK II – PA:JANG’ 공연",
+"en": "“TY TRACK II – PA:JANG” · ticketLINK Live Arena, Olympic Park",
+"zh": "“TY TRACK II – PA:JANG” · ticketLINK Live Arena, Olympic Park",
+"ja": "「TY TRACK II – PA:JANG」 · ticketLINK Live Arena, Olympic Park"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "서울 송파구 올림픽공원 티켓링크 라이브 아레나",
+"ev": {
+"s": "2027-02-20",
+"e": "2027-02-21",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.51735,
+"lng": 127.1264,
+"est": 1
+},
+{
+"id": "kp_cnblue_seoul",
+"r": "seoul",
+"c": "fun",
+"n": {
+"ko": "씨엔블루 콘서트",
+"en": "CNBLUE Concert",
+"zh": "CNBLUE 演唱会",
+"ja": "CNBLUE コンサート"
+},
+"d": {
+"ko": "K팝 공연",
+"en": "KSPO DOME, Olympic Park",
+"zh": "KSPO DOME, Olympic Park",
+"ja": "KSPO DOME, Olympic Park"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "서울 송파구 올림픽공원 KSPO DOME",
+"ev": {
+"s": "2027-02-20",
+"e": "2027-02-21",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"스포츠월드",
+"https://www.sportsworldi.com/newsView/20261029514591"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.51916,
+"lng": 127.12751,
+"est": 1
+},
+{
+"id": "kp_onew_seoul",
+"r": "seoul",
+"c": "fun",
+"n": {
+"ko": "온유 콘서트",
+"en": "ONEW Concert",
+"zh": "ONEW 演唱会",
+"ja": "ONEW コンサート"
+},
+"d": {
+"ko": "‘ONEW THE LIVE : SOAR’ 공연",
+"en": "“ONEW THE LIVE : SOAR”",
+"zh": "“ONEW THE LIVE : SOAR”",
+"ja": "「ONEW THE LIVE : SOAR」"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "서울",
+"ev": {
+"s": "2027-03-05",
+"e": "2027-03-07",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"na": 1,
+"est": 1
+},
+{
+"id": "kp_babymonster_seoul",
+"r": "seoul",
+"c": "fun",
+"n": {
+"ko": "베이비몬스터 콘서트",
+"en": "BABYMONSTER Concert",
+"zh": "BABYMONSTER 演唱会",
+"ja": "BABYMONSTER コンサート"
+},
+"d": {
+"ko": "‘CHOOM’ 공연",
+"en": "“CHOOM” · KSPO DOME, Olympic Park",
+"zh": "“CHOOM” · KSPO DOME, Olympic Park",
+"ja": "「CHOOM」 · KSPO DOME, Olympic Park"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "서울 송파구 올림픽공원 KSPO DOME",
+"ev": {
+"s": "2027-05-07",
+"e": "2027-05-09",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.51916,
+"lng": 127.12751,
+"est": 1
+},
+{
+"id": "kp_bnd_incheon",
+"r": "incheon",
+"c": "fun",
+"n": {
+"ko": "BOYNEXTDOOR 콘서트",
+"en": "BOYNEXTDOOR Concert",
+"zh": "BOYNEXTDOOR 演唱会",
+"ja": "BOYNEXTDOOR コンサート"
+},
+"d": {
+"ko": "‘KNOCK ON Vol.2’ 앙코르 공연",
+"en": "“KNOCK ON Vol.2” encore · Incheon Munhak Stadium",
+"zh": "“KNOCK ON Vol.2”安可场 · Incheon Munhak Stadium",
+"ja": "「KNOCK ON Vol.2」アンコール公演 · Incheon Munhak Stadium"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "인천문학경기장 주경기장",
+"ev": {
+"s": "2027-05-29",
+"e": "2027-05-30",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 37.43498,
+"lng": 126.6907,
+"est": 1
+},
+{
+"id": "kp_txt_tokyo",
+"r": "tokyo",
+"c": "fun",
+"n": {
+"ko": "투모로우바이투게더 콘서트",
+"en": "TXT Concert",
+"zh": "TXT 演唱会",
+"ja": "TXT コンサート"
+},
+"d": {
+"ko": "‘STEAL THE WIND’ 공연",
+"en": "“STEAL THE WIND” · Tokyo Dome",
+"zh": "“STEAL THE WIND” · Tokyo Dome",
+"ja": "「STEAL THE WIND」 · Tokyo Dome"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "도쿄돔",
+"ev": {
+"s": "2027-01-07",
+"e": "2027-01-08",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 35.70556,
+"lng": 139.75194,
+"est": 1
+},
+{
+"id": "kp_gda_hanoi",
+"r": "hanoi",
+"c": "fun",
+"n": {
+"ko": "골든디스크어워즈",
+"en": "Golden Disc Awards",
+"zh": "金唱片奖",
+"ja": "ゴールデンディスクアワード"
+},
+"d": {
+"ko": "K팝 시상식",
+"en": "VEC outdoor stage, Hanoi",
+"zh": "VEC outdoor stage, Hanoi",
+"ja": "VEC outdoor stage, Hanoi"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "하노이 VEC 야외 무대",
+"ev": {
+"s": "2027-01-09",
+"e": "2027-01-10",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"뉴스핌",
+"https://www.newspim.com/news/view/20260904000453"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 21.08649,
+"lng": 105.86266,
+"est": 1
+},
+{
+"id": "kp_bigbang_kl",
+"r": "kualalumpur",
+"c": "fun",
+"n": {
+"ko": "빅뱅 콘서트",
+"en": "BIGBANG Concert",
+"zh": "BIGBANG 演唱会",
+"ja": "BIGBANG コンサート"
+},
+"d": {
+"ko": "‘XX : COSMOS’ 공연",
+"en": "“XX : COSMOS” · Bukit Jalil National Stadium",
+"zh": "“XX : COSMOS” · Bukit Jalil National Stadium",
+"ja": "「XX : COSMOS」 · Bukit Jalil National Stadium"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "쿠알라룸푸르 부킷잘릴 국립경기장",
+"ev": {
+"s": "2027-01-09",
+"e": "2027-01-09",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 3.05467,
+"lng": 101.69117,
+"est": 1
+},
+{
+"id": "kp_bnd_hk",
+"r": "hongkong",
+"c": "fun",
+"n": {
+"ko": "BOYNEXTDOOR 콘서트",
+"en": "BOYNEXTDOOR Concert",
+"zh": "BOYNEXTDOOR 演唱会",
+"ja": "BOYNEXTDOOR コンサート"
+},
+"d": {
+"ko": "‘KNOCK ON Vol.2’ 공연",
+"en": "“KNOCK ON Vol.2” · AsiaWorld-Arena",
+"zh": "“KNOCK ON Vol.2” · AsiaWorld-Arena",
+"ja": "「KNOCK ON Vol.2」 · AsiaWorld-Arena"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "홍콩 아시아월드 아레나",
+"ev": {
+"s": "2027-01-16",
+"e": "2027-01-16",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 22.32144,
+"lng": 113.94325,
+"est": 1
+},
+{
+"id": "kp_skz_bangkok",
+"r": "bangkok",
+"c": "fun",
+"n": {
+"ko": "Stray Kids 콘서트",
+"en": "Stray Kids Concert",
+"zh": "Stray Kids 演唱会",
+"ja": "Stray Kids コンサート"
+},
+"d": {
+"ko": "‘RUN IT’ 공연",
+"en": "“RUN IT” · IMPACT Arena",
+"zh": "“RUN IT” · IMPACT Arena",
+"ja": "「RUN IT」 · IMPACT Arena"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "방콕 임팩트 아레나",
+"ev": {
+"s": "2027-01-16",
+"e": "2027-01-17",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 13.91327,
+"lng": 100.54795,
+"est": 1
+},
+{
+"id": "kp_iu_bangkok",
+"r": "bangkok",
+"c": "fun",
+"n": {
+"ko": "아이유 콘서트",
+"en": "IU Concert",
+"zh": "IU 演唱会",
+"ja": "IU コンサート"
+},
+"d": {
+"ko": "‘A Known Person’ 공연",
+"en": "“A Known Person” · Rajamangala National Stadium",
+"zh": "“A Known Person” · Rajamangala National Stadium",
+"ja": "「A Known Person」 · Rajamangala National Stadium"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "방콕 라차망칼라 국립경기장",
+"ev": {
+"s": "2027-01-16",
+"e": "2027-01-17",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 13.75541,
+"lng": 100.62213,
+"est": 1
+},
+{
+"id": "kp_bnd_singapore",
+"r": "singapore",
+"c": "fun",
+"n": {
+"ko": "BOYNEXTDOOR 콘서트",
+"en": "BOYNEXTDOOR Concert",
+"zh": "BOYNEXTDOOR 演唱会",
+"ja": "BOYNEXTDOOR コンサート"
+},
+"d": {
+"ko": "‘KNOCK ON Vol.2’ 공연",
+"en": "“KNOCK ON Vol.2” · Singapore Indoor Stadium",
+"zh": "“KNOCK ON Vol.2” · Singapore Indoor Stadium",
+"ja": "「KNOCK ON Vol.2」 · Singapore Indoor Stadium"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "싱가포르 실내경기장",
+"ev": {
+"s": "2027-01-23",
+"e": "2027-01-23",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 1.30084,
+"lng": 103.87442,
+"est": 1
+},
+{
+"id": "kp_katseye_yokohama",
+"r": "yokohama",
+"c": "fun",
+"n": {
+"ko": "캣츠아이 콘서트",
+"en": "KATSEYE Concert",
+"zh": "KATSEYE 演唱会",
+"ja": "KATSEYE コンサート"
+},
+"d": {
+"ko": "‘THE WILDWORLD TOUR’ 공연",
+"en": "“THE WILDWORLD TOUR” · Yokohama Arena",
+"zh": "“THE WILDWORLD TOUR” · Yokohama Arena",
+"ja": "「THE WILDWORLD TOUR」 · Yokohama Arena"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "요코하마 아레나",
+"ev": {
+"s": "2027-01-27",
+"e": "2027-01-27",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 35.51239,
+"lng": 139.62006,
+"est": 1
+},
+{
+"id": "kp_katseye_manila",
+"r": "manila",
+"c": "fun",
+"n": {
+"ko": "캣츠아이 콘서트",
+"en": "KATSEYE Concert",
+"zh": "KATSEYE 演唱会",
+"ja": "KATSEYE コンサート"
+},
+"d": {
+"ko": "‘THE WILDWORLD TOUR’ 공연",
+"en": "“THE WILDWORLD TOUR” · SM Mall of Asia Arena",
+"zh": "“THE WILDWORLD TOUR” · SM Mall of Asia Arena",
+"ja": "「THE WILDWORLD TOUR」 · SM Mall of Asia Arena"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "마닐라 SM 몰 오브 아시아 아레나",
+"ev": {
+"s": "2027-01-29",
+"e": "2027-01-30",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 14.53194,
+"lng": 120.98361,
+"est": 1
+},
+{
+"id": "kp_txt_osaka",
+"r": "osaka",
+"c": "fun",
+"n": {
+"ko": "투모로우바이투게더 콘서트",
+"en": "TXT Concert",
+"zh": "TXT 演唱会",
+"ja": "TXT コンサート"
+},
+"d": {
+"ko": "‘STEAL THE WIND’ 공연",
+"en": "“STEAL THE WIND” · Kyocera Dome Osaka",
+"zh": "“STEAL THE WIND” · Kyocera Dome Osaka",
+"ja": "「STEAL THE WIND」 · Kyocera Dome Osaka"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "교세라돔 오사카",
+"ev": {
+"s": "2027-01-30",
+"e": "2027-01-31",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 34.6693,
+"lng": 135.4761,
+"est": 1
+},
+{
+"id": "kp_bnd_bangkok",
+"r": "bangkok",
+"c": "fun",
+"n": {
+"ko": "BOYNEXTDOOR 콘서트",
+"en": "BOYNEXTDOOR Concert",
+"zh": "BOYNEXTDOOR 演唱会",
+"ja": "BOYNEXTDOOR コンサート"
+},
+"d": {
+"ko": "‘KNOCK ON Vol.2’ 공연",
+"en": "“KNOCK ON Vol.2” · IMPACT Arena",
+"zh": "“KNOCK ON Vol.2” · IMPACT Arena",
+"ja": "「KNOCK ON Vol.2」 · IMPACT Arena"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "방콕 임팩트 아레나",
+"ev": {
+"s": "2027-01-30",
+"e": "2027-01-30",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 13.91327,
+"lng": 100.54795,
+"est": 1
+},
+{
+"id": "kp_katseye_hk",
+"r": "hongkong",
+"c": "fun",
+"n": {
+"ko": "캣츠아이 콘서트",
+"en": "KATSEYE Concert",
+"zh": "KATSEYE 演唱会",
+"ja": "KATSEYE コンサート"
+},
+"d": {
+"ko": "‘THE WILDWORLD TOUR’ 공연",
+"en": "“THE WILDWORLD TOUR” · AsiaWorld-Arena",
+"zh": "“THE WILDWORLD TOUR” · AsiaWorld-Arena",
+"ja": "「THE WILDWORLD TOUR」 · AsiaWorld-Arena"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "홍콩 아시아월드 아레나",
+"ev": {
+"s": "2027-02-01",
+"e": "2027-02-01",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 22.32144,
+"lng": 113.94325,
+"est": 1
+},
+{
+"id": "kp_enhypen_fukuoka",
+"r": "fukuoka",
+"c": "fun",
+"n": {
+"ko": "엔하이픈 콘서트",
+"en": "ENHYPEN Concert",
+"zh": "ENHYPEN 演唱会",
+"ja": "ENHYPEN コンサート"
+},
+"d": {
+"ko": "‘BLOOD SAGA’ 공연",
+"en": "“BLOOD SAGA” · Mizuho PayPay Dome Fukuoka",
+"zh": "“BLOOD SAGA” · Mizuho PayPay Dome Fukuoka",
+"ja": "「BLOOD SAGA」 · Mizuho PayPay Dome Fukuoka"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "후쿠오카 미즈호 PayPay돔",
+"ev": {
+"s": "2027-02-06",
+"e": "2027-02-07",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 33.59528,
+"lng": 130.36222,
+"est": 1
+},
+{
+"id": "kp_katseye_singapore",
+"r": "singapore",
+"c": "fun",
+"n": {
+"ko": "캣츠아이 콘서트",
+"en": "KATSEYE Concert",
+"zh": "KATSEYE 演唱会",
+"ja": "KATSEYE コンサート"
+},
+"d": {
+"ko": "‘THE WILDWORLD TOUR’ 공연",
+"en": "“THE WILDWORLD TOUR” · Singapore Indoor Stadium",
+"zh": "“THE WILDWORLD TOUR” · Singapore Indoor Stadium",
+"ja": "「THE WILDWORLD TOUR」 · Singapore Indoor Stadium"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "싱가포르 실내경기장",
+"ev": {
+"s": "2027-02-10",
+"e": "2027-02-10",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 1.30084,
+"lng": 103.87442,
+"est": 1
+},
+{
+"id": "kp_katseye_bangkok",
+"r": "bangkok",
+"c": "fun",
+"n": {
+"ko": "캣츠아이 콘서트",
+"en": "KATSEYE Concert",
+"zh": "KATSEYE 演唱会",
+"ja": "KATSEYE コンサート"
+},
+"d": {
+"ko": "‘THE WILDWORLD TOUR’ 공연",
+"en": "“THE WILDWORLD TOUR” · IMPACT Arena",
+"zh": "“THE WILDWORLD TOUR” · IMPACT Arena",
+"ja": "「THE WILDWORLD TOUR」 · IMPACT Arena"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "방콕 임팩트 아레나",
+"ev": {
+"s": "2027-02-12",
+"e": "2027-02-12",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 13.91327,
+"lng": 100.54795,
+"est": 1
+},
+{
+"id": "kp_iu_kaohsiung",
+"r": "kaohsiung",
+"c": "fun",
+"n": {
+"ko": "아이유 콘서트",
+"en": "IU Concert",
+"zh": "IU 演唱会",
+"ja": "IU コンサート"
+},
+"d": {
+"ko": "‘A Known Person’ 공연",
+"en": "“A Known Person” · Kaohsiung National Stadium",
+"zh": "“A Known Person” · Kaohsiung National Stadium",
+"ja": "「A Known Person」 · Kaohsiung National Stadium"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "가오슝 국가체육장",
+"ev": {
+"s": "2027-02-13",
+"e": "2027-02-14",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 22.70278,
+"lng": 120.295,
+"est": 1
+},
+{
+"id": "kp_enhypen_osaka",
+"r": "osaka",
+"c": "fun",
+"n": {
+"ko": "엔하이픈 콘서트",
+"en": "ENHYPEN Concert",
+"zh": "ENHYPEN 演唱会",
+"ja": "ENHYPEN コンサート"
+},
+"d": {
+"ko": "‘BLOOD SAGA’ 공연",
+"en": "“BLOOD SAGA” · Kyocera Dome Osaka",
+"zh": "“BLOOD SAGA” · Kyocera Dome Osaka",
+"ja": "「BLOOD SAGA」 · Kyocera Dome Osaka"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "교세라돔 오사카",
+"ev": {
+"s": "2027-02-19",
+"e": "2027-02-20",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 34.6693,
+"lng": 135.4761,
+"est": 1
+},
+{
+"id": "kp_txt_nagoya",
+"r": "nagoya",
+"c": "fun",
+"n": {
+"ko": "투모로우바이투게더 콘서트",
+"en": "TXT Concert",
+"zh": "TXT 演唱会",
+"ja": "TXT コンサート"
+},
+"d": {
+"ko": "‘STEAL THE WIND’ 공연",
+"en": "“STEAL THE WIND” · Vantelin Dome Nagoya",
+"zh": "“STEAL THE WIND” · Vantelin Dome Nagoya",
+"ja": "「STEAL THE WIND」 · Vantelin Dome Nagoya"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "나고야 반테린돔",
+"ev": {
+"s": "2027-02-20",
+"e": "2027-02-21",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 35.18598,
+"lng": 136.94731,
+"est": 1
+},
+{
+"id": "kp_bigbang_kaohsiung",
+"r": "kaohsiung",
+"c": "fun",
+"n": {
+"ko": "빅뱅 콘서트",
+"en": "BIGBANG Concert",
+"zh": "BIGBANG 演唱会",
+"ja": "BIGBANG コンサート"
+},
+"d": {
+"ko": "‘XX : COSMOS’ 공연",
+"en": "“XX : COSMOS” · Kaohsiung National Stadium",
+"zh": "“XX : COSMOS” · Kaohsiung National Stadium",
+"ja": "「XX : COSMOS」 · Kaohsiung National Stadium"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "가오슝 국가체육장",
+"ev": {
+"s": "2027-02-26",
+"e": "2027-02-28",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 22.70278,
+"lng": 120.295,
+"est": 1
+},
+{
+"id": "kp_taeyeon_bangkok",
+"r": "bangkok",
+"c": "fun",
+"n": {
+"ko": "태연 콘서트",
+"en": "TAEYEON Concert",
+"zh": "泰妍 演唱会",
+"ja": "テヨン コンサート"
+},
+"d": {
+"ko": "‘F.L.Y.’ 공연",
+"en": "“F.L.Y.” · IMPACT Arena",
+"zh": "“F.L.Y.” · IMPACT Arena",
+"ja": "「F.L.Y.」 · IMPACT Arena"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "방콕 임팩트 아레나",
+"ev": {
+"s": "2027-02-27",
+"e": "2027-02-27",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 13.91327,
+"lng": 100.54795,
+"est": 1
+},
+{
+"id": "kp_bts_hk",
+"r": "hongkong",
+"c": "fun",
+"n": {
+"ko": "방탄소년단 콘서트",
+"en": "BTS Concert",
+"zh": "BTS 演唱会",
+"ja": "BTS コンサート"
+},
+"d": {
+"ko": "‘ARIRANG’ 공연 · 3월 4·6·7일",
+"en": "“ARIRANG” · Mar 4, 6, 7 · Kai Tak Stadium",
+"zh": "“ARIRANG” · 3月4·6·7日 · Kai Tak Stadium",
+"ja": "「ARIRANG」 · 3月4·6·7日 · Kai Tak Stadium"
+},
+"o": [
+18.5,
+22.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "홍콩 카이탁 스타디움",
+"ev": {
+"s": "2027-03-04",
+"e": "2027-03-07",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"hours": "19:30",
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"pk": "2027-03-06",
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 22.32214,
+"lng": 114.19736,
+"est": 1
+},
+{
+"id": "kp_txt_kaohsiung",
+"r": "kaohsiung",
+"c": "fun",
+"n": {
+"ko": "투모로우바이투게더 콘서트",
+"en": "TXT Concert",
+"zh": "TXT 演唱会",
+"ja": "TXT コンサート"
+},
+"d": {
+"ko": "‘STEAL THE WIND’ 공연",
+"en": "“STEAL THE WIND” · Kaohsiung Arena",
+"zh": "“STEAL THE WIND” · Kaohsiung Arena",
+"ja": "「STEAL THE WIND」 · Kaohsiung Arena"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "가오슝 아레나",
+"ev": {
+"s": "2027-03-05",
+"e": "2027-03-07",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 22.66861,
+"lng": 120.30191,
+"est": 1
+},
+{
+"id": "kp_iu_singapore",
+"r": "singapore",
+"c": "fun",
+"n": {
+"ko": "아이유 콘서트",
+"en": "IU Concert",
+"zh": "IU 演唱会",
+"ja": "IU コンサート"
+},
+"d": {
+"ko": "‘A Known Person’ 공연",
+"en": "“A Known Person” · Singapore National Stadium",
+"zh": "“A Known Person” · Singapore National Stadium",
+"ja": "「A Known Person」 · Singapore National Stadium"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "싱가포르 국립경기장",
+"ev": {
+"s": "2027-03-06",
+"e": "2027-03-07",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 1.30441,
+"lng": 103.87426,
+"est": 1
+},
+{
+"id": "kp_skz_singapore",
+"r": "singapore",
+"c": "fun",
+"n": {
+"ko": "Stray Kids 콘서트",
+"en": "Stray Kids Concert",
+"zh": "Stray Kids 演唱会",
+"ja": "Stray Kids コンサート"
+},
+"d": {
+"ko": "‘RUN IT’ 공연",
+"en": "“RUN IT” · Singapore Indoor Stadium",
+"zh": "“RUN IT” · Singapore Indoor Stadium",
+"ja": "「RUN IT」 · Singapore Indoor Stadium"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "싱가포르 실내경기장",
+"ev": {
+"s": "2027-03-06",
+"e": "2027-03-07",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 1.30084,
+"lng": 103.87442,
+"est": 1
+},
+{
+"id": "kp_enhypen_singapore",
+"r": "singapore",
+"c": "fun",
+"n": {
+"ko": "엔하이픈 콘서트",
+"en": "ENHYPEN Concert",
+"zh": "ENHYPEN 演唱会",
+"ja": "ENHYPEN コンサート"
+},
+"d": {
+"ko": "‘BLOOD SAGA’ 공연",
+"en": "“BLOOD SAGA” · Singapore National Stadium",
+"zh": "“BLOOD SAGA” · Singapore National Stadium",
+"ja": "「BLOOD SAGA」 · Singapore National Stadium"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "싱가포르 국립경기장",
+"ev": {
+"s": "2027-03-14",
+"e": "2027-03-14",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 1.30441,
+"lng": 103.87426,
+"est": 1
+},
+{
+"id": "kp_taeyeon_hk",
+"r": "hongkong",
+"c": "fun",
+"n": {
+"ko": "태연 콘서트",
+"en": "TAEYEON Concert",
+"zh": "泰妍 演唱会",
+"ja": "テヨン コンサート"
+},
+"d": {
+"ko": "‘F.L.Y.’ 공연",
+"en": "“F.L.Y.” · Hong Kong Coliseum",
+"zh": "“F.L.Y.” · Hong Kong Coliseum",
+"ja": "「F.L.Y.」 · Hong Kong Coliseum"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "홍콩 콜리세움",
+"ev": {
+"s": "2027-03-27",
+"e": "2027-03-28",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 22.3015,
+"lng": 114.182,
+"est": 1
+},
+{
+"id": "kp_iu_kl",
+"r": "kualalumpur",
+"c": "fun",
+"n": {
+"ko": "아이유 콘서트",
+"en": "IU Concert",
+"zh": "IU 演唱会",
+"ja": "IU コンサート"
+},
+"d": {
+"ko": "‘A Known Person’ 공연",
+"en": "“A Known Person” · Bukit Jalil National Stadium",
+"zh": "“A Known Person” · Bukit Jalil National Stadium",
+"ja": "「A Known Person」 · Bukit Jalil National Stadium"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "쿠알라룸푸르 부킷잘릴 국립경기장",
+"ev": {
+"s": "2027-03-27",
+"e": "2027-03-28",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 3.05467,
+"lng": 101.69117,
+"est": 1
+},
+{
+"id": "kp_bts_sapporo",
+"r": "sapporo",
+"c": "fun",
+"n": {
+"ko": "방탄소년단 콘서트",
+"en": "BTS Concert",
+"zh": "BTS 演唱会",
+"ja": "BTS コンサート"
+},
+"d": {
+"ko": "‘ARIRANG’ 공연",
+"en": "“ARIRANG” · Daiwa House Premist Dome",
+"zh": "“ARIRANG” · Daiwa House Premist Dome",
+"ja": "「ARIRANG」 · Daiwa House Premist Dome"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "삿포로 다이와하우스 프레미스트 돔",
+"ev": {
+"s": "2027-03-27",
+"e": "2027-03-28",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"빅히트 뮤직 발표(연합뉴스)",
+"https://www.koreancenter.or.kr/news/articleView.html?idxno=1453565"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 43.01517,
+"lng": 141.40977,
+"est": 1
+},
+{
+"id": "kp_taeyeon_taipei",
+"r": "taipei",
+"c": "fun",
+"n": {
+"ko": "태연 콘서트",
+"en": "TAEYEON Concert",
+"zh": "泰妍 演唱会",
+"ja": "テヨン コンサート"
+},
+"d": {
+"ko": "‘F.L.Y.’ 공연",
+"en": "“F.L.Y.” · Taipei Dome",
+"zh": "“F.L.Y.” · Taipei Dome",
+"ja": "「F.L.Y.」 · Taipei Dome"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "타이베이돔",
+"ev": {
+"s": "2027-04-03",
+"e": "2027-04-03",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 25.04233,
+"lng": 121.5601,
+"est": 1
+},
+{
+"id": "kp_iu_tokyo",
+"r": "tokyo",
+"c": "fun",
+"n": {
+"ko": "아이유 콘서트",
+"en": "IU Concert",
+"zh": "IU 演唱会",
+"ja": "IU コンサート"
+},
+"d": {
+"ko": "‘A Known Person’ 공연",
+"en": "“A Known Person” · Tokyo Dome",
+"zh": "“A Known Person” · Tokyo Dome",
+"ja": "「A Known Person」 · Tokyo Dome"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "도쿄돔",
+"ev": {
+"s": "2027-04-07",
+"e": "2027-04-08",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 35.70556,
+"lng": 139.75194,
+"est": 1
+},
+{
+"id": "kp_bts_tokyo1",
+"r": "tokyo",
+"c": "fun",
+"n": {
+"ko": "방탄소년단 콘서트",
+"en": "BTS Concert",
+"zh": "BTS 演唱会",
+"ja": "BTS コンサート"
+},
+"d": {
+"ko": "‘ARIRANG’ 공연 · 4월 8·10·11일",
+"en": "“ARIRANG” · Apr 8, 10, 11 · MUFG Stadium (National Stadium)",
+"zh": "“ARIRANG” · 4月8·10·11日 · MUFG Stadium (National Stadium)",
+"ja": "「ARIRANG」 · 4月8·10·11日 · MUFG Stadium (National Stadium)"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "도쿄 MUFG 스타디움(국립경기장)",
+"ev": {
+"s": "2027-04-08",
+"e": "2027-04-11",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"빅히트 뮤직 발표(연합뉴스)",
+"https://www.koreancenter.or.kr/news/articleView.html?idxno=1453565"
+],
+"pk": "2027-04-10",
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 35.6778,
+"lng": 139.7145,
+"est": 1
+},
+{
+"id": "kp_iu_taipei",
+"r": "taipei",
+"c": "fun",
+"n": {
+"ko": "아이유 콘서트",
+"en": "IU Concert",
+"zh": "IU 演唱会",
+"ja": "IU コンサート"
+},
+"d": {
+"ko": "‘A Known Person’ 공연",
+"en": "“A Known Person” · Taipei Dome",
+"zh": "“A Known Person” · Taipei Dome",
+"ja": "「A Known Person」 · Taipei Dome"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "타이베이돔",
+"ev": {
+"s": "2027-04-17",
+"e": "2027-04-18",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 25.04233,
+"lng": 121.5601,
+"est": 1
+},
+{
+"id": "kp_skz_yokohama",
+"r": "yokohama",
+"c": "fun",
+"n": {
+"ko": "Stray Kids 콘서트",
+"en": "Stray Kids Concert",
+"zh": "Stray Kids 演唱会",
+"ja": "Stray Kids コンサート"
+},
+"d": {
+"ko": "‘RUN IT’ 공연",
+"en": "“RUN IT” · Nissan Stadium",
+"zh": "“RUN IT” · Nissan Stadium",
+"ja": "「RUN IT」 · Nissan Stadium"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "요코하마 닛산 스타디움",
+"ev": {
+"s": "2027-04-24",
+"e": "2027-04-25",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 35.51004,
+"lng": 139.60625,
+"est": 1
+},
+{
+"id": "kp_iu_hk",
+"r": "hongkong",
+"c": "fun",
+"n": {
+"ko": "아이유 콘서트",
+"en": "IU Concert",
+"zh": "IU 演唱会",
+"ja": "IU コンサート"
+},
+"d": {
+"ko": "‘A Known Person’ 공연",
+"en": "“A Known Person” · Kai Tak Stadium",
+"zh": "“A Known Person” · Kai Tak Stadium",
+"ja": "「A Known Person」 · Kai Tak Stadium"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "홍콩 카이탁 스타디움",
+"ev": {
+"s": "2027-04-24",
+"e": "2027-04-25",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 22.32214,
+"lng": 114.19736,
+"est": 1
+},
+{
+"id": "kp_bts_tokyo2",
+"r": "tokyo",
+"c": "fun",
+"n": {
+"ko": "방탄소년단 콘서트",
+"en": "BTS Concert",
+"zh": "BTS 演唱会",
+"ja": "BTS コンサート"
+},
+"d": {
+"ko": "‘ARIRANG’ 공연 · 4월 24·25·27·28일",
+"en": "“ARIRANG” · Apr 24, 25, 27, 28 · MUFG Stadium (National Stadium)",
+"zh": "“ARIRANG” · 4月24·25·27·28日 · MUFG Stadium (National Stadium)",
+"ja": "「ARIRANG」 · 4月24·25·27·28日 · MUFG Stadium (National Stadium)"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "도쿄 MUFG 스타디움(국립경기장)",
+"ev": {
+"s": "2027-04-24",
+"e": "2027-04-28",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"빅히트 뮤직 발표(연합뉴스)",
+"https://www.koreancenter.or.kr/news/articleView.html?idxno=1453565"
+],
+"pk": "2027-04-24",
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 35.6778,
+"lng": 139.7145,
+"est": 1
+},
+{
+"id": "kp_skz_osaka",
+"r": "osaka",
+"c": "fun",
+"n": {
+"ko": "Stray Kids 콘서트",
+"en": "Stray Kids Concert",
+"zh": "Stray Kids 演唱会",
+"ja": "Stray Kids コンサート"
+},
+"d": {
+"ko": "‘RUN IT’ 공연",
+"en": "“RUN IT” · Yanmar Stadium Nagai",
+"zh": "“RUN IT” · Yanmar Stadium Nagai",
+"ja": "「RUN IT」 · Yanmar Stadium Nagai"
+},
+"o": [
+17,
+21.5
+],
+"best": "eve",
+"h": 3.0,
+"st": "오사카 얀마 스타디움 나가이",
+"ev": {
+"s": "2027-05-04",
+"e": "2027-05-05",
+"fee": [
+"유료 (예매처에서 확인)",
+"Ticketed (check the official seller)",
+"收费（请在官方售票处确认）",
+"有料（公式販売元で確認）"
+],
+"src": [
+"Soompi 공연 일정 모음",
+"https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more"
+],
+"chk": "2026-12-24",
+"kp": 1
+},
+"lat": 34.61389,
+"lng": 135.51833,
+"est": 1
 }
 ]

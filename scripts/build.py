@@ -2470,7 +2470,7 @@ def klink_event_line(rid, slug):
         f = "scripts/klink/build/events.json"
         _KEV = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else []
     now = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date()
-    L = [e for e in _KEV if e["r"] == rid and e["ev"].get("s") and e["ev"]["e"] >= now.isoformat() and e["ev"]["s"] <= (now + dt.timedelta(days=120)).isoformat()]
+    L = [e for e in _KEV if e["r"] == rid and not e["ev"].get("kp") and e["ev"].get("s") and e["ev"]["e"] >= now.isoformat() and e["ev"]["s"] <= (now + dt.timedelta(days=120)).isoformat()]
     out = ""
     for e in sorted(L, key=lambda e: e["ev"]["s"])[:2]:
         a, b = (dt.date.fromisoformat(e["ev"][k]) for k in ("s", "e"))

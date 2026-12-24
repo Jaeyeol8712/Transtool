@@ -892,6 +892,7 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 .eu-d{flex:none;width:52px;height:56px;border-radius:14px;background:#EEF3FF;color:#1D4ED8;display:grid;place-content:center;text-align:center;line-height:1.2}.eu-d small{font-size:var(--f5);font-weight:var(--w2)}.eu-d b{font-size:var(--f2);font-weight:var(--w1)}.eu-d.on{background:#FF5500;color:#fff}.eu-d.on b{font-size:var(--f4)}
 .eu-r .tx{flex:1;min-width:0}.eu-r .tx b{display:block;font-size:var(--f3);font-weight:var(--w2);line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}.eu-r .tx span{display:block;margin-top:2px;font-size:var(--f4);color:var(--mute);word-break:keep-all}
 .eu-m{font-size:var(--f3);font-weight:var(--w1);margin:22px 0 2px}.eu-b{display:inline-flex;align-items:center;gap:4px;min-height:44px;border:0;background:none;padding:0 12px 0 0;font:inherit;font-size:var(--f4);font-weight:var(--w2);color:var(--mute);cursor:pointer}.eu-b svg{width:18px;height:18px}
+.eu-seg button{white-space:nowrap}@media (max-width:430px){.eu-seg{display:flex}.eu-seg button{flex:1 1 auto;padding:8px 6px}}
 .eu-r:focus-visible,.eu-h button:focus-visible,.eu-b:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
 @media (prefers-color-scheme:dark){.ev-now{background:#1E2747}}
 
