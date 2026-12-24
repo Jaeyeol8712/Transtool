@@ -108,7 +108,7 @@ function panelHome() {
   return `<div class="v2-home">
     <header class="v2-hd"><a class="v2-brand" href="/" aria-label="어라운드툴 홈으로"><img class="v2-logo" src="/assets/brand/aroundtool-logo.webp" alt="어라운드툴" width="83" height="26"></a><span class="v3-crumb" aria-hidden="true">›</span><b class="v3-kl">K링크</b><span class="sp"></span>
       <button class="v2-chip" data-act="v2lang" aria-label="${esc(t.lang)}">${V2_CODE[S.lang] || 'EN'}</button>
-      ${mbtiChip()}<button class="v2-chip" data-act="v2date" aria-label="${esc(t.date)}">${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</button></header>
+      ${mbtiChip()}<button class="v2-chip" data-act="v2date" aria-label="${esc(t.date)}">${noDate(S.trip) ? esc(ND_T()[0]) : `${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}`}</button></header>
     <h1 class="v2-h1">${esc(t.h1)}</h1><p class="v2-lede">${esc(t.lede)}</p>
     ${aiHomeCard()}
     <label class="v2-search">${V2_IC.search}<span class="vh">${esc(t.ph)}</span><input id="v2q" type="search" placeholder="${esc(t.ph)}" autocomplete="off" enterkeyhint="search"></label>
@@ -335,7 +335,7 @@ function v2Head() {
   const t = VT(), ds = tripDates();
   return `<header class="v2-hd v2-hd-sm"><a class="v2-brand" href="/" aria-label="어라운드툴 홈으로"><img class="v2-logo" src="/assets/brand/aroundtool-logo.webp" alt="어라운드툴" width="83" height="26"></a><span class="v3-crumb" aria-hidden="true">›</span><b class="v3-kl">K링크</b><span class="sp"></span>
     <button class="v2-chip" data-act="v2lang" aria-label="${esc(t.lang)}">${V2_CODE[S.lang] || 'EN'}</button>
-    ${mbtiChip()}<button class="v2-chip" data-act="v2date" aria-label="${esc(t.date)}">${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</button></header>`;
+    ${mbtiChip()}<button class="v2-chip" data-act="v2date" aria-label="${esc(t.date)}">${noDate(S.trip) ? esc(ND_T()[0]) : `${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}`}</button></header>`;
 }
 {
   const _pp = panelPlan, _pm = panelMine;
@@ -389,15 +389,15 @@ ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el
     en: { h: 'My trip', empty: 'Nothing saved yet', emptyS: 'Add places from the list or the map', quick: 'Start with a route', n: n => `${n} saved`, make: 'Make plan', view: 'Open plan', prep: 'Before you go · Share', days: 'By day', free: 'Empty', stale: 'Saved places changed · Re-plan', est: 'Estimates may differ', saved: 'Saved', more: n => `+${n}` } };
   const sideHtml = () => {
     const t = ST[S.lang] || ST.en, n = S.saved.filter(id => PBY[id]).length, ds = tripDates();
-    const head = `<div class="ks-hd"><div><small>${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</small><h2>${esc(t.h)}</h2></div>${n ? `<span class="ks-n">${esc(t.n(n))}</span>` : ''}</div>`;
+    const head = `<div class="ks-hd"><div>${noDate(S.trip) ? '' : `<small>${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</small>`}<h2>${esc(t.h)}</h2></div>${n ? `<span class="ks-n">${esc(t.n(n))}</span>` : ''}</div>`;
     if (!n) return head + `<div class="ks-empty"><b>${esc(t.empty)}</b><p>${esc(t.emptyS)}</p><button class="btn soft" data-act="toMap">${esc(t.quick)}</button></div>`;
     const P = S.plan, fresh = P && P.sig === planSig();
     let body = '';
     if (P) {
       body = `<div class="ks-days">${P.days.map((d, k) => { const ids = [...new Set(scheduleDay(P, k).rows.map(o => o.e && o.e.id && PBY[o.e.id] ? o.e.id : null).filter(Boolean))];
-        return `<button class="ks-day" data-act="ksDay" data-v="${k}" style="--c:${LINE[k % LINE.length]}"><span class="i">${k + 1}</span><span class="tx"><b>${esc(F.date(d.date))} · ${esc(rn(d.r))}</b><small>${ids.length ? ids.map(pn).map(esc).join(' → ') : esc(t.free)}</small></span></button>`; }).join('')}</div>`;
+        return `<button class="ks-day" data-act="ksDay" data-v="${k}" style="--c:${LINE[k % LINE.length]}"><span class="i">${k + 1}</span><span class="tx"><b>${esc(noDate(S.trip) ? T.day(k + 1) : F.date(d.date))} · ${esc(rn(d.r))}</b><small>${ids.length ? ids.map(pn).map(esc).join(' → ') : esc(t.free)}</small></span></button>`; }).join('')}</div>`;
       if (!fresh) body += `<button class="ks-stale" data-act="genPlan">${esc(t.stale)}</button>`;
-      try { const b = budgetCalc(P); body += `<p class="ks-bud"><b>${ppl()}명 예상 경비 약 ${esc(manShort(b.used))}</b><small>${esc(S.lang === 'ko' ? budNote(P) : t.est)}</small></p>`; } catch (e) {}
+      try { const b = budgetCalc(P); if (b.used || estOn(P)) body += `<p class="ks-bud"><b>${ppl()}명 예상 경비 약 ${esc(manShort(b.used))}</b><small>${esc(S.lang === 'ko' ? budNote(P) : t.est)}</small></p>`; } catch (e) {}
     } else {
       const ids = S.saved.filter(id => PBY[id]);
       body = `<div class="ks-saved"><small>${esc(t.saved)}</small>${ids.slice(0, 6).map(id => `<button class="ks-pl" data-act="ksPlace" data-v="${id}">${cicon(PBY[id].c, 'sm')}<span>${esc(pn(id))}</span></button>`).join('')}${ids.length > 6 ? `<small>${esc(t.more(ids.length - 6))}</small>` : ''}</div>`;
@@ -430,7 +430,7 @@ ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el
     const box = document.getElementById('psres'); if (!box) return;
     const q = nrm(v.trim()); if (!q) { box.hidden = true; box.innerHTML = ''; return; }
     const regs = REGION_IDS.filter(r => REGIONS[r] && nrm([rn(r), ...(REGIONS[r].t || [])].join('|')).includes(q)).slice(0, 4);
-    const hits = PLACES.map(p => ({ p, s: nrm(Object.values(p.n).join('|')).includes(q) ? 2 : p.shop && nrm(Object.values(p.d || {}).join('|')).includes(q) ? 1.5 : nrm([...REGIONS[p.r].t, DISTRICTS[p.dist] ? DISTRICTS[p.dist].n.join('') : ''].join('|')).includes(q) ? 1 : 0 })).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 8);
+    const hits = PLACES.map(p => ({ p, s: nrm(Object.values(p.n).join('|') + '|' + (PLACE_ALIAS[p.id] || '')).includes(q) ? 2 : p.shop && nrm(Object.values(p.d || {}).join('|')).includes(q) ? 1.5 : nrm([...REGIONS[p.r].t, DISTRICTS[p.dist] ? DISTRICTS[p.dist].n.join('') : ''].join('|')).includes(q) ? 1 : 0 })).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 8);
     box.hidden = false;
     box.innerHTML = (regs.map(r => `<button class="prow" data-preg="${r}"><span class="k-pin">${ICONS.pin}</span><span class="tx"><span class="nm">${esc(rn(r))}</span><span class="ds">${esc(isOv(r) ? countryName(REGIONS[r].cc) : T.korea)}</span></span></button>`).join('')
       + hits.map(({ p }) => `<button class="prow" data-phit="${p.id}">${cicon(p.c, 'sm')}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc(rn(p.r))} · ${esc(p.shop ? pd(p.id) : dn(p.dist))}</span></span></button>`).join(''))

@@ -36,6 +36,16 @@ ACT.mbtiMenu = () => {
     $('#mb-del', m).onclick = () => { mbtiClear(); closeModal(); renderChrome(); renderPanel(); toast('여행 성향을 지웠어요'); };
   });
 };
+/* 12-24 K36: ＋ 를 누르면 K링크 안에서 네 글자를 고른다. 모르면 12문항 테스트로. 저장은 테스트와 같은 at_mbti (이 기기에만) */
+ACT.mbtiPick = () => {
+  const P = [['E', '밖에서 힘이 나요', 'I', '쉬어야 힘이 나요'], ['S', '눈에 보이는 것', 'N', '분위기와 상상'], ['T', '따져 보고 결정', 'F', '마음 가는 대로'], ['J', '계획대로', 'P', '그때그때']], v = ['', '', '', ''];
+  openModal(`<h3>여행 MBTI 고르기</h3><div class="mb-pk">${P.map((p, i) => `<div role="group">${[0, 2].map(k => `<button type="button" data-i="${i}" data-c="${p[k]}" aria-pressed="false"><b>${p[k]}</b><small>${p[k + 1]}</small></button>`).join('')}</div>`).join('')}</div>
+    <button type="button" class="btn block" id="mb-ok" disabled>네 가지를 골라 주세요</button><a class="btn block ghost" href="/mbti-travel-test.html" style="margin-top:8px;text-decoration:none">잘 모르겠어요 · 12문항 테스트</a><p class="mb-pkn">공식 MBTI 검사 아님</p>`, m => {
+    const ok = $('#mb-ok', m);
+    $$('.mb-pk button', m).forEach(b => b.onclick = () => { v[+b.dataset.i] = b.dataset.c; $$(`.mb-pk [data-i="${b.dataset.i}"]`, m).forEach(x => x.setAttribute('aria-pressed', x === b)); const d = v.every(Boolean); ok.disabled = !d; ok.textContent = d ? `${v.join('')} 떠몽이로 시작하기` : '네 가지를 골라 주세요'; });
+    ok.onclick = () => { const mb = v.join(''), id = (v[0] === 'E' ? 'A' : 'R') + (v[1] === 'S' ? 'C' : 'N') + (v[3] === 'J' ? 'J' : 'F'); try { localStorage.setItem('at_mbti', JSON.stringify({ mbti: mb, type: id, at: new Date().toISOString() })); } catch (e) {} closeModal(); renderChrome(); renderPanel(); toast(`${mb} 성향으로 코스를 골라 드려요`); track('klink_mbti_pick', { mbti: mb }); };
+  });
+};
 function mbtiClear() {
   try { localStorage.removeItem('at_mbti'); } catch (e) {}
   let a = null; try { const m = JSON.parse(localStorage.getItem('at_story_me') || 'null'); if (m) { m.travel = null; localStorage.setItem('at_story_me', JSON.stringify(m)); } a = JSON.parse(localStorage.getItem('at_story_auth') || 'null'); } catch (e) {}
@@ -61,13 +71,13 @@ ACT.aiAsk = async () => {
   const el = document.getElementById('ai-q'), q = el ? el.value.trim() : '';
   if (q.length < 2) { if (el) el.focus(); toast('가고 싶은 곳이나 하고 싶은 것을 적어 주세요'); return; }
   const t = myMbti(), regs = REGION_IDS.filter(r => REGIONS[r]).map(r => [r, rn(r), isOv(r) ? countryName(REGIONS[r].cc) : '한국']);
-  toast('떠몽이(A.I)가 질문을 읽고 있어요…'); track('klink_ai_ask', { mbti: t ? t.mbti : '' });
+  S.ui.aiFail = 0; toast('떠몽이(A.I)가 질문을 읽고 있어요…'); track('klink_ai_ask', { mbti: t ? t.mbti : '' });
   let j = null;
   try { const res = await fetch(AI_API + '/ai/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, mbti: t ? t.mbti : '', today: ymd(new Date()), regions: regs }) }); j = res.ok ? await res.json() : null; } catch (e) {}
-  if (!j || !REGIONS[j.region]) { aiLog({ q, src: 'fail' }); toast('AI가 지금 바빠요. 지역을 직접 골라 주세요'); return; }
+  if (!j || !REGIONS[j.region]) { aiLog({ q, src: 'fail' }); S.ui.aiFail = 1; $$('.toast').forEach(x => x.remove()); renderPanel(); return; }
   const r = j.region, ov = isOv(r);
   // 날짜: 질문에 있으면 그대로, 기간만 있으면 지금 시작일에 맞춰, 없으면 지금 K링크 날짜 그대로(위쪽 날짜 칩에서 바꿀 수 있음)
-  if (j.start) S.trip.start = j.start;
+  if (j.start) { S.trip.start = j.start; S.trip.nd = 0; }
   const len = tripDates().length - 1;
   if (j.start || j.nights != null) S.trip.end = addDays(S.trip.start, j.nights != null ? Math.min(2, j.nights) : Math.min(2, Math.max(0, len)));
   if (j.people) S.trip.people = j.people;

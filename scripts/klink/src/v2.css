@@ -841,3 +841,38 @@ html:lang(en) .v3-day .ent,html:lang(en) .v3-day .seg{grid-template-columns:62px
 .co-log .r button{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:#F1F4FA;color:#33405C;font:inherit;font-size:var(--f4);font-weight:var(--w2);white-space:nowrap;cursor:pointer}
 .co-end{background:#F1F4FA!important;color:#33405C!important;white-space:normal}.co-end.sure{background:#FEF1F0!important;color:#B42318!important}
 .co-bar button:focus-visible,.co-op:focus-visible,.co-toast button:focus-visible,.co-log button:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+
+/* 2026-12-24 업무판: 이용자가 헷갈리는 곳 (K18~K36, K11) */
+.search .clr[hidden]{display:none}
+#ovl:has(.searchres:not([hidden])) .ov-ctrl{display:none}
+.v3-dock.one{grid-template-columns:1fr}
+.v3-when b{color:#1D4ED8;font-weight:var(--w2)}
+.v3-tac{grid-template-columns:1fr 1fr}
+.v3-hint button{min-height:44px;padding:0 10px;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:#C6CDDB;text-underline-offset:4px}
+.v3-hint i{font-style:normal}
+.v3-fail{margin:14px 0 0;padding:14px;border-radius:16px;background:#fff;box-shadow:var(--sh2);text-align:center}
+.v3-fail b{display:block;font-size:var(--f3);font-weight:var(--w2)}
+.v3-fail div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.v3-fail .btn{min-height:44px;justify-content:center;font-size:var(--f4)}
+.m-x{position:sticky;float:right;top:0;z-index:2;width:44px;height:44px;margin:-6px -12px 0 0;border:0;background:none;font-size:var(--f1);line-height:1;color:#667085;cursor:pointer}
+.m-x:focus-visible{outline:3px solid #1D4ED8;outline-offset:-4px}
+.p2-dock.k-dock3 .k-in{flex:0 0 auto;padding:0 16px;background:#EAF0FF!important;color:#1D4ED8!important;box-shadow:none!important;border:0!important}
+.p2-dock.k-dock3 .k-add{background:#FF5500!important}
+.p2-see{margin:14px 0 0}.p2-see h3{margin:0 0 6px;font-size:var(--f3);font-weight:var(--w1)}
+.p2-see ul{margin:0;padding:0;list-style:none}.p2-see li{padding:8px 0;border-top:1px solid var(--line);font-size:var(--f4);line-height:1.55;color:var(--ink);word-break:keep-all;text-wrap:pretty}
+.p2-see li b{display:block;font-weight:var(--w2)}
+.v3-full .r{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.v3-full .tx{flex:1;min-width:0}
+.v3-full b{display:block;font-size:var(--f3);font-weight:var(--w2);word-break:keep-all}.v3-full small{font-size:var(--f4);color:#667085}
+.v3-full .ask{background:#FDECEC!important;color:#C81E2B!important;box-shadow:none!important}
+.v3-fulln{margin:12px 0 0;font-size:var(--f4);color:#667085}.v3-fulln a{color:#1D4ED8;font-weight:var(--w2)}
+.mb-pk{display:grid;gap:8px;margin:14px 0}.mb-pk>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mb-pk button{min-height:60px;padding:8px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font:inherit;color:var(--ink);cursor:pointer}
+.mb-pk b{display:block;font-size:var(--f2);font-weight:var(--w1)}.mb-pk small{font-size:var(--f4);color:#667085;word-break:keep-all}
+.mb-pk [aria-pressed=true]{border-color:#1D4ED8;background:#EAF0FF}.mb-pk [aria-pressed=true] b{color:#1D4ED8}
+#mb-ok[disabled]{opacity:.5}
+.mb-pkn{margin:10px 0 0;text-align:center;font-size:var(--f4);color:#667085}
+button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{border:0;background:none;min-height:36px}
+.v3-use .g>button{font-family:inherit}
+.p2-dock.k-dock2 .k-in svg{stroke:#1D4ED8;fill:none;color:#1D4ED8}
+.k-undo{bottom:calc(var(--tabbar) + var(--safe-b) + 84px)}
+@media (min-width:980px){.k-undo{bottom:28px}}

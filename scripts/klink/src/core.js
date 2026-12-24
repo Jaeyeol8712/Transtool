@@ -709,7 +709,7 @@ const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')
 function nextWeekend() { const d = new Date(); let add = (5 - d.getDay() + 7) % 7; if (add === 0) add = 7; d.setDate(d.getDate() + add); const e = new Date(d); e.setDate(e.getDate() + 2); return [ymd(d), ymd(e)]; }
 const DEFAULT = () => ({
   v: 2, lang: null, seenIntro: false,
-  trip: { start: nextWeekend()[0], end: nextWeekend()[1], people: 2, party: 1, budget: 1, pace: 1, interests: ['palace', 'food', 'night'], kind: null,
+  trip: { start: nextWeekend()[0], end: nextWeekend()[1], people: 2, party: 1, budget: 1, pace: 1, interests: ['palace', 'food', 'night'], kind: null, nd: 1,   /* nd: 날짜를 아직 안 정함(자동으로 채운 다음 주말). 이용자가 고르면 pick=1 */
           arr: 'ICN', arrT: 9, dep: 'ICN', depT: 19 },
   saved: [], order: [], plan: null, stayOv: {},
   ui: { tab: 'map', lvl: 'korea', scope: 'kr', r: null, d: null, sel: null, filter: 'all', day: 0, mode3d: false }
@@ -802,7 +802,7 @@ const GUEST_T = {
 };
 let LEAVING_OK = false;
 function guestLine() { if (MEMBER) return ''; try { if (!sessionStorage.getItem('klink-guest-line')) { sessionStorage.setItem('klink-guest-line', '1'); setTimeout(() => track('klink_guest_note', { where: 'plan' }), 0); } } catch (e) {}
-  const t = { ko: ['로그인하면 어디서든 이어 볼 수 있어요', '저장하기'], en: ['Sign in to keep this trip on any device', 'Save'], zh: ['登录后可在手机和电脑上继续查看', '保存'], ja: ['ログインするとスマホ・PCで続きを見られます', '保存'] }[S.lang] || ['로그인하면 어디서든 이어 볼 수 있어요', '저장하기'];
+  const t = { ko: ['창을 닫아도 남기려면 로그인해 주세요', '로그인'], en: ['Sign in to keep this trip after closing', 'Sign in'], zh: ['登录后关闭窗口也能保留', '登录'], ja: ['閉じても残すにはログインしてください', 'ログイン'] }[S.lang] || ['창을 닫아도 남기려면 로그인해 주세요', '로그인'];
   return `<div class="k-gline"><span>${t[0]}</span><a href="/story/?login=1" data-guest-login>${t[1]}</a></div>`; }
 function guestNote() {
   return;   /* 2026-12-19 대표(사용성 4번): 떠 있는 안내 상자는 알림과 겹쳐서 끔 → 일정 화면 안 한 줄(guestLine)로 */
@@ -838,4 +838,7 @@ function toggleSave(id) {
   return i < 0;
 }
 const isSaved = id => S.saved.includes(id);
+/* 12-24 K18: 고르지 않은 날짜를 정한 것처럼 보이지 않게. 자동으로 채운 날짜(12-05 결정)는 계산에만 쓰고 화면에는 '날짜 정하기' */
+const noDate = t => !!(t && t.nd && !t.pick);
+const ND_T = () => ({ ko: ['날짜 정하기', '날짜 안 정함'], en: ['Set dates', 'No dates yet'], zh: ['选择日期', '未定日期'], ja: ['日付を決める', '日付未定'] }[S.lang] || ['Set dates', 'No dates yet']);
 function planSig() { const a = tripAir(); return JSON.stringify([S.saved.slice().sort(), S.order, S.trip.start, S.trip.end, S.trip.pace, a.arr, S.trip.arrT, a.dep, S.trip.depT, S.stayOv]); }

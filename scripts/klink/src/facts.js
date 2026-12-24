@@ -2,7 +2,7 @@
 /* 2026-12-23 대표 컨펌 K12·K13·K15: 장소 요금 한 줄, 조건으로 고르기, 외국어 화면의 사실 번역 */
 const KOFF = () => S.lang !== 'ko';
 const DT_L = {
-  ko: { fee: '입장료', price: '가격', stay: '머무는 시간', when: '추천 시간', tips: '즐기는 꿀팁', near: '주변 추천 여행지', km: d => `약\u00a0${d}km`, free: '무료', any: '언제나', am: '오전', eve: '해 질 무렵', night: '밤', fFree: '무료', fRain: '비 오는 날', fNight: '밤', none: '조건에 맞는 곳이 없어요' },
+  ko: { fee: '입장료', price: '가격', stay: '머무는 시간', when: '추천 시간', tips: '즐기는 꿀팁', near: '주변 추천 여행지', km: d => `약\u00a0${d}km`, free: '무료', any: '언제나', am: '오전', eve: '해 질 무렵', night: '밤', fFree: '무료', fRain: '비 오는 날', fNight: '밤에 가기 좋은 곳', none: '조건에 맞는 곳이 없어요' },
   en: { fee: 'Admission', price: 'Price', stay: 'Time needed', when: 'Best time', tips: 'Good to know', near: 'Nearby', km: d => `about\u00a0${d}km`, free: 'Free', any: 'Any time', am: 'Morning', eve: 'Around sunset', night: 'Night', fFree: 'Free', fRain: 'Rainy day', fNight: 'Night', none: 'No places match' },
   zh: { fee: '门票', price: '价格', stay: '停留时间', when: '推荐时间', tips: '实用提示', near: '附近景点', km: d => `约\u00a0${d}km`, free: '免费', any: '随时', am: '上午', eve: '日落时分', night: '夜晚', fFree: '免费', fRain: '雨天', fNight: '夜晚', none: '没有符合条件的地点' },
   ja: { fee: '入場料', price: '料金', stay: '所要時間', when: 'おすすめの時間', tips: '楽しむコツ', near: '近くのスポット', km: d => `約\u00a0${d}km`, free: '無料', any: 'いつでも', am: '午前', eve: '日没ごろ', night: '夜', fFree: '無料', fRain: '雨の日', fNight: '夜', none: '条件に合う場所がありません' }

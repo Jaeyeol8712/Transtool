@@ -31,7 +31,10 @@ function panelSaved() {
 
 /* ---------- Plan ---------- */
 // 분 단위 시각 대신 시간대(오전·점심·오후·저녁)로 보여 준다. 공항 도착·출발만 입력한 시각 그대로.
+const SLOT_BL = { ko: '점심 전', en: 'Midday', zh: '午餐前', ja: '昼食前' };
 function slotOf(o) { const e = o.e;
+  if (o.sl === 'eve' && e.k === 'meal' && e.slot === 'dinner') return T.dinner;
+  if (o.sl) return { am: T.slotAm, bl: SLOT_BL[S.lang] || SLOT_BL.en, lunch: T.lunch, pm: T.slotPm, eve: T.slotEve }[o.sl];
   if (e.k === 'meal') return e.slot === 'dinner' ? T.dinner : T.lunch;
   const t = o.start; return t < 12 ? T.slotAm : t < 17.5 ? T.slotPm : T.slotEve; }
 function slotLbl(o, prev) {
@@ -80,13 +83,14 @@ function estOn(P) { return !P.days.some(d => isOv(d.r)); }
 /* 2026-12-14 대표: 하나부터 열까지 직접 적게 하지 말고, 일정에서 예상 항목(이동·식비·입장료)을 금액과 함께 미리 넣고 숙소는 항목만(금액 비움).
    이용자는 고치기·지우기·더하기만. 자동 항목은 key 로 일정과 맞추고, 고친 항목(edited)과 지운 항목(S.expDel)은 다시 덮어쓰지 않는다.
    금액 = 1인 약 값 × 인원(해외는 금액 비움). */
+const cafeCost = p => p.c === 'cafe' && p.id !== 'damyang_dambit_art_warehouse';   // 12-24 K21: 카페 값은 입장료가 아니라 커피·간식. 담빛예술창고는 전시관 입장료
 function autoItems(P) {
   const out = [], n = ppl(); if (!P) return out;
   P.days.forEach((d, k) => { const ov = isOv(d.r), rows = scheduleDay(P, k).rows; let mv = 0;
     rows.forEach(r => { if (r.leg && r.leg.cost) mv += r.leg.group ? r.leg.cost : r.leg.cost * n;
       const e = r.e || {}, p = e.id ? PBY[e.id] : null;
       if (e.k === 'meal' || (p && isFood(p))) { const c = p ? (p.cost || (p.pz ? 0 : 12000)) : 12000; out.push({ key: `${k}:f:${p ? p.id : 'meal' + r.num}`, cat: 'food', d: k, memo: p ? `${pn(p.id)}${S.lang !== 'ko' ? '' : e.slot === 'dinner' ? ' 저녁' : e.k === 'meal' ? ' 점심' : ''}` : S.lang === 'ko' ? '식사' : catL('food'), amt: ov || !c ? null : c * n }); }
-      else if (p && p.cost) out.push({ key: `${k}:t:${p.id}`, cat: 'ticket', d: k, memo: S.lang === 'ko' ? `${pn(p.id)} 입장료` : pn(p.id), amt: ov ? null : p.cost * n }); });
+      else if (p && p.cost) out.push({ key: `${k}:t:${p.id}`, cat: cafeCost(p) ? 'cafe' : 'ticket', d: k, memo: S.lang === 'ko' && !cafeCost(p) ? `${pn(p.id)} 입장료` : pn(p.id), amt: ov ? null : p.cost * n }); });
     out.push({ key: `${k}:m`, cat: 'move', d: k, memo: S.lang === 'ko' ? '이동 (지하철·버스·택시·기차)' : catL('move'), amt: ov ? null : (Math.round(mv / 100) * 100 || null) });
     if (k < P.days.length - 1) out.push({ key: `${k}:s`, cat: 'stay', d: k, memo: S.lang === 'ko' ? `${rn(d.r)} 숙소 1박` : `${rn(d.r)} ${catL('stay')}`, amt: null }); });
   return out;
@@ -96,7 +100,7 @@ function expSync(P) {
   for (let i = L.length - 1; i >= 0; i--) if (L[i].key && !keys.has(L[i].key)) { L.splice(i, 1); ch = true; }   // 일정에서 빠진 곳의 자동 항목은 정리
   auto.forEach(a => { if (del.has(a.key)) return; const x = L.find(e => e.key === a.key);
     if (!x) { L.push(Object.assign({ id: 'a' + a.key, auto: true, at: 0 }, a)); ch = true; }
-    else if (!x.edited && (x.amt !== a.amt || x.memo !== a.memo || x.d !== a.d)) { Object.assign(x, a); ch = true; } });
+    else if (!x.edited && (x.amt !== a.amt || x.memo !== a.memo || x.d !== a.d || x.cat !== a.cat)) { Object.assign(x, a); ch = true; } });
   if (ch) persist();
   return L;
 }
@@ -118,8 +122,10 @@ const missTxt = m => m.far && m.stay ? '오가는 길 교통비·숙소비' : m.
 const budNote = P => { if (S.lang !== 'ko') return BT().warn; const x = missTxt(budMiss(P)); return x ? `${x}는 빠진 예상값이에요` : '예상값이라 실제와 다를 수 있어요'; };
 ACT.expFar = () => expModal(null, { cat: 'move', amt: null, d: null, memo: '왕복 교통' });
 ACT.expStay = () => { const e = expList().find(x => x.cat === 'stay' && x.amt == null); if (e) expModal(e); else expListModal(); };
+const OV_NOTE = { ko: ['현지 비용은 직접 넣어 주세요', '해외 일정은 예상 금액을 계산하지 않아요'], en: ['Add your own costs', 'Overseas plans have no cost estimate'], zh: ['请自行填写当地费用', '海外行程不计算预计费用'], ja: ['現地の費用は自分で入れてください', '海外の日程は予想額を計算しません'] };
 function budgetFold(P) {
   const b = budgetCalc(P), over = b.money && b.left < 0;
+  if (!b.used && !estOn(P)) { const N = OV_NOTE[S.lang] || OV_NOTE.en; return `<details class="k-bud-d"${S.ui.budOpen ? ' open' : ''}><summary><span class="t"><b>${esc(N[0])}</b><small>${esc(N[1])}</small></span><span class="go">${esc(BT().more)}</span></summary>${budgetBox(P)}</details>`; }   /* 12-24 K22 */
   const B = BT(), line = b.money ? (S.lang === 'ko' ? `예산 ${esc(manShort(b.money))} · ${over ? `${esc(manShort(Math.abs(b.left)))} 넘어요` : `남은 돈 ${esc(manShort(b.left))}`}` : esc(over ? B.over(manShort(b.left)) : `${B.left} ${manShort(b.left)}`)) : `${esc(B.est(ppl()))} ${esc(B.about(manShort(b.used)))}`;
   return `<details class="k-bud-d"${S.ui.budOpen ? ' open' : ''}><summary><span class="t"><b>${line}</b><small>${esc(budNote(P))}</small></span><span class="go">${esc(B.more)}</span></summary>${budgetBox(P)}</details>`;
 }
@@ -440,7 +446,7 @@ Object.assign(ACT, {
     if (e.id) { const q = PBY[e.id], t = NAV_T[S.lang] || NAV_T.en, nm = encodeURIComponent((q.n && (q.n.ko || q.n.en)) || ''), ll = `${q.lat},${q.lng}`;   // 길찾기 (2026-12-05)
       const u = isOv(q.r) ? `https://www.google.com/maps/dir/?api=1&destination=${ll}` : `https://map.kakao.com/link/to/${nm},${ll}`;
       items.push({ icon: 'pin', label: isOv(q.r) ? t[3] : t[2], fn: () => { track('klink_nav', { app: isOv(q.r) ? 'google' : 'kakao', from: 'plan' }); window.open(u, '_blank', 'noopener'); } }); }
-    items.push('-', { icon: 'trash', label: T.mRemove, danger: true, fn: () => { Plan.remove(i, si); renderPanel(); if (isDesk()) renderStage(); } });
+    items.push('-', { icon: 'trash', label: T.mRemove, danger: true, fn: () => { const back = undoSnap(), nm = e.id ? pn(e.id) : ''; Plan.remove(i, si); undoBar(({ ko: x => `${x ? x + ' · ' : ''}일정에서 뺐어요`, en: x => `Removed ${x}`, zh: x => `已移除 ${x}`, ja: x => `${x} を外しました` }[S.lang] || (x => `Removed ${x}`))(nm), back); renderPanel(); if (isDesk()) renderStage(); } });
     openMenu(el, items); },
   optDay: v => { Plan.optimize(+v); toast(T.optimized); renderPanel(); if (isDesk()) renderStage(); },
   addStop: v => addStopModal(+v),

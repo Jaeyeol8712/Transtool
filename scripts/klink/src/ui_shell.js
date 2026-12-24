@@ -50,7 +50,7 @@ function buildShell() {
 }
 function onGlobalClick(e) {
   const sv = e.target.closest('[data-save]');
-  if (sv) { e.stopPropagation(); const id = sv.dataset.save; const added = toggleSave(id); toast(added ? T.saved1 : T.unsaved1); afterSaveChange(id); return; }
+  if (sv) { e.stopPropagation(); const id = sv.dataset.save; const back = isSaved(id) ? undoSnap() : null, added = toggleSave(id); if (added) toast(T.saved1); else undoBar(T.unsaved1, back); afterSaveChange(id); return; }
 }
 function afterSaveChange(id) {
   renderChrome();
@@ -63,7 +63,7 @@ const TABS = [['home', 'home'], ['map', 'map'], ['theme', 'theme'], ['plan', 'pl
 function renderChrome() {
   $('#brandt').textContent = T.brand;
   const ds = tripDates();
-  $('#tript').innerHTML = `${esc(T.mdShort(toDate(ds[0])))}–${esc(T.mdShort(toDate(ds[ds.length - 1])))}`;
+  $('#tript').innerHTML = noDate(S.trip) ? esc(ND_T()[0]) : `${esc(T.mdShort(toDate(ds[0])))}–${esc(T.mdShort(toDate(ds[ds.length - 1])))}`;
   if (!$('#langsel')) $('#langs').insertAdjacentHTML('afterend', '<select id="langsel" class="langsel" aria-label="Language"></select>');
   $('#langsel').innerHTML = LANGS.map(([k, , s]) => `<option value="${k}" ${k === S.lang ? 'selected' : ''}>${s}</option>`).join('');
   $('#langsel').onchange = e => { if (e.target.value !== S.lang) { setLang(e.target.value); renderAll(true); } };
@@ -196,11 +196,12 @@ function bindOverlay() {
   const q = $('#q'); if (q) { q.oninput = () => { S.ui.q = q.value; showSearch(q.value); }; q.onfocus = () => showSearch(q.value); q.onkeydown = e => { if (e.key === 'Escape') { q.blur(); showSearch(''); } }; }
 }
 const norm = s => String(s).toLowerCase().replace(/[\s·・\-'’]/g, '');
+const PLACE_ALIAS = { namsan: '남산타워 서울타워 엔서울타워', lotte: '롯데타워 시그니엘 서울스카이', os_usj: 'USJ 유니버설스튜디오재팬 유니버설', dg_eworld: '대구타워 83타워', tk_disney: '도쿄디즈니랜드 디즈니씨', gbg: '광화문', ddp: '동대문디자인플라자' };   // 12-24 F17: 사람들이 부르는 이름
 function showSearch(v) {
   const box = $('#sres'), clr = $('[data-o="clr"]'); if (clr) clr.hidden = !v; if (!box) return;
   const q = norm(v.trim()); if (!q) { box.hidden = true; box.innerHTML = ''; return; }
   const hits = PLACES.map(p => { const hay = norm([...Object.values(p.n), ...(p.shop ? Object.values(p.d) : []), ...REGIONS[p.r].t, ...(OVD.countries[REGIONS[p.r].cc] || []), DISTRICTS[p.dist] ? DISTRICTS[p.dist].n.join('') : '', ...Object.values(I18N).map(L => L.cats[p.c])].join('|'));
-    const nm = norm(Object.values(p.n).join('|')); return { p, s: nm.includes(q) ? 2 : hay.includes(q) ? 1 : 0 }; }).filter(x => x.s).sort((a, b) => b.s - a.s || (S.ui.lvl === 'korea' ? 0 : (b.p.r === S.ui.r) - (a.p.r === S.ui.r))).slice(0, 8);   // 12-24 보고 있는 지역의 곳을 먼저
+    const nm = norm(Object.values(p.n).join('|') + '|' + (PLACE_ALIAS[p.id] || '')); return { p, s: nm.includes(q) ? 2 : hay.includes(q) ? 1 : 0 }; }).filter(x => x.s).sort((a, b) => b.s - a.s || (S.ui.lvl === 'korea' ? 0 : (b.p.r === S.ui.r) - (a.p.r === S.ui.r))).slice(0, 8);   // 12-24 보고 있는 지역의 곳을 먼저
   box.hidden = false;
   box.innerHTML = hits.length ? hits.map(({ p }) => `<button class="prow" data-hit="${p.id}">${cicon(p.c, 'sm')}<span class="tx"><span class="nm">${esc(pn(p.id))}</span><span class="ds">${esc(rn(p.r))} · ${esc(p.shop ? pd(p.id) : dn(p.dist))}</span></span></button>`).join('') : `<div class="empty" style="padding:16px">${esc(T.noResult(v.trim()))}</div>`;
   $$('[data-hit]', box).forEach(b => b.onclick = () => { const id = b.dataset.hit; S.ui.q = ''; box.hidden = true; selectPlace(id); });
@@ -248,7 +249,7 @@ function panelMap0() {
     ? `<div class="eyebrow"><button data-act="region" data-v="${r}">${esc(rn(r))}</button><span class="sep">›</span><span>${esc(dn(S.ui.d))}</span></div><h1 class="h1">${esc(dn(S.ui.d))}</h1>`
     : `<div class="eyebrow"><button data-act="korea">${esc(isOv(r) ? `${T.scopeOv} · ${countryName(REGIONS[r].cc)}` : T.korea)}</button><span class="sep">›</span><span>${esc(rn(r))}</span></div>${regionHero(r)}
        <div class="sec"><h3>${T.pickDistrict}</h3></div>
-       <div class="chips scroll">${ds.map(d => `<button class="chip" data-act="district" data-v="${d.id}">${ICONS.pin.replace('<svg ', '<svg width="16" height="16" ')}${esc(tr4(d.n))}<span class="muted" style="font-weight:var(--w3)">${d.ids.length}</span></button>`).join('')}</div>`;
+       <div class="chips scroll">${ds.map(d => `<button class="chip" data-act="district" data-v="${d.id}">${ICONS.pin.replace('<svg ', '<svg width="16" height="16" ')}${esc(tr4(d.n))}<span class="muted" style="font-weight:var(--w3)">${d.ids.length}</span></button>`).join('')}${(() => { const all = PLACES.filter(p => p.r === r), n = all.length - all.filter(p => p.dist && ds.some(d => d.id === p.dist)).length; return n > 0 && n < all.length ? `<button class="chip" data-act="rhList">${{ ko: '그 밖', en: 'Elsewhere', zh: '其他', ja: 'その他' }[S.lang] || 'Elsewhere'}<span class="muted" style="font-weight:var(--w3)">${n}</span></button>` : ''; })()}</div>`;
   // 2026-12-14 깔끔하게: '전체'일 때는 종류가 고루 섞인 대표 8곳만, 나머지는 '더 보기'. 종류 칩은 한 줄 + 개수.
   const base = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d));
   const cnt = c => base.filter(p => p.c === c).length;
@@ -278,6 +279,20 @@ function regionCover(r) {
   const q = pl.find(p => !p.far && (spotOf(p.id).s || {}).photo) || pl.find(p => (spotOf(p.id).s || {}).photo);
   return q ? spotOf(q.id).s.photo : ((GEO.covers || {})[r] || null);
 }
+/* 12-24 K17: 버튼에 적는 일수·곳 수를 실제로 담았을 때의 일정과 같게. 담는 과정을 한 번 해 보고(화면은 그대로) 되돌린다 */
+const CSUB = {};
+function courseSub(r, c) {
+  const days = c.days.map(x => x.ids.filter(id => PBY[id])).filter(x => x.length), ids = days.flat(), k = [r, S.lang, S.trip.start, S.trip.pace, S.trip.arr, S.trip.arrT, S.trip.depT, S.trip.kind, S.saved.length ? 1 : 0].join('|');
+  if (CSUB[k]) return CSUB[k];
+  const keep = ['trip', 'saved', 'order', 'course', 'plan', 'orderManual', 'stayOv'].map(x => [x, S[x] === undefined ? undefined : JSON.parse(JSON.stringify(S[x]))]);
+  let n = days.length, sug = 0;
+  try { S.saved = ids.slice(); S.order = []; savedRegions(); S.trip.end = addDays(S.trip.start, days.length - 1); S.course = { r, days }; S.plan = generatePlan();
+    v3CourseFit(); if (S.plan.unsched.some(u => u.why !== 'closed' && ids.includes(u.id))) { S.trip.end = addDays(S.trip.start, days.length - 1); S.course = { r, days, exact: true, shut: true }; S.plan = generatePlan(); }
+    n = S.plan.days.length; sug = S.plan.days.flatMap(d => d.stops).filter(x => x.id && !ids.includes(x.id)).length;
+  } catch (e) { console.error(e); } finally { keep.forEach(([x, v]) => { S[x] = v; }); }
+  const more = { ko: `식당 ${sug}곳 추천`, en: `+${sug} places to eat`, zh: `另荐餐厅 ${sug} 家`, ja: `おすすめの店 ${sug}` }[S.lang] || `+${sug}`;
+  return CSUB[k] = esc(`${F.nights(n)} · ${T.spots(ids.length)}`) + (sug ? `<br>${esc(more)}` : '');
+}
 function regionHero(r) {
   const ph = regionCover(r), ar = aroundRegion(r) || {}, n = PLACES.filter(p => p.r === r).length;
   const cs = (ar.courses || []).filter(c => c.days.some(d => d.ids.some(id => PBY[id])));
@@ -287,7 +302,7 @@ function regionHero(r) {
     <h1 class="h1 rh-name">${esc(rn(r))}</h1>${one ? `<p class="rh-one">${esc(one)}</p>` : ''}
     ${(() => { /* 2026-12-19 대표(2단계): 숫자 대신 '추천 코스 | 장소 | 떠몽이 AI 맞춤' 세 갈래를 바로 보이게 */
       const L = { ko: ['추천 코스 담기', '장소 보기', '떠몽이(A.I) 맞춤'], en: ['Ready route', 'See places', 'AI route'], zh: ['推荐路线', '查看地点', 'AI 定制'], ja: ['おすすめコース', 'スポット', 'AIおまかせ'] }[S.lang] || ['Ready route', 'See places', 'AI route'];
-      return `<div class="rh-tri">${cs.length ? `<button class="rh-t" data-act="loadCourse" data-v="${r}:0">${ICONS.magic}<b>${esc(L[0])}</b><small>${(() => { /* 12-23 S8: '2개'는 고르는 것처럼 읽혀서, 실제로 담길 코스(첫 코스)의 일수·곳 수로 */ const d = cs[0].days.map(x => x.ids.filter(id => PBY[id]).length).filter(Boolean); return esc(`${F.nights(d.length)} · ${T.spots(d.reduce((a, x) => a + x, 0))}`); })()}</small></button>` : ''}<button class="rh-t" data-act="rhList">${ICONS.pin}<b>${esc(L[1])}</b><small>${n}${S.lang === 'en' ? ' ' : ''}${esc(t[0])}</small></button>${S.lang === 'ko' ? `<button class="rh-t ai" data-act="aiCourseAsk" data-v="${r}"><span class="ai-b">AI</span><b>${esc(L[2])}</b><small>내 성향으로</small></button>` : ''}</div>`; })()}</div>`;
+      return `<div class="rh-tri">${cs.length ? `<button class="rh-t" data-act="loadCourse" data-v="${r}:0">${ICONS.magic}<b>${esc(L[0])}</b><small>${(() => { /* 12-23 S8: '2개'는 고르는 것처럼 읽혀서, 실제로 담길 코스(첫 코스)의 일수·곳 수로 */ return courseSub(r, cs[0]); })()}</small></button>` : ''}<button class="rh-t" data-act="rhList">${ICONS.pin}<b>${esc(L[1])}</b><small>${n}${S.lang === 'en' ? ' ' : ''}${esc(t[0])}</small></button>${S.lang === 'ko' ? `<button class="rh-t ai" data-act="aiCourseAsk" data-v="${r}"><span class="ai-b">AI</span><b>${esc(L[2])}</b><small>내 성향으로</small></button>` : ''}</div>`; })()}</div>`;
 }
 /* ---------- 어라운드툴 연결 ---------- */
 const ext = (url, inner, cls = '') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`;
@@ -314,11 +329,16 @@ function aroundMore() {
       ${more.length ? `<div class="chips achips">${more.map(m => ext(m.url, `<span lang="ko">${esc(m.name)}</span>`, 'chip')).join('')}</div>` : ''}</div>
     <p class="note">${T.atBy}</p>`;
 }
+/* 12-24 K34: 목록에서 어느 동네인지, 거리·시장인지 한 가게인지 보이게. 이름으로 알 수 없으면 '맛집'으로 둔다 */
+function foodKind(p) {
+  const n = p.n.ko || '', st = String(p.st || ''), a = p.dist && dn(p.dist) ? dn(p.dist) : (/(\S+[동읍면리구])(?:\s|$)/.exec(st) || /^(\S+역)/.exec(st) || [])[1] || '';
+  const k = /시장|야시장|회센터|공판장/.test(n) ? '시장' : /거리|골목|타운|마을|포차|단지/.test(n) ? '먹거리 거리' : '맛집';
+  return a ? `${a} · ${k}` : k; }
 function placeRow(p, opts = {}) {
   const tags = [];
   if (p.far) tags.push(`<span class="pill sug">${T.far}</span>`);
   return `<div class="prow ${S.ui.sel === p.id ? 'sel' : ''}"><button class="row grow" style="text-align:left;gap:12px" data-act="place" data-v="${p.id}">${opts.sub ? rowPh(p) : cicon(p.c)}<span class="tx"><span class="nm">${esc(pn(p.id))}</span>
-    <span class="ds">${opts.sub ? esc([p.shop ? pd(p.id) : T.cats[p.c], feeShort(p)].filter(Boolean).join(' · ')) : esc(pd(p.id))}</span>${tags.length ? `<span class="mt">${tags.join('')}</span>` : ''}</span></button>${heartBtn(p.id)}</div>`;
+    <span class="ds">${opts.sub ? esc([p.shop ? pd(p.id) : p.c === 'food' && S.lang === 'ko' ? foodKind(p) : T.cats[p.c], feeShort(p)].filter(Boolean).join(' · ')) : esc(pd(p.id))}</span>${tags.length ? `<span class="mt">${tags.join('')}</span>` : ''}</span></button>${heartBtn(p.id)}</div>`;
 }
 function placeInPlan(id) { if (!S.plan) return -1; return S.plan.days.findIndex(d => d.stops.some(s => s.id === id)); }
 /* ---------- 장소 상세: 어라운드툴 명소 안내 + 가이드 코스 (2026-11-12) ---------- */
@@ -450,6 +470,7 @@ function placeDetail2(id) {
     <div class="p2-nums">${nums.map(([v, k]) => `<div><b>${short(v)}</b><small>${k}</small></div>`).join('')}</div>
     ${p.shop ? `<p class="p2-sub">${esc(KOFF() ? stationOf(p) : p.st)}${p.lo ? ` · ${LOC_CHECK[S.lang] || LOC_CHECK.en}` : ''}<br>${shopHours(p).replace(/ · /g, ', ').split(/(?<=,) /).filter(Boolean).map(x => `<span style="white-space:nowrap">${esc(x)}</span>`).join(' ')}</p>` : ''}
     <p class="p2-sub"${p.shop ? ' hidden' : ''}>${(p.shop ? [] : KOFF() ? [stationOf(p), F_ && F_.hours ? factTr(String(F_.hours).split(' · ')[0], 'hours') : offDay(p)] : [p.st || (F_ && F_.access), F_ && F_.hours ? String(F_.hours).split(' · ')[0] : offDay(p)]).filter(Boolean).map(esc).join(' · ')}</p>
+    ${!KOFF() && sp && sp.see && sp.see.length ? `<div class="p2-see"><h3>볼거리</h3><ul>${sp.see.slice(0, 3).map(([a, b]) => `<li><b>${esc(a)}</b>${esc(String(b || ''))}</li>`).join('')}</ul></div>` : ''}
     <div class="p2-acts"><button class="btn ghost k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}">${isSaved(id) ? ICONS.heartF : ICONS.heart}<span>${S.lang === 'ko' ? (p.shop ? '맛집 저장' : '여행지 저장') : esc(T.saveBtn)}</span></button></div>
     ${navLinks(p)}
     ${nearHtml ? `<h3 class="p2-h">${esc(D.near)}</h3><div class="p2-nears">${nearHtml}</div>` : ''}
@@ -552,9 +573,13 @@ function openModal(html, onMount) {
   closeModal(); const sc = document.createElement('div'); sc.className = 'scrim'; sc.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><div class="grab2"></div>${html}</div>`;
   sc.addEventListener('click', e => { if (e.target === sc) closeModal(); }); document.body.appendChild(sc);
   $$('[data-close]', sc).forEach(b => b.onclick = closeModal);
-  if (onMount) onMount(sc.querySelector('.modal')); return sc;
+  const md = sc.querySelector('.modal'); if (onMount) onMount(md);
+  /* 12-24 K32: 모든 창에 × (안에서 다시 그리는 창은 그린 뒤 다시 붙인다). 자기 × 가 있는 창은 그대로 */
+  const cx = () => { if (md.querySelector('.p2-x,.t2-x,.m-x')) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'm-x'; b.setAttribute('aria-label', T.close || '닫기'); b.textContent = '×'; b.onclick = closeModal; md.insertBefore(b, md.firstChild); };
+  cx(); new MutationObserver(cx).observe(md, { childList: true }); return sc;
 }
-function closeModal() { $$('.scrim').forEach(s => s.remove()); }
+function closeModal() { setTimeout(() => { window.__v3fixAfter = 0; }, 0); $$('.scrim').forEach(s => s.remove()); }
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const mn = $$('.menu'); if (mn.length) { mn.forEach(m => m.remove()); return; } if ($('.scrim')) closeModal(); });
 function openMenu(anchor, items) {
   $$('.menu').forEach(m => m.remove()); const m = document.createElement('div'); m.className = 'menu'; m.setAttribute('role', 'menu');
   m.innerHTML = items.map((it, k) => it === '-' ? '<hr>' : `<button role="menuitem" data-k="${k}" class="${it.danger ? 'danger' : ''}" ${it.disabled ? 'disabled style="opacity:.35"' : ''}>${ICONS[it.icon] || ''}<span>${it.label}</span></button>`).join('');
@@ -637,7 +662,8 @@ function openTrip(focus) {
     $$('[data-kind]', m).forEach(b => b.onclick = () => { t.kind = b.dataset.kind; setKindTimes(t, t.kind); fix(); re(); });
     $$('[data-pace]', m).forEach(b => b.onclick = () => { t.pace = +b.dataset.pace; re(); });
     $$('[data-close]', m).forEach(b => b.onclick = closeModal);
-    $('#t-ok', m).onclick = () => { const kc = S.trip.kind !== t.kind, was = S.trip; delete t.diffBack; delete t.auto; t.pick = 1; S.trip = t; if (kc) { S.ui.scope = t.kind === 'ov' ? 'ov' : 'kr'; if (S.ui.lvl !== 'korea' && isOv(S.ui.r) !== (t.kind === 'ov')) { S.ui.lvl = 'korea'; S.ui.r = null; S.ui.d = null; S.ui.sel = null; } } const re2 = v3Redate(was); persist(); closeModal(); toast(re2 || T.tripSaved); renderAll(true); if (S.ui.tab === 'plan' || isDesk()) renderStage(); };
+    $('#t-ok', m).onclick = () => { const kc = S.trip.kind !== t.kind, was = S.trip; delete t.diffBack; delete t.auto; t.pick = 1; S.trip = t; if (kc) { S.ui.scope = t.kind === 'ov' ? 'ov' : 'kr'; if (S.ui.lvl !== 'korea' && isOv(S.ui.r) !== (t.kind === 'ov')) { S.ui.lvl = 'korea'; S.ui.r = null; S.ui.d = null; S.ui.sel = null; } } const re2 = v3Redate(was); persist(); closeModal(); toast(re2 || T.tripSaved); renderAll(true); if (S.ui.tab === 'plan' || isDesk()) renderStage();
+      const fx = window.__v3fixAfter; window.__v3fixAfter = 0; if (fx && S.plan && S.plan.days.length === fx) ACT.v3Fix(); };   /* 12-24 K18: '확정하기'에서 온 것이면 이어서 확정(일수가 바뀌면 바뀐 일정을 먼저 보게 둔다) */
   };
   openModal('', m => { draw(m); if (focus === 'money') setTimeout(() => { const i = $('#t-m', m); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } }, 350); });
 }
@@ -645,7 +671,7 @@ function openTrip(focus) {
 /* 첫 안내 창(intro)은 2026-12-07 리디자인에서 시작 화면(v2.js)으로 바뀌어 지웠다 */
 /* ---------- actions ---------- */
 const ACT = {
-  region: v => openRegion(v), korea: () => openKorea(), district: v => openDistrict(v), scope: v => openKorea(v),
+  region: v => { if (S.ui.tab !== 'map') go('map'); openRegion(v); },   /* 12-24 테마의 '○○ 지도 보기'와 새 여행의 지역 버튼을 눌러도 화면이 그대로였던 것 */ korea: () => openKorea(), district: v => openDistrict(v), scope: v => openKorea(v),
   filter: v => { S.ui.filter = v; if (v === 'all') S.ui.cond = []; persist(); renderPanel(); Map2D.refresh({ filter: v }); $$('#ovl .legend button').forEach(b => b.classList.toggle('on', b.dataset.c === v)); },
   place: v => selectPlace(v), unsel: () => clearSel(),
   taxi: v => openTaxi(v),
