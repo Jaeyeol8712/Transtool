@@ -4484,5 +4484,49 @@
  "s24-pc-sangwonsa": [
   "Sangwonsa Pyeongchang",
   "Sangwonsa Odaesan"
+ ],
+ "ee-prague-castle": [
+  "Prague Castle Charles Bridge view",
+  "Hradcany Vltava Prague"
+ ],
+ "ee-prague-oldtown": [
+  "Prague Old Town Square Tyn Church",
+  "Staromestske namesti Prague"
+ ],
+ "ee-krumlov": [
+  "Cesky Krumlov castle view",
+  "Cesky Krumlov old town"
+ ],
+ "ee-vienna": [
+  "Schonbrunn Palace Vienna",
+  "Schloss Schonbrunn garden"
+ ],
+ "ee-budapest": [
+  "Hungarian Parliament Building night Danube",
+  "Budapest Parliament night"
+ ],
+ "ee-bastion": [
+  "Fisherman's Bastion Budapest",
+  "Halaszbastya Budapest"
+ ],
+ "ee-railjet": [
+  "Railjet OBB train station",
+  "Railjet Wien Hauptbahnhof"
+ ],
+ "kw-foodwaste": [
+  "food waste kitchen scraps",
+  "vegetable peels kitchen compost bin"
+ ],
+ "kw-kitchen": [
+  "home kitchen counter cooking vegetables",
+  "kitchen cutting board vegetables"
+ ],
+ "kw-bed": [
+  "bedroom bed blanket window",
+  "cozy bed duvet bedroom"
+ ],
+ "kw-snowwindow": [
+  "snow window winter home",
+  "frost window winter"
  ]
 }
