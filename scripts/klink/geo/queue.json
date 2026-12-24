@@ -1,353 +1,72 @@
 [
  {
-  "id": "v_gocheok",
-  "q": "고척스카이돔",
-  "alt": [
-   "Gocheok Sky Dome"
-  ],
-  "wd": [
-   "고척스카이돔",
-   "Gocheok Sky Dome"
-  ],
-  "lat": 37.4982,
-  "lng": 126.8671
- },
- {
-  "id": "v_kspo",
-  "q": "KSPO DOME",
-  "alt": [
-   "올림픽 체조경기장",
-   "서울올림픽체조경기장"
-  ],
-  "wd": [
-   "KSPO DOME",
-   "올림픽 체조경기장",
-   "서울올림픽체조경기장"
-  ],
-  "lat": 37.5194,
-  "lng": 127.1273
- },
- {
-  "id": "v_ticketlink",
-  "q": "올림픽공원 핸드볼경기장",
-  "alt": [
-   "SK올림픽핸드볼경기장",
-   "티켓링크 라이브 아레나"
-  ],
-  "wd": [
-   "올림픽공원 핸드볼경기장",
-   "SK올림픽핸드볼경기장",
-   "티켓링크 라이브 아레나"
-  ],
-  "lat": 37.5207,
-  "lng": 127.1262
- },
- {
   "id": "v_hwajeong",
-  "q": "고려대학교 화정체육관",
-  "alt": [
-   "화정체육관"
-  ],
-  "wd": [
-   "고려대학교 화정체육관",
-   "화정체육관"
-  ],
   "lat": 37.5866,
-  "lng": 127.0257
- },
- {
-  "id": "v_inspire",
-  "q": "인스파이어 아레나",
-  "alt": [
-   "INSPIRE Arena",
-   "인스파이어 엔터테인먼트 리조트"
-  ],
-  "wd": [
-   "인스파이어 아레나",
-   "INSPIRE Arena",
-   "인스파이어 엔터테인먼트 리조트"
-  ],
-  "lat": 37.4665,
-  "lng": 126.3905
- },
- {
-  "id": "v_munhak",
-  "q": "인천문학경기장",
-  "alt": [
-   "Incheon Munhak Stadium",
-   "문학경기장"
-  ],
-  "wd": [
-   "인천문학경기장",
-   "Incheon Munhak Stadium",
-   "문학경기장"
-  ],
-  "lat": 37.435,
-  "lng": 126.6908
+  "lng": 127.0257,
+  "ov": {
+   "bbox": [
+    37.557,
+    126.996,
+    37.617,
+    127.056
+   ],
+   "re": "화정체육관|Hwajeong|화정"
+  }
  },
  {
   "id": "v_kbsbusan",
-  "q": "KBS부산홀",
-  "alt": [
-   "KBS 부산홀",
-   "KBS부산방송총국"
-  ],
-  "wd": [
-   "KBS부산홀",
-   "KBS 부산홀",
-   "KBS부산방송총국"
-  ],
   "lat": 35.1447,
-  "lng": 129.1088
+  "lng": 129.1088,
+  "ov": {
+   "bbox": [
+    35.115,
+    129.079,
+    35.175,
+    129.139
+   ],
+   "re": "KBS"
+  }
  },
  {
   "id": "v_kbsarena",
-  "q": "KBS아레나",
-  "alt": [
-   "KBS 아레나",
-   "KBS스포츠월드"
-  ],
-  "wd": [
-   "KBS아레나",
-   "KBS 아레나",
-   "KBS스포츠월드"
-  ],
   "lat": 37.556,
-  "lng": 126.848
+  "lng": 126.848,
+  "ov": {
+   "bbox": [
+    37.526,
+    126.818,
+    37.586,
+    126.878
+   ],
+   "re": "KBS"
+  }
  },
  {
-  "id": "v_tokyodome",
-  "q": "東京ドーム",
-  "alt": [
-   "Tokyo Dome"
-  ],
-  "wd": [
-   "東京ドーム",
-   "Tokyo Dome"
-  ],
-  "lat": 35.7056,
-  "lng": 139.7519
- },
- {
-  "id": "v_kokuritsu",
-  "q": "国立競技場",
-  "alt": [
-   "Japan National Stadium"
-  ],
-  "wd": [
-   "国立競技場",
-   "Japan National Stadium"
-  ],
-  "lat": 35.6779,
-  "lng": 139.7145
- },
- {
-  "id": "v_kyocera",
-  "q": "京セラドーム大阪",
-  "alt": [
-   "Kyocera Dome Osaka"
-  ],
-  "wd": [
-   "京セラドーム大阪",
-   "Kyocera Dome Osaka"
-  ],
-  "lat": 34.6693,
-  "lng": 135.4761
- },
- {
-  "id": "v_paypay",
-  "q": "福岡PayPayドーム",
-  "alt": [
-   "Fukuoka PayPay Dome",
-   "みずほPayPayドーム福岡"
-  ],
-  "wd": [
-   "福岡PayPayドーム",
-   "Fukuoka PayPay Dome",
-   "みずほPayPayドーム福岡"
-  ],
-  "lat": 33.5954,
-  "lng": 130.3622
- },
- {
-  "id": "v_nagoya",
-  "q": "バンテリンドーム ナゴヤ",
-  "alt": [
-   "ナゴヤドーム",
-   "Nagoya Dome"
-  ],
-  "wd": [
-   "バンテリンドーム ナゴヤ",
-   "ナゴヤドーム",
-   "Nagoya Dome"
-  ],
-  "lat": 35.1859,
-  "lng": 136.9474
- },
- {
-  "id": "v_sapporo",
-  "q": "札幌ドーム",
-  "alt": [
-   "Sapporo Dome",
-   "大和ハウス プレミストドーム"
-  ],
-  "wd": [
-   "札幌ドーム",
-   "Sapporo Dome",
-   "大和ハウス プレミストドーム"
-  ],
-  "lat": 43.0151,
-  "lng": 141.4097
- },
- {
-  "id": "v_nissan",
-  "q": "日産スタジアム",
-  "alt": [
-   "Nissan Stadium Yokohama"
-  ],
-  "wd": [
-   "日産スタジアム",
-   "Nissan Stadium Yokohama"
-  ],
-  "lat": 35.51,
-  "lng": 139.6064
- },
- {
-  "id": "v_zozo",
-  "q": "ZOZOマリンスタジアム",
-  "alt": [
-   "千葉マリンスタジアム"
-  ],
-  "wd": [
-   "ZOZOマリンスタジアム",
-   "千葉マリンスタジアム"
-  ],
-  "lat": 35.6452,
-  "lng": 140.031
- },
- {
-  "id": "v_nagai",
-  "q": "ヤンマースタジアム長居",
-  "alt": [
-   "長居陸上競技場"
-  ],
-  "wd": [
-   "ヤンマースタジアム長居",
-   "長居陸上競技場"
-  ],
-  "lat": 34.6141,
-  "lng": 135.5186
- },
- {
-  "id": "v_taipeidome",
-  "q": "Taipei Dome",
-  "alt": [
-   "臺北大巨蛋",
-   "台北大巨蛋"
-  ],
-  "wd": [
-   "Taipei Dome",
-   "臺北大巨蛋",
-   "台北大巨蛋"
-  ],
-  "lat": 25.044,
-  "lng": 121.5602
- },
- {
-  "id": "v_kaohsiung",
-  "q": "高雄國家體育場",
-  "alt": [
-   "National Stadium Kaohsiung"
-  ],
-  "wd": [
-   "高雄國家體育場",
-   "National Stadium Kaohsiung"
-  ],
-  "lat": 22.7028,
-  "lng": 120.295
- },
- {
-  "id": "v_kaitak",
-  "q": "Kai Tak Stadium",
-  "alt": [
-   "啟德體育園",
-   "啟德主場館"
-  ],
-  "wd": [
-   "Kai Tak Stadium",
-   "啟德體育園",
-   "啟德主場館"
-  ],
-  "lat": 22.3245,
-  "lng": 114.1925
- },
- {
-  "id": "v_rajamangala",
-  "q": "Rajamangala National Stadium",
-  "alt": [
-   "ราชมังคลากีฬาสถาน"
-  ],
-  "wd": [
-   "Rajamangala National Stadium",
-   "ราชมังคลากีฬาสถาน"
-  ],
-  "lat": 13.7554,
-  "lng": 100.6222
- },
- {
-  "id": "v_impact",
-  "q": "IMPACT Arena",
-  "alt": [
-   "Impact Arena Muang Thong Thani"
-  ],
-  "wd": [
-   "IMPACT Arena",
-   "Impact Arena Muang Thong Thani"
-  ],
-  "lat": 13.9128,
-  "lng": 100.548
- },
- {
-  "id": "v_sgstadium",
-  "q": "Singapore National Stadium",
-  "alt": [
-   "National Stadium Singapore",
-   "Singapore Sports Hub"
-  ],
-  "wd": [
-   "Singapore National Stadium",
-   "National Stadium Singapore",
-   "Singapore Sports Hub"
-  ],
-  "lat": 1.3044,
-  "lng": 103.8743
- },
- {
-  "id": "v_bukitjalil",
-  "q": "Bukit Jalil National Stadium",
-  "alt": [
-   "Stadium Nasional Bukit Jalil"
-  ],
-  "wd": [
-   "Bukit Jalil National Stadium",
-   "Stadium Nasional Bukit Jalil"
-  ],
-  "lat": 3.0547,
-  "lng": 101.6911
+  "id": "v_ticketlink",
+  "lat": 37.519,
+  "lng": 127.1262,
+  "ov": {
+   "bbox": [
+    37.489,
+    127.096,
+    37.549,
+    127.156
+   ],
+   "re": "핸드볼|티켓링크|Handball"
+  }
  },
  {
   "id": "v_vec",
-  "q": "Vietnam Exposition Center",
-  "alt": [
-   "Trung tâm Triển lãm Quốc gia",
-   "Trung tâm Hội chợ Triển lãm Quốc gia Đông Anh"
-  ],
-  "wd": [
-   "Vietnam Exposition Center",
-   "Trung tâm Triển lãm Quốc gia",
-   "Trung tâm Hội chợ Triển lãm Quốc gia Đông Anh"
-  ],
-  "lat": 21.119,
-  "lng": 105.879
+  "lat": 21.09,
+  "lng": 105.87,
+  "ov": {
+   "bbox": [
+    21.06,
+    105.84,
+    21.12,
+    105.9
+   ],
+   "re": "Triển lãm|Exhibition|Exposition"
+  }
  }
 ]
