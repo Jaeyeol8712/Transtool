@@ -2107,6 +2107,7 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
   .v3-dock.one{grid-template-columns:auto}
   .v3-dock .btn{height:40px;padding:0 20px;border-radius:12px;box-shadow:0 6px 16px rgba(13,27,62,.18)}
 }
+.p2-chk{display:flex;align-items:flex-start;gap:6px;margin:8px 0 0;font-size:var(--f4);font-weight:var(--w2);line-height:1.4;color:#1D4ED8;word-break:keep-all}.p2-chk svg{flex:none;margin-top:2px}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -4684,6 +4685,8 @@ function rhGo(r, cs) {
   const L = { ko: x => `${x} 일정 만들기`, en: x => `Plan ${x}`, zh: x => `生成${x}行程`, ja: x => `${x}の日程を作る` }[S.lang] || (x => `Plan ${x}`);
   if (!cs.length) return S.lang === 'ko' ? `<button class="btn block rh-go" data-act="aiCourseAsk" data-v="${r}"><b>떠몽이와 일정 만들기</b></button>` : '';
   const [n, ...x] = courseSub(r, cs[0]).split(' · ');
+  const ids = crsDays(cs[0]).flat();   // 12-24 코스의 모든 곳을 확인했을 때만 버튼에 적는다
+  if (x.length && ids.length && ids.every(id => SPOT_DONE[PBY[id].r] && factOk(id))) x[0] = x[0].replace(/^[^<]+/, t => ({ ko: `${t} 모두 시간·요금 확인`, en: `${t}, hours and fees checked`, zh: `${t} 时间·门票均已确认`, ja: `${t} 時間・料金を確認済み` }[S.lang] || t));
   return `<button class="btn block rh-go" data-act="loadCourse" data-v="${r}:0"><b>${esc(L(n))}</b><small>${x.join(' · ').replace('<br>', ' · ')}</small></button>`;
 }
 /* ---------- 어라운드툴 연결 ---------- */
@@ -4853,6 +4856,7 @@ function placeDetail2(id) {
     ${p.shop ? `<p class="p2-sub">${esc(KOFF() ? stationOf(p) : p.st)}${p.lo ? ` · ${LOC_CHECK[S.lang] || LOC_CHECK.en}` : ''}<br>${shopHours(p).replace(/ · /g, ', ').split(/(?<=,) /).filter(Boolean).map(x => `<span style="white-space:nowrap">${esc(x)}</span>`).join(' ')}</p>` : ''}
     <p class="p2-sub"${p.shop ? ' hidden' : ''}>${(p.shop ? [] : KOFF() ? [stationOf(p), F_ && F_.hours ? factTr(String(F_.hours).split(' · ')[0], 'hours') : '', offDay(p)] : [p.st || (F_ && F_.access), F_ && F_.hours ? String(F_.hours).split(' · ')[0] : '', offDay(p)]).filter(Boolean).map(esc).join(' · ')}</p>
     ${!KOFF() && sp && sp.see && sp.see.length ? `<div class="p2-see"><h3>볼거리</h3><ul>${sp.see.slice(0, 3).map(([a, b]) => `<li><b>${esc(a)}</b>${esc(String(b || ''))}</li>`).join('')}</ul></div>` : ''}
+    ${checkedLine(id)}
     <div class="p2-acts"><button class="btn ghost k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}">${isSaved(id) ? ICONS.check : ICONS.plus}<span>${esc(isSaved(id) ? T.savedBtn : T.saveBtn)}</span></button></div>
     ${navLinks(p)}
     ${nearHtml ? `<h3 class="p2-h">${esc(D.near)}</h3><div class="p2-nears">${nearHtml}</div>` : ''}
@@ -5159,6 +5163,21 @@ ACT.cond = k => { const L = condList(), i = L.indexOf(k); if (i >= 0) L.splice(i
 /* 작은 사진 (없으면 종류 아이콘) */
 const smallPh = src => /^\/assets\/photos\/[\w.-]+\.jpg$/.test(src || '') ? src.replace('/assets/photos/', '/assets/photos/s/') : src;
 const rowPh = p => { const ph = (spotOf(p.id).s || {}).photo; return ph ? `<span class="k-rph">${cicon(p.c)}<img src="${esc(smallPh(ph.src))}" alt="" width="52" height="52" loading="lazy" decoding="async" onerror="this.remove()"></span>` : cicon(p.c); };
+/* ---------- 12-24 '확인한 날' (대표 '적용해'): 시간과 요금을 둘 다 아는 곳에만 붙인다. 하나라도 '확인 필요'거나 출처가 위키백과뿐이면 붙이지 않는다 ---------- */
+const factVague = s => /확인/.test(s) && !/\d/.test(s.replace(/\([^)]*\)/g, ''));
+const hoursKnown = p => { const h = String(((spotOf(p.id).s || {}).facts || {}).hours || ''); return h ? !factVague(h) && (/\d/.test(h) || /상시|24시간|언제나|연중|자유|제한 없|일출|해 뜨|해 진|저녁|마다|점포별/.test(h)) : !p.est && !p.hx; };
+const feeKnown = p => { if (['food', 'cafe', 'shop'].includes(p.c)) return true; const f = feeOf(p); return f.known && (f.free || !factVague(String(f.t)) && /\d|무료|마다|별도|없음/.test(f.t)); };
+const factSrc = s => ((s && s.src) || []).find(x => !/위키|wiki/i.test(x[0] + x[1]));
+function factOk(id) { const p = PBY[id], s = spotOf(id).s; return !!p && !(isOv(p.r) ? 0 : p.est) && hoursKnown(p) && feeKnown(p) && !(s && s.facts && s.facts.hours && !factSrc(s)); }
+const CHK_IC = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.3 3.3L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function checkedLine(id) {
+  const s = spotOf(id).s, m = /^(\d{4})-(\d\d)-(\d\d)/.exec((s && s.checked) || ''), src = factSrc(s);
+  if (!m || !src || !s.facts.hours || !factOk(id)) return '';
+  const y = +m[1] === new Date().getFullYear() ? 0 : +m[1], mo = +m[2], d = +m[3], en = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mo - 1];
+  let t = { en: `Checked ${en} ${d}${y ? `, ${y}` : ''}`, zh: `${y ? `${y}年` : ''}${mo}月${d}日确认`, ja: `${y ? `${y}年` : ''}${mo}月${d}日に確認` }[S.lang];
+  if (S.lang === 'ko') { let n = /ktriptips/.test(src[1]) ? '한국관광공사 자료' : src[0].split(' — ')[0].replace(/\s*\([^)]*\)/g, '').trim(); if (!/(안내|자료|공식|누리집)$/.test(n)) n += ' 안내'; t = `${y ? `${y}년 ` : ''}${mo}월 ${d}일 확인 · ${n}`; }
+  return `<p class="p2-chk">${CHK_IC}<span>${esc(t || `Checked ${en} ${d}`)}</span></p>`;
+}
 
 </script>
 <script>

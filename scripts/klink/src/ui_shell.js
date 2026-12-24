@@ -281,6 +281,8 @@ function rhGo(r, cs) {
   const L = { ko: x => `${x} 일정 만들기`, en: x => `Plan ${x}`, zh: x => `生成${x}行程`, ja: x => `${x}の日程を作る` }[S.lang] || (x => `Plan ${x}`);
   if (!cs.length) return S.lang === 'ko' ? `<button class="btn block rh-go" data-act="aiCourseAsk" data-v="${r}"><b>떠몽이와 일정 만들기</b></button>` : '';
   const [n, ...x] = courseSub(r, cs[0]).split(' · ');
+  const ids = crsDays(cs[0]).flat();   // 12-24 코스의 모든 곳을 확인했을 때만 버튼에 적는다
+  if (x.length && ids.length && ids.every(id => SPOT_DONE[PBY[id].r] && factOk(id))) x[0] = x[0].replace(/^[^<]+/, t => ({ ko: `${t} 모두 시간·요금 확인`, en: `${t}, hours and fees checked`, zh: `${t} 时间·门票均已确认`, ja: `${t} 時間・料金を確認済み` }[S.lang] || t));
   return `<button class="btn block rh-go" data-act="loadCourse" data-v="${r}:0"><b>${esc(L(n))}</b><small>${x.join(' · ').replace('<br>', ' · ')}</small></button>`;
 }
 /* ---------- 어라운드툴 연결 ---------- */
@@ -450,6 +452,7 @@ function placeDetail2(id) {
     ${p.shop ? `<p class="p2-sub">${esc(KOFF() ? stationOf(p) : p.st)}${p.lo ? ` · ${LOC_CHECK[S.lang] || LOC_CHECK.en}` : ''}<br>${shopHours(p).replace(/ · /g, ', ').split(/(?<=,) /).filter(Boolean).map(x => `<span style="white-space:nowrap">${esc(x)}</span>`).join(' ')}</p>` : ''}
     <p class="p2-sub"${p.shop ? ' hidden' : ''}>${(p.shop ? [] : KOFF() ? [stationOf(p), F_ && F_.hours ? factTr(String(F_.hours).split(' · ')[0], 'hours') : '', offDay(p)] : [p.st || (F_ && F_.access), F_ && F_.hours ? String(F_.hours).split(' · ')[0] : '', offDay(p)]).filter(Boolean).map(esc).join(' · ')}</p>
     ${!KOFF() && sp && sp.see && sp.see.length ? `<div class="p2-see"><h3>볼거리</h3><ul>${sp.see.slice(0, 3).map(([a, b]) => `<li><b>${esc(a)}</b>${esc(String(b || ''))}</li>`).join('')}</ul></div>` : ''}
+    ${checkedLine(id)}
     <div class="p2-acts"><button class="btn ghost k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}">${isSaved(id) ? ICONS.check : ICONS.plus}<span>${esc(isSaved(id) ? T.savedBtn : T.saveBtn)}</span></button></div>
     ${navLinks(p)}
     ${nearHtml ? `<h3 class="p2-h">${esc(D.near)}</h3><div class="p2-nears">${nearHtml}</div>` : ''}

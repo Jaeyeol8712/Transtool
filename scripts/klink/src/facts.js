@@ -90,3 +90,18 @@ ACT.cond = k => { const L = condList(), i = L.indexOf(k); if (i >= 0) L.splice(i
 /* 작은 사진 (없으면 종류 아이콘) */
 const smallPh = src => /^\/assets\/photos\/[\w.-]+\.jpg$/.test(src || '') ? src.replace('/assets/photos/', '/assets/photos/s/') : src;
 const rowPh = p => { const ph = (spotOf(p.id).s || {}).photo; return ph ? `<span class="k-rph">${cicon(p.c)}<img src="${esc(smallPh(ph.src))}" alt="" width="52" height="52" loading="lazy" decoding="async" onerror="this.remove()"></span>` : cicon(p.c); };
+/* ---------- 12-24 '확인한 날' (대표 '적용해'): 시간과 요금을 둘 다 아는 곳에만 붙인다. 하나라도 '확인 필요'거나 출처가 위키백과뿐이면 붙이지 않는다 ---------- */
+const factVague = s => /확인/.test(s) && !/\d/.test(s.replace(/\([^)]*\)/g, ''));
+const hoursKnown = p => { const h = String(((spotOf(p.id).s || {}).facts || {}).hours || ''); return h ? !factVague(h) && (/\d/.test(h) || /상시|24시간|언제나|연중|자유|제한 없|일출|해 뜨|해 진|저녁|마다|점포별/.test(h)) : !p.est && !p.hx; };
+const feeKnown = p => { if (['food', 'cafe', 'shop'].includes(p.c)) return true; const f = feeOf(p); return f.known && (f.free || !factVague(String(f.t)) && /\d|무료|마다|별도|없음/.test(f.t)); };
+const factSrc = s => ((s && s.src) || []).find(x => !/위키|wiki/i.test(x[0] + x[1]));
+function factOk(id) { const p = PBY[id], s = spotOf(id).s; return !!p && !(isOv(p.r) ? 0 : p.est) && hoursKnown(p) && feeKnown(p) && !(s && s.facts && s.facts.hours && !factSrc(s)); }
+const CHK_IC = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.3 3.3L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function checkedLine(id) {
+  const s = spotOf(id).s, m = /^(\d{4})-(\d\d)-(\d\d)/.exec((s && s.checked) || ''), src = factSrc(s);
+  if (!m || !src || !s.facts.hours || !factOk(id)) return '';
+  const y = +m[1] === new Date().getFullYear() ? 0 : +m[1], mo = +m[2], d = +m[3], en = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mo - 1];
+  let t = { en: `Checked ${en} ${d}${y ? `, ${y}` : ''}`, zh: `${y ? `${y}年` : ''}${mo}月${d}日确认`, ja: `${y ? `${y}年` : ''}${mo}月${d}日に確認` }[S.lang];
+  if (S.lang === 'ko') { let n = /ktriptips/.test(src[1]) ? '한국관광공사 자료' : src[0].split(' — ')[0].replace(/\s*\([^)]*\)/g, '').trim(); if (!/(안내|자료|공식|누리집)$/.test(n)) n += ' 안내'; t = `${y ? `${y}년 ` : ''}${mo}월 ${d}일 확인 · ${n}`; }
+  return `<p class="p2-chk">${CHK_IC}<span>${esc(t || `Checked ${en} ${d}`)}</span></p>`;
+}
