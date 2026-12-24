@@ -516,7 +516,16 @@ async function siteKpi() {
         const er = await ga(a, b, ["eventName"], ["eventCount"], { filter: { fieldName: "eventName", stringFilter: { matchType: "FULL_REGEXP", value: "klink_(save|course|plan|prep|out|from_travel|share_create|share_copy|share_native|plan_image|send|nav|req_send)" } } }, 20);
         for (const x of er) if (x.d[0] in ev) ev[x.d[0]] = x.m[0];
       } catch (e) { ev.error = e.message; }
-      return { views: m[0], users: m[1], fromSite, fromTravel, events: ev };
+      // 2026-12-24 R8 (대표 컨펌): 어디서 멈추는지 — 단계마다 사람 수(한 사람은 한 번). 코스·테마·떠몽이·행사로 담은 것도 '담기'에 넣는다
+      const who = async (re) => { const x = await ga(a, b, [], ["totalUsers", "eventCount"], { filter: { fieldName: "eventName", stringFilter: { matchType: "FULL_REGEXP", value: re } } }); return x[0] ? { users: x[0].m[0], count: x[0].m[1] } : { users: 0, count: 0 }; };
+      const flow = {}, use = {};
+      try {
+        const S = { pick: "klink_(save|course|theme_take|ai_take|event_save|event_plan|mbti)", plan: "klink_(plan|course|theme_take|ai_take|event_plan|mbti)", fix: "klink_plan_fix", keep: "klink_(share_create|share_copy|share_native|plan_image|calendar|send)" };
+        for (const k in S) flow[k] = await who(S[k]);
+        const U = { ai: "klink_ai_(ask|course)", theme: "klink_theme_view", event: "klink_event_(save|plan)", map: "klink_(view|map_swipe)", mbti: "klink_mbti(_pick)?" };
+        for (const k in U) use[k] = await who(U[k]);
+      } catch (e) { flow.error = e.message; }
+      return { views: m[0], users: m[1], fromSite, fromTravel, events: ev, flow, use };
     };
     const [kc, kp] = await seq([() => kOne(s7, y), () => kOne(p7s, p7e)]);
     klink = { cur: kc, prev: kp, note: "fromSite/fromTravel = 사이트 글(여행 글)에서 넘어온 /klink/ 조회(이전 페이지 기준)" };
@@ -608,6 +617,16 @@ async function siteKpi() {
     directDetail = { date: iso(y), total: det.reduce((a, x) => a + x.m[0], 0), landing: top(0), device: top(1), browser: top(2), city: top(3), visitor: top(4),
       rows: det.sort((a, b) => b.m[0] - a.m[0]).slice(0, 30).map((x) => ({ page: x.d[0], device: x.d[1], browser: x.d[2], city: x.d[3], visitor: x.d[4], sessions: x.m[0], users: x.m[1] })) };
   } catch (e) { directDetail = { error: e.message }; }
+  // 2026-12-24 R7 (대표 컨펌): 기계로 보이는 방문을 따로 뺀 하루 방문. 추정 기준: 직접 유입 + PC + 한국이 아닌 곳 + 바로 나감(참여하지 않은 방문)
+  let people = null;
+  try {
+    const all = await ga(s7, y, ["date"], ["sessions", "totalUsers"]);
+    const bot = await ga(s7, y, ["date", "country"], ["sessions", "engagedSessions"], { andGroup: { expressions: [
+      { filter: { fieldName: "sessionSourceMedium", stringFilter: { value: "(direct) / (none)" } } }, { filter: { fieldName: "deviceCategory", stringFilter: { value: "desktop" } } },
+      { notExpression: { filter: { fieldName: "country", stringFilter: { value: "South Korea" } } } }] } }, 1000);
+    const B = {}; bot.forEach((x) => { B[x.d[0]] = (B[x.d[0]] || 0) + Math.max(0, x.m[0] - x.m[1]); });
+    people = { note: "bot = 직접 유입·PC·해외·바로 나간 방문(추정). people = 전체 방문 - bot", daily: all.map((x) => ({ date: x.d[0], sessions: x.m[0], users: x.m[1], bot: B[x.d[0]] || 0, people: x.m[0] - (B[x.d[0]] || 0) })).sort((a, b) => a.date.localeCompare(b.date)) };
+  } catch (e) { people = { error: e.message }; }
   // 2026-12-24 대표 지시: 실제 가입 수(카카오/구글) — Supabase 회원 DB. 이메일 등 개인정보는 읽어도 저장하지 않고 날짜·가입 방식만 센다.
   let signups = null;
   try {
@@ -691,7 +710,7 @@ async function siteKpi() {
     organic: { cur: chCur["Organic Search"] || 0, prev: chPrev["Organic Search"] || 0 }, channels: { cur: chCur, prev: chPrev },
     daily: series.map((x) => ({ date: x.d[0], users: x.m[0], sessions: x.m[1] })).sort((a, b) => a.date.localeCompare(b.date)),
     landing: land.map((x) => ({ page: x.d[0], sessions: x.m[0] })), google: g,
-    ai: { cur: aiCur, prev: aiPrev }, klink, media, gscDaily, naverTop, keyClicks, logins, directDetail, signups, dwell };
+    ai: { cur: aiCur, prev: aiPrev }, klink, media, gscDaily, naverTop, keyClicks, logins, directDetail, people, signups, dwell };
 }
 
 // ───────── 실행 ─────────
