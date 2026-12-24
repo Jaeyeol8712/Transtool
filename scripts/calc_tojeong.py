@@ -34,6 +34,7 @@ add("tojeong_bigyeol_2027", date="2026-11-29", name="2027 토정비결",
 <h2>토정비결 144괘가 만들어지는 법</h2>
 <p>상괘 8가지, 중괘 6가지, 하괘 3가지를 곱하면 144가지예요. 그래서 괘 번호는 111부터 863까지 세 자리로 적어요. 태어난 시간은 쓰지 않아요.</p>
 <p>토정비결은 조선 중기 학자 토정 이지함이 지었다고 전해져요. 다만 <a href="https://encykorea.aks.ac.kr/Article/E0059207" target="_blank" rel="noopener">한국민족문화대백과</a>는 이름만 빌린 책인지 직접 쓴 책인지 확실하지 않다고 적고, <a href="https://weekly.khan.co.kr/article/19228" target="_blank" rel="noopener">주간경향 기사</a>는 19세기 이후에 나온 책으로 봐요.</p>
+<p>사주와 띠로 보는 풀이는 <a href="/sinnyeon_unse.html">2027 신년운세</a>에 따로 있어요.</p>
 <h2>이 계산기의 기준</h2>
 <p>중괘에는 2027년 그 달의 날수(큰달 30·작은달 29)와 월건수를, 하괘에는 2027년 음력 생일의 일진수를 더해요. <b>전통 계산 방식 그대로</b>예요. 생일이 30일인데 2027년 그 달이 29일까지면 29일로 봐요. 윤달에 태어났다면 같은 숫자의 평달로 봐요.</p>
 <p>2026년 12월 24일에 계산을 바로잡았어요. 그전에는 태세수와 월·일 숫자를 단순하게 넣어 괘 번호가 달랐어요. 전에 보셨다면 다시 뽑아 보세요. 풀이 문장은 토정비결 원문이 아니라 어라운드툴이 쓴 글이에요.</p><div class="b-tip"><p><b>재미로 보세요</b> 운세는 과학적 근거가 있는 예측이 아니에요. 돈·건강·진로처럼 중요한 결정은 운세가 아니라 실제 정보와 전문가 상담으로 정하세요.</p></div>""",
@@ -42,4 +43,4 @@ add("tojeong_bigyeol_2027", date="2026-11-29", name="2027 토정비결",
          ("토정비결 괘는 어떻게 정해지나요?", "나이와 태세수로 상괘(1~8), 생월의 날수와 월건수로 중괘(1~6), 생일과 일진수로 하괘(1~3)를 정해 세 자리 괘 번호를 만들어요."),
          ("다른 사이트와 괘 번호가 다른 이유는?", "나이를 만 나이로 넣거나 음력 변환이 다르면 번호가 달라져요. 이 계산기는 세는 나이와 2027년 음력 달력의 월건수·일진수를 써요."),
          ("토정비결은 무료인가요?", "네. 가입이나 결제 없이 바로 볼 수 있어요.")],
-    related=["age_calculator", "lotto_probability_calculator", "christmas_gift_budget_calculator"], cat="LifestyleApplication")
+    related=["sinnyeon_unse", "age_calculator", "lotto_probability_calculator", "christmas_gift_budget_calculator"], cat="LifestyleApplication")
