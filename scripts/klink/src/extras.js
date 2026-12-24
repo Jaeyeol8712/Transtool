@@ -75,7 +75,7 @@ try { const tt = tripToday(); if (tt && tt.during != null && RESTORED) S.ui.day 
 
 /* ---------- F2 여행 여러 개 (이 기기에만 저장, 최대 10개) ---------- */
 const TRIP_T = {
-  ko: { my: '내 여행', n: n => `내 여행 ${n}`, title: '내 여행', sub: '이 기기에 저장된 여행이에요. 눌러서 열어요.', now: '지금 보는 여행', open: '열기', del: '삭제', sure: '정말 삭제', new: '새 여행 시작', empty: '저장한 곳 없음', spots: n => `${n}곳`, planned: '일정 있음', max: '여행은 10개까지 저장돼요. 안 쓰는 여행을 지워 주세요.', started: '새 여행을 시작했어요', opened: '여행을 열었어요' },
+  ko: { my: '내 여행', n: n => `내 여행 ${n}`, title: '내 여행', sub: '이 기기에 저장된 여행이에요. 눌러서 열어요.', now: '지금 보는 여행', open: '열기', del: '삭제', sure: '정말 삭제', new: '새 여행 시작', empty: '담은 곳 없음', spots: n => `${n}곳`, planned: '일정 있음', max: '여행은 10개까지 저장돼요. 안 쓰는 여행을 지워 주세요.', started: '새 여행을 시작했어요', opened: '여행을 열었어요' },
   en: { my: 'My trips', n: n => `My trips ${n}`, title: 'My trips', sub: 'Trips saved on this device. Tap to open.', now: 'Current trip', open: 'Open', del: 'Delete', sure: 'Delete?', new: 'Start a new trip', empty: 'No places yet', spots: n => `${n} places`, planned: 'Planned', max: 'Up to 10 trips. Delete one you no longer need.', started: 'New trip started', opened: 'Trip opened' },
   zh: { my: '我的旅行', n: n => `我的旅行 ${n}`, title: '我的旅行', sub: '保存在本设备的旅行，点击打开。', now: '当前旅行', open: '打开', del: '删除', sure: '确认删除', new: '开始新旅行', empty: '还没有地点', spots: n => `${n} 个地点`, planned: '已有行程', max: '最多保存 10 个旅行，请删除不用的。', started: '已开始新旅行', opened: '已打开旅行' },
   ja: { my: 'マイ旅行', n: n => `マイ旅行 ${n}`, title: 'マイ旅行', sub: 'この端末に保存した旅行です。タップで開きます。', now: '表示中の旅行', open: '開く', del: '削除', sure: '本当に削除', new: '新しい旅行を始める', empty: 'まだ場所がありません', spots: n => `${n}か所`, planned: '日程あり', max: '旅行は10件まで保存できます。不要な旅行を削除してください。', started: '新しい旅行を始めました', opened: '旅行を開きました' }

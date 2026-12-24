@@ -1,7 +1,7 @@
 'use strict';
 /* =========================================================
    K링크 리디자인 v2 (2026-12-07 대표 확정안 '최종안' Z1~Z10)
-   - 아래 탭 4개: 홈 · 지도 · 일정 · 내 여행 (저장한 곳·준비물은 '내 여행' 안으로)
+   - 아래 탭 4개: 홈 · 지도 · 일정 · 내 여행 (담은 곳·준비물은 '내 여행' 안으로)
    - 홈: 큰 제목·검색, 이어서 보기(티켓), 추천 코스, 지역 고르기(국내/해외)
    - 시작 화면(스플래시): 하루 첫 실행에만, 공유 링크·움직임 줄이기면 생략, 누르면 바로 넘김
    - 기존 첫 안내(언어·여행 종류 창)는 쓰지 않는다
@@ -10,9 +10,9 @@ const V2T = {
   ko: { home: '홈', map: '지도', plan: '일정', mine: '내 여행', brand: 'K링크', h1: '어디로 떠날까요?', lede: '가고 싶은 곳만 고르면 날짜별 일정을 이어 드려요.',
     ph: '도시나 장소 이름', cont: '이어서 보기 · 여행 계획', left: '출발까지', leftN: n => n > 0 ? `${n}일` : '오늘', during: n => `여행 ${n}일째`, nDays: n => `${n}일`, nPlaces: n => `${n}곳`,
     sec: '지역 고르기', kr: '국내', ov: '해외', all: '전체 보기', allCc: (c, n) => `${c} ${n}개 도시 전체 보기`, unit: '곳', courses: '추천 코스', coursesSub: '여행 가이드 코스를 그대로 일정에 담아요',
-    load: '이 코스 담기', note: '', plans: '여행 계획', cur: '작성 중인 여행', noTrip: '아직 고른 곳이 없어요', noTripSub: '지도에서 가고 싶은 곳을 저장하면 여기에 여행 계획이 생겨요.',
-    others: n => `여행 목록 ${n}개`, openPlan: '일정 보기', openMap: '지도에서 고르기', seg: ['저장한 곳', '준비물'], tag: '가고 싶은 곳을 일정으로 잇다', site: '어라운드툴', skip: '시작 화면 건너뛰기',
-    lang: '언어', date: '여행 날짜', saved: '저장', planned: '일정 있음', prep: (a, b) => `준비물 ${a}/${b}` },
+    load: '이 코스 담기', note: '', plans: '여행 계획', cur: '작성 중인 여행', noTrip: '아직 고른 곳이 없어요', noTripSub: '지도에서 가고 싶은 곳을 담으면 여기에 여행 계획이 생겨요.',
+    others: n => `여행 목록 ${n}개`, openPlan: '일정 보기', openMap: '지도에서 고르기', seg: ['담은 곳', '준비물'], tag: '가고 싶은 곳을 일정으로 잇다', site: '어라운드툴', skip: '시작 화면 건너뛰기',
+    lang: '언어', date: '여행 날짜', saved: '담은 곳', planned: '일정 있음', prep: (a, b) => `준비물 ${a}/${b}` },
   en: { home: 'Home', map: 'Map', plan: 'Plan', mine: 'My trips', brand: 'K-Link', h1: 'Where to next?', lede: 'Pick the places you like. We line them up into a day-by-day plan.',
     ph: 'City or place name', cont: 'Continue · My trip plan', left: 'Leaving in', leftN: n => n > 0 ? `${n} day${n > 1 ? 's' : ''}` : 'Today', during: n => `Day ${n}`, nDays: n => `${n} day${n > 1 ? 's' : ''}`, nPlaces: n => `${n} place${n > 1 ? 's' : ''}`,
     sec: 'Pick a region', kr: 'Korea', ov: 'Abroad', all: 'See all', allCc: (c, n) => `All ${n} cities in ${c}`, unit: '', courses: 'Suggested routes', coursesSub: 'Add a ready-made route from our travel guides',
@@ -116,11 +116,11 @@ function panelHome() {
 }
 
 /* ---------- 내 여행 ---------- */
-/* 2026-12-14 대표 확인 샘플: 여행 카드 하나(저장한 곳 → 일정 → 준비물), '이어서 하기' 버튼 하나, 회원/비회원 차이(맨 위 계정 줄·여러 여행 보관은 회원),
+/* 2026-12-14 대표 확인 샘플: 여행 카드 하나(담은 곳 → 일정 → 준비물), '이어서 하기' 버튼 하나, 회원/비회원 차이(맨 위 계정 줄·여러 여행 보관은 회원),
    여행이 끝나면 '어라운드툴에 후기 남기기' — 일정을 틀에 넣은 후기 초안을 여행 이야기 쓰기로 넘긴다. 앱으로 옮길 때도 이 세 덩어리(계정·지금 여행·여행 목록)를 그대로 쓴다. */
 const MY_T = {
   ko: { gH: '이 여행은 이 창에만 있어요', gS: '로그인하면 저장되고, 휴대폰·PC 어디서든 이어서 볼 수 있어요', kakao: '카카오', google: 'Google', mH: '나의 여행', synced: '계정에 저장됨', mypage: '마이페이지',
-    saved: '저장한 곳', plan: '일정', prep: '준비물', planDone: n => `${n}일 완성`, planNo: '아직', go: { plan: '이어서 하기 · 일정 만들기', prep: '이어서 하기 · 준비물 챙기기', view: '일정 보기', today: '오늘 일정 보기' },
+    saved: '담은 곳', plan: '일정', prep: '준비물', planDone: n => `${n}일 완성`, planNo: '아직', go: { plan: '이어서 하기 · 일정 만들기', prep: '이어서 하기 · 준비물 챙기기', view: '일정 보기', today: '오늘 일정 보기' },
     ended: '다녀온 여행', endedSub: '여행은 어땠나요? 다녀온 곳을 넣은 틀로 후기를 쉽게 쓸 수 있어요', review: '어라운드툴에 후기 남기기', again: '같은 곳으로 새 여행', replay: '일정 다시 보기',
     trips: n => `내 여행 ${n}개`, newTrip: '+ 새 여행', lock: '여러 여행 보관 · 지난 여행 기록은 회원 전용이에요', lockQ: '여러 여행 보관은 회원 전용이에요. 로그인하면 여행을 계속 저장할 수 있어요.',
     draftQ: '쓰던 후기가 있어요. 이 여행 후기 틀로 바꿀까요?', rvT: (name, nt) => `${name} ${nt} 여행 후기` },
@@ -185,7 +185,7 @@ ACT.myAgain = () => { const [a] = nextWeekend(), n = S.trip ? Math.max(0, Math.r
   if (typeof tripStash === 'function') { const keep = tripSnap(); tripList().unshift(Object.assign(keep, { id: 't' + Date.now().toString(36) + 'p' })); }
   S.trip.start = a; S.trip.end = ymd(e); S.plan = null; S.tripId = null; persist(); track('klink_my_again', {}); go('saved'); };
 /* 후기 틀: 제목·지역·날짜별 다녀온 곳을 채우고, 느낀 점을 적을 자리를 나눠 둔다. 여행 이야기 쓰기의 초안(story_draft)으로 넘긴다. */
-/* 2026-12-14 대표: 후기에는 실제로 간 곳만 — 고르는 창에서 날짜별 장소를 체크(저장한 곳은 미리 체크, K링크가 끼워 넣은 식사 장소 등은 비워 둠) */
+/* 2026-12-14 대표: 후기에는 실제로 간 곳만 — 고르는 창에서 날짜별 장소를 체크(담은 곳은 미리 체크, K링크가 끼워 넣은 식사 장소 등은 비워 둠) */
 const RV_T = {
   ko: { h: '후기에 넣을 곳 고르기', sub: '실제로 다녀온 곳만 체크해 주세요. 나중에 글에서 고칠 수도 있어요.', go: n => `고른 ${n}곳으로 후기 쓰기`, none: '간 곳 없이 쓰기', free: '(다녀온 곳을 직접 적어 주세요)' },
   en: { h: 'Pick places for your review', sub: 'Check only the places you actually visited. You can edit later.', go: n => `Write with ${n} places`, none: 'Write without places', free: '(write the places you visited)' },
@@ -220,9 +220,9 @@ ACT.myReview = () => {
     btn.onclick = () => { const pick = new Set(box().filter(x => x.checked).map(x => x.value)); closeModal(); reviewWrite(pick); };
   });
 };
-/* 2026-12-12 대표: 여행 기록 모두 지우기 — 이 기기에 저장된 K링크 기록(저장한 곳·일정·여행 목록·준비물)을 지워 처음 상태로 */
+/* 2026-12-12 대표: 여행 기록 모두 지우기 — 이 기기에 저장된 K링크 기록(담은 곳·일정·여행 목록·준비물)을 지워 처음 상태로 */
 const RESET_T = {
-  ko: { btn: '여행 기록 모두 지우기', sub: '저장한 곳·일정·여행 목록·준비물 체크를 이 기기에서 지우고 처음 상태로 돌아가요.', q: '이 기기의 K링크 여행 기록을 모두 지울까요?\n저장한 곳, 일정, 여행 목록, 준비물 체크가 사라지고 되돌릴 수 없어요.', done: '기록을 지웠어요' },
+  ko: { btn: '여행 기록 모두 지우기', sub: '담은 곳·일정·여행 목록·준비물 체크를 이 기기에서 지우고 처음 상태로 돌아가요.', q: '이 기기의 K링크 여행 기록을 모두 지울까요?\n담은 곳, 일정, 여행 목록, 준비물 체크가 사라지고 되돌릴 수 없어요.', done: '기록을 지웠어요' },
   en: { btn: 'Clear all trip data', sub: 'Removes saved places, plans, trip list and packing checks from this device.', q: 'Clear all K-Link trip data on this device?\nSaved places, plans, trip list and packing checks will be removed. This can’t be undone.', done: 'Trip data cleared' },
   ja: { btn: '旅行の記録をすべて消す', sub: '保存した場所・日程・旅行リスト・持ち物チェックをこの端末から消して最初の状態に戻します。', q: 'この端末のKリンクの旅行記録をすべて消しますか?\n保存した場所、日程、旅行リスト、持ち物チェックが消え、元に戻せません。', done: '記録を消しました' },
   zh: { btn: '清除全部旅行记录', sub: '从此设备删除已保存的地点、行程、旅行列表和行李清单，回到初始状态。', q: '要清除此设备上的全部K-Link旅行记录吗?\n已保存的地点、行程、旅行列表和行李清单将被删除，且无法恢复。', done: '记录已清除' }
@@ -400,7 +400,7 @@ ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el
       try { const b = budgetCalc(P); if (b.used || estOn(P)) body += `<p class="ks-bud"><b>${ppl()}명 예상 경비 약 ${esc(manShort(b.used))}</b><small>${esc(S.lang === 'ko' ? budNote(P) : t.est)}</small></p>`; } catch (e) {}
     } else {
       const ids = S.saved.filter(id => PBY[id]);
-      body = `<div class="ks-saved"><small>${esc(t.saved)}</small>${ids.slice(0, 6).map(id => `<button class="ks-pl" data-act="ksPlace" data-v="${id}">${cicon(PBY[id].c, 'sm')}<span>${esc(pn(id))}</span></button>`).join('')}${ids.length > 6 ? `<small>${esc(t.more(ids.length - 6))}</small>` : ''}</div>`;
+      body = `<div class="ks-saved">${ids.slice(0, 6).map(id => `<button class="ks-pl" data-act="ksPlace" data-v="${id}">${cicon(PBY[id].c, 'sm')}<span>${esc(pn(id))}</span></button>`).join('')}${ids.length > 6 ? `<small>${esc(t.more(ids.length - 6))}</small>` : ''}</div>`;
     }
     const acts = P && fresh ? `<button class="btn block" data-act="toPlanTab">${esc(t.view)}</button><button class="btn ghost block" data-act="toPrep">${esc(t.prep)}</button>` : `<button class="btn block ks-make" data-act="genPlan">${esc(t.make)}</button>`;
     return head + body + `<div class="ks-acts">${acts}</div>`;

@@ -3,9 +3,9 @@
 Object.assign(I18N.ko, {
   scopeKr: '국내', scopeKrSub: '3D 거리', scopeOv: '해외', scopeOvSub: n => `${n}개 도시`, citiesN: n => `${n}개 도시`,
   whereLead: '지역을 고르면 지도가 펼쳐져요. 국내는 구역을 누르면 3D 거리로 들어가고, 해외는 도시 지도에서 가고 싶은 곳을 저장해요.',
-  whereLeadOv: '도시를 고르면 지도가 펼쳐져요. 가고 싶은 곳을 ♥로 저장하면 날짜별 동선과 숙소 위치를 짜 드려요.',
+  whereLeadOv: '도시를 고르면 지도가 펼쳐져요. 가고 싶은 곳을 담으면 날짜별 동선과 숙소 위치를 짜 드려요.',
   ovNote: '해외 장소는 어라운드툴 여행 가이드에 나온 곳이에요. 위치는 대략적이고 운영 시간·요금은 현지에서 확인해 주세요. 해외 3D 거리는 준비 중이에요. 지도 경계 © OpenStreetMap 기여자.',
-  regionLeadOv: '핀이나 구역을 눌러 가고 싶은 곳을 저장하세요.', soon3dShort: '3D 거리 준비 중', soon3d: '해외 3D 거리는 준비 중이에요. 지금은 지도로 볼 수 있어요.',
+  regionLeadOv: '핀이나 구역을 눌러 가고 싶은 곳을 담으세요.', soon3dShort: '3D 거리 준비 중', soon3d: '해외 3D 거리는 준비 중이에요. 지금은 지도로 볼 수 있어요.',
   far: '근교', localCheck: '확인 필요', openMap: '구글 지도에서 위치 보기', estNote: '위치는 대략적이에요. 운영 시간·요금·휴무일은 방문 전에 공식 안내를 확인해 주세요.',
   tripLeadOv: c => `${c} 여행이에요. 현지 공항 도착·출국 시각을 알려 주시면 그 시간에 맞춰 일정을 짜요.`,
   tab_prep: '준비', mRailOv: '기차·버스', mFlightOv: '항공편', mAirportOv: '공항 이동', mCarOv: '차량·투어',
@@ -13,13 +13,13 @@ Object.assign(I18N.ko, {
   planNoteOv: '이동 시간은 거리로 계산한 예상치예요. 해외 장소의 운영 시간은 일반적인 기준으로 잡았으니 방문 전에 공식 안내를 확인해 주세요. 입장료·교통비는 현지 요금이라 합계에 넣지 않았어요.',
   toPrep: '여행 준비 보기', prepTitle: '여행 준비', prepLead: '떠나기 전에 필요한 계산과 확인할 것을 어라운드툴에서 모았어요.',
   prepTrip: '여행 가이드', prepTools: '계산기', prepGuides: '준비 가이드',
-  introP: '지도를 둘러보며 가고 싶은 곳을 저장하세요. 국내는 3D 거리에서, 해외는 도시 지도에서 고르면 거리와 운영 시간을 따져 날짜별 동선과 숙소 위치를 추천해 드려요.',
+  introP: '지도를 둘러보며 가고 싶은 곳을 담으세요. 국내는 3D 거리에서, 해외는 도시 지도에서 고르면 거리와 운영 시간을 따져 날짜별 동선과 숙소 위치를 추천해 드려요.',
   introStops: ['서울', '공주', '강원도', '부산', '제주도'], introSteps: ['국내·해외에서 여행지 고르기', '지도에서 관광지·맛집 저장', '날짜별 동선과 숙소 위치 추천', '여행 준비 계산기·가이드 연결'],
   atBy: 'K링크의 여행·맛집·준비 정보는 어라운드툴(aroundtool.com)의 여행 가이드, 맛집 기록, 계산기와 연결돼요. 새 글이 올라오면 여기에도 이어져요.'
 });
 Object.assign(I18N.zh, {
   scopeKr: '韩国', scopeKrSub: '3D 街区', scopeOv: '海外', scopeOvSub: n => `${n} 个城市`, citiesN: n => `${n} 个城市`,
-  whereLeadOv: '选择城市后会展开地图。用 ♥ 收藏想去的地方，我们会为你安排每天的路线和住宿区域。',
+  whereLeadOv: '选择城市后会展开地图。点“加入”选好想去的地方，我们会为你安排每天的路线和住宿区域。',
   ovNote: '海外地点来自 AroundTool 的旅行指南。位置为大致位置，营业时间和费用请在当地确认。海外 3D 街区正在准备中。地图边界 © OpenStreetMap 贡献者。',
   regionLeadOv: '点击图钉或区域，收藏想去的地方。', soon3dShort: '3D 街区准备中', soon3d: '海外 3D 街区正在准备中，目前可用地图查看。',
   far: '近郊', localCheck: '请在当地确认', openMap: '在 Google 地图中查看位置', estNote: '位置为大致位置。营业时间、费用和休息日请在出发前查看官方信息。',
@@ -34,7 +34,7 @@ Object.assign(I18N.zh, {
 });
 Object.assign(I18N.en, {
   scopeKr: 'Korea', scopeKrSub: '3D streets', scopeOv: 'Overseas', scopeOvSub: n => `${n} cities`, citiesN: n => `${n} ${n === 1 ? 'city' : 'cities'}`,
-  whereLeadOv: 'Pick a city to open its map. Save the places you like with ♥ and we will plan each day and suggest where to stay.',
+  whereLeadOv: 'Pick a city to open its map. Add the places you like and we will plan each day and suggest where to stay.',
   ovNote: 'Overseas places come from AroundTool travel guides. Pins are approximate; check hours and prices locally. 3D streets for overseas cities are coming soon. Map outlines © OpenStreetMap contributors.',
   regionLeadOv: 'Tap a pin or an area to save places you want to visit.', soon3dShort: '3D coming soon', soon3d: '3D streets for overseas cities are coming soon. Use the map for now.',
   far: 'Day trip', localCheck: 'Check locally', openMap: 'Open location in Google Maps', estNote: 'The pin is approximate. Please check official information for hours, prices and closing days before you go.',
@@ -49,7 +49,7 @@ Object.assign(I18N.en, {
 });
 Object.assign(I18N.ja, {
   scopeKr: '韓国', scopeKrSub: '3Dストリート', scopeOv: '海外', scopeOvSub: n => `${n}都市`, citiesN: n => `${n}都市`,
-  whereLeadOv: '都市を選ぶと地図が開きます。行きたい場所を♥で保存すると、日ごとのルートと宿泊エリアを提案します。',
+  whereLeadOv: '都市を選ぶと地図が開きます。行きたい場所を追加すると、日ごとのルートと宿泊エリアを提案します。',
   ovNote: '海外のスポットはAroundToolの旅行ガイドに掲載された場所です。位置はおおよそで、営業時間・料金は現地でご確認ください。海外の3Dストリートは準備中です。地図の境界 © OpenStreetMap contributors。',
   regionLeadOv: 'ピンやエリアをタップして、行きたい場所を保存してください。', soon3dShort: '3D準備中', soon3d: '海外の3Dストリートは準備中です。今は地図でご覧ください。',
   far: '近郊', localCheck: '現地で確認', openMap: 'Googleマップで場所を見る', estNote: '位置はおおよそです。営業時間・料金・定休日は出発前に公式情報をご確認ください。',
@@ -122,20 +122,20 @@ Object.assign(I18N.ko, {
   tripLeadHome: '출발역과 시각을 알려 주면 첫날·마지막 날 일정을 맞춰 드려요.',
   flightsHome: '출발·도착', flightsHomeSub: '집에서 가까운 역', fromSt: '출발역', fromT: '출발 시각', backSt: '돌아오는 역', backT: '돌아오는 시각',
   eFrom: ap => `${ap} 출발`, eBack: ap => `${ap} 도착`,
-  whereLead: '지역을 고르면 실제 지도가 펼쳐져요. 핀을 눌러 정보를 보고, 마음에 들면 ♥로 저장하세요.',
+  whereLead: '지역을 고르면 실제 지도가 펼쳐져요. 핀을 눌러 정보를 보고, 마음에 들면 담으세요.',
   regionLead: '핀을 누르면 자세히 볼 수 있어요.', regionLeadOv: '핀을 누르면 자세히 볼 수 있어요.',
-  pickDistrictSub: '구역별로 보기', distLead2d: '이 구역의 장소예요. 마음에 들면 ♥로 저장하세요.', distLead3d: '이 구역의 장소예요. 마음에 들면 ♥로 저장하세요.',
+  pickDistrictSub: '구역별로 보기', distLead2d: '이 구역의 장소예요. 마음에 들면 담으세요.', distLead3d: '이 구역의 장소예요. 마음에 들면 담으세요.',
   view3d: '3D로 보기', view2d: '평면으로 보기',
-  introP: '실제 지도에서 가고 싶은 곳을 저장하면, 거리와 운영 시간을 따져 날짜별 동선과 숙소 위치를 추천해요. 정보는 어라운드툴 여행 가이드·맛집 기록·명소 안내에서 와요.'
+  introP: '실제 지도에서 가고 싶은 곳을 담으면, 거리와 운영 시간을 따져 날짜별 동선과 숙소 위치를 추천해요. 정보는 어라운드툴 여행 가이드·맛집 기록·명소 안내에서 와요.'
 });
 Object.assign(I18N.zh, {
   scopeKrSub: '7 个地区', taxiShort: '出租车', tripLeadOvAny: '告诉我们目的地机场的到达和出发时间，就会安排好第一天和最后一天。', legend: '地图图标', apSubHome: '到车站', kindTitle: '是哪种旅行？', kinds: { kr: ['韩国国内游', '住在韩国 · 从火车站出发'], ov: ['出国旅行', '从韩国去海外城市 · 从机场到达开始'], visit: ['访问韩国', '从国外来韩国 · 从机场到达开始'] },
   tripLeadHome: '告诉我们出发车站和时间，就会安排好第一天和最后一天的行程。',
   flightsHome: '出发·返回', flightsHomeSub: '离家近的车站', fromSt: '出发车站', fromT: '出发时间', backSt: '返回车站', backT: '返回时间',
   eFrom: ap => `${ap} 出发`, eBack: ap => `到达 ${ap}`,
-  whereLead: '选择地区后会显示真实地图。点击图钉查看详情，喜欢就用 ♥ 收藏。',
+  whereLead: '选择地区后会显示真实地图。点击图钉查看详情，喜欢就点“加入”。',
   regionLead: '点击图钉查看详情。', regionLeadOv: '点击图钉查看详情。',
-  pickDistrictSub: '按区域查看', distLead2d: '这个区域的地点。喜欢就用 ♥ 收藏。', distLead3d: '这个区域的地点。喜欢就用 ♥ 收藏。',
+  pickDistrictSub: '按区域查看', distLead2d: '这个区域的地点。喜欢就点“加入”。', distLead3d: '这个区域的地点。喜欢就点“加入”。',
   view3d: '3D 查看', view2d: '平面查看',
   introP: '在真实地图上收藏想去的地方，我们会根据距离和营业时间推荐每天的路线和住宿区域。信息来自 AroundTool 的旅行指南、美食记录和景点介绍。'
 });
@@ -144,9 +144,9 @@ Object.assign(I18N.en, {
   tripLeadHome: 'Tell us your station and times and we will fit the first and last day.',
   flightsHome: 'Departure & return', flightsHomeSub: 'Your nearest station', fromSt: 'From', fromT: 'Leave at', backSt: 'Back to', backT: 'Back by',
   eFrom: ap => `Leave ${ap}`, eBack: ap => `Arrive ${ap}`,
-  whereLead: 'Pick a region to open a real map. Tap a pin for details and ♥ the places you like.',
+  whereLead: 'Pick a region to open a real map. Tap a pin for details and add the places you like.',
   regionLead: 'Tap a pin for details.', regionLeadOv: 'Tap a pin for details.',
-  pickDistrictSub: 'By area', distLead2d: 'Places in this area. ♥ the ones you like.', distLead3d: 'Places in this area. ♥ the ones you like.',
+  pickDistrictSub: 'By area', distLead2d: 'Places in this area. Add the ones you like.', distLead3d: 'Places in this area. Add the ones you like.',
   view3d: 'View in 3D', view2d: 'Flat view',
   introP: 'Save places on a real map and we plan daily routes and where to stay from distances and opening hours. Info comes from AroundTool travel guides, food notes and spot guides.'
 });
@@ -155,9 +155,9 @@ Object.assign(I18N.ja, {
   tripLeadHome: '出発駅と時刻を教えてくだされば、初日と最終日の日程を合わせます。',
   flightsHome: '出発・帰り', flightsHomeSub: '家から近い駅', fromSt: '出発駅', fromT: '出発時刻', backSt: '帰りの駅', backT: '帰りの到着時刻',
   eFrom: ap => `${ap} 出発`, eBack: ap => `${ap} 到着`,
-  whereLead: '地域を選ぶと実際の地図が開きます。ピンをタップして詳細を見て、気に入ったら♥で保存。',
+  whereLead: '地域を選ぶと実際の地図が開きます。ピンをタップして詳細を見て、気に入ったら「追加」。',
   regionLead: 'ピンをタップすると詳しく見られます。', regionLeadOv: 'ピンをタップすると詳しく見られます。',
-  pickDistrictSub: 'エリア別に見る', distLead2d: 'このエリアの場所です。気に入ったら♥で保存。', distLead3d: 'このエリアの場所です。気に入ったら♥で保存。',
+  pickDistrictSub: 'エリア別に見る', distLead2d: 'このエリアの場所です。気に入ったら「追加」。', distLead3d: 'このエリアの場所です。気に入ったら「追加」。',
   view3d: '3Dで見る', view2d: '平面で見る',
   introP: '実際の地図で行きたい場所を保存すると、距離と営業時間から日ごとのルートと宿泊エリアを提案します。情報はAroundToolの旅行ガイド・グルメ記録・スポット案内から。'
 });

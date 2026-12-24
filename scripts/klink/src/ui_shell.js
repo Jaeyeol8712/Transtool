@@ -30,7 +30,10 @@ function loadFonts() {
 }
 function toast(msg) { $$('.toast').forEach(t => t.remove()); const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); }
 const cicon = (c, cls = '') => `<span class="cicon ${cls}" style="background:${CATS[c].col};--cc:${CATS[c].col}">${catIcon(c)}</span>`;
-const heartBtn = id => `<button class="heart ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}" aria-label="${isSaved(id) ? T.unsave : T.save}">${isSaved(id) ? ICONS.heartF : ICONS.heart}</button>`;
+/* 12-24 K28 대표 확정: 담기 표시는 어디서나 '＋ 담기'·'✓ 담음'. 하트는 쓰지 않는다(여행 글의 '글 담아 두기'와 헷갈림) */
+const PICK_T = { ko: ['담기', '담음'], en: ['Add', 'Added'], zh: ['加入', '已加入'], ja: ['追加', '追加済'] };
+const pickIn = id => `${isSaved(id) ? ICONS.check : ICONS.plus}<span>${(PICK_T[S.lang] || PICK_T.en)[isSaved(id) ? 1 : 0]}</span>`;
+const heartBtn = id => `<button class="heart ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}" aria-label="${esc(pn(id))} ${(PICK_T[S.lang] || PICK_T.en)[isSaved(id) ? 1 : 0]}">${pickIn(id)}</button>`;
 
 /* ---------- shell ---------- */
 let app, panel, pin, stage;
@@ -223,14 +226,14 @@ function panelMap0() {
   if (lvl === 'korea') {
     const ov = S.ui.scope === 'ov';
     const card = r => { const L = PLACES.filter(p => p.r === r), f = L.filter(p => isSaved(p.id)).length;
-      return `<button class="k-rt" data-act="region" data-v="${r}"><b>${esc(rn(r))}</b>${f ? `<span class="hrt">♥ ${f}</span>` : ''}</button>`; };
+      return `<button class="k-rt" data-act="region" data-v="${r}"><b>${esc(rn(r))}</b>${f ? `<span class="hrt">✓ ${f}</span>` : ''}</button>`; };
     const seg = `<div class="segc scope" role="tablist"><button role="tab" class="${ov ? '' : 'on'}" data-act="scope" data-v="kr">${T.scopeKr}</button><button role="tab" class="${ov ? 'on' : ''}" data-act="scope" data-v="ov">${T.scopeOv}</button></div>`;
     /* 디자인 D1 (2026-12-05): 인기 지역은 사진 카드, 나머지는 윤곽 칩 */
     const TOPR = (ov ? ['tokyo', 'osaka', 'fukuoka', 'danang', 'bangkok', 'taipei', 'kyoto', 'cebu', 'hanoi', 'okinawa', 'sapporo', 'chiangmai'] : ['seoul', 'busan', 'jeju', 'gyeongju', 'gangneung', 'jeonju', 'yeosu', 'sokcho', 'tongyeong']).filter(r => REGIONS[r] && regionCover(r)).slice(0, 6);
     const ptxt = { ko: '곳', en: ' places', zh: '个地点', ja: 'か所' }[S.lang] || ' places';
     const pcard = r => { const ph = regionCover(r), n = PLACES.filter(p => p.r === r).length, f = PLACES.filter(p => p.r === r && isSaved(p.id)).length;
-      return `<button class="k-pc" data-act="region" data-v="${r}">${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy" decoding="async">` : ''}<span class="k-pc-t"><b>${esc(rn(r))}</b><small>${n}${ptxt}${f ? ` · ♥${f}` : ''}</small></span></button>`; };
-    const chip = r => { const f = PLACES.filter(p => p.r === r && isSaved(p.id)).length; return `<button class="k-rc" data-act="region" data-v="${r}">${ov ? '' : `<span class="k-rc-s">${Map2D.thumb(r)}</span>`}<b>${esc(rn(r))}</b>${f ? `<span class="hrt">♥${f}</span>` : ''}</button>`; };
+      return `<button class="k-pc" data-act="region" data-v="${r}">${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy" decoding="async">` : ''}<span class="k-pc-t"><b>${esc(rn(r))}</b><small>${n}${ptxt}${f ? ` · ✓${f}` : ''}</small></span></button>`; };
+    const chip = r => { const f = PLACES.filter(p => p.r === r && isSaved(p.id)).length; return `<button class="k-rc" data-act="region" data-v="${r}">${ov ? '' : `<span class="k-rc-s">${Map2D.thumb(r)}</span>`}<b>${esc(rn(r))}</b>${f ? `<span class="hrt">✓${f}</span>` : ''}</button>`; };
     const topHtml = `<div class="k-pcs">${TOPR.map(pcard).join('')}</div>`;
     /* 2026-12-19 대표: PC는 지도 검색창을 목록 위로, 지역 칩은 몇 개만 보이고 나머지는 '더 보기' (휴대폰은 검색창이 지도 위에 그대로) */
     const psearch = isDesk() ? `<label class="k-psearch">${ICONS.search}<input id="pq" type="search" placeholder="${esc(T.searchPh)}" autocomplete="off" enterkeyhint="search"></label><div class="k-psres" id="psres" hidden></div>` : '';
@@ -404,7 +407,7 @@ function placeDetail(id) {
     <p class="pdx-one"${sp ? ko : ''}>${esc(sp ? sp.one : pd(id))}</p>
     ${di >= 0 ? `<div class="banner" style="background:var(--green-soft);color:var(--green)">${ic('check')}<span>${T.inPlanDay(di + 1)}</span><button class="btn sm soft" data-act="gotoDay" data-v="${di}">${T.viewPlan}</button></div>` : ''}
     ${factsHtml}
-    <div class="pd-acts"><button class="btn ${isSaved(id) ? 'ghost' : ''}" data-save="${id}">${isSaved(id) ? ICONS.heartF : ICONS.heart}${isSaved(id) ? T.savedBtn : T.saveBtn}</button>
+    <div class="pd-acts"><button class="btn ${isSaved(id) ? 'ghost' : ''}" data-save="${id}">${isSaved(id) ? ICONS.check : ICONS.plus}${isSaved(id) ? T.savedBtn : T.saveBtn}</button>
       ${S.plan && di < 0 && S.plan.days.some(d => d.r === p.r) ? `<button class="btn ghost" data-act="addToPlan" data-v="${id}">${ICONS.plus}${T.addToPlan}</button>` : ''}
       <button class="btn ghost taxi" data-act="taxi" data-v="${id}" style="flex:0 0 auto" aria-label="${esc(T.taxiCard)}">${ICONS.taxi}<span>${T.taxiShort}</span></button></div>
     ${p.est ? `${ext(mapUrl(p), `${ICONS.pin}${T.openMap}`, 'btn ghost block maplink')}${sp ? '' : `<p class="note">${T.estNote}</p>`}` : ''}
@@ -456,13 +459,13 @@ function placeDetail2(id) {
   const cut1 = v => String(v || '').split(/\s*[·(]/)[0].trim(), wT = F_ && KOFF() ? factTr(cut1(F_.when), 'when') : '';
   const won = /^(.*?) ?(\d[\d,]*원(?:대|~)?)$/.exec((F_ && F_.fee) || '');
   const nums = p.shop ? [KOFF() ? [p.cost ? factTr(p.cost.toLocaleString() + '원', 'fee') : FACT_CHECK[S.lang] || FACT_CHECK.en, D.price] : won ? [won[2], won[1]] : ['확인 필요', D.price], [F.dur(p.h * 60), D.stay], [F_ ? (KOFF() ? factTr(F_.when, 'when') : F_.when) : bestL, D.when]]
-    : !F_ ? [[fee, D.fee], [F.dur(p.h * 60), D.stay], [bestL, D.when]]
-    : KOFF() ? [[factTr(cut1(F_.fee), 'fee'), D.fee], [factTr(cut1(F_.stay), 'stay') || F.dur(p.h * 60), D.stay], [!wT || wT === FACT_CHECK[S.lang] ? bestL : wT, D.when]]
-    : [[F_.fee, D.fee], [F_.stay, D.stay], [F_.when, D.when]];
+    : !F_ ? [[fee, p.c === 'cafe' ? D.price : D.fee], [F.dur(p.h * 60), D.stay], [bestL, D.when]]
+    : KOFF() ? [[factTr(cut1(F_.fee), 'fee'), (p.c === 'cafe' ? D.price : D.fee)], [factTr(cut1(F_.stay), 'stay') || F.dur(p.h * 60), D.stay], [!wT || wT === FACT_CHECK[S.lang] ? bestL : wT, D.when]]
+    : [[F_.fee, (p.c === 'cafe' ? D.price : D.fee)], [F_.stay, D.stay], [F_.when, D.when]];
   const tipL = sp && sp.tips && sp.tips.length ? (KOFF() ? ((window.__TIPS__ || {})[id] || []) : sp.tips) : [];
   const di = placeInPlan(id);
   const hph = (sp && sp.photo) || ((spotOf(id).s || {}).photo);   // 디자인 D3: 큰 대표 사진 + 분류·저장 버튼
-  const hero = hph ? `<figure class="p2-hero"><img src="${esc(hph.src)}" alt="${esc(hph.alt || pn(id))}" decoding="async"><span class="p2-hcat">${cicon(p.c, 'sm')}${esc(T.cats[p.c] || '')}</span><button class="p2-hsave k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}" aria-label="${esc(T.save || '저장')}">${isSaved(id) ? ICONS.heartF : ICONS.heart}</button><figcaption>${photoCredit(hph)}</figcaption></figure>` : '';
+  const hero = hph ? `<figure class="p2-hero"><img src="${esc(hph.src)}" alt="${esc(hph.alt || pn(id))}" decoding="async"><span class="p2-hcat">${cicon(p.c, 'sm')}${esc(T.cats[p.c] || '')}</span><button class="p2-hsave k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}" aria-label="${esc(pn(id))} ${(PICK_T[S.lang] || PICK_T.en)[isSaved(id) ? 1 : 0]}">${pickIn(id)}</button><figcaption>${photoCredit(hph)}</figcaption></figure>` : '';
   return `<div class="p2">${hero}
     <div class="p2-path"><button data-act="korea">${esc(isOv(p.r) ? countryName(REGIONS[p.r].cc) : T.korea)}</button> › <button data-act="region" data-v="${p.r}">${esc(rn(p.r))}</button> › <span>${esc(dn(p.dist))}</span></div>
     <h2 class="p2-name">${esc(pn(id))}</h2><p class="p2-one">${esc(pd(id))}</p>
@@ -471,7 +474,7 @@ function placeDetail2(id) {
     ${p.shop ? `<p class="p2-sub">${esc(KOFF() ? stationOf(p) : p.st)}${p.lo ? ` · ${LOC_CHECK[S.lang] || LOC_CHECK.en}` : ''}<br>${shopHours(p).replace(/ · /g, ', ').split(/(?<=,) /).filter(Boolean).map(x => `<span style="white-space:nowrap">${esc(x)}</span>`).join(' ')}</p>` : ''}
     <p class="p2-sub"${p.shop ? ' hidden' : ''}>${(p.shop ? [] : KOFF() ? [stationOf(p), F_ && F_.hours ? factTr(String(F_.hours).split(' · ')[0], 'hours') : offDay(p)] : [p.st || (F_ && F_.access), F_ && F_.hours ? String(F_.hours).split(' · ')[0] : offDay(p)]).filter(Boolean).map(esc).join(' · ')}</p>
     ${!KOFF() && sp && sp.see && sp.see.length ? `<div class="p2-see"><h3>볼거리</h3><ul>${sp.see.slice(0, 3).map(([a, b]) => `<li><b>${esc(a)}</b>${esc(String(b || ''))}</li>`).join('')}</ul></div>` : ''}
-    <div class="p2-acts"><button class="btn ghost k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}">${isSaved(id) ? ICONS.heartF : ICONS.heart}<span>${S.lang === 'ko' ? (p.shop ? '맛집 저장' : '여행지 저장') : esc(T.saveBtn)}</span></button></div>
+    <div class="p2-acts"><button class="btn ghost k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}">${isSaved(id) ? ICONS.check : ICONS.plus}<span>${esc(isSaved(id) ? T.savedBtn : T.saveBtn)}</span></button></div>
     ${navLinks(p)}
     ${nearHtml ? `<h3 class="p2-h">${esc(D.near)}</h3><div class="p2-nears">${nearHtml}</div>` : ''}
     ${KOFF() ? '' : p2Posts(lk)}
@@ -518,7 +521,7 @@ function areaDetail2() {
     <h2 class="p2-name">${esc(inD ? dn(did) : rn(r))}</h2><p class="p2-one">${esc(inD ? `${rn(r)} · ${dn(did)}` : tr4(REGION_TAG[r]))}</p>
     ${nearHtml ? `<h3 class="p2-h">추천 여행지</h3><div class="p2-nears">${nearHtml}</div>` : ''}
     <div class="p2-nums">${nums.map(([v, k]) => `<div><b>${esc(v)}</b><small>${k}</small></div>`).join('')}</div>
-    <div class="p2-acts"><button class="btn ghost k-save" data-act="tab" data-v="saved">${ICONS.heart}<span>${S.lang === 'ko' ? '여행지 저장' : T.saveBtn}</span></button></div>
+    <div class="p2-acts"><button class="btn ghost k-save" data-act="tab" data-v="saved">${ICONS.plus}<span>${esc(T.saveBtn)}</span></button></div>
     <h3 class="p2-h p2-line">어라운드툴에서 보기</h3>
     ${items.map(([k, tag, t, d]) => `<button class="p2-it" onclick="a2Pop('${k}','${key}')"><span class="p2-tag">${tag}</span><span class="tx"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="p2-ar">›</span></button>`).join('')}
     ${more}</div>`;

@@ -140,7 +140,7 @@ const MapGL = (() => {
     ctx = opts || {}; mode = 'korea';
     run(inst => { clear(inst); set3dRaw(inst, false);
       for (const r of KR_IDS) { const n = PLACES.filter(x => x.r === r).length, f = S.saved.filter(id => PBY[id].r === r).length;
-        marker(inst, REGIONS[r].lng, REGIONS[r].lat, mkEl('button', 'g-reg', `<i></i><span>${esc(rn(r))}<small>${T.spots(n)}${f ? ` · <span class="hrt">♥${f}</span>` : ''}</small></span>`, () => ctx.onRegion(r)), 'left', [-9, 0]).getElement().dataset.p = regPri(r), inst.markers[inst.markers.length - 1].getElement().dataset.r = r; }
+        marker(inst, REGIONS[r].lng, REGIONS[r].lat, mkEl('button', 'g-reg', `<i></i><span>${esc(rn(r))}<small>${T.spots(n)}${f ? ` · <span class="hrt">✓${f}</span>` : ''}</small></span>`, () => ctx.onRegion(r)), 'left', [-9, 0]).getElement().dataset.p = regPri(r), inst.markers[inst.markers.length - 1].getElement().dataset.r = r; }
       fit([[124.9, 33.1], [130.9, 38.4]], 7.2, 0); labelVis(); startDeclutter(inst); });
   }
   /* ---------- 해외 전체 ---------- */
@@ -150,7 +150,7 @@ const MapGL = (() => {
     ctx = opts || {}; mode = 'world';
     run(inst => { clear(inst); set3dRaw(inst, false);
       for (const r of OV_IDS) { const f = S.saved.filter(id => PBY[id].r === r).length;
-        marker(inst, REGIONS[r].lng, REGIONS[r].lat, mkEl('button', 'g-reg sm' + (OV_TOP.has(r) || f ? '' : ' minor'), `<i></i><span>${esc(rn(r))}${f ? `<small><span class="hrt">♥${f}</span></small>` : ''}</span>`, () => ctx.onRegion(r)), 'left', [-7, 0]).getElement().dataset.p = regPri(r), inst.markers[inst.markers.length - 1].getElement().dataset.r = r; }
+        marker(inst, REGIONS[r].lng, REGIONS[r].lat, mkEl('button', 'g-reg sm' + (OV_TOP.has(r) || f ? '' : ' minor'), `<i></i><span>${esc(rn(r))}${f ? `<small><span class="hrt">✓${f}</span></small>` : ''}</span>`, () => ctx.onRegion(r)), 'left', [-7, 0]).getElement().dataset.p = regPri(r), inst.markers[inst.markers.length - 1].getElement().dataset.r = r; }
       fit(OV_IDS.map(r => [REGIONS[r].lng, REGIONS[r].lat]), 6, 0); labelVis(); startDeclutter(inst); });
   }
   /* ---------- 지역·구역 ---------- */
@@ -171,8 +171,8 @@ const MapGL = (() => {
     for (const p of list) {
       const sel = p.id === ctx.sel, sv = isSaved(p.id);
       const ph = typeof spotOf === 'function' ? ((spotOf(p.id) || {}).s || {}).photo : null;   // 2026-12-07 리디자인: 사진이 있는 곳은 사진 핀
-      const el = ph && ph.src ? mkEl('button', 'g-pin g-ph' + (sel ? ' on' : '') + (sv ? ' saved' : ''), `<span class="d" style="--c:${CATS[p.c].col}"><img src="${esc(ph.src)}" alt="" loading="lazy" decoding="async">${sv ? '<em>♥</em>' : ''}</span><span class="lb">${esc(pn(p.id))}</span>`, () => ctx.onPlace && ctx.onPlace(p.id))
-        : mkEl('button', 'g-pin' + (sel ? ' on' : '') + (sv ? ' saved' : ''), `<span class="d" style="--c:${CATS[p.c].col}">${catIcon(p.c)}${sv ? '<em>♥</em>' : ''}</span><span class="lb">${esc(pn(p.id))}</span>`, () => ctx.onPlace && ctx.onPlace(p.id));
+      const el = ph && ph.src ? mkEl('button', 'g-pin g-ph' + (sel ? ' on' : '') + (sv ? ' saved' : ''), `<span class="d" style="--c:${CATS[p.c].col}"><img src="${esc(ph.src)}" alt="" loading="lazy" decoding="async">${sv ? '<em>✓</em>' : ''}</span><span class="lb">${esc(pn(p.id))}</span>`, () => ctx.onPlace && ctx.onPlace(p.id))
+        : mkEl('button', 'g-pin' + (sel ? ' on' : '') + (sv ? ' saved' : ''), `<span class="d" style="--c:${CATS[p.c].col}">${catIcon(p.c)}${sv ? '<em>✓</em>' : ''}</span><span class="lb">${esc(pn(p.id))}</span>`, () => ctx.onPlace && ctx.onPlace(p.id));
       el.setAttribute('aria-label', pn(p.id));
       const mk = marker(inst, p.lng, p.lat, el, 'top', [0, ph && ph.src ? -24 : -15]); mk._p = p; mk._fix = sel || sv; mk.getElement().setAttribute('aria-label', pn(p.id)); if (sel) mk.getElement().style.zIndex = 5; else if (sv) mk.getElement().style.zIndex = 3;
     }
@@ -184,7 +184,7 @@ const MapGL = (() => {
     }
     labelVis(); clusterPins(inst);
   }
-  /* 2026-12-07 묶음 핀: 화면에서 46px 안에 겹치는 핀은 하나로 묶고 개수를 보여 준다. 누르면 그 묶음으로 확대. 고른 곳·저장한 곳은 묶지 않는다 */
+  /* 2026-12-07 묶음 핀: 화면에서 46px 안에 겹치는 핀은 하나로 묶고 개수를 보여 준다. 누르면 그 묶음으로 확대. 고른 곳·담은 곳은 묶지 않는다 */
   function clusterPins(inst) {
     (inst.cl || []).forEach(m => m.remove()); inst.cl = [];
     const ms = inst.markers.filter(m => m._p); ms.forEach(m => { m.getElement().style.display = ''; });

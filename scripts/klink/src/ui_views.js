@@ -12,7 +12,7 @@ function needDays() {
   return { mins, days: mins / per };
 }
 function panelSaved() {
-  if (!S.saved.length) return `<h1 class="h1">${T.savedTitle}</h1><div class="empty" style="margin-top:20px">${emptyArt('heart')}<b>${T.savedEmptyH}</b>${T.savedEmpty}<div style="margin-top:16px"><button class="btn" data-act="toMap">${ICONS.map}${T.exploreMap}</button></div></div>`;
+  if (!S.saved.length) return `<h1 class="h1">${T.savedTitle}</h1><div class="empty" style="margin-top:20px">${emptyArt('plus')}<b>${T.savedEmptyH}</b>${T.savedEmpty}<div style="margin-top:16px"><button class="btn" data-act="toMap">${ICONS.map}${T.exploreMap}</button></div></div>`;
   const order = tripOrder(), nd = needDays(), n = tripDates().length, ratio = clamp(nd.days / n, 0, 1.4);
   const sig = S.plan && S.plan.sig === planSig();
   return `<h1 class="h1">${T.savedTitle} <span class="muted" style="font-family:var(--sans);font-weight:var(--w2)">${S.saved.length}</span></h1><p class="lead">${T.savedLead}</p>

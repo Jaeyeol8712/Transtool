@@ -2047,6 +2047,16 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 .k-undo{bottom:calc(var(--tabbar) + var(--safe-b) + 84px)}
 @media (min-width:980px){.k-undo{bottom:28px}}
 
+/* 12-24 K28: 담기 표시 하나로 — 목록·사진 위·장소 화면 */
+.heart,.app.t-saved .prow .heart,.p2-hsave,.p2-hero .p2-hsave{display:inline-flex;align-items:center;justify-content:center;gap:3px;width:auto!important;height:36px;min-width:0;padding:0 9px;border-radius:999px;background:var(--white);color:var(--k-pick,#1D4ED8);border:1px solid #C9D7FB;font-size:var(--f4);font-weight:var(--w2);white-space:nowrap;box-shadow:none;position:relative;flex:none}
+.p2-hsave,.p2-hero .p2-hsave{position:absolute}
+.heart svg,.app.t-saved .prow .heart svg,.p2-hsave svg,.p2-hero .p2-hsave svg{width:14px;height:14px;stroke-width:2.6;color:inherit;stroke:currentColor;fill:none!important}
+.heart.on,.app.t-saved .prow .heart.on,.p2-hsave.on,.p2-hero .p2-hsave.on{background:#1D4ED8!important;color:#fff!important;border-color:#1D4ED8!important}
+.p2-hsave.on svg,.p2-hero .p2-hsave.on svg{color:#fff!important;stroke:#fff;fill:none!important}
+.heart::after{content:"";position:absolute;inset:-5px}
+.p2-acts .k-save,.p2-acts .k-save svg{color:#1D4ED8}.k-save.on{border-color:#C9D7FB!important;color:#1D4ED8!important}.k-save.on svg{color:#1D4ED8!important;fill:none}
+.hrt,.m-label .hrt,.w-label .hrt,.k-rt .hrt,.k-rc .hrt{color:#1D4ED8;font-weight:var(--w2)}.g-pin .d em{background:#1D4ED8}
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zj3h69kfyh");</script>
@@ -2135,14 +2145,14 @@ I18N.ko = {
   nights: n => n <= 1 ? '당일치기' : `${n - 1}박 ${n}일`, nightsOnly: n => `${n}박`, ppl: n => `${n}명`, day: n => `${n}일차`, daysN: n => `${n}일`, spots: n => `${n}곳`, districtsN: n => `${n}개 구역`,
   always: '24시간', nextDay: '(다음 날)', closedOn: s => `${s}요일 휴무`, openDaily: '연중무휴', usually: d => `보통 ${d}`, perPerson: m => `1인 ${m}`, perGroup: m => `일행 ${m}`, free: '무료', aboutH: h => `약 ${h}시간`,
   tab_map: '지도', tab_saved: '저장', tab_plan: '일정', tab_book: '예약',
-  save: '저장하기', unsave: '저장 취소', saved1: '일정에 담았어요', unsaved1: '담은 곳에서 뺐어요', savedBtn: '담았어요', saveBtn: '일정에 담기',
+  save: '담기', unsave: '담기 취소', saved1: '일정에 담았어요', unsaved1: '담은 곳에서 뺐어요', savedBtn: '담음', saveBtn: '일정에 담기',
   korea: '대한민국', searchPh: '장소·지역 검색', close: '닫기', cancel: '취소', more: '더보기', up: '위로', down: '아래로',
   loading3d: '3D 거리를 불러오는 중', no3d: '이 기기에서는 3D를 열 수 없어 2D 지도로 보여드려요', resetView: '처음 시점', view2d: '2D 지도로 보기', view3d: '3D 거리로 보기',
   hint3d: '건물을 누르면 캐릭터가 걸어가요 · 두 손가락으로 돌리기', noResult: q => `'${q}'에 맞는 곳이 없어요.`,
   cats: { my: '내가 넣은 곳', palace: '역사·문화', food: '맛집', skin: '피부·뷰티', shop: '쇼핑', cafe: '카페', kpop: 'K-POP', night: '야경', nature: '자연·바다', fun: '테마파크·체험' },
   where: '어디로 떠날까요?', whereLead: '지역을 고르면 지도가 펼쳐져요. 구역을 누르면 3D 거리로 들어가 마음에 드는 곳을 저장할 수 있어요.',
   regionLead: '구역을 누르면 3D 거리로 들어가요.', pickDistrict: '구역 둘러보기', pickDistrictSub: '3D 거리', inDistrict: '이 구역의 장소', allPlaces: '모든 장소', all: '전체', noneFilter: '이 조건에 맞는 곳이 없어요.',
-  distLead3d: '건물을 누르면 자세히 볼 수 있어요. 마음에 들면 ♥로 저장하세요.', distLead2d: '핀을 누르면 자세히 볼 수 있어요.',
+  distLead3d: '건물을 누르면 자세히 볼 수 있어요. 마음에 들면 담으세요.', distLead2d: '핀을 누르면 자세히 볼 수 있어요.',
   needRsv: '예약 필요', noRsv: '예약 없이 방문', bestNight: '야경', bestAm: '오전 추천',
   fHours: '영업 시간', fStay: '머무는 시간', fPrice: '비용', fRsv: '예약', fWhere: '가는 방법', fSeason: '운영 기간', season: (a, b) => a === b ? `${a}월에만 운영해요` : `${a}~${b}월에만 운영해요`,
   bestAmL: '오전에 가면 덜 붐비고 여유로워요.', bestEveL: '해 질 무렵에 가면 가장 예뻐요.', bestNightL: '해가 진 뒤 야경이 가장 좋아요.',
@@ -2154,26 +2164,26 @@ I18N.ko = {
   who: '인원', parties: ['혼자', '친구', '연인', '가족'], budget: '1인 예산', budgetSub: '숙박·항공 제외',
   budgets: [['실속', '50만 원 이하'], ['보통', '50~100만 원'], ['넉넉', '100만 원 이상']], pace: '하루 일정 강도', paces: [['여유롭게', '10시 출발'], ['보통', '9시 반 출발'], ['알차게', '9시 출발']],
   interests: '관심사', multi: '여러 개 선택', name: '이름', nameSub: '일정표에 표시돼요', guest: '여행자', saveTrip: '저장하기', tripSaved: '여행 정보를 저장했어요',
-  introH: '어딜 가나 가볍게,<br>여행을 엽니다.', introP: '한국 지도를 둘러보고, 3D 거리에서 마음에 드는 곳을 저장하세요. 저장한 곳의 영업시간과 거리를 따져 날짜별 최적 동선과 숙소를 추천해 드려요.',
+  introH: '어딜 가나 가볍게,<br>여행을 엽니다.', introP: '한국 지도를 둘러보고, 3D 거리에서 마음에 드는 곳을 저장하세요. 담은 곳의 영업시간과 거리를 따져 날짜별 최적 동선과 숙소를 추천해 드려요.',
   introStops: ['서울', '경주', '부산', '제주'], introSteps: ['지도에서 지역과 구역 고르기', '3D 거리에서 관광지·맛집 저장', '날짜별 최적 동선과 숙소 추천', '맛집·병원 예약과 통역 가이드'], introGo: '시작하기',
-  savedTitle: '저장한 곳', savedEmptyH: '아직 저장한 곳이 없어요', savedEmpty: '지도에서 건물이나 핀을 누르고 ♥를 눌러 보세요.', exploreMap: '지도에서 둘러보기',
-  savedLead: '저장한 곳을 바탕으로 날짜별 동선과 숙소를 짜 드려요.', needDays: x => { const v = +x; return v <= 1 ? '하루면 충분해요' : `${Math.floor(v)}~${Math.ceil(v)}일이면 충분해요`; }, tripDays: n => `여행 ${n}일`, tooMany: '여행 기간보다 많아요. 일정을 짜면 들어가지 못한 곳은 따로 알려 드려요.',
-  regionOrder: '지역 순서', orderManual: '직접 정한 순서', orderAuto: '공항에 맞춘 자동 순서', orderReset: '자동 순서로 되돌리기', replan: '일정 다시 짜기', makePlan: n => `저장한 ${n}곳으로 일정 짜기`,
+  savedTitle: '담은 곳', savedEmptyH: '아직 담은 곳이 없어요', savedEmpty: '지도에서 건물이나 핀을 누르고 ‘담기’를 눌러 보세요.', exploreMap: '지도에서 둘러보기',
+  savedLead: '담은 곳을 바탕으로 날짜별 동선과 숙소를 짜 드려요.', needDays: x => { const v = +x; return v <= 1 ? '하루면 충분해요' : `${Math.floor(v)}~${Math.ceil(v)}일이면 충분해요`; }, tripDays: n => `여행 ${n}일`, tooMany: '여행 기간보다 많아요. 일정을 짜면 들어가지 못한 곳은 따로 알려 드려요.',
+  regionOrder: '지역 순서', orderManual: '직접 정한 순서', orderAuto: '공항에 맞춘 자동 순서', orderReset: '자동 순서로 되돌리기', replan: '일정 다시 짜기', makePlan: n => `담은 ${n}곳으로 일정 짜기`,
   mWalk: '도보', mSubway: '지하철', mTaxi: '택시', mCar: '택시·차량', mRail: 'KTX·기차', mFlight: '국내선', mAirport: '공항철도·리무진',
   eArrive: ap => `${ap} 도착 · 입국 심사`, eCheckout: s => `${s} 숙소 체크아웃`, eTransfer: r => `${r}${koRo(r)} 이동`, eDrop: s => `${s} 숙소에 짐 맡기기`, ePickup: s => `${s} 숙소에서 짐 찾기`,
   eStart: s => `${s} 숙소에서 출발`, eEnd: s => `${s} 숙소 도착`, eDepart: ap => `${ap} 도착 · 출국`, genericLunch: '근처 식당에서 점심', genericDinner: '근처 식당에서 저녁',
   fWait: m => `문 열 때까지 ${m}분`, fClosed: '이날은 휴무예요', fSeasonOff: '운영 기간이 아니에요', fShut: '도착 시간에 문을 닫아요', fLate: '마감 전에 다 못 볼 수 있어요', fNight: '저녁에 가면 더 좋아요', fEve: '해 질 무렵 추천', fSug: '추천 식당', fFree: d => `자유 시간 ${d}`, fDepLate: '출국 시간이 빠듯해요',
   lunch: '점심', dinner: '저녁',
-  planTitle: '내 일정', planEmptyH: '저장한 곳이 아직 없어요', planEmpty: '지도에서 가고 싶은 곳을 저장하면 날짜별 동선을 짜 드려요.', planReadyH: n => `저장한 ${n}곳으로 일정을 짤 수 있어요`, planReady: '영업시간, 휴무일, 이동 거리를 따져 최적의 순서를 만들어요.',
-  replanShort: '다시 짜기', stale: '저장한 곳이나 여행 정보가 바뀌었어요.', farDep: (r, d) => `${r}에서 출국 공항까지 ${d} 걸려요. 출국 공항을 바꾸거나 지역 순서를 바꿔 보세요.`, editTrip: '여행 정보',
-  staysTitle: '추천 숙소', staysSub: '저장한 곳까지 이동이 가장 짧은 곳', stayFor: (r, range, n) => `${r} · ${range}${n ? ` · ${n}박` : ''}`, dayRange: (a, b) => a === b ? `${a}일차` : `${a}~${b}일차`, changeStay: '숙소 위치 바꾸기',
-  avgMin: m => `평균 ${m}분`, avgMinSub: '저장한 곳까지', nearN: (a, b) => `${b}곳 중 ${a}곳`, nearSub: '20분 안에 갈 수 있어요', stationSub: '가까운 역', apMin: (ap, d) => `${ap} ${d}`, apSub: '공항까지',
+  planTitle: '내 일정', planEmptyH: '담은 곳이 아직 없어요', planEmpty: '지도에서 가고 싶은 곳을 담으면 날짜별 동선을 짜 드려요.', planReadyH: n => `담은 ${n}곳으로 일정을 짤 수 있어요`, planReady: '영업시간, 휴무일, 이동 거리를 따져 최적의 순서를 만들어요.',
+  replanShort: '다시 짜기', stale: '담은 곳이나 여행 정보가 바뀌었어요.', farDep: (r, d) => `${r}에서 출국 공항까지 ${d} 걸려요. 출국 공항을 바꾸거나 지역 순서를 바꿔 보세요.`, editTrip: '여행 정보',
+  staysTitle: '추천 숙소', staysSub: '담은 곳까지 이동이 가장 짧은 곳', stayFor: (r, range, n) => `${r} · ${range}${n ? ` · ${n}박` : ''}`, dayRange: (a, b) => a === b ? `${a}일차` : `${a}~${b}일차`, changeStay: '숙소 위치 바꾸기',
+  avgMin: m => `평균 ${m}분`, avgMinSub: '담은 곳까지', nearN: (a, b) => `${b}곳 중 ${a}곳`, nearSub: '20분 안에 갈 수 있어요', stationSub: '가까운 역', apMin: (ap, d) => `${ap} ${d}`, apSub: '공항까지',
   priceBand: (a, b) => b ? `1박 ${a}만~${b}만 원대` : `1박 ${a}만 원 이상`, priceSub: t => `'${t}' 예산 기준 예상 요금 · 날짜에 따라 달라요`, stayManual: '직접 고른 숙소예요.', stayAuto: '추천으로 되돌리기',
   byDay: '날짜별 일정', byDaySub: '순서는 ⋯에서 바꿀 수 있어요', daySum: (n, mv, c) => `${n}곳 · 이동 ${mv} · 1인 약 ${c}`, optimize: '이 날 동선 다시 최적화', addStop: '장소 추가',
   unsched: '일정에 못 넣은 곳', unschedSub: '원하는 날에 직접 넣을 수 있어요', why: { nodays: '여행 날짜가 부족해요', season: '여행 기간에 운영하지 않아요', closed: '여행 날짜에 모두 휴무예요', full: '하루 일정이 꽉 찼어요', meals: '식사 자리가 모자라요', removed: '일정에서 뺐어요' }, putIn: '넣기',
   totalPP: '1인 예상 비용 (숙박 제외)', totalMove: '전체 이동 시간', planNote: '이동 시간과 비용은 거리로 계산한 예상치예요. 예약 단계에서 직원이 휴무일과 예약 가능 여부를 다시 확인해요.', toBook: '예약·동행 고르기', planned: '일정을 짰어요',
   mUp: '위로 옮기기', mDown: '아래로 옮기기', mSwap: '다른 식당으로 바꾸기', noOther: '근처에 다른 식당이 없어요', mMoveTo: n => `${n}일차로 옮기기`, movedTo: n => `${n}일차로 옮겼어요`, mRemove: '일정에서 빼기', optimized: '동선을 다시 정리했어요',
-  addStopT: n => `${n}일차에 장소 추가`, addStopLead: '저장했지만 일정에 없는 곳이에요.', addStopNone: '추가할 수 있는 저장 장소가 없어요.', findMore: '지도에서 찾기',
+  addStopT: n => `${n}일차에 장소 추가`, addStopLead: '담았지만 일정에 없는 곳이에요.', addStopNone: '추가할 수 있는 담은 곳이 없어요.', findMore: '지도에서 찾기',
   copyTxt: '일정 텍스트 복사', copied: '복사했어요',
 };
 I18N.zh = {
@@ -2191,7 +2201,7 @@ I18N.zh = {
   cats: { my: '自己添加', palace: '历史·文化', food: '美食', skin: '皮肤·美容', shop: '购物', cafe: '咖啡馆', kpop: 'K-POP', night: '夜景', nature: '自然·海边', fun: '主题乐园·体验' },
   where: '想去哪里？', whereLead: '选择地区就会展开地图。点击区域即可进入 3D 街区，收藏喜欢的地方。',
   regionLead: '点击区域即可进入 3D 街区。', pickDistrict: '逛逛各区域', pickDistrictSub: '3D 街区', inDistrict: '这个区域的地点', allPlaces: '全部地点', all: '全部', noneFilter: '没有符合条件的地点。',
-  distLead3d: '点击建筑查看详情，喜欢就用 ♥ 收藏。', distLead2d: '点击图钉查看详情。',
+  distLead3d: '点击建筑查看详情，喜欢就点“加入”。', distLead2d: '点击图钉查看详情。',
   needRsv: '需要预约', noRsv: '无需预约', bestNight: '夜景', bestAm: '建议上午',
   fHours: '营业时间', fStay: '游玩时长', fPrice: '费用', fRsv: '预约', fWhere: '怎么去', fSeason: '开放期间', season: (a, b) => a === b ? `仅 ${a} 月开放` : `仅 ${a}~${b} 月开放`,
   bestAmL: '上午去人少，更从容。', bestEveL: '傍晚日落时分最美。', bestNightL: '天黑后的夜景最好看。',
@@ -2205,7 +2215,7 @@ I18N.zh = {
   interests: '兴趣', multi: '可多选', name: '称呼', nameSub: '显示在行程表上', guest: '旅客', saveTrip: '保存', tripSaved: '已保存旅行信息',
   introH: '无论去哪都轻松，<br>开启你的旅行。', introP: '浏览韩国地图，在 3D 街区收藏喜欢的地方。我们会根据营业时间和距离，为你推荐每天的最佳路线和住宿。',
   introStops: ['首尔', '庆州', '釜山', '济州'], introSteps: ['在地图上选择地区和区域', '在 3D 街区收藏景点和美食', '推荐每天的最佳路线和住宿', '餐厅、医院预约和翻译导游'], introGo: '开始',
-  savedTitle: '我的收藏', savedEmptyH: '还没有收藏', savedEmpty: '在地图上点击建筑或图钉，再点 ♥ 收藏吧。', exploreMap: '去地图看看',
+  savedTitle: '我的收藏', savedEmptyH: '还没有收藏', savedEmpty: '在地图上点击建筑或图钉，再点“加入”吧。', exploreMap: '去地图看看',
   savedLead: '我们会根据你的收藏安排每天的路线和住宿。', needDays: x => `大约需要 ${x} 天`, tripDays: n => `旅行 ${n} 天`, tooMany: '比旅行天数多。规划后会单独列出放不进去的地点。',
   regionOrder: '地区顺序', orderManual: '手动排序', orderAuto: '按机场自动排序', orderReset: '恢复自动排序', replan: '重新规划行程', makePlan: n => `用 ${n} 个收藏规划行程`,
   mWalk: '步行', mSubway: '地铁', mTaxi: '出租车', mCar: '出租车·汽车', mRail: 'KTX·火车', mFlight: '国内航班', mAirport: '机场快线·大巴',
@@ -2240,7 +2250,7 @@ I18N.en = {
   cats: { my: 'Added by you', palace: 'History & culture', food: 'Food', skin: 'Skin & beauty', shop: 'Shopping', cafe: 'Cafés', kpop: 'K-pop', night: 'Night views', nature: 'Nature & sea', fun: 'Theme parks & fun' },
   where: 'Where to?', whereLead: 'Pick a region to open its map. Tap an area to walk its streets in 3D and save the places you like.',
   regionLead: 'Tap an area to walk it in 3D.', pickDistrict: 'Explore an area', pickDistrictSub: '3D streets', inDistrict: 'Places in this area', allPlaces: 'All places', all: 'All', noneFilter: 'Nothing matches this filter.',
-  distLead3d: 'Tap a building for details, then ♥ to save it.', distLead2d: 'Tap a pin for details.',
+  distLead3d: 'Tap a building for details, then tap Add.', distLead2d: 'Tap a pin for details.',
   needRsv: 'Booking needed', noRsv: 'Walk in', bestNight: 'Night view', bestAm: 'Go early',
   fHours: 'Hours', fStay: 'Time needed', fPrice: 'Cost', fRsv: 'Booking', fWhere: 'Getting there', fSeason: 'Season', season: (a, b) => a === b ? `Runs in ${MON[a - 1]} only` : `Runs ${MON[a - 1]}–${MON[b - 1]} only`,
   bestAmL: 'Go in the morning for fewer crowds.', bestEveL: 'Best around sunset.', bestNightL: 'Best after dark, when it lights up.',
@@ -2254,7 +2264,7 @@ I18N.en = {
   interests: 'Interests', multi: 'Pick any', name: 'Name', nameSub: 'Shown on your plan', guest: 'Traveller', saveTrip: 'Save', tripSaved: 'Trip details saved',
   introH: 'Go anywhere, lightly.<br>Your trip opens here.', introP: 'Browse the map of Korea and save what you like as you walk 3D streets. We check opening hours and distances to suggest the best route for each day and where to stay.',
   introStops: ['Seoul', 'Gyeongju', 'Busan', 'Jeju'], introSteps: ['Pick a region and an area on the map', 'Save sights and food in 3D streets', 'Get the best daily routes and stays', 'Book restaurants, clinics and a guide'], introGo: 'Get started',
-  savedTitle: 'Saved places', savedEmptyH: 'Nothing saved yet', savedEmpty: 'Tap a building or pin on the map, then tap ♥.', exploreMap: 'Explore the map',
+  savedTitle: 'Saved places', savedEmptyH: 'Nothing saved yet', savedEmpty: 'Tap a building or pin on the map, then tap Add.', exploreMap: 'Explore the map',
   savedLead: "We'll plan daily routes and stays around the places you saved.", needDays: x => `About ${x} days to see it all`, tripDays: n => `${n}-day trip`, tooMany: "That's more than your trip allows. We'll list anything that doesn't fit.",
   regionOrder: 'Region order', orderManual: 'Your order', orderAuto: 'Auto, based on airports', orderReset: 'Back to auto order', replan: 'Replan my trip', makePlan: n => `Plan with ${n} saved`,
   mWalk: 'Walk', mSubway: 'Subway', mTaxi: 'Taxi', mCar: 'Taxi or car', mRail: 'KTX train', mFlight: 'Domestic flight', mAirport: 'Airport rail or bus',
@@ -2289,7 +2299,7 @@ I18N.ja = {
   cats: { my: '自分で追加', palace: '歴史・文化', food: 'グルメ', skin: '肌・美容', shop: 'ショッピング', cafe: 'カフェ', kpop: 'K-POP', night: '夜景', nature: '自然・海', fun: 'テーマパーク・体験' },
   where: 'どこへ行きますか？', whereLead: '地域を選ぶと地図が開きます。エリアをタップすると3Dの街に入り、気に入った場所を保存できます。',
   regionLead: 'エリアをタップすると3Dの街に入れます。', pickDistrict: 'エリアを歩く', pickDistrictSub: '3Dの街', inDistrict: 'このエリアの場所', allPlaces: 'すべての場所', all: 'すべて', noneFilter: 'この条件に合う場所はありません。',
-  distLead3d: '建物をタップすると詳しく見られます。気に入ったら♥で保存しましょう。', distLead2d: 'ピンをタップすると詳しく見られます。',
+  distLead3d: '建物をタップすると詳しく見られます。気に入ったら「追加」しましょう。', distLead2d: 'ピンをタップすると詳しく見られます。',
   needRsv: '要予約', noRsv: '予約なしでOK', bestNight: '夜景', bestAm: '午前がおすすめ',
   fHours: '営業時間', fStay: '所要時間', fPrice: '費用', fRsv: '予約', fWhere: '行き方', fSeason: '運営期間', season: (a, b) => a === b ? `${a}月のみ運営` : `${a}〜${b}月のみ運営`,
   bestAmL: '午前中は人が少なくゆったり。', bestEveL: '夕暮れ時がいちばんきれいです。', bestNightL: '日が暮れてからの夜景がおすすめ。',
@@ -2303,7 +2313,7 @@ I18N.ja = {
   interests: '興味', multi: '複数選択可', name: 'お名前', nameSub: '日程表に表示されます', guest: '旅行者', saveTrip: '保存', tripSaved: '旅行情報を保存しました',
   introH: 'どこへ行くにも身軽に。<br>旅をひらきます。', introP: '韓国の地図を眺め、3Dの街で気に入った場所を保存しましょう。営業時間と距離をもとに、日ごとの最適ルートと宿をおすすめします。',
   introStops: ['ソウル', '慶州', '釜山', '済州'], introSteps: ['地図で地域とエリアを選ぶ', '3Dの街で観光地・グルメを保存', '日ごとの最適ルートと宿を提案', 'レストラン・クリニック予約と通訳ガイド'], introGo: 'はじめる',
-  savedTitle: '保存した場所', savedEmptyH: 'まだ保存した場所がありません', savedEmpty: '地図で建物かピンをタップして♥を押してください。', exploreMap: '地図で探す',
+  savedTitle: '保存した場所', savedEmptyH: 'まだ保存した場所がありません', savedEmpty: '地図で建物かピンをタップして「追加」を押してください。', exploreMap: '地図で探す',
   savedLead: '保存した場所をもとに、日ごとのルートと宿を考えます。', needDays: x => `すべて回るには約${x}日`, tripDays: n => `旅行${n}日`, tooMany: '旅行日数より多めです。入りきらなかった場所は別にお知らせします。',
   regionOrder: '地域の順番', orderManual: '手動の順番', orderAuto: '空港に合わせた自動の順番', orderReset: '自動の順番に戻す', replan: '日程を作り直す', makePlan: n => `保存した${n}か所で日程を作る`,
   mWalk: '徒歩', mSubway: '地下鉄', mTaxi: 'タクシー', mCar: 'タクシー・車', mRail: 'KTX・列車', mFlight: '国内線', mAirport: '空港鉄道・リムジン',
@@ -2331,9 +2341,9 @@ I18N.ja = {
 Object.assign(I18N.ko, {
   scopeKr: '국내', scopeKrSub: '3D 거리', scopeOv: '해외', scopeOvSub: n => `${n}개 도시`, citiesN: n => `${n}개 도시`,
   whereLead: '지역을 고르면 지도가 펼쳐져요. 국내는 구역을 누르면 3D 거리로 들어가고, 해외는 도시 지도에서 가고 싶은 곳을 저장해요.',
-  whereLeadOv: '도시를 고르면 지도가 펼쳐져요. 가고 싶은 곳을 ♥로 저장하면 날짜별 동선과 숙소 위치를 짜 드려요.',
+  whereLeadOv: '도시를 고르면 지도가 펼쳐져요. 가고 싶은 곳을 담으면 날짜별 동선과 숙소 위치를 짜 드려요.',
   ovNote: '해외 장소는 어라운드툴 여행 가이드에 나온 곳이에요. 위치는 대략적이고 운영 시간·요금은 현지에서 확인해 주세요. 해외 3D 거리는 준비 중이에요. 지도 경계 © OpenStreetMap 기여자.',
-  regionLeadOv: '핀이나 구역을 눌러 가고 싶은 곳을 저장하세요.', soon3dShort: '3D 거리 준비 중', soon3d: '해외 3D 거리는 준비 중이에요. 지금은 지도로 볼 수 있어요.',
+  regionLeadOv: '핀이나 구역을 눌러 가고 싶은 곳을 담으세요.', soon3dShort: '3D 거리 준비 중', soon3d: '해외 3D 거리는 준비 중이에요. 지금은 지도로 볼 수 있어요.',
   far: '근교', localCheck: '확인 필요', openMap: '구글 지도에서 위치 보기', estNote: '위치는 대략적이에요. 운영 시간·요금·휴무일은 방문 전에 공식 안내를 확인해 주세요.',
   tripLeadOv: c => `${c} 여행이에요. 현지 공항 도착·출국 시각을 알려 주시면 그 시간에 맞춰 일정을 짜요.`,
   tab_prep: '준비', mRailOv: '기차·버스', mFlightOv: '항공편', mAirportOv: '공항 이동', mCarOv: '차량·투어',
@@ -2341,13 +2351,13 @@ Object.assign(I18N.ko, {
   planNoteOv: '이동 시간은 거리로 계산한 예상치예요. 해외 장소의 운영 시간은 일반적인 기준으로 잡았으니 방문 전에 공식 안내를 확인해 주세요. 입장료·교통비는 현지 요금이라 합계에 넣지 않았어요.',
   toPrep: '여행 준비 보기', prepTitle: '여행 준비', prepLead: '떠나기 전에 필요한 계산과 확인할 것을 어라운드툴에서 모았어요.',
   prepTrip: '여행 가이드', prepTools: '계산기', prepGuides: '준비 가이드',
-  introP: '지도를 둘러보며 가고 싶은 곳을 저장하세요. 국내는 3D 거리에서, 해외는 도시 지도에서 고르면 거리와 운영 시간을 따져 날짜별 동선과 숙소 위치를 추천해 드려요.',
+  introP: '지도를 둘러보며 가고 싶은 곳을 담으세요. 국내는 3D 거리에서, 해외는 도시 지도에서 고르면 거리와 운영 시간을 따져 날짜별 동선과 숙소 위치를 추천해 드려요.',
   introStops: ['서울', '공주', '강원도', '부산', '제주도'], introSteps: ['국내·해외에서 여행지 고르기', '지도에서 관광지·맛집 저장', '날짜별 동선과 숙소 위치 추천', '여행 준비 계산기·가이드 연결'],
   atBy: 'K링크의 여행·맛집·준비 정보는 어라운드툴(aroundtool.com)의 여행 가이드, 맛집 기록, 계산기와 연결돼요. 새 글이 올라오면 여기에도 이어져요.'
 });
 Object.assign(I18N.zh, {
   scopeKr: '韩国', scopeKrSub: '3D 街区', scopeOv: '海外', scopeOvSub: n => `${n} 个城市`, citiesN: n => `${n} 个城市`,
-  whereLeadOv: '选择城市后会展开地图。用 ♥ 收藏想去的地方，我们会为你安排每天的路线和住宿区域。',
+  whereLeadOv: '选择城市后会展开地图。点“加入”选好想去的地方，我们会为你安排每天的路线和住宿区域。',
   ovNote: '海外地点来自 AroundTool 的旅行指南。位置为大致位置，营业时间和费用请在当地确认。海外 3D 街区正在准备中。地图边界 © OpenStreetMap 贡献者。',
   regionLeadOv: '点击图钉或区域，收藏想去的地方。', soon3dShort: '3D 街区准备中', soon3d: '海外 3D 街区正在准备中，目前可用地图查看。',
   far: '近郊', localCheck: '请在当地确认', openMap: '在 Google 地图中查看位置', estNote: '位置为大致位置。营业时间、费用和休息日请在出发前查看官方信息。',
@@ -2362,7 +2372,7 @@ Object.assign(I18N.zh, {
 });
 Object.assign(I18N.en, {
   scopeKr: 'Korea', scopeKrSub: '3D streets', scopeOv: 'Overseas', scopeOvSub: n => `${n} cities`, citiesN: n => `${n} ${n === 1 ? 'city' : 'cities'}`,
-  whereLeadOv: 'Pick a city to open its map. Save the places you like with ♥ and we will plan each day and suggest where to stay.',
+  whereLeadOv: 'Pick a city to open its map. Add the places you like and we will plan each day and suggest where to stay.',
   ovNote: 'Overseas places come from AroundTool travel guides. Pins are approximate; check hours and prices locally. 3D streets for overseas cities are coming soon. Map outlines © OpenStreetMap contributors.',
   regionLeadOv: 'Tap a pin or an area to save places you want to visit.', soon3dShort: '3D coming soon', soon3d: '3D streets for overseas cities are coming soon. Use the map for now.',
   far: 'Day trip', localCheck: 'Check locally', openMap: 'Open location in Google Maps', estNote: 'The pin is approximate. Please check official information for hours, prices and closing days before you go.',
@@ -2377,7 +2387,7 @@ Object.assign(I18N.en, {
 });
 Object.assign(I18N.ja, {
   scopeKr: '韓国', scopeKrSub: '3Dストリート', scopeOv: '海外', scopeOvSub: n => `${n}都市`, citiesN: n => `${n}都市`,
-  whereLeadOv: '都市を選ぶと地図が開きます。行きたい場所を♥で保存すると、日ごとのルートと宿泊エリアを提案します。',
+  whereLeadOv: '都市を選ぶと地図が開きます。行きたい場所を追加すると、日ごとのルートと宿泊エリアを提案します。',
   ovNote: '海外のスポットはAroundToolの旅行ガイドに掲載された場所です。位置はおおよそで、営業時間・料金は現地でご確認ください。海外の3Dストリートは準備中です。地図の境界 © OpenStreetMap contributors。',
   regionLeadOv: 'ピンやエリアをタップして、行きたい場所を保存してください。', soon3dShort: '3D準備中', soon3d: '海外の3Dストリートは準備中です。今は地図でご覧ください。',
   far: '近郊', localCheck: '現地で確認', openMap: 'Googleマップで場所を見る', estNote: '位置はおおよそです。営業時間・料金・定休日は出発前に公式情報をご確認ください。',
@@ -2450,20 +2460,20 @@ Object.assign(I18N.ko, {
   tripLeadHome: '출발역과 시각을 알려 주면 첫날·마지막 날 일정을 맞춰 드려요.',
   flightsHome: '출발·도착', flightsHomeSub: '집에서 가까운 역', fromSt: '출발역', fromT: '출발 시각', backSt: '돌아오는 역', backT: '돌아오는 시각',
   eFrom: ap => `${ap} 출발`, eBack: ap => `${ap} 도착`,
-  whereLead: '지역을 고르면 실제 지도가 펼쳐져요. 핀을 눌러 정보를 보고, 마음에 들면 ♥로 저장하세요.',
+  whereLead: '지역을 고르면 실제 지도가 펼쳐져요. 핀을 눌러 정보를 보고, 마음에 들면 담으세요.',
   regionLead: '핀을 누르면 자세히 볼 수 있어요.', regionLeadOv: '핀을 누르면 자세히 볼 수 있어요.',
-  pickDistrictSub: '구역별로 보기', distLead2d: '이 구역의 장소예요. 마음에 들면 ♥로 저장하세요.', distLead3d: '이 구역의 장소예요. 마음에 들면 ♥로 저장하세요.',
+  pickDistrictSub: '구역별로 보기', distLead2d: '이 구역의 장소예요. 마음에 들면 담으세요.', distLead3d: '이 구역의 장소예요. 마음에 들면 담으세요.',
   view3d: '3D로 보기', view2d: '평면으로 보기',
-  introP: '실제 지도에서 가고 싶은 곳을 저장하면, 거리와 운영 시간을 따져 날짜별 동선과 숙소 위치를 추천해요. 정보는 어라운드툴 여행 가이드·맛집 기록·명소 안내에서 와요.'
+  introP: '실제 지도에서 가고 싶은 곳을 담으면, 거리와 운영 시간을 따져 날짜별 동선과 숙소 위치를 추천해요. 정보는 어라운드툴 여행 가이드·맛집 기록·명소 안내에서 와요.'
 });
 Object.assign(I18N.zh, {
   scopeKrSub: '7 个地区', taxiShort: '出租车', tripLeadOvAny: '告诉我们目的地机场的到达和出发时间，就会安排好第一天和最后一天。', legend: '地图图标', apSubHome: '到车站', kindTitle: '是哪种旅行？', kinds: { kr: ['韩国国内游', '住在韩国 · 从火车站出发'], ov: ['出国旅行', '从韩国去海外城市 · 从机场到达开始'], visit: ['访问韩国', '从国外来韩国 · 从机场到达开始'] },
   tripLeadHome: '告诉我们出发车站和时间，就会安排好第一天和最后一天的行程。',
   flightsHome: '出发·返回', flightsHomeSub: '离家近的车站', fromSt: '出发车站', fromT: '出发时间', backSt: '返回车站', backT: '返回时间',
   eFrom: ap => `${ap} 出发`, eBack: ap => `到达 ${ap}`,
-  whereLead: '选择地区后会显示真实地图。点击图钉查看详情，喜欢就用 ♥ 收藏。',
+  whereLead: '选择地区后会显示真实地图。点击图钉查看详情，喜欢就点“加入”。',
   regionLead: '点击图钉查看详情。', regionLeadOv: '点击图钉查看详情。',
-  pickDistrictSub: '按区域查看', distLead2d: '这个区域的地点。喜欢就用 ♥ 收藏。', distLead3d: '这个区域的地点。喜欢就用 ♥ 收藏。',
+  pickDistrictSub: '按区域查看', distLead2d: '这个区域的地点。喜欢就点“加入”。', distLead3d: '这个区域的地点。喜欢就点“加入”。',
   view3d: '3D 查看', view2d: '平面查看',
   introP: '在真实地图上收藏想去的地方，我们会根据距离和营业时间推荐每天的路线和住宿区域。信息来自 AroundTool 的旅行指南、美食记录和景点介绍。'
 });
@@ -2472,9 +2482,9 @@ Object.assign(I18N.en, {
   tripLeadHome: 'Tell us your station and times and we will fit the first and last day.',
   flightsHome: 'Departure & return', flightsHomeSub: 'Your nearest station', fromSt: 'From', fromT: 'Leave at', backSt: 'Back to', backT: 'Back by',
   eFrom: ap => `Leave ${ap}`, eBack: ap => `Arrive ${ap}`,
-  whereLead: 'Pick a region to open a real map. Tap a pin for details and ♥ the places you like.',
+  whereLead: 'Pick a region to open a real map. Tap a pin for details and add the places you like.',
   regionLead: 'Tap a pin for details.', regionLeadOv: 'Tap a pin for details.',
-  pickDistrictSub: 'By area', distLead2d: 'Places in this area. ♥ the ones you like.', distLead3d: 'Places in this area. ♥ the ones you like.',
+  pickDistrictSub: 'By area', distLead2d: 'Places in this area. Add the ones you like.', distLead3d: 'Places in this area. Add the ones you like.',
   view3d: 'View in 3D', view2d: 'Flat view',
   introP: 'Save places on a real map and we plan daily routes and where to stay from distances and opening hours. Info comes from AroundTool travel guides, food notes and spot guides.'
 });
@@ -2483,9 +2493,9 @@ Object.assign(I18N.ja, {
   tripLeadHome: '出発駅と時刻を教えてくだされば、初日と最終日の日程を合わせます。',
   flightsHome: '出発・帰り', flightsHomeSub: '家から近い駅', fromSt: '出発駅', fromT: '出発時刻', backSt: '帰りの駅', backT: '帰りの到着時刻',
   eFrom: ap => `${ap} 出発`, eBack: ap => `${ap} 到着`,
-  whereLead: '地域を選ぶと実際の地図が開きます。ピンをタップして詳細を見て、気に入ったら♥で保存。',
+  whereLead: '地域を選ぶと実際の地図が開きます。ピンをタップして詳細を見て、気に入ったら「追加」。',
   regionLead: 'ピンをタップすると詳しく見られます。', regionLeadOv: 'ピンをタップすると詳しく見られます。',
-  pickDistrictSub: 'エリア別に見る', distLead2d: 'このエリアの場所です。気に入ったら♥で保存。', distLead3d: 'このエリアの場所です。気に入ったら♥で保存。',
+  pickDistrictSub: 'エリア別に見る', distLead2d: 'このエリアの場所です。気に入ったら「追加」。', distLead3d: 'このエリアの場所です。気に入ったら「追加」。',
   view3d: '3Dで見る', view2d: '平面で見る',
   introP: '実際の地図で行きたい場所を保存すると、距離と営業時間から日ごとのルートと宿泊エリアを提案します。情報はAroundToolの旅行ガイド・グルメ記録・スポット案内から。'
 });
@@ -3168,7 +3178,7 @@ function airportLeg(code, pt, r) {
   return { mode: mid.mode, min: first.min + mid.min + last.min, km: 0, cost: first.cost + mid.cost, via: true };
 }
 /* ---------- 여행 나라와 공항 ---------- */
-// 저장한 곳이 가장 많은 나라가 이번 여행 나라. 공항은 그 나라 공항 중에서 고른 것, 없으면 저장이 가장 많은 도시의 공항.
+// 담은 곳이 가장 많은 나라가 이번 여행 나라. 공항은 그 나라 공항 중에서 고른 것, 없으면 저장이 가장 많은 도시의 공항.
 let _taKey = null, _ta = null;
 function tripAir() {
   const key = S.saved.join(',') + '|' + S.trip.arr + '|' + S.trip.dep + '|' + (S.ui.r || '') + '|' + (S.ui.scope || '') + '|' + tripKind();
@@ -3209,7 +3219,7 @@ const DEFAULT = () => ({
   ui: { tab: 'map', lvl: 'korea', scope: 'kr', r: null, d: null, sel: null, filter: 'all', day: 0, mode3d: false }
 });
 let S = DEFAULT();
-/* 이 기기에 자동 저장 (2026-12-05 대표 승인): 새로고침·뒤로 가기에도 저장한 곳·일정이 남는다. 서버로 보내지 않는다.
+/* 이 기기에 자동 저장 (2026-12-05 대표 승인): 새로고침·뒤로 가기에도 담은 곳·일정이 남는다. 서버로 보내지 않는다.
    공유 링크(?trip=)로 열었을 때는 그 일정을 먼저 보여 준다. 여행 날짜가 이미 지났으면 같은 길이로 다음 주말로 옮긴다. */
 let RESTORED = false;
 /* 2026-12-14 대표 지시: 회원은 여행기록을 계정(서버)에 저장해 나가도 남고, 비회원은 이 탭에서만(sessionStorage) — 탭을 닫으면 사라진다.
@@ -3866,9 +3876,9 @@ const MapSVG = (() => {
     bg.append('circle').attr('r', d => d.sel ? 17 : 13).attr('fill', d => d.col).attr('stroke', '#fff').attr('stroke-width', 2.5)
       .style('filter', 'drop-shadow(0 2px 3px rgba(20,26,46,.3))');
     bg.each(function (d) { const s = d.sel ? 18 : 14; d3.select(this).append('g').attr('transform', `translate(${-s / 2},${-s / 2})`).html(d.icon.replace('<svg ', `<svg width="${s}" height="${s}" color="#fff" `)); });
-    g.filter(d => d.saved).append('circle').attr('cx', d => d.sel ? 13 : 10).attr('cy', d => d.sel ? -13 : -10).attr('r', 7).attr('fill', '#FF4F7B').attr('stroke', '#fff').attr('stroke-width', 2);
-    g.filter(d => d.saved).append('path').attr('d', 'M0 2.6s-3.2-2-3.2-4.3a1.8 1.8 0 0 1 3.2-1.1 1.8 1.8 0 0 1 3.2 1.1C3.2 .6 0 2.6 0 2.6Z')
-      .attr('transform', d => `translate(${d.sel ? 13 : 10},${d.sel ? -12.5 : -9.5}) scale(.85)`).attr('fill', '#fff');
+    g.filter(d => d.saved).append('circle').attr('cx', d => d.sel ? 13 : 10).attr('cy', d => d.sel ? -13 : -10).attr('r', 7).attr('fill', '#1D4ED8').attr('stroke', '#fff').attr('stroke-width', 2);
+    g.filter(d => d.saved).append('path').attr('d', 'M-3 -.6l2.1 2.1L3 -2.6')   // 12-24 K28 하트 → ✓
+      .attr('transform', d => `translate(${d.sel ? 13 : 10},${d.sel ? -12.5 : -9.5})`).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', 1.8).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
     g.on('click', (ev, d) => { ev.stopPropagation(); d.onClick && d.onClick(); });
     return g;
   }
@@ -3888,7 +3898,7 @@ const MapSVG = (() => {
       gg.on('click', (ev, d) => { ev.stopPropagation(); d.onClick(); }); return gg; });
     for (const p of pins) {
       const n = PLACES.filter(x => x.r === p.r).length, f = S.saved.filter(id => PBY[id].r === p.r).length;
-      addLabel(p.xy, `${esc(rn(p.r))}<small>${T.spots(n)}${f ? ` · <span class="hrt">♥${f}</span>` : ''}</small>`, 'region', 2, { button: true, dy: 14, onClick: () => ctx.onRegion(p.r) });
+      addLabel(p.xy, `${esc(rn(p.r))}<small>${T.spots(n)}${f ? ` · <span class="hrt">✓${f}</span>` : ''}</small>`, 'region', 2, { button: true, dy: 14, onClick: () => ctx.onRegion(p.r) });
     }
     place();
   }
@@ -3910,7 +3920,7 @@ const MapSVG = (() => {
       gg.on('click', (ev, d) => { ev.stopPropagation(); d.onClick(); }); return gg; });
     for (const p of pins) {
       const f = S.saved.filter(id => PBY[id].r === p.r).length;
-      addLabel(p.xy, `${esc(rn(p.r))}${f ? `<small><span class="hrt">♥${f}</span></small>` : ''}`, 'region', f ? 3 : OV_TOP.has(p.r) ? 2.2 : 1.6, { button: true, dy: 12, minK: OV_TOP.has(p.r) ? null : 1.5, onClick: () => ctx.onRegion(p.r) });
+      addLabel(p.xy, `${esc(rn(p.r))}${f ? `<small><span class="hrt">✓${f}</span></small>` : ''}`, 'region', f ? 3 : OV_TOP.has(p.r) ? 2.2 : 1.6, { button: true, dy: 12, minK: OV_TOP.has(p.r) ? null : 1.5, onClick: () => ctx.onRegion(p.r) });
     }
     place();
   }
@@ -3948,7 +3958,7 @@ const MapSVG = (() => {
     // district labels
     for (const f of dfe) {
       const c = path().centroid(f); const sv2 = f.d.ids.filter(isSaved).length;
-      addLabel(c, `${esc(tr4(f.d.n))}<small>${T.spots(f.d.ids.length)}${sv2 ? ` · <span class="hrt">♥${sv2}</span>` : ''}</small>`, 'district' + (f.d.id === ctx.district ? ' on' : ''), 2.1, { button: true, onClick: () => ctx.onDistrict && ctx.onDistrict(f.d.id) });
+      addLabel(c, `${esc(tr4(f.d.n))}<small>${T.spots(f.d.ids.length)}${sv2 ? ` · <span class="hrt">✓${sv2}</span>` : ''}</small>`, 'district' + (f.d.id === ctx.district ? ' on' : ''), 2.1, { button: true, onClick: () => ctx.onDistrict && ctx.onDistrict(f.d.id) });
     }
     // muni names (faint) for orientation
     if (!focus) for (const m of reg.munis) { if (!m.n[0] || reg.districts.some(d => d.id === m.code)) continue; const c = path().centroid(polyFeat(m.g)); if (!isFinite(c[0])) continue;
@@ -3964,7 +3974,7 @@ const MapSVG = (() => {
     const data = list.map(p => ({ id: p.id, xy: P(p.lng, p.lat), col: CATS[p.c].col, icon: catIcon(p.c), saved: isSaved(p.id), sel: p.id === ctx.sel, onClick: () => ctx.onPlace && ctx.onPlace(p.id) }))
       .sort((a, b) => (a.sel - b.sel) || (a.saved - b.saved));
     pinG(gPins.selectAll('g.pin').data(data).enter());
-    for (const d of data) { addLabel(d.xy, `${esc(pn(d.id))}${d.saved ? ' <span class="hrt">♥</span>' : ''}`, d.sel ? 'district on' : '', d.sel ? 3 : d.saved ? 2 : 1.5, { minK: d.saved || ctx.district ? 1 : 2.4, dy: d.sel ? 24 : 18, button: true, onClick: d.onClick }); labData[labData.length - 1].pin = true; }
+    for (const d of data) { addLabel(d.xy, `${esc(pn(d.id))}${d.saved ? ' <span class="hrt">✓</span>' : ''}`, d.sel ? 'district on' : '', d.sel ? 3 : d.saved ? 2 : 1.5, { minK: d.saved || ctx.district ? 1 : 2.4, dy: d.sel ? 24 : 18, button: true, onClick: d.onClick }); labData[labData.length - 1].pin = true; }
     place();
   }
   function refresh(opts) { Object.assign(ctx, opts || {}); if (mode === 'region') drawPins(ctx.r || currentRegion()); }
@@ -4176,7 +4186,7 @@ const MapGL = (() => {
     ctx = opts || {}; mode = 'korea';
     run(inst => { clear(inst); set3dRaw(inst, false);
       for (const r of KR_IDS) { const n = PLACES.filter(x => x.r === r).length, f = S.saved.filter(id => PBY[id].r === r).length;
-        marker(inst, REGIONS[r].lng, REGIONS[r].lat, mkEl('button', 'g-reg', `<i></i><span>${esc(rn(r))}<small>${T.spots(n)}${f ? ` · <span class="hrt">♥${f}</span>` : ''}</small></span>`, () => ctx.onRegion(r)), 'left', [-9, 0]).getElement().dataset.p = regPri(r), inst.markers[inst.markers.length - 1].getElement().dataset.r = r; }
+        marker(inst, REGIONS[r].lng, REGIONS[r].lat, mkEl('button', 'g-reg', `<i></i><span>${esc(rn(r))}<small>${T.spots(n)}${f ? ` · <span class="hrt">✓${f}</span>` : ''}</small></span>`, () => ctx.onRegion(r)), 'left', [-9, 0]).getElement().dataset.p = regPri(r), inst.markers[inst.markers.length - 1].getElement().dataset.r = r; }
       fit([[124.9, 33.1], [130.9, 38.4]], 7.2, 0); labelVis(); startDeclutter(inst); });
   }
   /* ---------- 해외 전체 ---------- */
@@ -4186,7 +4196,7 @@ const MapGL = (() => {
     ctx = opts || {}; mode = 'world';
     run(inst => { clear(inst); set3dRaw(inst, false);
       for (const r of OV_IDS) { const f = S.saved.filter(id => PBY[id].r === r).length;
-        marker(inst, REGIONS[r].lng, REGIONS[r].lat, mkEl('button', 'g-reg sm' + (OV_TOP.has(r) || f ? '' : ' minor'), `<i></i><span>${esc(rn(r))}${f ? `<small><span class="hrt">♥${f}</span></small>` : ''}</span>`, () => ctx.onRegion(r)), 'left', [-7, 0]).getElement().dataset.p = regPri(r), inst.markers[inst.markers.length - 1].getElement().dataset.r = r; }
+        marker(inst, REGIONS[r].lng, REGIONS[r].lat, mkEl('button', 'g-reg sm' + (OV_TOP.has(r) || f ? '' : ' minor'), `<i></i><span>${esc(rn(r))}${f ? `<small><span class="hrt">✓${f}</span></small>` : ''}</span>`, () => ctx.onRegion(r)), 'left', [-7, 0]).getElement().dataset.p = regPri(r), inst.markers[inst.markers.length - 1].getElement().dataset.r = r; }
       fit(OV_IDS.map(r => [REGIONS[r].lng, REGIONS[r].lat]), 6, 0); labelVis(); startDeclutter(inst); });
   }
   /* ---------- 지역·구역 ---------- */
@@ -4207,8 +4217,8 @@ const MapGL = (() => {
     for (const p of list) {
       const sel = p.id === ctx.sel, sv = isSaved(p.id);
       const ph = typeof spotOf === 'function' ? ((spotOf(p.id) || {}).s || {}).photo : null;   // 2026-12-07 리디자인: 사진이 있는 곳은 사진 핀
-      const el = ph && ph.src ? mkEl('button', 'g-pin g-ph' + (sel ? ' on' : '') + (sv ? ' saved' : ''), `<span class="d" style="--c:${CATS[p.c].col}"><img src="${esc(ph.src)}" alt="" loading="lazy" decoding="async">${sv ? '<em>♥</em>' : ''}</span><span class="lb">${esc(pn(p.id))}</span>`, () => ctx.onPlace && ctx.onPlace(p.id))
-        : mkEl('button', 'g-pin' + (sel ? ' on' : '') + (sv ? ' saved' : ''), `<span class="d" style="--c:${CATS[p.c].col}">${catIcon(p.c)}${sv ? '<em>♥</em>' : ''}</span><span class="lb">${esc(pn(p.id))}</span>`, () => ctx.onPlace && ctx.onPlace(p.id));
+      const el = ph && ph.src ? mkEl('button', 'g-pin g-ph' + (sel ? ' on' : '') + (sv ? ' saved' : ''), `<span class="d" style="--c:${CATS[p.c].col}"><img src="${esc(ph.src)}" alt="" loading="lazy" decoding="async">${sv ? '<em>✓</em>' : ''}</span><span class="lb">${esc(pn(p.id))}</span>`, () => ctx.onPlace && ctx.onPlace(p.id))
+        : mkEl('button', 'g-pin' + (sel ? ' on' : '') + (sv ? ' saved' : ''), `<span class="d" style="--c:${CATS[p.c].col}">${catIcon(p.c)}${sv ? '<em>✓</em>' : ''}</span><span class="lb">${esc(pn(p.id))}</span>`, () => ctx.onPlace && ctx.onPlace(p.id));
       el.setAttribute('aria-label', pn(p.id));
       const mk = marker(inst, p.lng, p.lat, el, 'top', [0, ph && ph.src ? -24 : -15]); mk._p = p; mk._fix = sel || sv; mk.getElement().setAttribute('aria-label', pn(p.id)); if (sel) mk.getElement().style.zIndex = 5; else if (sv) mk.getElement().style.zIndex = 3;
     }
@@ -4220,7 +4230,7 @@ const MapGL = (() => {
     }
     labelVis(); clusterPins(inst);
   }
-  /* 2026-12-07 묶음 핀: 화면에서 46px 안에 겹치는 핀은 하나로 묶고 개수를 보여 준다. 누르면 그 묶음으로 확대. 고른 곳·저장한 곳은 묶지 않는다 */
+  /* 2026-12-07 묶음 핀: 화면에서 46px 안에 겹치는 핀은 하나로 묶고 개수를 보여 준다. 누르면 그 묶음으로 확대. 고른 곳·담은 곳은 묶지 않는다 */
   function clusterPins(inst) {
     (inst.cl || []).forEach(m => m.remove()); inst.cl = [];
     const ms = inst.markers.filter(m => m._p); ms.forEach(m => { m.getElement().style.display = ''; });
@@ -4362,7 +4372,10 @@ function loadFonts() {
 }
 function toast(msg) { $$('.toast').forEach(t => t.remove()); const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); }
 const cicon = (c, cls = '') => `<span class="cicon ${cls}" style="background:${CATS[c].col};--cc:${CATS[c].col}">${catIcon(c)}</span>`;
-const heartBtn = id => `<button class="heart ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}" aria-label="${isSaved(id) ? T.unsave : T.save}">${isSaved(id) ? ICONS.heartF : ICONS.heart}</button>`;
+/* 12-24 K28 대표 확정: 담기 표시는 어디서나 '＋ 담기'·'✓ 담음'. 하트는 쓰지 않는다(여행 글의 '글 담아 두기'와 헷갈림) */
+const PICK_T = { ko: ['담기', '담음'], en: ['Add', 'Added'], zh: ['加入', '已加入'], ja: ['追加', '追加済'] };
+const pickIn = id => `${isSaved(id) ? ICONS.check : ICONS.plus}<span>${(PICK_T[S.lang] || PICK_T.en)[isSaved(id) ? 1 : 0]}</span>`;
+const heartBtn = id => `<button class="heart ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}" aria-label="${esc(pn(id))} ${(PICK_T[S.lang] || PICK_T.en)[isSaved(id) ? 1 : 0]}">${pickIn(id)}</button>`;
 
 /* ---------- shell ---------- */
 let app, panel, pin, stage;
@@ -4555,14 +4568,14 @@ function panelMap0() {
   if (lvl === 'korea') {
     const ov = S.ui.scope === 'ov';
     const card = r => { const L = PLACES.filter(p => p.r === r), f = L.filter(p => isSaved(p.id)).length;
-      return `<button class="k-rt" data-act="region" data-v="${r}"><b>${esc(rn(r))}</b>${f ? `<span class="hrt">♥ ${f}</span>` : ''}</button>`; };
+      return `<button class="k-rt" data-act="region" data-v="${r}"><b>${esc(rn(r))}</b>${f ? `<span class="hrt">✓ ${f}</span>` : ''}</button>`; };
     const seg = `<div class="segc scope" role="tablist"><button role="tab" class="${ov ? '' : 'on'}" data-act="scope" data-v="kr">${T.scopeKr}</button><button role="tab" class="${ov ? 'on' : ''}" data-act="scope" data-v="ov">${T.scopeOv}</button></div>`;
     /* 디자인 D1 (2026-12-05): 인기 지역은 사진 카드, 나머지는 윤곽 칩 */
     const TOPR = (ov ? ['tokyo', 'osaka', 'fukuoka', 'danang', 'bangkok', 'taipei', 'kyoto', 'cebu', 'hanoi', 'okinawa', 'sapporo', 'chiangmai'] : ['seoul', 'busan', 'jeju', 'gyeongju', 'gangneung', 'jeonju', 'yeosu', 'sokcho', 'tongyeong']).filter(r => REGIONS[r] && regionCover(r)).slice(0, 6);
     const ptxt = { ko: '곳', en: ' places', zh: '个地点', ja: 'か所' }[S.lang] || ' places';
     const pcard = r => { const ph = regionCover(r), n = PLACES.filter(p => p.r === r).length, f = PLACES.filter(p => p.r === r && isSaved(p.id)).length;
-      return `<button class="k-pc" data-act="region" data-v="${r}">${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy" decoding="async">` : ''}<span class="k-pc-t"><b>${esc(rn(r))}</b><small>${n}${ptxt}${f ? ` · ♥${f}` : ''}</small></span></button>`; };
-    const chip = r => { const f = PLACES.filter(p => p.r === r && isSaved(p.id)).length; return `<button class="k-rc" data-act="region" data-v="${r}">${ov ? '' : `<span class="k-rc-s">${Map2D.thumb(r)}</span>`}<b>${esc(rn(r))}</b>${f ? `<span class="hrt">♥${f}</span>` : ''}</button>`; };
+      return `<button class="k-pc" data-act="region" data-v="${r}">${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy" decoding="async">` : ''}<span class="k-pc-t"><b>${esc(rn(r))}</b><small>${n}${ptxt}${f ? ` · ✓${f}` : ''}</small></span></button>`; };
+    const chip = r => { const f = PLACES.filter(p => p.r === r && isSaved(p.id)).length; return `<button class="k-rc" data-act="region" data-v="${r}">${ov ? '' : `<span class="k-rc-s">${Map2D.thumb(r)}</span>`}<b>${esc(rn(r))}</b>${f ? `<span class="hrt">✓${f}</span>` : ''}</button>`; };
     const topHtml = `<div class="k-pcs">${TOPR.map(pcard).join('')}</div>`;
     /* 2026-12-19 대표: PC는 지도 검색창을 목록 위로, 지역 칩은 몇 개만 보이고 나머지는 '더 보기' (휴대폰은 검색창이 지도 위에 그대로) */
     const psearch = isDesk() ? `<label class="k-psearch">${ICONS.search}<input id="pq" type="search" placeholder="${esc(T.searchPh)}" autocomplete="off" enterkeyhint="search"></label><div class="k-psres" id="psres" hidden></div>` : '';
@@ -4736,7 +4749,7 @@ function placeDetail(id) {
     <p class="pdx-one"${sp ? ko : ''}>${esc(sp ? sp.one : pd(id))}</p>
     ${di >= 0 ? `<div class="banner" style="background:var(--green-soft);color:var(--green)">${ic('check')}<span>${T.inPlanDay(di + 1)}</span><button class="btn sm soft" data-act="gotoDay" data-v="${di}">${T.viewPlan}</button></div>` : ''}
     ${factsHtml}
-    <div class="pd-acts"><button class="btn ${isSaved(id) ? 'ghost' : ''}" data-save="${id}">${isSaved(id) ? ICONS.heartF : ICONS.heart}${isSaved(id) ? T.savedBtn : T.saveBtn}</button>
+    <div class="pd-acts"><button class="btn ${isSaved(id) ? 'ghost' : ''}" data-save="${id}">${isSaved(id) ? ICONS.check : ICONS.plus}${isSaved(id) ? T.savedBtn : T.saveBtn}</button>
       ${S.plan && di < 0 && S.plan.days.some(d => d.r === p.r) ? `<button class="btn ghost" data-act="addToPlan" data-v="${id}">${ICONS.plus}${T.addToPlan}</button>` : ''}
       <button class="btn ghost taxi" data-act="taxi" data-v="${id}" style="flex:0 0 auto" aria-label="${esc(T.taxiCard)}">${ICONS.taxi}<span>${T.taxiShort}</span></button></div>
     ${p.est ? `${ext(mapUrl(p), `${ICONS.pin}${T.openMap}`, 'btn ghost block maplink')}${sp ? '' : `<p class="note">${T.estNote}</p>`}` : ''}
@@ -4788,13 +4801,13 @@ function placeDetail2(id) {
   const cut1 = v => String(v || '').split(/\s*[·(]/)[0].trim(), wT = F_ && KOFF() ? factTr(cut1(F_.when), 'when') : '';
   const won = /^(.*?) ?(\d[\d,]*원(?:대|~)?)$/.exec((F_ && F_.fee) || '');
   const nums = p.shop ? [KOFF() ? [p.cost ? factTr(p.cost.toLocaleString() + '원', 'fee') : FACT_CHECK[S.lang] || FACT_CHECK.en, D.price] : won ? [won[2], won[1]] : ['확인 필요', D.price], [F.dur(p.h * 60), D.stay], [F_ ? (KOFF() ? factTr(F_.when, 'when') : F_.when) : bestL, D.when]]
-    : !F_ ? [[fee, D.fee], [F.dur(p.h * 60), D.stay], [bestL, D.when]]
-    : KOFF() ? [[factTr(cut1(F_.fee), 'fee'), D.fee], [factTr(cut1(F_.stay), 'stay') || F.dur(p.h * 60), D.stay], [!wT || wT === FACT_CHECK[S.lang] ? bestL : wT, D.when]]
-    : [[F_.fee, D.fee], [F_.stay, D.stay], [F_.when, D.when]];
+    : !F_ ? [[fee, p.c === 'cafe' ? D.price : D.fee], [F.dur(p.h * 60), D.stay], [bestL, D.when]]
+    : KOFF() ? [[factTr(cut1(F_.fee), 'fee'), (p.c === 'cafe' ? D.price : D.fee)], [factTr(cut1(F_.stay), 'stay') || F.dur(p.h * 60), D.stay], [!wT || wT === FACT_CHECK[S.lang] ? bestL : wT, D.when]]
+    : [[F_.fee, (p.c === 'cafe' ? D.price : D.fee)], [F_.stay, D.stay], [F_.when, D.when]];
   const tipL = sp && sp.tips && sp.tips.length ? (KOFF() ? ((window.__TIPS__ || {})[id] || []) : sp.tips) : [];
   const di = placeInPlan(id);
   const hph = (sp && sp.photo) || ((spotOf(id).s || {}).photo);   // 디자인 D3: 큰 대표 사진 + 분류·저장 버튼
-  const hero = hph ? `<figure class="p2-hero"><img src="${esc(hph.src)}" alt="${esc(hph.alt || pn(id))}" decoding="async"><span class="p2-hcat">${cicon(p.c, 'sm')}${esc(T.cats[p.c] || '')}</span><button class="p2-hsave k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}" aria-label="${esc(T.save || '저장')}">${isSaved(id) ? ICONS.heartF : ICONS.heart}</button><figcaption>${photoCredit(hph)}</figcaption></figure>` : '';
+  const hero = hph ? `<figure class="p2-hero"><img src="${esc(hph.src)}" alt="${esc(hph.alt || pn(id))}" decoding="async"><span class="p2-hcat">${cicon(p.c, 'sm')}${esc(T.cats[p.c] || '')}</span><button class="p2-hsave k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}" aria-label="${esc(pn(id))} ${(PICK_T[S.lang] || PICK_T.en)[isSaved(id) ? 1 : 0]}">${pickIn(id)}</button><figcaption>${photoCredit(hph)}</figcaption></figure>` : '';
   return `<div class="p2">${hero}
     <div class="p2-path"><button data-act="korea">${esc(isOv(p.r) ? countryName(REGIONS[p.r].cc) : T.korea)}</button> › <button data-act="region" data-v="${p.r}">${esc(rn(p.r))}</button> › <span>${esc(dn(p.dist))}</span></div>
     <h2 class="p2-name">${esc(pn(id))}</h2><p class="p2-one">${esc(pd(id))}</p>
@@ -4803,7 +4816,7 @@ function placeDetail2(id) {
     ${p.shop ? `<p class="p2-sub">${esc(KOFF() ? stationOf(p) : p.st)}${p.lo ? ` · ${LOC_CHECK[S.lang] || LOC_CHECK.en}` : ''}<br>${shopHours(p).replace(/ · /g, ', ').split(/(?<=,) /).filter(Boolean).map(x => `<span style="white-space:nowrap">${esc(x)}</span>`).join(' ')}</p>` : ''}
     <p class="p2-sub"${p.shop ? ' hidden' : ''}>${(p.shop ? [] : KOFF() ? [stationOf(p), F_ && F_.hours ? factTr(String(F_.hours).split(' · ')[0], 'hours') : offDay(p)] : [p.st || (F_ && F_.access), F_ && F_.hours ? String(F_.hours).split(' · ')[0] : offDay(p)]).filter(Boolean).map(esc).join(' · ')}</p>
     ${!KOFF() && sp && sp.see && sp.see.length ? `<div class="p2-see"><h3>볼거리</h3><ul>${sp.see.slice(0, 3).map(([a, b]) => `<li><b>${esc(a)}</b>${esc(String(b || ''))}</li>`).join('')}</ul></div>` : ''}
-    <div class="p2-acts"><button class="btn ghost k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}">${isSaved(id) ? ICONS.heartF : ICONS.heart}<span>${S.lang === 'ko' ? (p.shop ? '맛집 저장' : '여행지 저장') : esc(T.saveBtn)}</span></button></div>
+    <div class="p2-acts"><button class="btn ghost k-save ${isSaved(id) ? 'on' : ''}" data-save="${id}" aria-pressed="${isSaved(id)}">${isSaved(id) ? ICONS.check : ICONS.plus}<span>${esc(isSaved(id) ? T.savedBtn : T.saveBtn)}</span></button></div>
     ${navLinks(p)}
     ${nearHtml ? `<h3 class="p2-h">${esc(D.near)}</h3><div class="p2-nears">${nearHtml}</div>` : ''}
     ${KOFF() ? '' : p2Posts(lk)}
@@ -4850,7 +4863,7 @@ function areaDetail2() {
     <h2 class="p2-name">${esc(inD ? dn(did) : rn(r))}</h2><p class="p2-one">${esc(inD ? `${rn(r)} · ${dn(did)}` : tr4(REGION_TAG[r]))}</p>
     ${nearHtml ? `<h3 class="p2-h">추천 여행지</h3><div class="p2-nears">${nearHtml}</div>` : ''}
     <div class="p2-nums">${nums.map(([v, k]) => `<div><b>${esc(v)}</b><small>${k}</small></div>`).join('')}</div>
-    <div class="p2-acts"><button class="btn ghost k-save" data-act="tab" data-v="saved">${ICONS.heart}<span>${S.lang === 'ko' ? '여행지 저장' : T.saveBtn}</span></button></div>
+    <div class="p2-acts"><button class="btn ghost k-save" data-act="tab" data-v="saved">${ICONS.plus}<span>${esc(T.saveBtn)}</span></button></div>
     <h3 class="p2-h p2-line">어라운드툴에서 보기</h3>
     ${items.map(([k, tag, t, d]) => `<button class="p2-it" onclick="a2Pop('${k}','${key}')"><span class="p2-tag">${tag}</span><span class="tx"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="p2-ar">›</span></button>`).join('')}
     ${more}</div>`;
@@ -5122,7 +5135,7 @@ function needDays() {
   return { mins, days: mins / per };
 }
 function panelSaved() {
-  if (!S.saved.length) return `<h1 class="h1">${T.savedTitle}</h1><div class="empty" style="margin-top:20px">${emptyArt('heart')}<b>${T.savedEmptyH}</b>${T.savedEmpty}<div style="margin-top:16px"><button class="btn" data-act="toMap">${ICONS.map}${T.exploreMap}</button></div></div>`;
+  if (!S.saved.length) return `<h1 class="h1">${T.savedTitle}</h1><div class="empty" style="margin-top:20px">${emptyArt('plus')}<b>${T.savedEmptyH}</b>${T.savedEmpty}<div style="margin-top:16px"><button class="btn" data-act="toMap">${ICONS.map}${T.exploreMap}</button></div></div>`;
   const order = tripOrder(), nd = needDays(), n = tripDates().length, ratio = clamp(nd.days / n, 0, 1.4);
   const sig = S.plan && S.plan.sig === planSig();
   return `<h1 class="h1">${T.savedTitle} <span class="muted" style="font-family:var(--sans);font-weight:var(--w2)">${S.saved.length}</span></h1><p class="lead">${T.savedLead}</p>
@@ -5649,7 +5662,7 @@ document.addEventListener('click', e => {
    ③ 빈 화면에서 '추천 코스로 바로 시작'  ④ 지도에서 3곳 이상 저장하면 'n곳으로 일정 만들기' 고정 버튼
    ⑤ 지역 지도·안내를 받는 동안 '불러오는 중…' 표시  (① 기기 자동 저장·② 기본 날짜는 core.js) */
 const UX_T = {
-  ko: { quick: '추천 코스로 바로 시작', quickSub: '인기 여행지의 코스를 한 번에 담아요', loading: '불러오는 중…', resumed: n => `저장해 둔 ${n}곳을 이어서 보여 드려요`, make: n => `${n}곳으로 일정 만들기`, view: '내 일정 보기' },
+  ko: { quick: '추천 코스로 바로 시작', quickSub: '인기 여행지의 코스를 한 번에 담아요', loading: '불러오는 중…', resumed: n => `담아 둔 ${n}곳을 이어서 보여 드려요`, make: n => `${n}곳으로 일정 만들기`, view: '내 일정 보기' },
   en: { quick: 'Start with a ready-made route', quickSub: 'Load a popular route in one tap', loading: 'Loading…', resumed: n => `Picking up where you left off (${n} places)`, make: n => `Plan my trip with ${n} places`, view: 'See my plan' },
   zh: { quick: '用推荐路线快速开始', quickSub: '一键载入热门目的地路线', loading: '加载中…', resumed: n => `已恢复您保存的 ${n} 个地点`, make: n => `用 ${n} 个地点生成行程`, view: '查看我的行程' },
   ja: { quick: 'おすすめコースですぐ始める', quickSub: '人気の旅行先のコースをまとめて入れます', loading: '読み込み中…', resumed: n => `保存した${n}か所を続きから表示します`, make: n => `${n}か所で日程を作る`, view: '日程を見る' }
@@ -6034,7 +6047,7 @@ try { const tt = tripToday(); if (tt && tt.during != null && RESTORED) S.ui.day 
 
 /* ---------- F2 여행 여러 개 (이 기기에만 저장, 최대 10개) ---------- */
 const TRIP_T = {
-  ko: { my: '내 여행', n: n => `내 여행 ${n}`, title: '내 여행', sub: '이 기기에 저장된 여행이에요. 눌러서 열어요.', now: '지금 보는 여행', open: '열기', del: '삭제', sure: '정말 삭제', new: '새 여행 시작', empty: '저장한 곳 없음', spots: n => `${n}곳`, planned: '일정 있음', max: '여행은 10개까지 저장돼요. 안 쓰는 여행을 지워 주세요.', started: '새 여행을 시작했어요', opened: '여행을 열었어요' },
+  ko: { my: '내 여행', n: n => `내 여행 ${n}`, title: '내 여행', sub: '이 기기에 저장된 여행이에요. 눌러서 열어요.', now: '지금 보는 여행', open: '열기', del: '삭제', sure: '정말 삭제', new: '새 여행 시작', empty: '담은 곳 없음', spots: n => `${n}곳`, planned: '일정 있음', max: '여행은 10개까지 저장돼요. 안 쓰는 여행을 지워 주세요.', started: '새 여행을 시작했어요', opened: '여행을 열었어요' },
   en: { my: 'My trips', n: n => `My trips ${n}`, title: 'My trips', sub: 'Trips saved on this device. Tap to open.', now: 'Current trip', open: 'Open', del: 'Delete', sure: 'Delete?', new: 'Start a new trip', empty: 'No places yet', spots: n => `${n} places`, planned: 'Planned', max: 'Up to 10 trips. Delete one you no longer need.', started: 'New trip started', opened: 'Trip opened' },
   zh: { my: '我的旅行', n: n => `我的旅行 ${n}`, title: '我的旅行', sub: '保存在本设备的旅行，点击打开。', now: '当前旅行', open: '打开', del: '删除', sure: '确认删除', new: '开始新旅行', empty: '还没有地点', spots: n => `${n} 个地点`, planned: '已有行程', max: '最多保存 10 个旅行，请删除不用的。', started: '已开始新旅行', opened: '已打开旅行' },
   ja: { my: 'マイ旅行', n: n => `マイ旅行 ${n}`, title: 'マイ旅行', sub: 'この端末に保存した旅行です。タップで開きます。', now: '表示中の旅行', open: '開く', del: '削除', sure: '本当に削除', new: '新しい旅行を始める', empty: 'まだ場所がありません', spots: n => `${n}か所`, planned: '日程あり', max: '旅行は10件まで保存できます。不要な旅行を削除してください。', started: '新しい旅行を始めました', opened: '旅行を開きました' }
@@ -6242,9 +6255,9 @@ const MT = () => MOB_T[S.lang] || MOB_T.en;
     const u = isOv(p.r) ? `https://www.google.com/maps/dir/?api=1&destination=${ll}` : `https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`;
     /* 12-24 K25: 담은 뒤에는 길찾기 자리에 '담음', 큰 버튼은 다음 할 일(일정 만들기·보기). 길찾기는 위 '지도 앱으로 길찾기'에 그대로 있다 */
     const fresh = S.plan && S.plan.sig === planSig(), nx = { ko: ['담음', `담은 곳 ${S.saved.length}`, '일정 만들기', '일정 보기'], en: ['Saved', `${S.saved.length} saved`, 'Make plan', 'See plan'], zh: ['已选', `已选 ${S.saved.length} 处`, '生成行程', '查看行程'], ja: ['追加済み', `${S.saved.length}か所`, '日程を作る', '日程を見る'] }[S.lang] || ['Saved', `${S.saved.length} saved`, 'Make plan', 'See plan'];
-    if (on) return h.replace('<div class="p2">', '<div class="p2 k-hasdock">').replace(/<\/div>\s*$/, `<div class="p2-dock k-dock2 k-dock3"><button class="btn ghost on k-save k-in" data-save="${id}" aria-pressed="true">${ICONS.check || ICONS.heartF}<span>${esc(nx[0])}</span></button><button class="btn k-add" data-act="${fresh ? 'toPlanTab' : 'genPlan'}"><span>${esc(nx[1])} · ${esc(fresh ? nx[3] : nx[2])}</span></button></div></div>`);
+    if (on) return h.replace('<div class="p2">', '<div class="p2 k-hasdock">').replace(/<\/div>\s*$/, `<div class="p2-dock k-dock2 k-dock3"><button class="btn ghost on k-save k-in" data-save="${id}" aria-pressed="true">${ICONS.check}<span>${esc(nx[0])}</span></button><button class="btn k-add" data-act="${fresh ? 'toPlanTab' : 'genPlan'}"><span>${esc(nx[1])} · ${esc(fresh ? nx[3] : nx[2])}</span></button></div></div>`);
     const dock = `<div class="p2-dock k-dock2"><a class="btn ghost k-nav" href="${esc(u)}" target="_blank" rel="noopener" onclick="track('klink_nav',{app:'${isOv(p.r) ? 'google' : 'kakao'}',from:'dock'})">${ICONS.pin}<span>${esc(t.nav)}</span></a>
-      <button class="btn ${on ? 'ghost on' : ''} k-save k-add" data-save="${id}" aria-pressed="${on}">${on ? ICONS.check || ICONS.heartF : ICONS.plus}<span>${esc(on ? t.saved : t.save)}</span></button></div>`;
+      <button class="btn ${on ? 'ghost on' : ''} k-save k-add" data-save="${id}" aria-pressed="${on}">${on ? ICONS.check : ICONS.plus}<span>${esc(on ? t.saved : t.save)}</span></button></div>`;
     return h.replace('<div class="p2">', '<div class="p2 k-hasdock">').replace(/<\/div>\s*$/, dock + '</div>');
   };
 }
@@ -6271,8 +6284,8 @@ if (false) {
     return h.replace(/<div class="stickycta">[\s\S]*?<\/div>\s*$/, `<div class="stickycta k-nextwrap">${card}</div>`); };
 }
 
-/* ---------- M3 지도 '내 주변': 현재 위치에서 가까운 저장한 곳(없으면 전체) — 위치는 기기 안에서만 씀 ---------- */
-const LOC_T = { ko: { btn: '내 주변', t: '내 주변', sub: '현재 위치는 이 기기에서 거리 계산에만 쓰고 저장·전송하지 않아요.', saved: '저장한 곳', all: '가까운 여행지', far: '근처(50km 안)에 K링크 여행지가 없어요.', deny: '위치 권한이 꺼져 있어요. 브라우저 설정에서 위치를 허용해 주세요.', fail: '위치를 찾지 못했어요. 잠시 뒤 다시 눌러 주세요.', busy: '위치 찾는 중…', open: '지역 지도 열기' },
+/* ---------- M3 지도 '내 주변': 현재 위치에서 가까운 담은 곳(없으면 전체) — 위치는 기기 안에서만 씀 ---------- */
+const LOC_T = { ko: { btn: '내 주변', t: '내 주변', sub: '현재 위치는 이 기기에서 거리 계산에만 쓰고 저장·전송하지 않아요.', saved: '담은 곳', all: '가까운 여행지', far: '근처(50km 안)에 K링크 여행지가 없어요.', deny: '위치 권한이 꺼져 있어요. 브라우저 설정에서 위치를 허용해 주세요.', fail: '위치를 찾지 못했어요. 잠시 뒤 다시 눌러 주세요.', busy: '위치 찾는 중…', open: '지역 지도 열기' },
   en: { btn: 'Near me', t: 'Near me', sub: 'Your location is only used on this device to measure distance. It is not saved or sent.', saved: 'Saved places', all: 'Nearby places', far: 'No K-Link places within 50 km.', deny: 'Location is blocked. Allow it in your browser settings.', fail: "Couldn't get your location. Try again shortly.", busy: 'Finding your location…', open: 'Open area map' },
   zh: { btn: '附近', t: '我的附近', sub: '位置只在本设备上用于计算距离，不会保存或发送。', saved: '我的收藏', all: '附近地点', far: '50公里内没有 K-Link 地点。', deny: '定位权限已关闭，请在浏览器设置中允许。', fail: '无法获取位置，请稍后再试。', busy: '正在定位…', open: '打开地区地图' },
   ja: { btn: '近く', t: '現在地の近く', sub: '現在地はこの端末で距離を測るためだけに使い、保存・送信しません。', saved: '保存した場所', all: '近くのスポット', far: '50km以内にK-Linkのスポットがありません。', deny: '位置情報がオフです。ブラウザの設定で許可してください。', fail: '位置を取得できませんでした。少し後でもう一度お試しください。', busy: '位置を確認中…', open: 'エリア地図を開く' } };
@@ -6306,7 +6319,7 @@ function nearMe() {
 }
 
 /* ---------- M5 저장 목록: 왼쪽으로 밀면 저장 해제(되돌리기 가능), 오른쪽으로 밀면 일정에 넣기 ---------- */
-const SW_T = { ko: { del: '저장 해제', add: '일정에 넣기', undo: '되돌리기', removed: '저장에서 뺐어요', added: n => `${n}일차에 넣었어요`, hint: '밀어서 정리: ← 저장 해제 · → 일정에 넣기', inPlan: '이미 일정에 있어요' },
+const SW_T = { ko: { del: '빼기', add: '일정에 넣기', undo: '되돌리기', removed: '담은 곳에서 뺐어요', added: n => `${n}일차에 넣었어요`, hint: '밀어서 정리: ← 빼기 · → 일정에 넣기', inPlan: '이미 일정에 있어요' },
   en: { del: 'Remove', add: 'Add to plan', undo: 'Undo', removed: 'Removed from saved', added: n => `Added to day ${n}`, hint: 'Swipe: ← remove · → add to plan', inPlan: 'Already in the plan' },
   zh: { del: '取消收藏', add: '加入行程', undo: '撤销', removed: '已取消收藏', added: n => `已加入第 ${n} 天`, hint: '滑动整理：← 取消收藏 · → 加入行程', inPlan: '已在行程中' },
   ja: { del: '保存解除', add: '日程に追加', undo: '元に戻す', removed: '保存から外しました', added: n => `${n}日目に追加しました`, hint: 'スワイプで整理：← 保存解除 · → 日程に追加', inPlan: 'すでに日程にあります' } };
@@ -6490,7 +6503,7 @@ window.addEventListener('popstate', () => {
 'use strict';
 /* =========================================================
    K링크 리디자인 v2 (2026-12-07 대표 확정안 '최종안' Z1~Z10)
-   - 아래 탭 4개: 홈 · 지도 · 일정 · 내 여행 (저장한 곳·준비물은 '내 여행' 안으로)
+   - 아래 탭 4개: 홈 · 지도 · 일정 · 내 여행 (담은 곳·준비물은 '내 여행' 안으로)
    - 홈: 큰 제목·검색, 이어서 보기(티켓), 추천 코스, 지역 고르기(국내/해외)
    - 시작 화면(스플래시): 하루 첫 실행에만, 공유 링크·움직임 줄이기면 생략, 누르면 바로 넘김
    - 기존 첫 안내(언어·여행 종류 창)는 쓰지 않는다
@@ -6499,9 +6512,9 @@ const V2T = {
   ko: { home: '홈', map: '지도', plan: '일정', mine: '내 여행', brand: 'K링크', h1: '어디로 떠날까요?', lede: '가고 싶은 곳만 고르면 날짜별 일정을 이어 드려요.',
     ph: '도시나 장소 이름', cont: '이어서 보기 · 여행 계획', left: '출발까지', leftN: n => n > 0 ? `${n}일` : '오늘', during: n => `여행 ${n}일째`, nDays: n => `${n}일`, nPlaces: n => `${n}곳`,
     sec: '지역 고르기', kr: '국내', ov: '해외', all: '전체 보기', allCc: (c, n) => `${c} ${n}개 도시 전체 보기`, unit: '곳', courses: '추천 코스', coursesSub: '여행 가이드 코스를 그대로 일정에 담아요',
-    load: '이 코스 담기', note: '', plans: '여행 계획', cur: '작성 중인 여행', noTrip: '아직 고른 곳이 없어요', noTripSub: '지도에서 가고 싶은 곳을 저장하면 여기에 여행 계획이 생겨요.',
-    others: n => `여행 목록 ${n}개`, openPlan: '일정 보기', openMap: '지도에서 고르기', seg: ['저장한 곳', '준비물'], tag: '가고 싶은 곳을 일정으로 잇다', site: '어라운드툴', skip: '시작 화면 건너뛰기',
-    lang: '언어', date: '여행 날짜', saved: '저장', planned: '일정 있음', prep: (a, b) => `준비물 ${a}/${b}` },
+    load: '이 코스 담기', note: '', plans: '여행 계획', cur: '작성 중인 여행', noTrip: '아직 고른 곳이 없어요', noTripSub: '지도에서 가고 싶은 곳을 담으면 여기에 여행 계획이 생겨요.',
+    others: n => `여행 목록 ${n}개`, openPlan: '일정 보기', openMap: '지도에서 고르기', seg: ['담은 곳', '준비물'], tag: '가고 싶은 곳을 일정으로 잇다', site: '어라운드툴', skip: '시작 화면 건너뛰기',
+    lang: '언어', date: '여행 날짜', saved: '담은 곳', planned: '일정 있음', prep: (a, b) => `준비물 ${a}/${b}` },
   en: { home: 'Home', map: 'Map', plan: 'Plan', mine: 'My trips', brand: 'K-Link', h1: 'Where to next?', lede: 'Pick the places you like. We line them up into a day-by-day plan.',
     ph: 'City or place name', cont: 'Continue · My trip plan', left: 'Leaving in', leftN: n => n > 0 ? `${n} day${n > 1 ? 's' : ''}` : 'Today', during: n => `Day ${n}`, nDays: n => `${n} day${n > 1 ? 's' : ''}`, nPlaces: n => `${n} place${n > 1 ? 's' : ''}`,
     sec: 'Pick a region', kr: 'Korea', ov: 'Abroad', all: 'See all', allCc: (c, n) => `All ${n} cities in ${c}`, unit: '', courses: 'Suggested routes', coursesSub: 'Add a ready-made route from our travel guides',
@@ -6605,11 +6618,11 @@ function panelHome() {
 }
 
 /* ---------- 내 여행 ---------- */
-/* 2026-12-14 대표 확인 샘플: 여행 카드 하나(저장한 곳 → 일정 → 준비물), '이어서 하기' 버튼 하나, 회원/비회원 차이(맨 위 계정 줄·여러 여행 보관은 회원),
+/* 2026-12-14 대표 확인 샘플: 여행 카드 하나(담은 곳 → 일정 → 준비물), '이어서 하기' 버튼 하나, 회원/비회원 차이(맨 위 계정 줄·여러 여행 보관은 회원),
    여행이 끝나면 '어라운드툴에 후기 남기기' — 일정을 틀에 넣은 후기 초안을 여행 이야기 쓰기로 넘긴다. 앱으로 옮길 때도 이 세 덩어리(계정·지금 여행·여행 목록)를 그대로 쓴다. */
 const MY_T = {
   ko: { gH: '이 여행은 이 창에만 있어요', gS: '로그인하면 저장되고, 휴대폰·PC 어디서든 이어서 볼 수 있어요', kakao: '카카오', google: 'Google', mH: '나의 여행', synced: '계정에 저장됨', mypage: '마이페이지',
-    saved: '저장한 곳', plan: '일정', prep: '준비물', planDone: n => `${n}일 완성`, planNo: '아직', go: { plan: '이어서 하기 · 일정 만들기', prep: '이어서 하기 · 준비물 챙기기', view: '일정 보기', today: '오늘 일정 보기' },
+    saved: '담은 곳', plan: '일정', prep: '준비물', planDone: n => `${n}일 완성`, planNo: '아직', go: { plan: '이어서 하기 · 일정 만들기', prep: '이어서 하기 · 준비물 챙기기', view: '일정 보기', today: '오늘 일정 보기' },
     ended: '다녀온 여행', endedSub: '여행은 어땠나요? 다녀온 곳을 넣은 틀로 후기를 쉽게 쓸 수 있어요', review: '어라운드툴에 후기 남기기', again: '같은 곳으로 새 여행', replay: '일정 다시 보기',
     trips: n => `내 여행 ${n}개`, newTrip: '+ 새 여행', lock: '여러 여행 보관 · 지난 여행 기록은 회원 전용이에요', lockQ: '여러 여행 보관은 회원 전용이에요. 로그인하면 여행을 계속 저장할 수 있어요.',
     draftQ: '쓰던 후기가 있어요. 이 여행 후기 틀로 바꿀까요?', rvT: (name, nt) => `${name} ${nt} 여행 후기` },
@@ -6674,7 +6687,7 @@ ACT.myAgain = () => { const [a] = nextWeekend(), n = S.trip ? Math.max(0, Math.r
   if (typeof tripStash === 'function') { const keep = tripSnap(); tripList().unshift(Object.assign(keep, { id: 't' + Date.now().toString(36) + 'p' })); }
   S.trip.start = a; S.trip.end = ymd(e); S.plan = null; S.tripId = null; persist(); track('klink_my_again', {}); go('saved'); };
 /* 후기 틀: 제목·지역·날짜별 다녀온 곳을 채우고, 느낀 점을 적을 자리를 나눠 둔다. 여행 이야기 쓰기의 초안(story_draft)으로 넘긴다. */
-/* 2026-12-14 대표: 후기에는 실제로 간 곳만 — 고르는 창에서 날짜별 장소를 체크(저장한 곳은 미리 체크, K링크가 끼워 넣은 식사 장소 등은 비워 둠) */
+/* 2026-12-14 대표: 후기에는 실제로 간 곳만 — 고르는 창에서 날짜별 장소를 체크(담은 곳은 미리 체크, K링크가 끼워 넣은 식사 장소 등은 비워 둠) */
 const RV_T = {
   ko: { h: '후기에 넣을 곳 고르기', sub: '실제로 다녀온 곳만 체크해 주세요. 나중에 글에서 고칠 수도 있어요.', go: n => `고른 ${n}곳으로 후기 쓰기`, none: '간 곳 없이 쓰기', free: '(다녀온 곳을 직접 적어 주세요)' },
   en: { h: 'Pick places for your review', sub: 'Check only the places you actually visited. You can edit later.', go: n => `Write with ${n} places`, none: 'Write without places', free: '(write the places you visited)' },
@@ -6709,9 +6722,9 @@ ACT.myReview = () => {
     btn.onclick = () => { const pick = new Set(box().filter(x => x.checked).map(x => x.value)); closeModal(); reviewWrite(pick); };
   });
 };
-/* 2026-12-12 대표: 여행 기록 모두 지우기 — 이 기기에 저장된 K링크 기록(저장한 곳·일정·여행 목록·준비물)을 지워 처음 상태로 */
+/* 2026-12-12 대표: 여행 기록 모두 지우기 — 이 기기에 저장된 K링크 기록(담은 곳·일정·여행 목록·준비물)을 지워 처음 상태로 */
 const RESET_T = {
-  ko: { btn: '여행 기록 모두 지우기', sub: '저장한 곳·일정·여행 목록·준비물 체크를 이 기기에서 지우고 처음 상태로 돌아가요.', q: '이 기기의 K링크 여행 기록을 모두 지울까요?\n저장한 곳, 일정, 여행 목록, 준비물 체크가 사라지고 되돌릴 수 없어요.', done: '기록을 지웠어요' },
+  ko: { btn: '여행 기록 모두 지우기', sub: '담은 곳·일정·여행 목록·준비물 체크를 이 기기에서 지우고 처음 상태로 돌아가요.', q: '이 기기의 K링크 여행 기록을 모두 지울까요?\n담은 곳, 일정, 여행 목록, 준비물 체크가 사라지고 되돌릴 수 없어요.', done: '기록을 지웠어요' },
   en: { btn: 'Clear all trip data', sub: 'Removes saved places, plans, trip list and packing checks from this device.', q: 'Clear all K-Link trip data on this device?\nSaved places, plans, trip list and packing checks will be removed. This can’t be undone.', done: 'Trip data cleared' },
   ja: { btn: '旅行の記録をすべて消す', sub: '保存した場所・日程・旅行リスト・持ち物チェックをこの端末から消して最初の状態に戻します。', q: 'この端末のKリンクの旅行記録をすべて消しますか?\n保存した場所、日程、旅行リスト、持ち物チェックが消え、元に戻せません。', done: '記録を消しました' },
   zh: { btn: '清除全部旅行记录', sub: '从此设备删除已保存的地点、行程、旅行列表和行李清单，回到初始状态。', q: '要清除此设备上的全部K-Link旅行记录吗?\n已保存的地点、行程、旅行列表和行李清单将被删除，且无法恢复。', done: '记录已清除' }
@@ -6889,7 +6902,7 @@ ACT.rhList = () => { const el = document.querySelector('#pin .k-fchips'); if (el
       try { const b = budgetCalc(P); if (b.used || estOn(P)) body += `<p class="ks-bud"><b>${ppl()}명 예상 경비 약 ${esc(manShort(b.used))}</b><small>${esc(S.lang === 'ko' ? budNote(P) : t.est)}</small></p>`; } catch (e) {}
     } else {
       const ids = S.saved.filter(id => PBY[id]);
-      body = `<div class="ks-saved"><small>${esc(t.saved)}</small>${ids.slice(0, 6).map(id => `<button class="ks-pl" data-act="ksPlace" data-v="${id}">${cicon(PBY[id].c, 'sm')}<span>${esc(pn(id))}</span></button>`).join('')}${ids.length > 6 ? `<small>${esc(t.more(ids.length - 6))}</small>` : ''}</div>`;
+      body = `<div class="ks-saved">${ids.slice(0, 6).map(id => `<button class="ks-pl" data-act="ksPlace" data-v="${id}">${cicon(PBY[id].c, 'sm')}<span>${esc(pn(id))}</span></button>`).join('')}${ids.length > 6 ? `<small>${esc(t.more(ids.length - 6))}</small>` : ''}</div>`;
     }
     const acts = P && fresh ? `<button class="btn block" data-act="toPlanTab">${esc(t.view)}</button><button class="btn ghost block" data-act="toPrep">${esc(t.prep)}</button>` : `<button class="btn block ks-make" data-act="genPlan">${esc(t.make)}</button>`;
     return head + body + `<div class="ks-acts">${acts}</div>`;

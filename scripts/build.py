@@ -3291,6 +3291,24 @@ HOME_TILES = [  # (계산기, 아이콘 글자, 한 줄) — 한 줄은 각 계�
     ("exchange_rate_calculator", "$", "8개 통화"), ("holiday_pay_calculator", "주", "2027 최저임금 버튼"),
     ("character_counter", "자", "공백 포함·제외"),
 ]
+# 2026-12-24 U13 대표 확정: 홈 계산기 칸의 글자('총'·'시'·'L')를 뜻이 보이는 그림으로
+HOME_ICO = {
+    "exchange_rate_calculator": '<rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.4"/><path d="M6.2 12h.01M17.8 12h.01"/>',
+    "overseas_travel_budget_calculator": '<path d="M4 8h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11v3"/><path d="M16 14h.01"/>',
+    "japan_travel_calculator": '<path d="M3 6c5 1.6 13 1.6 18 0M5 10.5h14M7.5 7v13M16.5 7v13M12 7.2v3.3"/>',
+    "time_difference_calculator": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    "tip_calculator": '<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',
+    "fuel_economy_calculator": '<path d="M5 20V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v14M4 20h11M7.5 8h4M14 11h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V9l-3-3"/>',
+    "camping_gear_calculator": '<path d="M12 5 3 19h18L12 5ZM12 5l-1-1.6M12 5l1-1.6M12 12l-3.6 7M12 12l3.6 7"/>',
+    "volumetric_weight_calculator": '<path d="M12 3.5 20 8v8l-8 4.5L4 16V8l8-4.5ZM4 8l8 4.5L20 8M12 12.5v8"/>',
+}
+
+
+def home_ico(slug, mk):
+    d = HOME_ICO.get(slug)
+    return f'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{d}</svg>' if d else esc(mk)
+
+
 HOME_TRIP_TILES = [  # 여행 준비 계산기 (한 줄은 각 계산기 페이지에 실제로 있는 내용만)
     ("exchange_rate_calculator", "$", "8개 통화"), ("overseas_travel_budget_calculator", "총", "항공·숙소·현지 경비"),
     ("japan_travel_calculator", "¥", "도시별 예산·코스"), ("time_difference_calculator", "시", "도시 17곳 시차"),
@@ -3339,7 +3357,7 @@ def shop_card_a(q, heading="h3"):
 def build_home():
     p = PAGES["index.html"]
     tool_name = lambda slug: PAGES[slug + ".html"]["name"]
-    tiles = "".join(f'<li><a class="ah-tile" href="/{slug}.html"><span class="ah-ico" aria-hidden="true">{esc(mk)}</span>'
+    tiles = "".join(f'<li><a class="ah-tile" href="/{slug}.html"><span class="ah-ico" aria-hidden="true">{home_ico(slug, mk)}</span>'
                     f'<b>{esc(tool_name(slug))}</b><span class="ah-sub">{esc(sub)}</span></a></li>' for slug, mk, sub in HOME_TILES)
     tiles += (f'<li><a class="ah-tile is-all" href="/tools.html"><span class="ah-ico" aria-hidden="true">{N_TOOLS}</span>'
               f'<b>전체 계산기</b><span class="ah-sub">{len(TOOL_GROUPS)}개 분야</span></a></li>')
@@ -3399,7 +3417,7 @@ def build_home():
     kr_list = first_trips([r["id"] for r in KLINK_INDEX if not r.get("ov")], False)
     ov_list = first_trips(HOME_OV_FIRST, True)
     n_kr = sum(1 for _, _, k in TRIP_PAGES if k != "해외"); n_ov = len(TRIP_PAGES) - n_kr
-    trip_tiles = "".join(f'<li><a class="ah-tile" href="/{slug}.html"><span class="ah-ico" aria-hidden="true">{esc(mk)}</span>'
+    trip_tiles = "".join(f'<li><a class="ah-tile" href="/{slug}.html"><span class="ah-ico" aria-hidden="true">{home_ico(slug, mk)}</span>'
                          f'<b>{esc(tool_name(slug))}</b><span class="ah-sub">{esc(sub)}</span></a></li>'
                          for slug, mk, sub in HOME_TRIP_TILES if slug + ".html" in PAGES)
     prep_guides = "".join(f'<li><a href="/guide-{g["slug"]}.html">{esc(PAGES["guide-" + g["slug"] + ".html"]["name"])}</a></li>' for g in travel_guides()[:6])

@@ -49,9 +49,9 @@ const MT = () => MOB_T[S.lang] || MOB_T.en;
     const u = isOv(p.r) ? `https://www.google.com/maps/dir/?api=1&destination=${ll}` : `https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`;
     /* 12-24 K25: 담은 뒤에는 길찾기 자리에 '담음', 큰 버튼은 다음 할 일(일정 만들기·보기). 길찾기는 위 '지도 앱으로 길찾기'에 그대로 있다 */
     const fresh = S.plan && S.plan.sig === planSig(), nx = { ko: ['담음', `담은 곳 ${S.saved.length}`, '일정 만들기', '일정 보기'], en: ['Saved', `${S.saved.length} saved`, 'Make plan', 'See plan'], zh: ['已选', `已选 ${S.saved.length} 处`, '生成行程', '查看行程'], ja: ['追加済み', `${S.saved.length}か所`, '日程を作る', '日程を見る'] }[S.lang] || ['Saved', `${S.saved.length} saved`, 'Make plan', 'See plan'];
-    if (on) return h.replace('<div class="p2">', '<div class="p2 k-hasdock">').replace(/<\/div>\s*$/, `<div class="p2-dock k-dock2 k-dock3"><button class="btn ghost on k-save k-in" data-save="${id}" aria-pressed="true">${ICONS.check || ICONS.heartF}<span>${esc(nx[0])}</span></button><button class="btn k-add" data-act="${fresh ? 'toPlanTab' : 'genPlan'}"><span>${esc(nx[1])} · ${esc(fresh ? nx[3] : nx[2])}</span></button></div></div>`);
+    if (on) return h.replace('<div class="p2">', '<div class="p2 k-hasdock">').replace(/<\/div>\s*$/, `<div class="p2-dock k-dock2 k-dock3"><button class="btn ghost on k-save k-in" data-save="${id}" aria-pressed="true">${ICONS.check}<span>${esc(nx[0])}</span></button><button class="btn k-add" data-act="${fresh ? 'toPlanTab' : 'genPlan'}"><span>${esc(nx[1])} · ${esc(fresh ? nx[3] : nx[2])}</span></button></div></div>`);
     const dock = `<div class="p2-dock k-dock2"><a class="btn ghost k-nav" href="${esc(u)}" target="_blank" rel="noopener" onclick="track('klink_nav',{app:'${isOv(p.r) ? 'google' : 'kakao'}',from:'dock'})">${ICONS.pin}<span>${esc(t.nav)}</span></a>
-      <button class="btn ${on ? 'ghost on' : ''} k-save k-add" data-save="${id}" aria-pressed="${on}">${on ? ICONS.check || ICONS.heartF : ICONS.plus}<span>${esc(on ? t.saved : t.save)}</span></button></div>`;
+      <button class="btn ${on ? 'ghost on' : ''} k-save k-add" data-save="${id}" aria-pressed="${on}">${on ? ICONS.check : ICONS.plus}<span>${esc(on ? t.saved : t.save)}</span></button></div>`;
     return h.replace('<div class="p2">', '<div class="p2 k-hasdock">').replace(/<\/div>\s*$/, dock + '</div>');
   };
 }
@@ -78,8 +78,8 @@ if (false) {
     return h.replace(/<div class="stickycta">[\s\S]*?<\/div>\s*$/, `<div class="stickycta k-nextwrap">${card}</div>`); };
 }
 
-/* ---------- M3 지도 '내 주변': 현재 위치에서 가까운 저장한 곳(없으면 전체) — 위치는 기기 안에서만 씀 ---------- */
-const LOC_T = { ko: { btn: '내 주변', t: '내 주변', sub: '현재 위치는 이 기기에서 거리 계산에만 쓰고 저장·전송하지 않아요.', saved: '저장한 곳', all: '가까운 여행지', far: '근처(50km 안)에 K링크 여행지가 없어요.', deny: '위치 권한이 꺼져 있어요. 브라우저 설정에서 위치를 허용해 주세요.', fail: '위치를 찾지 못했어요. 잠시 뒤 다시 눌러 주세요.', busy: '위치 찾는 중…', open: '지역 지도 열기' },
+/* ---------- M3 지도 '내 주변': 현재 위치에서 가까운 담은 곳(없으면 전체) — 위치는 기기 안에서만 씀 ---------- */
+const LOC_T = { ko: { btn: '내 주변', t: '내 주변', sub: '현재 위치는 이 기기에서 거리 계산에만 쓰고 저장·전송하지 않아요.', saved: '담은 곳', all: '가까운 여행지', far: '근처(50km 안)에 K링크 여행지가 없어요.', deny: '위치 권한이 꺼져 있어요. 브라우저 설정에서 위치를 허용해 주세요.', fail: '위치를 찾지 못했어요. 잠시 뒤 다시 눌러 주세요.', busy: '위치 찾는 중…', open: '지역 지도 열기' },
   en: { btn: 'Near me', t: 'Near me', sub: 'Your location is only used on this device to measure distance. It is not saved or sent.', saved: 'Saved places', all: 'Nearby places', far: 'No K-Link places within 50 km.', deny: 'Location is blocked. Allow it in your browser settings.', fail: "Couldn't get your location. Try again shortly.", busy: 'Finding your location…', open: 'Open area map' },
   zh: { btn: '附近', t: '我的附近', sub: '位置只在本设备上用于计算距离，不会保存或发送。', saved: '我的收藏', all: '附近地点', far: '50公里内没有 K-Link 地点。', deny: '定位权限已关闭，请在浏览器设置中允许。', fail: '无法获取位置，请稍后再试。', busy: '正在定位…', open: '打开地区地图' },
   ja: { btn: '近く', t: '現在地の近く', sub: '現在地はこの端末で距離を測るためだけに使い、保存・送信しません。', saved: '保存した場所', all: '近くのスポット', far: '50km以内にK-Linkのスポットがありません。', deny: '位置情報がオフです。ブラウザの設定で許可してください。', fail: '位置を取得できませんでした。少し後でもう一度お試しください。', busy: '位置を確認中…', open: 'エリア地図を開く' } };
@@ -113,7 +113,7 @@ function nearMe() {
 }
 
 /* ---------- M5 저장 목록: 왼쪽으로 밀면 저장 해제(되돌리기 가능), 오른쪽으로 밀면 일정에 넣기 ---------- */
-const SW_T = { ko: { del: '저장 해제', add: '일정에 넣기', undo: '되돌리기', removed: '저장에서 뺐어요', added: n => `${n}일차에 넣었어요`, hint: '밀어서 정리: ← 저장 해제 · → 일정에 넣기', inPlan: '이미 일정에 있어요' },
+const SW_T = { ko: { del: '빼기', add: '일정에 넣기', undo: '되돌리기', removed: '담은 곳에서 뺐어요', added: n => `${n}일차에 넣었어요`, hint: '밀어서 정리: ← 빼기 · → 일정에 넣기', inPlan: '이미 일정에 있어요' },
   en: { del: 'Remove', add: 'Add to plan', undo: 'Undo', removed: 'Removed from saved', added: n => `Added to day ${n}`, hint: 'Swipe: ← remove · → add to plan', inPlan: 'Already in the plan' },
   zh: { del: '取消收藏', add: '加入行程', undo: '撤销', removed: '已取消收藏', added: n => `已加入第 ${n} 天`, hint: '滑动整理：← 取消收藏 · → 加入行程', inPlan: '已在行程中' },
   ja: { del: '保存解除', add: '日程に追加', undo: '元に戻す', removed: '保存から外しました', added: n => `${n}日目に追加しました`, hint: 'スワイプで整理：← 保存解除 · → 日程に追加', inPlan: 'すでに日程にあります' } };

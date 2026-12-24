@@ -674,7 +674,7 @@ function airportLeg(code, pt, r) {
   return { mode: mid.mode, min: first.min + mid.min + last.min, km: 0, cost: first.cost + mid.cost, via: true };
 }
 /* ---------- 여행 나라와 공항 ---------- */
-// 저장한 곳이 가장 많은 나라가 이번 여행 나라. 공항은 그 나라 공항 중에서 고른 것, 없으면 저장이 가장 많은 도시의 공항.
+// 담은 곳이 가장 많은 나라가 이번 여행 나라. 공항은 그 나라 공항 중에서 고른 것, 없으면 저장이 가장 많은 도시의 공항.
 let _taKey = null, _ta = null;
 function tripAir() {
   const key = S.saved.join(',') + '|' + S.trip.arr + '|' + S.trip.dep + '|' + (S.ui.r || '') + '|' + (S.ui.scope || '') + '|' + tripKind();
@@ -715,7 +715,7 @@ const DEFAULT = () => ({
   ui: { tab: 'map', lvl: 'korea', scope: 'kr', r: null, d: null, sel: null, filter: 'all', day: 0, mode3d: false }
 });
 let S = DEFAULT();
-/* 이 기기에 자동 저장 (2026-12-05 대표 승인): 새로고침·뒤로 가기에도 저장한 곳·일정이 남는다. 서버로 보내지 않는다.
+/* 이 기기에 자동 저장 (2026-12-05 대표 승인): 새로고침·뒤로 가기에도 담은 곳·일정이 남는다. 서버로 보내지 않는다.
    공유 링크(?trip=)로 열었을 때는 그 일정을 먼저 보여 준다. 여행 날짜가 이미 지났으면 같은 길이로 다음 주말로 옮긴다. */
 let RESTORED = false;
 /* 2026-12-14 대표 지시: 회원은 여행기록을 계정(서버)에 저장해 나가도 남고, 비회원은 이 탭에서만(sessionStorage) — 탭을 닫으면 사라진다.

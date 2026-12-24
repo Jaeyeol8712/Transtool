@@ -72,9 +72,9 @@ const MapSVG = (() => {
     bg.append('circle').attr('r', d => d.sel ? 17 : 13).attr('fill', d => d.col).attr('stroke', '#fff').attr('stroke-width', 2.5)
       .style('filter', 'drop-shadow(0 2px 3px rgba(20,26,46,.3))');
     bg.each(function (d) { const s = d.sel ? 18 : 14; d3.select(this).append('g').attr('transform', `translate(${-s / 2},${-s / 2})`).html(d.icon.replace('<svg ', `<svg width="${s}" height="${s}" color="#fff" `)); });
-    g.filter(d => d.saved).append('circle').attr('cx', d => d.sel ? 13 : 10).attr('cy', d => d.sel ? -13 : -10).attr('r', 7).attr('fill', '#FF4F7B').attr('stroke', '#fff').attr('stroke-width', 2);
-    g.filter(d => d.saved).append('path').attr('d', 'M0 2.6s-3.2-2-3.2-4.3a1.8 1.8 0 0 1 3.2-1.1 1.8 1.8 0 0 1 3.2 1.1C3.2 .6 0 2.6 0 2.6Z')
-      .attr('transform', d => `translate(${d.sel ? 13 : 10},${d.sel ? -12.5 : -9.5}) scale(.85)`).attr('fill', '#fff');
+    g.filter(d => d.saved).append('circle').attr('cx', d => d.sel ? 13 : 10).attr('cy', d => d.sel ? -13 : -10).attr('r', 7).attr('fill', '#1D4ED8').attr('stroke', '#fff').attr('stroke-width', 2);
+    g.filter(d => d.saved).append('path').attr('d', 'M-3 -.6l2.1 2.1L3 -2.6')   // 12-24 K28 하트 → ✓
+      .attr('transform', d => `translate(${d.sel ? 13 : 10},${d.sel ? -12.5 : -9.5})`).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', 1.8).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
     g.on('click', (ev, d) => { ev.stopPropagation(); d.onClick && d.onClick(); });
     return g;
   }
@@ -94,7 +94,7 @@ const MapSVG = (() => {
       gg.on('click', (ev, d) => { ev.stopPropagation(); d.onClick(); }); return gg; });
     for (const p of pins) {
       const n = PLACES.filter(x => x.r === p.r).length, f = S.saved.filter(id => PBY[id].r === p.r).length;
-      addLabel(p.xy, `${esc(rn(p.r))}<small>${T.spots(n)}${f ? ` · <span class="hrt">♥${f}</span>` : ''}</small>`, 'region', 2, { button: true, dy: 14, onClick: () => ctx.onRegion(p.r) });
+      addLabel(p.xy, `${esc(rn(p.r))}<small>${T.spots(n)}${f ? ` · <span class="hrt">✓${f}</span>` : ''}</small>`, 'region', 2, { button: true, dy: 14, onClick: () => ctx.onRegion(p.r) });
     }
     place();
   }
@@ -116,7 +116,7 @@ const MapSVG = (() => {
       gg.on('click', (ev, d) => { ev.stopPropagation(); d.onClick(); }); return gg; });
     for (const p of pins) {
       const f = S.saved.filter(id => PBY[id].r === p.r).length;
-      addLabel(p.xy, `${esc(rn(p.r))}${f ? `<small><span class="hrt">♥${f}</span></small>` : ''}`, 'region', f ? 3 : OV_TOP.has(p.r) ? 2.2 : 1.6, { button: true, dy: 12, minK: OV_TOP.has(p.r) ? null : 1.5, onClick: () => ctx.onRegion(p.r) });
+      addLabel(p.xy, `${esc(rn(p.r))}${f ? `<small><span class="hrt">✓${f}</span></small>` : ''}`, 'region', f ? 3 : OV_TOP.has(p.r) ? 2.2 : 1.6, { button: true, dy: 12, minK: OV_TOP.has(p.r) ? null : 1.5, onClick: () => ctx.onRegion(p.r) });
     }
     place();
   }
@@ -154,7 +154,7 @@ const MapSVG = (() => {
     // district labels
     for (const f of dfe) {
       const c = path().centroid(f); const sv2 = f.d.ids.filter(isSaved).length;
-      addLabel(c, `${esc(tr4(f.d.n))}<small>${T.spots(f.d.ids.length)}${sv2 ? ` · <span class="hrt">♥${sv2}</span>` : ''}</small>`, 'district' + (f.d.id === ctx.district ? ' on' : ''), 2.1, { button: true, onClick: () => ctx.onDistrict && ctx.onDistrict(f.d.id) });
+      addLabel(c, `${esc(tr4(f.d.n))}<small>${T.spots(f.d.ids.length)}${sv2 ? ` · <span class="hrt">✓${sv2}</span>` : ''}</small>`, 'district' + (f.d.id === ctx.district ? ' on' : ''), 2.1, { button: true, onClick: () => ctx.onDistrict && ctx.onDistrict(f.d.id) });
     }
     // muni names (faint) for orientation
     if (!focus) for (const m of reg.munis) { if (!m.n[0] || reg.districts.some(d => d.id === m.code)) continue; const c = path().centroid(polyFeat(m.g)); if (!isFinite(c[0])) continue;
@@ -170,7 +170,7 @@ const MapSVG = (() => {
     const data = list.map(p => ({ id: p.id, xy: P(p.lng, p.lat), col: CATS[p.c].col, icon: catIcon(p.c), saved: isSaved(p.id), sel: p.id === ctx.sel, onClick: () => ctx.onPlace && ctx.onPlace(p.id) }))
       .sort((a, b) => (a.sel - b.sel) || (a.saved - b.saved));
     pinG(gPins.selectAll('g.pin').data(data).enter());
-    for (const d of data) { addLabel(d.xy, `${esc(pn(d.id))}${d.saved ? ' <span class="hrt">♥</span>' : ''}`, d.sel ? 'district on' : '', d.sel ? 3 : d.saved ? 2 : 1.5, { minK: d.saved || ctx.district ? 1 : 2.4, dy: d.sel ? 24 : 18, button: true, onClick: d.onClick }); labData[labData.length - 1].pin = true; }
+    for (const d of data) { addLabel(d.xy, `${esc(pn(d.id))}${d.saved ? ' <span class="hrt">✓</span>' : ''}`, d.sel ? 'district on' : '', d.sel ? 3 : d.saved ? 2 : 1.5, { minK: d.saved || ctx.district ? 1 : 2.4, dy: d.sel ? 24 : 18, button: true, onClick: d.onClick }); labData[labData.length - 1].pin = true; }
     place();
   }
   function refresh(opts) { Object.assign(ctx, opts || {}); if (mode === 'region') drawPins(ctx.r || currentRegion()); }

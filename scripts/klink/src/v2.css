@@ -876,3 +876,13 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 .p2-dock.k-dock2 .k-in svg{stroke:#1D4ED8;fill:none;color:#1D4ED8}
 .k-undo{bottom:calc(var(--tabbar) + var(--safe-b) + 84px)}
 @media (min-width:980px){.k-undo{bottom:28px}}
+
+/* 12-24 K28: 담기 표시 하나로 — 목록·사진 위·장소 화면 */
+.heart,.app.t-saved .prow .heart,.p2-hsave,.p2-hero .p2-hsave{display:inline-flex;align-items:center;justify-content:center;gap:3px;width:auto!important;height:36px;min-width:0;padding:0 9px;border-radius:999px;background:var(--white);color:var(--k-pick,#1D4ED8);border:1px solid #C9D7FB;font-size:var(--f4);font-weight:var(--w2);white-space:nowrap;box-shadow:none;position:relative;flex:none}
+.p2-hsave,.p2-hero .p2-hsave{position:absolute}
+.heart svg,.app.t-saved .prow .heart svg,.p2-hsave svg,.p2-hero .p2-hsave svg{width:14px;height:14px;stroke-width:2.6;color:inherit;stroke:currentColor;fill:none!important}
+.heart.on,.app.t-saved .prow .heart.on,.p2-hsave.on,.p2-hero .p2-hsave.on{background:#1D4ED8!important;color:#fff!important;border-color:#1D4ED8!important}
+.p2-hsave.on svg,.p2-hero .p2-hsave.on svg{color:#fff!important;stroke:#fff;fill:none!important}
+.heart::after{content:"";position:absolute;inset:-5px}
+.p2-acts .k-save,.p2-acts .k-save svg{color:#1D4ED8}.k-save.on{border-color:#C9D7FB!important;color:#1D4ED8!important}.k-save.on svg{color:#1D4ED8!important;fill:none}
+.hrt,.m-label .hrt,.w-label .hrt,.k-rt .hrt,.k-rc .hrt{color:#1D4ED8;font-weight:var(--w2)}.g-pin .d em{background:#1D4ED8}
