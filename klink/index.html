@@ -2160,6 +2160,30 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 .k-ss img{width:36px;height:36px;border-radius:50%;flex:none}.k-ss:has(img) svg{margin:0 8px;flex:none}
 .v3-re>svg:first-child{width:22px;height:22px;flex:none}
 
+/* 12-25 K67 일정 화면 장소 사진 · 여는 시간 */
+.k-eph{position:relative;flex:none;width:72px;height:72px;margin-left:8px;border-radius:14px;overflow:hidden;background:#EAF0FF;color:#1D4ED8;display:grid;place-items:center}
+.k-eph svg{width:28px;height:28px}
+.k-eph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.k-eok{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:var(--f4);font-weight:var(--w2);line-height:1.4;color:#1D4ED8;word-break:keep-all}
+.k-eok .n{white-space:nowrap}html:lang(ja) .k-eok span:not(.n){word-break:normal}
+.k-eok svg{width:14px;height:14px;flex:none}
+.v3-day .ent .bx{gap:0}
+@media (max-width:979px){.v3-day .ent .more{width:32px;margin-right:-10px}}
+@media (max-width:359px){.k-eph{width:44px;height:44px;margin-left:4px;border-radius:10px}.ent .tags .pill{white-space:normal;word-break:keep-all}.k-eok{gap:2px}.k-eok svg{width:12px;height:12px}}
+/* 12-25 K69 지역 첫 화면 큰 사진 */
+.rh.rh-big{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:392px;margin:-10px -18px 6px;background:#0D1B3E;color:#fff;overflow:hidden}
+.rh-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rh-big::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,27,62,.28) 0,rgba(13,27,62,0) 22%,rgba(13,27,62,.5) 52%,rgba(13,27,62,.9) 100%)}
+.rh-in{position:relative;z-index:2;padding:120px 18px 18px;text-shadow:0 1px 6px rgba(13,27,62,.5)}
+.rh-big .rh-name{font-size:var(--f1);line-height:1.15;color:#fff!important}
+.rh-big .rh-one{margin-top:8px;color:#fff;font-size:var(--f3);line-height:1.5;word-break:keep-all}
+.rh-ok{display:inline-flex;align-items:center;gap:5px;min-height:32px;margin-top:12px;padding:0 12px;border-radius:999px;background:#fff;color:#1D4ED8;font-size:var(--f4);font-weight:var(--w2);text-shadow:none}
+.rh-ok svg{width:15px;height:15px}
+.rh-big .rh-go{text-shadow:none}
+.rh-cr{position:absolute;z-index:2;top:8px;right:10px;max-width:86%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--f5);color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.rh-cr a{color:#fff}
+@media (min-width:980px){.rh.rh-big{margin:18px 0 6px;border-radius:var(--r-md)}}
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zj3h69kfyh");</script>
@@ -4723,18 +4747,26 @@ function regionHero(r) {
   const cs = (ar.courses || []).filter(c => c.days.some(d => d.ids.some(id => PBY[id])));
   const top = PLACES.filter(p => p.r === r && !p.far).slice(0, 4).map(p => pn(p.id)), one = top.length ? top.join(' · ') : '';
   const t = { ko: ['곳', '추천 코스', '추천 코스 바로 담기'], en: ['places', 'routes', 'Load a ready-made route'], zh: ['个地点', '推荐路线', '直接载入推荐路线'], ja: ['か所', 'おすすめコース', 'おすすめコースを入れる'] }[S.lang] || ['places', 'routes', 'Load a route'];
-  return `<div class="rh">${ph ? `<figure class="rh-ph"><img src="${esc(ph.src)}" alt="${esc(ph.alt || rn(r))}" decoding="async"><figcaption>${photoCredit(ph)}</figcaption></figure>` : ''}
-    <h1 class="h1 rh-name">${esc(rn(r))}</h1>${one ? `<p class="rh-one">${esc(one)}</p>` : ''}
+  const nm = `<h1 class="h1 rh-name">${esc(rn(r))}</h1>`;
+  if (ph) {   // 12-25 K69 (대표 '모두 적용'): 큰 사진 위에 이름·한 줄·확인 표시·일정 만들기 버튼. 사진이 없는 지역은 아래 모양 그대로
+    const go = rhGo(r, cs), m = /<small>(.*?)<\/small>/.exec(go), p = m ? m[1].split(' · ') : [], ok = p.length && rhOk(r, cs);
+    const btn = !ok ? go : go.replace(/<small>.*?<\/small>/, p.length > 1 ? `<small>${p.slice(1).join(' · ')}</small>` : '');
+    return `<div class="rh rh-big"><img class="rh-bg" src="${esc(ph.src)}" alt="${esc(ph.alt || rn(r))}" decoding="async" fetchpriority="high"><small class="rh-cr">${photoCredit(ph)}</small>
+      <div class="rh-in">${nm}${one ? `<p class="rh-one">${esc(one)}</p>` : ''}${ok ? `<span class="rh-ok">${ICONS.check}${p[0]}</span>` : ''}${btn}</div></div>`;
+  }
+  return `<div class="rh">
+    ${nm}${one ? `<p class="rh-one">${esc(one)}</p>` : ''}
     ${rhGo(r, cs)}</div>`;
 }
 /* 2026-12-24 대표 '여러 개 두면 선택하기 어렵다': 추천 코스·장소 보기·떠몽이 맞춤 셋을 '일정 만들기' 하나로. 추천 코스로 바로 짜고, 취향대로 바꾸기(떠몽이)는 일정 화면에서 */
+const rhOk = (r, cs) => { const ids = cs.length ? crsDays(cs[0]).flat() : []; return ids.length > 0 && ids.every(id => SPOT_DONE[PBY[id].r] && factOk(id)); };
 function rhGo(r, cs) {
   if (S.saved.some(id => PBY[id] && PBY[id].r === r)) return '';   // 이 지역에서 담은 곳이 있으면 '담은 곳 · 일정 만들기' 하나만
   const L = { ko: x => `${x} 일정 만들기`, en: x => `Plan ${x}`, zh: x => `生成${x}行程`, ja: x => `${x}の日程を作る` }[S.lang] || (x => `Plan ${x}`);
   if (!cs.length) return S.lang === 'ko' ? `<button class="btn block rh-go" data-act="aiCourseAsk" data-v="${r}"><b>떠몽이와 일정 만들기</b></button>` : '';
   const [n, ...x] = courseSub(r, cs[0]).split(' · ');
-  const ids = crsDays(cs[0]).flat();   // 12-24 코스의 모든 곳을 확인했을 때만 버튼에 적는다
-  if (x.length && ids.length && ids.every(id => SPOT_DONE[PBY[id].r] && factOk(id))) x[0] = x[0].replace(/^[^<]+/, t => ({ ko: `${t} 모두 시간·요금 확인`, en: `${t}, hours and fees checked`, zh: `${t} 时间·门票均已确认`, ja: `${t} 時間・料金を確認済み` }[S.lang] || t));
+  if (x.length && rhOk(r, cs))   // 12-24 코스의 모든 곳을 확인했을 때만 적는다
+    x[0] = x[0].replace(/^[^<]+/, t => ({ ko: `${t} 모두 시간·요금 확인`, en: `${t}, hours and fees checked`, zh: `${t} 时间·门票均已确认`, ja: `${t} 時間・料金を確認済み` }[S.lang] || t));
   return `<button class="btn block rh-go" data-act="loadCourse" data-v="${r}:0"><b>${esc(L(n))}</b><small>${x.join(' · ').replace('<br>', ' · ')}</small></button>`;
 }
 /* ---------- 어라운드툴 연결 ---------- */
@@ -5240,6 +5272,13 @@ const smallPh = src => /^\/assets\/photos\/[\w.-]+\.jpg$/.test(src || '') ? src.
 const rowPh = p => { const ph = (spotOf(p.id).s || {}).photo; return ph ? `<span class="k-rph">${cicon(p.c)}<img src="${esc(smallPh(ph.src))}" alt="" width="52" height="52" loading="lazy" decoding="async" onerror="this.remove()"></span>` : cicon(p.c); };
 /* ---------- 12-24 '확인한 날' (대표 '적용해'): 시간과 요금을 둘 다 아는 곳에만 붙인다. 하나라도 '확인 필요'거나 출처가 위키백과뿐이면 붙이지 않는다 ---------- */
 const factVague = s => /확인/.test(s) && !/\d/.test(s.replace(/\([^)]*\)/g, ''));
+/* 12-25 K67 (대표 '모두 적용'): 일정의 장소마다 사진과 '✓ 여는 시간'. 확인한 곳에만 ✓를 붙이고, 자료를 받기 전에는 비워 둔다 */
+const okNow = id => !!PBY[id] && (!!SPOT_DONE[PBY[id].r] || !(window.__SPOTREG__ || []).includes(PBY[id].r)) && factOk(id);
+const okTxt = id => { const p = PBY[id], pad = v => v.length < 5 ? '0' + v : v, f = String(((spotOf(id).s || {}).facts || {}).hours || ''), one = /^(\d{1,2}:\d{2})\s*[~–-]\s*(\d{1,2}:\d{2})$/.exec(f.trim());
+  if (one) return `${pad(one[1])}–${pad(one[2])}`;
+  const h = F.hours(p), tm = (f.match(/\d{1,2}:\d{2}/g) || []).map(pad), my = (h.match(/\d{1,2}:\d{2}/g) || []).map(pad);   // 확인한 안내의 시간과 어긋나면 시간을 적지 않는다
+  return h === T.localCheck || (tm.length && (!my.length || !my.every(v => tm.includes(v)))) ? ({ ko: '시간·요금 확인됨', en: 'Hours and fees checked', zh: '时间·门票已确认', ja: '時間・料金を確認済み' }[S.lang] || 'Checked') : h; };
+const entPh = p => { const ph = (spotOf(p.id).s || {}).photo; return `<button type="button" class="k-eph" data-act="openPlace" data-v="${p.id}" tabindex="-1" aria-hidden="true">${catIcon(p.c)}${ph ? `<img src="${esc(smallPh(ph.src))}" alt="" width="72" height="72" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">` : ''}</button>`; };
 const hoursKnown = p => { const h = String(((spotOf(p.id).s || {}).facts || {}).hours || ''); return h ? !factVague(h) && (/\d/.test(h) || /상시|24시간|언제나|연중|자유|제한 없|일출|해 뜨|해 진|저녁|마다|점포별/.test(h)) : !p.est && !p.hx; };
 const feeKnown = p => { if (['food', 'cafe', 'shop'].includes(p.c)) return true; const f = feeOf(p); return f.known && (f.free || !factVague(String(f.t)) && /\d|무료|마다|별도|없음/.test(f.t)); };
 const factSrc = s => ((s && s.src) || []).find(x => !/위키|wiki/i.test(x[0] + x[1]));
@@ -5516,7 +5555,7 @@ function panelPlan() {
     const icon = sp ? ({ arrive: tripAir().home ? 'rail' : 'plane', depart: tripAir().home ? 'rail' : 'plane', transfer: (o.leg && o.leg.mode === 'flight') ? 'plane' : 'rail', checkout: 'house', stay: 'house', start: 'house', end: 'house' }[e.k]) : null;
     tl += `<div class="ent ${sp ? 'sp' : ''} ${e.k === 'meal' ? 'meal' : ''} ${k === 0 ? 'first' : ''} ${k === last ? 'last' : ''}">
       <div class="tm">${slotLbl(o, rows[k - 1])}</div><div class="rl"><i>${sp ? ICONS[icon] : (o.num || '')}</i></div>
-      <div class="bx">${p ? `<button class="tx" style="text-align:left" data-act="openPlace" data-v="${p.id}">` : '<div class="tx">'}<div class="nm">${o.e.k === 'arrive' && fromAsk() ? `<button type="button" class="k-from" data-act="tripFrom">${esc(FROM_T[S.lang][0])} ›</button></div><div class="sub">${esc(FROM_T[S.lang][1](an(o.e.ap)))}</div><div hidden>` : ''}${esc(entryName(o))}</div>${sub ? `<div class="sub">${sub}</div>` : ''}${p && S.course && S.course.ai && S.aiWhy && S.aiWhy[p.id] ? `<div class="ai-why"><span class="ai-b sm">AI</span>${esc(S.aiWhy[p.id])}</div>` : ''}${tags ? `<div class="tags">${tags}</div>` : ''}${p ? '</button>' : '</div>'}
+      <div class="bx">${p ? `<button class="tx" style="text-align:left" data-act="openPlace" data-v="${p.id}">` : '<div class="tx">'}<div class="nm">${o.e.k === 'arrive' && fromAsk() ? `<button type="button" class="k-from" data-act="tripFrom">${esc(FROM_T[S.lang][0])} ›</button></div><div class="sub">${esc(FROM_T[S.lang][1](an(o.e.ap)))}</div><div hidden>` : ''}${esc(entryName(o))}</div>${sub ? `<div class="sub">${sub}</div>` : ''}${p && okNow(p.id) ? `<div class="k-eok">${ICONS.check}<span${/\d:\d/.test(okTxt(p.id)) ? ' class="n"' : ''}>${esc(okTxt(p.id))}</span></div>` : ''}${p && S.course && S.course.ai && S.aiWhy && S.aiWhy[p.id] ? `<div class="ai-why"><span class="ai-b sm">AI</span>${esc(S.aiWhy[p.id])}</div>` : ''}${tags ? `<div class="tags">${tags}</div>` : ''}${p ? '</button>' : '</div>'}${p ? entPh(p) : ''}
       ${!sp ? `<button class="more" data-act="stopMenu" data-v="${e.si}" aria-label="${T.more}">${ICONS.more}</button>` : ''}</div></div>`;
   });
   const uns = P.unsched.filter(u => PBY[u.id]);
@@ -6087,37 +6126,68 @@ const Share = {
   }
 };
 ACT.shareTrip = (v, el) => Share.create(el);
-/* ---------- 일정 이미지로 저장 (2026-12-05): 일정 텍스트와 같은 내용을 1080px 그림 한 장으로 ---------- */
+/* ---------- 여행 한 장으로 저장 (2026-12-05 글자 그림 → 2026-12-25 K68 사진 담긴 한 장) ----------
+   '그대로 가도 되는 일정'은 날짜를 정했고, 모든 장소를 확인했고, 쉬는 날·시간 문제가 없을 때만 적는다. */
+const OP_T = {
+  ko: { go: '그대로 가도 되는 일정', trip: '여행 일정', all: n => `${n}곳 모두 확인`, some: (a, n) => `${n}곳 중 ${a}곳 확인`, chk: '시간·요금 확인 필요', ppl: n => `${n}명`, may: '시간은 바뀔 수 있어요', ph: '사진' },
+  en: { go: 'Ready to go as planned', trip: 'Trip plan', all: n => `All ${n} checked`, some: (a, n) => `${a} of ${n} checked`, chk: 'Check hours and fees', ppl: n => `${n} traveler${n > 1 ? 's' : ''}`, may: 'Hours may change', ph: 'Photos' },
+  zh: { go: '可直接出发的行程', trip: '旅行行程', all: n => `${n} 处均已确认`, some: (a, n) => `${n} 处中已确认 ${a} 处`, chk: '请确认时间·门票', ppl: n => `${n} 人`, may: '时间可能变动', ph: '照片' },
+  ja: { go: 'そのまま行ける日程', trip: '旅の日程', all: n => `${n}か所すべて確認済み`, some: (a, n) => `${n}か所中${a}か所を確認`, chk: '時間・料金は要確認', ppl: n => `${n}人`, may: '時間は変わることがあります', ph: '写真' }
+};
 Share.image = async function () {
   const P = S.plan; if (!P) return;
-  const W = 1080, pad = 64, FF = '"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif';
-  const ds = P.days, blocks = [];
-  ds.forEach((d, i) => { const rows = []; let prev = null;
-    scheduleDay(P, i).rows.forEach(o => { if (['start', 'end'].includes(o.e.k)) return; const lb = slotLbl(o, prev); prev = o; rows.push([lb || '', entryName(o)]); });
-    blocks.push({ h: `${T.day(i + 1)} · ${F.date(d.date, true)} · ${rn(d.r)}`, rows, c: LINE[i % LINE.length] }); });
-  const stays = [...new Set(ds.map(d => d.r))].map(r => `${rn(r)} · ${sn(P.stays[r])}`);
+  const t = OP_T[S.lang] || OP_T.en, nd = noDate(S.trip), ds = P.days, W = 1080, M = 44, IN = 52, L = M + IN, RW = W - (M + IN) * 2;
+  const FF = getComputedStyle(document.body).fontFamily || 'sans-serif', font = (w, s) => `${w} ${s}px ${FF}`;
+  await Promise.race([loadSpots([...new Set(ds.map(d => d.r))]), new Promise(r => setTimeout(r, 2000))]);
+  const BAD = ['closed', 'season', 'shut', 'late', 'depLate'], ids = []; let bad = P.unsched.some(u => PBY[u.id]);
+  const days = ds.map((d, i) => { let prev = null; return { d, rows: scheduleDay(P, i).rows.filter(o => !['start', 'end'].includes(o.e.k)).map(o => {
+    const lb = slotLbl(o, prev), id = o.e.id && PBY[o.e.id] ? o.e.id : null, ph = id && (spotOf(id).s || {}).photo; prev = o;
+    const w = (o.flags || []).find(f => BAD.includes(f[0])); if (w) bad = true; if (id) ids.push(id);
+    return { lb, id, ph, nm: entryName(o), ok: !!id && okNow(id), w: w ? flagPill(w).replace(/<[^>]+>/g, '') : '' }; }) }; });
+  const uniq = [...new Set(ids)], okN = uniq.filter(okNow).length, all = uniq.length > 0 && okN === uniq.length, R = [...new Set(ds.map(d => d.r))];
+  const main = days.flatMap(x => x.rows).filter(x => x.ph && !['food', 'cafe', 'shop'].includes(PBY[x.id].c)).map(x => x.ph)[0];
+  const cover = R.map(regionCover).find(Boolean), hero = cover && uniq.some(id => ((spotOf(id).s || {}).photo || {}).src === cover.src) ? cover : main || cover || null;
+  const IM = {}, load = src => IM[src] = IM[src] || new Promise(r => { if (!/^\//.test(src)) return r(null); const m = new Image(); m.onload = () => r(m); m.onerror = () => r(null); m.src = src; setTimeout(() => r(null), 3000); });
+  const phs = [hero, ...days.flatMap(x => x.rows.map(y => y.ph))].filter(Boolean), got = {};
+  await Promise.all([...new Set(phs.map(p => p.src))].map(async s => { got[s] = await load(s); }));
+  const cred = [...new Set(phs.filter(p => got[p.src]).map(p => [credTr(p.by), credTr(p.lic)].filter(Boolean).join(' ')))];
   const c = document.createElement('canvas'), x = c.getContext('2d');
-  const wrap = (txt, maxW, font) => { x.font = font; const out = []; let line = ''; for (const ch of String(txt)) { if (x.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; } if (line) out.push(line); return out; };
-  // 높이 계산
-  let H = pad + 70 + 50 + 30;
-  const laid = blocks.map(b => { const rs = b.rows.map(([lb, nm]) => ({ lb, ls: wrap(nm, W - pad * 2 - 190, `500 34px ${FF}`) })); const h = 90 + rs.reduce((a, r) => a + r.ls.length * 46 + 14, 0) + 20; H += h; return { b, rs, h }; });
-  H += 40 + stays.length * 44 + 90;
-  const dpr = 1; c.width = W * dpr; c.height = H * dpr;
-  x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H);
-  let y = pad;
-  x.fillStyle = '#111827'; x.font = `800 56px ${FF}`; x.fillText(T.planTitle || 'My plan', pad, y + 50); y += 80;
-  x.fillStyle = '#6b7280'; x.font = `500 32px ${FF}`; x.fillText(`${F.date(ds[0].date)} – ${F.date(ds[ds.length - 1].date)} · ${nn(ds.length)}`, pad, y + 30); y += 70;
-  for (const { b, rs, h } of laid) {
-    x.fillStyle = b.c; x.fillRect(pad, y + 8, 10, h - 40);
-    x.fillStyle = '#111827'; x.font = `800 38px ${FF}`; x.fillText(b.h, pad + 32, y + 44); let yy = y + 96;
-    for (const r of rs) { x.fillStyle = '#d32f2f'; x.font = `700 28px ${FF}`; x.fillText(r.lb, pad + 32, yy); x.fillStyle = '#1f2937'; x.font = `500 34px ${FF}`; r.ls.forEach((l, k) => x.fillText(l, pad + 190, yy + k * 46)); yy += r.ls.length * 46 + 14; }
-    y += h;
-  }
-  x.fillStyle = '#111827'; x.font = `700 32px ${FF}`; x.fillText(T.staysTitle, pad, y + 30); y += 50;
-  x.fillStyle = '#374151'; x.font = `500 30px ${FF}`; for (const st of stays) { x.fillText(st, pad, y + 30); y += 44; }
-  x.fillStyle = '#2443E8'; x.font = `700 30px ${FF}`; x.fillText('aroundtool.com/klink', pad, H - pad + 10);
-  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
-  const name = `k-link-plan-${ds[0].date}.png`, file = new File([blob], name, { type: 'image/png' });
+  const wrap = (txt, maxW, f) => { x.font = f; const out = []; let line = ''; for (const w of String(txt).match(/\S+\s*|\s+/g) || []) { if (line && x.measureText((line + w).trimEnd()).width > maxW) { out.push(line.trimEnd()); line = ''; } if (x.measureText(w.trimEnd()).width > maxW) { for (const ch of w) { if (x.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; } } else line += w; } if (line.trim()) out.push(line.trimEnd()); return out; };
+  const PH = 168, TX = L + PH + 36, TW = W - M - IN - TX, HH = 640, BH = 128, head = `${R.map(rn).join('·')} ${F.nights ? F.nights(ds.length) : nn(ds.length)}`;
+  const hl = wrap(head, RW, font(800, 84)), stays = R.filter(r => P.stays[r]).map(r => `${rn(r)} · ${sn(P.stays[r])}`);
+  const foot = [...stays.map(s => [`${T.staysTitle} · ${s}`, '#0D1B3E', 600]), ...wrap([t.may, cred.length ? `${t.ph} ${cred.join(', ')}` : ''].filter(Boolean).join(' · '), RW, font(400, 28)).map(s => [s, '#5B6577', 400]), ['aroundtool.com/klink', '#1D4ED8', 800]];
+  days.forEach(D => { D.h = 104; D.rows.forEach(r => { if (r.id) { r.ls = wrap(r.nm, TW, font(800, 46)); r.h = Math.max(PH, r.ls.length * 58 + 56) + 40; } else { r.ls = wrap(r.w ? `${r.nm} · ${r.w}` : r.nm, RW - 190, font(600, 36)); r.h = r.ls.length * 48 + 26; } D.h += r.h; }); D.h += 32; });
+  const FH = foot.length * 44 + 68, H = M + HH + BH + days.reduce((a, D) => a + D.h, 0) + FH + M, k = Math.min(1, 15000 / H);
+  c.width = Math.round(W * k); c.height = Math.round(H * k); x.scale(k, k); x.textBaseline = 'alphabetic';
+  const rr = (a, b, w, h, r) => { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); };
+  const cov = (m, a, b, w, h) => { const s = Math.max(w / m.naturalWidth, h / m.naturalHeight), sw = w / s, sh = h / s; x.drawImage(m, (m.naturalWidth - sw) / 2, (m.naturalHeight - sh) / 2, sw, sh, a, b, w, h); };
+  const put = (s, a, b, f, col, al) => { x.font = f; x.fillStyle = col; x.textAlign = al || 'left'; x.fillText(s, a, b); x.textAlign = 'left'; };
+  const tick = (a, b, s, col) => { x.strokeStyle = col; x.lineWidth = s / 6; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(a, b - s * .38); x.lineTo(a + s * .32, b - s * .06); x.lineTo(a + s * .9, b - s * .74); x.stroke(); };
+  x.fillStyle = '#0D1B3E'; x.fillRect(0, 0, W, H);
+  x.save(); rr(M, M, W - M * 2, H - M * 2, 56); x.clip(); x.fillStyle = '#fff'; x.fillRect(M, M, W - M * 2, H - M * 2);
+  x.fillStyle = '#1D4ED8'; x.fillRect(M, M, W - M * 2, HH); if (hero && got[hero.src]) cov(got[hero.src], M, M, W - M * 2, HH);
+  const g = x.createLinearGradient(0, M + HH * .25, 0, M + HH); g.addColorStop(0, 'rgba(13,27,62,0)'); g.addColorStop(1, 'rgba(13,27,62,.88)'); x.fillStyle = g; x.fillRect(M, M, W - M * 2, HH);
+  const meta = [nd ? '' : `${F.date(ds[0].date)}${ds.length > 1 ? ` – ${F.date(ds[ds.length - 1].date)}` : ''}`, S.trip.people ? t.ppl(S.trip.people) : ''].filter(Boolean).join(' · ');
+  put(meta, L, M + HH - 48, font(600, 40), '#fff'); hl.forEach((s, i) => put(s, L, M + HH - 116 - (hl.length - 1 - i) * 98, font(800, 84), '#fff'));
+  let y = M + HH; x.fillStyle = '#1D4ED8'; x.fillRect(M, y, W - M * 2, BH);
+  put(all && !bad && !nd ? t.go : t.trip, L, y + 79, font(800, 42), '#fff');
+  if (okN) { const s = all ? t.all(okN) : t.some(okN, uniq.length); put(s, W - L, y + 77, font(600, 36), '#fff', 'right'); x.font = font(600, 36); tick(W - L - x.measureText(s).width - 44, y + 77, 32, '#fff'); }
+  y += BH;
+  days.forEach((D, i) => {
+    if (i) { x.strokeStyle = '#C9D6FB'; x.lineWidth = 4; x.setLineDash([16, 12]); x.beginPath(); x.moveTo(M, y); x.lineTo(W - M, y); x.stroke(); x.setLineDash([]); }
+    put([T.day(i + 1), nd ? '' : F.date(D.d.date, true), R.length > 1 ? rn(D.d.r) : ''].filter(Boolean).join(' · '), L, y + 74, font(800, 42), '#D94800'); y += 104;
+    D.rows.forEach(r => {
+      if (!r.id) { put(r.lb, L, y + 42, font(600, 34), '#5B6577'); r.ls.forEach((s, q) => put(s, L + 190, y + 42 + q * 48, font(600, 36), '#5B6577')); y += r.h; return; }
+      const h0 = r.h - 40, py = y + 10 + (h0 - PH) / 2, m = r.ph && got[r.ph.src]; x.save(); rr(L, py, PH, PH, 32); x.clip(); x.fillStyle = '#EAF0FF'; x.fillRect(L, py, PH, PH);
+      if (m) cov(m, L, py, PH, PH); else { const w = wrap(T.cats[PBY[r.id].c], PH - 24, font(800, 34)); w.forEach((s, q) => put(s, L + PH / 2, py + PH / 2 + 12 + (q - (w.length - 1) / 2) * 42, font(800, 34), '#1D4ED8', 'center')); } x.restore();
+      const th = r.ls.length * 58 + 56; let ty = y + 10 + (h0 - th) / 2; r.ls.forEach((s, q) => put(s, TX, ty + 46 + q * 58, font(800, 46), '#0D1B3E')); ty += r.ls.length * 58 + 42;
+      let tx = TX; if (r.lb) { put(r.lb, tx, ty, font(600, 36), '#5B6577'); x.font = font(600, 36); tx += x.measureText(r.lb).width + 22; }
+      if (r.w) put(r.w, tx, ty, font(600, 36), '#D94800'); else if (r.ok) { tick(tx, ty, 30, '#1D4ED8'); put(okTxt(r.id), tx + 40, ty, font(600, 36), '#1D4ED8'); } else put(t.chk, tx, ty, font(600, 36), '#5B6577');
+      y += r.h; });
+    y += 32; });
+  x.fillStyle = '#F3F5FA'; x.fillRect(M, y, W - M * 2, H - M - y); foot.forEach(([s, col, w], i) => put(s, L, y + 62 + i * 44, font(w, 28), col)); x.restore();
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .92)); if (!blob) throw new Error('image');
+  const name = `k-link-trip-${nd ? R[0] : ds[0].date}.jpg`, file = new File([blob], name, { type: 'image/jpeg' });
   track('klink_plan_image');
   try { if (navigator.canShare && navigator.canShare({ files: [file] }) && !isDesk()) { await navigator.share({ files: [file], title: 'K링크 일정' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);

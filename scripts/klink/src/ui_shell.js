@@ -269,18 +269,26 @@ function regionHero(r) {
   const cs = (ar.courses || []).filter(c => c.days.some(d => d.ids.some(id => PBY[id])));
   const top = PLACES.filter(p => p.r === r && !p.far).slice(0, 4).map(p => pn(p.id)), one = top.length ? top.join(' · ') : '';
   const t = { ko: ['곳', '추천 코스', '추천 코스 바로 담기'], en: ['places', 'routes', 'Load a ready-made route'], zh: ['个地点', '推荐路线', '直接载入推荐路线'], ja: ['か所', 'おすすめコース', 'おすすめコースを入れる'] }[S.lang] || ['places', 'routes', 'Load a route'];
-  return `<div class="rh">${ph ? `<figure class="rh-ph"><img src="${esc(ph.src)}" alt="${esc(ph.alt || rn(r))}" decoding="async"><figcaption>${photoCredit(ph)}</figcaption></figure>` : ''}
-    <h1 class="h1 rh-name">${esc(rn(r))}</h1>${one ? `<p class="rh-one">${esc(one)}</p>` : ''}
+  const nm = `<h1 class="h1 rh-name">${esc(rn(r))}</h1>`;
+  if (ph) {   // 12-25 K69 (대표 '모두 적용'): 큰 사진 위에 이름·한 줄·확인 표시·일정 만들기 버튼. 사진이 없는 지역은 아래 모양 그대로
+    const go = rhGo(r, cs), m = /<small>(.*?)<\/small>/.exec(go), p = m ? m[1].split(' · ') : [], ok = p.length && rhOk(r, cs);
+    const btn = !ok ? go : go.replace(/<small>.*?<\/small>/, p.length > 1 ? `<small>${p.slice(1).join(' · ')}</small>` : '');
+    return `<div class="rh rh-big"><img class="rh-bg" src="${esc(ph.src)}" alt="${esc(ph.alt || rn(r))}" decoding="async" fetchpriority="high"><small class="rh-cr">${photoCredit(ph)}</small>
+      <div class="rh-in">${nm}${one ? `<p class="rh-one">${esc(one)}</p>` : ''}${ok ? `<span class="rh-ok">${ICONS.check}${p[0]}</span>` : ''}${btn}</div></div>`;
+  }
+  return `<div class="rh">
+    ${nm}${one ? `<p class="rh-one">${esc(one)}</p>` : ''}
     ${rhGo(r, cs)}</div>`;
 }
 /* 2026-12-24 대표 '여러 개 두면 선택하기 어렵다': 추천 코스·장소 보기·떠몽이 맞춤 셋을 '일정 만들기' 하나로. 추천 코스로 바로 짜고, 취향대로 바꾸기(떠몽이)는 일정 화면에서 */
+const rhOk = (r, cs) => { const ids = cs.length ? crsDays(cs[0]).flat() : []; return ids.length > 0 && ids.every(id => SPOT_DONE[PBY[id].r] && factOk(id)); };
 function rhGo(r, cs) {
   if (S.saved.some(id => PBY[id] && PBY[id].r === r)) return '';   // 이 지역에서 담은 곳이 있으면 '담은 곳 · 일정 만들기' 하나만
   const L = { ko: x => `${x} 일정 만들기`, en: x => `Plan ${x}`, zh: x => `生成${x}行程`, ja: x => `${x}の日程を作る` }[S.lang] || (x => `Plan ${x}`);
   if (!cs.length) return S.lang === 'ko' ? `<button class="btn block rh-go" data-act="aiCourseAsk" data-v="${r}"><b>떠몽이와 일정 만들기</b></button>` : '';
   const [n, ...x] = courseSub(r, cs[0]).split(' · ');
-  const ids = crsDays(cs[0]).flat();   // 12-24 코스의 모든 곳을 확인했을 때만 버튼에 적는다
-  if (x.length && ids.length && ids.every(id => SPOT_DONE[PBY[id].r] && factOk(id))) x[0] = x[0].replace(/^[^<]+/, t => ({ ko: `${t} 모두 시간·요금 확인`, en: `${t}, hours and fees checked`, zh: `${t} 时间·门票均已确认`, ja: `${t} 時間・料金を確認済み` }[S.lang] || t));
+  if (x.length && rhOk(r, cs))   // 12-24 코스의 모든 곳을 확인했을 때만 적는다
+    x[0] = x[0].replace(/^[^<]+/, t => ({ ko: `${t} 모두 시간·요금 확인`, en: `${t}, hours and fees checked`, zh: `${t} 时间·门票均已确认`, ja: `${t} 時間・料金を確認済み` }[S.lang] || t));
   return `<button class="btn block rh-go" data-act="loadCourse" data-v="${r}:0"><b>${esc(L(n))}</b><small>${x.join(' · ').replace('<br>', ' · ')}</small></button>`;
 }
 /* ---------- 어라운드툴 연결 ---------- */

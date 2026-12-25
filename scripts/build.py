@@ -2584,6 +2584,29 @@ def inject_klink_preview():
 
 
 _NX = None
+# 2026-12-25 F28 (대표 '모두 적용'): 여행 글 첫 화면에 그 글에 이미 있는 사진. 10쪽 먼저, 검색 반응을 보고 넓힌다
+HEAD_PH = {"travel-singapore.html": "b-1210s-sentosaex-purple", "travel-kaohsiung.html": "b-1218-kh-bridge", "travel-taichung.html": "b-1218-tc-gaomei",
+           "travel-chiangmai.html": "k-cm-doisuthep", "travel-asan.html": "k-as-gongseri", "travel-sokcho.html": "seoraksan-valley", "travel-jeju.html": "k-jj-seongsan",
+           "travel-osaka.html": "osaka-castle", "travel-busan.html": "k-bs-gwangan", "travel-gyeongju.html": "k-gj-bulguksa"}
+
+
+def head_photo(f):
+    n = HEAD_PH.get(f)
+    if not n or not photo_ok(n):
+        return ""
+    from thumbs import head
+    src = head(f"/assets/photos/{n}.jpg")
+    wh, m = img_size(src), PHOTOS[n]
+    who = esc(m.get("creator") or "작가 미상")
+    if m.get("foreign_landing_url"):
+        who = f'<a href="{esc(m["foreign_landing_url"])}" rel="nofollow noopener" target="_blank">{who}</a>'
+    lic = esc((LIC_NAME.get(m.get("license"), (m.get("license") or "").upper()) + (f" {m['license_version']}" if m.get("license_version") and m.get("license") != "pdm" else "")).strip())
+    if m.get("license_url"):
+        lic = f'<a href="{esc(m["license_url"])}" rel="license nofollow noopener" target="_blank">{lic}</a>'
+    return (f'<figure class="b-hph"><img src="{src}" alt="{esc(m["alt"])}" width="{wh[0]}" height="{wh[1]}" fetchpriority="high" decoding="async">'
+            f'<figcaption>사진 {who} · {lic}</figcaption></figure>')
+
+
 _KTOP = {}      # 2026-12-25 F23 (대표 '좋아 바꾸고'): 여행 글 첫 화면의 코스 담기 버튼. K링크 상자가 있는 글에만
 
 
@@ -2602,7 +2625,12 @@ def trip_dates():
             continue
         s = open(f, encoding="utf-8").read()
         t = re.sub(r'<p class="b-upd">.*?</p>(?:<p class="b-ktop">.*?</p>)?', "", s)
+        t = re.sub(r'<figure class="b-hph">.*?</figure>', "", t, flags=re.S)
         i = t.find("<!-- /at:top -->")
+        hp = head_photo(f)
+        h = re.compile(r'<div class="head[^"]*">\s*<div class="in">').search(t, i) if hp else None
+        if h and h.end() - i < 3000:
+            t = t[:h.end()] + hp + t[h.end():]
         m = re.compile(r'<div class="head[^"]*">\s*<div class="in">.*?</p>', re.S).search(t, i)
         d = str(p.get("updated") or p["date"])
         if m and m.end() - i < 4000:

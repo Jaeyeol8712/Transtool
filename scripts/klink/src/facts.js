@@ -105,6 +105,13 @@ const smallPh = src => /^\/assets\/photos\/[\w.-]+\.jpg$/.test(src || '') ? src.
 const rowPh = p => { const ph = (spotOf(p.id).s || {}).photo; return ph ? `<span class="k-rph">${cicon(p.c)}<img src="${esc(smallPh(ph.src))}" alt="" width="52" height="52" loading="lazy" decoding="async" onerror="this.remove()"></span>` : cicon(p.c); };
 /* ---------- 12-24 '확인한 날' (대표 '적용해'): 시간과 요금을 둘 다 아는 곳에만 붙인다. 하나라도 '확인 필요'거나 출처가 위키백과뿐이면 붙이지 않는다 ---------- */
 const factVague = s => /확인/.test(s) && !/\d/.test(s.replace(/\([^)]*\)/g, ''));
+/* 12-25 K67 (대표 '모두 적용'): 일정의 장소마다 사진과 '✓ 여는 시간'. 확인한 곳에만 ✓를 붙이고, 자료를 받기 전에는 비워 둔다 */
+const okNow = id => !!PBY[id] && (!!SPOT_DONE[PBY[id].r] || !(window.__SPOTREG__ || []).includes(PBY[id].r)) && factOk(id);
+const okTxt = id => { const p = PBY[id], pad = v => v.length < 5 ? '0' + v : v, f = String(((spotOf(id).s || {}).facts || {}).hours || ''), one = /^(\d{1,2}:\d{2})\s*[~–-]\s*(\d{1,2}:\d{2})$/.exec(f.trim());
+  if (one) return `${pad(one[1])}–${pad(one[2])}`;
+  const h = F.hours(p), tm = (f.match(/\d{1,2}:\d{2}/g) || []).map(pad), my = (h.match(/\d{1,2}:\d{2}/g) || []).map(pad);   // 확인한 안내의 시간과 어긋나면 시간을 적지 않는다
+  return h === T.localCheck || (tm.length && (!my.length || !my.every(v => tm.includes(v)))) ? ({ ko: '시간·요금 확인됨', en: 'Hours and fees checked', zh: '时间·门票已确认', ja: '時間・料金を確認済み' }[S.lang] || 'Checked') : h; };
+const entPh = p => { const ph = (spotOf(p.id).s || {}).photo; return `<button type="button" class="k-eph" data-act="openPlace" data-v="${p.id}" tabindex="-1" aria-hidden="true">${catIcon(p.c)}${ph ? `<img src="${esc(smallPh(ph.src))}" alt="" width="72" height="72" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">` : ''}</button>`; };
 const hoursKnown = p => { const h = String(((spotOf(p.id).s || {}).facts || {}).hours || ''); return h ? !factVague(h) && (/\d/.test(h) || /상시|24시간|언제나|연중|자유|제한 없|일출|해 뜨|해 진|저녁|마다|점포별/.test(h)) : !p.est && !p.hx; };
 const feeKnown = p => { if (['food', 'cafe', 'shop'].includes(p.c)) return true; const f = feeOf(p); return f.known && (f.free || !factVague(String(f.t)) && /\d|무료|마다|별도|없음/.test(f.t)); };
 const factSrc = s => ((s && s.src) || []).find(x => !/위키|wiki/i.test(x[0] + x[1]));
