@@ -962,3 +962,6 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 #ovl .legend{flex-wrap:wrap!important;overflow:visible!important}
 #ovl .legend button{height:36px!important;padding:0 12px!important}
 .panel .k-short .prow{border-radius:0}
+/* 테마 여섯 개도 한 번에 보인다 */
+.v3-theme .v3-chips{flex-wrap:wrap;overflow:visible;gap:8px}
+.v3-theme .v3-chips button{height:44px;border-radius:22px}

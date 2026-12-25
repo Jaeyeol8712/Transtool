@@ -2132,6 +2132,9 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 #ovl .legend{flex-wrap:wrap!important;overflow:visible!important}
 #ovl .legend button{height:36px!important;padding:0 12px!important}
 .panel .k-short .prow{border-radius:0}
+/* 테마 여섯 개도 한 번에 보인다 */
+.v3-theme .v3-chips{flex-wrap:wrap;overflow:visible;gap:8px}
+.v3-theme .v3-chips button{height:44px;border-radius:22px}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -7476,15 +7479,15 @@ function v3ThemeHit(x, q) {
   const ws = String(q || '').trim().split(/\s+/).map(v3Nrm).filter(Boolean); if (!ws.length) return 2;
   if (!x._h) { const rs = [x.region, ...(x.picks || []).map(p => p[0])].filter(Boolean), ids = [...(x.days || []).flat(), ...(x.picks || []).map(p => p[1])];
     const mine = (x.tags || []).join(' ') + ' ' + x.title;
-    x._h = v3Nrm([x.title, x.sub, (x.tags || []).join('|'), rs.map(r => REGIONS[r] ? REGIONS[r].t.join('|') + '|' + (isOv(r) ? countryName(REGIONS[r].cc) + '|해외' : '국내|한국') : r).join('|'), V3_THM.filter(y => y[1].test(mine)).map(y => y[0]).join('|')].join('|'));
+    x._h = v3Nrm([x.title, x.sub, (x.tags || []).join('|'), rs.map(r => REGIONS[r] ? REGIONS[r].t.join('|') + '|' + (isOv(r) ? countryName(REGIONS[r].cc) + '|해외' : '국내|한국') : r).join('|'), V3_FIND.concat(V3_THM).filter(y => y[1].test(mine)).map(y => y[0]).join('|')].join('|'));
     x._p = v3Nrm(ids.map(id => PBY[id] ? Object.values(PBY[id].n).join('|') + '|' + pn(id) : '').join('|')); }
   return ws.every(w => x._h.includes(w)) ? 2 : ws.every(w => x._h.includes(w) || x._p.includes(w)) ? 1 : 0;   // 제목·지역·테마가 맞으면 먼저, 코스 속 장소만 맞으면 그다음
 }
 const TH_L = {
   ko: { h: '테마로 떠나기', load: '불러오는 중…', seg: ['전체', '국내', '해외'], all: '모두', hot: '최근 인기', bdg: '최근 인기 여행지', take: '＋ 코스 담기', diary: '코스 자세히 보기 ›', other: n => `다른 코스 ${n}개`, found: n => `찾은 다른 코스 ${n}개`, ph: '지역·장소·테마로 찾기', no: '아직 이 테마 글이 없어요', noQ: q => `‘${q}’ 코스는 아직 없어요`, noS: '떠몽이에게 물어보면 K링크 장소로 코스를 짜 드려요.', ask: '떠몽이에게 물어보기', map: r => `${r} 지도 보기` },
-  en: { h: 'Trips by theme', load: 'Loading…', seg: ['All', 'Korea', 'Overseas'], all: 'All', hot: 'Popular', bdg: 'Popular now', take: '+ Add this route', other: n => `${n} more routes`, found: n => `${n} more matches`, ph: 'Search by region or place', no: 'Nothing here yet', noQ: q => `No route for “${q}” yet`, noS: 'Try the map to pick places yourself.', map: r => `Open ${r} map`, tag: { '바다·섬': 'Sea & islands', '야경·밤': 'Night views', '해돋이·노을': 'Sunrise & sunset', '시장·먹거리': 'Markets & food', '역사·한옥': 'History', '겨울': 'Winter', '뚜벅이': 'No car needed', '드라이브': 'By car' }, multi: 'Winter spots in Korea' },
-  zh: { h: '按主题出发', load: '加载中…', seg: ['全部', '韩国', '海外'], all: '全部', hot: '近期热门', bdg: '近期热门', take: '+ 加入路线', other: n => `其他路线 ${n} 条`, found: n => `其他结果 ${n} 条`, ph: '按地区或地点搜索', no: '暂无内容', noQ: q => `暂无“${q}”路线`, noS: '可以在地图上自己挑选地点。', map: r => `查看${r}地图`, tag: { '바다·섬': '海与岛', '야경·밤': '夜景', '해돋이·노을': '日出·日落', '시장·먹거리': '市场·美食', '역사·한옥': '历史·韩屋', '겨울': '冬季', '뚜벅이': '无需开车', '드라이브': '自驾' }, multi: '韩国冬季景点' },
-  ja: { h: 'テーマで旅する', load: '読み込み中…', seg: ['すべて', '韓国', '海外'], all: 'すべて', hot: '最近人気', bdg: '最近人気の旅先', take: '+ コースを入れる', other: n => `ほかのコース ${n}件`, found: n => `ほかの結果 ${n}件`, ph: '地域・場所で探す', no: 'まだありません', noQ: q => `「${q}」のコースはまだありません`, noS: '地図から場所を選んでみましょう。', map: r => `${r}の地図を見る`, tag: { '바다·섬': '海・島', '야경·밤': '夜景', '해돋이·노을': '日の出・夕焼け', '시장·먹거리': '市場・グルメ', '역사·한옥': '歴史・韓屋', '겨울': '冬', '뚜벅이': '車なし', '드라이브': 'ドライブ' }, multi: '韓国の冬の旅先' } };
+  en: { h: 'Trips by theme', load: 'Loading…', seg: ['All', 'Korea', 'Overseas'], all: 'All', hot: 'Popular', bdg: 'Popular now', take: '+ Add this route', other: n => `${n} more routes`, found: n => `${n} more matches`, ph: 'Search by region or place', no: 'Nothing here yet', noQ: q => `No route for “${q}” yet`, noS: 'Try the map to pick places yourself.', map: r => `Open ${r} map`, tag: { '바다': 'Sea', '밤·노을': 'Night & sunset', '먹거리': 'Food', '역사': 'History', '겨울': 'Winter' }, multi: 'Winter spots in Korea' },
+  zh: { h: '按主题出发', load: '加载中…', seg: ['全部', '韩国', '海外'], all: '全部', hot: '近期热门', bdg: '近期热门', take: '+ 加入路线', other: n => `其他路线 ${n} 条`, found: n => `其他结果 ${n} 条`, ph: '按地区或地点搜索', no: '暂无内容', noQ: q => `暂无“${q}”路线`, noS: '可以在地图上自己挑选地点。', map: r => `查看${r}地图`, tag: { '바다': '海边', '밤·노을': '夜景·日落', '먹거리': '美食', '역사': '历史', '겨울': '冬季' }, multi: '韩国冬季景点' },
+  ja: { h: 'テーマで旅する', load: '読み込み中…', seg: ['すべて', '韓国', '海外'], all: 'すべて', hot: '最近人気', bdg: '最近人気の旅先', take: '+ コースを入れる', other: n => `ほかのコース ${n}件`, found: n => `ほかの結果 ${n}件`, ph: '地域・場所で探す', no: 'まだありません', noQ: q => `「${q}」のコースはまだありません`, noS: '地図から場所を選んでみましょう。', map: r => `${r}の地図を見る`, tag: { '바다': '海', '밤·노을': '夜景・夕日', '먹거리': 'グルメ', '역사': '歴史', '겨울': '冬' }, multi: '韓国の冬の旅先' } };
 const TL = () => TH_L[S.lang] || TH_L.en;
 /* 글 제목은 한국어라, 외국어 화면은 지역·일수·장소 이름으로 제목을 만든다 */
 const thT = x => S.lang === 'ko' ? x.title : x.region ? `${rn(x.region)} ${F.nights((x.days || []).length || (x.nights || 0) + 1)}` : TL().multi;
@@ -7527,7 +7530,9 @@ function panelTheme(part) {
     ${S.lang === 'ko' ? `<p class="v3-src">운영자가 공식 관광 안내를 바탕으로 고른 추천 코스예요. 직접 다녀온 후기가 아니에요.</p>` : ''}</div>`;
 }
 /* 이야기 목록(scripts/story_page.html THM)과 같은 묶음 — 바꿀 때 함께 */
-const V3_THM = [['바다·섬', /바다|해변|해안|섬|오동도|갯배|동해/], ['야경·밤', /야경|밤바다|야시장/], ['해돋이·노을', /해돋이|일출|노을/], ['시장·먹거리', /시장|먹거리|제철|과메기|커피/], ['역사·한옥', /궁궐|한옥|신라|역사|근대|아사쿠사|호이안/], ['겨울', /겨울|감귤|연말/], ['뚜벅이', /KTX|지하철|도보|고속버스/], ['드라이브', /렌터카|드라이브/]];
+const V3_THM = [['바다', /바다|해변|해안|섬|오동도|갯배|동해/], ['밤·노을', /야경|밤바다|야시장|해돋이|일출|노을|일몰|선셋/], ['먹거리', /시장|먹거리|제철|과메기|커피/], ['역사', /궁궐|한옥|신라|역사|근대|아사쿠사|호이안/], ['겨울', /겨울|감귤|연말/]];   /* 2026-12-25 대표 '응': 최근 인기까지 여섯 개 */
+/* 버튼에서 뺀 말도 검색으로는 찾는다 */
+const V3_FIND = [['섬', V3_THM[0][1]], ['야경', /야경|밤바다|야시장/], ['해돋이|일몰', /해돋이|일출|노을|일몰/], ['시장', V3_THM[2][1]], ['한옥', V3_THM[3][1]], ['뚜벅이|기차여행|대중교통|차 없이|car free|无需开车|車なし', /KTX|ITX|지하철|도보|고속버스/], ['드라이브|자동차|by car|自驾|ドライブ', /렌터카|드라이브/]];
 ACT.v3Tag = v => { S.ui.themeTag = v || ''; S.ui.themeP = 1; S.ui.themeSel = null; renderPanel(); };
 ACT.v3ThemeG = v => { S.ui.themeG = v || ''; S.ui.themeP = 1; S.ui.themeSel = null; renderPanel(); };
 /* 글자를 칠 때는 검색 칸을 그대로 두고 아래만 바꾼다(한글 조합이 끊기지 않게) */
