@@ -2320,3 +2320,7 @@ section.b-card.kx#b-klink{padding:18px 16px;border-radius:20px}
 @media (max-width:26rem){.kx .kx-sum{grid-template-columns:minmax(0,1fr)}.kx .kx-p{justify-self:start}}
 /* 2026-12-25 U18: 여행·가이드 목록의 제목 자리를 다른 메뉴와 맞춘다 */
 @media (max-width:43.99rem){html body.hub2:not(.b) .at-content>.head~main{padding:0 16px!important}}
+
+/* 2026-12-25 F23 여행 글 첫 화면 '코스 담기' */
+html body .at-content>.head p.b-ktop{margin:14px 0 0!important}
+html body .at-content>.head p.b-ktop a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#1D4ED8;color:#fff!important;font-size:15px;font-weight:800;line-height:1.35;text-decoration:none!important;word-break:keep-all}

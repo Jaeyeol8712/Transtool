@@ -2566,6 +2566,7 @@ def inject_klink_preview():
                    f'<details class="kx-more"><summary>{"머무는 시간" if ov else "머무는 시간·요금"} 보기</summary>{"".join(days_html)}{cost}</details>'
                    f'<a class="kx-btn2" href="/klink/#{rid}" data-klink-from="{slug}" data-klink-kind="region">{esc(name)} 장소 직접 고르기 ›</a></section><!-- /at:kprev -->\n')
         blk = blk.replace("</section><!-- /at:kprev -->", klink_event_line(rid, slug) + "</section><!-- /at:kprev -->")
+        _KTOP[f] = (f'<p class="b-ktop"><a href="/klink/#course-{rid}-0" data-klink-from="{slug}" data-klink-kind="top">{esc(name + " " if mini else "")}{esc(term)} 코스 담기 ›</a></p>')
         i = s.find("b-sum")
         j = s.find("<section", i) if i >= 0 else s.find('<section class="b-card')
         if j < 0:
@@ -2580,6 +2581,7 @@ def inject_klink_preview():
 
 
 _NX = None
+_KTOP = {}      # 2026-12-25 F23 (대표 '좋아 바꾸고'): 여행 글 첫 화면의 코스 담기 버튼. K링크 상자가 있는 글에만
 
 
 def nx():
@@ -2596,12 +2598,12 @@ def trip_dates():
         if p["section"] != "trip" or not os.path.exists(f):
             continue
         s = open(f, encoding="utf-8").read()
-        t = re.sub(r'<p class="b-upd">.*?</p>', "", s)
+        t = re.sub(r'<p class="b-upd">.*?</p>(?:<p class="b-ktop">.*?</p>)?', "", s)
         i = t.find("<!-- /at:top -->")
         m = re.compile(r'<div class="head[^"]*">\s*<div class="in">.*?</p>', re.S).search(t, i)
         d = str(p.get("updated") or p["date"])
         if m and m.end() - i < 4000:
-            t = t[:m.end()] + f'<p class="b-upd">최종 수정 <time datetime="{d}">{d.replace("-", ".")}</time></p>' + t[m.end():]
+            t = t[:m.end()] + f'<p class="b-upd">최종 수정 <time datetime="{d}">{d.replace("-", ".")}</time></p>' + (_KTOP.get(f, "") if "<!-- at:kprev -->" in t else "") + t[m.end():]
         if t != s:
             open(f, "w", encoding="utf-8").write(t)
 

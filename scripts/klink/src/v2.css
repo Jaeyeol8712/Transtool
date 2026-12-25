@@ -939,3 +939,15 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 }
 .p2-chk{display:flex;align-items:flex-start;gap:6px;margin:8px 0 0;font-size:var(--f4);font-weight:var(--w2);line-height:1.4;color:#1D4ED8;word-break:keep-all}.p2-chk svg{flex:none;margin-top:2px}
 .k-from{border:0;background:none;padding:6px 0;margin:-6px 0;font:inherit;font-weight:var(--w2);color:#1D4ED8;cursor:pointer;text-align:left}
+
+/* 2026-12-25 K56 물어보기 예시 · 준비물 특산물 */
+.v3-eg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0}
+.v3-eg button{min-height:44px;padding:0 14px;border:1px solid #C9D6FB;border-radius:999px;background:#fff;color:#1D4ED8;font:inherit;font-size:var(--f4);font-weight:var(--w2);white-space:nowrap;cursor:pointer}
+.k-sp{list-style:none;margin:0;padding:0}
+.k-sp li{display:flex;gap:14px;align-items:baseline;padding:12px 2px;border-bottom:1px solid var(--soft)}
+.k-sp b{flex:0 0 72px;font-size:var(--f3);font-weight:var(--w2);word-break:keep-all}
+.k-sp span{flex:1;min-width:0;font-size:var(--f3);line-height:1.6;word-break:keep-all}
+.k-sp span i{font-style:normal;white-space:nowrap}
+.k-sp small{display:block;font-size:var(--f4);color:var(--mute)}
+.k-sp-w{margin:12px 0 0;font-size:var(--f4);line-height:1.6;color:var(--ink2);word-break:keep-all}
+.k-sp-w a{display:block;width:max-content;color:inherit;padding:6px 0;text-decoration:underline}

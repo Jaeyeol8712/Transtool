@@ -24,7 +24,7 @@ const EX = () => EX_T[S.lang] || EX_T.en;
 /* ---------- F3 준비물 체크리스트 ---------- */
 function chkState() { if (!S.check || typeof S.check !== 'object') S.check = { done: {}, add: [] }; S.check.done = S.check.done || {}; S.check.add = S.check.add || []; return S.check; }
 function chkItems() { const t = EX(), ov = tripAir().ov, base = (ov ? t.ov : t.kr).map((x, i) => ({ k: (ov ? 'o' : 'k') + i, t: x }));
-  return base.concat(chkState().add.map(a => ({ k: a.k, t: a.t, mine: true }))); }
+  return pxItems(base, ov).concat(chkState().add.map(a => ({ k: a.k, t: a.t, mine: true }))); }
 function chkCard() {
   const t = EX(), it = chkItems(), d = chkState().done, n = it.filter(x => d[x.k]).length;
   return `<section class="k-chk"><div class="k-chk-hd"><div><h3>${esc(t.chk)}</h3></div><span class="k-chk-n"><b>${n}</b>/${it.length}</span></div>

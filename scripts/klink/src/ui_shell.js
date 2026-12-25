@@ -590,7 +590,7 @@ function openTaxi(id) {
 /* ---------- trip settings ---------- */
 /* 2026-12-23 K3: 날짜·인원만 먼저 보이고, 출발지·예산·하루 일정은 접어 둔다. 저장 버튼은 늘 아래에 보인다. focus='money'면 예산을 바로 연다 */
 /* 12-24 K46: '일정 확정하기'에서 열면 단추가 하는 일을 그대로 적는다(일수를 바꾸면 확정하지 않으니 '저장하기') */
-const FIX_T = { ko: '이 날짜로 확정하기', en: 'Confirm with these dates', zh: '按此日期确定', ja: 'この日付で確定' };
+const FIX_T = { ko: '이 날짜로 정하기', en: 'Confirm with these dates', zh: '按此日期确定', ja: 'この日付で確定' };
 function openTrip(focus) {
   let more = focus === 'money' || focus === 'from', seen = more;
   const t = JSON.parse(JSON.stringify(S.trip)), ta = tripAir();

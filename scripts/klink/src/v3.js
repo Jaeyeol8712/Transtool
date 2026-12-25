@@ -9,7 +9,7 @@
    - 화면만 바뀜: 페이지 제목·주소·정적 h1(K링크 — 여행 일정 플래너)은 그대로
    ================================================================ */
 const V3T = {
-  ko: { home: '홈', map: '지도', theme: '테마', plan: '플래너', mine: '마이 여행' },
+  ko: { home: '홈', map: '지도', theme: '테마', plan: '일정 짜기', mine: '마이 여행' },
   en: { home: 'Home', map: 'Map', theme: 'Themes', plan: 'Planner', mine: 'My trips' },
   zh: { home: '首页', map: '地图', theme: '主题', plan: '行程', mine: '我的旅行' },
   ja: { home: 'ホーム', map: '地図', theme: 'テーマ', plan: 'プランナー', mine: 'マイ旅行' }
@@ -78,12 +78,16 @@ const AI_N = () => { try { return +localStorage.getItem('klink-ai-n') || 0; } ca
       <label for="ai-q" class="vh">떠몽이에게 물어볼 여행</label>
       <input id="ai-q" type="text" maxlength="100" autocomplete="off" enterkeyhint="send" placeholder="예: 주말에 혼자 바다여행 가기 좋은 곳" value="${esc(S.ui.aiQ || '')}">
       <button type="submit" class="v3-go">${S.ui.aiFail ? '다시 묻기' : '떠몽이에게 코스 받기'}</button></form>
+      ${S.ui.aiFail || S.ui.aiQ ? '' : `<div class="v3-eg" role="group" aria-label="이렇게 물어보세요">${AI_EG.map((x, i) => `<button type="button" data-act="aiEg" data-v="${i}">${esc(x)}</button>`).join('')}</div>`}
       ${S.ui.aiFail ? '<div class="v3-fail" role="alert"><b>떠몽이가 지금 답하지 못했어요</b><div><button type="button" class="btn ghost" data-act="v2go" data-v="map">지도에서 고르기</button><button type="button" class="btn ghost" data-act="v3Hot">인기 코스 보기</button></div></div>' : ''}
       <p class="v3-hint"${S.ui.aiFail ? ' hidden' : ''}><button type="button" data-act="v3Hot">${t ? `${esc(t.mbti)} 성향과 ` : ''}최근 인기 코스를 참고해요 <i aria-hidden="true">›</i></button>${AI_LOG_ON ? '<br>물어본 말은 이름 없이 저장해 추천을 다듬는 데 써요' : ''}</p>`;
     const cont = !S.aiRes && S.plan ? `<button type="button" class="v3-cont" data-act="toPlanTab"><span>이어서 보기</span><b>${esc([...new Set(S.plan.days.map(d => rn(d.r)))].join(' · '))} ${esc(nn(S.plan.days.length))}</b><i aria-hidden="true">›</i></button>` : '';
     return `<div class="v3-home">${head}${hero}${body}${cont}</div>`;
   };
 }
+/* 2026-12-25 K56 (대표 '좋아 바꾸고'): 무엇을 물을지 모르는 분을 위한 예시 — 누르면 바로 물어본다 */
+const AI_EG = ['부모님과 온천 1박 2일', '혼자 가는 겨울 바다', '아이와 비 오는 날'];
+ACT.aiEg = i => { const el = document.getElementById('ai-q'); if (!el || !AI_EG[+i]) return; el.value = AI_EG[+i]; track('klink_ai_example', { n: +i + 1 }); ACT.aiAsk(); };
 ACT.v3Hot = () => { S.ui.aiFail = 0; S.ui.themeQ = ''; S.ui.themeTag = ''; S.ui.themeG = ''; S.ui.themeP = 1; S.ui.themeSel = null; go('theme'); };   /* 12-24 K33 */
 function v3Result() {
   const R = S.aiRes, o = R.o, ids = o.days.flat(), ph = ids.map(id => spotOf(id).s && spotOf(id).s.photo).find(Boolean);
@@ -95,8 +99,8 @@ function v3Result() {
       <p class="mt">${noDate(S.trip) ? '' : `${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(addDays(ds[0], n - 1))))} · `}${S.trip.people}명</p>
       <ol class="dl">${o.days.map((d, k) => `<li><b>${k + 1}일</b>${d.length ? d.map(id => esc(pn(id))).join(' → ') : '자유 일정'}</li>`).join('')}</ol>
       ${R.why ? `<p class="why"><span class="ai-b sm">AI</span>${esc(R.why)}</p>` : ''}
-      <p class="est">날짜·인원은 플래너에서 바꿀 수 있어요</p></div></div>
-    <div class="v3-acts"><button type="button" class="btn ghost" data-act="v3Retry">다시 추천</button><button type="button" class="btn" data-act="v3Take">이대로 플래너에 담기</button></div>
+      <p class="est">날짜·인원은 담은 뒤 바꿀 수 있어요</p></div></div>
+    <div class="v3-acts"><button type="button" class="btn ghost" data-act="v3Retry">다시 추천</button><button type="button" class="btn" data-act="v3Take">이대로 일정에 담기</button></div>
   </section>`;
 }
 {
@@ -396,7 +400,7 @@ function k3Top() {
     const phOf = x => { const id = (x.saved || []).find(i => PBY[i] && spotOf(i).s && spotOf(i).s.photo); return id ? spotOf(id).s.photo.src : ''; };
     const dleft = x => x.trip ? Math.round((toDate(x.trip.start) - toDate(today)) / 864e5) : null;
     const card = x => { const d = noDate(x.trip) ? null : dleft(x), f = st(x) === 'fix', ph = phOf(x), pk = x.cur ? `준비물 ${a}/${b}` : '';
-      const bd = (d != null && d >= 0 ? `D-${d === 0 ? 'DAY' : d} · ` : d != null && x.trip.end >= today ? '여행 중 · ' : '') + (f ? '확정' : '짜는 중');
+      const bd = (d != null && d >= 0 ? `D-${d === 0 ? 'DAY' : d} · ` : d != null && x.trip.end >= today ? '여행 중 · ' : '') + (f ? '정한 일정' : '짜는 중');
       const ask = S.ui.delAsk === x.id;
       return `<div class="v3-tw${f ? ' has-ac' : ''}"><button type="button" class="v3-trip" data-act="v3Open" data-v="${esc(x.id)}"><span class="ph" style="${ph ? `background-image:url('${esc(ph)}')` : ''}"></span><span class="tx"><span class="bd ${f ? '' : 'tmp'}">${esc(bd)}</span><b>${esc(nm(x))}</b><small>${x.trip ? (noDate(x.trip) ? '날짜 안 정함' : esc(F.date(x.trip.start)) + ' – ' + esc(F.date(x.trip.end))) : ''}${pk ? `<i class="pk">${esc(pk)}</i>` : ''}</small></span><span class="go">›</span></button><button type="button" class="v3-del${ask ? ' ask' : ''}" data-act="v3Del" data-v="${esc(x.id)}" aria-label="${esc(nm(x))} 삭제">${ask ? '정말 삭제' : '삭제'}</button>${f ? `<div class="v3-tac"><button type="button" class="btn" data-act="v3Open" data-v="${esc(x.id)}">일정 보기</button><button type="button" class="btn ghost" data-act="v3TripPrep" data-v="${esc(x.id)}">준비물</button><button type="button" class="btn ghost" data-act="v3TripCal" data-v="${esc(x.id)}">달력에 넣기</button><button type="button" class="btn ghost" data-act="v3TripShare" data-v="${esc(x.id)}">공유</button></div>` : ''}</div>`; };
     /* 여행 달력 */
@@ -409,8 +413,8 @@ function k3Top() {
     const inMonth = trips.filter(x => x.trip && !noDate(x.trip) && x.trip.start.slice(0, 7) <= `${Y}-${String(M + 1).padStart(2, '0')}` && x.trip.end.slice(0, 7) >= `${Y}-${String(M + 1).padStart(2, '0')}`);
     const cal = `<div class="v3-cal"><div class="m"><button type="button" data-act="v3Cal" data-v="-1" aria-label="이전 달">‹</button><b>${Y}년 ${M + 1}월</b><button type="button" data-act="v3Cal" data-v="1" aria-label="다음 달">›</button></div>
       <div class="g">${['일', '월', '화', '수', '목', '금', '토'].map((w, j) => `<div class="w${j ? '' : ' su'}">${w}</div>`).join('')}${grid}</div>
-      ${inMonth.length ? `<div class="lg">${inMonth.map(x => `<button type="button" class="${st(x)}" data-act="v3Open" data-v="${esc(x.id)}">${esc(nm(x).split(' ')[0])} · ${st(x) === 'fix' ? '확정' : '짜는 중'}</button>`).join('')}</div>` : '<p class="v3-none">이 달에는 여행이 없어요</p>'}</div>`;
-    const just = S.ui.justFixed ? `<div class="v3-done">✓ <span><b>${esc(S.ui.justFixed)}</b> 일정을 확정했어요</span></div>` : ''; S.ui.justFixed = null;
+      ${inMonth.length ? `<div class="lg">${inMonth.map(x => `<button type="button" class="${st(x)}" data-act="v3Open" data-v="${esc(x.id)}">${esc(nm(x).split(' ')[0])} · ${st(x) === 'fix' ? '정한 일정' : '짜는 중'}</button>`).join('')}</div>` : '<p class="v3-none">이 달에는 여행이 없어요</p>'}</div>`;
+    const just = S.ui.justFixed ? `<div class="v3-done">✓ <span><b>${esc(S.ui.justFixed)}</b> 일정을 정했어요</span></div>` : ''; S.ui.justFixed = null;
     const tiles = `<section class="v3-use" aria-label="이용 내역"><h2>이용 내역</h2><div class="g">
       ${t ? `<button type="button" data-act="mbtiMenu"><b>${esc(t.mbti)}</b><span>여행 성향</span></button>` : '<button type="button" data-act="mbtiPick"><b>＋</b><span>여행 성향 넣기</span></button>'}
       <div><b>${AI_N()}회</b><span>떠몽이 코스</span></div><div><b>${trips.length}개</b><span>여행</span></div></div></section>`;
@@ -418,7 +422,7 @@ function k3Top() {
     return `<div class="v2-mine v3-mine"><h1 class="v2-h1 sm">마이 여행</h1>${just}${acct}
       ${S.ui.fixTop ? '' : calH}
       <h2 class="v3-h2">다가오는 여행</h2>${fut.length ? fut.slice(0, 5).map(card).join('') : `<div class="v3-empty"><b>아직 다가오는 여행이 없어요</b><p>떠몽이에게 물어보거나 테마에서 코스를 담아 보세요.</p></div>`}
-      <button type="button" class="v3-newtrip" data-act="myNew">＋ 새 여행 플래너 만들기</button>${S.ui.fixTop ? calH : ''}
+      <button type="button" class="v3-newtrip" data-act="myNew">＋ 새 여행 만들기</button>${S.ui.fixTop ? calH : ''}
       ${past.length ? `<h2 class="v3-h2">지난 여행</h2>${past.slice(0, 5).map(x => `<button type="button" class="v3-row" data-act="v3Open" data-v="${esc(x.id)}"><span>${esc(nm(x))} · ${esc(F.date(x.trip.start))}</span><i>다시 보기 ›</i></button>`).join('')}` : ''}
       ${MEMBER || !hintOnce('mine') ? '' : '<p class="v3-note">로그인하지 않으면 여행은 이 창에서만 보관돼요(5개까지). 로그인하면 어디서든 이어 볼 수 있어요.</p>'}
       ${tiles}
@@ -438,13 +442,13 @@ const HINT_NOW = {};
 function hintOnce(k) {
   if (HINT_NOW[k]) return Date.now() - HINT_NOW[k] < 6000; let m = {}; try { m = JSON.parse(localStorage.getItem('klink-hint') || '{}') || {}; } catch (e) {}
   if (m[k]) { HINT_NOW[k] = 1; return false; } HINT_NOW[k] = Date.now(); m[k] = 1; try { localStorage.setItem('klink-hint', JSON.stringify(m)); } catch (e) {} return true; }
-const PSW = () => ({ ko: ['확정', MEMBER ? '자동 저장됨' : '이 창에 저장됨', '공유', '확정됨 · 수정하기', '', '일정 확정하기', ''], en: ['Confirmed', 'Draft', 'Share', 'Confirmed · Edit', 'Save draft', 'Confirm plan', 'Drafts save automatically'], zh: ['已确定', '草稿', '分享', '已确定 · 修改', '保存草稿', '确定行程', '草稿会自动保存'], ja: ['確定', '下書き', '共有', '確定済み · 編集', '下書き保存', '日程を確定', '下書きは自動で保存されます'] }[S.lang] || ['Confirmed', 'Draft', 'Share', 'Confirmed · Edit', 'Save draft', 'Confirm plan', 'Drafts save automatically']);
+const PSW = () => ({ ko: ['정한 일정', MEMBER ? '자동 저장됨' : '이 창에 저장됨', '공유', '정한 일정 · 수정하기', '', '이 일정으로 정하기', ''], en: ['Confirmed', 'Draft', 'Share', 'Confirmed · Edit', 'Save draft', 'Confirm plan', 'Drafts save automatically'], zh: ['已确定', '草稿', '分享', '已确定 · 修改', '保存草稿', '确定行程', '草稿会自动保存'], ja: ['確定', '下書き', '共有', '確定済み · 編集', '下書き保存', '日程を確定', '下書きは自動で保存されます'] }[S.lang] || ['Confirmed', 'Draft', 'Share', 'Confirmed · Edit', 'Save draft', 'Confirm plan', 'Drafts save automatically']);
 function v3Route() {
   const P = S.plan, ds = P.days, n = ds.length, i = clamp(S.ui.day, 0, n - 1), R = [...new Set(ds.map(d => d.r))];
   const dd = Math.round((toDate(ds[0].date) - toDate(ymd(new Date()))) / 864e5), [a, b] = v3Prep();
   const ko = S.lang === 'ko';
   const head = `<div class="v3-phd"><div><h1>${esc(R.map(rn).join(' · '))} ${esc(nn(n))}</h1><button type="button" class="v3-when" data-act="trip" aria-label="${ko ? '날짜·인원 바꾸기' : 'Change dates and people'}"><span>${noDate(S.trip) ? `<b>${esc(ND_T()[0])}</b>` : `${esc(F.date(ds[0].date))} – ${esc(F.date(ds[n - 1].date))}`} · ${esc(T.ppl ? T.ppl(S.trip.people) : S.trip.people)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>${`<span class="dd ${P.fixed ? 'on' : 'tmp'}">${esc(PSW()[P.fixed ? 0 : 1])}${dd >= 0 && !noDate(S.trip) ? ' · ' + (dd === 0 ? 'D-DAY' : 'D-' + dd) : ''}</span>`}</div>`;
-  const L = { ko: ['동선', '경비', `준비물 ${a}/${b}`], en: ['Route', 'Budget', `Packing ${a}/${b}`], zh: ['路线', '费用', `清单 ${a}/${b}`], ja: ['ルート', '費用', `持ち物 ${a}/${b}`] }[S.lang] || ['Route', 'Budget', `Packing ${a}/${b}`];
+  const L = { ko: ['일정', '경비', `준비물 ${a}/${b}`], en: ['Route', 'Budget', `Packing ${a}/${b}`], zh: ['路线', '费用', `清单 ${a}/${b}`], ja: ['ルート', '費用', `持ち物 ${a}/${b}`] }[S.lang] || ['Route', 'Budget', `Packing ${a}/${b}`];
   const bar = `<div class="v3-pseg" role="tablist">${['route', 'cost', 'prep'].map((k, j) => `<button type="button" role="tab" aria-selected="${k === (S.ui.planSeg || 'route')}" class="${k === (S.ui.planSeg || 'route') ? 'on' : ''}" data-act="v3Seg" data-v="${k}">${esc(L[j])}</button>`).join('')}</div>`;
   return { head, bar, i };
 }
@@ -454,10 +458,10 @@ function v3Route() {
     if (!S.plan) { if (S.lang !== 'ko' || S.saved.length) return _pp4.apply(this, arguments);
       const others = tripList().filter(x => x.id !== tripId() && ((x.saved || []).length || x.plan));
       return `<div class="v3-plan v3-new"><h1 class="h1">새 여행</h1><p class="v3-sub">언제, 어디로 갈까요?</p>
-        <div class="v3-start"><span class="ic">${V2_IC.plan}</span><b>어떻게 시작할까요?</b><p>떠몽이에게 묻거나, 지도·테마에서 장소를 담으면<br>이 플래너에 들어가요.</p>
+        <div class="v3-start"><span class="ic">${V2_IC.plan}</span><b>어떻게 시작할까요?</b><p>떠몽이에게 묻거나, 지도·테마에서 장소를 담으면<br>일정에 들어가요.</p>
         <button type="button" class="btn v3-blue" data-act="v2go" data-v="home">떠몽이에게 코스 받기</button><button type="button" class="btn ghost" data-act="v2go" data-v="map">지도에서 담기</button>
         <div class="chips">${['seoul', 'busan', 'jeju', 'gyeongju'].filter(r => typeof rn === 'function' && PLACES.some(p => p.r === r)).map(r => `<button type="button" data-act="region" data-v="${r}">${esc(rn(r))}</button>`).join('')}</div></div>
-        ${others.length ? `<button type="button" class="v3-row" data-act="v2go" data-v="mine"><span><b>지금 짜는 여행</b> · ${others.slice(0, 2).map(x => { const L = tripLabel(x); return esc(L.name + (x.plan ? ' ' + nn(x.plan.days.length, x.trip) : '')) + ' · ' + (x.plan && x.plan.fixed ? '확정' : '짜는 중'); }).join(' / ')}</span><i>${others.length}개 ›</i></button>` : ''}</div>`; }
+        ${others.length ? `<button type="button" class="v3-row" data-act="v2go" data-v="mine"><span><b>지금 짜는 여행</b> · ${others.slice(0, 2).map(x => { const L = tripLabel(x); return esc(L.name + (x.plan ? ' ' + nn(x.plan.days.length, x.trip) : '')) + ' · ' + (x.plan && x.plan.fixed ? '정한 일정' : '짜는 중'); }).join(' / ')}</span><i>${others.length}개 ›</i></button>` : ''}</div>`; }
     const seg = ['route', 'cost', 'prep'].includes(S.ui.planSeg) ? S.ui.planSeg : 'route';
     const { head, bar, i } = v3Route(), P = S.plan, ko = S.lang === 'ko', R1 = new Set(P.days.map(d => d.r)).size;
     if (seg === 'cost') return `<div class="v3-plan">${head}${bar}${budgetBox(P)}</div>`;

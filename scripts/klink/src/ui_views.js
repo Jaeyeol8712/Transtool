@@ -378,6 +378,7 @@ function panelPrep() {
   /* 2026-12-23 K2: 탭 이름이 '준비물'이라 체크리스트를 맨 앞에. 카드 설명은 늘 잘려서 뺐다 */
   return `<h1 class="h1">${T.prepTitle}</h1>
     <!--chk-->
+    ${spcCard()}
     ${top.length ? `<div class="sec"><h3>${{ ko: '떠나기 전 계산', en: 'Before you go (Korean)', zh: '出发前计算（韩语）', ja: '出発前の計算（韓国語）' }[S.lang] || 'Before you go'}</h3></div><div class="k-ptiles">${top.map(tile).join('')}</div>` : ''}
     ${mine ? `<div class="sec"><h3>내 여행지</h3></div><div class="k-prows">${mine}</div>` : ''}
     ${restT.length ? `<details class="k-pmore"><summary>계산기 ${restT.length}개 더 보기</summary><div>${restT.map(x => line(x.url, x.name)).join('')}</div></details>` : ''}
