@@ -366,7 +366,8 @@
   "t-writing-2"
  ],
  "tire_date_calculator.html": [
-  "t-tire-2"
+  "t-tire-2",
+  "t-tire-3"
  ],
  "unemployment_benefit_calculator.html": [
   "t-calendar-7"
@@ -786,5 +787,13 @@
  "travel-pyeongchang.html": [
   "pyeongchang-pyeongchang-woljeongsa",
   "k-pyeongchang-samyang"
+ ],
+ "work_time_calculator.html": [
+  "s-laptop-6",
+  "s-desk-7"
+ ],
+ "time_difference_calculator.html": [
+  "c-travel-insurance",
+  "d-hanoi-airport"
  ]
 }
