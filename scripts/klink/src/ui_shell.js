@@ -154,15 +154,15 @@ function overlayHtml() {
 // 지도 아이콘 설명: 이 지역에 있는 분류만 작은 글씨로. 누르면 그 분류만 보기(다시 누르면 전체)
 function legendHtml() {
   if (S.ui.lvl === 'korea' || !S.ui.r) return '';
-  const cs = CAT_ORDER.filter(c => PLACES.some(p => p.r === S.ui.r && p.c === c));
-  return `<div class="legend" role="group" aria-label="${esc(T.legend)}">${cs.map(c => `<button class="${S.ui.filter === c ? 'on' : ''}" data-o="flt" data-c="${c}"><i style="background:${CATS[c].col}">${catIcon(c)}</i>${esc(T.cats[c])}</button>`).join('')}</div>`;
+  const L = pick6(PLACES.filter(p => p.r === S.ui.r));
+  return `<div class="legend" role="group" aria-label="${esc(T.legend)}">${L.map(x => `<button class="${x.on ? 'on' : ''}" data-o="flt" data-c="${x.k}">${esc(x.t)}</button>`).join('')}</div>`;
 }
 function bindOverlay() {
   $$('#ovl [data-o]').forEach(b => b.onclick = e => { e.stopPropagation(); const o = b.dataset.o;
     if (o === 'korea') openKorea(); else if (o === 'region') openRegion(S.ui.r);
     else if (o === 'zin') Map2D.zoomBy(1.6); else if (o === 'zout') Map2D.zoomBy(1 / 1.6);
     else if (o === 'mode') { S.ui.mode3d = !S.ui.mode3d; persist(); Map2D.set3d(S.ui.mode3d); b.classList.toggle('on', S.ui.mode3d); b.setAttribute('aria-pressed', S.ui.mode3d); }
-    else if (o === 'flt') { const c = b.dataset.c; const on = S.ui.filter !== c; ACT.filter(on ? c : 'all'); }   // 12-24 지도 위 분류를 누르면 아래 카드도 그 분류만(mapview.js)
+    else if (o === 'flt') ACT.pick6(b.dataset.c);   // 12-24 지도 위 분류를 누르면 아래 카드도 그 분류만(mapview.js)
     else if (o === 'clr') { S.ui.q = ''; $('#q').value = ''; showSearch(''); } });
   const q = $('#q'); if (q) { q.oninput = () => { S.ui.q = q.value; showSearch(q.value); }; q.onfocus = () => showSearch(q.value); q.onkeydown = e => { if (e.key === 'Escape') { q.blur(); showSearch(''); } }; }
 }
@@ -214,8 +214,7 @@ function panelMap0() {
       ${OVD.order.map(cc => { const rs = OV_IDS.filter(r => REGIONS[r].cc === cc); return rs.length ? `<details class="k-cc"><summary><b>${esc(countryName(cc))}</b><span>${rs.length}</span></summary><div class="k-rcs">${rs.map(chip).join('')}</div></details>` : ''; }).join('')}`;
   }
   const r = S.ui.r, inD = lvl === 'district', ds = GEO.regions[r].districts;
-  const list = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d) && (S.ui.filter === 'all' || p.c === S.ui.filter) && condOk(p));
-  const cats = CAT_ORDER.filter(c => PLACES.some(p => p.r === r && (!inD || p.dist === S.ui.d) && p.c === c));
+  const list = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d) && kindOk(p) && condOk(p));
   const head = inD
     ? `<div class="eyebrow"><button data-act="region" data-v="${r}">${esc(rn(r))}</button><span class="sep">›</span><span>${esc(dn(S.ui.d))}</span></div><h1 class="h1">${esc(dn(S.ui.d))}</h1>`
     : `<div class="eyebrow"><button data-act="korea">${esc(isOv(r) ? `${T.scopeOv} · ${countryName(REGIONS[r].cc)}` : T.korea)}</button><span class="sep">›</span><span>${esc(rn(r))}</span></div>${regionHero(r)}
@@ -223,11 +222,10 @@ function panelMap0() {
        <div class="chips scroll">${ds.map(d => `<button class="chip" data-act="district" data-v="${d.id}">${ICONS.pin.replace('<svg ', '<svg width="16" height="16" ')}${esc(tr4(d.n))}<span class="muted" style="font-weight:var(--w3)">${d.ids.length}</span></button>`).join('')}${(() => { const all = PLACES.filter(p => p.r === r), n = all.length - all.filter(p => p.dist && ds.some(d => d.id === p.dist)).length; return n > 0 && n < all.length ? `<button class="chip" data-act="rhList">${{ ko: '그 밖', en: 'Elsewhere', zh: '其他', ja: 'その他' }[S.lang] || 'Elsewhere'}<span class="muted" style="font-weight:var(--w3)">${n}</span></button>` : ''; })()}</div>`;
   // 2026-12-14 깔끔하게: '전체'일 때는 종류가 고루 섞인 대표 8곳만, 나머지는 '더 보기'. 종류 칩은 한 줄 + 개수.
   const base = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d));
-  const cnt = c => base.filter(p => p.c === c).length;
   let top = list, rest = [];
-  const cd = condList(), cdN = k => base.filter(COND[k]).length;   // 2026-12-23 대표 컨펌 K13: 무료·비 오는 날·밤
-  if (cd.length) { top = list.slice(0, 20); rest = list.slice(20); }
-  else if (S.ui.filter === 'all' && list.length > 10) {
+  const cd = condList();   // 2026-12-23 대표 컨펌 K13: 무료·비 오는 날·밤
+  if (cd.length || fltKind() !== 'all') { top = list.slice(0, 20); rest = list.slice(20); }
+  else if (list.length > 10) {
     const pool = {}; for (const p of list) (pool[p.c] = pool[p.c] || []).push(p);
     for (const c in pool) pool[c].sort((a, b) => (a.far ? 1 : 0) - (b.far ? 1 : 0));
     top = []; const cs = CAT_ORDER.filter(c => pool[c]);
@@ -238,9 +236,9 @@ function panelMap0() {
   }
   return `${head}
     ${inD ? '' : mbtiCourseBtn(r)}
-    ${!inD && S.ui.filter === 'all' && !cd.length ? evSection(r) : ''}
-    <div class="sec"><h3>${rest.length && !cd.length ? (!inD && mbtiOn(r) && S.ui.filter === 'all' ? `${mbtiOn(r).mbti} 떠몽이 추천 장소` : '대표 장소') : (inD ? T.inDistrict : T.allPlaces)}</h3><small>${rest.length && !cd.length ? `${top.length} / ${list.length}` : list.length}</small></div>
-    <div class="chips scroll k-fchips" style="margin-bottom:12px"><button class="chip ${S.ui.filter === 'all' && !cd.length ? 'on' : ''}" data-act="filter" data-v="all">${T.all}<span class="k-fn">${base.length}</span></button>${[['free', DL().fFree], ['rain', DL().fRain], ['night', DL().fNight]].map(([k, n]) => [k, n, cdN(k)]).filter(x => x[2] || cd.includes(x[0])).map(([k, n, c]) => `<button class="chip k-cond ${cd.includes(k) ? 'on' : ''}" data-act="cond" data-v="${k}" aria-pressed="${cd.includes(k)}">${esc(n)}<span class="k-fn">${c}</span></button>`).join('')}${cats.map(c => `<button class="chip ${S.ui.filter === c ? 'on' : ''}" data-act="filter" data-v="${c}"><span class="ci" style="background:${CATS[c].col}">${catIcon(c)}</span>${T.cats[c]}<span class="k-fn">${cnt(c)}</span></button>`).join('')}</div>
+    ${!inD && fltKind() === 'all' && !cd.length ? evSection(r) : ''}
+    <div class="sec"><h3>${rest.length && !cd.length && fltKind() === 'all' ? (!inD && mbtiOn(r) ? `${mbtiOn(r).mbti} 떠몽이 추천 장소` : '대표 장소') : (inD ? T.inDistrict : T.allPlaces)}</h3><small>${rest.length && !cd.length && fltKind() === 'all' ? `${top.length} / ${list.length}` : list.length}</small></div>
+    <div class="chips k-fchips">${pick6(base).map(x => `<button class="chip ${x.on ? 'on' : ''}" data-act="pick6" data-v="${x.k}" aria-pressed="${x.on}">${esc(x.t)}<span class="k-fn">${x.n}</span></button>`).join('')}</div>
     <div class="list k-short">${top.map(p => placeRow(p, { sub: ' ' })).join('') || `<div class="empty">${cd.length ? esc(DL().none) : T.noneFilter}</div>`}</div>
     ${rest.length ? `<details class="k-pmore2"><summary>장소 ${rest.length}곳 더 보기</summary><div class="list k-short">${rest.map(p => placeRow(p, { sub: ' ' })).join('')}</div></details>` : ''}`;
 }
@@ -657,7 +655,6 @@ function openTrip(focus) {
 /* ---------- actions ---------- */
 const ACT = {
   region: v => { if (S.ui.tab !== 'map') go('map'); openRegion(v); },   /* 12-24 테마의 '○○ 지도 보기'와 새 여행의 지역 버튼을 눌러도 화면이 그대로였던 것 */ korea: () => openKorea(), district: v => openDistrict(v), scope: v => openKorea(v),
-  filter: v => { S.ui.filter = v; if (v === 'all') S.ui.cond = []; persist(); renderPanel(); Map2D.refresh({ filter: v }); $$('#ovl .legend button').forEach(b => b.classList.toggle('on', b.dataset.c === v)); },
   place: v => selectPlace(v), unsel: () => clearSel(),
   taxi: v => openTaxi(v),
   gotoDay: v => { S.ui.day = +v; go('plan'); },

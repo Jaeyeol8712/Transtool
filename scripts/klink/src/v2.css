@@ -954,3 +954,11 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 .k-sp small{display:block;font-size:var(--f4);color:var(--mute)}
 .k-sp-w{margin:12px 0 0;font-size:var(--f4);line-height:1.6;color:var(--ink2);word-break:keep-all}
 .k-sp-w a{display:block;width:max-content;color:inherit;padding:6px 0;text-decoration:underline}
+
+/* 2026-12-25 고르기 여섯 개: 옆으로 밀지 않고 모두 보인다 */
+.panel .chips.k-fchips{flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.panel .chips.k-fchips .chip{min-height:44px;padding:0 13px;gap:6px}
+.panel .chips.k-fchips .chip.on .k-fn{color:#fff}
+#ovl .legend{flex-wrap:wrap!important;overflow:visible!important}
+#ovl .legend button{height:36px!important;padding:0 12px!important}
+.panel .k-short .prow{border-radius:0}

@@ -2,10 +2,10 @@
 /* 2026-12-23 대표 컨펌 K12·K13·K15: 장소 요금 한 줄, 조건으로 고르기, 외국어 화면의 사실 번역 */
 const KOFF = () => S.lang !== 'ko';
 const DT_L = {
-  ko: { fee: '입장료', price: '가격', stay: '머무는 시간', when: '추천 시간', tips: '즐기는 꿀팁', near: '주변 추천 여행지', km: d => `약\u00a0${d}km`, free: '무료', any: '언제나', am: '오전', eve: '해 질 무렵', night: '밤', fFree: '무료', fRain: '비 오는 날', fNight: '밤에 가기 좋은 곳', none: '조건에 맞는 곳이 없어요' },
-  en: { fee: 'Admission', price: 'Price', stay: 'Time needed', when: 'Best time', tips: 'Good to know', near: 'Nearby', km: d => `about\u00a0${d}km`, free: 'Free', any: 'Any time', am: 'Morning', eve: 'Around sunset', night: 'Night', fFree: 'Free', fRain: 'Rainy day', fNight: 'Night', none: 'No places match' },
-  zh: { fee: '门票', price: '价格', stay: '停留时间', when: '推荐时间', tips: '实用提示', near: '附近景点', km: d => `约\u00a0${d}km`, free: '免费', any: '随时', am: '上午', eve: '日落时分', night: '夜晚', fFree: '免费', fRain: '雨天', fNight: '夜晚', none: '没有符合条件的地点' },
-  ja: { fee: '入場料', price: '料金', stay: '所要時間', when: 'おすすめの時間', tips: '楽しむコツ', near: '近くのスポット', km: d => `約\u00a0${d}km`, free: '無料', any: 'いつでも', am: '午前', eve: '日没ごろ', night: '夜', fFree: '無料', fRain: '雨の日', fNight: '夜', none: '条件に合う場所がありません' }
+  ko: { fee: '입장료', price: '가격', stay: '머무는 시간', when: '추천 시간', tips: '즐기는 꿀팁', near: '주변 추천 여행지', km: d => `약\u00a0${d}km`, free: '무료', any: '언제나', am: '오전', eve: '해 질 무렵', night: '밤', none: '조건에 맞는 곳이 없어요' },
+  en: { fee: 'Admission', price: 'Price', stay: 'Time needed', when: 'Best time', tips: 'Good to know', near: 'Nearby', km: d => `about\u00a0${d}km`, free: 'Free', any: 'Any time', am: 'Morning', eve: 'Around sunset', night: 'Night', none: 'No places match' },
+  zh: { fee: '门票', price: '价格', stay: '停留时间', when: '推荐时间', tips: '实用提示', near: '附近景点', km: d => `约\u00a0${d}km`, free: '免费', any: '随时', am: '上午', eve: '日落时分', night: '夜晚', none: '没有符合条件的地点' },
+  ja: { fee: '入場料', price: '料金', stay: '所要時間', when: 'おすすめの時間', tips: '楽しむコツ', near: '近くのスポット', km: d => `約\u00a0${d}km`, free: '無料', any: 'いつでも', am: '午前', eve: '日没ごろ', night: '夜', none: '条件に合う場所がありません' }
 };
 const DL = () => DT_L[S.lang] || DT_L.en;
 const FACT_CHECK = { en: 'Check before you go', zh: '请在出发前确认', ja: '訪問前に確認' };
@@ -86,7 +86,20 @@ const COND = {
 };
 const condList = () => Array.isArray(S.ui.cond) ? S.ui.cond.filter(k => COND[k]) : [];
 const condOk = p => condList().every(k => COND[k](p));
-ACT.cond = k => { const L = condList(), i = L.indexOf(k); if (i >= 0) L.splice(i, 1); else L.push(k); S.ui.cond = L; const x = $('#pin .k-fchips'), sx = x ? x.scrollLeft : 0; renderPanel(); const y = $('#pin .k-fchips'); if (y) y.scrollLeft = sx; Map2D.refresh({ filter: S.ui.filter }); track('klink_cond', { cond: L.join('+') }); };
+/* 2026-12-25 대표 '누구나 알 수 있는 5개 정도, 6개는 넘기지 말자': 목록과 지도가 같은 여섯 개를 쓴다. 종류 8가지는 볼거리·맛집 둘로 묶었다 */
+const isEat = p => p.c === 'food' || p.c === 'cafe', fltKind = () => ['see', 'eat'].includes(S.ui.filter) ? S.ui.filter : 'all';
+const kindOk = p => { const f = fltKind(); return f === 'all' || (f === 'eat') === isEat(p); };
+const PICK6_T = { ko: ['전체', '볼거리', '맛집', '무료', '비 오는 날', '밤에 좋은 곳'], en: ['All', 'Sights', 'Food', 'Free', 'Rainy day', 'Night'], zh: ['全部', '景点', '美食', '免费', '雨天', '夜晚'], ja: ['すべて', '見どころ', 'グルメ', '無料', '雨の日', '夜'] };
+const pick6On = k => k === 'all' ? fltKind() === 'all' && !condList().length : COND[k] ? condList().includes(k) : fltKind() === k;
+function pick6(base) { const t = PICK6_T[S.lang] || PICK6_T.en;
+  return ['all', 'see', 'eat', 'free', 'rain', 'night'].map((k, i) => ({ k, t: t[i], n: base.filter(COND[k] || (p => k === 'all' || (k === 'eat') === isEat(p))).length, on: pick6On(k) })).filter(x => x.n || x.on); }
+ACT.pick6 = k => {
+  const was = pick6On(k), base = PLACES.filter(p => p.r === S.ui.r && (S.ui.lvl !== 'district' || p.dist === S.ui.d));
+  if (k === 'all') { S.ui.filter = 'all'; S.ui.cond = []; }
+  else if (COND[k]) { S.ui.cond = was ? condList().filter(x => x !== k) : condList().concat(k); if (!was && !base.some(p => kindOk(p) && condOk(p))) { S.ui.filter = 'all'; S.ui.cond = [k]; } }
+  else { S.ui.filter = was ? 'all' : k; if (!was && !base.some(p => kindOk(p) && condOk(p))) S.ui.cond = []; }   /* 함께 고르면 남는 곳이 없을 때는 방금 고른 것만 남긴다 */
+  persist(); renderPanel(); Map2D.refresh({ filter: S.ui.filter }); $$('#ovl .legend button').forEach(b => b.classList.toggle('on', pick6On(b.dataset.c))); track('klink_pick', { pick: k });
+};
 /* 작은 사진 (없으면 종류 아이콘) */
 const smallPh = src => /^\/assets\/photos\/[\w.-]+\.jpg$/.test(src || '') ? src.replace('/assets/photos/', '/assets/photos/s/') : src;
 const rowPh = p => { const ph = (spotOf(p.id).s || {}).photo; return ph ? `<span class="k-rph">${cicon(p.c)}<img src="${esc(smallPh(ph.src))}" alt="" width="52" height="52" loading="lazy" decoding="async" onerror="this.remove()"></span>` : cicon(p.c); };

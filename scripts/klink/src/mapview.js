@@ -14,7 +14,7 @@ const mvSel = () => mvMap() && S.ui.mc && PBY[S.ui.mc] && PBY[S.ui.mc].r === S.u
 function mvIds() {
   const r = S.ui.r; if (!r || S.ui.lvl === 'korea') return [];
   const near = S.ui.mn && PBY[S.ui.mn] && PBY[S.ui.mn].r === r ? PBY[S.ui.mn] : null;
-  const L = PLACES.concat(evPins(r, S.ui.mc)).filter(p => p.r === r && !p.na && (S.ui.lvl !== 'district' || p.dist === S.ui.d) && (S.ui.filter === 'all' || p.c === S.ui.filter) && condOk(p));
+  const L = PLACES.concat(evPins(r, S.ui.mc)).filter(p => p.r === r && !p.na && (S.ui.lvl !== 'district' || p.dist === S.ui.d) && kindOk(p) && condOk(p));
   if (near) L.sort((a, b) => (a !== near) - (b !== near) || hav(near, a) - hav(near, b)); else L.sort((a, b) => (a.far ? 1 : 0) - (b.far ? 1 : 0));
   return L.slice(0, 40).map(p => p.id);
 }

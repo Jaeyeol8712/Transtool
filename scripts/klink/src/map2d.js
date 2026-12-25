@@ -165,8 +165,7 @@ const MapSVG = (() => {
   }
   function drawPins(r) {
     gPins.selectAll('g.pin').remove(); labData = labData.filter(L => { if (L.pin) { L.el.remove(); return false; } return true; });
-    const fl = ctx.filter && ctx.filter !== 'all' ? ctx.filter : null;
-    const list = PLACES.concat(evPins(r, ctx.sel)).filter(p => p.r === r && !p.na && (!fl || p.c === fl) && condOk(p) && (!ctx.district || p.dist === ctx.district || isSaved(p.id) || p.id === ctx.sel));
+    const list = PLACES.concat(evPins(r, ctx.sel)).filter(p => p.r === r && !p.na && kindOk(p) && condOk(p) && (!ctx.district || p.dist === ctx.district || isSaved(p.id) || p.id === ctx.sel));
     const data = list.map(p => ({ id: p.id, xy: P(p.lng, p.lat), col: CATS[p.c].col, icon: catIcon(p.c), saved: isSaved(p.id), sel: p.id === ctx.sel, onClick: () => ctx.onPlace && ctx.onPlace(p.id) }))
       .sort((a, b) => (a.sel - b.sel) || (a.saved - b.saved));
     pinG(gPins.selectAll('g.pin').data(data).enter());

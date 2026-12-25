@@ -2125,6 +2125,14 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 .k-sp-w{margin:12px 0 0;font-size:var(--f4);line-height:1.6;color:var(--ink2);word-break:keep-all}
 .k-sp-w a{display:block;width:max-content;color:inherit;padding:6px 0;text-decoration:underline}
 
+/* 2026-12-25 고르기 여섯 개: 옆으로 밀지 않고 모두 보인다 */
+.panel .chips.k-fchips{flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.panel .chips.k-fchips .chip{min-height:44px;padding:0 13px;gap:6px}
+.panel .chips.k-fchips .chip.on .k-fn{color:#fff}
+#ovl .legend{flex-wrap:wrap!important;overflow:visible!important}
+#ovl .legend button{height:36px!important;padding:0 12px!important}
+.panel .k-short .prow{border-radius:0}
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zj3h69kfyh");</script>
@@ -4047,8 +4055,7 @@ const MapSVG = (() => {
   }
   function drawPins(r) {
     gPins.selectAll('g.pin').remove(); labData = labData.filter(L => { if (L.pin) { L.el.remove(); return false; } return true; });
-    const fl = ctx.filter && ctx.filter !== 'all' ? ctx.filter : null;
-    const list = PLACES.concat(evPins(r, ctx.sel)).filter(p => p.r === r && !p.na && (!fl || p.c === fl) && condOk(p) && (!ctx.district || p.dist === ctx.district || isSaved(p.id) || p.id === ctx.sel));
+    const list = PLACES.concat(evPins(r, ctx.sel)).filter(p => p.r === r && !p.na && kindOk(p) && condOk(p) && (!ctx.district || p.dist === ctx.district || isSaved(p.id) || p.id === ctx.sel));
     const data = list.map(p => ({ id: p.id, xy: P(p.lng, p.lat), col: CATS[p.c].col, icon: catIcon(p.c), saved: isSaved(p.id), sel: p.id === ctx.sel, onClick: () => ctx.onPlace && ctx.onPlace(p.id) }))
       .sort((a, b) => (a.sel - b.sel) || (a.saved - b.saved));
     pinG(gPins.selectAll('g.pin').data(data).enter());
@@ -4287,10 +4294,10 @@ const MapGL = (() => {
   }
   function draw(inst, r, refit) {
     clear(inst);
-    const reg = GEO.regions[r], fl = ctx.filter && ctx.filter !== 'all' ? ctx.filter : null;
+    const reg = GEO.regions[r];
     inst.map.getSource('dist').setData({ type: 'FeatureCollection', features: reg.districts.map(d => ({ type: 'Feature', properties: { id: d.id, on: d.id === ctx.district, saved: d.ids.some(isSaved) }, geometry: { type: 'MultiPolygon', coordinates: d.g } })) });
     // 구역 이름은 지도에 띄우지 않는다(핀과 겹침) — 패널의 '구역 둘러보기'와 점선 구역으로 고른다
-    const list = PLACES.concat(evPins(r, ctx.sel)).filter(p => p.r === r && !p.na && (!fl || p.c === fl) && condOk(p) && (!ctx.district || p.dist === ctx.district || isSaved(p.id) || p.id === ctx.sel))
+    const list = PLACES.concat(evPins(r, ctx.sel)).filter(p => p.r === r && !p.na && kindOk(p) && condOk(p) && (!ctx.district || p.dist === ctx.district || isSaved(p.id) || p.id === ctx.sel))
       .sort((a, b) => ((a.id === ctx.sel) - (b.id === ctx.sel)) || (isSaved(a.id) - isSaved(b.id)));
     for (const p of list) {
       const sel = p.id === ctx.sel, sv = isSaved(p.id);
@@ -4574,15 +4581,15 @@ function overlayHtml() {
 // 지도 아이콘 설명: 이 지역에 있는 분류만 작은 글씨로. 누르면 그 분류만 보기(다시 누르면 전체)
 function legendHtml() {
   if (S.ui.lvl === 'korea' || !S.ui.r) return '';
-  const cs = CAT_ORDER.filter(c => PLACES.some(p => p.r === S.ui.r && p.c === c));
-  return `<div class="legend" role="group" aria-label="${esc(T.legend)}">${cs.map(c => `<button class="${S.ui.filter === c ? 'on' : ''}" data-o="flt" data-c="${c}"><i style="background:${CATS[c].col}">${catIcon(c)}</i>${esc(T.cats[c])}</button>`).join('')}</div>`;
+  const L = pick6(PLACES.filter(p => p.r === S.ui.r));
+  return `<div class="legend" role="group" aria-label="${esc(T.legend)}">${L.map(x => `<button class="${x.on ? 'on' : ''}" data-o="flt" data-c="${x.k}">${esc(x.t)}</button>`).join('')}</div>`;
 }
 function bindOverlay() {
   $$('#ovl [data-o]').forEach(b => b.onclick = e => { e.stopPropagation(); const o = b.dataset.o;
     if (o === 'korea') openKorea(); else if (o === 'region') openRegion(S.ui.r);
     else if (o === 'zin') Map2D.zoomBy(1.6); else if (o === 'zout') Map2D.zoomBy(1 / 1.6);
     else if (o === 'mode') { S.ui.mode3d = !S.ui.mode3d; persist(); Map2D.set3d(S.ui.mode3d); b.classList.toggle('on', S.ui.mode3d); b.setAttribute('aria-pressed', S.ui.mode3d); }
-    else if (o === 'flt') { const c = b.dataset.c; const on = S.ui.filter !== c; ACT.filter(on ? c : 'all'); }   // 12-24 지도 위 분류를 누르면 아래 카드도 그 분류만(mapview.js)
+    else if (o === 'flt') ACT.pick6(b.dataset.c);   // 12-24 지도 위 분류를 누르면 아래 카드도 그 분류만(mapview.js)
     else if (o === 'clr') { S.ui.q = ''; $('#q').value = ''; showSearch(''); } });
   const q = $('#q'); if (q) { q.oninput = () => { S.ui.q = q.value; showSearch(q.value); }; q.onfocus = () => showSearch(q.value); q.onkeydown = e => { if (e.key === 'Escape') { q.blur(); showSearch(''); } }; }
 }
@@ -4634,8 +4641,7 @@ function panelMap0() {
       ${OVD.order.map(cc => { const rs = OV_IDS.filter(r => REGIONS[r].cc === cc); return rs.length ? `<details class="k-cc"><summary><b>${esc(countryName(cc))}</b><span>${rs.length}</span></summary><div class="k-rcs">${rs.map(chip).join('')}</div></details>` : ''; }).join('')}`;
   }
   const r = S.ui.r, inD = lvl === 'district', ds = GEO.regions[r].districts;
-  const list = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d) && (S.ui.filter === 'all' || p.c === S.ui.filter) && condOk(p));
-  const cats = CAT_ORDER.filter(c => PLACES.some(p => p.r === r && (!inD || p.dist === S.ui.d) && p.c === c));
+  const list = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d) && kindOk(p) && condOk(p));
   const head = inD
     ? `<div class="eyebrow"><button data-act="region" data-v="${r}">${esc(rn(r))}</button><span class="sep">›</span><span>${esc(dn(S.ui.d))}</span></div><h1 class="h1">${esc(dn(S.ui.d))}</h1>`
     : `<div class="eyebrow"><button data-act="korea">${esc(isOv(r) ? `${T.scopeOv} · ${countryName(REGIONS[r].cc)}` : T.korea)}</button><span class="sep">›</span><span>${esc(rn(r))}</span></div>${regionHero(r)}
@@ -4643,11 +4649,10 @@ function panelMap0() {
        <div class="chips scroll">${ds.map(d => `<button class="chip" data-act="district" data-v="${d.id}">${ICONS.pin.replace('<svg ', '<svg width="16" height="16" ')}${esc(tr4(d.n))}<span class="muted" style="font-weight:var(--w3)">${d.ids.length}</span></button>`).join('')}${(() => { const all = PLACES.filter(p => p.r === r), n = all.length - all.filter(p => p.dist && ds.some(d => d.id === p.dist)).length; return n > 0 && n < all.length ? `<button class="chip" data-act="rhList">${{ ko: '그 밖', en: 'Elsewhere', zh: '其他', ja: 'その他' }[S.lang] || 'Elsewhere'}<span class="muted" style="font-weight:var(--w3)">${n}</span></button>` : ''; })()}</div>`;
   // 2026-12-14 깔끔하게: '전체'일 때는 종류가 고루 섞인 대표 8곳만, 나머지는 '더 보기'. 종류 칩은 한 줄 + 개수.
   const base = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d));
-  const cnt = c => base.filter(p => p.c === c).length;
   let top = list, rest = [];
-  const cd = condList(), cdN = k => base.filter(COND[k]).length;   // 2026-12-23 대표 컨펌 K13: 무료·비 오는 날·밤
-  if (cd.length) { top = list.slice(0, 20); rest = list.slice(20); }
-  else if (S.ui.filter === 'all' && list.length > 10) {
+  const cd = condList();   // 2026-12-23 대표 컨펌 K13: 무료·비 오는 날·밤
+  if (cd.length || fltKind() !== 'all') { top = list.slice(0, 20); rest = list.slice(20); }
+  else if (list.length > 10) {
     const pool = {}; for (const p of list) (pool[p.c] = pool[p.c] || []).push(p);
     for (const c in pool) pool[c].sort((a, b) => (a.far ? 1 : 0) - (b.far ? 1 : 0));
     top = []; const cs = CAT_ORDER.filter(c => pool[c]);
@@ -4658,9 +4663,9 @@ function panelMap0() {
   }
   return `${head}
     ${inD ? '' : mbtiCourseBtn(r)}
-    ${!inD && S.ui.filter === 'all' && !cd.length ? evSection(r) : ''}
-    <div class="sec"><h3>${rest.length && !cd.length ? (!inD && mbtiOn(r) && S.ui.filter === 'all' ? `${mbtiOn(r).mbti} 떠몽이 추천 장소` : '대표 장소') : (inD ? T.inDistrict : T.allPlaces)}</h3><small>${rest.length && !cd.length ? `${top.length} / ${list.length}` : list.length}</small></div>
-    <div class="chips scroll k-fchips" style="margin-bottom:12px"><button class="chip ${S.ui.filter === 'all' && !cd.length ? 'on' : ''}" data-act="filter" data-v="all">${T.all}<span class="k-fn">${base.length}</span></button>${[['free', DL().fFree], ['rain', DL().fRain], ['night', DL().fNight]].map(([k, n]) => [k, n, cdN(k)]).filter(x => x[2] || cd.includes(x[0])).map(([k, n, c]) => `<button class="chip k-cond ${cd.includes(k) ? 'on' : ''}" data-act="cond" data-v="${k}" aria-pressed="${cd.includes(k)}">${esc(n)}<span class="k-fn">${c}</span></button>`).join('')}${cats.map(c => `<button class="chip ${S.ui.filter === c ? 'on' : ''}" data-act="filter" data-v="${c}"><span class="ci" style="background:${CATS[c].col}">${catIcon(c)}</span>${T.cats[c]}<span class="k-fn">${cnt(c)}</span></button>`).join('')}</div>
+    ${!inD && fltKind() === 'all' && !cd.length ? evSection(r) : ''}
+    <div class="sec"><h3>${rest.length && !cd.length && fltKind() === 'all' ? (!inD && mbtiOn(r) ? `${mbtiOn(r).mbti} 떠몽이 추천 장소` : '대표 장소') : (inD ? T.inDistrict : T.allPlaces)}</h3><small>${rest.length && !cd.length && fltKind() === 'all' ? `${top.length} / ${list.length}` : list.length}</small></div>
+    <div class="chips k-fchips">${pick6(base).map(x => `<button class="chip ${x.on ? 'on' : ''}" data-act="pick6" data-v="${x.k}" aria-pressed="${x.on}">${esc(x.t)}<span class="k-fn">${x.n}</span></button>`).join('')}</div>
     <div class="list k-short">${top.map(p => placeRow(p, { sub: ' ' })).join('') || `<div class="empty">${cd.length ? esc(DL().none) : T.noneFilter}</div>`}</div>
     ${rest.length ? `<details class="k-pmore2"><summary>장소 ${rest.length}곳 더 보기</summary><div class="list k-short">${rest.map(p => placeRow(p, { sub: ' ' })).join('')}</div></details>` : ''}`;
 }
@@ -5077,7 +5082,6 @@ function openTrip(focus) {
 /* ---------- actions ---------- */
 const ACT = {
   region: v => { if (S.ui.tab !== 'map') go('map'); openRegion(v); },   /* 12-24 테마의 '○○ 지도 보기'와 새 여행의 지역 버튼을 눌러도 화면이 그대로였던 것 */ korea: () => openKorea(), district: v => openDistrict(v), scope: v => openKorea(v),
-  filter: v => { S.ui.filter = v; if (v === 'all') S.ui.cond = []; persist(); renderPanel(); Map2D.refresh({ filter: v }); $$('#ovl .legend button').forEach(b => b.classList.toggle('on', b.dataset.c === v)); },
   place: v => selectPlace(v), unsel: () => clearSel(),
   taxi: v => openTaxi(v),
   gotoDay: v => { S.ui.day = +v; go('plan'); },
@@ -5091,10 +5095,10 @@ const ACT = {
 /* 2026-12-23 대표 컨펌 K12·K13·K15: 장소 요금 한 줄, 조건으로 고르기, 외국어 화면의 사실 번역 */
 const KOFF = () => S.lang !== 'ko';
 const DT_L = {
-  ko: { fee: '입장료', price: '가격', stay: '머무는 시간', when: '추천 시간', tips: '즐기는 꿀팁', near: '주변 추천 여행지', km: d => `약\u00a0${d}km`, free: '무료', any: '언제나', am: '오전', eve: '해 질 무렵', night: '밤', fFree: '무료', fRain: '비 오는 날', fNight: '밤에 가기 좋은 곳', none: '조건에 맞는 곳이 없어요' },
-  en: { fee: 'Admission', price: 'Price', stay: 'Time needed', when: 'Best time', tips: 'Good to know', near: 'Nearby', km: d => `about\u00a0${d}km`, free: 'Free', any: 'Any time', am: 'Morning', eve: 'Around sunset', night: 'Night', fFree: 'Free', fRain: 'Rainy day', fNight: 'Night', none: 'No places match' },
-  zh: { fee: '门票', price: '价格', stay: '停留时间', when: '推荐时间', tips: '实用提示', near: '附近景点', km: d => `约\u00a0${d}km`, free: '免费', any: '随时', am: '上午', eve: '日落时分', night: '夜晚', fFree: '免费', fRain: '雨天', fNight: '夜晚', none: '没有符合条件的地点' },
-  ja: { fee: '入場料', price: '料金', stay: '所要時間', when: 'おすすめの時間', tips: '楽しむコツ', near: '近くのスポット', km: d => `約\u00a0${d}km`, free: '無料', any: 'いつでも', am: '午前', eve: '日没ごろ', night: '夜', fFree: '無料', fRain: '雨の日', fNight: '夜', none: '条件に合う場所がありません' }
+  ko: { fee: '입장료', price: '가격', stay: '머무는 시간', when: '추천 시간', tips: '즐기는 꿀팁', near: '주변 추천 여행지', km: d => `약\u00a0${d}km`, free: '무료', any: '언제나', am: '오전', eve: '해 질 무렵', night: '밤', none: '조건에 맞는 곳이 없어요' },
+  en: { fee: 'Admission', price: 'Price', stay: 'Time needed', when: 'Best time', tips: 'Good to know', near: 'Nearby', km: d => `about\u00a0${d}km`, free: 'Free', any: 'Any time', am: 'Morning', eve: 'Around sunset', night: 'Night', none: 'No places match' },
+  zh: { fee: '门票', price: '价格', stay: '停留时间', when: '推荐时间', tips: '实用提示', near: '附近景点', km: d => `约\u00a0${d}km`, free: '免费', any: '随时', am: '上午', eve: '日落时分', night: '夜晚', none: '没有符合条件的地点' },
+  ja: { fee: '入場料', price: '料金', stay: '所要時間', when: 'おすすめの時間', tips: '楽しむコツ', near: '近くのスポット', km: d => `約\u00a0${d}km`, free: '無料', any: 'いつでも', am: '午前', eve: '日没ごろ', night: '夜', none: '条件に合う場所がありません' }
 };
 const DL = () => DT_L[S.lang] || DT_L.en;
 const FACT_CHECK = { en: 'Check before you go', zh: '请在出发前确认', ja: '訪問前に確認' };
@@ -5175,7 +5179,20 @@ const COND = {
 };
 const condList = () => Array.isArray(S.ui.cond) ? S.ui.cond.filter(k => COND[k]) : [];
 const condOk = p => condList().every(k => COND[k](p));
-ACT.cond = k => { const L = condList(), i = L.indexOf(k); if (i >= 0) L.splice(i, 1); else L.push(k); S.ui.cond = L; const x = $('#pin .k-fchips'), sx = x ? x.scrollLeft : 0; renderPanel(); const y = $('#pin .k-fchips'); if (y) y.scrollLeft = sx; Map2D.refresh({ filter: S.ui.filter }); track('klink_cond', { cond: L.join('+') }); };
+/* 2026-12-25 대표 '누구나 알 수 있는 5개 정도, 6개는 넘기지 말자': 목록과 지도가 같은 여섯 개를 쓴다. 종류 8가지는 볼거리·맛집 둘로 묶었다 */
+const isEat = p => p.c === 'food' || p.c === 'cafe', fltKind = () => ['see', 'eat'].includes(S.ui.filter) ? S.ui.filter : 'all';
+const kindOk = p => { const f = fltKind(); return f === 'all' || (f === 'eat') === isEat(p); };
+const PICK6_T = { ko: ['전체', '볼거리', '맛집', '무료', '비 오는 날', '밤에 좋은 곳'], en: ['All', 'Sights', 'Food', 'Free', 'Rainy day', 'Night'], zh: ['全部', '景点', '美食', '免费', '雨天', '夜晚'], ja: ['すべて', '見どころ', 'グルメ', '無料', '雨の日', '夜'] };
+const pick6On = k => k === 'all' ? fltKind() === 'all' && !condList().length : COND[k] ? condList().includes(k) : fltKind() === k;
+function pick6(base) { const t = PICK6_T[S.lang] || PICK6_T.en;
+  return ['all', 'see', 'eat', 'free', 'rain', 'night'].map((k, i) => ({ k, t: t[i], n: base.filter(COND[k] || (p => k === 'all' || (k === 'eat') === isEat(p))).length, on: pick6On(k) })).filter(x => x.n || x.on); }
+ACT.pick6 = k => {
+  const was = pick6On(k), base = PLACES.filter(p => p.r === S.ui.r && (S.ui.lvl !== 'district' || p.dist === S.ui.d));
+  if (k === 'all') { S.ui.filter = 'all'; S.ui.cond = []; }
+  else if (COND[k]) { S.ui.cond = was ? condList().filter(x => x !== k) : condList().concat(k); if (!was && !base.some(p => kindOk(p) && condOk(p))) { S.ui.filter = 'all'; S.ui.cond = [k]; } }
+  else { S.ui.filter = was ? 'all' : k; if (!was && !base.some(p => kindOk(p) && condOk(p))) S.ui.cond = []; }   /* 함께 고르면 남는 곳이 없을 때는 방금 고른 것만 남긴다 */
+  persist(); renderPanel(); Map2D.refresh({ filter: S.ui.filter }); $$('#ovl .legend button').forEach(b => b.classList.toggle('on', pick6On(b.dataset.c))); track('klink_pick', { pick: k });
+};
 /* 작은 사진 (없으면 종류 아이콘) */
 const smallPh = src => /^\/assets\/photos\/[\w.-]+\.jpg$/.test(src || '') ? src.replace('/assets/photos/', '/assets/photos/s/') : src;
 const rowPh = p => { const ph = (spotOf(p.id).s || {}).photo; return ph ? `<span class="k-rph">${cicon(p.c)}<img src="${esc(smallPh(ph.src))}" alt="" width="52" height="52" loading="lazy" decoding="async" onerror="this.remove()"></span>` : cicon(p.c); };
@@ -8492,7 +8509,7 @@ const mvSel = () => mvMap() && S.ui.mc && PBY[S.ui.mc] && PBY[S.ui.mc].r === S.u
 function mvIds() {
   const r = S.ui.r; if (!r || S.ui.lvl === 'korea') return [];
   const near = S.ui.mn && PBY[S.ui.mn] && PBY[S.ui.mn].r === r ? PBY[S.ui.mn] : null;
-  const L = PLACES.concat(evPins(r, S.ui.mc)).filter(p => p.r === r && !p.na && (S.ui.lvl !== 'district' || p.dist === S.ui.d) && (S.ui.filter === 'all' || p.c === S.ui.filter) && condOk(p));
+  const L = PLACES.concat(evPins(r, S.ui.mc)).filter(p => p.r === r && !p.na && (S.ui.lvl !== 'district' || p.dist === S.ui.d) && kindOk(p) && condOk(p));
   if (near) L.sort((a, b) => (a !== near) - (b !== near) || hav(near, a) - hav(near, b)); else L.sort((a, b) => (a.far ? 1 : 0) - (b.far ? 1 : 0));
   return L.slice(0, 40).map(p => p.id);
 }
