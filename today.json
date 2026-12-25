@@ -1,30 +1,30 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "reports": [
   {
    "type": "daily",
-   "file": "reports/daily-2026-12-24.html",
-   "title": "일간 보고서 · 2026-12-24(목)",
+   "file": "reports/daily-2026-12-25.html",
+   "title": "일간 보고서 · 2026-12-25(금)",
    "kpi": {
+    "views": 8,
+    "viewers": 6,
+    "clicks": 2,
+    "clickers": 2
+   },
+   "prev": {
     "views": 15,
     "viewers": 13,
     "clicks": 4,
     "clickers": 3
    },
-   "prev": {
-    "views": 18,
-    "viewers": 13,
-    "clicks": 4,
-    "clickers": 4
-   },
    "ai": {
-    "sessions": 10,
-    "users": 9,
+    "sessions": 11,
+    "users": 10,
     "sources": [
      {
       "name": "chatgpt.com",
-      "sessions": 7,
-      "users": 6
+      "sessions": 8,
+      "users": 7
      },
      {
       "name": "perplexity",
@@ -34,11 +34,6 @@
     ]
    },
    "site": {
-    "20261218": {
-     "views": 205,
-     "users": 97,
-     "sessions": 109
-    },
     "20261219": {
      "views": 287,
      "users": 80,
@@ -68,18 +63,14 @@
      "views": 303,
      "users": 172,
      "sessions": 188
+    },
+    "20261225": {
+     "views": 335,
+     "users": 91,
+     "sessions": 98
     }
    },
    "days7": [
-    {
-     "key": "20261218",
-     "label": "12.18(금)",
-     "views": 8,
-     "viewers": 6,
-     "clicks": 1,
-     "clickers": 1,
-     "site": 205
-    },
     {
      "key": "20261219",
      "label": "12.19(토)",
@@ -133,6 +124,15 @@
      "clicks": 4,
      "clickers": 3,
      "site": 303
+    },
+    {
+     "key": "20261225",
+     "label": "12.25(금)",
+     "views": 8,
+     "viewers": 6,
+     "clicks": 2,
+     "clickers": 2,
+     "site": 335
     }
    ],
    "weeks8": [
@@ -210,18 +210,18 @@
      "key": "202652",
      "label": "12.21~(진행 중)",
      "done": false,
-     "views": 57,
-     "viewers": 48,
-     "clicks": 9,
-     "clickers": 8,
-     "site": 971
+     "views": 65,
+     "viewers": 54,
+     "clicks": 11,
+     "clickers": 10,
+     "site": 1306
     }
    ],
    "clickSrc7": [
     {
      "channel": "Organic Search",
      "keyword": "(검색어 미전달)",
-     "clicks": 10
+     "clicks": 11
     },
     {
      "channel": "Direct",
@@ -242,25 +242,30 @@
     },
     {
      "post": "대학생 노트북 추천 인강용 사무용 가격",
-     "views": 3,
+     "views": 4,
      "clicks": 2
     }
    ],
    "sources": [
     {
      "name": "m.search.naver.com / referral",
-     "sessions": 36,
-     "users": 34
+     "sessions": 35,
+     "users": 35
     },
     {
      "name": "(direct) / (none)",
-     "sessions": 17,
-     "users": 16
+     "sessions": 18,
+     "users": 17
     },
     {
      "name": "naver / organic",
-     "sessions": 12,
-     "users": 12
+     "sessions": 10,
+     "users": 10
+    },
+    {
+     "name": "(not set)",
+     "sessions": 1,
+     "users": 1
     },
     {
      "name": "daum / organic",
@@ -273,7 +278,7 @@
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "east-europe-3countries",
-     "sessions": 15
+     "sessions": 14
     },
     {
      "engine": "네이버",
@@ -284,19 +289,13 @@
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "food-waste-disposer",
-     "sessions": 5
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
      "post": "galaxy-z-fold8-256",
-     "sessions": 3
+     "sessions": 4
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "navien-water-mat",
+     "post": "food-waste-disposer",
      "sessions": 3
     },
     {
@@ -315,6 +314,12 @@
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "queens-collagen-rg3",
+     "sessions": 2
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "student-office-laptop",
      "sessions": 2
     }
    ],
