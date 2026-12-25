@@ -139,15 +139,25 @@ function aiDayCaps(r, nd, per) {
   } catch (e) { return null; }
   finally { S.saved = keep.saved; S.order = keep.order; S.course = keep.course; S.plan = keep.plan; S.trip.end = keep.end; }
 }
+/* 2026-12-25 계획 2단계 '떠몽이가 확인한 장소를 먼저 고르게': 바라는 말에 맞는 곳 → 시간·요금을 확인한 곳 → 나머지 순으로 보낸다.
+   확인한 곳이 넉넉하면(필요한 수의 두 배) 확인하지 못한 곳은 6곳까지만 섞는다. 바라는 말에 맞는 곳은 확인 전이어도 빼지 않는다 */
+const AI_WISH = [[/카페|커피|디저트/, p => p.c === 'cafe'], [/야경|밤|노을/, p => p.c === 'night' || /야경|노을/.test(p.d.ko)], [/쇼핑|기념품/, p => p.c === 'shop'], [/바다|해변|해수욕/, p => /바다|해변|해수욕|해안|비치|섬/.test(p.n.ko + p.d.ko)], [/역사|한옥|유적|궁/, p => p.c === 'palace'], [/아이|체험|놀/, p => p.c === 'fun'], [/자연|숲|산책|공원/, p => p.c === 'nature']];
+function aiPool(r, A, t, need, max) {
+  const w = String(A.q || A.wish || ''), ws = w.split(/[\s,·]+/).map(x => x.replace(/(에서|이랑|랑|하고|으로|로|을|를|이|가|은|는|에|도|과|와)$/, '')).filter(x => x.length > 1 && !/^(여행|코스|가고|싶어|싶어요|추천|혼자|부모님|아이|친구|\d박|\d일|\d박\d일)$/.test(x) && x !== rn(r));
+  const hit = p => ws.some(x => (p.n.ko + ' ' + (p.d.ko || '')).includes(x)) || AI_WISH.some(([re, f]) => re.test(w) && f(p)), like = p => t ? mbtiW(t, p) : 0;
+  const L = PLACES.filter(p => p.r === r && !p.far && !p.shop).map((p, i) => ({ p, i, h: hit(p) ? 1 : 0, ok: factOk(p.id) ? 1 : 0, m: like(p) })).sort((a, b) => b.h - a.h || b.ok - a.ok || b.m - a.m || a.i - b.i);
+  const few = L.filter(x => x.ok).length >= need * 2; let n = 0;
+  return L.filter(x => !few || x.ok || x.h || n++ < 6).slice(0, max).map(x => x.p);
+}
 async function aiCourse(r, A) {
   const log = src => { const q = A.q || A.wish; if (!q) return; const c = S.aiRes ? S.aiRes.o : S.course; aiLog({ q, region: r, nights: nd - 1, people: +S.trip.people || null, comp: A.comp, wish: A.wish, days: src === 'fail' || !c ? [] : c.days, src, taken: src !== 'fail' && !S.aiRes }); };
   const t = myMbti(), nd = Math.max(1, Math.min(3, tripDates().length || 2));
   /* 2026-12-24 맛집: AI 에게 보내는 40곳 가운데 많아야 8곳. 바라는 것에 적은 음식·가게 이름을 먼저, 나머지는 구역이 겹치지 않게 */
   const shops = (() => { const w = String(A.q || A.wish || ''), L = PLACES.filter(p => p.r === r && p.shop && shopOk(p)), hit = p => [pn(p.id), ...String((p.d && p.d.ko) || '').split(' · ')[0].split(/[·, ()]+/)].some(x => x.length > 1 && w.includes(x)), n = {};
     return L.map(p => ({ p, k: hit(p) ? -1 : (n[p.dist] = (n[p.dist] || 0) + 1) })).sort((a, b) => a.k - b.k).slice(0, 8).map(x => x.p); })();
-  const all = [...PLACES.filter(p => p.r === r && !p.far && !p.shop).sort((a, b) => (t ? mbtiW(t, b) - mbtiW(t, a) : 0)).slice(0, 40 - shops.length), ...shops];
   try { await loadSpots([r]); } catch (e) {}   // 명소 안내(어라운드툴이 공식 안내로 확인해 쓴 요약)를 AI 근거로
   const per = { relax: 3, normal: 4, full: 5 }[A.pace] || 4, caps = aiDayCaps(r, nd, per);
+  const all = [...aiPool(r, A, t, nd * per, 40 - shops.length), ...shops];
   const info = p => { const o = (spotOf(p.id).s || {}).one; return String(o || (p.d && p.d.ko) || '').replace(/\s+/g, ' ').slice(0, 90); };
   toast('떠몽이(A.I)가 어라운드툴 장소를 살펴보고 있어요…'); track('klink_ai_course', { region: r, wish: A.wish ? 1 : 0, mbti: t ? t.mbti : '', pace: A.pace, crowd: A.crowd });
   let j = null;
@@ -171,7 +181,7 @@ ACT.mbtiCourse = r => {
   /* 2026-12-23 답까지 반영: 끌리는 종류를 비율대로 섞고(같은 종류가 이어지면 점수를 깎음), 가까운 곳으로 잇는다. 밤 일정은 답에 따라 첫날 야경 한 곳을 넣거나 모두 뺀다 */
   const nm = p => p.n.ko || '', all = PLACES.filter(p => p.r === r && !p.far && !(t.night === 0 && (p.c === 'night' || /야시장|야경/.test(nm(p)))));
   const used = new Set(), cnt = {}, days = [], km = (a, b) => Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 111 * Math.cos(a.lat * Math.PI / 180));
-  const best = (L, last) => { let b = null, bs = -1; L.forEach((p, k) => { if (used.has(p.id)) return; const v = (t.w[p.c] || .5) * Math.pow(.62, cnt[p.c] || 0) * (last ? Math.exp(-km(last, p) / 14) : 1) - k * 1e-4; if (v > bs) { bs = v; b = p; } }); return b; };
+  const best = (L, last) => { let b = null, bs = -1; L.forEach((p, k) => { if (used.has(p.id)) return; const v = (factOk(p.id) ? 1.25 : 1) * (t.w[p.c] || .5) * Math.pow(.62, cnt[p.c] || 0) * (last ? Math.exp(-km(last, p) / 14) : 1) - k * 1e-4; if (v > bs) { bs = v; b = p; } }); return b; };
   const take = (day, p) => { used.add(p.id); cnt[p.c] = (cnt[p.c] || 0) + 1; day.push(p); return p; };
   const sights = all.filter(p => p.c !== 'food' && !p.shop && (t.night == null || p.c !== 'night')), foods = all.filter(p => p.c === 'food' && shopOk(p)), nights = all.filter(p => p.c === 'night');
   for (let d = 0; d < nd; d++) {

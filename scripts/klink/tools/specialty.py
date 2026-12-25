@@ -7,6 +7,8 @@
  - 이천도자기: 특허청 지리적표시 단체표장
  - 일본: 경제산업성 지정 전통적 공예품, 농림수산성 GI, 후쿠오카현·일본정부관광국 안내
  - 대만: 교통부 관광서 기념품 안내 / 베트남·태국·말레이시아·인도네시아: 지리적표시 등록(ASEAN GI)
+ - 12-25 추가: 문경시 농특산품 안내, 경기도귀농귀촌지원센터(양평), 전북농업기술원(김제), 디지털제천문화대전, 옥천군·화순군 발표, 고성군 축제 안내, 수협(동해)
+   태국 지식재산국 GI 등록표(2023-11-02), 필리핀 IPOPHL GI 4종, 베트남 지식재산국 GI 책자
  - 그 밖의 먹거리: K링크에 이미 확인해 실은 장소와 여행 글
 해외의 고기·육가공품·생과일은 한국에 가져올 수 없어 '현지에서' 쪽에만 둔다."""
 import json, os, sys
@@ -183,6 +185,22 @@ yogyakarta|바틱 천/Batik/蜡染布/バティック;쿨론프로고 코코넛 
 lombok||롬복 캉쿵(공심채)/Lombok water spinach/龙目空心菜/ロンボクの空芯菜
 labuanbajo|플로레스 바자와 커피/Flores Bajawa coffee/弗洛勒斯巴贾瓦咖啡/フローレス・バジャワコーヒー|
 guam||차모로 바비큐·레드라이스/Chamorro barbecue and red rice/查莫罗烧烤·红米饭/チャモロBBQ・レッドライス
+mungyeong|문경 오미자/Mungyeong omija berries/闻庆五味子/聞慶五味子;문경 사과/Mungyeong apples/闻庆苹果/聞慶りんご;전통 한지/Traditional hanji paper/传统韩纸/伝統韓紙|
+yangpyeong|양평 부추/Yangpyeong chives/杨平韭菜/楊平ニラ;양평 수박/Yangpyeong watermelon/杨平西瓜/楊平スイカ|
+jecheon|제천 약초/Jecheon medicinal herbs/堤川药草/堤川の薬草;제천 사과/Jecheon apples/堤川苹果/堤川りんご|
+gimje|김제 쌀/Gimje rice/金堤大米/金堤米;김제 보리/Gimje barley/金堤大麦/金堤麦|
+okcheon|옥천 포도/Okcheon grapes/沃川葡萄/沃川ぶどう;옥천 복숭아/Okcheon peaches/沃川桃子/沃川の桃|
+goseong||명태 요리/Pollack dishes/明太鱼料理/スケトウダラ料理;저도어장 문어/Jeodo octopus/猪岛渔场章鱼/猪島漁場のタコ
+hwasun|화순 복숭아/Hwasun peaches/和顺桃子/和順の桃;기정떡/Gijeong-tteok rice cake/起酵米糕/キジョン餅|
+donghae||오징어/Squid/鱿鱼/イカ
+hue|후에 논라(잎 모자)/Hue conical hats/顺化斗笠/フエのノンラー（葉の帽子）|
+hagiang||메오박 박하꿀/Meo Vac mint honey/苗旺薄荷蜜/メオヴァックのミント蜂蜜
+krabi|크라비 커피/Krabi coffee/甲米咖啡/クラビコーヒー|
+sukhothai|상칼록 도자기/Sangkhalok ceramics/宋加洛陶瓷/サンカローク焼き|
+kanchanaburi|깐짜나부리 검은 보석(닐)/Nil (black gemstone)/北碧黑宝石/黒い宝石ニル|통파품 두리안/Thong Pha Phum durian/通帕蓬榴莲/トーンパープームのドリアン
+pattaya||시라차 파인애플/Si Racha pineapple/是拉差菠萝/シラチャのパイナップル
+bohol|아신 티부옥(항아리 소금)/Asin tibuok salt/陶罐海盐/アシン・ティブオック（壺の塩）|
+boracay|아클란 피냐 직물/Aklan pina cloth/阿克兰菠萝纤维布/アクラン・ピーニャ織|
 """
 L = ('ko', 'en', 'zh', 'ja')
 def parse(root):
