@@ -1201,3 +1201,38 @@ for _p in POSTS:
 # 2026-12-25 블로그처럼 이어 읽히게 고친 원고(동유럽 3개국·음식물처리기·온수매트). 맨 마지막에 덮어쓴다
 import shop_blogstyle  # noqa: E402
 shop_blogstyle.apply(POSTS)
+
+# 2026-12-25 추천 잡지형 고도화(블로그형) — 시드니 완전 일주 7일·비스포크 AI 스팀 울트라·비스포크 AI 냉장고 4도어
+# 근거: 호주 농업·수자원·환경부 입국 안내(agriculture.gov.au/biosecurity-trade/travelling/to-australia),
+#       삼성전자 뉴스룸 비스포크 AI 스팀 출시 기사(2026-02-11 게시, news.samsung.com/kr),
+#       삼성닷컴 냉장고 FAQ 키친핏·프리스탠딩 안내(samsung.com/sec/home-appliances/faq-refrigerators). 모두 2026-12-25 확인.
+_MAG_1225 = {
+    "sydney-7days-full": dict(
+        first="시드니 완전 일주 7일 여행은 시내 3일에 근교를 더한 일정이고, 근교 중 가장 먼 헌터 밸리는 시내에서 약 2시간 30분~3시간 걸려요.",
+        table="<h2>시드니 근교 이동 시간표</h2><p>이 글 그림에서 정리한 이동 시간이에요. 시내에서 출발하는 기준이에요.</p><div class='at-table'><table><thead><tr><th>근교</th><th>이동</th><th>일정</th></tr></thead><tbody><tr><td>블루마운틴</td><td>약 2시간</td><td>4일차</td></tr><tr><td>타롱가</td><td>페리 약 12분</td><td>5일차</td></tr><tr><td>맨리</td><td>페리 약 30분</td><td>5일차</td></tr><tr><td>헌터 밸리</td><td>2시간 30분~3시간</td><td>6일차</td></tr></tbody></table></div>",
+        info="<h2>호주 입국카드에 음식을 신고하세요</h2><p>호주 농업부는 입국 전에 항공사나 크루즈 회사가 입국카드를 준다고 안내해요. 카드를 정확히 쓰고, 음식·동물 제품·식물 제품(나무 제품 포함)이 있으면 신고하거나 공항의 수거함에 버리라고 해요.</p><h2>신고한 물건은 검사를 받아요</h2><p>신고한 물건은 검역관이 살펴보고, 처리·반출·폐기를 지시할 수 있어요. 위험이 없는 물건은 돌려받아요. 농업부는 신선 과일·채소, 식물, 씨앗, 고기, 동물·나무 제품은 가져가지 말라고도 안내해요.</p><p>원문은 <a href='https://www.agriculture.gov.au/biosecurity-trade/travelling/to-australia' rel='noopener' target='_blank'>호주 농업부 입국 안내</a>에서 볼 수 있어요.</p>",
+        check=("입국 신고", "과일·고기·식품이 있으면 입국카드에 신고하기")),
+    "bespoke-ai-steam-ultra": dict(
+        first="비스포크 AI 스팀 울트라는 삼성 발표 기준 100℃ 스팀으로 물걸레 세균을 99.999% 살균하고, 흡입력은 최대 10W, 넘는 문턱은 최대 45mm예요.",
+        table="<h2>비스포크 AI 스팀 울트라 삼성 발표 사양표</h2><p>삼성전자 뉴스룸 출시 기사(2026년 2월 11일)에서 옮겼어요. 모델 구성은 판매 페이지에서 한 번 더 확인하세요.</p><div class='at-table'><table><thead><tr><th>항목</th><th>삼성 발표</th></tr></thead><tbody><tr><td>스팀 살균</td><td>100℃·99.999%</td></tr><tr><td>흡입력</td><td>최대 10W</td></tr><tr><td>넘는 문턱</td><td>최대 45mm</td></tr><tr><td>울트라 색상</td><td>새틴 그레이지·차콜</td></tr><tr><td>급배수형 색상</td><td>새틴 그레이지만</td></tr><tr><td>급배수 설치</td><td>급·배수관 연결</td></tr></tbody></table></div>",
+        info="<h2>라인업은 울트라·플러스·일반형이에요</h2><p>삼성 기사에는 세 라인업이 나와요. 울트라와 플러스는 3월 3일부터, 일반형은 4월부터 판매한다고 해요. 10W 흡입력은 울트라와 플러스에 대한 설명이고, 일반형 수치는 기사에 없어요.</p><h2>급배수형은 배관 연결이 필요해요</h2><p>삼성은 자동 급배수 모델에 급·배수관 연결이 필요하다고 안내해요. 집 구조에 따라 설치가 어려울 수 있으니 설치 전에 확인하세요.</p><p>원문은 <a href='https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-2026%EB%85%84%ED%98%95-%EB%B9%84%EC%8A%A4%ED%8F%AC%ED%81%AC-ai-%EC%8A%A4%ED%8C%80-%EB%A1%9C%EB%B4%87%EC%B2%AD%EC%86%8C%EA%B8%B0-%EC%B6%9C%EC%8B%9C' rel='noopener' target='_blank'>삼성전자 뉴스룸 출시 기사</a>예요.</p>",
+        check=None),
+    "bespoke-ai-fridge-4door": dict(
+        first="비스포크 AI 냉장고 4도어는 설치 형태부터 정하세요. 삼성 안내로 키친핏은 깊이가 일반적으로 69~70cm, 프리스탠딩은 76~99cm예요.",
+        table="<h2>키친핏 vs 프리스탠딩 비교표</h2><p>삼성닷컴 냉장고 FAQ에서 옮겼어요. 깊이는 일반적인 값이라 모델마다 달라요.</p><div class='at-table'><table><thead><tr><th>항목</th><th>키친핏</th><th>프리스탠딩</th></tr></thead><tbody><tr><td>일반 깊이</td><td>69~70cm</td><td>76~99cm</td></tr><tr><td>설치</td><td>냉장고장에 맞춤</td><td>단독 설치 가능</td></tr><tr><td>분위기</td><td>빌트인처럼</td><td>깊이감 넉넉</td></tr></tbody></table></div>",
+        info="<h2>키친핏 맥스는 700mm 장에 맞아요</h2><p>삼성은 키친핏 맥스를 700mm 깊이의 냉장고장 라인에 맞게 설치하는 빌트인 스타일 냉장고라고 안내해요. 가구장과의 좌우 간격은 4mm로 줄였다고 해요.</p><h2>우리 모델이 어느 쪽인지 확인하세요</h2><p>같은 4도어라도 설치 형태가 다를 수 있어요. 판매 페이지의 모델명과 깊이를 보고, 문 열림 공간과 들어오는 길은 삼성 사용 설명서나 상세 페이지의 치수로 확인하세요.</p><p>원문은 <a href='https://www.samsung.com/sec/home-appliances/faq-refrigerators/' rel='noopener' target='_blank'>삼성닷컴 냉장고 FAQ</a>에서 볼 수 있어요.</p>",
+        check=None),
+}
+for _p in POSTS:
+    _m = _MAG_1225.get(_p["slug"])
+    if not _m:
+        continue
+    _p["updated"] = "2026-12-25"
+    _p["mag"] = True
+    _b = _p["body"]
+    _b.insert(1, _m["first"])
+    _b.insert(_b.index("{img2}"), _m["table"] + _m["info"])
+    if _m["check"]:
+        for _i, _x in enumerate(_b):
+            if "vx-check" in _x:
+                _b[_i] = _x.replace("</li></ul></section>", "</li><li><b>%s</b><span>%s</span></li></ul></section>" % _m["check"])
