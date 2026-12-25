@@ -7,6 +7,25 @@ ov = set(re.findall(r"^C (\w+) ", open(os.path.join(R, "scripts/klink/tools/over
 reg = {"dom": [[k, v["name"]] for k, v in d.items() if k not in ov], "abr": [[k, v["name"]] for k, v in d.items() if k in ov]}
 t = open(os.path.join(R, "scripts/story_page.html"), encoding="utf-8").read()
 t = t.replace("/*REGIONS*/{}", json.dumps(reg, ensure_ascii=False))
+# 2026-12-25 목록을 바로 보여 주기: 올라간 추천 코스를 최신순으로 쪽 안에 담는다. 새 글이 아직 여기 없어도 서버에서 받아 채우므로 빠지지 않는다
+import glob, subprocess, sys
+sys.path.insert(0, os.path.join(R, "scripts"))
+from thumbs import thumb
+_th = {x["slug"]: x for x in json.load(open(os.path.join(R, "klink/themes.json"), encoding="utf-8"))["items"]}
+_W, _sn = "https://www.aroundtool.com", []
+for fn in glob.glob(os.path.join(R, "scripts/story_admin/*.json")):
+    s = json.load(open(fn, encoding="utf-8")); x = _th.get(s["slug"])
+    if not x or s.get("skip") or s.get("status", "public") != "public":
+        continue
+    g = subprocess.run(["git", "log", "--diff-filter=A", "--format=%ct", "--", os.path.relpath(fn, R)], cwd=R, capture_output=True, text=True).stdout.split()
+    ph = (s.get("photos") or [""])[0]
+    o = {"id": x["id"], "title": s["title"][:60], "region": s.get("region"), "photo": ph, "tags": x.get("tags") or [], "nights": x.get("nights")}
+    if ph.startswith(_W + "/assets/photos/"):
+        o["th"] = thumb(ph[len(_W):])
+    _sn.append(((int(g[-1]) if g else 1 << 40, s["slug"]), o))
+_sn = [o for _, o in sorted(_sn, key=lambda y: y[0], reverse=True)]
+t = t.replace("/*SNAP*/[]", json.dumps(_sn, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+print("목록 담음", len(_sn))
 t = t.replace('<link rel="icon"', '<script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>\n'
               "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script>\n"
               '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P78J66BB"></script>\n'
