@@ -123,7 +123,9 @@
       transport_type: 'beacon'
     };
     for (var k in (extra || {})) p[k] = extra[k];
-    if (window.gtag) gtag('event', 'cta_click', p); try { if (window.clarity) { clarity('event', 'cta_click'); clarity('set', 'cta_click', 'yes'); } } catch (e) {}
+    /* 2026-12-26 대표: 주요 이벤트(cta_click)는 브랜드커넥트로 넘어가는 클릭만. 우리 글로 가는 홈·글 속 카드는 inner_click */
+    var ev = /^https:\/\/([a-z-]+\.)?(gw-)?brandconnect\.naver\.com\//.test(a.getAttribute('data-web') || a.href) ? 'cta_click' : 'inner_click';
+    if (window.gtag) gtag('event', ev, p); try { if (window.clarity) { clarity('event', ev); if (ev === 'cta_click') clarity('set', 'cta_click', 'yes'); } } catch (e) {}
   };
   /* 2026-12-23: 이어서 보기·함께 쓰는 계산기·지도·전화를 얼마나 누르는지 */
   document.addEventListener('click', function (e) {

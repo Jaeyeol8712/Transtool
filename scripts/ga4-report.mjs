@@ -76,7 +76,7 @@ const F = {
   land: { filter: { fieldName: "landingPage", stringFilter: { matchType: "BEGINS_WITH", value: "/shop-" } } },
   cta: { andGroup: { expressions: [{ filter: { fieldName: "eventName", stringFilter: { value: "cta_click" } } },
     { filter: { fieldName: "linkId", stringFilter: { matchType: "BEGINS_WITH", value: "cta-" } } }] } },
-  anyCta: { filter: { fieldName: "eventName", stringFilter: { value: "cta_click" } } },
+  anyCta: { filter: { fieldName: "eventName", inListFilter: { values: ["cta_click", "inner_click"] } } },   // 2026-12-26 우리 글로 가는 카드 클릭은 inner_click 으로 나뉨
 };
 const slugOf = (p) => p.replace(/^\/shop-|\.html$|\?.*$/g, "");
 
@@ -588,7 +588,7 @@ async function siteKpi() {
   // 2026-12-17 대표 지시: 어제 주요 클릭(cta_click) 상세 — 글·버튼·유입·기기·지역·시간, 같은 사람 추정용
   let keyClicks = null;
   try {
-    const CF = { filter: { fieldName: "eventName", stringFilter: { value: "cta_click" } } };
+    const CF = F.cta;
     const det = await ga(y, y, ["pagePath", "linkId", "sessionSourceMedium", "searchTerm", "deviceCategory", "city", "browser", "dateHour"], ["eventCount", "totalUsers"], CF, 500);
     const tot = await ga(y, y, ["eventName"], ["eventCount", "totalUsers"], CF, 5);
     keyClicks = { date: iso(y), total: tot[0] ? { clicks: tot[0].m[0], users: tot[0].m[1] } : { clicks: 0, users: 0 },
