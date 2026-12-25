@@ -199,32 +199,51 @@ function evDetail(id) {
   </div>`;
 }
 
-/* ---------- 2026-12-24 K41 다가오는 행사 (대표 승인 시안): 테마 화면 위쪽에 한 줄(12-25), 누르면 달별 ----------
+/* ---------- 2026-12-24 K41 다가오는 행사 (대표 승인 시안): 테마 화면 위쪽에 한 줄(12-25), 누르면 달력 ----------
    날짜가 정해진 행사만. 여는 중인 것은 끝나는 날이 가까운 순, 나머지는 시작하는 날 순 */
-const EU = { all: 0, g: '', from: null, pos: null };
-const EU_T = { ko: { h: '다가오는 행사', ln: n => `행사 ${n}`, now: '지금 열려요', on: ['진행', '중'], m: m => `${m}월`, y: y => `${y}년 `, back: '테마', kp: 'K팝', kph: 'K팝 공연', kpn: '예매와 매진 여부는 공식 예매처에서 확인하세요' }, en: { h: 'Upcoming events', ln: n => `${n} events`, now: 'On now', on: ['On', 'now'], m: m => MON[m - 1], y: y => `${y} `, back: 'Themes', kp: 'K-pop', kph: 'K-pop concerts', kpn: 'Check tickets with the official seller' },
-  zh: { h: '近期活动', ln: n => `活动 ${n}`, now: '正在举办', on: ['进行', '中'], m: m => `${m}月`, y: y => `${y}年 `, back: '主题', kp: 'K-pop', kph: 'K-pop 演出', kpn: '门票请在官方售票处确认' }, ja: { h: 'これからのイベント', ln: n => `イベント ${n}`, now: '開催中', on: ['開催', '中'], m: m => `${m}月`, y: y => `${y}年 `, back: 'テーマ', kp: 'K-POP', kph: 'K-POP公演', kpn: 'チケットは公式販売元で確認してください' } };
+const EU = { all: 0, m: '', d: '', x: 0, g: '', from: null, pos: null };
+const EU_T = { ko: { h: '다가오는 행사', ln: n => `행사 ${n}`, fs: '축제', pv: '이전 달', nx: '다음 달', none: '이 달에는 날짜가 정해진 행사가 없어요', on: ['진행', '중'], m: m => `${m}월`, y: y => `${y}년 `, back: '테마', kp: 'K팝', kph: 'K팝 공연', kpn: '예매와 매진 여부는 공식 예매처에서 확인하세요' }, en: { h: 'Upcoming events', ln: n => `${n} event${n === 1 ? "" : "s"}`, fs: 'Festivals', pv: 'Previous month', nx: 'Next month', none: 'No events with set dates this month', on: ['On', 'now'], m: m => MON[m - 1], y: y => `${y} `, back: 'Themes', kp: 'K-pop', kph: 'K-pop concerts', kpn: 'Check tickets with the official seller' },
+  zh: { h: '近期活动', ln: n => `活动 ${n}`, fs: '庆典', pv: '上个月', nx: '下个月', none: '本月暂无已定日期的活动', on: ['进行', '中'], m: m => `${m}月`, y: y => `${y}年 `, back: '主题', kp: 'K-pop', kph: 'K-pop 演出', kpn: '门票请在官方售票处确认' }, ja: { h: 'これからのイベント', ln: n => `イベント ${n}`, fs: '祭り', pv: '前の月', nx: '次の月', none: 'この月は日程が決まったイベントがありません', on: ['開催', '中'], m: m => `${m}月`, y: y => `${y}年 `, back: 'テーマ', kp: 'K-POP', kph: 'K-POP公演', kpn: 'チケットは公式販売元で確認してください' } };
 const euT = () => EU_T[S.lang] || EU_T.en, euOn = p => p.ev.s <= evToday();
 const euList = g => { const L = EVENTS.filter(p => evLive(p) && (!g || (g === 'kp' ? evKp(p) : isOv(p.r) === (g === 'abr')))); return [L.filter(euOn).sort((a, b) => a.ev.e.localeCompare(b.ev.e)), L.filter(p => !euOn(p)).sort((a, b) => a.ev.s.localeCompare(b.ev.s))]; };
-const euRow = p => { const t = euT(), d = toDate(p.ev.s), on = euOn(p); return `<button type="button" class="eu-r" data-act="euOpen" data-v="${p.id}"><span class="eu-d${on ? ' on' : ''}">${on ? `<b>${t.on.map(esc).join('<br>')}</b>` : `<small>${esc(t.m(d.getMonth() + 1))}</small><b>${d.getDate()}</b>`}</span><span class="tx"><b>${esc(pn(p.id))}</b><span>${esc(rn(p.r))} · ${esc(evDates(p))}</span></span></button>`; };
-/* 2026-12-25 대표: 코스 사이에 끼면 어색해서 위쪽 한 줄로. 여는 중인 것 먼저, 없으면 가장 가까운 것. 누르면 달별 목록 */
+const euRow = p => `<button type="button" class="eu-r" data-act="euOpen" data-v="${p.id}"><i class="eu-o${evKp(p) ? ' kp' : ''}"></i><span class="tx"><b>${esc(pn(p.id))}</b><span>${esc(rn(p.r))} · ${esc(evDates(p))}</span></span>${ICONS.right}</button>`;
+/* 2026-12-25 대표: 코스 사이에 끼면 어색해서 위쪽 한 줄로. 여는 중인 것 먼저, 없으면 가장 가까운 것. 누르면 달력 */
 function euHome(g) {
   const [A, B] = euList(g), n = A.length + B.length, t = euT(), p = A[0] || B[0]; if (!p) return '';
   const on = euOn(p), d = toDate(p.ev.s), e = toDate(p.ev.e), day = x => `${x.getMonth() + 1}.${x.getDate()}`;
   return `<button type="button" class="eu-l" data-act="euAll" data-v="${g || ''}"><span class="k${on ? ' on' : ''}">${esc(on ? t.on.join(/ko|en/.test(S.lang) ? ' ' : '') : day(d))}</span><span class="tx"><b>${esc(pn(p.id))}</b>${on ? `<small>~${day(e)}</small>` : ''}</span><span class="n">${esc(t.ln(n))} ›</span></button>`;
 }
+/* 2026-12-25 대표 "행사가 쭉 있으니까 불편하다 달력으로": 달력에서 날짜를 누르면 그날 열리는 행사만 아래에 나온다.
+   한 주 넘게 여는 축제는 매일 점을 찍으면 달력이 꽉 차므로 시작하는 날에만 찍고, 그날 목록에서는 짧은 행사 뒤에 놓는다 */
+const euLong = p => addDays(p.ev.s, 7) <= p.ev.e, euOnDay = (L, d) => L.filter(p => p.ev.s <= d && p.ev.e >= d), euDot = (L, d) => L.filter(p => euLong(p) ? p.ev.s === d : p.ev.s <= d && p.ev.e >= d);
+const euMon = (m, n) => { const y = +m.slice(0, 4), k = +m.slice(5) - 1 + n; return `${y + Math.floor(k / 12)}-${String((k + 12) % 12 + 1).padStart(2, '0')}`; };
+const euDays = m => { const n = new Date(+m.slice(0, 4), +m.slice(5), 0).getDate(); return Array.from({ length: n }, (_, i) => `${m}-${String(i + 1).padStart(2, '0')}`); };
+/* 그 달에서 처음 보여 줄 날: 오늘 여는 것이 있으면 오늘, 아니면 점이 찍힌 첫날 */
+const euFirst = (L, m) => { const t = evToday(), D = euDays(m).filter(d => d >= t); return D[0] === t && euOnDay(L, t).length ? t : D.find(d => euDot(L, d).length) || D.find(d => euOnDay(L, d).length) || ''; };
+function euSet(m) { const L = euList(EU.g).flat(), t = evToday().slice(0, 7); EU.x = 0; EU.m = m || t; EU.d = euFirst(L, EU.m); if (!EU.d && !m && L.length) { EU.m = L.map(p => p.ev.s).sort()[0].slice(0, 7); EU.d = euFirst(L, EU.m); } }
 function euPage() {
-  const t = euT(), [A, B] = euList(EU.g), M = new Map(), Y = new Date().getFullYear(), N = g => { const x = euList(g); return x[0].length + x[1].length; };
-  B.forEach(p => { const k = p.ev.s.slice(0, 7); M.set(k, (M.get(k) || []).concat(p)); });
-  const first = B.length ? +B[0].ev.s.slice(0, 4) : Y, lab = k => `${+k.slice(0, 4) > first ? t.y(k.slice(0, 4)) : ''}${t.m(+k.slice(5))}`;
-  const sec = (h, L) => `<h2 class="eu-m">${esc(h)}</h2>${L.map(euRow).join('')}`;
+  const t = euT(), L = euList(EU.g).flat(), now = evToday(), N = g => euList(g).flat().length;
+  if (!EU.m || EU.m < now.slice(0, 7) || (EU.d && EU.d < now)) euSet();
+  const last = euList('').flat().map(p => p.ev.s).sort().pop() || now, D = euDays(EU.m), lab = `${S.lang === 'en' ? '' : t.y(EU.m.slice(0, 4))}${t.m(+EU.m.slice(5))}${S.lang === 'en' ? ' ' + EU.m.slice(0, 4) : ''}`;
+  const cell = d => { const x = euOnDay(L, d), o = euDot(L, d), f = o.some(p => !evKp(p)), k = o.some(evKp), w = toDate(d).getDay();
+    return `<button type="button" data-act="euDay" data-v="${d}" class="${d === EU.d ? 'on' : ''}${d === now ? ' td' : ''}${w ? '' : ' su'}" aria-pressed="${d === EU.d}" aria-label="${esc(`${evD(d)}, ${t.ln(x.length)}`)}"${d < now || !x.length ? ' disabled' : ''}><span>${+d.slice(8)}</span><em>${d < now ? '' : (f ? '<i class="eu-o"></i>' : '') + (k ? '<i class="eu-o kp"></i>' : '')}</em></button>`; };
+  const day = EU.d ? euOnDay(L, EU.d).sort((a, b) => euLong(a) - euLong(b) || a.ev.e.localeCompare(b.ev.e)) : [], cut = !EU.x && day.length > 6 ? 5 : day.length;
   return `<button type="button" class="eu-b" data-act="euBack">${ICONS.left}<span>${esc(t.back)}</span></button><h1 class="v2-h1 sm">${esc(t.h)}</h1>
     <div class="v3-gseg eu-seg" role="tablist" aria-label="${esc(TL().seg.concat(t.kp).join(' · '))}">${[['', 0], ['dom', 1], ['abr', 2], ['kp', 3]].map(([k, i]) => `<button type="button" role="tab" aria-selected="${k === EU.g}" class="${k === EU.g ? 'on' : ''}" data-act="euG" data-v="${k}">${esc(i > 2 ? t.kp : TL().seg[i])} ${N(k)}</button>`).join('')}</div>
-    <div class="eu">${A.length ? sec(t.now, A) : ''}${[...M].map(([k, L]) => sec(lab(k), L)).join('')}</div><p class="ev-may">${esc(evw().may)}${EU.g === 'kp' ? '<br>' + esc(t.kpn) : ''}</p>`;
+    <div class="eu-c"><div class="m"><button type="button" data-act="euMove" data-v="-1" aria-label="${esc(t.pv)}"${EU.m <= now.slice(0, 7) ? ' disabled' : ''}>${ICONS.left}</button><b aria-live="polite">${esc(lab)}</b><button type="button" data-act="euMove" data-v="1" aria-label="${esc(t.nx)}"${EU.m >= last.slice(0, 7) ? ' disabled' : ''}>${ICONS.right}</button></div>
+    <div class="g">${T.wd.map((w, i) => `<span class="w${i ? '' : ' su'}">${esc(w)}</span>`).join('')}${'<span></span>'.repeat(toDate(D[0]).getDay())}${D.map(cell).join('')}</div>
+    <div class="lg">${EU.g === 'kp' ? '' : `<span><i class="eu-o"></i>${esc(t.fs)}</span>`}<span><i class="eu-o kp"></i>${esc(t.kph)}</span></div></div>
+    ${day.length ? `<h2 class="eu-m">${esc(evD(EU.d))} <small>${esc(t.ln(day.length))}</small></h2><div class="eu">${day.slice(0, cut).map(euRow).join('')}</div>${cut < day.length ? `<button type="button" class="eu-x" data-act="euMore">${esc(evw().more(day.length - cut))}</button>` : ''}` : `<p class="eu-n">${esc(t.none)}</p>`}
+    <p class="ev-may">${esc(evw().may)}${EU.g === 'kp' ? '<br>' + esc(t.kpn) : ''}</p>`;
 }
 const euScroll = v => { const i = document.querySelector('.panel-in'); if (!v) return [panel.scrollTop, i ? i.scrollTop : 0, pin.scrollTop]; panel.scrollTop = v[0]; if (i) i.scrollTop = v[1]; pin.scrollTop = v[2]; };
-ACT.euAll = g => { EU.home = euScroll(); EU.all = 1; EU.g = g || ''; renderPanel(); euScroll([0, 0, 0]); track('klink_event_list', {}); };
-ACT.euG = g => { EU.g = g || ''; renderPanel(); };
+ACT.euAll = g => { EU.home = euScroll(); EU.all = 1; EU.g = g || ''; euSet(); renderPanel(); euScroll([0, 0, 0]); track('klink_event_list', {}); };
+ACT.euG = g => { EU.g = g || ''; const m = EU.m; euSet(m); if (!EU.d) euSet(); renderPanel(); };
+/* 달력을 누를 때 화면이 위로 튀지 않게 보던 자리를 지킨다 */
+const euRe = q => { const v = euScroll(); renderPanel(); euScroll(v); const e = q && document.querySelector(q); if (e && !e.disabled) e.focus({ preventScroll: true }); };
+ACT.euMove = n => { euSet(euMon(EU.m, +n)); euRe(`.eu-c [data-act="euMove"][data-v="${n}"]`); };
+ACT.euDay = d => { EU.d = d; EU.x = 0; euRe('.eu-c .on'); track('klink_event_day', {}); };
+ACT.euMore = () => { EU.x = 1; euRe(); };
 ACT.euBack = () => { EU.all = 0; renderPanel(); euScroll(EU.home || [0, 0, 0]); };
 ACT.euOpen = id => { EU.from = id; EU.pos = euScroll(); track('klink_event_open', { event: id }); selectPlace(id); };
 /* 행사 안내에서 뒤로 → 보던 행사 목록 자리로 */
