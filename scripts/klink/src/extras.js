@@ -29,7 +29,7 @@ function chkCard() {
   const t = EX(), it = chkItems(), d = chkState().done, n = it.filter(x => d[x.k]).length;
   return `<section class="k-chk"><div class="k-chk-hd"><div><h3>${esc(t.chk)}</h3></div><span class="k-chk-n"><b>${n}</b>/${it.length}</span></div>
     <div class="k-chk-bar"><i style="width:${it.length ? Math.round(n / it.length * 100) : 0}%"></i></div>
-    <ul class="k-chk-l">${it.map(x => `<li class="${d[x.k] ? 'on' : ''}"><button class="k-chk-b" data-act="chk" data-v="${esc(x.k)}" aria-pressed="${!!d[x.k]}"><i>${ICONS.check}</i><span>${esc(x.t)}</span></button>${x.mine ? `<button class="k-chk-x" data-act="chkDel" data-v="${esc(x.k)}" aria-label="${esc(t.del)}">${ICONS.x}</button>` : ''}</li>`).join('')}</ul>
+    <ul class="k-chk-l">${it.map(x => `<li class="${d[x.k] ? 'on' : ''}"><button class="k-chk-b" data-act="chk" data-v="${esc(x.k)}" aria-pressed="${!!d[x.k]}"><i>${ICONS.check}</i><span>${esc(x.t)}</span></button>${(x.u || []).map(([l, u]) => `<a class="k-chk-u" href="${u}" target="_blank" rel="noopener" onclick="track('klink_prep_guide')">${esc(l)}</a>`).join('')}${x.mine ? `<button class="k-chk-x" data-act="chkDel" data-v="${esc(x.k)}" aria-label="${esc(t.del)}">${ICONS.x}</button>` : ''}</li>`).join('')}</ul>
     <form class="k-chk-f" onsubmit="event.preventDefault();ACT.chkAdd(this.q.value)"><input name="q" maxlength="40" placeholder="${esc(t.ph)}" autocomplete="off"><button class="btn sm soft" type="submit">${ICONS.plus}${esc(t.add)}</button></form></section>`;
 }
 ACT.chk = k => { const d = chkState().done; if (d[k]) delete d[k]; else d[k] = 1; persist(); renderPanel(); };

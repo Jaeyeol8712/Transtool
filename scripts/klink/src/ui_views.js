@@ -383,7 +383,7 @@ function panelPrep() {
     ${mine ? `<div class="sec"><h3>내 여행지</h3></div><div class="k-prows">${mine}</div>` : ''}
     ${restT.length ? `<details class="k-pmore"><summary>계산기 ${restT.length}개 더 보기</summary><div>${restT.map(x => line(x.url, x.name)).join('')}</div></details>` : ''}
     ${it.guides.length ? `<details class="k-pmore"><summary>가이드 ${it.guides.length}개 더 보기</summary><div>${it.guides.map(x => line(x.url, x.name)).join('')}</div></details>` : ''}
-    ${P ? `<div style="margin-top:18px"><button class="btn ghost block" data-act="copyTxt">${ICONS.copy}${T.copyTxt}</button></div>` : ''}`;
+`;
 }
 function afterPlanRender() {
   $$('[data-stay]', pin).forEach(s => s.onchange = () => { S.stayOv[s.dataset.stay] = s.value; regenerate(true); });

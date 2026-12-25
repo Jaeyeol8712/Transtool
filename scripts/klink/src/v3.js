@@ -492,7 +492,7 @@ function v3Route() {
     const unsH = uns.length ? `<div class="sec" id="k-uns"><h3>${esc(W[7])}</h3></div>${[...old.querySelectorAll('.list')].filter(e => e.querySelector('[data-act="placeUns"],.prow')).map(e => e.outerHTML).join('')}` : '';
     const ban = all('.banner'), rt = R1 > 1 ? cut('.k-sum .route') : '';
     const extra = `<div class="v3-ex">${cut('.k-trd')}<div class="sec"><h3>${esc(W[6])}</h3></div>${cut('.k-stays')}${cut('.k-stayallow')}</div>`;
-    const PT = PL_T[S.lang] || PL_T.ko, next = `<div class="k-nexts"><button type="button" data-act="shareTrip">${ICONS.copy}<span>${esc(PT.share)}</span></button><button type="button" data-act="planImage">${ICONS.cal || ''}<span>${esc(PT.img)}</span></button><button type="button" data-act="replanAsk">${ICONS.magic}<span>${esc(PT.replan)}</span></button></div>`;
+    const PT = PL_T[S.lang] || PL_T.ko, next = `<div class="k-nexts"><button type="button" data-act="shareSheet">${ICONS.copy}<span>${esc(PT.share)}</span></button><button type="button" data-act="replanAsk">${ICONS.magic}<span>${esc(PT.replan)}</span></button></div>`;
     const ai = S.course && S.course.ai && S.aiFor ? `<p class="v3-ai"><span class="ai-b sm">AI</span>${ko ? '떠몽이(A.I)가 고른 코스' : 'Picked by AI'}${S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)}` : ''}${S.aiFor.wish ? ` · '${esc(S.aiFor.wish)}'` : ''}</p>` : '';
     const dock = P.fixed ? `<div class="v3-dock"><button type="button" class="btn ghost" data-act="shareTrip">${esc(PSW()[2])}</button><button type="button" class="btn ghost" data-act="v3Unfix">${esc(PSW()[3])}</button></div>`
       : `<div class="v3-dock one"><button type="button" class="btn v3-fixbtn" data-act="v3Fix">${esc(PSW()[5])}</button></div>`;
@@ -562,3 +562,9 @@ ACT.v3Del = id => {
     const n = S.saved.length, o = S.saved.filter(id => PBY[id] && isOv(PBY[id].r)).length, k = !n ? '' : !o ? 'kr' : o === n ? 'ov' : '';
     if (k && S.lang === 'ko' && S.trip.kind && S.trip.kind !== 'visit' && S.trip.kind !== k) { S.trip.kind = k; setKindTimes(S.trip, k); }
     return _gk.apply(this, arguments); }; }
+
+/* 12-25 K64: 링크·이미지·글자 복사를 '공유하기' 한곳에 */
+const SS_T = { ko: ['공유하기', '링크 보내기', '이미지로 저장', '글자로 복사'], en: ['Share', 'Send a link', 'Save as image', 'Copy as text'], zh: ['分享', '发送链接', '保存为图片', '复制文字'], ja: ['共有', 'リンクを送る', '画像で保存', '文字でコピー'] };
+ACT.shareSheet = () => { const t = SS_T[S.lang] || SS_T.en, b = (k, ic, l) => `<button type="button" data-k="${k}">${ic}<span>${esc(l)}</span></button>`;
+  openModal(`<h2 class="co-h">${esc(t[0])}</h2><div class="k-ss">${b('link', ICONS.chat || ICONS.copy, t[1])}${b('img', ICONS.cal || '', t[2])}${b('txt', ICONS.copy, t[3])}</div><button type="button" class="btn block ghost" data-close>${esc(T.close)}</button>`, m => {
+    $$('.k-ss button', m).forEach(x => x.onclick = () => { const k = x.dataset.k; track('klink_share_sheet', { how: k }); if (k === 'link') { ACT.shareTrip(null, x); return; } closeModal(); if (k === 'img') ACT.planImage(); else ACT.copyTxt(); }); }); };

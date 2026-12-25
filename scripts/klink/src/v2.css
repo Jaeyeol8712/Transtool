@@ -965,3 +965,23 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 /* 테마 여섯 개도 한 번에 보인다 */
 .v3-theme .v3-chips{flex-wrap:wrap;overflow:visible;gap:8px}
 .v3-theme .v3-chips button{height:44px;border-radius:22px}
+
+/* 2026-12-25 K60~K66 */
+@media (max-width:979px){.p2.k-hasdock:not(.ev-d) .p2-nav{display:none}}
+.p2-dock.k-dock3 .k-in{padding:0 12px!important}
+.p2-dock.k-dock3 .k-nav{padding:0 12px!important}
+.p2-dock.k-dock3 .k-add{min-width:0;padding:0 8px;white-space:nowrap}
+.panel .chips.k-zones{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.k-zmore{color:#1D4ED8}
+.k-chk-u{flex:none;min-height:44px;padding:0 4px 0 10px;display:inline-flex;align-items:center;color:#1D4ED8;font-size:var(--f4);font-weight:var(--w2);white-space:nowrap}
+.k-sp li:has(+.m){border-bottom:0;padding-bottom:4px}
+.k-sp li.m{padding-top:0;padding-left:88px}
+.k-sp-m{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.k-sp-m>button:first-child{flex:1;min-width:0;min-height:44px;text-align:left;font:inherit;background:none;border:0;padding:0;cursor:pointer}
+.k-sp-m em{font-style:normal;font-size:var(--f4);font-weight:var(--w2);text-decoration:underline;text-underline-offset:3px;word-break:keep-all}
+.k-sp-m .add{flex:none;min-height:44px;padding:0 12px;border:1px solid #C9D6FB;border-radius:999px;background:#fff;color:#1D4ED8;font:inherit;font-size:var(--f4);font-weight:var(--w2);cursor:pointer}
+.k-sp-m .on{flex:none;display:inline-flex;align-items:center;gap:4px;color:#1D4ED8;font-size:var(--f4)}.k-sp-m .on svg{width:16px;height:16px}
+.v3-plan .k-nexts{grid-template-columns:1fr 1fr}
+.k-ss{display:grid;gap:8px;margin:12px 0}
+.k-ss button{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:var(--f3);font-weight:var(--w2);color:var(--ink);cursor:pointer}
+.k-ss svg{width:20px;height:20px;color:#1D4ED8}

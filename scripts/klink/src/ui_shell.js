@@ -219,7 +219,7 @@ function panelMap0() {
     ? `<div class="eyebrow"><button data-act="region" data-v="${r}">${esc(rn(r))}</button><span class="sep">›</span><span>${esc(dn(S.ui.d))}</span></div><h1 class="h1">${esc(dn(S.ui.d))}</h1>`
     : `<div class="eyebrow"><button data-act="korea">${esc(isOv(r) ? `${T.scopeOv} · ${countryName(REGIONS[r].cc)}` : T.korea)}</button><span class="sep">›</span><span>${esc(rn(r))}</span></div>${regionHero(r)}
        <div class="sec"><h3>${T.pickDistrict}</h3></div>
-       <div class="chips scroll">${ds.map(d => `<button class="chip" data-act="district" data-v="${d.id}">${ICONS.pin.replace('<svg ', '<svg width="16" height="16" ')}${esc(tr4(d.n))}<span class="muted" style="font-weight:var(--w3)">${d.ids.length}</span></button>`).join('')}${(() => { const all = PLACES.filter(p => p.r === r), n = all.length - all.filter(p => p.dist && ds.some(d => d.id === p.dist)).length; return n > 0 && n < all.length ? `<button class="chip" data-act="rhList">${{ ko: '그 밖', en: 'Elsewhere', zh: '其他', ja: 'その他' }[S.lang] || 'Elsewhere'}<span class="muted" style="font-weight:var(--w3)">${n}</span></button>` : ''; })()}</div>`;
+       <div class="chips k-zones">${zoneChips(r, ds)}</div>`;
   // 2026-12-14 깔끔하게: '전체'일 때는 종류가 고루 섞인 대표 8곳만, 나머지는 '더 보기'. 종류 칩은 한 줄 + 개수.
   const base = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d));
   let top = list, rest = [];
@@ -416,13 +416,28 @@ function p2Posts(lk) {
 const NAV_T = { ko: ['지도 앱으로 길찾기', '네이버지도', '카카오맵 길찾기', '구글 지도 길찾기'], en: ['Directions', 'Naver Map', 'KakaoMap route', 'Google Maps route'], zh: ['导航', 'Naver地图', 'Kakao地图导航', 'Google地图导航'], ja: ['道案内', 'NAVER地図', 'カカオマップで経路', 'Googleマップで経路'] };
 /* 12-24 대표: 애매한 정보는 아는 데까지만 보이고 '확인 필요' */
 const LOC_CHECK = { ko: '정확한 위치 확인 필요', en: 'Check the exact location', zh: '请确认具体位置', ja: '正確な場所は要確認' };
-function navLinks(p) {
+/* 12-25 K65 대표 '6개는 넘기지 말자': 구역도 장소 많은 차례로 5개 + 더 보기 */
+function zoneChips(r, ds) {
+  const all = PLACES.filter(p => p.r === r), other = all.length - all.filter(p => p.dist && ds.some(d => d.id === p.dist)).length, W = { ko: ['그 밖', '더 보기'], en: ['Elsewhere', 'More'], zh: ['其他', '更多'], ja: ['その他', 'もっと見る'] }[S.lang] || ['Elsewhere', 'More'];
+  const n = x => `<span class="muted" style="font-weight:var(--w3)">${x}</span>`, pin = ICONS.pin.replace('<svg ', '<svg width="16" height="16" ');
+  const L = ds.map(d => [d.ids.length, `<button class="chip" data-act="district" data-v="${d.id}">${pin}${esc(tr4(d.n))}${n(d.ids.length)}</button>`]);
+  const tail = other > 0 && other < all.length ? [`<button class="chip" data-act="rhList">${W[0]}${n(other)}</button>`] : [];
+  if (L.length + tail.length <= 6 || S.ui.zAll === r) return L.map(x => x[1]).concat(tail).join('');
+  return L.sort((a, b) => b[0] - a[0]).slice(0, 5).map(x => x[1]).join('') + `<button class="chip k-zmore" data-act="zoneAll" data-v="${r}" aria-expanded="false">${W[1]}</button>`;
+}
+function navUrls(p) {
   const t = NAV_T[S.lang] || NAV_T.en, nm = p.lo ? `${p.st.split(' ')[1] || p.st} ${p.n.ko}` : (p.n && (p.n.ko || p.n.en)) || '', ll = `${p.lat},${p.lng}`;
-  const a = (u, lb, k) => `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener" onclick="track('klink_nav',{app:'${k}'})">${ICONS.pin}<span>${esc(lb)}</span></a>`;
-  const btns = isOv(p.r)
-    ? a(`https://www.google.com/maps/dir/?api=1&destination=${ll}`, t[3], 'google')
-    : a(`https://map.naver.com/p/search/${encodeURIComponent(nm)}${p.na ? '' : `?c=${p.lng},${p.lat},15,0,0,0,dh`}`, t[1], 'naver') + a(p.ax || p.lo ? `https://map.kakao.com/link/search/${encodeURIComponent(p.lo ? nm : p.st)}` : `https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`, t[2], 'kakao');   // ax: 자리를 근처로만 아는 맛집은 주소로 찾는다
-  return `<div class="p2-nav"><small>${esc(t[0])}</small><div class="p2-acts">${btns}</div></div>`;
+  return isOv(p.r) ? [{ u: `https://www.google.com/maps/dir/?api=1&destination=${ll}`, l: t[3], k: 'google' }]
+    : [{ u: `https://map.naver.com/p/search/${encodeURIComponent(nm)}${p.na ? '' : `?c=${p.lng},${p.lat},15,0,0,0,dh`}`, l: t[1], k: 'naver' }, { u: p.ax || p.lo ? `https://map.kakao.com/link/search/${encodeURIComponent(p.lo ? nm : p.st)}` : `https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`, l: t[2], k: 'kakao' }];   // ax: 자리를 근처로만 아는 맛집은 주소로 찾는다
+}
+function navLinks(p) {
+  const t = NAV_T[S.lang] || NAV_T.en;
+  return `<div class="p2-nav"><small>${esc(t[0])}</small><div class="p2-acts">${navUrls(p).map(x => `<a class="btn ghost" href="${esc(x.u)}" target="_blank" rel="noopener" onclick="track('klink_nav',{app:'${x.k}'})">${ICONS.pin}<span>${esc(x.l)}</span></a>`).join('')}</div></div>`;
+}
+/* 12-25 K60: 휴대폰은 길찾기가 아래 버튼 하나. 지도 앱이 둘이면 눌러서 고른다 */
+function navDock(p, label) {
+  const L = navUrls(p), c = 'btn ghost k-nav';
+  return L.length === 1 ? `<a class="${c}" href="${esc(L[0].u)}" target="_blank" rel="noopener" onclick="track('klink_nav',{app:'${L[0].k}',from:'dock'})">${ICONS.pin}<span>${esc(label)}</span></a>` : `<button type="button" class="${c}" data-act="navPick" data-v="${p.id}" aria-haspopup="menu">${ICONS.pin}<span>${esc(label)}</span></button>`;
 }
 const offDay = p => p.my ? '' : [p.season && T.season(p.season[0], p.season[1]), p.closed && p.closed.length && p.closed.length < 7 && F.closed(p)].filter(Boolean).join(' · ');   // 12-23 K14: 안내 글이 없는 곳도 쉬는 요일은 보여 준다
 function placeDetail2(id) {

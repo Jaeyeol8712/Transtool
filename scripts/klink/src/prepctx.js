@@ -18,6 +18,8 @@ const PX_CC = {   /* 돈 · 입국 신고(어라운드툴 가이드로 확인한
   gu: [{ ko: '미국 달러', en: 'US dollars', zh: '美元', ja: '米ドル' }, 'ESTA · ETA', 'A·B · 110V'],
   mp: [{ ko: '미국 달러', en: 'US dollars', zh: '美元', ja: '米ドル' }, 'ESTA · ETA', 'A·B · 110V']
 };
+/* 12-25 K63 나라별 입국 안내 글(있는 나라만, 글이 한국어라 한국어 화면에만) */
+const PX_GUIDE = { jp: 'guide-visit-japan-web', tw: 'guide-taiwan-online-arrival-card', cn: 'guide-china-arrival-card', th: 'guide-thailand-digital-arrival-card', sg: 'guide-singapore-sg-arrival-card', my: 'guide-malaysia-mdac', ph: 'guide-philippines-etravel', vn: 'guide-vietnam-evisa', gu: 'guide-us-esta-application', mp: 'guide-saipan-entry' };
 const PX_T = {
   ko: { cash: m => `${m} · 해외 결제 카드`, entry: f => `입국 조건 확인 (${f})`, plug: p => `어댑터 (${p.replace(/ · /g, '형 · ')})`, win: '두꺼운 겉옷 · 장갑 · 핫팩', mid: '얇은 겉옷 · 우산', sum: '자외선 차단제 · 우산 · 여벌 옷', cool: '긴팔 겉옷 · 우산', hot: '자외선 차단제 · 모자 · 얇은 겉옷', bug: '모기 기피제', swim: '수영복 · 방수팩', spa: '작은 수건 · 머리끈 (온천)', walk: '미끄럽지 않은 운동화 · 물', ice: '아이젠 · 등산화 (겨울 산길)', ski: '방수 장갑 · 고글', temple: '어깨·무릎 가리는 옷 (사원)', boat: '멀미약 (배)', pass: '여권', kentry: '한국 입국 조건 확인 (K-ETA)', kplug: '어댑터 (C·F형 · 220V)' },
   en: { cash: m => `Cash in ${m} · overseas card`, entry: f => `Entry rules (${f})`, plug: p => `Plug adapter (${p})`, win: 'Heavy coat · gloves · heat packs', mid: 'Light jacket · umbrella', sum: 'Sunscreen · umbrella · spare clothes', cool: 'Long-sleeved jacket · umbrella', hot: 'Sunscreen · hat · light layer', bug: 'Mosquito repellent', swim: 'Swimwear · waterproof pouch', spa: 'Small towel · hair tie (hot spring)', walk: 'Non-slip shoes · water', ice: 'Ice cleats · hiking boots (winter trails)', ski: 'Waterproof gloves · goggles', temple: 'Clothes covering shoulders and knees (temples)', boat: 'Motion sickness medicine (boat)', pass: 'Passport', kentry: 'Korea entry rules (K-ETA)', kplug: 'Plug adapter (C·F · 220V)' },
@@ -39,7 +41,8 @@ function pxItems(base, ov) {
   const x = PX_T[S.lang] || PX_T.en, R = pxRegs(), sea = pxSeason(R), visit = !ov && tripKind() === 'visit';
   const set = (k, t) => { const i = base.find(q => q.k === k); if (i) i.t = t; };
   if (ov) {
-    const cc = [...new Set(R.map(r => REGIONS[r].cc).concat(R.length ? [] : tripAir().cc))].map(c => PX_CC[c]).filter(Boolean), one = i => [...new Set(cc.map(c => i ? c[i] : c[0][S.lang] || c[0].en).filter(Boolean))];
+    const cs = [...new Set(R.map(r => REGIONS[r].cc).concat(R.length ? [] : tripAir().cc))], cc = cs.map(c => PX_CC[c]).filter(Boolean), one = i => [...new Set(cc.map(c => i ? c[i] : c[0][S.lang] || c[0].en).filter(Boolean))];
+    { const G = cs.filter(c => PX_GUIDE[c]), i = base.find(q => q.k === 'o2'); if (i && G.length && S.lang === 'ko') i.u = G.slice(0, 3).map(c => [G.length > 1 ? countryName(c) : '안내 ›', `/${PX_GUIDE[c]}.html`]); }
     if (cc.length) { set('o3', x.cash(one(0).join(' · '))); if (one(1).length) set('o2', x.entry(one(1).join(' · '))); set('o6', x.plug(one(2).join(' / '))); }
   } else {
     if (visit) { set('k0', x.pass); base.splice(1, 0, { k: 'x-kentry', t: x.kentry }, { k: 'x-kplug', t: x.kplug }); }
@@ -62,10 +65,22 @@ function pxItems(base, ov) {
 /* 추천 특산물 */
 let SPC = null, SPC_W = null;
 function spcLoad() { if (!SPC_W) SPC_W = fetch('/klink/specialty.json?v=' + window.__SPCV__).then(r => r.ok ? r.json() : {}).catch(() => { SPC_W = null; return {}; }).then(j => { if (SPC_W) SPC = j; if (SPC && document.querySelector('.k-chk')) renderPanel(); }); return SPC_W; }
-const SPC_T = { ko: ['이 지역 추천 특산물', '현지에서', '고기·햄·생과일은 한국에 가져올 수 없어요.', '반입 금지 품목 보기'], en: ['Local specialties', 'Eat there', 'Meat, ham and fresh fruit cannot be brought into Korea.', ''], zh: ['当地推荐特产', '当地品尝', '肉类、火腿和新鲜水果不能带入韩国。', ''], ja: ['この地域のおすすめ特産品', '現地で', '肉・ハム・生の果物は韓国に持ち込めません。', ''] };
+const SPC_T = { ko: ['이 지역 추천 특산물', '현지에서', '고기·햄·생과일은 한국에 가져올 수 없어요.', '반입 금지 품목 보기', '가까운 시장', '담기', '일정에 있음'], en: ['Local specialties', 'Eat there', 'Meat, ham and fresh fruit cannot be brought into Korea.', '', 'Nearby market', 'Add', 'In your plan'], zh: ['当地推荐特产', '当地品尝', '肉类、火腿和新鲜水果不能带入韩国。', '', '附近市场', '加入', '已在行程中'], ja: ['この地域のおすすめ特産品', '現地で', '肉・ハム・生の果物は韓国に持ち込めません。', '', '近くの市場', '追加', '日程にあります'] };
 function spcCard() {
   if (!SPC) { spcLoad(); return ''; }
   const R = pxRegs().filter(r => SPC[r]), t = SPC_T[S.lang] || SPC_T.en, li = { ko: 0, en: 1, zh: 2, ja: 3 }[S.lang]; if (!R.length) return '';
   const nm = L => L.map(x => `<i>${esc(x[li == null ? 1 : li])}</i>`).join(', ');
-  return `<div class="sec"><h3>${esc(t[0])}</h3></div><ul class="k-sp">${R.map(r => { const [a, b] = SPC[r]; return `<li><b>${esc(rn(r))}</b><span>${nm(a)}${b.length ? `<small>${esc(t[1])}: ${nm(b)}</small>` : ''}</span></li>`; }).join('')}</ul>${R.some(isOv) ? `<p class="k-sp-w">${esc(t[2])}${t[3] ? ` <a href="/guide-korea-entry-meat-fruit-quarantine.html" target="_blank" rel="noopener">${esc(t[3])}</a>` : ''}</p>` : ''}`;
+  const inP = new Set(S.plan ? S.plan.days.flatMap(d => d.stops.map(s => s.id)) : S.saved), can = !(S.plan && S.plan.fixed);
+  const mk = r => { const p = spcMarket(r); if (!p) return ''; const on = inP.has(p.id);
+    return `<div class="k-sp-m"><button type="button" data-act="place" data-v="${p.id}"><small>${esc(t[4])}</small><em>${esc(pn(p.id))}</em></button>${on ? `<span class="on">${ICONS.check}${esc(t[6])}</span>` : can ? `<button type="button" class="add" data-act="spcAdd" data-v="${p.id}">＋ ${esc(t[5])}</button>` : ''}</div>`; };
+  return `<div class="sec"><h3>${esc(t[0])}</h3></div><ul class="k-sp">${R.map(r => { const [a, b] = SPC[r]; return `<li><b>${esc(rn(r))}</b><span>${nm(a)}${b.length ? `<small>${esc(t[1])}: ${nm(b)}</small>` : ''}</span></li>${mk(r) ? `<li class="m">${mk(r)}</li>` : ''}`; }).join('')}</ul>${R.some(isOv) ? `<p class="k-sp-w">${esc(t[2])}${t[3] ? ` <a href="/guide-korea-entry-meat-fruit-quarantine.html" target="_blank" rel="noopener">${esc(t[3])}</a>` : ''}</p>` : ''}`;
 }
+/* 12-25 K62: K링크에 이미 있는 그 지역 시장 한 곳. 그 시장에서 특산물을 판다고는 적지 않는다 */
+function spcMarket(r) { const L = PLACES.filter(p => p.r === r && !p.shop && !p.my && !p.na && /시장|장터/.test(p.n.ko) && !/야시장|광장/.test(p.n.ko)); return L.find(p => !p.far && /시장$/.test(p.n.ko) && !/수산/.test(p.n.ko)) || L.find(p => !p.far && !/수산/.test(p.n.ko)) || L.find(p => !p.far) || null; }
+ACT.spcAdd = id => { const P = S.plan, r = PBY[id].r; track('klink_spc_market', { region: r });
+  if (!P) { if (!S.saved.includes(id)) S.saved.push(id); persist(); toast(PICK_T[S.lang] ? PICK_T[S.lang][1] : 'Saved'); renderPanel(); return; }
+  let i = -1; P.days.forEach((d, k) => { if (d.r === r && (i < 0 || openOn(PBY[id], d.date))) i = k; }); if (i < 0) i = P.days.length - 1;   /* 그 지역 마지막 날(쉬는 날이면 앞날) */
+  const back = undoSnap(), fresh = P.sig === planSig(); Plan.add(id, i); if (!S.saved.includes(id)) S.saved.push(id); if (fresh) P.sig = planSig(); persist(); renderPanel(); if (isDesk()) renderStage(); undoBar(T.addedDay(i + 1), back); };
+/* ui_shell.js 의 길찾기·구역 버튼 */
+ACT.navPick = (id, el) => openMenu(el, navUrls(PBY[id]).map(x => ({ icon: 'pin', label: esc(x.l), fn: () => { track('klink_nav', { app: x.k, from: 'dock' }); window.open(x.u, '_blank', 'noopener'); } })));
+ACT.zoneAll = r => { S.ui.zAll = r; renderPanel(); };

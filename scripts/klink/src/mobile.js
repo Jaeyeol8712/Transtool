@@ -45,12 +45,11 @@ const MT = () => MOB_T[S.lang] || MOB_T.en;
   const _pd = placeDetail2;
   placeDetail2 = function (id) {
     const h = _pd.apply(this, arguments), p = PBY[id]; if (!p) return h;
-    const t = MT(), on = isSaved(id), nm = (p.n && (p.n.ko || p.n.en)) || '', ll = `${p.lat},${p.lng}`;
-    const u = isOv(p.r) ? `https://www.google.com/maps/dir/?api=1&destination=${ll}` : `https://map.kakao.com/link/to/${encodeURIComponent(nm)},${ll}`;
-    /* 12-24 K25: 담은 뒤에는 길찾기 자리에 '담음', 큰 버튼은 다음 할 일(일정 만들기·보기). 길찾기는 위 '지도 앱으로 길찾기'에 그대로 있다 */
+    const t = MT(), on = isSaved(id);
+    /* 12-24 K25: 담은 뒤에는 길찾기 자리에 '담음', 큰 버튼은 다음 할 일(일정 만들기·보기). 12-25 K60: 길찾기는 담기 전이든 뒤든 늘 이 자리 하나 */
     const fresh = S.plan && S.plan.sig === planSig(), nx = { ko: ['담음', `담은 곳 ${S.saved.length}`, '일정 만들기', '일정 보기'], en: ['Saved', `${S.saved.length} saved`, 'Make plan', 'See plan'], zh: ['已选', `已选 ${S.saved.length} 处`, '生成行程', '查看行程'], ja: ['追加済み', `${S.saved.length}か所`, '日程を作る', '日程を見る'] }[S.lang] || ['Saved', `${S.saved.length} saved`, 'Make plan', 'See plan'];
-    if (on) return h.replace('<div class="p2">', '<div class="p2 k-hasdock">').replace(/<\/div>\s*$/, `<div class="p2-dock k-dock2 k-dock3"><button class="btn ghost on k-save k-in" data-save="${id}" aria-pressed="true">${ICONS.check}<span>${esc(nx[0])}</span></button><button class="btn k-add" data-act="${fresh ? 'toPlanTab' : 'genPlan'}"><span>${esc(nx[1])} · ${esc(fresh ? nx[3] : nx[2])}</span></button></div></div>`);
-    const dock = `<div class="p2-dock k-dock2"><a class="btn ghost k-nav" href="${esc(u)}" target="_blank" rel="noopener" onclick="track('klink_nav',{app:'${isOv(p.r) ? 'google' : 'kakao'}',from:'dock'})">${ICONS.pin}<span>${esc(t.nav)}</span></a>
+    if (on) return h.replace('<div class="p2">', '<div class="p2 k-hasdock">').replace(/<\/div>\s*$/, `<div class="p2-dock k-dock2 k-dock3">${navDock(p, t.nav)}<button class="btn ghost on k-save k-in" data-save="${id}" aria-pressed="true" aria-label="${esc(nx[0])}">${ICONS.check}</button><button class="btn k-add" data-act="${fresh ? 'toPlanTab' : 'genPlan'}"><span>${esc(nx[1])} · ${esc(fresh ? nx[3] : nx[2])}</span></button></div></div>`);
+    const dock = `<div class="p2-dock k-dock2">${navDock(p, t.nav)}
       <button class="btn ${on ? 'ghost on' : ''} k-save k-add" data-save="${id}" aria-pressed="${on}">${on ? ICONS.check : ICONS.plus}<span>${esc(on ? t.saved : t.save)}</span></button></div>`;
     return h.replace('<div class="p2">', '<div class="p2 k-hasdock">').replace(/<\/div>\s*$/, dock + '</div>');
   };

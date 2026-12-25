@@ -15,6 +15,7 @@ function crumbBar() {
   else parts.push(`<button data-act="region" data-v="${r}">${esc(rn(r))}</button>`);
   if (d) { if (!p && S.ui.lvl === 'district') parts.push(here(dn(d))); else parts.push(`<button data-act="district" data-v="${d}">${esc(dn(d).replace(/\s*\(.*\)$/, ''))}</button>`); }
   if (p) parts.push(here(pn(p.id)));
+  if (p && !isDesk()) parts.splice(0, parts.length, S.ui.lvl === 'district' && S.ui.d ? `<button data-act="district" data-v="${S.ui.d}">${esc(dn(S.ui.d).replace(/\s*\(.*\)$/, ''))}</button>` : `<button data-act="region" data-v="${r}">${esc(rn(r))}</button>`);   // 12-25 K66: 휴대폰 장소 화면은 바로 앞 단계만(좁아서 앞뒤 글자가 잘렸다)
   const up = p ? 'unsel' : S.ui.lvl === 'district' ? 'region' : 'korea';
   return `<nav class="k-crumb" aria-label="path"><button class="k-crumb-up" data-act="${up}" ${up === 'region' ? `data-v="${r}"` : ''} aria-label="${esc(T.back || 'back')}">${ICONS.left}</button><div class="k-crumb-p">${parts.join('<i>›</i>')}</div></nav>`;
 }
