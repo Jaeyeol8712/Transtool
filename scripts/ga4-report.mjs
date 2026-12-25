@@ -104,8 +104,8 @@ async function collect(start, end, bucket) {
   for (const job of jobs) { try { settled.push({ status: "fulfilled", value: await job() }); } catch (e) { settled.push({ status: "rejected", reason: e }); } }
   try {
     const rows = await ga(start, end, ["sessionDefaultChannelGroup", "sessionSourceMedium", "searchTerm", "landingPage", "linkId"], ["eventCount", "totalUsers"], F.cta, 2000);
-    var clickSrc = rows.map((r) => { const m = r.d[4].match(/^cta-(.+)-(top|mid|end|pop)$/) || [];
-      return { channel: r.d[0], source: r.d[1], keyword: r.d[2], landing: r.d[3], post: m[1] || r.d[4], pos: m[2] || "", clicks: r.m[0], users: r.m[1] }; });
+    var clickSrc = rows.map((r) => { const m = r.d[4].match(/^cta-(.+)-(top|mid|close|end|pop)$/) || [];
+      return { channel: r.d[0], source: r.d[1], keyword: r.d[2], landing: r.d[3], post: m[1] || r.d[4], pos: m[2] === "close" ? "end" : m[2] || "", clicks: r.m[0], users: r.m[1] }; });
   } catch (e) { ERRORS.push(`버튼 누른 사람 유입: ${e.message}`); var clickSrc = []; }
   const NAMES = ["합계 조회", "합계 클릭", "기간별 조회", "기간별 클릭", "글별 조회", "버튼별 클릭", "유입 매체", "검색어", "글별 누른 사람", "채널별 누른 사람", "매체별 누른 사람", "검색어별 누른 사람"];
   const [tv, tc, sv, sc, pv, pc, src, ref, pcu, chu, sru, kwu] = settled.map((x, i) => { if (x.status === "fulfilled") return x.value; ERRORS.push(`${NAMES[i]}: ${x.reason.message}`); return []; });
@@ -116,8 +116,8 @@ async function collect(start, end, bucket) {
   const posts = {};
   for (const r of pv) { const p = (posts[slugOf(r.d[0])] ||= postBlank()); p.views += r.m[0]; p.viewers += r.m[1]; }
   for (const r of pc) {
-    let m = r.d[0].match(/^cta-(.+)-(top|mid|end|pop)$/);
-    if (m) { const p = (posts[m[1]] ||= postBlank()); p.clicks += r.m[0]; p.pos[m[2]] += r.m[0]; continue; }
+    let m = r.d[0].match(/^cta-(.+)-(top|mid|close|end|pop)$/);
+    if (m) { const p = (posts[m[1]] ||= postBlank()); p.clicks += r.m[0]; p.pos[m[2] === "close" ? "end" : m[2]] += r.m[0]; continue; }
     m = r.d[0].match(/^(hub|promo)-(.+)$/);
     if (m) { const p = (posts[m[2]] ||= postBlank()); p.inbound[m[1]] += r.m[0]; }
   }

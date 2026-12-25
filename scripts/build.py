@@ -3234,12 +3234,37 @@ def first_answer(post):
     return f'<section class="vx-first"><p class="vx-first-h">{esc(x["h"])}</p><ul>{li}</ul>{note}</section>\n'
 
 
+def summary_html(sx):
+    """추천 글 정리 표 (scripts/shop_extra.py summary)."""
+    if not sx.get("summary"):
+        return ""
+    st, head, rows = sx["summary"]
+    th = "".join(f"<th>{esc(h)}</th>" for h in head)
+    tr = "".join("<tr>" + f"<th>{esc(r[0])}</th>" + "".join(f"<td>{esc(c)}</td>" for c in r[1:]) + "</tr>" for r in rows)
+    return f'<h2>{esc(st)}</h2><div class="at-table"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+
+
+def lead_html(post):
+    """블로그형 첫머리 두 문장: 대가성 표시 바로 아래."""
+    x = post.get("lead")
+    return f'<div class="vx-lead">{"".join(f"<p>{t}</p>" for t in x)}</div>\n' if x else ""
+
+
 def build_connect_blog(p):
     """블로그형 글: 소제목·표 없이 문단과 이미지 3장, 마무리 안내 + 구매 링크."""
     post = p["post"]
     imgs = post.get("images", [])
     parts, ld_imgs = [], []
+    # 2026-12-25 블로그형 원고: 정리 표({summary})와 마무리·버튼({close})을 본문 안 원하는 자리에 놓을 수 있다
+    sx = SHOP_EXTRA.get(post["slug"], {})
+    closing = "".join(f"<p>{x}</p>" for x in post.get("closing", []))
     for para in post["body"]:
+        if para == "{summary}":
+            parts.append(summary_html(sx))
+            continue
+        if para == "{close}":
+            parts.append(closing + link_card(post, "close"))
+            continue
         m = re.fullmatch(r"\{img(\d)\}", para.strip())
         ph = re.fullmatch(r"\{photo:([\w-]+)\}", para.strip())
         if ph:
@@ -3267,15 +3292,10 @@ def build_connect_blog(p):
             parts.append(f"<p>{para}</p>")
     if post.get("cta_photo"):
         ld_imgs.insert(0, image_ld(post["cta_photo"]["src"], post["cta_photo"]["alt"], seller=post.get("brand") or "판매처"))
-    closing = "".join(f"<p>{x}</p>" for x in post.get("closing", []))
+    if "{close}" in post["body"]:
+        closing = ""
     # 보강: 한눈에 보는 정리 표 + 자주 묻는 질문 + 이 글의 기준 (scripts/shop_extra.py)
-    sx = SHOP_EXTRA.get(post["slug"], {})
-    extra_html = ""
-    if sx.get("summary"):
-        st, head, rows = sx["summary"]
-        th = "".join(f"<th>{esc(h)}</th>" for h in head)
-        tr = "".join("<tr>" + f"<th>{esc(r[0])}</th>" + "".join(f"<td>{esc(c)}</td>" for c in r[1:]) + "</tr>" for r in rows)
-        extra_html += f'<h2>{esc(st)}</h2><div class="at-table"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+    extra_html = "" if "{summary}" in post["body"] else summary_html(sx)
     if sx.get("faq"):
         extra_html += faq_html(sx["faq"])
     srcs = SHOP_SOURCES.get(post["slug"], [])  # 컨펌 i08 근거 자료 (scripts/shop_sources.py)
@@ -3290,7 +3310,7 @@ def build_connect_blog(p):
   <p class="meta"><span>{esc(KINDS[kind_of(p)])} · 광고</span>{f"<span>{esc(post['brand'])}</span>" if post.get('brand') else ''}<span>작성 <time datetime="{p['date']}">{p['date'].replace('-', '.')}</time></span>{f'<span>수정 <time datetime="{post["updated"]}">{post["updated"].replace("-", ".")}</time></span>' if str(post.get("updated") or "") >= BLOG_FROM else ""}</p>
 </header>
 {disclosure_box(post)}
-{first_answer(post)}<div class="at-og-wrap">{top_photo(post)}{f'<p class="vx-top-hook">{esc(post["top_hook"])}</p>' if post.get("top_hook") else ""}{link_card(post, "top")}</div>
+{lead_html(post)}{first_answer(post)}<div class="at-og-wrap">{top_photo(post)}{f'<p class="vx-top-hook">{esc(post["top_hook"])}</p>' if post.get("top_hook") else ""}{link_card(post, "top")}</div>
 <div class="at-page"><div class="at-prose at-blog">
 {"".join(parts)}
 {closing}

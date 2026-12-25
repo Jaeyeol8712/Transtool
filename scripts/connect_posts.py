@@ -1197,3 +1197,7 @@ for _p in POSTS:
         for _i, _x in enumerate(_b):
             if "vx-check" in _x:
                 _b[_i] = _x.replace("</li></ul></section>", "</li><li><b>%s</b><span>%s</span></li></ul></section>" % _m["check"])
+
+# 2026-12-25 블로그처럼 이어 읽히게 고친 원고(동유럽 3개국·음식물처리기·온수매트). 맨 마지막에 덮어쓴다
+import shop_blogstyle  # noqa: E402
+shop_blogstyle.apply(POSTS)
