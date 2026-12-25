@@ -34,6 +34,8 @@ def main():
         if x.get('z') not in ('작음', '보통', '큼'): bad.append('z 는 작음/보통/큼')
         if x.get('src') != 'daily': bad.append("src:'daily' 없음")
         if not x.get('day'): bad.append('day(찾은 날) 없음')
+        d = x.get('d')   # 2026-12-25 대표: 할 일마다 대표 방향을 지킨다
+        if not (isinstance(d, list) and d and all(type(n) is int and 1 <= n <= 7 for n in d)): bad.append('d 없음: UX/대표방향_필수기준.md 를 읽고 이 업무가 돕는 방향 번호를 d:[1,3]처럼 넣는다. 돕는 방향이 없거나 거스르는 방향이 있으면 올리지 않는다')
         if re.search(STOP, ' '.join(str(x.get(k, '')) for k in 'tb')) and not x.get('talk'): bad.append("혼자 하면 안 되는 범위 → talk:1 을 넣는다(컨펌해도 대화에서 한다)")
         print('통과' if not bad else '고칠 것: ' + ' / '.join(bad)); sys.exit(bool(bad))
     I, D, P = map(load, a[:3])

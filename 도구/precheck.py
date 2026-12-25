@@ -17,6 +17,7 @@ import argparse, contextlib, glob, io, json, math, os, re, subprocess, sys, unic
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEDGER = os.path.join(ROOT, '검토대장.md')
 CASES = os.path.join(ROOT, '도구', 'precheck_cases.txt')
+MUST = os.path.join(ROOT, 'UX', '대표방향_필수기준.md')   # 2026-12-25 대표: 지시마다 반드시 본다
 KIND = {'X': '⛔ 하지 않기로 한 일', 'H': '⏸ 보류 중', 'Q': '💬 전에 여쭌 일', 'P': '⚠️ 문제였던 일',
         'A': '⏰ 예약이 하는 일', 'R': '📏 지금 규칙'}
 ORDER = 'XHQPAR'
@@ -313,7 +314,17 @@ def check(q, also='', sheet=None, quiet=False, shown=None, ends=None):
         tip.append('지금 규칙대로 진행합니다.' if k else '걸리는 것이 없습니다. 바로 진행합니다.')
     tip = '\n'.join('- ' + t for t in tip)
     print(f'\n■ 판정 도우미\n{tip}')
+    must()
     return [r['id'] for r, _ in hits]
+
+
+def must():
+    """지시가 무엇이든 대표 방향 필수 기준을 끝에 보여 준다"""
+    print('\n■ 반드시 지킬 것 (시작 전에 한 번, 끝내기 전에 한 번)')
+    if os.path.exists(MUST):
+        print('\n'.join(l for l in open(MUST, encoding='utf-8').read().split('\n') if l.strip() and not l.startswith('#')))
+    else:
+        print("⛔ 기준 파일이 없습니다. 내부 기록 시트의 '업무판' 탭을 받아 sheet_sync.py pull 을 한 뒤 다시 돌립니다. 읽기 전에는 시작하지 않습니다.")
 
 
 def pages(q, qw):
