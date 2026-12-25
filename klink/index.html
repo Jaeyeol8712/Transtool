@@ -2151,10 +2151,14 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 .k-sp-m em{font-style:normal;font-size:var(--f4);font-weight:var(--w2);text-decoration:underline;text-underline-offset:3px;word-break:keep-all}
 .k-sp-m .add{flex:none;min-height:44px;padding:0 12px;border:1px solid #C9D6FB;border-radius:999px;background:#fff;color:#1D4ED8;font:inherit;font-size:var(--f4);font-weight:var(--w2);cursor:pointer}
 .k-sp-m .on{flex:none;display:inline-flex;align-items:center;gap:4px;color:#1D4ED8;font-size:var(--f4)}.k-sp-m .on svg{width:16px;height:16px}
-.v3-plan .k-nexts{grid-template-columns:1fr 1fr}
+.v3-plan .k-nexts{grid-template-columns:1fr}
 .k-ss{display:grid;gap:8px;margin:12px 0}
-.k-ss button{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:var(--f3);font-weight:var(--w2);color:var(--ink);cursor:pointer}
+.k-ss button{text-align:left;display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:var(--f3);font-weight:var(--w2);color:var(--ink);cursor:pointer}
 .k-ss svg{width:20px;height:20px;color:#1D4ED8}
+.k-ss small{display:block;margin-top:2px;font-size:var(--f4);font-weight:var(--w3);color:var(--ink2);word-break:keep-all}
+.k-ss button{padding-top:8px;padding-bottom:8px}
+.k-ss img{width:36px;height:36px;border-radius:50%;flex:none}.k-ss:has(img) svg{margin:0 8px;flex:none}
+.v3-re>svg:first-child{width:22px;height:22px;flex:none}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -7887,7 +7891,7 @@ function v3Route() {
     const unsH = uns.length ? `<div class="sec" id="k-uns"><h3>${esc(W[7])}</h3></div>${[...old.querySelectorAll('.list')].filter(e => e.querySelector('[data-act="placeUns"],.prow')).map(e => e.outerHTML).join('')}` : '';
     const ban = all('.banner'), rt = R1 > 1 ? cut('.k-sum .route') : '';
     const extra = `<div class="v3-ex">${cut('.k-trd')}<div class="sec"><h3>${esc(W[6])}</h3></div>${cut('.k-stays')}${cut('.k-stayallow')}</div>`;
-    const PT = PL_T[S.lang] || PL_T.ko, next = `<div class="k-nexts"><button type="button" data-act="shareSheet">${ICONS.copy}<span>${esc(PT.share)}</span></button><button type="button" data-act="replanAsk">${ICONS.magic}<span>${esc(PT.replan)}</span></button></div>`;
+    const PT = PL_T[S.lang] || PL_T.ko, next = `<div class="k-nexts"><button type="button" data-act="shareSheet">${ICONS.copy}<span>${esc(PT.share)}</span></button></div>`;
     const ai = S.course && S.course.ai && S.aiFor ? `<p class="v3-ai"><span class="ai-b sm">AI</span>${ko ? '떠몽이(A.I)가 고른 코스' : 'Picked by AI'}${S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)}` : ''}${S.aiFor.wish ? ` · '${esc(S.aiFor.wish)}'` : ''}</p>` : '';
     const dock = P.fixed ? `<div class="v3-dock"><button type="button" class="btn ghost" data-act="shareTrip">${esc(PSW()[2])}</button><button type="button" class="btn ghost" data-act="v3Unfix">${esc(PSW()[3])}</button></div>`
       : `<div class="v3-dock one"><button type="button" class="btn v3-fixbtn" data-act="v3Fix">${esc(PSW()[5])}</button></div>`;
@@ -7902,8 +7906,14 @@ function v3Holi(d) { const h = noDate(S.trip) || isOv(d.r) ? undefined : HOLI[d.
   return `<p class="v3-holi">${esc({ ko: `${n}에는 쉬는 곳이 있으니 확인하세요`, en: `Some places close on ${n}. Please check first.`, zh: `${n}当天部分场所休息，请先确认`, ja: `${n}は休みの所があります。事前にご確認ください` }[S.lang] || `Some places close on ${n}. Please check first.`)}</p>`; }
 
 /* 12-24 지역 화면의 '떠몽이 맞춤'이 여기로: 추천 코스를 먼저 보고, 취향에 안 맞으면 떠몽이가 다시 짠다 */
-function v3AskAgain(P) { const r = P.days[0] && P.days[0].r; if (S.lang !== 'ko' || P.fixed || S.co || !r || P.days.some(d => d.r !== r)) return '';
-  return `<button type="button" class="v3-re" data-act="aiCourseAsk" data-v="${r}"><img src="/klink/img/ttmong.webp?v=4" alt="" width="40" height="40" loading="lazy"><span><b>떠몽이가 내 취향대로 다시 짜기</b></span>${ICONS.right}</button>`; }
+/* 12-25 K61 (대표 '진행해'): '떠몽이가 다시 짜기'와 '자동으로 다시 나누기'를 '일정 다시 짜기' 하나로. 누르면 둘 중에 고른다. 떠몽이를 쓸 수 없는 때(외국어·여러 지역·정한 일정·같이 고치는 중)는 바로 날짜 나누기 */
+const RE_T = { ko: '일정 다시 짜기', en: 'Rebuild the plan', zh: '重新安排行程', ja: '日程を作り直す' };
+const v3AiOk = P => { const r = P.days[0] && P.days[0].r; return S.lang !== 'ko' || P.fixed || S.co || !r || P.days.some(d => d.r !== r) ? '' : r; };
+function v3AskAgain(P) { const ai = v3AiOk(P);
+  return `<button type="button" class="v3-re" data-act="${ai ? 'reSheet' : 'replanAsk'}">${ai ? '<img src="/klink/img/ttmong.webp?v=4" alt="" width="40" height="40" loading="lazy">' : ICONS.magic}<span><b>${esc(RE_T[S.lang] || RE_T.en)}</b></span>${ICONS.right}</button>`; }
+ACT.reSheet = () => { const r = S.plan && v3AiOk(S.plan); if (!r) { ACT.replanAsk(); return; }
+  openModal(`<h2 class="co-h">${RE_T.ko}</h2><div class="k-ss"><button type="button" data-k="ai"><img src="/klink/img/ttmong.webp?v=4" alt="" width="36" height="36"><span>떠몽이에게 맡기기<small>취향을 고르면 새 코스로 짜요</small></span></button><button type="button" data-k="day">${ICONS.magic}<span>담은 곳은 그대로, 날짜만 나누기<small>직접 바꾼 순서는 처음대로 돌아가요</small></span></button></div><button type="button" class="btn block ghost" data-close>${esc(T.close)}</button>`, m => {
+    $$('.k-ss button', m).forEach(x => x.onclick = () => { const k = x.dataset.k; track('klink_replan', { how: k }); closeModal(); if (k === 'ai') { setTimeout(() => ACT.aiCourseAsk(r), 0); return; } const back = undoSnap(); ACT.genPlan(); undoBar('날짜를 다시 나눴어요', back); }); }); };
 
 /* 새 코스는 늘 새 여행으로 (12-19 확정한 여행 → 12-22 임시저장 여행도): 전에는 담아 둔 여행과 한 일정으로 섞였음. 지금 여행은 마이 여행에 남는다 */
 if (!TRIP_KEYS.includes('course')) TRIP_KEYS.push('course');

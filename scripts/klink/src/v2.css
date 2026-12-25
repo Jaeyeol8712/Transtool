@@ -981,7 +981,11 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 .k-sp-m em{font-style:normal;font-size:var(--f4);font-weight:var(--w2);text-decoration:underline;text-underline-offset:3px;word-break:keep-all}
 .k-sp-m .add{flex:none;min-height:44px;padding:0 12px;border:1px solid #C9D6FB;border-radius:999px;background:#fff;color:#1D4ED8;font:inherit;font-size:var(--f4);font-weight:var(--w2);cursor:pointer}
 .k-sp-m .on{flex:none;display:inline-flex;align-items:center;gap:4px;color:#1D4ED8;font-size:var(--f4)}.k-sp-m .on svg{width:16px;height:16px}
-.v3-plan .k-nexts{grid-template-columns:1fr 1fr}
+.v3-plan .k-nexts{grid-template-columns:1fr}
 .k-ss{display:grid;gap:8px;margin:12px 0}
-.k-ss button{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:var(--f3);font-weight:var(--w2);color:var(--ink);cursor:pointer}
+.k-ss button{text-align:left;display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:var(--f3);font-weight:var(--w2);color:var(--ink);cursor:pointer}
 .k-ss svg{width:20px;height:20px;color:#1D4ED8}
+.k-ss small{display:block;margin-top:2px;font-size:var(--f4);font-weight:var(--w3);color:var(--ink2);word-break:keep-all}
+.k-ss button{padding-top:8px;padding-bottom:8px}
+.k-ss img{width:36px;height:36px;border-radius:50%;flex:none}.k-ss:has(img) svg{margin:0 8px;flex:none}
+.v3-re>svg:first-child{width:22px;height:22px;flex:none}
