@@ -90,7 +90,7 @@ function renderPanel() {
   const fn = ({ home: panelHome, theme: panelTheme, mine: panelMine, map: panelMap, saved: panelSaved, plan: panelPlan, prep: panelPrep }[S.ui.tab] || panelHome);
   pin.innerHTML = fn(); bindPanel();
   const rs = spotRegions();
-  if (rs.some(r => r && !SPOT_DONE[r] && (window.__SPOTREG__ || []).includes(r))) loadSpots(rs).then(ch => { if (ch) { const y = pin.scrollTop; pin.innerHTML = ({ home: panelHome, theme: panelTheme, mine: panelMine, map: panelMap, saved: panelSaved, plan: panelPlan, prep: panelPrep }[S.ui.tab] || panelHome)(); bindPanel(); pin.scrollTop = y; } });
+  if (rs.some(r => r && !SPOT_DONE[r] && (window.__SPOTREG__ || []).includes(r))) loadSpots(rs).then(ch => { if (ch) { const y = pin.scrollTop; pin.innerHTML = ({ home: panelHome, theme: panelTheme, mine: panelMine, map: panelMap, saved: panelSaved, plan: panelPlan, prep: panelPrep }[S.ui.tab] || panelHome)(); bindPanel(); pin.scrollTop = y; const lg = $('#ovl .legend'); if (lg) { lg.outerHTML = legendHtml(); $$('#ovl .legend button').forEach(b => { b.onclick = e => { e.stopPropagation(); ACT.pick6(b.dataset.c); }; }); } } });   /* 12-25 요금 자료가 늦게 와도 지도 위 선택지에 '무료'가 빠지지 않게 */
 }
 function bindPanel() {
   $$('[data-act]', pin).forEach(el => { el.onclick = ev => { ev.stopPropagation(); ACT[el.dataset.act] && ACT[el.dataset.act](el.dataset.v, el, ev); }; });
