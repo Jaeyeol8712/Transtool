@@ -199,20 +199,19 @@ function evDetail(id) {
   </div>`;
 }
 
-/* ---------- 2026-12-24 K41 다가오는 행사 (대표 승인 시안): 테마 화면에 3개, '모두 보기'는 달별 ----------
+/* ---------- 2026-12-24 K41 다가오는 행사 (대표 승인 시안): 테마 화면 위쪽에 한 줄(12-25), 누르면 달별 ----------
    날짜가 정해진 행사만. 여는 중인 것은 끝나는 날이 가까운 순, 나머지는 시작하는 날 순 */
 const EU = { all: 0, g: '', from: null, pos: null };
-const EU_T = { ko: { h: '다가오는 행사', all: n => `${n}개 모두 보기`, now: '지금 열려요', on: ['진행', '중'], m: m => `${m}월`, y: y => `${y}년 `, back: '테마', kp: 'K팝', kph: 'K팝 공연', kpn: '예매와 매진 여부는 공식 예매처에서 확인하세요' }, en: { h: 'Upcoming events', all: n => `See all ${n}`, now: 'On now', on: ['On', 'now'], m: m => MON[m - 1], y: y => `${y} `, back: 'Themes', kp: 'K-pop', kph: 'K-pop concerts', kpn: 'Check tickets with the official seller' },
-  zh: { h: '近期活动', all: n => `查看全部 ${n} 个`, now: '正在举办', on: ['进行', '中'], m: m => `${m}月`, y: y => `${y}年 `, back: '主题', kp: 'K-pop', kph: 'K-pop 演出', kpn: '门票请在官方售票处确认' }, ja: { h: 'これからのイベント', all: n => `${n}件すべて見る`, now: '開催中', on: ['開催', '中'], m: m => `${m}月`, y: y => `${y}年 `, back: 'テーマ', kp: 'K-POP', kph: 'K-POP公演', kpn: 'チケットは公式販売元で確認してください' } };
+const EU_T = { ko: { h: '다가오는 행사', ln: n => `행사 ${n}`, now: '지금 열려요', on: ['진행', '중'], m: m => `${m}월`, y: y => `${y}년 `, back: '테마', kp: 'K팝', kph: 'K팝 공연', kpn: '예매와 매진 여부는 공식 예매처에서 확인하세요' }, en: { h: 'Upcoming events', ln: n => `${n} events`, now: 'On now', on: ['On', 'now'], m: m => MON[m - 1], y: y => `${y} `, back: 'Themes', kp: 'K-pop', kph: 'K-pop concerts', kpn: 'Check tickets with the official seller' },
+  zh: { h: '近期活动', ln: n => `活动 ${n}`, now: '正在举办', on: ['进行', '中'], m: m => `${m}月`, y: y => `${y}年 `, back: '主题', kp: 'K-pop', kph: 'K-pop 演出', kpn: '门票请在官方售票处确认' }, ja: { h: 'これからのイベント', ln: n => `イベント ${n}`, now: '開催中', on: ['開催', '中'], m: m => `${m}月`, y: y => `${y}年 `, back: 'テーマ', kp: 'K-POP', kph: 'K-POP公演', kpn: 'チケットは公式販売元で確認してください' } };
 const euT = () => EU_T[S.lang] || EU_T.en, euOn = p => p.ev.s <= evToday();
 const euList = g => { const L = EVENTS.filter(p => evLive(p) && (!g || (g === 'kp' ? evKp(p) : isOv(p.r) === (g === 'abr')))); return [L.filter(euOn).sort((a, b) => a.ev.e.localeCompare(b.ev.e)), L.filter(p => !euOn(p)).sort((a, b) => a.ev.s.localeCompare(b.ev.s))]; };
 const euRow = p => { const t = euT(), d = toDate(p.ev.s), on = euOn(p); return `<button type="button" class="eu-r" data-act="euOpen" data-v="${p.id}"><span class="eu-d${on ? ' on' : ''}">${on ? `<b>${t.on.map(esc).join('<br>')}</b>` : `<small>${esc(t.m(d.getMonth() + 1))}</small><b>${d.getDate()}</b>`}</span><span class="tx"><b>${esc(pn(p.id))}</b><span>${esc(rn(p.r))} · ${esc(evDates(p))}</span></span></button>`; };
+/* 2026-12-25 대표: 코스 사이에 끼면 어색해서 위쪽 한 줄로. 여는 중인 것 먼저, 없으면 가장 가까운 것. 누르면 달별 목록 */
 function euHome(g) {
-  const [A, B] = euList(g), n = A.length + B.length, t = euT(); if (!n) return '';
-  /* 세 줄: 여는 중 하나, 다가올 행사 하나, K팝 공연 하나. 모자라면 가까운 순으로 채운다 */
-  const L = A.slice(0, 1), b = B.filter(p => !evKp(p))[0], k = B.filter(evKp)[0]; [b, k, ...B, ...A].forEach(p => { if (p && L.length < 3 && !L.includes(p)) L.push(p); });
-  const o = [...A, ...B]; L.sort((x, y) => o.indexOf(x) - o.indexOf(y));
-  return `<section class="eu"><div class="eu-h"><h2 class="v3-h2">${esc(t.h)}</h2>${n > L.length ? `<button type="button" data-act="euAll" data-v="${g || ''}">${esc(t.all(n))} ›</button>` : ''}</div>${L.map(euRow).join('')}</section>`;
+  const [A, B] = euList(g), n = A.length + B.length, t = euT(), p = A[0] || B[0]; if (!p) return '';
+  const on = euOn(p), d = toDate(p.ev.s), e = toDate(p.ev.e), day = x => `${x.getMonth() + 1}.${x.getDate()}`;
+  return `<button type="button" class="eu-l" data-act="euAll" data-v="${g || ''}"><span class="k${on ? ' on' : ''}">${esc(on ? t.on.join(/ko|en/.test(S.lang) ? ' ' : '') : day(d))}</span><span class="tx"><b>${esc(pn(p.id))}</b>${on ? `<small>~${day(e)}</small>` : ''}</span><span class="n">${esc(t.ln(n))} ›</span></button>`;
 }
 function euPage() {
   const t = euT(), [A, B] = euList(EU.g), M = new Map(), Y = new Date().getFullYear(), N = g => { const x = euList(g); return x[0].length + x[1].length; };

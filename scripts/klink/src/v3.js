@@ -181,8 +181,8 @@ function panelTheme(part) {
   const pager = P > 1 ? `<nav class="v3-pg" aria-label="쪽 이동"><button type="button" data-act="v3ThemeP" data-v="${p - 1}" aria-label="이전 쪽" ${p <= 1 ? 'disabled' : ''}>‹</button>${nums.map(i => `<button type="button" data-act="v3ThemeP" data-v="${i}" class="${i === p ? 'on' : ''}" ${i === p ? 'aria-current="page"' : ''}>${i}</button>`).join('')}<button type="button" data-act="v3ThemeP" data-v="${p + 1}" aria-label="다음 쪽" ${p >= P ? 'disabled' : ''}>›</button></nav>` : '';
   const rg = q && !top ? REGION_IDS.find(r => REGIONS[r] && REGIONS[r].t.some(n => v3Nrm(n) === v3Nrm(q))) : null;
   const none = q ? `<div class="v3-tno"><b>${esc(TL().noQ(q))}</b><p>${esc(TL().noS)}</p>${TL().ask ? `<button type="button" class="btn" data-act="v3ThemeAsk">${esc(TL().ask)}</button>` : ''}${rg ? `<button type="button" class="btn ghost" data-act="region" data-v="${rg}">${esc(TL().map(rn(rg)))}</button>` : ''}</div>` : `<p class="v3-load">${esc(TL().no)}</p>`;
-  const body = `${seg}${top ? chips : ''}
-    ${top ? card(top) : none}${!q && !cur && typeof euHome === 'function' ? euHome(g) : ''}
+  const body = `${seg}${top ? chips : ''}${!q && !cur && typeof euHome === 'function' ? euHome(g) : ''}
+    ${top ? card(top) : none}
     ${rest.length ? `<h2 class="v3-h2">${esc(q ? TL().found(rest.length) : TL().other(rest.length))}</h2><div class="v3-tiles">${rest.slice((p - 1) * 6, p * 6).map(tile).join('')}</div>${pager}` : ''}`;
   if (part) return body;
   return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">${esc(TL().h)}</h1>
