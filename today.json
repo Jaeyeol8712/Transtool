@@ -67,7 +67,7 @@
     "20261224": {
      "views": 303,
      "users": 172,
-     "sessions": 187
+     "sessions": 188
     }
    },
    "days7": [
@@ -221,16 +221,11 @@
     {
      "channel": "Organic Search",
      "keyword": "(검색어 미전달)",
-     "clicks": 9
+     "clicks": 10
     },
     {
      "channel": "Direct",
      "keyword": "(직접·내부)",
-     "clicks": 1
-    },
-    {
-     "channel": "Unassigned",
-     "keyword": "(검색어 미전달)",
      "clicks": 1
     }
    ],
