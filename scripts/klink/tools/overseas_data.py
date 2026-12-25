@@ -1227,7 +1227,7 @@ Z sg_z3 | 오차드 | Orchard
 P sg_orchard shop 1.3040 103.8320 1.5 | 오차드 로드|乌节路|Orchard Road| | 쇼핑몰이 이어진 거리 | Avenue of shopping malls
 P sg_newton food 1.3121 103.8393 1 dinner | 뉴턴 푸드센터||Newton Food Centre| | 해산물·사테 호커센터 | Hawker centre for seafood and satay
 P sg_botanic nature 1.3146 103.8156 2 | 싱가포르 보타닉 가든|新加坡植物园|Singapore Botanic Gardens|シンガポール植物園 | 유네스코 정원 · 난 정원 | UNESCO garden with orchids
-P sg_zoo fun 1.4037 103.7940 4 | 싱가포르 동물원·나이트 사파리|新加坡动物园|Singapore Zoo & Night Safari|シンガポール動物園 | 열대 동물원과 밤 사파리 | Rainforest zoo and night safari
+P sg_zoo fun 1.4037 103.7940 4 o=8.5-18 | 싱가포르 동물원·나이트 사파리|新加坡动物园|Singapore Zoo & Night Safari|シンガポール動物園 | 열대 동물원과 밤 사파리 | Rainforest zoo and night safari
 P sg_dempsey food 1.3045 103.8101 1 | 뎀시 힐|登布西山|Dempsey Hill|デンプシーヒル | 숲속 식당·카페 | Restaurants in the greenery
 P sg_macritchie nature 1.3440 103.8330 3 | 맥리치 저수지 트리톱 워크|麦里芝蓄水池|MacRitchie TreeTop Walk|マクリッチ貯水池 | 열대숲 현수교 | Rainforest suspension bridge
 Z sg_z4 | 센토사 | Sentosa

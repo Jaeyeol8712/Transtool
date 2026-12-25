@@ -1,6 +1,6 @@
 {
- "done": 1056,
- "todo": 2535,
+ "done": 1059,
+ "todo": 2532,
  "regions": {
   "jeonju": [
    {
@@ -59,11 +59,6 @@
     "id": "ys_jinnamgwan",
     "name": "진남관",
     "guide": false
-   },
-   {
-    "id": "ys_market",
-    "name": "여수 수산시장",
-    "guide": true
    },
    {
     "id": "ys_hamel",
@@ -5773,11 +5768,6 @@
   ],
   "okinawa": [
    {
-    "id": "ok_tsuboya",
-    "name": "쓰보야 야치문 거리",
-    "guide": false
-   },
-   {
     "id": "ok_shuri_soba",
     "name": "오키나와 소바",
     "guide": true
@@ -8183,11 +8173,6 @@
    {
     "id": "sg_botanic",
     "name": "싱가포르 보타닉 가든",
-    "guide": true
-   },
-   {
-    "id": "sg_zoo",
-    "name": "싱가포르 동물원·나이트 사파리",
     "guide": true
    },
    {

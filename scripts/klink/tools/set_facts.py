@@ -33,4 +33,11 @@ json.dump(P, open(B, 'w', encoding='utf-8'), ensure_ascii=False)
 if ov:
     open(OVP, 'w', encoding='utf-8').write('\n'.join(lines))
     subprocess.run([sys.executable, os.path.join(HERE, 'build_overseas.py')], check=True)
+    # build_overseas.py 는 places.json 에만 있는 값(요금 fee·계절 season·고친 이름 n)을 모른다. 이번에 고치지 않은 장소는 앞의 값을 되살린다 (2026-12-25)
+    R = json.load(open(B, encoding='utf-8'))
+    for p in R:
+        q = by.get(p['id'])
+        if q and p['id'] not in F: p.update({k: q[k] for k in ('fee', 'season', 'n') if k in q})
+    pos = {i: k for k, i in enumerate(by)}; R.sort(key=lambda p: pos.get(p['id'], len(pos)))   # 차례도 앞과 같게
+    json.dump(R, open(B, 'w', encoding='utf-8'), ensure_ascii=False)
 print('국내', kr, '해외', ov)

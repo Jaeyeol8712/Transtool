@@ -310,6 +310,132 @@
    "월요일이 공휴일이면 다음 날 쉽니다. 설·추석 당일도 쉽니다."
   ]
  },
+ "ok_american": {
+  "facts": {
+   "hours": "가게마다 다름 · 관광안내소 09:00~18:00",
+   "fee": "입장 무료"
+  },
+  "src": [
+   [
+    "아메리칸 빌리지 공식 — 차탄초 관광정보센터",
+    "https://www.okinawa-americanvillage.com/shop/information-center/"
+   ],
+   [
+    "아메리칸 빌리지 공식 — 이온 차탄점",
+    "https://www.okinawa-americanvillage.com/shop/aeon/"
+   ],
+   [
+    "오키나와 관광 공식(오키나와 스토리) — 美浜アメリカンビレッジ (확인 2026.11.21)",
+    "https://www.okinawastory.jp/spot/1010"
+   ]
+  ],
+  "checked": "2026-12-25"
+ },
+ "ok_naminoue": {
+  "facts": {
+   "hours": "수영 09:00~18:00 (4~10월만) · 겨울은 수영 기간 아님",
+   "fee": "무료 · 행사 때는 따로 받을 수 있음"
+  },
+  "src": [
+   [
+    "나미노우에 해변 공식 — 해변 이용 안내",
+    "https://www.naminouebeach.jp/guidance/beach/"
+   ],
+   [
+    "나미노우에 해변 공식 — 시설 이용 요금",
+    "https://www.naminouebeach.jp/about/overview/"
+   ],
+   [
+    "오키나와 관광 공식 — Naminoue Beach",
+    "https://visitokinawajapan.com/discover/beach-information/naminoue-beach/"
+   ]
+  ],
+  "checked": "2026-12-25"
+ },
+ "ok_tsuboya": {
+  "facts": {
+   "stay": "약 45분",
+   "when": "언제나",
+   "access": "나하시 쓰보야 1초메",
+   "hours": "가게마다 다름 · 쉬는 날도 가게마다 다름",
+   "fee": "가게마다 다름"
+  },
+  "src": [
+   [
+    "오키나와 관광 공식(오키나와 스토리) — 쓰보야 야치문 산책",
+    "https://www.okinawastory.jp/feature/yachimun/sanpo_tsuboya"
+   ]
+  ],
+  "checked": "2026-12-25",
+  "k": 1,
+  "one": "오키나와 도자기인 '야치문' 가게와 공방이 모인 나하 시내 골목입니다. 그릇 가게 사이에 찻집도 있습니다.",
+  "tips": [
+   "골목 도로는 일방통행이라 차로 가면 위치를 미리 확인하세요."
+  ]
+ },
+ "sg_chinatown": {
+  "facts": {
+   "hours": "가게마다 다름 · 불아사 09:00~17:00",
+   "fee": "거리 무료 · 불아사 무료"
+  },
+  "src": [
+   [
+    "차이나타운 공식(chinatown.sg) — 불아사",
+    "https://chinatown.sg/visit/buddha-tooth-relic-temple/"
+   ],
+   [
+    "차이나타운 공식(chinatown.sg) — 스트리트 마켓 SSSA 15",
+    "https://chinatown.sg/shop/ss-sa-15/"
+   ],
+   [
+    "불아사 공식 — 오시는 길·방문 안내 (확인 2026.11.27)",
+    "https://www.buddhatoothrelictemple.org.sg/lianxin/contact"
+   ],
+   [
+    "싱가포르관광청 — Essential Singapore 지구 안내서 (확인 2026.11.27)",
+    "https://www.visitsingapore.com/content/dam/MICE/Global/downloads/bt_precinct_guide.pdf"
+   ],
+   [
+    "싱가포르관광청 — 싱가포르 탐험 여행 가이드북(한국어) (확인 2026.11.27)",
+    "https://www.visitsingapore.com/content/dam/desktop/korea/downloadkit/explorer-guide-kr.pdf"
+   ]
+  ],
+  "checked": "2026-12-25"
+ },
+ "sg_zoo": {
+  "facts": {
+   "stay": "약 4시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "동물원 08:30~18:00 · 나이트 사파리 18:00~24:00 (입장 마감 23:15)",
+   "fee": "동물원 어른 S$49 · 나이트 사파리 어른 S$58"
+  },
+  "src": [
+   [
+    "만다이 공식 — 동물원·나이트 사파리 하루 일정",
+    "https://www.mandai.com/en/discover-mandai/discover-your-wild/singapore-zoo-night-safari-guide.html"
+   ],
+   [
+    "만다이 공식 — 나이트 사파리",
+    "https://mandai.com/en/night-safari"
+   ],
+   [
+    "만다이 공식 — 동물원 요금",
+    "https://www.mandai.com/en/tickets-and-passes/single-attractions/singapore-zoo.html"
+   ],
+   [
+    "만다이 공식 — 나이트 사파리 요금",
+    "https://cn.mandai.com/en/tickets-and-passes/single-attractions/night-safari.html"
+   ]
+  ],
+  "checked": "2026-12-25",
+  "k": 1,
+  "one": "만다이에 있는 동물원과 밤에 여는 나이트 사파리입니다. 두 곳은 표를 따로 삽니다.",
+  "tips": [
+   "나이트 사파리의 산책로와 트램은 19:00에 시작합니다.",
+   "어린이는 동물원 S$34, 나이트 사파리 S$41입니다."
+  ]
+ },
  "taebaek_cheoram": {
   "facts": {
    "stay": "약 1시간",
@@ -328,5 +454,26 @@
   "k": 1,
   "one": "옛 탄광촌의 상가 건물을 남겨 전시 공간으로 쓰는 마을입니다.",
   "tips": []
+ },
+ "ys_market": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "낮",
+   "access": "여수시 여객선터미널길 24",
+   "hours": "05:00~22:00 · 둘째·넷째 화요일 휴무",
+   "fee": "가게마다 다름"
+  },
+  "src": [
+   [
+    "K-TRIP TIPS — 여수수산시장",
+    "https://www.ktriptips.com/kor/shopping/2783118"
+   ]
+  ],
+  "checked": "2026-12-25",
+  "k": 1,
+  "one": "여수 교동에 있는 수산시장입니다. 회와 해산물을 사고 먹을 수 있습니다.",
+  "tips": [
+   "매달 둘째·넷째 화요일에는 시장이 쉽니다."
+  ]
  }
 }
