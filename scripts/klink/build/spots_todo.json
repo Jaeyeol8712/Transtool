@@ -5668,7 +5668,7 @@
    {
     "id": "sp_hokudai",
     "name": "홋카이도 대학 은행나무길",
-    "guide": false
+    "guide": true
    },
    {
     "id": "sp_soupcurry",
@@ -5683,7 +5683,7 @@
    {
     "id": "sp_hitsujigaoka",
     "name": "히쓰지가오카 전망대",
-    "guide": false
+    "guide": true
    },
    {
     "id": "sp_mitsui",
@@ -5703,12 +5703,12 @@
    {
     "id": "sapporo_historical_village_hokkaido",
     "name": "홋카이도 개척촌",
-    "guide": false
+    "guide": true
    },
    {
     "id": "sapporo_hokkaido_museum",
     "name": "홋카이도 박물관",
-    "guide": false
+    "guide": true
    },
    {
     "id": "sapporo_lake_shikotsu",
@@ -5723,7 +5723,7 @@
    {
     "id": "sapporo_hokkaido_museum_modern",
     "name": "홋카이도 도립 근대미술관",
-    "guide": false
+    "guide": true
    },
    {
     "id": "sapporo_hill_buddha",
@@ -7568,7 +7568,7 @@
    {
     "id": "bk_phraathit",
     "name": "프라 아팃 거리·프라 수멘 요새",
-    "guide": false
+    "guide": true
    },
    {
     "id": "bk_jodd",
@@ -7713,7 +7713,7 @@
    {
     "id": "bk_erawanmuseum",
     "name": "에라완 박물관",
-    "guide": false
+    "guide": true
    },
    {
     "id": "bk_amphawa",

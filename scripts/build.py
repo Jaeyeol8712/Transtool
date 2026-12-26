@@ -788,6 +788,9 @@ PAGES["sinnyeon_unse.html"].update(updated="2026-12-24", og="/assets/og/sinnyeon
 # 2026-12-24 간판 글 보강(대표 지시: 다낭·홍콩·통영·안동 먼저): 요금·시간 표, 계산 예시, 근거 (블로그형)
 for _f in ("travel-danang.html", "travel-hongkong.html", "travel-tongyeong.html", "travel-andong.html"):
     PAGES[_f]["updated"] = "2026-12-24"
+# 2026-12-26 간판 글 보강(여행 글 먼저): 요금·시간 표, 계산 예시, 근거, 검색어형 Q&A (블로그형)
+for _f in ("travel-hanoi.html", "travel-bangkok.html", "travel-sapporo.html", "travel-jeonju.html", "travel-suncheon.html"):
+    PAGES[_f]["updated"] = "2026-12-26"
 # 2026-12-25 간판 글 보강: 타이어 제조일자·근무시간·시차 계산기, 실업급여 신청 방법 (블로그형)
 for _f in ("tire_date_calculator.html", "work_time_calculator.html", "time_difference_calculator.html", "guide-unemployment-benefit-application-steps.html"):
     PAGES[_f]["updated"] = "2026-12-25"

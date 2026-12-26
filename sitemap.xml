@@ -2535,9 +2535,9 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-bangkok.html</loc>
-    <lastmod>2026-12-17</lastmod>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-bk-palace.jpg</image:loc></image:image>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-bk-watpho.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-bk-palace.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-bk-watarun.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-bk-khaosan.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-bk-siam.jpg</image:loc></image:image>
@@ -2896,12 +2896,12 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-hanoi.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-hn-trangan.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-hn-hcm.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-hn-hoankiem.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-hn-36.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-hn-temple.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-hn-hcm.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-hn-trangan.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-hn-halong.jpg</image:loc></image:image>
   </url>
   <url>
@@ -3007,7 +3007,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-jeonju.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-jn-hanok.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-jn-gyeonggi.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-jn-jeondong.jpg</image:loc></image:image>
@@ -3313,7 +3313,9 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-sapporo.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/p24-sp-moiwa.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/p24-sp-tvtower.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-sendai-attractions.html</loc>
@@ -3386,7 +3388,9 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-suncheon.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/g-jn-dongbu-7.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/suncheon-sc-garden.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-suwon.html</loc>
