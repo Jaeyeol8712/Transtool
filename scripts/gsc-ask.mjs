@@ -1,0 +1,26 @@
+// 서치콘솔 URL 검사에 묻기 (읽기 전용, 수동) — 2026-12-26 대표 "매일 골라서 줘"
+// 저장소가 공개라 답은 묻는 쪽의 공개키로 잠가서 저장한다. 로그에는 개수만 찍는다.
+//   U   = 우리 사이트 주소의 경로 목록(쉼표로 구분, 최대 80개)
+//   PUB = 공개키(SPKI DER, base64)
+import crypto from "node:crypto";
+import fs from "node:fs";
+const TOKEN = process.env.GOOGLE_ACCESS_TOKEN, H = { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" };
+const pub = crypto.createPublicKey({ key: Buffer.from(process.env.PUB || "", "base64"), format: "der", type: "spki" });
+const paths = (process.env.U || "").split(",").map((x) => x.trim()).filter((x) => /^[\w./-]+$/.test(x)).slice(0, 80);
+const out = { made: new Date().toISOString(), rows: {} };
+const sites = ((await (await fetch("https://www.googleapis.com/webmasters/v3/sites", { headers: H })).json()).siteEntry || []).filter((s) => /aroundtool\.com/.test(s.siteUrl));
+const site = (sites.find((s) => s.siteUrl.startsWith("sc-domain:")) || sites[0] || {}).siteUrl;
+let bad = 0;
+for (const p of paths) {
+  const r = await fetch("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", { method: "POST", headers: H,
+    body: JSON.stringify({ inspectionUrl: `https://www.aroundtool.com/${p.replace(/^\//, "")}`, siteUrl: site, languageCode: "ko" }) });
+  const j = await r.json(), s = ((j.inspectionResult || {}).indexStatusResult) || {};
+  if (!r.ok) bad++;
+  out.rows[p] = r.ok ? { v: s.verdict || "", s: s.coverageState || "", c: (s.lastCrawlTime || "").slice(0, 10) } : { error: r.status + " " + ((j.error || {}).message || "").slice(0, 200) };
+}
+const key = crypto.randomBytes(32), iv = crypto.randomBytes(12), c = crypto.createCipheriv("aes-256-gcm", key, iv);
+const d = Buffer.concat([c.update(JSON.stringify(out), "utf8"), c.final()]);
+fs.mkdirSync("_ask", { recursive: true });
+fs.writeFileSync("_ask/answer.json", JSON.stringify({ k: crypto.publicEncrypt({ key: pub, padding: crypto.constants.RSA_PKCS1_OAEP_PADDING, oaepHash: "sha256" }, key).toString("base64"),
+  iv: iv.toString("base64"), t: c.getAuthTag().toString("base64"), d: d.toString("base64") }));
+console.log("물은 것", paths.length, "· 못 받은 것", bad);
