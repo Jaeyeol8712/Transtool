@@ -77,6 +77,61 @@
   "one": "광안리해수욕장 옆 바닷가 공원입니다. 광안대교 야경이 보입니다.",
   "tips": []
  },
+ "cb_ayala": {
+  "facts": {
+   "stay": "약 2시간",
+   "when": "언제나",
+   "access": "세부시티 세부 비즈니스 파크",
+   "hours": "10:00~21:00 · 매일",
+   "fee": "가게마다 다름"
+  },
+  "src": [
+   [
+    "아얄라 몰 공식 — Ayala Center Cebu",
+    "https://myayalamalls.com/ayala+malls/id/5/Ayala+Center+Cebu"
+   ]
+  ],
+  "checked": "2026-12-26",
+  "k": 1,
+  "one": "세부 시내에 있는 대형 쇼핑몰입니다. 월요일부터 일요일까지 여는 시간이 같습니다.",
+  "tips": []
+ },
+ "fk_kyuhaku": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "후쿠오카현 다자이후시",
+   "hours": "09:30~17:00 (입장 마감 16:30) · 월요일 휴관(공휴일이면 다음 날) · 연말 휴관",
+   "fee": "어른 700엔 · 대학생 350엔 · 고등학생 이하 무료 · 특별전은 따로"
+  },
+  "src": [
+   [
+    "규슈 국립박물관 공식 — 이용 안내",
+    "https://www.kyuhaku.jp/visit/visit_top.html"
+   ]
+  ],
+  "checked": "2026-12-26",
+  "k": 1,
+  "one": "일본과 아시아의 문화 교류를 보여 주는 국립박물관입니다. 상설 전시인 문화교류전과 기간을 정해 여는 특별전이 있습니다.",
+  "tips": [
+   "특별전이 열리는 동안 토요일은 19:00까지 엽니다.",
+   "연말 쉬는 날짜는 해마다 달라 공식 누리집의 연간 일정에서 봅니다."
+  ]
+ },
+ "fk_rakusuien": {
+  "facts": {
+   "hours": "09:00~17:00 · 화요일 휴원(공휴일이면 다음 날) · 12/29~1/1 휴원",
+   "fee": "어른 100엔 · 초·중학생 50엔 · 말차 세트 따로",
+   "access": "후쿠오카시 하카타구 스미요시 2-10-7 · 하카타역에서 걸어서 약 12분"
+  },
+  "src": [
+   [
+    "후쿠오카현 관광 공식(크로스로드 후쿠오카) — 楽水園",
+    "https://www.crossroadfukuoka.jp/spot/10009"
+   ]
+  ],
+  "checked": "2026-12-26"
+ },
  "gn_gyeongpoho": {
   "facts": {
    "stay": "약 1시간",
@@ -139,6 +194,27 @@
   "tips": [
    "주민이 사는 마을이니 집 안을 함부로 들여다보지 마세요."
   ]
+ },
+ "hk_ferry": {
+  "facts": {
+   "hours": "06:30~23:30 · 매일 (침사추이↔센트럴)",
+   "fee": "HK$5~6.5 (어른 위층) · 평일 5, 주말·공휴일 6.5 · 65세 이상 무료 · 2027/1/25부터 인상 예정"
+  },
+  "src": [
+   [
+    "스타페리 공식 — 시간표·요금",
+    "https://www.starferry.com.hk/en/service"
+   ],
+   [
+    "스타페리 공식 — 침사추이·센트럴 시간표·요금 (확인 2026.11.27)",
+    "https://www.starferry.com.hk/sites/default/files/TST_C_Eng.pdf"
+   ],
+   [
+    "China Daily HK — 2027년 요금 인상 (정부 발표 인용, 확인 2026.11.27)",
+    "https://www.chinadailyhk.com/article/641486"
+   ]
+  ],
+  "checked": "2026-12-26"
  },
  "incheon_wolmido": {
   "facts": {
@@ -401,6 +477,27 @@
    ]
   ],
   "checked": "2026-12-25"
+ },
+ "sg_sentosa": {
+  "facts": {
+   "hours": "07:00~24:00 (센토사 익스프레스) · 여는 시간은 시설마다 다름",
+   "fee": "S$4 (센토사 익스프레스) · 보드워크로 걸어가면 무료 · 케이블카 어른 S$33·어린이 S$22 (2026년 4월 안내)"
+  },
+  "src": [
+   [
+    "센토사 공식 — 섬에 오는 길(센토사 익스프레스 시간·요금)",
+    "https://abigbigworld.sentosa.com.sg/getting-here.html"
+   ],
+   [
+    "센토사 공식 — Sentosa Discovery Guide 2026년 5월",
+    "https://www.sentosa.com.sg/-/media/sentosa/discovery-guide/2026/sdg-may-2026_en_r3-web.pdf"
+   ],
+   [
+    "센토사 공식 — Sentosa Discovery Guide 2026년 4월 (확인 2026.11.27)",
+    "https://www.sentosa.com.sg/-/media/sentosa/discovery-guide/2026/sdg-apr-2026_en_r1-lr4.pdf?revision=6f1cd682-8bae-495b-9253-9011e5413217"
+   ]
+  ],
+  "checked": "2026-12-26"
  },
  "sg_zoo": {
   "facts": {

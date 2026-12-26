@@ -1,6 +1,6 @@
 {
- "done": 1059,
- "todo": 2532,
+ "done": 1061,
+ "todo": 2530,
  "regions": {
   "jeonju": [
    {
@@ -5644,11 +5644,6 @@
     "guide": false
    },
    {
-    "id": "fk_kyuhaku",
-    "name": "규슈 국립박물관",
-    "guide": false
-   },
-   {
     "id": "fukuoka_nanzoin_temple",
     "name": "난조인",
     "guide": false
@@ -7868,11 +7863,6 @@
     "id": "cb_tops",
     "name": "탑스 전망대",
     "guide": false
-   },
-   {
-    "id": "cb_ayala",
-    "name": "아얄라 센터 세부",
-    "guide": true
    },
    {
     "id": "cb_sm",

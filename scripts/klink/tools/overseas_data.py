@@ -265,7 +265,7 @@ P fk_hakata_ramen food 33.5900 130.4199 0.75 | 하카타 돈코쓰 라멘|博多
 P fk_umi palace 33.6175 130.4153 1 | 하코자키구|筥崎宫|Hakozaki Shrine|筥崎宮 | 큰 하치만 신사 | Major Hachiman shrine
 P fk_uminonakamichi nature 33.6626 130.3557 3 | 우미노나카미치 해변공원|海之中道海滨公园|Uminonakamichi Seaside Park|海の中道海浜公園 | 꽃밭·동물 해변공원 | Seaside park with flowers and animals
 P fk_hakata_machiya palace 33.5937 130.4115 0.75 | 하카타 마치야 향토관|博多町家故乡馆|Hakata Machiya Folk Museum|博多町家ふるさと館 | 하카타 옛 생활 전시 | Old Hakata life exhibits
-P fk_rakusuien nature 33.5866 130.4133 0.5 | 라쿠스이엔|乐水园|Rakusuien Garden|楽水園 | 찻집 있는 작은 정원 | Small garden with teahouse
+P fk_rakusuien nature 33.5866 130.4133 0.5 o=9-17 x=2 | 라쿠스이엔|乐水园|Rakusuien Garden|楽水園 | 찻집 있는 작은 정원 | Small garden with teahouse
 P fukuoka_fukuoka_asian_art palace 33.5952 130.4059 1 | 후쿠오카 아시아 미술관|福冈亚洲美术馆|Fukuoka Asian Art Museum|福岡アジア美術館 | 하카타 리버레인의 아시아 현대미술관 | Asian modern art museum in Hakata Riverain
 P fukuoka_sumiyoshi_shrine palace 33.5859 130.4137 .5 | 스미요시 신사|住吉神社|Sumiyoshi Shrine|住吉神社 | 하카타역에서 걸어가는 오래된 신사 | Old shrine within walking distance of Hakata Station
 P fukuoka_hakozaki_shrine palace 33.6144 130.4233 .75 | 하코자키궁|筥崎宫|Hakozaki Shrine|筥崎宮 | 9월 방생회로 이름난 신사 | Shrine known for the September Hojoya festival
@@ -297,7 +297,7 @@ Z fk_z3 | 다자이후 | Dazaifu
 P fk_dazaifu palace 33.5215 130.5349 2 | 다자이후 텐만구||Dazaifu Tenmangu|太宰府天満宮 | 학문의 신을 모신 신사 · 전철 약 40분 | Shrine of learning, about 40 min by train
 P fk_dazaifust food 33.5200 130.5320 1 | 다자이후 오모테산도||Dazaifu Omotesando|太宰府表参道 | 우메가에모치 가게가 늘어선 참배길 | Approach lined with umegae-mochi shops
 P fk_yanagawa fun 33.1631 130.4058 3 | 야나가와 뱃놀이|柳川游船|Yanagawa River Cruise|柳川川下り | 수로 나룻배 | Punt boats on canals
-P fk_kyuhaku palace 33.5182 130.5385 1.5 | 규슈 국립박물관|九州国立博物馆|Kyushu National Museum|九州国立博物館 | 아시아 교류 박물관 | Museum of Asian exchange
+P fk_kyuhaku palace 33.5182 130.5385 1.5 o=9.5-17 x=1 | 규슈 국립박물관|九州国立博物馆|Kyushu National Museum|九州国立博物館 | 아시아 교류 박물관 | Museum of Asian exchange
 P fukuoka_nanzoin_temple palace 33.6198 130.5729 1.5 | 난조인|南藏院|Nanzoin Temple|南蔵院 | 길이 41m 청동 와불 | 41 m bronze reclining Buddha
 P fukuoka_homangu_kamado_shrine palace 33.5398 130.5690 .75 | 호만구 가마도 신사|宝满宫灶门神社|Homangu Kamado Shrine|宝満宮竈門神社 | 다자이후 산자락의 인연 신사 | Hillside shrine for good matches in Dazaifu
 Z fk_z4 | 유후인 | Yufuin
@@ -721,7 +721,7 @@ S hk_s1 22.2988 114.1722 | 침사추이|尖沙咀|Tsim Sha Tsui|尖沙咀 | MTR 
 S hk_s2 22.2819 114.1580 | 센트럴|中环|Central|セントラル | 공항철도 홍콩역 | Airport Express Hong Kong Stn
 Z hk_z1 | 침사추이 | Tsim Sha Tsui
 P hk_avenue night 22.2930 114.1740 1 night o=A | 스타의 거리|星光大道|Avenue of Stars| | 빅토리아 항구 야경을 보는 산책로 | Promenade for the harbour skyline and night view
-P hk_ferry fun 22.2937 114.1687 0.5 | 스타페리|天星小轮|Star Ferry| | 침사추이와 센트럴을 잇는 배 · 약 10분 | Ferry between Tsim Sha Tsui and Central, about 10 min
+P hk_ferry fun 22.2937 114.1687 0.5 o=6.5-23.5 | 스타페리|天星小轮|Star Ferry| | 침사추이와 센트럴을 잇는 배 · 약 10분 | Ferry between Tsim Sha Tsui and Central, about 10 min
 P hk_knutsford food 22.3010 114.1731 1 eve dinner | 너츠포드 테라스||Knutsford Terrace|諾士佛臺 | 침사추이 식당·바 골목 | Tsim Sha Tsui terrace of restaurants and bars
 P hk_harbourcity shop 22.2970 114.1684 2 | 하버시티||Harbour City|海港城 | 침사추이 바닷가 대형 쇼핑몰 | Huge harbourfront mall in Tsim Sha Tsui
 P hk_symphony night 22.2878 114.1736 0.5 | 빅토리아 하버 야경|维港夜景|Victoria Harbour night view|ビクトリア・ハーバーの夜景 | 항구 건너 빌딩 불빛을 보는 자리 | Skyline lights across the harbour
@@ -1121,7 +1121,7 @@ P cb_magellan palace 10.2936 123.9020 0.3 | 마젤란 십자가||Magellan's Cros
 P cb_sanpedro palace 10.2925 123.9060 0.75 | 산 페드로 요새||Fort San Pedro| | 스페인 시대 삼각형 요새 | Spanish-era triangular fort
 P cb_taoist palace 10.3343 123.8880 0.75 | 세부 도교 사원||Cebu Taoist Temple| | 언덕 위 중국 사원 · 시내 전망 | Hillside Chinese temple with city views
 P cb_tops night 10.3683 123.8710 1 night | 탑스 전망대||Tops Lookout| | 세부 시내 야경 전망대 · 차 약 40분 | Night-view lookout over Cebu, about 40 min by car
-P cb_ayala shop 10.3180 123.9050 2 | 아얄라 센터 세부||Ayala Center Cebu| | 시내 대형 쇼핑몰 | Large downtown shopping mall
+P cb_ayala shop 10.3180 123.9050 2 o=10-21 | 아얄라 센터 세부||Ayala Center Cebu| | 시내 대형 쇼핑몰 | Large downtown shopping mall
 P cb_sm shop 10.3115 123.9180 2 | SM 시티 세부||SM City Cebu| | 항구 근처 대형 쇼핑몰 | Large mall near the port
 P cb_larsian food 10.3070 123.8930 1 | 라르시안 바비큐 거리|拉西安烧烤|Larsian sa Fuente|ラルシアン | 꼬치구이 야외 식당가 | Open-air grilled skewer stalls
 P cb_carbon food 10.2914 123.8990 0.75 | 카본 시장|碳市场|Carbon Market|カーボン市場 | 세부 최대 재래시장 | Cebu's largest public market
