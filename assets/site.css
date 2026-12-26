@@ -2336,3 +2336,5 @@ html body .at-content>.head .b-hph{position:relative;margin:0 0 18px;border-radi
 html body .at-content>.head .b-hph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0;margin:0}
 html body .at-content>.head .b-hph figcaption{position:absolute;right:8px;bottom:8px;max-width:calc(100% - 16px);padding:2px 9px;border-radius:99px;background:rgba(13,27,62,.62);color:#fff;font-size:12px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body .at-content>.head .b-hph figcaption a{color:#fff!important}
+/* 2026-12-26 U19 컴퓨터 폭에서는 사진을 낮춰 제목과 코스 담기가 첫 화면에 보이게 */
+@media (min-width:900px){html body .at-content>.head .b-hph{max-height:240px}}
