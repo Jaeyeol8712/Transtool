@@ -4087,6 +4087,24 @@ def mark_untouched_noindex():
             write(f, s)
 
 
+GOOGLE_HIDE_TAG = '<meta name="googlebot" content="noindex">\n'
+
+
+def mark_google_hide():
+    """2026-12-26 대표 승인: scripts/google_hide.json 의 글은 구글에서만 숨긴다. 모든 화면을 다 만든 뒤 맨 끝에 돌린다(여러 번 돌려도 같다)."""
+    j = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "google_hide.json"), encoding="utf-8"))
+    hide = {f for k, v in j.items() if k != "about" for f in v}
+    for f in sorted(x for x in os.listdir(".") if x.endswith(".html")):
+        s = open(f, encoding="utf-8", newline="").read()
+        t = s.replace(GOOGLE_HIDE_TAG, "")
+        if f in hide:
+            t, k = re.subn(r'(<meta name="robots" content="index[^>]*>\n)', lambda m: m.group(1) + GOOGLE_HIDE_TAG, t, count=1)
+            if not k:
+                print("⚠ 구글에서 숨기지 못함:", f)
+        if t != s:
+            open(f, "w", encoding="utf-8", newline="").write(t)      # 표시 한 줄만 바꾼다
+
+
 # ════════════════════════════════════════════════════════════════
 # 8. sitemap.xml · feed.xml · llms.txt · 검색 색인
 # ════════════════════════════════════════════════════════════════
@@ -4513,6 +4531,7 @@ def main():
             t = re.sub(r'(<p class="eyebrow">[^<]*?) · 카테고리 \d+(</p>)', r"\1\2", t)      # 2026-12-24 U17: 우리끼리 쓰던 번호는 읽는 사람에게 뜻이 없다
             if t != s:
                 open(f, "w", encoding="utf-8").write(t)
+    mark_google_hide()
     print(f"shop_posts={len(SHOP)} live={len(SHOP_LIVE)}")
     print(f"pages={len(PAGES)} tools={N_TOOLS} food_boards={len(FOOD)} places={N_PLACES} gu={N_GU} sitemap={n} search={m}")
 
