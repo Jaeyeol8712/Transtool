@@ -1,12 +1,12 @@
 // 서치콘솔 URL 검사에 묻기 (읽기 전용, 수동) — 2026-12-26 대표 "매일 골라서 줘"
 // 저장소가 공개라 답은 묻는 쪽의 공개키로 잠가서 저장한다. 로그에는 개수만 찍는다.
-//   U   = 우리 사이트 주소의 경로 목록(쉼표로 구분, 최대 80개)
+//   U   = 우리 사이트 주소의 경로 목록(쉼표로 구분, 최대 160개)
 //   PUB = 공개키(SPKI DER, base64)
 import crypto from "node:crypto";
 import fs from "node:fs";
 const TOKEN = process.env.GOOGLE_ACCESS_TOKEN, H = { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" };
 const pub = crypto.createPublicKey({ key: Buffer.from(process.env.PUB || "", "base64"), format: "der", type: "spki" });
-const paths = (process.env.U || "").split(",").map((x) => x.trim()).filter((x) => /^[\w./-]+$/.test(x)).slice(0, 80);
+const paths = (process.env.U || "").split(",").map((x) => x.trim()).filter((x) => /^[\w./-]+$/.test(x)).slice(0, 160);
 const out = { made: new Date().toISOString(), rows: {} };
 const sites = ((await (await fetch("https://www.googleapis.com/webmasters/v3/sites", { headers: H })).json()).siteEntry || []).filter((s) => /aroundtool\.com/.test(s.siteUrl));
 const site = (sites.find((s) => s.siteUrl.startsWith("sc-domain:")) || sites[0] || {}).siteUrl;

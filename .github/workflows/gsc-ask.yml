@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       u:
-        description: "글 파일 이름(쉼표로 구분, 최대 80개)"
+        description: "글 파일 이름(쉼표로 구분, 최대 160개)"
         required: true
       pub:
         description: "답을 잠글 공개키(SPKI DER, base64)"
