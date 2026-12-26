@@ -49,4 +49,4 @@ jobs:
           if git fetch -q origin gsc-ask; then git checkout -q -f -B gsc-ask FETCH_HEAD; else git checkout -q --orphan gsc-ask; git rm -rq --cached . 2>/dev/null || true; fi
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp /tmp/answer.json .
-          git add -A && git commit -qm "답 [skip ci]" && git push -q origin gsc-ask
+          git add -A --sparse && git commit -qm "답 [skip ci]" && git push -q origin gsc-ask
