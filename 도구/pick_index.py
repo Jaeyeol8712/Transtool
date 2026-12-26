@@ -107,6 +107,8 @@ def main():
             return 'A' if x['boost'] else 'B'
         if not s['c']:
             return 'B'
+        if s['v'] == 'PASS':   # 이미 실린 글은 건드리지 않는다. 11-11 뒤에 다시 읽힌 글은 거의 다 빠졌다(12-26 확인)
+            return ''
         return 'A' if x['boost'] > s['c'] else ''
     A = [x for x in rows if kind(x) == 'A']
     if checked:   # 아직 안 실린 글 먼저, 이미 실렸고 고친 내용만 모르는 글은 뒤로
