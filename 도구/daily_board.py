@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """일일업무보고판에 쌓을 자료 만들기 (2026-12-23 대표 지시).
 kpi.json + 색인요청 시트 → 문서별 JSON 파일(db_write_files 로 올린다). 대표가 넣은 메모·할 일·숫자(memos·todos·nums·fields)는 건드리지 않는다.
-쓰기: python3 daily_board.py --kpi kpi.json --day 2026-12-23 [--sheet 색인요청.json] [--site 사이트폴더] --out 폴더
+쓰기: python3 daily_board.py --kpi kpi.json --day 2026-12-23 [--index picked.json] [--site 사이트폴더] --out 폴더
 """
 import argparse, html, json, os, re, datetime as dt
 
@@ -38,7 +38,7 @@ def what(l):
     return l, False
 
 
-def day_doc(k, day, site=None, sheet=None):
+def day_doc(k, day, site=None, sheet=None, index=None):
     d = {'day': day, 'made': k.get('made', '')}
     y = k.get('yday') or {}
     d['data'] = y.get('date') or (dt.date.fromisoformat(day) - dt.timedelta(1)).isoformat()
@@ -84,7 +84,10 @@ def day_doc(k, day, site=None, sheet=None):
                       'groups': g('기기', w.get('device', []), lambda x: DEV.get(x, x)) + g('유입', w.get('channel', []), lambda x: CH.get(x, x)) + g('방문자', [r for r in w.get('visitor', []) if r['name'] in VI], lambda x: VI.get(x, x)),
                       'short': [{'p': r['page'], 'name': name(site, r['page']), 'u': r['users'], 'avg': r['avgSec'], 'b': r['bounce']} for r in w.get('pages', []) if ok(r)][:5],
                       'bounce': bounce, 'why': why}
-    if sheet:
+    if index:   # pick_index.py 가 그날 고른 글(날마다 다름)
+        p = json.load(open(index, encoding='utf-8'))
+        d['index'] = {'urls': p['urls'], 'left': p['left']}
+    elif sheet:
         v = json.load(open(sheet, encoding='utf-8')).get('values', [])[1:]
         v = [r for r in v if len(r) > 1 and r[1].startswith('http') and (len(r) < 6 or r[5].strip().upper() != 'TRUE')]
         d['index'] = {'urls': [r[1] for r in v[:10]], 'left': max(0, len(v) - 10)}
@@ -106,8 +109,8 @@ def series(k):
     return o
 
 
-def ops(k, day, site=None, sheet=None):
-    out = [{'op': 'set', 'path': 'days/' + day, 'data': day_doc(k, day, site, sheet)}]
+def ops(k, day, site=None, sheet=None, index=None):
+    out = [{'op': 'set', 'path': 'days/' + day, 'data': day_doc(k, day, site, sheet, index)}]
     out += [{'op': 'merge', 'path': 'series/' + m, 'data': v} for m, v in sorted(series(k).items())]
     mo = (k.get('media') or {}).get('monthly')
     if mo:
@@ -118,9 +121,9 @@ def ops(k, day, site=None, sheet=None):
 if __name__ == '__main__':
     a = argparse.ArgumentParser()
     a.add_argument('--kpi', required=True); a.add_argument('--day', required=True)
-    a.add_argument('--sheet'); a.add_argument('--site'); a.add_argument('--out', required=True)
+    a.add_argument('--sheet'); a.add_argument('--index'); a.add_argument('--site'); a.add_argument('--out', required=True)
     a = a.parse_args()
-    r = ops(json.load(open(a.kpi, encoding='utf-8')), a.day, a.site, a.sheet)
+    r = ops(json.load(open(a.kpi, encoding='utf-8')), a.day, a.site, a.sheet, a.index)
     os.makedirs(a.out, exist_ok=True)
     for x in r:
         f = os.path.abspath(os.path.join(a.out, x['path'].replace('/', '_') + '.json'))
