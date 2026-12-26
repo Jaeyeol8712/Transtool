@@ -16,6 +16,15 @@ try {
   const j = await r.json();
   out.rows._sitemaps = { v: "", list: r.ok ? j.sitemap || [] : [], error: r.ok ? undefined : String(r.status) };
 } catch (e) { out.rows._sitemaps = { error: String(e.message || e).slice(0, 200) }; }
+// 빙(마이크로소프트) 웹마스터: 색인 수·노출·클릭 (읽기만). 키는 로그·답에 남기지 않는다.
+const BK = (process.env.BING_WEBMASTER_KEY || "").trim();
+if (BK) for (const m of ["GetCrawlStats", "GetRankAndTrafficStats"]) {
+  try {
+    const r = await fetch(`https://ssl.bing.com/webmaster/api.svc/json/${m}?siteUrl=${encodeURIComponent("https://www.aroundtool.com/")}&apikey=${encodeURIComponent(BK)}`, { signal: AbortSignal.timeout(60000) });
+    const d = r.ok ? (await r.json()).d || [] : [];
+    out.rows["_bing_" + m] = { list: d.map((x) => { const { __type, Date: t, ...o } = x; return { day: new Date(+((/\d{10,}/.exec(t) || [0])[0])).toISOString().slice(0, 10), ...o }; }), error: r.ok ? undefined : String(r.status) };
+  } catch (e) { out.rows["_bing_" + m] = { error: String(e.name || "error") }; }
+}
 let bad = 0;
 const one = async (p) => {
   try {

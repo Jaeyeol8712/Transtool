@@ -41,6 +41,7 @@ jobs:
           GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
           U: ${{ inputs.u }}
           PUB: ${{ inputs.pub }}
+          BING_WEBMASTER_KEY: ${{ secrets.BING_WEBMASTER_KEY }}
       - name: 저장
         run: |
           cp _ask/answer.json /tmp/answer.json
