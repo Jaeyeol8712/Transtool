@@ -10,6 +10,12 @@ const paths = (process.env.U || "").split(",").map((x) => x.trim()).filter((x) =
 const out = { made: new Date().toISOString(), rows: {} };
 const sites = ((await (await fetch("https://www.googleapis.com/webmasters/v3/sites", { headers: H })).json()).siteEntry || []).filter((s) => /aroundtool\.com/.test(s.siteUrl));
 const site = (sites.find((s) => s.siteUrl.startsWith("sc-domain:")) || sites[0] || {}).siteUrl;
+// 구글이 사이트맵을 마지막으로 읽은 때와 오류
+try {
+  const r = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/sitemaps`, { headers: H });
+  const j = await r.json();
+  out.rows._sitemaps = { v: "", list: r.ok ? j.sitemap || [] : [], error: r.ok ? undefined : String(r.status) };
+} catch (e) { out.rows._sitemaps = { error: String(e.message || e).slice(0, 200) }; }
 let bad = 0;
 const one = async (p) => {
   try {
@@ -17,7 +23,7 @@ const one = async (p) => {
       body: JSON.stringify({ inspectionUrl: `https://www.aroundtool.com/${p.replace(/^\//, "")}`, siteUrl: site, languageCode: "ko" }) });
     const j = await r.json(), s = ((j.inspectionResult || {}).indexStatusResult) || {};
     if (!r.ok) throw new Error(r.status + " " + ((j.error || {}).message || "").slice(0, 200));
-    out.rows[p] = { v: s.verdict || "", s: s.coverageState || "", c: (s.lastCrawlTime || "").slice(0, 10), f: s.pageFetchState || "", r: s.robotsTxtState || "", i: s.indexingState || "", g: s.googleCanonical || "", u: s.userCanonical || "", b: s.crawledAs || "" };
+    out.rows[p] = { v: s.verdict || "", s: s.coverageState || "", c: (s.lastCrawlTime || "").slice(0, 10), f: s.pageFetchState || "", r: s.robotsTxtState || "", i: s.indexingState || "", g: s.googleCanonical || "", u: s.userCanonical || "", b: s.crawledAs || "", m: s.sitemap || [], p: s.referringUrls || [] };
   } catch (e) { bad++; out.rows[p] = { error: String(e.message || e).slice(0, 200) }; }
 };
 const todo = [...paths];
