@@ -86,7 +86,7 @@ def main():
             continue
         seen.add(r[1])
         f = r[1][len(W):]
-        if a.site and (not os.path.exists(os.path.join(a.site, f)) or re.search(r'name="robots"[^>]*noindex', open(os.path.join(a.site, f), encoding='utf-8').read(9000))):
+        if a.site and (not os.path.exists(os.path.join(a.site, f)) or re.search(r'name="(?:robots|googlebot)"[^>]*noindex', open(os.path.join(a.site, f), encoding='utf-8').read(9000))):
             continue
         rows.append({'f': f, 'boost': boost.get(r[1], ''), 'k': (0 if f.startswith('travel-') else 2 if f.startswith('shop-') else 1, i)})
     rows.sort(key=lambda x: x['k'])
