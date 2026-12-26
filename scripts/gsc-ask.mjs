@@ -17,7 +17,7 @@ const one = async (p) => {
       body: JSON.stringify({ inspectionUrl: `https://www.aroundtool.com/${p.replace(/^\//, "")}`, siteUrl: site, languageCode: "ko" }) });
     const j = await r.json(), s = ((j.inspectionResult || {}).indexStatusResult) || {};
     if (!r.ok) throw new Error(r.status + " " + ((j.error || {}).message || "").slice(0, 200));
-    out.rows[p] = { v: s.verdict || "", s: s.coverageState || "", c: (s.lastCrawlTime || "").slice(0, 10) };
+    out.rows[p] = { v: s.verdict || "", s: s.coverageState || "", c: (s.lastCrawlTime || "").slice(0, 10), f: s.pageFetchState || "", r: s.robotsTxtState || "", i: s.indexingState || "", g: s.googleCanonical || "", u: s.userCanonical || "", b: s.crawledAs || "" };
   } catch (e) { bad++; out.rows[p] = { error: String(e.message || e).slice(0, 200) }; }
 };
 const todo = [...paths];
