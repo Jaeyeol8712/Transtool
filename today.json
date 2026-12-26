@@ -1,44 +1,39 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "reports": [
   {
    "type": "daily",
-   "file": "reports/daily-2026-12-25.html",
-   "title": "일간 보고서 · 2026-12-25(금)",
+   "file": "reports/daily-2026-12-26.html",
+   "title": "일간 보고서 · 2026-12-26(토)",
    "kpi": {
+    "views": 10,
+    "viewers": 9,
+    "clicks": 2,
+    "clickers": 2
+   },
+   "prev": {
     "views": 8,
     "viewers": 6,
     "clicks": 2,
     "clickers": 2
    },
-   "prev": {
-    "views": 15,
-    "viewers": 13,
-    "clicks": 4,
-    "clickers": 3
-   },
    "ai": {
-    "sessions": 11,
-    "users": 10,
+    "sessions": 13,
+    "users": 12,
     "sources": [
      {
       "name": "chatgpt.com",
-      "sessions": 8,
-      "users": 7
+      "sessions": 11,
+      "users": 10
      },
      {
       "name": "perplexity",
-      "sessions": 3,
-      "users": 3
+      "sessions": 2,
+      "users": 2
      }
     ]
    },
    "site": {
-    "20261219": {
-     "views": 287,
-     "users": 80,
-     "sessions": 88
-    },
     "20261220": {
      "views": 147,
      "users": 101,
@@ -68,18 +63,14 @@
      "views": 335,
      "users": 91,
      "sessions": 98
+    },
+    "20261226": {
+     "views": 147,
+     "users": 117,
+     "sessions": 122
     }
    },
    "days7": [
-    {
-     "key": "20261219",
-     "label": "12.19(토)",
-     "views": 6,
-     "viewers": 6,
-     "clicks": 0,
-     "clickers": 0,
-     "site": 287
-    },
     {
      "key": "20261220",
      "label": "12.20(일)",
@@ -133,6 +124,15 @@
      "clicks": 2,
      "clickers": 2,
      "site": 335
+    },
+    {
+     "key": "20261226",
+     "label": "12.26(토)",
+     "views": 10,
+     "viewers": 9,
+     "clicks": 2,
+     "clickers": 2,
+     "site": 147
     }
    ],
    "weeks8": [
@@ -210,22 +210,27 @@
      "key": "202652",
      "label": "12.21~(진행 중)",
      "done": false,
-     "views": 65,
-     "viewers": 54,
-     "clicks": 11,
-     "clickers": 10,
-     "site": 1306
+     "views": 75,
+     "viewers": 63,
+     "clicks": 13,
+     "clickers": 12,
+     "site": 1453
     }
    ],
    "clickSrc7": [
     {
      "channel": "Organic Search",
      "keyword": "(검색어 미전달)",
-     "clicks": 11
+     "clicks": 12
     },
     {
      "channel": "Direct",
      "keyword": "(직접·내부)",
+     "clicks": 1
+    },
+    {
+     "channel": "Organic Search",
+     "keyword": "포스파티딜세린85 추천",
      "clicks": 1
     }
    ],
@@ -237,7 +242,7 @@
     },
     {
      "post": "동유럽 3개국 여행 코스 추천 정리",
-     "views": 15,
+     "views": 11,
      "clicks": 2
     },
     {
@@ -249,8 +254,8 @@
    "sources": [
     {
      "name": "m.search.naver.com / referral",
-     "sessions": 35,
-     "users": 35
+     "sessions": 32,
+     "users": 32
     },
     {
      "name": "(direct) / (none)",
@@ -259,21 +264,27 @@
     },
     {
      "name": "naver / organic",
-     "sessions": 10,
-     "users": 10
+     "sessions": 17,
+     "users": 17
     },
     {
      "name": "daum / organic",
-     "sessions": 1,
-     "users": 1
+     "sessions": 2,
+     "users": 2
     }
    ],
    "keywords": [
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
+     "post": "food-waste-disposer",
+     "sessions": 10
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
      "post": "east-europe-3countries",
-     "sessions": 14
+     "sessions": 10
     },
     {
      "engine": "네이버",
@@ -286,12 +297,6 @@
      "query": "(검색어 미전달)",
      "post": "galaxy-z-fold8-256",
      "sessions": 4
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
-     "post": "food-waste-disposer",
-     "sessions": 3
     },
     {
      "engine": "네이버",
