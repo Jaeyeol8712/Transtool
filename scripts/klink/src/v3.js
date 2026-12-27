@@ -497,7 +497,7 @@ function v3Route() {
     const PT = PL_T[S.lang] || PL_T.ko, next = `<div class="k-nexts"><button type="button" data-act="shareSheet">${ICONS.copy}<span>${esc(PT.share)}</span></button></div>`;
     const ai = S.course && S.course.ai && S.aiFor ? `<p class="v3-ai"><span class="ai-b sm">AI</span>${ko ? '떠몽이(A.I)가 고른 코스' : 'Picked by AI'}${S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)}` : ''}${S.aiFor.wish ? ` · '${esc(S.aiFor.wish)}'` : ''}</p>` : '';
     const dock = P.fixed ? `<div class="v3-dock"><button type="button" class="btn ghost" data-act="shareTrip">${esc(PSW()[2])}</button><button type="button" class="btn ghost" data-act="v3Unfix">${esc(PSW()[3])}</button></div>`
-      : `<div class="v3-dock one"><button type="button" class="btn v3-fixbtn" data-act="v3Fix">${esc(PSW()[5])}</button></div>`;
+      : `<div class="v3-dock one"><button type="button" class="btn v3-fixbtn" data-act="v3Fix">${esc(PSW()[5])}<small>${esc({ ko: '달력 저장·공유까지 바로 할 수 있어요', zh: '可直接存入日历并分享', ja: 'カレンダー保存・共有もすぐできます' }[S.lang] || 'Then add to calendar or share')}</small></button></div>`;
     return `<div class="v3-plan">${head}${bar}${coBar()}${ban}${ai}${rt}${evMissBox(P)}${v3FitBox()}${cards}${unsH}${v3AskAgain(P)}${budgetFold(P)}${extra}${next}${guestLine()}${dock}</div>`;
   };
 }

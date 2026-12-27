@@ -717,6 +717,7 @@ for _f in ("increase_decrease_calculator.html", "loan_calculator.html"):
     PAGES[_f]["updated"] = "2026-12-08"
 # 2026-12-06: 간판 글 보강 2일차 평수 계산기 (대표 지시)
 PAGES["pyeong_calculator.html"]["updated"] = "2026-12-06"
+PAGES["guide-holidays-2027.html"]["updated"] = "2026-12-27"   # F29 2027년 달력
 # 2026-12-07: 간판 글 보강 3일차
 for _f in ("character_counter.html", "yeonsu-hambak.html"):
     PAGES[_f]["updated"] = "2026-12-07"

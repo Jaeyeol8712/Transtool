@@ -2195,6 +2195,9 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 .pk-m{margin:12px 0 16px;font-size:var(--f4);color:var(--mute);line-height:1.6}.pk-m b{display:block;color:var(--ink)}.pk-no{margin:16px 0;font-size:var(--f3);line-height:1.6}
 .pk-go{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;margin:14px 0 0;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:var(--f4);cursor:pointer}.pk-go b{color:#1D4ED8;font-weight:var(--w1)}
 
+/* 2026-12-27 K71 A안: 정하기 단추에 이유 한 줄 */
+.v3-dock .v3-fixbtn{height:auto;min-height:60px;flex-direction:column;gap:2px;line-height:1.25}.v3-fixbtn small{display:block;font-size:var(--f4);font-weight:var(--w2)}
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zj3h69kfyh");</script>
@@ -7992,7 +7995,7 @@ function v3Route() {
     const PT = PL_T[S.lang] || PL_T.ko, next = `<div class="k-nexts"><button type="button" data-act="shareSheet">${ICONS.copy}<span>${esc(PT.share)}</span></button></div>`;
     const ai = S.course && S.course.ai && S.aiFor ? `<p class="v3-ai"><span class="ai-b sm">AI</span>${ko ? '떠몽이(A.I)가 고른 코스' : 'Picked by AI'}${S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)}` : ''}${S.aiFor.wish ? ` · '${esc(S.aiFor.wish)}'` : ''}</p>` : '';
     const dock = P.fixed ? `<div class="v3-dock"><button type="button" class="btn ghost" data-act="shareTrip">${esc(PSW()[2])}</button><button type="button" class="btn ghost" data-act="v3Unfix">${esc(PSW()[3])}</button></div>`
-      : `<div class="v3-dock one"><button type="button" class="btn v3-fixbtn" data-act="v3Fix">${esc(PSW()[5])}</button></div>`;
+      : `<div class="v3-dock one"><button type="button" class="btn v3-fixbtn" data-act="v3Fix">${esc(PSW()[5])}<small>${esc({ ko: '달력 저장·공유까지 바로 할 수 있어요', zh: '可直接存入日历并分享', ja: 'カレンダー保存・共有もすぐできます' }[S.lang] || 'Then add to calendar or share')}</small></button></div>`;
     return `<div class="v3-plan">${head}${bar}${coBar()}${ban}${ai}${rt}${evMissBox(P)}${v3FitBox()}${cards}${unsH}${v3AskAgain(P)}${budgetFold(P)}${extra}${next}${guestLine()}${dock}</div>`;
   };
 }

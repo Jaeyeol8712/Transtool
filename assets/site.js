@@ -732,3 +732,17 @@
   };
   a.addEventListener('pointerdown', fill); a.addEventListener('click', fill); if (document.getElementById('trip-cap')) { fill(); document.addEventListener('click', function () { setTimeout(fill, 0); }); }
 })();
+
+/* 2026-12-27 F29 공휴일 글 달력: 휴대폰은 한 달씩 넘기고, 인쇄는 한 해 */
+(function () {
+  var box = document.querySelector('.y27'); if (!box) return;
+  var M = box.children, nav = document.querySelector('.y27n'), B = nav.querySelectorAll('button'), t = nav.querySelector('b'), now = new Date(), k = now.getFullYear() === 2027 ? now.getMonth() : 0;
+  var show = function (n) { k = Math.max(0, Math.min(11, n)); for (var i = 0; i < 12; i++) M[i].classList.toggle('on', i === k); t.textContent = '2027년 ' + (k + 1) + '월'; B[0].disabled = !k; B[1].disabled = k === 11; };
+  B[0].onclick = function () { show(k - 1); }; B[1].onclick = function () { show(k + 1); }; show(k);
+  document.querySelector('.y27b button').onclick = function () {
+    var H = [], e = box; while (e && e !== document.body) { [].forEach.call(e.parentNode.children, function (x) { if (x !== e && !x.classList.contains('y27h')) { x.classList.add('y27h'); H.push(x); } }); e = e.parentNode; }
+    document.body.classList.add('y27p');
+    var end = function () { document.body.classList.remove('y27p'); H.forEach(function (x) { x.classList.remove('y27h'); }); window.removeEventListener('afterprint', end); };
+    window.addEventListener('afterprint', end); window.print();
+  };
+})();
