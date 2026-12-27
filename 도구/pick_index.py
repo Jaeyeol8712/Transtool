@@ -22,7 +22,7 @@ def run(*c, **k):
     return subprocess.run(c, capture_output=True, text=True, check=True, **k).stdout
 
 
-def ask(files, repo):
+def ask(files, repo, kw=()):
     """구글 URL 검사. 답은 이 자리에서 만든 열쇠로만 열린다. 열쇠는 끝나면 지워진다."""
     url = f'https://github.com/{repo}.git'
     tip = lambda: (run('git', 'ls-remote', url, 'gsc-ask').split() or [''])[0]
@@ -31,7 +31,7 @@ def ask(files, repo):
         run('openssl', 'genpkey', '-algorithm', 'RSA', '-pkeyopt', 'rsa_keygen_bits:3072', '-out', k)
         der = subprocess.run(['openssl', 'pkey', '-in', k, '-pubout', '-outform', 'DER'], capture_output=True, check=True).stdout
         old = tip()
-        run('gh', 'workflow', 'run', 'gsc-ask.yml', '-R', repo, '--ref', 'main', '-f', 'u=' + ','.join(files), '-f', 'pub=' + base64.b64encode(der).decode())
+        run('gh', 'workflow', 'run', 'gsc-ask.yml', '-R', repo, '--ref', 'main', '-f', 'u=' + ','.join(files), '-f', 'kw=' + ','.join(kw), '-f', 'pub=' + base64.b64encode(der).decode())
         for _ in range(84):
             time.sleep(5)
             if tip() not in ('', old):
