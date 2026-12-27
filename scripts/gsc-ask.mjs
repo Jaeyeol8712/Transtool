@@ -25,6 +25,24 @@ if (BK) for (const m of ["GetCrawlStats", "GetRankAndTrafficStats"]) {
     out.rows["_bing_" + m] = { list: d.map((x) => { const { __type, Date: t, ...o } = x; return { day: new Date(+((/\d{10,}/.exec(t) || [0])[0])).toISOString().slice(0, 10), ...o }; }), error: r.ok ? undefined : String(r.status) };
   } catch (e) { out.rows["_bing_" + m] = { error: String(e.name || "error") }; }
 }
+// 네이버 검색광고: 월간 검색수(읽기만). 키는 로그·답에 남기지 않는다.
+const kws = (process.env.KW || "").split(",").map((x) => x.replace(/\s/g, "")).filter(Boolean).slice(0, 60);
+if (kws.length) {
+  const [id, key, sec] = ["NAVER_AD_CUSTOMER_ID", "NAVER_AD_API_KEY", "NAVER_AD_SECRET"].map((k) => (process.env[k] || "").replace(/\s/g, ""));
+  const n = (v) => (typeof v === "string" ? 5 : +v || 0), got = {}; // "< 10" 은 5로
+  for (let i = 0; i < kws.length; i += 5) {
+    const h = kws.slice(i, i + 5), ts = String(Date.now());
+    try {
+      const sig = crypto.createHmac("sha256", sec).update(`${ts}.GET./keywordstool`).digest("base64");
+      const r = await fetch("https://api.searchad.naver.com/keywordstool?" + new URLSearchParams({ hintKeywords: h.join(","), showDetail: "1" }), { headers: { "X-Timestamp": ts, "X-API-KEY": key, "X-Customer": id, "X-Signature": sig } });
+      if (!r.ok) { got["_error" + i] = String(r.status); continue; }
+      const l = ((await r.json()).keywordList || []).map((x) => [x.relKeyword, n(x.monthlyPcQcCnt), n(x.monthlyMobileQcCnt), x.compIdx]).sort((a, b) => b[1] + b[2] - a[1] - a[2]);
+      for (const x of l.filter((x) => h.includes(x[0])).concat(l.slice(0, 40))) got[x[0]] = x.slice(1);
+    } catch (e) { got["_error" + i] = String(e.name || "error"); }
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  out.rows._kw = { list: got };
+}
 let bad = 0;
 const one = async (p) => {
   try {

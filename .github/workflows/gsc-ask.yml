@@ -7,6 +7,10 @@ on:
       u:
         description: "글 파일 이름(쉼표로 구분, 최대 160개)"
         required: true
+      kw:
+        description: "네이버 월간 검색수를 물을 말(쉼표로 구분, 최대 60개, 비워도 됨)"
+        required: false
+        default: ""
       pub:
         description: "답을 잠글 공개키(SPKI DER, base64)"
         required: true
@@ -41,6 +45,10 @@ jobs:
           GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
           U: ${{ inputs.u }}
           PUB: ${{ inputs.pub }}
+          KW: ${{ inputs.kw }}
+          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID }}
+          NAVER_AD_API_KEY: ${{ secrets.NAVER_AD_API_KEY }}
+          NAVER_AD_SECRET: ${{ secrets.NAVER_AD_SECRET }}
           BING_WEBMASTER_KEY: ${{ secrets.BING_WEBMASTER_KEY }}
       - name: 저장
         run: |
