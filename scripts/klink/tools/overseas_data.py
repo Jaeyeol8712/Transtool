@@ -251,7 +251,7 @@ A FUK 33.5859 130.4507 10 | 후쿠오카공항|福冈机场|Fukuoka (FUK)|福岡
 S fk_s1 33.5897 130.4207 | 하카타|博多|Hakata|博多 | 하카타역 · 공항 지하철 약 10분 | Hakata Stn · about 10 min by subway from the airport
 S fk_s2 33.5914 130.3990 | 텐진|天神|Tenjin|天神 | 텐진역 · 쇼핑·야타이 도보 | Tenjin Stn · walk to shops and food stalls
 Z fk_z1 | 하카타 | Hakata
-P fk_station shop 33.5897 130.4207 0.75 | 하카타역||Hakata Station|博多駅 | 역 빌딩 쇼핑·식당가 | Station building with shops and restaurants
+P fk_station shop 33.5897 130.4207 0.75 o=10-20 | 하카타역||Hakata Station|博多駅 | 역 빌딩 쇼핑·식당가 | Station building with shops and restaurants
 P fk_canal shop 33.5898 130.4108 1.5 | 캐널시티 하카타||Canal City Hakata|キャナルシティ博多 | 운하가 흐르는 복합 쇼핑몰 | Shopping complex built around a canal
 P fk_menkaido food 33.5900 130.4200 1 lunch | 하카타 멘카이도||Hakata Menkaido|博多めん街道 | 하카타역 라멘 가게 모음 | Row of ramen shops in Hakata Station
 P fk_hakata1 food 33.5900 130.4210 1 | 하카타 1번가||Hakata 1st Street|博多1番街 | 하카타역 지하 식당가 | Restaurant arcade under Hakata Station
@@ -295,7 +295,7 @@ P fukuoka_ohori_park_japanese nature 33.5828 130.3787 .75 | 오호리 공원 일
 P fukuoka_yusentei_park nature 33.5629 130.3763 .75 | 유센테이 공원|友泉亭公园|Yusentei Park|友泉亭公園 | 연못을 보며 말차를 마시는 정원 | Pond garden where you can sip matcha
 Z fk_z3 | 다자이후 | Dazaifu
 P fk_dazaifu palace 33.5215 130.5349 2 | 다자이후 텐만구||Dazaifu Tenmangu|太宰府天満宮 | 학문의 신을 모신 신사 · 전철 약 40분 | Shrine of learning, about 40 min by train
-P fk_dazaifust food 33.5200 130.5320 1 | 다자이후 오모테산도||Dazaifu Omotesando|太宰府表参道 | 우메가에모치 가게가 늘어선 참배길 | Approach lined with umegae-mochi shops
+P fk_dazaifust food 33.5200 130.5320 1 o=9-17 | 다자이후 오모테산도||Dazaifu Omotesando|太宰府表参道 | 우메가에모치 가게가 늘어선 참배길 | Approach lined with umegae-mochi shops
 P fk_yanagawa fun 33.1631 130.4058 3 | 야나가와 뱃놀이|柳川游船|Yanagawa River Cruise|柳川川下り | 수로 나룻배 | Punt boats on canals
 P fk_kyuhaku palace 33.5182 130.5385 1.5 o=9.5-17 x=1 | 규슈 국립박물관|九州国立博物馆|Kyushu National Museum|九州国立博物館 | 아시아 교류 박물관 | Museum of Asian exchange
 P fukuoka_nanzoin_temple palace 33.6198 130.5729 1.5 | 난조인|南藏院|Nanzoin Temple|南蔵院 | 길이 41m 청동 와불 | 41 m bronze reclining Buddha

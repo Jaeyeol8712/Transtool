@@ -96,6 +96,31 @@
   "one": "세부 시내에 있는 대형 쇼핑몰입니다. 월요일부터 일요일까지 여는 시간이 같습니다.",
   "tips": []
  },
+ "fk_dazaifust": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "낮",
+   "access": "다자이후시 사이후 2~4초메",
+   "hours": "09:00~17:00쯤 · 가게마다 다름 · 쉬는 날도 가게마다 다름",
+   "fee": "가게마다 다름 · 우메가에모치 1개 130엔 (요로즈야)"
+  },
+  "src": [
+   [
+    "후쿠오카현 관광 공식 — 萬屋",
+    "https://www.crossroadfukuoka.jp/spot/10313"
+   ],
+   [
+    "후쿠오카현 관광 공식 — 梅ヶ枝餅・飛梅漬本舗 寿庵寺田屋",
+    "https://www.crossroadfukuoka.jp/spot/10492"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "k": 1,
+  "one": "우메가에모치(매화 무늬 찹쌀떡) 가게가 늘어선 참배길입니다. 떡에 말차나 커피를 곁들이는 가게도 있습니다.",
+  "tips": [
+   "요로즈야는 화요일에 쉽니다."
+  ]
+ },
  "fk_kyuhaku": {
   "facts": {
    "stay": "약 1시간 30분",
@@ -131,6 +156,31 @@
    ]
   ],
   "checked": "2026-12-26"
+ },
+ "fk_station": {
+  "facts": {
+   "hours": "10:00~20:00 (상점) · 식당가 11:00~22:00 · 옥상 10:00~22:00 · 연말연시 변동",
+   "fee": "가게마다 다름"
+  },
+  "src": [
+   [
+    "JR 하카타시티 공식 — 営業時間",
+    "https://www.jrhakatacity.com/information/hours/"
+   ],
+   [
+    "후쿠오카현 관광 공식 — JR博多シティ(アミュプラザ) (확인 2026.11.21)",
+    "https://www.crossroadfukuoka.jp/spot/11396"
+   ],
+   [
+    "후쿠오카현 관광 공식 — JR 하카타시티 츠바메노 모리 히로바 (확인 2026.11.21)",
+    "https://www.crossroadfukuoka.jp/kr/spot/11835"
+   ],
+   [
+    "일본 관광청 — 消費税免税店サイト 旅行者向け特設ページ (확인 2026.11.21)",
+    "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html"
+   ]
+  ],
+  "checked": "2026-12-27"
  },
  "gn_gyeongpoho": {
   "facts": {
@@ -215,6 +265,31 @@
    ]
   ],
   "checked": "2026-12-26"
+ },
+ "hk_symphony": {
+  "facts": {
+   "stay": "약 30분",
+   "when": "밤",
+   "access": "침사추이 홍콩문화센터 앞 물가 · 스타의 거리",
+   "hours": "20:00 시작 · 매일 밤 · 약 10분 (심포니 오브 라이츠)",
+   "fee": "무료"
+  },
+  "src": [
+   [
+    "스타의 거리 공식 — A Symphony of Lights",
+    "https://www.avenueofstars.com.hk/en/a-symphony-of-lights/"
+   ],
+   [
+    "홍콩 정부 관광국 — A Symphony of Lights FAQ",
+    "https://www.tourism.gov.hk/symphony/english/faqs/faqs.html"
+   ]
+  ],
+  "checked": "2026-12-27",
+  "k": 1,
+  "one": "빅토리아 하버 양쪽에서 매일 밤 열리는 빛과 음악 쇼입니다. 침사추이 물가와 완차이 골든 보히니아 광장 산책로에서 볼 수 있습니다.",
+  "tips": [
+   "태풍 3호 이상이나 적색·흑색 폭우 경보가 내리면 쉽니다."
+  ]
  },
  "incheon_wolmido": {
   "facts": {

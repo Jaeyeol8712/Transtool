@@ -1,6 +1,6 @@
 {
- "done": 1061,
- "todo": 2530,
+ "done": 1063,
+ "todo": 2528,
  "regions": {
   "jeonju": [
    {
@@ -5634,11 +5634,6 @@
     "guide": false
    },
    {
-    "id": "fk_dazaifust",
-    "name": "다자이후 오모테산도",
-    "guide": true
-   },
-   {
     "id": "fk_yanagawa",
     "name": "야나가와 뱃놀이",
     "guide": false
@@ -6742,11 +6737,6 @@
    {
     "id": "hk_knutsford",
     "name": "너츠포드 테라스",
-    "guide": true
-   },
-   {
-    "id": "hk_symphony",
-    "name": "빅토리아 하버 야경",
     "guide": true
    },
    {
