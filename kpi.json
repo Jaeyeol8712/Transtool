@@ -233,7 +233,7 @@
    "position": 5.8
   }
  ],
- "made": "2026-12-26T23:51:35.963Z",
+ "made": "2026-12-27T02:34:30.503Z",
  "range": "2026-12-20 ~ 2026-12-26",
  "prevRange": "2026-12-13 ~ 2026-12-19",
  "cur": {
@@ -2859,17 +2859,31 @@
    "20261227": [
     {
      "country": "South Korea",
-     "sessions": 13,
-     "users": 12,
-     "avgSec": 76,
-     "engRate": 46.2
+     "sessions": 19,
+     "users": 18,
+     "avgSec": 75,
+     "engRate": 52.6
     },
     {
      "country": "China",
-     "sessions": 8,
-     "users": 8,
+     "sessions": 11,
+     "users": 11,
      "avgSec": 0,
      "engRate": 0
+    },
+    {
+     "country": "Sweden",
+     "sessions": 2,
+     "users": 2,
+     "avgSec": 4,
+     "engRate": 50
+    },
+    {
+     "country": "United States",
+     "sessions": 2,
+     "users": 2,
+     "avgSec": 4,
+     "engRate": 50
     }
    ]
   },
@@ -2881,7 +2895,7 @@
     "device": "desktop",
     "browser": "Chrome",
     "screen": "1600x1600",
-    "sessions": 22,
+    "sessions": 25,
     "engaged": 0,
     "sec": 0
    },
@@ -2892,7 +2906,7 @@
     "device": "mobile",
     "browser": "Chrome",
     "screen": "412x915",
-    "sessions": 3,
+    "sessions": 4,
     "engaged": 0,
     "sec": 0
    },
@@ -2928,6 +2942,17 @@
     "sessions": 2,
     "engaged": 0,
     "sec": 0
+   },
+   {
+    "country": "United States",
+    "city": "Prineville",
+    "source": "facebook.com / referral",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "2000x2000",
+    "sessions": 2,
+    "engaged": 2,
+    "sec": 14
    },
    {
     "country": "United States",
@@ -3029,6 +3054,28 @@
     "sec": 0
    },
    {
+    "country": "Sweden",
+    "city": "Lulea",
+    "source": "facebook.com / referral",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "2000x2000",
+    "sessions": 1,
+    "engaged": 1,
+    "sec": 7
+   },
+   {
+    "country": "Sweden",
+    "city": "Lulea",
+    "source": "m.facebook.com / referral",
+    "device": "mobile",
+    "browser": "Chrome",
+    "screen": "412x915",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
     "country": "Taiwan",
     "city": "Zhongli District",
     "source": "m.search.naver.com / referral",
@@ -3071,17 +3118,6 @@
     "sessions": 1,
     "engaged": 0,
     "sec": 0
-   },
-   {
-    "country": "United States",
-    "city": "Prineville",
-    "source": "facebook.com / referral",
-    "device": "desktop",
-    "browser": "Chrome",
-    "screen": "2000x2000",
-    "sessions": 1,
-    "engaged": 1,
-    "sec": 7
    },
    {
     "country": "United States",
