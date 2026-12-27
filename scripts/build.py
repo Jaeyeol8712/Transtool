@@ -18,6 +18,7 @@
 """
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -2500,6 +2501,68 @@ def klink_event_line(rid, slug):
     return out
 
 
+# 2026-12-27 업무판 F35(대표 컨펌): 방문 많은 여행 글 10개로 시험 — 하루 코스에 작은 동선 그림과 '시간·요금 확인' 표시. 2주 뒤 넓힐지 여쭙는다
+COURSE_MAP = {"travel-yeosu.html", "travel-danang.html", "travel-okinawa.html", "travel-nhatrang.html", "travel-singapore.html", "travel-gyeongju.html", "travel-fukuoka.html", "travel-tokyo.html", "travel-muju.html", "travel-taebaek.html"}
+_CKJ = None
+
+
+def course_check(c, late, PBY):
+    """(날짜별 줄, 동선 그림, 확인 한 줄). 확인 기준은 K링크와 같다(klink/tools/checked.py). 그림은 좌표로만 그린 약도라 축척이 없다."""
+    global _CKJ
+    if _CKJ is None:
+        sys.path.insert(0, os.path.join("scripts", "klink", "tools")); import checked
+        _CKJ = checked.judge(".", os.path.join("scripts", "klink"))[0]
+    days = [[PBY[i] for i in d.get("ids", []) if i in PBY] for d in c["days"]]; days = [d for d in days if d]
+    pts = [x for d in days for x in d]; good = {x["id"]: _CKJ(x["id"]) for x in pts}
+    n, k = len(good), sum(good.values())
+    la, lo = [x["lat"] for x in pts], [x["lng"] for x in pts]; f = math.cos(math.radians(sum(la) / len(la)))
+    w, h = max((max(lo) - min(lo)) * f, 1e-4), max(max(la) - min(la), 1e-4); sc = min(300 / w, 130 / h)
+    ox, oy = (340 - w * sc) / 2, (170 - h * sc) / 2
+    xy = lambda x: ((x["lng"] - min(lo)) * f * sc + ox, (max(la) - x["lat"]) * sc + oy)
+    col = ["#1D4ED8", "#FF5500", "#0D1B3E", "#6B8AE8"]; g = ""; used = []; num = 0; rows = ""
+    for i, d in enumerate(days):
+        c_ = col[i % 4]; P_ = []
+        for x in d:                                              # 겹치는 점은 조금 비켜 그린다
+            a, b = xy(x)
+            for _ in range(12):
+                q = next((u for u in used if abs(u[0] - a) < 22 and abs(u[1] - b) < 22), None)
+                if not q: break
+                a += 12 if a >= q[0] else -12; b += 9 if b >= q[1] else -9
+            a, b = min(max(a, 14), 326), min(max(b, 14), 156); used.append((a, b)); P_.append((a, b))
+        if len(P_) > 1: g += f'<polyline points="{" ".join(f"{a:.0f},{b:.0f}" for a, b in P_)}" fill="none" stroke="{c_}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>'
+        li = []
+        for x, (a, b) in zip(d, P_):
+            num += 1; g += f'<circle cx="{a:.0f}" cy="{b:.0f}" r="11" fill="{c_}"/><text x="{a:.0f}" y="{b + 4.5:.0f}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">{num}</text>'
+            li.append(f'<span class="kx-s"><i style="background:{c_}">{num}</i>{esc(x["n"]["ko"])}' + ('<em title="시간·요금 확인함">✓</em>' if good[x["id"]] else "") + "</span>")
+        rows += f'<li><b>{i + 1 + (1 if late else 0)}일</b><span class="kx-ss">{"".join(li)}</span></li>'
+    svg = f'<svg class="kx-map" viewBox="0 0 340 170" role="img" aria-label="코스 동선 약도">{g}</svg><p class="kx-mn">번호 순서를 곧게 이은 약도예요. 실제 길과 달라요.</p>' if num > 1 else ""
+    ok = f'<p class="kx-ok">✓ {n}곳 모두 시간·요금 확인</p>' if k == n else f'<p class="kx-ok">✓ {n}곳 중 {k}곳 시간·요금 확인 · 나머지는 가기 전에 확인하세요</p>' if k else ""
+    return rows, svg, ok
+
+
+def course_embed(rid, name, term, svg, rows, ok, slug):
+    """2026-12-27 업무판 R28: 블로그에 붙이는 코스 카드(embed/course-<지역>.html, 검색 제외)와 코드 상자"""
+    t = f"{name} {term} 코스"; u = url_of(slug + ".html")
+    write(f"embed/course-{rid}.html", f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(t)} | {NAME}</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{u}">
+<link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
+<style>html body{{background:#fff!important;margin:0;padding:8px}}</style>
+</head>
+<body class="b"><section class="b-card kx" style="margin:0"><p class="kx-h">{esc(t)}</p>{svg}<ol class="kx-l">{rows}</ol>{ok}<a class="kx-btn" href="{SITE}/klink/?utm_source=embed&amp;utm_campaign=course-{rid}#course-{rid}-0" target="_blank" rel="noopener">이 코스 담기</a><a class="kx-btn2" href="{u}?utm_source=embed&amp;utm_campaign=course-{rid}" target="_blank" rel="noopener">{NAME}에서 자세히 보기 ›</a></section></body>
+</html>
+""")
+    n = rows.count("kx-s\"")
+    code = f'<iframe src="{SITE}/embed/course-{rid}.html" title="{t}" width="100%" height="{430 + 34 * n + 20 * rows.count("<li>")}" style="border:0;max-width:640px" loading="lazy"></iframe>\n<p style="font-size:14px">출처: <a href="{u}">{NAME} {t}</a></p>'
+    return (f'<details class="at-fold at-embed-f"><summary>내 블로그에 이 코스 넣기</summary><p>코드를 복사해 HTML 편집 화면에 붙여 넣으세요. 네이버 블로그는 코드를 막아 두어 링크로 공유하는 편이 좋습니다.</p>'
+            f'<div class="at-embed"><textarea id="embed-code" readonly rows="4" aria-label="퍼가기 코드">{esc(code)}</textarea><button type="button" class="at-copy" data-copy="embed-code">코드 복사</button></div></details>')
+
+
 def inject_klink_preview():
     """2026-12-17 대표 지시(샘플 확인 후 '적용해'): 지역 여행 글 요약 상자 아래 'K링크로 본 코스·예상 경비' 상자.
     K링크 추천 코스(첫 코스, #course-<지역>-0 과 같음)를 날짜별로 보이고, 국내는 입장료(places.json cost)와
@@ -2574,10 +2637,13 @@ def inject_klink_preview():
                                           '<span class="kx-p" role="group" aria-label="인원"><button type="button" aria-pressed="true" data-n="1">1명</button><button type="button" aria-pressed="false" data-n="2">2명</button><button type="button" aria-pressed="false" data-n="4">4명</button></span>'
                                           f'<small>{exc} 제외 · 예상값이라 실제와 다를 수 있어요</small></div>')
             cost = "" if ov else cost.replace('<p class="kx-note">예상값이라 실제와 다를 수 있어요. 요금은', '<p class="kx-note">요금은')
+            mp = okl = emb = ""
+            if f in COURSE_MAP:
+                r2, mp, okl = course_check(c, c.get("late"), PBY); rows = ("<li><b>1일</b><span>밤 도착</span></li>" if c.get("late") else "") + r2; emb = course_embed(rid, name, term, mp, rows, okl, slug)
             blk = (f'<!-- at:kprev --><section class="b-card kx" id="b-klink"><h2>K링크로 본 {esc(name)} {esc(term)} 코스{"" if ov else "·예상 경비"}</h2>'
-                   f'<ol class="kx-l">{rows}</ol>{short}{btn}'
+                   f'{mp}<ol class="kx-l">{rows}</ol>{okl}{short}{btn}'
                    f'<details class="kx-more"><summary>{"머무는 시간" if ov else "머무는 시간·요금"} 보기</summary>{"".join(days_html)}{cost}</details>'
-                   f'<a class="kx-btn2" href="/klink/#{rid}" data-klink-from="{slug}" data-klink-kind="region">{esc(name)} 장소 직접 고르기 ›</a></section><!-- /at:kprev -->\n')
+                   f'<a class="kx-btn2" href="/klink/#{rid}" data-klink-from="{slug}" data-klink-kind="region">{esc(name)} 장소 직접 고르기 ›</a>{emb}</section><!-- /at:kprev -->\n')
         blk = blk.replace("</section><!-- /at:kprev -->", klink_event_line(rid, slug) + "</section><!-- /at:kprev -->")
         _KTOP[f] = (f'<p class="b-ktop"><a href="/klink/#course-{rid}-0" data-klink-from="{slug}" data-klink-kind="top">{esc(name + " " if mini else "")}{esc(term)} 코스 담기 ›</a></p>')
         i = s.find("b-sum")

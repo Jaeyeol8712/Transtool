@@ -38,7 +38,7 @@ const CO_T = {
     op: { add: (p, o) => o.c > 1 ? `${p}など${o.c}か所を追加しました` : `${p}を追加しました`, del: (p, o) => o.c > 1 ? `${p}など${o.c}か所を外しました` : `${p}を外しました`, mv: (p, o) => `${p}を${o.d}日目に移しました`, ord: (p, o) => `${o.d}日目の順番を変えました`, date: () => '日付を変えました', ppl: () => '人数を変えました', stay: () => '宿を変えました', fix: () => '日程を確定しました', unfix: () => '確定を解除しました', new: () => '日程を作り直しました', etc: () => '日程を編集しました', undo: () => '変更を元に戻しました', make: () => '日程を作りました', join: () => '参加しました' } }
 };
 const coT = () => CO_T[S.lang] || CO_T.en;
-const coUrl = id => 'https://www.aroundtool.com/klink/?co=' + id;
+const coUrl = id => shBase() + '?co=' + id;
 const coName = v => String(v || '').replace(/[<>"'`&\\{}\[\]\n\r\t]/g, '').replace(/\s+/g, ' ').trim().slice(0, 10);
 const J = x => JSON.stringify(x === undefined ? null : x), cp = x => x === undefined ? undefined : JSON.parse(JSON.stringify(x));
 /* 이 기기에 기억: 링크마다 내 표시·이름·끝내기 열쇠 (최근 10개) */

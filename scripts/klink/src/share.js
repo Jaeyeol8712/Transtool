@@ -10,8 +10,10 @@ const SH_TXT = {
   ja: { img: '日程を画像で保存', imgDone: '日程の画像を保存しました', btn: '日程を保存・共有', busy: 'リンクを作成中…', title: '日程リンクができました', sub: 'このリンクでいつでも開き直せます。友だちに送ると同じ日程を見られます。', copy: 'リンクをコピー', share: '共有', copied: 'リンクをコピーしました', fail: 'リンクを作成できませんでした。少し後でもう一度お試しください。', many: '今日作成したリンクが多すぎます。明日もう一度お試しください。', loading: '共有された日程を読み込み中…', loaded: '共有された日程を読み込みました', missing: '日程が見つかりません。リンクを確認してください。', note: '編集して保存し直すと新しいリンクになります（元のリンクはそのまま）。' }
 };
 const shT = () => SH_TXT[S.lang] || SH_TXT.en;
+/* 2026-12-27 R29: 카톡에 지역 이름·사진이 보이게 여는 쪽(/klink/s/<지역>.html)을 거친다. 예전 링크(/klink/?trip=)도 그대로 열린다 */
+const shBase = () => { const p = S.plan && S.plan.days.flatMap(d => d.stops).find(x => x.id && PBY[x.id]), r = p && PBY[p.id].r; return 'https://www.aroundtool.com/klink/' + (S.lang === 'ko' && r && (GEO.sh || []).includes(r) ? 's/' + r + '.html' : ''); };
 const Share = {
-  url: id => 'https://www.aroundtool.com/klink/?trip=' + id,
+  url: id => shBase() + '?trip=' + id,
   snapshot() {
     const snap = { v: 1, lang: S.lang, trip: S.trip, saved: S.saved, order: S.order, stayOv: S.stayOv, course: S.course || null };
     { const my = {}; [...S.saved, ...(S.plan ? S.plan.days.flatMap(d => d.stops.map(s => s.id)) : [])].forEach(id => { if (id && S.my && S.my[id]) my[id] = S.my[id]; }); if (Object.keys(my).length) snap.my = my; }

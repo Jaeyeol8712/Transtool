@@ -134,6 +134,24 @@ if os.path.exists(_pj):
             _covers[_r] = {'src': '/' + _f, 'alt': _v.get('alt') or _v.get('caption') or '', 'by': _v.get('creator') or '', 'lic': ((lambda L: L if L.startswith(('CC', 'PD')) else 'CC ' + L)(str(_v.get('license', '')).upper()) + ' ' + str(_v.get('license_version') or '')).strip(), 'link': _v.get('foreign_landing_url')}
             break
 _g['covers'] = _covers
+# 2026-12-27 R29 카톡 등 공유 미리보기: 지역마다 이름·사진이 보이는 여는 쪽(klink/s/<지역>.html, 검색 제외). 여행 글에 사진이 있는 지역만
+import re as _re, html as _hh
+_top = os.path.dirname(os.path.dirname(os.path.abspath(out))); _sd = os.path.join(_top, 'klink', 's'); os.makedirs(_sd, exist_ok=True); _shr = []
+for _x in json.load(open(os.path.join(root, 'build', 'regions.json'), encoding='utf-8')):
+    _tf = os.path.join(_top, f"travel-{_x['id']}.html")
+    if not os.path.exists(_tf): continue
+    _m = _re.search(r'property="og:image" content="(https://www\.aroundtool\.com/assets/photos/[^"]+)"', open(_tf, encoding='utf-8').read())
+    if not _m: continue
+    _shr.append(_x['id']); _nm = _hh.escape(_x['name'])
+    open(os.path.join(_sd, _x['id'] + '.html'), 'w', encoding='utf-8').write(f'''<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{_nm} 여행 일정 | K링크</title><meta name="robots" content="noindex">
+<meta name="description" content="날짜별 장소와 이동 순서를 지도로 열어 보세요.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="어라운드툴 K링크"><meta property="og:title" content="{_nm} 여행 일정"><meta property="og:description" content="날짜별 장소와 이동 순서를 지도로 열어 보세요."><meta property="og:image" content="{_m.group(1)}"><meta name="twitter:card" content="summary_large_image">
+<script>location.replace('/klink/'+location.search+location.hash)</script></head>
+<body style="font-family:sans-serif;padding:24px"><p><a href="/klink/">K링크에서 일정 열기</a></p></body></html>
+''')
+_g['sh'] = _shr
 geo = json.dumps(_g, ensure_ascii=False, separators=(',', ':'))
 ovp = os.path.join(root, 'build', 'overseas.json')
 ov = _jm.dumps(_jm.load(open(ovp, encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) if os.path.exists(ovp) else 'null'

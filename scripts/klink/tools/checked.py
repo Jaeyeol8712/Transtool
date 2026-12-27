@@ -6,7 +6,8 @@ import json, os, re
 def _vague(s): return '확인' in s and not re.search(r'\d', re.sub(r'\([^)]*\)', '', s))
 
 
-def items(site, root):
+def judge(site, root):
+    """(ok 함수, 장소, 자료) — 여행 글의 확인 표시(build.py F35)도 같은 기준을 쓴다"""
     fx = open(os.path.join(root, 'src', 'facts.js'), encoding='utf-8').read()
     free = re.compile(re.search(r'const FREE_RX = /(.+?)/;', fx).group(1))
     P = {p['id']: p for p in json.load(open(os.path.join(root, 'build', 'places.json'), encoding='utf-8'))}
@@ -27,6 +28,11 @@ def items(site, root):
             return (v == p.get('fee') or not unk) and not _vague(v) and bool(re.search(r'\d|무료|마다|별도|없음', v))
         return p.get('cost', 0) > 0 or (p.get('cost') == 0 and not p.get('est'))
 
+    return ok, P, A
+
+
+def items(site, root):
+    ok, P, A = judge(site, root)
     out = []
     for r, g in A['regions'].items():
         cs = [c for c in g.get('courses') or [] if any(i in P for d in c['days'] for i in d['ids'])]
