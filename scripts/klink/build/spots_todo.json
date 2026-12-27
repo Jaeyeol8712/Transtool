@@ -6386,7 +6386,7 @@
    {
     "id": "tp_linjiang",
     "name": "린장제(통화) 야시장",
-    "guide": true
+    "guide": false
    },
    {
     "id": "tp_gongguan",

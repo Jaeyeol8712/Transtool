@@ -631,6 +631,7 @@ function legBetween(a, b, r) {
 function legRaw(a, b, r) {
   const km = hav(a, b);
   if (km < 0.05) return { mode: 'walk', min: 0, km: 0, cost: 0 };
+  if (km > 0.9 && inCar(r)) return { mode: 'own', min: km < 22 ? Math.round(6 + km * 1.3 * 1.9) : Math.round(10 + km * 1.3 * 1.25), km, cost: 0 };   /* 12-27 K75: 차로 간 여행은 여행지 안에서도 차로. 기름값·주차비는 직접 넣는다 */
   if (km <= 0.9) return { mode: 'walk', min: Math.max(4, Math.round(km * 1.25 / 4.5 * 60)), km, cost: 0 };
   if (REGIONS[r] && REGIONS[r].sub && km < 30) return { mode: 'subway', min: Math.round(10 + km * 1.25 * 2.1), km, cost: 1500 };
   if (km < 22) return { mode: 'taxi', min: Math.round(6 + km * 1.3 * 1.9), km, cost: Math.round((4800 + Math.max(0, km * 1.3 - 1.6) * 760) / 100) * 100, group: true };
@@ -654,6 +655,7 @@ function interRegion(a, b) {
 }
 /* 2026-12-27 K70 대표 컨펌: 국내 여행에서 내 자동차로 오가기(S.trip.car). 시간은 직선거리로만 어림(도로 1.25배, 평균 85km/h, 여유 15분). 제주·울릉도는 차로 바로 갈 수 없어 그대로 둔다 */
 const ownCar = r => !!(S.trip.car && tripAir().home && r && REGIONS[r] && !REGIONS[r].fly && r !== 'ulleungdo');
+const inCar = r => !!(S.trip.car && r && REGIONS[r] && !isOv(r) && r !== 'ulleungdo' && tripAir().home);
 const carMin = (a, b) => Math.round((hav(a, b) * 0.88 + 15) / 5) * 5;
 // airport <-> a point inside region r
 function airportLeg(code, pt, r) {

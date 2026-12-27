@@ -718,3 +718,17 @@
 
 /* 2026-12-24 R6: 끝난 행사 줄은 다음 빌드 전이라도 숨긴다(한국 날짜) */
 (function () { var d = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); [].forEach.call(document.querySelectorAll('.kx-ev[data-end]'), function (a) { if (a.getAttribute('data-end') < d) a.hidden = true; }); })();
+
+/* 2026-12-27 F36: 경비 계산기 → K링크. 누를 때 계산한 날수·인원·합계를 주소에 채운다(개인 정보 없음) */
+(function () {
+  var a = document.querySelector('a[data-klgo]'); if (!a) return;
+  var CITY = { '후쿠오카': 'fukuoka', '오사카': 'osaka', '도쿄': 'tokyo', '삿포로': 'sapporo', '오키나와': 'okinawa', '나고야': 'nagoya' }, num = function (s) { return +String(s || '').replace(/[^0-9]/g, '') || 0; };
+  var fill = function () {
+    var r = a.getAttribute('data-klgo'), n = 0, p = 0, w = 0, cap = document.getElementById('trip-cap');
+    if (cap) { var m = /^(\S+)\s+(\d+)박.*?(\d+)명/.exec(cap.textContent); if (m) { if (CITY[m[1]]) { r = CITY[m[1]]; a.querySelector('b').textContent = m[1] + ' 일정 만들기 ›'; } n = +m[2]; p = +m[3]; } var t = /합계[^~]*~\s*([\d,]+)원/.exec((document.getElementById('total-sub') || {}).textContent || ''); if (t) w = num(t[1]); }
+    else { [].forEach.call(document.querySelectorAll('.at-tool label[for]'), function (l) { var i = document.getElementById(l.htmlFor), v = i && num(i.value || (/\d+/.exec(i.placeholder || '') || [])[0]), x = l.textContent; if (!v) return; if (!p && /인원|성인/.test(x) && /명/.test(x)) p = v; if (!n && /박\)|숙박 ?(수|일)/.test(x)) n = v; });
+      var o = document.querySelector('.at-tool .result-value'); if (o && /원/.test(o.textContent) && !/~/.test(o.textContent)) w = num(o.textContent); }
+    if (n || p) a.href = '/klink/#go:' + r + ':' + Math.min(13, n) + ':' + (p || 2) + ':' + (w > 0 && w < 1e9 ? w : '');
+  };
+  a.addEventListener('pointerdown', fill); a.addEventListener('click', fill); if (document.getElementById('trip-cap')) { fill(); document.addEventListener('click', function () { setTimeout(fill, 0); }); }
+})();

@@ -34,6 +34,10 @@ SEASON_END = {"kerosene_heating_cost_calculator.html": "guide-year-end-tax-sched
 SEASON_CALC = {"week_number_calculator.html": "guide-holidays-2027.html", "gpa_calculator.html": "holiday_pay_calculator.html"}
 
 
+# 2026-12-27 F33: 방문이 없고 안쪽 링크도 2개 이하인 글로 가는 길. 이어 보기 마지막 하나만 같은 지역·주제의 그 글로 바꾼다(칸 수 그대로)
+BOOST = json.load(open(os.path.join(HERE, "link_boost.json"), encoding="utf-8")) if os.path.exists(os.path.join(HERE, "link_boost.json")) else {}
+
+
 def season(table, f):
     import datetime
     kst = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
@@ -193,7 +197,7 @@ class Next:
             add([g for g, cs in self.gl.items() if f[:-5] in cs], 2)
             add([g for g in self.P if self.P[g]["section"] == "guide" and f[:-5] in ((self.P[g].get("guide") or {}).get("tools") or [])], 2)
             add(self.like(f, "guide", 3), 3)
-        z = season(SEASON_END, f)
+        z = season(SEASON_END, f) or (BOOST.get(f) if s != "tools" else None)
         if z in self.P and z not in out and out:
             out[-1] = z
         return out
@@ -225,16 +229,21 @@ class Next:
         for q in pool:
             if q != f and q in self.P and q not in out and self.P[q]["section"] == "tools":
                 out.append(q)
-        z = season(SEASON_CALC, f)
+        z = season(SEASON_CALC, f) or BOOST.get(f)
         if z in self.P and z not in out[:3] and out:
             out[min(len(out), 3) - 1] = z
         if not out:
             return ""
         li = "".join(f'<li><a href="/{q}" data-nx="calc">{esc(self.name(q))}</a></li>' for q in out[:3])
-        return f'<!-- at:auto --><nav class="at-calc-next" aria-label="함께 쓰는 계산기"><p>함께 쓰는 계산기</p><ul>{li}</ul></nav><!-- /at:auto -->'
+        go = ""                                               # 2026-12-27 F36: 경비를 계산한 도시·날수·인원으로 K링크 일정 만들기(값은 assets/site.js 가 누를 때 채운다)
+        gr = "fukuoka" if f == "japan_travel_calculator.html" else r if r and "budget" in f else None
+        if gr and not self.R.get(gr, {}).get("off") and self.course.get(gr):
+            go = f'<a class="at-klgo" href="/klink/#course-{gr}-0" data-klgo="{gr}" data-track="klink-calc"><span>이 경비로 K링크에서</span><b>{esc(self.R[gr]["name"])} 일정 만들기 ›</b></a>'
+        return f'<!-- at:auto -->{go}<nav class="at-calc-next" aria-label="함께 쓰는 계산기"><p>함께 쓰는 계산기</p><ul>{li}</ul></nav><!-- /at:auto -->'
 
 
 def drop_calc(s):
+    s = re.sub(r'<a\b[^>]*class="[^"]*at-klgo[^"]*"[^>]*>.*?</a>', "", s, flags=re.S)
     s = re.sub(r'<nav\b[^>]*class="[^"]*at-calc-next[^"]*"[^>]*>.*?</nav>\n?', "", s, flags=re.S)
     return re.sub(r"<!-- at:auto -->\s*<!-- /at:auto -->\n?", "", s)
 

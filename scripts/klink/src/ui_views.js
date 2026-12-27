@@ -101,7 +101,7 @@ function autoItems(P) {
     /* 12-25 K55: 여행 글의 1인 예상과 같은 기준. 하루 두 끼로 세고, 일정에 식당이 모자라면 근처 식당 값을 더한다 */
     const eat = out.filter(x => x.d === k && x.cat === 'food').length, more = 2 - eat;
     if (!ov && more > 0 && d.stops.length) out.push({ key: `${k}:f:more`, cat: 'food', d: k, memo: S.lang === 'ko' ? `식사 ${more}끼 (근처 식당)` : catL('food'), amt: 12000 * more * n });
-    out.push({ key: `${k}:m`, cat: 'move', d: k, memo: S.lang === 'ko' ? '이동 (지하철·버스·택시·기차)' : catL('move'), amt: ov ? null : (Math.round(mv / 100) * 100 || null) });
+    out.push({ key: `${k}:m`, cat: 'move', d: k, memo: S.lang === 'ko' ? (inCar(d.r) ? '기름값·주차비' : '이동 (지하철·버스·택시·기차)') : catL('move'), amt: ov ? null : (Math.round(mv / 100) * 100 || null) });
     if (k < P.days.length - 1) out.push({ key: `${k}:s`, cat: 'stay', d: k, memo: S.lang === 'ko' ? `${rn(d.r)} 숙소 1박` : `${rn(d.r)} ${catL('stay')}`, amt: null }); });
   return out;
 }

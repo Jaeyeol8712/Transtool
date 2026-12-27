@@ -81,8 +81,9 @@ const AI_N = () => { try { return +localStorage.getItem('klink-ai-n') || 0; } ca
       ${S.ui.aiFail || S.ui.aiQ ? '' : `<div class="v3-eg" role="group" aria-label="이렇게 물어보세요">${AI_EG.map((x, i) => `<button type="button" data-act="aiEg" data-v="${i}">${esc(x)}</button>`).join('')}</div>`}
       ${S.ui.aiFail ? '<div class="v3-fail" role="alert"><b>떠몽이가 지금 답하지 못했어요</b><div><button type="button" class="btn ghost" data-act="v2go" data-v="map">지도에서 고르기</button><button type="button" class="btn ghost" data-act="v3Hot">인기 코스 보기</button></div></div>' : ''}
       <p class="v3-hint"${S.ui.aiFail ? ' hidden' : ''}><button type="button" data-act="v3Hot">${t ? `${esc(t.mbti)} 성향과 ` : ''}최근 인기 코스를 참고해요 <i aria-hidden="true">›</i></button>${AI_LOG_ON ? '<br>물어본 말은 이름 없이 저장해 추천을 다듬는 데 써요' : ''}</p>`;
+    const pk = S.aiRes || S.ui.aiFail ? '' : '<button type="button" class="pk-go" data-act="pasteOpen"><span>짜 둔 일정이 있나요?</span><b>붙여 넣고 확인하기 ›</b></button>';   /* 12-27 K73 */
     const cont = !S.aiRes && S.plan ? `<button type="button" class="v3-cont" data-act="toPlanTab"><span>이어서 보기</span><b>${esc([...new Set(S.plan.days.map(d => rn(d.r)))].join(' · '))} ${esc(nn(S.plan.days.length))}</b><i aria-hidden="true">›</i></button>` : '';
-    return `<div class="v3-home">${head}${hero}${body}${cont}</div>`;
+    return `<div class="v3-home">${head}${hero}${body}${cont}${pk}</div>`;
   };
 }
 /* 2026-12-25 K56 (대표 '좋아 바꾸고'): 무엇을 물을지 모르는 분을 위한 예시 — 누르면 바로 물어본다 */
@@ -160,6 +161,7 @@ const thS = x => S.lang === 'ko' ? (x.sub || '') : (x.days ? x.days.flat() : (x.
 function panelTheme(part) {
   const head = (typeof v2Head === 'function' ? v2Head() : '');
   if (!part && typeof EU !== 'undefined' && EU.all) return `<div class="v3-theme">${head}${euPage()}</div>`;   // 12-24 K41 다가오는 행사 모두 보기
+  if (!part && CK.on) return `<div class="v3-theme">${head}${ckPage()}</div>`;   // 12-27 K72 확인 끝난 코스
   if (!THEMES) { loadThemes().then(() => { if (S.ui.tab === 'theme') renderPanel(); }); return `<div class="v3-theme">${head}<h1 class="v2-h1 sm">${esc(TL().h)}</h1><p class="v3-load">${esc(TL().load)}</p></div>`; }
   /* 2026-12-22 대표: 인기 카드 하나는 크게, 그 아래는 늘어지지 않게 — 전체·국내·해외 + 테마로 나누고 작은 사진 타일 6개씩 */
   const side = x => x.region ? (isOv(x.region) ? 'abr' : 'dom') : (/국내/.test(x.title) ? 'dom' : '');
@@ -185,7 +187,7 @@ function panelTheme(part) {
   const pager = P > 1 ? `<nav class="v3-pg" aria-label="쪽 이동"><button type="button" data-act="v3ThemeP" data-v="${p - 1}" aria-label="이전 쪽" ${p <= 1 ? 'disabled' : ''}>‹</button>${nums.map(i => `<button type="button" data-act="v3ThemeP" data-v="${i}" class="${i === p ? 'on' : ''}" ${i === p ? 'aria-current="page"' : ''}>${i}</button>`).join('')}<button type="button" data-act="v3ThemeP" data-v="${p + 1}" aria-label="다음 쪽" ${p >= P ? 'disabled' : ''}>›</button></nav>` : '';
   const rg = q && !top ? REGION_IDS.find(r => REGIONS[r] && REGIONS[r].t.some(n => v3Nrm(n) === v3Nrm(q))) : null;
   const none = q ? `<div class="v3-tno"><b>${esc(TL().noQ(q))}</b><p>${esc(TL().noS)}</p>${TL().ask ? `<button type="button" class="btn" data-act="v3ThemeAsk">${esc(TL().ask)}</button>` : ''}${rg ? `<button type="button" class="btn ghost" data-act="region" data-v="${rg}">${esc(TL().map(rn(rg)))}</button>` : ''}</div>` : `<p class="v3-load">${esc(TL().no)}</p>`;
-  const body = `${seg}${top ? chips : ''}${!q && !cur && typeof euHome === 'function' ? euHome(g) : ''}
+  const body = `${seg}${top ? chips : ''}${!q && !cur && typeof euHome === 'function' ? euHome(g) : ''}${!q && !cur ? ckHome(g) : ''}
     ${top ? card(top) : none}
     ${rest.length ? `<h2 class="v3-h2">${esc(q ? TL().found(rest.length) : TL().other(rest.length))}</h2><div class="v3-tiles">${rest.slice((p - 1) * 6, p * 6).map(tile).join('')}</div>${pager}` : ''}`;
   if (part) return body;
@@ -404,7 +406,7 @@ function k3Top() {
     const card = x => { const d = noDate(x.trip) ? null : dleft(x), f = st(x) === 'fix', ph = phOf(x), pk = x.cur ? `준비물 ${a}/${b}` : '';
       const bd = (d != null && d >= 0 ? `D-${d === 0 ? 'DAY' : d} · ` : d != null && x.trip.end >= today ? '여행 중 · ' : '') + (f ? '정한 일정' : '짜는 중');
       const ask = S.ui.delAsk === x.id;
-      return `<div class="v3-tw${f ? ' has-ac' : ''}"><button type="button" class="v3-trip" data-act="v3Open" data-v="${esc(x.id)}"><span class="ph" style="${ph ? `background-image:url('${esc(ph)}')` : ''}"></span><span class="tx"><span class="bd ${f ? '' : 'tmp'}">${esc(bd)}</span><b>${esc(nm(x))}</b><small>${x.trip ? (noDate(x.trip) ? '날짜 안 정함' : esc(F.date(x.trip.start)) + ' – ' + esc(F.date(x.trip.end))) : ''}${pk ? `<i class="pk">${esc(pk)}</i>` : ''}</small></span><span class="go">›</span></button><button type="button" class="v3-del${ask ? ' ask' : ''}" data-act="v3Del" data-v="${esc(x.id)}" aria-label="${esc(nm(x))} 삭제">${ask ? '정말 삭제' : '삭제'}</button>${f ? `<div class="v3-tac"><button type="button" class="btn" data-act="v3Open" data-v="${esc(x.id)}">일정 보기</button><button type="button" class="btn ghost" data-act="v3TripPrep" data-v="${esc(x.id)}">준비물</button><button type="button" class="btn ghost" data-act="v3TripCal" data-v="${esc(x.id)}">달력에 넣기</button><button type="button" class="btn ghost" data-act="v3TripShare" data-v="${esc(x.id)}">공유</button></div>` : ''}</div>`; };
+      return `<div class="v3-tw${f ? ' has-ac' : ''}"><button type="button" class="v3-trip" data-act="v3Open" data-v="${esc(x.id)}"><span class="ph" style="${ph ? `background-image:url('${esc(ph)}')` : ''}"></span><span class="tx"><span class="bd ${f ? '' : 'tmp'}">${esc(bd)}</span><b>${esc(nm(x))}</b><small>${x.trip ? (noDate(x.trip) ? '날짜 안 정함' : esc(F.date(x.trip.start)) + ' – ' + esc(F.date(x.trip.end))) : ''}${pk ? `<i class="pk">${esc(pk)}</i>` : ''}</small></span><span class="go">›</span></button><button type="button" class="v3-del${ask ? ' ask' : ''}" data-act="v3Del" data-v="${esc(x.id)}" aria-label="${esc(nm(x))} 삭제">${ask ? '정말 삭제' : '삭제'}</button>${f ? `<div class="v3-tac"><button type="button" class="btn" data-act="v3Open" data-v="${esc(x.id)}">일정 보기</button><button type="button" class="btn ghost" data-act="v3TripPrep" data-v="${esc(x.id)}">준비물</button><button type="button" class="btn ghost" data-act="v3TripCal" data-v="${esc(x.id)}">달력에 넣기</button><button type="button" class="btn ghost" data-act="v3TripShare" data-v="${esc(x.id)}">공유</button><button type="button" class="btn ghost ck-w" data-act="preGo" data-v="${esc(x.id)}">${esc(ckT().pre)}</button></div>` : ''}</div>`; };
     /* 여행 달력 */
     const base = new Date(); base.setDate(1); base.setMonth(base.getMonth() + v3CalM());
     const Y = base.getFullYear(), M = base.getMonth(), first = new Date(Y, M, 1).getDay(), days = new Date(Y, M + 1, 0).getDate();
@@ -487,7 +489,7 @@ function v3Route() {
         ${tl || `<p class="v3-none">${ko ? '아직 장소가 없어요' : 'No places yet'}</p>`}
         <button type="button" class="v3-add" data-act="addStop" data-v="${k}">＋ ${esc(W[0])}</button>
         <div class="v3-xb">${isDesk() ? '' : xb('map', W[1])}${send ? xb('send', W[2]) : ''}${xb('more', W[3])}</div>
-        ${X === 'map' && !isDesk() ? '<div class="routebox inline" id="rbox"></div>' : X === 'send' ? send : X === 'more' ? `<div class="v3-xm"><button type="button" data-act="optDay" data-v="${k}">${esc(W[4])}</button><button type="button" data-act="expDay" data-v="${k}">${esc(W[5])}</button></div>` : ''}</section>`;
+        ${X === 'map' && !isDesk() ? '<div class="routebox inline" id="rbox"></div>' : X === 'send' ? send : X === 'more' ? `<div class="v3-xm"><button type="button" data-act="optDay" data-v="${k}">${esc(W[4])}</button><button type="button" data-act="expDay" data-v="${k}">${esc(W[5])}</button><button type="button" data-act="rainDay" data-v="${k}">${esc(ckT().rain)}</button></div>` : ''}</section>`;
     }).join('');
     const unsH = uns.length ? `<div class="sec" id="k-uns"><h3>${esc(W[7])}</h3></div>${[...old.querySelectorAll('.list')].filter(e => e.querySelector('[data-act="placeUns"],.prow')).map(e => e.outerHTML).join('')}` : '';
     const ban = all('.banner'), rt = R1 > 1 ? cut('.k-sum .route') : '';
