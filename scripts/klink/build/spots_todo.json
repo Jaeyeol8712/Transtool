@@ -5369,7 +5369,7 @@
    {
     "id": "ky_kitano",
     "name": "기타노 텐만구",
-    "guide": false
+    "guide": true
    },
    {
     "id": "ky_shimogamo",
@@ -5444,7 +5444,7 @@
    {
     "id": "ky_toji",
     "name": "도지",
-    "guide": false
+    "guide": true
    },
    {
     "id": "ky_aquarium",
