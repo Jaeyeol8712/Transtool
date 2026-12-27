@@ -887,3 +887,5 @@ from daily_1208 import GUIDES_1208  # noqa: E402  (2026-12-08 매일 콘텐츠: 
 GUIDES += GUIDES_1208
 from daily_1203 import GUIDES_1203  # noqa: E402  (2026-12-03 매일 콘텐츠: 사파 가는 법·가나자와 가는 법)
 GUIDES += GUIDES_1203
+import guides_boost_1227  # noqa: E402  (2026-12-27 업무판 R15: 연말정산 글 3개, 제목·주소 그대로)
+guides_boost_1227.apply(GUIDES)

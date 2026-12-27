@@ -28,6 +28,17 @@ SPOT = {"gwangjang-market": "seoul", "namdang": "hongseong", "sorae": "incheon",
 COUNTRY = {"japan": ["osaka", "tokyo", "fukuoka"], "vietnam": ["danang", "nhatrang", "hanoi"], "china": ["qingdao", "shanghai", "beijing"],
            "thailand": ["bangkok", "chiangmai"], "taiwan": ["taipei", "kaohsiung"], "philippines": ["cebu", "manila"]}
 
+# 2026-12-27 업무판 F30: 방문 많은 글의 이어 보기 하나만 연초 글로 바꾼다(칸 수는 그대로). UNTIL 이 지나면 저절로 돌아간다.
+SEASON_UNTIL = "2027-02-28"
+SEASON_END = {"kerosene_heating_cost_calculator.html": "guide-year-end-tax-schedule.html", "gas_bill_calculator.html": "guide-year-end-tax-schedule.html"}
+SEASON_CALC = {"week_number_calculator.html": "guide-holidays-2027.html", "gpa_calculator.html": "holiday_pay_calculator.html"}
+
+
+def season(table, f):
+    import datetime
+    kst = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
+    return table.get(f) if kst <= SEASON_UNTIL else None
+
 
 class Next:
     def __init__(self, pages, calcs, guide_links, trip_tools, indexable):
@@ -182,6 +193,9 @@ class Next:
             add([g for g, cs in self.gl.items() if f[:-5] in cs], 2)
             add([g for g in self.P if self.P[g]["section"] == "guide" and f[:-5] in ((self.P[g].get("guide") or {}).get("tools") or [])], 2)
             add(self.like(f, "guide", 3), 3)
+        z = season(SEASON_END, f)
+        if z in self.P and z not in out and out:
+            out[-1] = z
         return out
 
     def end_html(self, f):
@@ -211,6 +225,9 @@ class Next:
         for q in pool:
             if q != f and q in self.P and q not in out and self.P[q]["section"] == "tools":
                 out.append(q)
+        z = season(SEASON_CALC, f)
+        if z in self.P and z not in out[:3] and out:
+            out[min(len(out), 3) - 1] = z
         if not out:
             return ""
         li = "".join(f'<li><a href="/{q}" data-nx="calc">{esc(self.name(q))}</a></li>' for q in out[:3])

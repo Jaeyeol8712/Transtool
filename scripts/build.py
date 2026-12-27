@@ -794,6 +794,10 @@ for _f in ("travel-hanoi.html", "travel-bangkok.html", "travel-sapporo.html", "t
 # 2026-12-25 간판 글 보강: 타이어 제조일자·근무시간·시차 계산기, 실업급여 신청 방법 (블로그형)
 for _f in ("tire_date_calculator.html", "work_time_calculator.html", "time_difference_calculator.html", "guide-unemployment-benefit-application-steps.html"):
     PAGES[_f]["updated"] = "2026-12-25"
+# 2026-12-27 업무판 R15·R16(대표 컨펌): 연말정산 글 3개, 급여 계산기 4개 (블로그형, 제목·주소 그대로)
+for _f in ("guide-year-end-tax-schedule.html", "guide-year-end-tax-preview.html", "guide-year-end-tax-2026-changes.html",
+           "salary_calculator.html", "severance_calculator.html", "unemployment_benefit_calculator.html", "holiday_pay_calculator.html"):
+    PAGES[_f]["updated"] = "2026-12-27"
 
 FOOD = [p for p in PAGES.values() if p["section"] == "food"]
 FOOD_OK = [p for p in FOOD if not p["research"]]
