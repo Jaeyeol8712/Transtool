@@ -1,17 +1,17 @@
 {
  "yday": {
+  "date": "2026-12-27",
+  "users": 160,
+  "sessions": 166,
+  "views": 239,
+  "organic": 95
+ },
+ "yday0": {
   "date": "2026-12-26",
   "users": 117,
   "sessions": 122,
   "views": 147,
   "organic": 71
- },
- "yday0": {
-  "date": "2026-12-25",
-  "users": 91,
-  "sessions": 98,
-  "views": 335,
-  "organic": 62
  },
  "weeks": [
   {
@@ -88,74 +88,74 @@
    "key": "202652",
    "start": "2026-12-21",
    "end": "2026-12-27",
-   "done": false,
-   "users": 788,
-   "sessions": 870,
-   "views": 1453,
-   "organic": 526
+   "done": true,
+   "users": 943,
+   "sessions": 1036,
+   "views": 1692,
+   "organic": 620
   }
  ],
  "lastWeek": {
-  "range": "2026-12-14 ~ 2026-12-20",
-  "prevRange": "2026-12-07 ~ 2026-12-13",
+  "range": "2026-12-21 ~ 2026-12-27",
+  "prevRange": "2026-12-14 ~ 2026-12-20",
   "landing": [
    {
     "page": "/",
-    "sessions": 77
+    "sessions": 57
    },
    {
-    "page": "/travel-okinawa.html",
-    "sessions": 35
+    "page": "/kerosene_heating_cost_calculator.html",
+    "sessions": 39
    },
    {
-    "page": "(not set)",
+    "page": "/travel-danang.html",
     "sessions": 29
    },
    {
-    "page": "/travel-nhatrang.html",
-    "sessions": 18
-   },
-   {
-    "page": "/travel-yeosu.html",
-    "sessions": 18
+    "page": "/travel-okinawa.html",
+    "sessions": 29
    },
    {
     "page": "/week_number_calculator.html",
+    "sessions": 29
+   },
+   {
+    "page": "(not set)",
+    "sessions": 26
+   },
+   {
+    "page": "/klink",
+    "sessions": 22
+   },
+   {
+    "page": "/travel-nhatrang.html",
+    "sessions": 21
+   },
+   {
+    "page": "/travel-bangkok.html",
     "sessions": 18
    },
    {
-    "page": "/wind_chill_calculator.html",
+    "page": "/travel-hongkong.html",
     "sessions": 18
-   },
-   {
-    "page": "/gas_bill_calculator.html",
-    "sessions": 16
-   },
-   {
-    "page": "/travel-taebaek.html",
-    "sessions": 16
-   },
-   {
-    "page": "/shop-east-europe-3countries.html",
-    "sessions": 15
    }
   ],
   "channels": {
    "cur": {
+    "Organic Search": 620,
+    "Direct": 349,
+    "Organic Social": 48,
+    "AI Assistant": 12,
+    "Unassigned": 8,
+    "Referral": 4
+   },
+   "prev": {
     "Organic Search": 531,
     "Direct": 126,
     "Organic Social": 83,
     "Referral": 8,
     "AI Assistant": 6,
     "Unassigned": 4
-   },
-   "prev": {
-    "Organic Search": 434,
-    "Organic Social": 61,
-    "Direct": 56,
-    "AI Assistant": 10,
-    "Referral": 9,
-    "Unassigned": 2
    }
   }
  },
@@ -229,51 +229,46 @@
    "end": "2026-12-27",
    "complete": false,
    "clicks": 1,
-   "impressions": 46,
-   "position": 5.8
+   "impressions": 59,
+   "position": 4.8
   }
  ],
- "made": "2026-12-27T02:34:30.503Z",
- "range": "2026-12-20 ~ 2026-12-26",
- "prevRange": "2026-12-13 ~ 2026-12-19",
+ "made": "2026-12-27T23:51:45.507Z",
+ "range": "2026-12-21 ~ 2026-12-27",
+ "prevRange": "2026-12-14 ~ 2026-12-20",
  "cur": {
-  "users": 887,
-  "sessions": 980,
-  "views": 1600
+  "users": 943,
+  "sessions": 1036,
+  "views": 1692
  },
  "prev": {
-  "users": 660,
-  "sessions": 746,
-  "views": 1291
+  "users": 676,
+  "sessions": 759,
+  "views": 1285
  },
  "organic": {
-  "cur": 609,
-  "prev": 522
+  "cur": 620,
+  "prev": 531
  },
  "channels": {
   "cur": {
-   "Organic Search": 609,
-   "Direct": 302,
-   "Organic Social": 52,
-   "AI Assistant": 11,
-   "Unassigned": 7,
-   "Referral": 3
+   "Organic Search": 620,
+   "Direct": 349,
+   "Organic Social": 48,
+   "AI Assistant": 12,
+   "Unassigned": 8,
+   "Referral": 4
   },
   "prev": {
-   "Organic Search": 522,
-   "Direct": 113,
-   "Organic Social": 89,
-   "Referral": 11,
+   "Organic Search": 531,
+   "Direct": 126,
+   "Organic Social": 83,
+   "Referral": 8,
    "AI Assistant": 6,
    "Unassigned": 4
   }
  },
  "daily": [
-  {
-   "date": "20261129",
-   "users": 55,
-   "sessions": 61
-  },
   {
    "date": "20261130",
    "users": 48,
@@ -408,6 +403,11 @@
    "date": "20261226",
    "users": 117,
    "sessions": 122
+  },
+  {
+   "date": "20261227",
+   "users": 160,
+   "sessions": 166
   }
  ],
  "landing": [
@@ -416,64 +416,64 @@
    "sessions": 57
   },
   {
-   "page": "/week_number_calculator.html",
-   "sessions": 34
-  },
-  {
    "page": "/kerosene_heating_cost_calculator.html",
-   "sessions": 33
-  },
-  {
-   "page": "/travel-okinawa.html",
-   "sessions": 31
+   "sessions": 39
   },
   {
    "page": "/travel-danang.html",
    "sessions": 29
   },
   {
-   "page": "(not set)",
-   "sessions": 28
+   "page": "/travel-okinawa.html",
+   "sessions": 29
   },
   {
-   "page": "/klink",
+   "page": "/week_number_calculator.html",
+   "sessions": 29
+  },
+  {
+   "page": "(not set)",
    "sessions": 26
   },
   {
+   "page": "/klink",
+   "sessions": 22
+  },
+  {
    "page": "/travel-nhatrang.html",
-   "sessions": 20
+   "sessions": 21
   },
   {
-   "page": "/travel-asan.html",
-   "sessions": 19
+   "page": "/travel-bangkok.html",
+   "sessions": 18
   },
   {
-   "page": "/gpa_calculator.html",
-   "sessions": 17
+   "page": "/travel-hongkong.html",
+   "sessions": 18
   }
  ],
  "google": {
-  "range": "2026-12-18 ~ 2026-12-24",
+  "range": "2026-12-19 ~ 2026-12-25",
   "cur": {
    "clicks": 1,
    "impressions": 81,
-   "position": 11.296296296296296
+   "position": 7.604938271604938
   },
   "prev": {
    "clicks": 1,
-   "impressions": 72,
-   "position": 9.958333333333334
+   "impressions": 82,
+   "position": 11.012195121951219
   }
  },
  "ai": {
   "cur": {
-   "sessions": 13,
-   "users": 12,
+   "sessions": 14,
+   "users": 13,
    "sources": [
     {
      "name": "chatgpt.com",
-     "sessions": 11,
-     "users": 10
+     "sessions": 12,
+     "users": 11
     },
     {
      "name": "perplexity",
@@ -483,13 +483,13 @@
    ]
   },
   "prev": {
-   "sessions": 16,
-   "users": 16,
+   "sessions": 14,
+   "users": 14,
    "sources": [
     {
      "name": "chatgpt.com",
-     "sessions": 13,
-     "users": 13
+     "sessions": 11,
+     "users": 11
     },
     {
      "name": "perplexity",
@@ -501,41 +501,41 @@
  },
  "klink": {
   "cur": {
-   "views": 119,
-   "users": 36,
-   "fromSite": 89,
-   "fromTravel": 28,
+   "views": 121,
+   "users": 38,
+   "fromSite": 92,
+   "fromTravel": 40,
    "events": {
     "klink_save": 31,
-    "klink_course": 16,
+    "klink_course": 20,
     "klink_plan": 11,
     "klink_prep": 8,
-    "klink_out": 19,
-    "klink_from_travel": 24,
+    "klink_out": 15,
+    "klink_from_travel": 38,
     "klink_share_create": 0,
     "klink_share_copy": 0,
     "klink_share_native": 0,
     "klink_plan_image": 0,
-    "klink_send": 1,
+    "klink_send": 3,
     "klink_nav": 0,
     "klink_req_send": 0
    },
    "flow": {
     "pick": {
-     "users": 24,
-     "count": 99
+     "users": 26,
+     "count": 97
     },
     "plan": {
-     "users": 23,
-     "count": 74
+     "users": 25,
+     "count": 72
     },
     "fix": {
-     "users": 3,
-     "count": 4
+     "users": 2,
+     "count": 2
     },
     "keep": {
-     "users": 1,
-     "count": 1
+     "users": 2,
+     "count": 3
     }
    },
    "use": {
@@ -548,30 +548,30 @@
      "count": 14
     },
     "event": {
-     "users": 2,
-     "count": 13
+     "users": 3,
+     "count": 15
     },
     "map": {
      "users": 2,
      "count": 4
     },
     "mbti": {
-     "users": 10,
-     "count": 24
+     "users": 9,
+     "count": 21
     }
    }
   },
   "prev": {
-   "views": 191,
-   "users": 28,
-   "fromSite": 141,
+   "views": 174,
+   "users": 26,
+   "fromSite": 137,
    "fromTravel": 8,
    "events": {
-    "klink_save": 84,
-    "klink_course": 5,
-    "klink_plan": 20,
+    "klink_save": 80,
+    "klink_course": 4,
+    "klink_plan": 18,
     "klink_prep": 0,
-    "klink_out": 24,
+    "klink_out": 28,
     "klink_from_travel": 4,
     "klink_share_create": 0,
     "klink_share_copy": 0,
@@ -583,16 +583,16 @@
    },
    "flow": {
     "pick": {
-     "users": 13,
-     "count": 106
+     "users": 11,
+     "count": 107
     },
     "plan": {
-     "users": 13,
-     "count": 42
+     "users": 11,
+     "count": 45
     },
     "fix": {
      "users": 2,
-     "count": 3
+     "count": 5
     },
     "keep": {
      "users": 1,
@@ -618,7 +618,7 @@
     },
     "mbti": {
      "users": 5,
-     "count": 13
+     "count": 16
     }
    }
   },
@@ -635,17 +635,6 @@
    "other"
   ],
   "daily": [
-   {
-    "date": "2026-12-20",
-    "google": 0,
-    "naver": 79,
-    "daum": 3,
-    "bing": 1,
-    "ai": 1,
-    "direct": 18,
-    "other": 9,
-    "total": 111
-   },
    {
     "date": "2026-12-21",
     "google": 0,
@@ -709,8 +698,19 @@
     "bing": 1,
     "ai": 5,
     "direct": 36,
-    "other": 15,
-    "total": 127
+    "other": 10,
+    "total": 122
+   },
+   {
+    "date": "2026-12-27",
+    "google": 0,
+    "naver": 92,
+    "daum": 2,
+    "bing": 1,
+    "ai": 2,
+    "direct": 64,
+    "other": 12,
+    "total": 173
    }
   ],
   "monthly": [
@@ -761,13 +761,13 @@
    {
     "month": "2026-12",
     "google": 4,
-    "naver": 1657,
-    "daum": 108,
-    "bing": 18,
-    "ai": 44,
-    "direct": 511,
-    "other": 202,
-    "total": 2544
+    "naver": 1748,
+    "daum": 110,
+    "bing": 19,
+    "ai": 46,
+    "direct": 575,
+    "other": 209,
+    "total": 2711
    }
   ],
   "note": "세션 기준. google·naver·daum·bing = 각 검색엔진(자연 검색), ai = ChatGPT·Perplexity 등, direct = 직접 방문, other = SNS·다른 사이트·광고"
@@ -775,12 +775,6 @@
  "gscDaily": {
   "note": "서치콘솔은 2~3일 늦게 집계",
   "daily": [
-   {
-    "date": "2026-12-13",
-    "impressions": 3,
-    "clicks": 0,
-    "position": 7.3
-   },
    {
     "date": "2026-12-14",
     "impressions": 3,
@@ -852,301 +846,294 @@
     "impressions": 13,
     "clicks": 0,
     "position": 1.2
+   },
+   {
+    "date": "2026-12-26",
+    "impressions": 10,
+    "clicks": 0,
+    "position": 10.2
    }
   ],
-  "topDate": "2026-12-25",
+  "topDate": "2026-12-26",
   "top": [
    {
     "page": "/",
     "impressions": 10,
     "clicks": 0,
-    "position": 1.3
-   },
-   {
-    "page": "/alcohol_calorie_calculator.html",
-    "impressions": 5,
-    "clicks": 0,
-    "position": 7.6
-   },
-   {
-    "page": "/bmi_calculator",
-    "impressions": 5,
-    "clicks": 0,
-    "position": 3
-   },
-   {
-    "page": "/camping_gear_calculator.html",
-    "impressions": 5,
-    "clicks": 0,
-    "position": 6.4
-   },
-   {
-    "page": "/coffee_spending_calculator.html",
-    "impressions": 5,
-    "clicks": 0,
-    "position": 9.8
-   },
-   {
-    "page": "/compound_calculator.html",
-    "impressions": 5,
-    "clicks": 0,
-    "position": 8.4
+    "position": 10.2
    },
    {
     "page": "/donation_tax_credit_calculator.html",
-    "impressions": 5,
+    "impressions": 7,
     "clicks": 0,
     "position": 4
    },
    {
-    "page": "/gas_bill_calculator.html",
-    "impressions": 5,
+    "page": "/alcohol_calorie_calculator.html",
+    "impressions": 6,
     "clicks": 0,
-    "position": 3.4
+    "position": 6.3
+   },
+   {
+    "page": "/bmi_calculator",
+    "impressions": 6,
+    "clicks": 0,
+    "position": 2
+   },
+   {
+    "page": "/camping_gear_calculator.html",
+    "impressions": 6,
+    "clicks": 0,
+    "position": 5.3
+   },
+   {
+    "page": "/coffee_spending_calculator.html",
+    "impressions": 6,
+    "clicks": 0,
+    "position": 9.3
+   },
+   {
+    "page": "/compound_calculator.html",
+    "impressions": 6,
+    "clicks": 0,
+    "position": 8.3
+   },
+   {
+    "page": "/gas_bill_calculator.html",
+    "impressions": 6,
+    "clicks": 0,
+    "position": 3
    },
    {
     "page": "/grave_weeding_calculator.html",
-    "impressions": 4,
+    "impressions": 6,
     "clicks": 0,
-    "position": 8
+    "position": 7.3
    },
    {
-    "page": "/jongno.html",
-    "impressions": 4,
+    "page": "/pet_age_calculator.html",
+    "impressions": 5,
     "clicks": 0,
-    "position": 4.5
+    "position": 8.6
    }
   ]
  },
  "naverTop": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "note": "네이버는 노출수를 제공하는 API가 없어 GA4 네이버 유입 세션(클릭) 기준",
   "top": [
    {
-    "page": "/shop-food-waste-disposer.html",
-    "sessions": 7,
+    "page": "/kerosene_heating_cost_calculator.html",
+    "sessions": 8,
     "users": 7
    },
    {
-    "page": "/kerosene_heating_cost_calculator.html",
-    "sessions": 6,
+    "page": "/travel-nhatrang.html",
+    "sessions": 7,
     "users": 6
    },
    {
-    "page": "/travel-bangkok.html",
+    "page": "/travel-chuncheon.html",
     "sessions": 4,
     "users": 4
    },
    {
-    "page": "/travel-nhatrang.html",
-    "sessions": 4,
-    "users": 3
-   },
-   {
-    "page": "/travel-okinawa.html",
-    "sessions": 4,
-    "users": 4
-   },
-   {
-    "page": "/wind_chill_calculator.html",
-    "sessions": 4,
-    "users": 4
-   },
-   {
-    "page": "/travel-fukuoka.html",
+    "page": "/gas_bill_calculator.html",
     "sessions": 3,
     "users": 3
    },
    {
-    "page": "/",
-    "sessions": 2,
-    "users": 1
+    "page": "/japan_travel_calculator.html",
+    "sessions": 3,
+    "users": 3
    },
    {
-    "page": "/gpa_calculator.html",
+    "page": "/travel-okinawa.html",
+    "sessions": 3,
+    "users": 3
+   },
+   {
+    "page": "/travel-singapore.html",
+    "sessions": 3,
+    "users": 3
+   },
+   {
+    "page": "/yeonsu-bapjip.html",
+    "sessions": 3,
+    "users": 3
+   },
+   {
+    "page": "",
     "sessions": 2,
     "users": 2
    },
    {
-    "page": "/travel-danang.html",
+    "page": "/",
     "sessions": 2,
     "users": 2
    }
   ]
  },
  "keyClicks": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "total": {
    "clicks": 2,
    "users": 2
   },
   "rows": [
    {
-    "page": "/shop-dunoen-ps-maxplus.html",
-    "link": "cta-dunoen-ps-maxplus-pop",
-    "source": "daum / organic",
-    "keyword": "포스파티딜세린85 추천",
-    "device": "mobile",
-    "city": "Seoul",
-    "browser": "Android Webview",
-    "hour": "07",
-    "clicks": 1
-   },
-   {
-    "page": "/shop-pulio-neck-shoulder-tapping.html",
-    "link": "cta-pulio-neck-shoulder-tapping-top",
+    "page": "/shop-navien-water-mat.html",
+    "link": "cta-navien-water-mat-pop",
     "source": "m.search.naver.com / referral",
     "keyword": "(검색어 미전달)",
     "device": "mobile",
     "city": "Seoul",
-    "browser": "Samsung Internet",
-    "hour": "09",
+    "browser": "Whale Browser",
+    "hour": "08",
+    "clicks": 1
+   },
+   {
+    "page": "/shop-navien-water-mat.html",
+    "link": "cta-navien-water-mat-pop",
+    "source": "m.search.naver.com / referral",
+    "keyword": "(검색어 미전달)",
+    "device": "mobile",
+    "city": "Buan-gun",
+    "browser": "Whale Browser",
+    "hour": "13",
     "clicks": 1
    }
   ]
  },
  "logins": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "note": "story_login_start(로그인 버튼 누름) 기준. 실제 가입 완료 수 아님",
   "daily": [
-   {
-    "date": "20261220",
-    "events": 2,
-    "users": 1
-   },
    {
     "date": "20261223",
     "events": 3,
     "users": 2
+   },
+   {
+    "date": "20261227",
+    "events": 2,
+    "users": 1
    }
   ],
   "byMethod": [
    {
-    "date": "20261220",
-    "method": "(not set)",
-    "events": 2
-   },
-   {
     "date": "20261223",
     "method": "(not set)",
     "events": 3
+   },
+   {
+    "date": "20261227",
+    "method": "google",
+    "events": 1
+   },
+   {
+    "date": "20261227",
+    "method": "kakao",
+    "events": 1
    }
   ]
  },
  "directDetail": {
-  "date": "2026-12-26",
-  "total": 37,
+  "date": "2026-12-27",
+  "total": 68,
   "landing": [
    {
-    "name": "/guide-four-insurance-rates-2026.html",
-    "sessions": 8
-   },
-   {
-    "name": "/travel-hongkong.html",
+    "name": "/",
     "sessions": 3
    },
    {
-    "name": "/",
+    "name": "/jongno-michelin-bukchon.html",
     "sessions": 2
    },
    {
-    "name": "/travel-pyeongchang.html",
+    "name": "/danyang_trip_budget_calculator.html",
     "sessions": 2
    },
    {
-    "name": "/guide-busan-shimonoseki-ferry.html",
+    "name": "/eworld_ticket_family_calculator.html",
+    "sessions": 2
+   },
+   {
+    "name": "/seoul-winter-hansik.html",
+    "sessions": 2
+   },
+   {
+    "name": "/taiwan_dollar_taipei_budget_calculator.html",
+    "sessions": 2
+   },
+   {
+    "name": "/airport_departure_time_calculator.html",
     "sessions": 1
    },
    {
-    "name": "/guide-kuala-lumpur-airport-to-city.html",
-    "sessions": 1
-   },
-   {
-    "name": "/mbti-travel-test.html",
-    "sessions": 1
-   },
-   {
-    "name": "/season-sangju-gotgam.html",
+    "name": "/airport_transport_compare_calculator.html",
     "sessions": 1
    }
   ],
   "device": [
    {
     "name": "desktop",
-    "sessions": 34
+    "sessions": 67
    },
    {
     "name": "mobile",
-    "sessions": 3
+    "sessions": 1
    }
   ],
   "browser": [
    {
     "name": "Chrome",
-    "sessions": 35
-   },
-   {
-    "name": "Samsung Internet",
-    "sessions": 2
+    "sessions": 68
    }
   ],
   "city": [
    {
     "name": "Beijing",
-    "sessions": 14
+    "sessions": 41
    },
    {
     "name": "",
-    "sessions": 9
-   },
-   {
-    "name": "Seoul",
-    "sessions": 6
-   },
-   {
-    "name": "Muju-gun",
-    "sessions": 3
+    "sessions": 10
    },
    {
     "name": "Seongnam-si",
-    "sessions": 3
+    "sessions": 6
    },
    {
-    "name": "Incheon",
+    "name": "Wuhan",
+    "sessions": 2
+   },
+   {
+    "name": "Xilingol League",
+    "sessions": 2
+   },
+   {
+    "name": "Seoul",
+    "sessions": 2
+   },
+   {
+    "name": "Aubervilliers",
     "sessions": 1
    },
    {
-    "name": "Guri-si",
+    "name": "Hangzhou",
     "sessions": 1
    }
   ],
   "visitor": [
    {
     "name": "new",
-    "sessions": 37
+    "sessions": 68
    }
   ],
   "rows": [
    {
-    "page": "/guide-four-insurance-rates-2026.html",
-    "device": "desktop",
-    "browser": "Chrome",
-    "city": "Seoul",
-    "visitor": "new",
-    "sessions": 4,
-    "users": 4
-   },
-   {
-    "page": "/guide-four-insurance-rates-2026.html",
-    "device": "desktop",
-    "browser": "Chrome",
-    "city": "Muju-gun",
-    "visitor": "new",
-    "sessions": 3,
-    "users": 3
-   },
-   {
-    "page": "/travel-hongkong.html",
+    "page": "/jongno-michelin-bukchon.html",
     "device": "desktop",
     "browser": "Chrome",
     "city": "",
@@ -1156,33 +1143,132 @@
    },
    {
     "page": "/",
-    "device": "mobile",
-    "browser": "Samsung Internet",
-    "city": "Incheon",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "",
     "visitor": "new",
     "sessions": 1,
     "users": 1
    },
    {
     "page": "/",
-    "device": "mobile",
-    "browser": "Samsung Internet",
-    "city": "Seoul",
-    "visitor": "new",
-    "sessions": 1,
-    "users": 1
-   },
-   {
-    "page": "/guide-busan-shimonoseki-ferry.html",
     "device": "desktop",
     "browser": "Chrome",
-    "city": "Guri-si",
+    "city": "Aubervilliers",
     "visitor": "new",
     "sessions": 1,
     "users": 1
    },
    {
-    "page": "/guide-four-insurance-rates-2026.html",
+    "page": "/",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Hangzhou",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/airport_departure_time_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/airport_transport_compare_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/caffeine_intake_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/christmas_gift_budget_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/danyang_trip_budget_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/danyang_trip_budget_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Wuhan",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/eworld_ticket_family_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/eworld_ticket_family_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Xilingol League",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/exercise_met_calorie_calculator.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/guide-annual-leave-promotion.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/guide-boiler-pipe-cleaning.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/guide-car-acquisition-tax.html",
     "device": "desktop",
     "browser": "Chrome",
     "city": "",
@@ -1191,7 +1277,7 @@
     "users": 1
    },
    {
-    "page": "/guide-kuala-lumpur-airport-to-city.html",
+    "page": "/guide-incheon-airport-arrival-time.html",
     "device": "desktop",
     "browser": "Chrome",
     "city": "Beijing",
@@ -1200,16 +1286,7 @@
     "users": 1
    },
    {
-    "page": "/mbti-travel-test.html",
-    "device": "mobile",
-    "browser": "Chrome",
-    "city": "Seoul",
-    "visitor": "new",
-    "sessions": 1,
-    "users": 1
-   },
-   {
-    "page": "/season-sangju-gotgam.html",
+    "page": "/guide-japan-travel-budget.html",
     "device": "desktop",
     "browser": "Chrome",
     "city": "Beijing",
@@ -1218,34 +1295,7 @@
     "users": 1
    },
    {
-    "page": "/season-seogwipo-olle-market-food.html",
-    "device": "desktop",
-    "browser": "Chrome",
-    "city": "Beijing",
-    "visitor": "new",
-    "sessions": 1,
-    "users": 1
-   },
-   {
-    "page": "/season-tongyeong-jungang-market-food.html",
-    "device": "desktop",
-    "browser": "Chrome",
-    "city": "Beijing",
-    "visitor": "new",
-    "sessions": 1,
-    "users": 1
-   },
-   {
-    "page": "/sokcho.html",
-    "device": "desktop",
-    "browser": "Chrome",
-    "city": "Beijing",
-    "visitor": "new",
-    "sessions": 1,
-    "users": 1
-   },
-   {
-    "page": "/travel-andong.html",
+    "page": "/guide-kimjang-timing-2026.html",
     "device": "desktop",
     "browser": "Chrome",
     "city": "",
@@ -1254,7 +1304,7 @@
     "users": 1
    },
    {
-    "page": "/travel-bali-tourist-levy.html",
+    "page": "/guide-korean-age-rules.html",
     "device": "desktop",
     "browser": "Chrome",
     "city": "Beijing",
@@ -1263,7 +1313,7 @@
     "users": 1
    },
    {
-    "page": "/travel-bangkok-wat-arun.html",
+    "page": "/jeju-seogwipo-cafe.html",
     "device": "desktop",
     "browser": "Chrome",
     "city": "Beijing",
@@ -1272,7 +1322,61 @@
     "users": 1
    },
    {
-    "page": "/travel-danang.html",
+    "page": "/mapo.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/season-cheongju-food.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/season-incheon-food.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/season-inje-yongdae-hwangtae.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/season-jeju-hallabong.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/season-mangwon-market-food.html",
+    "device": "desktop",
+    "browser": "Chrome",
+    "city": "Beijing",
+    "visitor": "new",
+    "sessions": 1,
+    "users": 1
+   },
+   {
+    "page": "/seongdong-michelin.html",
     "device": "desktop",
     "browser": "Chrome",
     "city": "Seongnam-si",
@@ -1281,34 +1385,7 @@
     "users": 1
    },
    {
-    "page": "/travel-danyang-skywalk.html",
-    "device": "desktop",
-    "browser": "Chrome",
-    "city": "Beijing",
-    "visitor": "new",
-    "sessions": 1,
-    "users": 1
-   },
-   {
-    "page": "/travel-fukuoka.html",
-    "device": "desktop",
-    "browser": "Chrome",
-    "city": "",
-    "visitor": "new",
-    "sessions": 1,
-    "users": 1
-   },
-   {
-    "page": "/travel-gunsan-seonyudo.html",
-    "device": "desktop",
-    "browser": "Chrome",
-    "city": "Beijing",
-    "visitor": "new",
-    "sessions": 1,
-    "users": 1
-   },
-   {
-    "page": "/travel-hongkong.html",
+    "page": "/seoul-junggu-michelin.html",
     "device": "desktop",
     "browser": "Chrome",
     "city": "Seongnam-si",
@@ -1317,82 +1394,10 @@
     "users": 1
    },
    {
-    "page": "/travel-jeju-hallasan-yeongsil.html",
-    "device": "desktop",
-    "browser": "Chrome",
-    "city": "Beijing",
-    "visitor": "new",
-    "sessions": 1,
-    "users": 1
-   },
-   {
-    "page": "/travel-jeju.html",
-    "device": "desktop",
-    "browser": "Chrome",
-    "city": "Beijing",
-    "visitor": "new",
-    "sessions": 1,
-    "users": 1
-   },
-   {
-    "page": "/travel-mokpo.html",
-    "device": "desktop",
-    "browser": "Chrome",
-    "city": "Beijing",
-    "visitor": "new",
-    "sessions": 1,
-    "users": 1
-   },
-   {
-    "page": "/travel-pocheon.html",
+    "page": "/seoul-winter-gukbap.html",
     "device": "desktop",
     "browser": "Chrome",
     "city": "",
-    "visitor": "new",
-    "sessions": 1,
-    "users": 1
-   },
-   {
-    "page": "/travel-pyeongchang.html",
-    "device": "desktop",
-    "browser": "Chrome",
-    "city": "",
-    "visitor": "new",
-    "sessions": 1,
-    "users": 1
-   },
-   {
-    "page": "/travel-pyeongchang.html",
-    "device": "desktop",
-    "browser": "Chrome",
-    "city": "Seongnam-si",
-    "visitor": "new",
-    "sessions": 1,
-    "users": 1
-   },
-   {
-    "page": "/travel-singapore.html",
-    "device": "desktop",
-    "browser": "Chrome",
-    "city": "Beijing",
-    "visitor": "new",
-    "sessions": 1,
-    "users": 1
-   },
-   {
-    "page": "/travel-tongyeong.html",
-    "device": "desktop",
-    "browser": "Chrome",
-    "city": "",
-    "visitor": "new",
-    "sessions": 1,
-    "users": 1
-   },
-   {
-    "page": "/ulsan_trip_budget_calculator.html",
-    "device": "desktop",
-    "browser": "Chrome",
-    "city": "Beijing",
     "visitor": "new",
     "sessions": 1,
     "users": 1
@@ -1402,13 +1407,6 @@
  "people": {
   "note": "bot = 직접 유입·PC·해외·바로 나간 방문(추정). people = 전체 방문 - bot",
   "daily": [
-   {
-    "date": "20261220",
-    "sessions": 111,
-    "users": 101,
-    "bot": 3,
-    "people": 108
-   },
    {
     "date": "20261221",
     "sessions": 131,
@@ -1450,21 +1448,21 @@
     "users": 117,
     "bot": 14,
     "people": 108
+   },
+   {
+    "date": "20261227",
+    "sessions": 166,
+    "users": 160,
+    "bot": 46,
+    "people": 120
    }
   ]
  },
  "signups": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "note": "Supabase 회원 DB 기준 가입 완료(한국 날짜)",
-  "totalMembers": 4,
+  "totalMembers": 5,
   "daily": [
-   {
-    "date": "2026-12-20",
-    "kakao": 0,
-    "google": 0,
-    "other": 0,
-    "total": 0
-   },
    {
     "date": "2026-12-21",
     "kakao": 0,
@@ -1506,18 +1504,25 @@
     "google": 0,
     "other": 0,
     "total": 0
+   },
+   {
+    "date": "2026-12-27",
+    "kakao": 0,
+    "google": 1,
+    "other": 0,
+    "total": 1
    }
   ]
  },
  "dwell": {
-  "range": "2026-12-20 ~ 2026-12-26",
+  "range": "2026-12-21 ~ 2026-12-27",
   "note": "평균 참여시간(초)=사용자 1명당 화면을 보고 있던 시간. 글 단위는 세션 5 이상만",
   "site": {
-   "users": 885,
-   "sessions": 980,
-   "avgSec": 52,
-   "engRate": 52.1,
-   "bounce": 47.9
+   "users": 942,
+   "sessions": 1036,
+   "avgSec": 51,
+   "engRate": 50.1,
+   "bounce": 49.9
   },
   "pages": [
    {
@@ -1537,15 +1542,7 @@
     "bounce": 80
    },
    {
-    "page": "/guide-yufuin-from-fukuoka.html",
-    "users": 9,
-    "sessions": 9,
-    "avgSec": 1,
-    "engRate": 11.1,
-    "bounce": 88.9
-   },
-   {
-    "page": "/japan_accommodation_tax_calculator.html",
+    "page": "/mileage_value_calculator.html",
     "users": 6,
     "sessions": 6,
     "avgSec": 1,
@@ -1553,12 +1550,20 @@
     "bounce": 83.3
    },
    {
-    "page": "/mileage_value_calculator.html",
-    "users": 7,
-    "sessions": 7,
-    "avgSec": 2,
-    "engRate": 14.3,
-    "bounce": 85.7
+    "page": "/guide-yufuin-from-fukuoka.html",
+    "users": 10,
+    "sessions": 10,
+    "avgSec": 3,
+    "engRate": 20,
+    "bounce": 80
+   },
+   {
+    "page": "/overseas_atm_fee_calculator.html",
+    "users": 5,
+    "sessions": 5,
+    "avgSec": 3,
+    "engRate": 40,
+    "bounce": 60
    },
    {
     "page": "/guide-four-insurance-rates-2026.html",
@@ -1578,67 +1583,67 @@
    },
    {
     "page": "/travel-pocheon.html",
-    "users": 5,
-    "sessions": 5,
-    "avgSec": 6,
-    "engRate": 20,
-    "bounce": 80
-   },
-   {
-    "page": "/tools.html",
     "users": 6,
-    "sessions": 7,
-    "avgSec": 8,
-    "engRate": 100,
-    "bounce": 0
+    "sessions": 6,
+    "avgSec": 6,
+    "engRate": 16.7,
+    "bounce": 83.3
    },
    {
     "page": "/food.html",
-    "users": 6,
-    "sessions": 6,
+    "users": 8,
+    "sessions": 9,
+    "avgSec": 7,
+    "engRate": 88.9,
+    "bounce": 11.1
+   },
+   {
+    "page": "/",
+    "users": 38,
+    "sessions": 67,
+    "avgSec": 8,
+    "engRate": 62.7,
+    "bounce": 37.3
+   },
+   {
+    "page": "/tools.html",
+    "users": 7,
+    "sessions": 9,
     "avgSec": 8,
     "engRate": 100,
     "bounce": 0
    },
    {
-    "page": "/",
-    "users": 36,
-    "sessions": 70,
-    "avgSec": 9,
-    "engRate": 70,
-    "bounce": 30
-   },
-   {
     "page": "/travel.html",
-    "users": 10,
-    "sessions": 11,
+    "users": 11,
+    "sessions": 12,
     "avgSec": 9,
     "engRate": 100,
     "bounce": 0
    },
    {
     "page": "/shop-food-waste-disposer.html",
-    "users": 11,
-    "sessions": 11,
-    "avgSec": 14,
-    "engRate": 27.3,
-    "bounce": 72.7
+    "users": 12,
+    "sessions": 12,
+    "avgSec": 13,
+    "engRate": 33.3,
+    "bounce": 66.7
    },
    {
     "page": "/shop-galaxy-s26-ultra.html",
-    "users": 5,
-    "sessions": 5,
-    "avgSec": 15,
-    "engRate": 60,
-    "bounce": 40
+    "users": 6,
+    "sessions": 6,
+    "avgSec": 14,
+    "engRate": 50,
+    "bounce": 50
    },
    {
-    "page": "/etc.html",
-    "users": 8,
-    "sessions": 14,
-    "avgSec": 17,
-    "engRate": 92.9,
-    "bounce": 7.1
+    "page": "/yeonsu-bapjip.html",
+    "users": 6,
+    "sessions": 7,
+    "avgSec": 18,
+    "engRate": 42.9,
+    "bounce": 57.1
    },
    {
     "page": "/travel-asan-onyang-oncheon.html",
@@ -1650,51 +1655,59 @@
    },
    {
     "page": "/travel-fukuoka.html",
-    "users": 17,
-    "sessions": 17,
+    "users": 18,
+    "sessions": 18,
     "avgSec": 19,
-    "engRate": 52.9,
-    "bounce": 47.1
+    "engRate": 55.6,
+    "bounce": 44.4
    },
    {
-    "page": "/travel-sapporo.html",
-    "users": 9,
-    "sessions": 10,
-    "avgSec": 20,
-    "engRate": 60,
-    "bounce": 40
+    "page": "/etc.html",
+    "users": 7,
+    "sessions": 13,
+    "avgSec": 19,
+    "engRate": 92.3,
+    "bounce": 7.7
    },
    {
-    "page": "/week_number_calculator.html",
-    "users": 33,
-    "sessions": 38,
-    "avgSec": 21,
-    "engRate": 44.7,
-    "bounce": 55.3
+    "page": "/shop-navien-water-mat.html",
+    "users": 5,
+    "sessions": 5,
+    "avgSec": 19,
+    "engRate": 80,
+    "bounce": 20
    },
    {
     "page": "/unit_converter.html",
+    "users": 6,
+    "sessions": 6,
+    "avgSec": 20,
+    "engRate": 33.3,
+    "bounce": 66.7
+   },
+   {
+    "page": "/travel-sapporo.html",
+    "users": 10,
+    "sessions": 11,
+    "avgSec": 21,
+    "engRate": 54.5,
+    "bounce": 45.5
+   },
+   {
+    "page": "/week_number_calculator.html",
+    "users": 28,
+    "sessions": 33,
+    "avgSec": 22,
+    "engRate": 45.5,
+    "bounce": 54.5
+   },
+   {
+    "page": "/travel-hanoi.html",
     "users": 5,
     "sessions": 5,
     "avgSec": 24,
-    "engRate": 40,
-    "bounce": 60
-   },
-   {
-    "page": "/travel-guam.html",
-    "users": 6,
-    "sessions": 6,
-    "avgSec": 26,
-    "engRate": 50,
-    "bounce": 50
-   },
-   {
-    "page": "/percent_calculator.html",
-    "users": 8,
-    "sessions": 8,
-    "avgSec": 27,
-    "engRate": 75,
-    "bounce": 25
+    "engRate": 60,
+    "bounce": 40
    },
    {
     "page": "/spell_checker",
@@ -1705,158 +1718,142 @@
     "bounce": 0
    },
    {
-    "page": "/yeonsu-bapjip.html",
-    "users": 4,
-    "sessions": 5,
+    "page": "/japan_accommodation_tax_calculator.html",
+    "users": 7,
+    "sessions": 7,
     "avgSec": 28,
-    "engRate": 60,
-    "bounce": 40
+    "engRate": 28.6,
+    "bounce": 71.4
    },
    {
-    "page": "/travel-taebaek.html",
-    "users": 9,
-    "sessions": 9,
-    "avgSec": 29,
-    "engRate": 77.8,
-    "bounce": 22.2
+    "page": "/travel-guam.html",
+    "users": 7,
+    "sessions": 7,
+    "avgSec": 28,
+    "engRate": 57.1,
+    "bounce": 42.9
    },
    {
-    "page": "/travel-singapore.html",
-    "users": 11,
-    "sessions": 11,
-    "avgSec": 38,
-    "engRate": 72.7,
-    "bounce": 27.3
+    "page": "/percent_calculator.html",
+    "users": 7,
+    "sessions": 7,
+    "avgSec": 30,
+    "engRate": 85.7,
+    "bounce": 14.3
    },
    {
-    "page": "/japan_travel_calculator.html",
-    "users": 11,
-    "sessions": 12,
-    "avgSec": 39,
-    "engRate": 33.3,
-    "bounce": 66.7
-   },
-   {
-    "page": "/travel-bangkok.html",
-    "users": 17,
-    "sessions": 19,
-    "avgSec": 41,
-    "engRate": 73.7,
-    "bounce": 26.3
+    "page": "/yeonsu-sul-anju.html",
+    "users": 5,
+    "sessions": 5,
+    "avgSec": 35,
+    "engRate": 40,
+    "bounce": 60
    },
    {
     "page": "/wind_chill_calculator.html",
     "users": 15,
     "sessions": 15,
-    "avgSec": 41,
-    "engRate": 73.3,
-    "bounce": 26.7
-   },
-   {
-    "page": "/travel-cebu.html",
-    "users": 11,
-    "sessions": 13,
-    "avgSec": 44,
-    "engRate": 92.3,
-    "bounce": 7.7
-   },
-   {
-    "page": "/gpa_calculator.html",
-    "users": 17,
-    "sessions": 18,
-    "avgSec": 45,
+    "avgSec": 36,
     "engRate": 66.7,
     "bounce": 33.3
    },
    {
-    "page": "/shop-east-europe-3countries.html",
-    "users": 11,
-    "sessions": 11,
-    "avgSec": 47,
-    "engRate": 63.6,
-    "bounce": 36.4
-   },
-   {
-    "page": "/tojeong_bigyeol_2027.html",
-    "users": 9,
-    "sessions": 9,
-    "avgSec": 53,
-    "engRate": 88.9,
-    "bounce": 11.1
-   },
-   {
-    "page": "/interior_calculator.html",
-    "users": 4,
-    "sessions": 5,
-    "avgSec": 53,
-    "engRate": 40,
-    "bounce": 60
+    "page": "/travel-bangkok.html",
+    "users": 17,
+    "sessions": 20,
+    "avgSec": 39,
+    "engRate": 70,
+    "bounce": 30
    },
    {
     "page": "/travel-taipei.html",
-    "users": 5,
-    "sessions": 5,
-    "avgSec": 54,
-    "engRate": 80,
-    "bounce": 20
-   },
-   {
-    "page": "/story/",
-    "users": 8,
-    "sessions": 19,
-    "avgSec": 56,
-    "engRate": 100,
-    "bounce": 0
-   },
-   {
-    "page": "/travel-chuncheon.html",
     "users": 7,
-    "sessions": 10,
-    "avgSec": 57,
-    "engRate": 60,
-    "bounce": 40
-   },
-   {
-    "page": "/travel-muju.html",
-    "users": 13,
-    "sessions": 14,
-    "avgSec": 58,
+    "sessions": 7,
+    "avgSec": 39,
     "engRate": 71.4,
     "bounce": 28.6
    },
    {
-    "page": "/travel-tokyo.html",
-    "users": 7,
-    "sessions": 7,
-    "avgSec": 61,
-    "engRate": 57.1,
-    "bounce": 42.9
+    "page": "/travel-singapore.html",
+    "users": 14,
+    "sessions": 15,
+    "avgSec": 40,
+    "engRate": 66.7,
+    "bounce": 33.3
+   },
+   {
+    "page": "/travel-cebu.html",
+    "users": 10,
+    "sessions": 12,
+    "avgSec": 42,
+    "engRate": 91.7,
+    "bounce": 8.3
    },
    {
     "page": "/travel-hongkong.html",
+    "users": 18,
+    "sessions": 19,
+    "avgSec": 43,
+    "engRate": 57.9,
+    "bounce": 42.1
+   },
+   {
+    "page": "/travel-yeosu.html",
+    "users": 13,
+    "sessions": 13,
+    "avgSec": 44,
+    "engRate": 69.2,
+    "bounce": 30.8
+   },
+   {
+    "page": "/travel-taebaek.html",
+    "users": 8,
+    "sessions": 8,
+    "avgSec": 45,
+    "engRate": 87.5,
+    "bounce": 12.5
+   },
+   {
+    "page": "/travel-chiangmai.html",
+    "users": 12,
+    "sessions": 13,
+    "avgSec": 48,
+    "engRate": 84.6,
+    "bounce": 15.4
+   },
+   {
+    "page": "/gpa_calculator.html",
     "users": 16,
     "sessions": 17,
-    "avgSec": 63,
-    "engRate": 58.8,
-    "bounce": 41.2
+    "avgSec": 49,
+    "engRate": 70.6,
+    "bounce": 29.4
+   },
+   {
+    "page": "/story/",
+    "users": 9,
+    "sessions": 17,
+    "avgSec": 49,
+    "engRate": 100,
+    "bounce": 0
+   },
+   {
+    "page": "/tojeong_bigyeol_2027.html",
+    "users": 6,
+    "sessions": 6,
+    "avgSec": 50,
+    "engRate": 100,
+    "bounce": 0
    }
   ],
   "landing": [
    {
     "page": "(not set)",
-    "users": 27,
-    "sessions": 28,
-    "avgSec": 1,
-    "engRate": 7.1,
-    "bounce": 92.9
-   },
-   {
-    "page": "/guide-yufuin-from-fukuoka.html",
-    "users": 9,
-    "sessions": 9,
-    "avgSec": 1,
-    "engRate": 11.1,
-    "bounce": 88.9
+    "users": 25,
+    "sessions": 26,
+    "avgSec": 0,
+    "engRate": 3.8,
+    "bounce": 96.2
    },
    {
     "page": "/guide-saipan-entry.html",
@@ -1867,12 +1864,20 @@
     "bounce": 88.9
    },
    {
+    "page": "/travel-pocheon.html",
+    "users": 6,
+    "sessions": 6,
+    "avgSec": 6,
+    "engRate": 16.7,
+    "bounce": 83.3
+   },
+   {
     "page": "/mileage_value_calculator.html",
-    "users": 7,
-    "sessions": 7,
-    "avgSec": 2,
-    "engRate": 14.3,
-    "bounce": 85.7
+    "users": 6,
+    "sessions": 6,
+    "avgSec": 1,
+    "engRate": 16.7,
+    "bounce": 83.3
    },
    {
     "page": "/japan_accommodation_tax_calculator.html",
@@ -1891,10 +1896,10 @@
     "bounce": 80
    },
    {
-    "page": "/travel-pocheon.html",
-    "users": 5,
-    "sessions": 5,
-    "avgSec": 6,
+    "page": "/guide-yufuin-from-fukuoka.html",
+    "users": 10,
+    "sessions": 10,
+    "avgSec": 3,
     "engRate": 20,
     "bounce": 80
    },
@@ -1907,26 +1912,26 @@
     "bounce": 75
    },
    {
-    "page": "/travel-pyeongchang.html",
-    "users": 9,
-    "sessions": 9,
-    "avgSec": 127,
+    "page": "/unit_converter.html",
+    "users": 6,
+    "sessions": 6,
+    "avgSec": 20,
     "engRate": 33.3,
     "bounce": 66.7
    },
    {
-    "page": "/japan_travel_calculator.html",
+    "page": "/travel-pyeongchang.html",
     "users": 11,
     "sessions": 11,
-    "avgSec": 26,
+    "avgSec": 109,
     "engRate": 36.4,
     "bounce": 63.6
    },
    {
-    "page": "/unit_converter.html",
+    "page": "/yeonsu-sul-anju.html",
     "users": 5,
     "sessions": 5,
-    "avgSec": 24,
+    "avgSec": 39,
     "engRate": 40,
     "bounce": 60
    },
@@ -1939,233 +1944,242 @@
     "bounce": 60
    },
    {
-    "page": "/week_number_calculator.html",
-    "users": 33,
-    "sessions": 34,
-    "avgSec": 21,
+    "page": "/yeonsu-bapjip.html",
+    "users": 5,
+    "sessions": 5,
+    "avgSec": 17,
+    "engRate": 40,
+    "bounce": 60
+   },
+   {
+    "page": "/overseas_atm_fee_calculator.html",
+    "users": 5,
+    "sessions": 5,
+    "avgSec": 3,
+    "engRate": 40,
+    "bounce": 60
+   },
+   {
+    "page": "/shop-galaxy-s26-ultra.html",
+    "users": 6,
+    "sessions": 6,
+    "avgSec": 14,
     "engRate": 50,
     "bounce": 50
+   },
+   {
+    "page": "/week_number_calculator.html",
+    "users": 28,
+    "sessions": 29,
+    "avgSec": 22,
+    "engRate": 51.7,
+    "bounce": 48.3
    },
    {
     "page": "/travel-fukuoka.html",
-    "users": 16,
-    "sessions": 16,
+    "users": 17,
+    "sessions": 17,
     "avgSec": 20,
-    "engRate": 50,
-    "bounce": 50
+    "engRate": 52.9,
+    "bounce": 47.1
+   },
+   {
+    "page": "/",
+    "users": 34,
+    "sessions": 57,
+    "avgSec": 79,
+    "engRate": 56.1,
+    "bounce": 43.9
    },
    {
     "page": "/travel-guam.html",
-    "users": 6,
-    "sessions": 6,
-    "avgSec": 26,
-    "engRate": 50,
-    "bounce": 50
-   },
-   {
-    "page": "/travel-tokyo.html",
     "users": 7,
     "sessions": 7,
-    "avgSec": 61,
+    "avgSec": 28,
     "engRate": 57.1,
     "bounce": 42.9
    },
    {
-    "page": "/shop-east-europe-3countries.html",
+    "page": "/gas_bill_calculator.html",
+    "users": 15,
+    "sessions": 15,
+    "avgSec": 83,
+    "engRate": 60,
+    "bounce": 40
+   },
+   {
+    "page": "/travel-sapporo.html",
     "users": 10,
     "sessions": 10,
-    "avgSec": 52,
+    "avgSec": 21,
     "engRate": 60,
     "bounce": 40
    },
    {
-    "page": "/shop-galaxy-s26-ultra.html",
+    "page": "/interior_calculator.html",
     "users": 5,
     "sessions": 5,
-    "avgSec": 15,
+    "avgSec": 104,
     "engRate": 60,
     "bounce": 40
    },
    {
-    "page": "/klink",
-    "users": 16,
-    "sessions": 26,
-    "avgSec": 278,
+    "page": "/travel-hanoi.html",
+    "users": 5,
+    "sessions": 5,
+    "avgSec": 24,
+    "engRate": 60,
+    "bounce": 40
+   },
+   {
+    "page": "/travel-hongkong.html",
+    "users": 18,
+    "sessions": 18,
+    "avgSec": 54,
+    "engRate": 61.1,
+    "bounce": 38.9
+   },
+   {
+    "page": "/japan_travel_calculator.html",
+    "users": 13,
+    "sessions": 13,
+    "avgSec": 100,
     "engRate": 61.5,
     "bounce": 38.5
    },
    {
-    "page": "/travel-hongkong.html",
-    "users": 16,
-    "sessions": 16,
-    "avgSec": 76,
-    "engRate": 62.5,
-    "bounce": 37.5
-   },
-   {
-    "page": "/travel-chuncheon.html",
-    "users": 7,
-    "sessions": 8,
-    "avgSec": 59,
-    "engRate": 62.5,
-    "bounce": 37.5
-   },
-   {
-    "page": "/",
-    "users": 32,
-    "sessions": 57,
-    "avgSec": 96,
-    "engRate": 63.2,
-    "bounce": 36.8
-   },
-   {
-    "page": "/gas_bill_calculator.html",
-    "users": 14,
-    "sessions": 14,
-    "avgSec": 104,
-    "engRate": 64.3,
-    "bounce": 35.7
-   },
-   {
-    "page": "/gpa_calculator.html",
-    "users": 16,
-    "sessions": 17,
-    "avgSec": 48,
-    "engRate": 64.7,
-    "bounce": 35.3
-   },
-   {
-    "page": "/travel-sapporo.html",
-    "users": 9,
-    "sessions": 9,
-    "avgSec": 20,
-    "engRate": 66.7,
-    "bounce": 33.3
-   },
-   {
-    "page": "/travel-tongyeong.html",
-    "users": 6,
-    "sessions": 6,
-    "avgSec": 108,
-    "engRate": 66.7,
-    "bounce": 33.3
-   },
-   {
-    "page": "/travel-gangneung.html",
-    "users": 6,
-    "sessions": 6,
-    "avgSec": 100,
-    "engRate": 66.7,
-    "bounce": 33.3
-   },
-   {
-    "page": "/travel-nhatrang.html",
-    "users": 18,
-    "sessions": 20,
-    "avgSec": 54,
-    "engRate": 70,
-    "bounce": 30
-   },
-   {
-    "page": "/kerosene_heating_cost_calculator.html",
-    "users": 32,
-    "sessions": 33,
-    "avgSec": 93,
-    "engRate": 72.7,
-    "bounce": 27.3
-   },
-   {
-    "page": "/travel-singapore.html",
-    "users": 11,
-    "sessions": 11,
-    "avgSec": 38,
-    "engRate": 72.7,
-    "bounce": 27.3
+    "page": "/klink",
+    "users": 13,
+    "sessions": 22,
+    "avgSec": 122,
+    "engRate": 63.6,
+    "bounce": 36.4
    },
    {
     "page": "/wind_chill_calculator.html",
     "users": 15,
     "sessions": 15,
-    "avgSec": 41,
-    "engRate": 73.3,
-    "bounce": 26.7
+    "avgSec": 36,
+    "engRate": 66.7,
+    "bounce": 33.3
+   },
+   {
+    "page": "/travel-tongyeong.html",
+    "users": 8,
+    "sessions": 9,
+    "avgSec": 92,
+    "engRate": 66.7,
+    "bounce": 33.3
+   },
+   {
+    "page": "/gpa_calculator.html",
+    "users": 15,
+    "sessions": 16,
+    "avgSec": 52,
+    "engRate": 68.8,
+    "bounce": 31.3
    },
    {
     "page": "/travel-yeosu.html",
-    "users": 16,
-    "sessions": 16,
-    "avgSec": 64,
-    "engRate": 75,
-    "bounce": 25
+    "users": 13,
+    "sessions": 13,
+    "avgSec": 44,
+    "engRate": 69.2,
+    "bounce": 30.8
    },
    {
-    "page": "/percent_calculator.html",
+    "page": "/travel-singapore.html",
+    "users": 14,
+    "sessions": 14,
+    "avgSec": 40,
+    "engRate": 71.4,
+    "bounce": 28.6
+   },
+   {
+    "page": "/travel-tokyo.html",
+    "users": 6,
+    "sessions": 7,
+    "avgSec": 155,
+    "engRate": 71.4,
+    "bounce": 28.6
+   },
+   {
+    "page": "/travel-gangneung.html",
+    "users": 7,
+    "sessions": 7,
+    "avgSec": 127,
+    "engRate": 71.4,
+    "bounce": 28.6
+   },
+   {
+    "page": "/travel-taipei.html",
+    "users": 7,
+    "sessions": 7,
+    "avgSec": 45,
+    "engRate": 71.4,
+    "bounce": 28.6
+   },
+   {
+    "page": "/kerosene_heating_cost_calculator.html",
+    "users": 36,
+    "sessions": 39,
+    "avgSec": 102,
+    "engRate": 71.8,
+    "bounce": 28.2
+   },
+   {
+    "page": "/travel-chuncheon.html",
+    "users": 10,
+    "sessions": 11,
+    "avgSec": 76,
+    "engRate": 72.7,
+    "bounce": 27.3
+   },
+   {
+    "page": "/shop-east-europe-3countries.html",
     "users": 8,
     "sessions": 8,
-    "avgSec": 27,
+    "avgSec": 63,
     "engRate": 75,
     "bounce": 25
    },
    {
     "page": "/travel-danang.html",
-    "users": 28,
+    "users": 29,
     "sessions": 29,
-    "avgSec": 78,
+    "avgSec": 82,
     "engRate": 75.9,
     "bounce": 24.1
    },
    {
-    "page": "/travel-muju.html",
-    "users": 13,
-    "sessions": 13,
-    "avgSec": 64,
-    "engRate": 76.9,
-    "bounce": 23.1
-   },
-   {
-    "page": "/travel-taebaek.html",
-    "users": 9,
-    "sessions": 9,
-    "avgSec": 29,
+    "page": "/travel-bangkok.html",
+    "users": 17,
+    "sessions": 18,
+    "avgSec": 39,
     "engRate": 77.8,
     "bounce": 22.2
    },
    {
-    "page": "/guide-interior-cost-by-pyeong.html",
-    "users": 5,
-    "sessions": 5,
-    "avgSec": 87,
-    "engRate": 80,
-    "bounce": 20
-   },
-   {
-    "page": "/travel-taipei.html",
-    "users": 5,
-    "sessions": 5,
-    "avgSec": 54,
-    "engRate": 80,
-    "bounce": 20
-   },
-   {
     "page": "/travel-gyeongju.html",
-    "users": 17,
-    "sessions": 17,
-    "avgSec": 100,
-    "engRate": 82.4,
-    "bounce": 17.6
-   },
-   {
-    "page": "/travel-bangkok.html",
-    "users": 17,
-    "sessions": 17,
-    "avgSec": 41,
-    "engRate": 82.4,
-    "bounce": 17.6
+    "users": 14,
+    "sessions": 14,
+    "avgSec": 97,
+    "engRate": 78.6,
+    "bounce": 21.4
    }
   ],
   "landingChannel": [
    {
     "page": "/travel-pyeongchang.html",
+    "channel": "Direct",
+    "users": 6,
+    "sessions": 6,
+    "avgSec": 0,
+    "engRate": 0,
+    "bounce": 100
+   },
+   {
+    "page": "/travel-hongkong.html",
     "channel": "Direct",
     "users": 5,
     "sessions": 5,
@@ -2176,11 +2190,11 @@
    {
     "page": "(not set)",
     "channel": "Organic Search",
-    "users": 24,
-    "sessions": 25,
-    "avgSec": 2,
-    "engRate": 8,
-    "bounce": 92
+    "users": 22,
+    "sessions": 23,
+    "avgSec": 0,
+    "engRate": 4.3,
+    "bounce": 95.7
    },
    {
     "page": "/shop-food-waste-disposer.html",
@@ -2246,281 +2260,272 @@
     "bounce": 60
    },
    {
-    "page": "/japan_travel_calculator.html",
+    "page": "/yeonsu-bapjip.html",
     "channel": "Organic Search",
-    "users": 6,
-    "sessions": 6,
-    "avgSec": 46,
-    "engRate": 50,
-    "bounce": 50
+    "users": 5,
+    "sessions": 5,
+    "avgSec": 17,
+    "engRate": 40,
+    "bounce": 60
    },
    {
-    "page": "/travel-guam.html",
+    "page": "/",
+    "channel": "Direct",
+    "users": 26,
+    "sessions": 39,
+    "avgSec": 59,
+    "engRate": 43.6,
+    "bounce": 56.4
+   },
+   {
+    "page": "/shop-galaxy-s26-ultra.html",
     "channel": "Organic Search",
     "users": 6,
     "sessions": 6,
-    "avgSec": 26,
+    "avgSec": 14,
     "engRate": 50,
     "bounce": 50
    },
    {
     "page": "/week_number_calculator.html",
     "channel": "Organic Search",
-    "users": 32,
-    "sessions": 33,
+    "users": 28,
+    "sessions": 29,
     "avgSec": 22,
-    "engRate": 51.5,
-    "bounce": 48.5
+    "engRate": 51.7,
+    "bounce": 48.3
    },
    {
-    "page": "/",
-    "channel": "Direct",
-    "users": 24,
-    "sessions": 40,
-    "avgSec": 83,
-    "engRate": 52.5,
-    "bounce": 47.5
-   },
-   {
-    "page": "/shop-east-europe-3countries.html",
+    "page": "/travel-guam.html",
     "channel": "Organic Search",
-    "users": 10,
-    "sessions": 10,
-    "avgSec": 52,
-    "engRate": 60,
-    "bounce": 40
-   },
-   {
-    "page": "/shop-galaxy-s26-ultra.html",
-    "channel": "Organic Search",
-    "users": 5,
-    "sessions": 5,
-    "avgSec": 15,
-    "engRate": 60,
-    "bounce": 40
-   },
-   {
-    "page": "/travel-fukuoka.html",
-    "channel": "Organic Search",
-    "users": 13,
-    "sessions": 13,
-    "avgSec": 24,
-    "engRate": 61.5,
-    "bounce": 38.5
+    "users": 7,
+    "sessions": 7,
+    "avgSec": 28,
+    "engRate": 57.1,
+    "bounce": 42.9
    },
    {
     "page": "/gas_bill_calculator.html",
     "channel": "Organic Search",
-    "users": 14,
-    "sessions": 14,
-    "avgSec": 104,
-    "engRate": 64.3,
-    "bounce": 35.7
+    "users": 15,
+    "sessions": 15,
+    "avgSec": 83,
+    "engRate": 60,
+    "bounce": 40
    },
    {
-    "page": "/gpa_calculator.html",
+    "page": "/travel-hanoi.html",
     "channel": "Organic Search",
-    "users": 16,
-    "sessions": 17,
-    "avgSec": 48,
-    "engRate": 64.7,
-    "bounce": 35.3
+    "users": 5,
+    "sessions": 5,
+    "avgSec": 24,
+    "engRate": 60,
+    "bounce": 40
    },
    {
     "page": "/travel-sapporo.html",
     "channel": "Organic Search",
     "users": 9,
     "sessions": 9,
-    "avgSec": 20,
+    "avgSec": 23,
     "engRate": 66.7,
     "bounce": 33.3
    },
    {
-    "page": "/travel-tokyo.html",
+    "page": "/gpa_calculator.html",
     "channel": "Organic Search",
-    "users": 6,
-    "sessions": 6,
-    "avgSec": 71,
-    "engRate": 66.7,
-    "bounce": 33.3
+    "users": 15,
+    "sessions": 16,
+    "avgSec": 52,
+    "engRate": 68.8,
+    "bounce": 31.3
    },
    {
     "page": "/klink",
     "channel": "Direct",
-    "users": 10,
-    "sessions": 18,
-    "avgSec": 76,
-    "engRate": 72.2,
-    "bounce": 27.8
-   },
-   {
-    "page": "/kerosene_heating_cost_calculator.html",
-    "channel": "Organic Search",
-    "users": 32,
-    "sessions": 33,
-    "avgSec": 93,
-    "engRate": 72.7,
-    "bounce": 27.3
-   },
-   {
-    "page": "/travel-nhatrang.html",
-    "channel": "Organic Search",
-    "users": 17,
-    "sessions": 19,
-    "avgSec": 58,
-    "engRate": 73.7,
-    "bounce": 26.3
+    "users": 9,
+    "sessions": 16,
+    "avgSec": 84,
+    "engRate": 68.8,
+    "bounce": 31.3
    },
    {
     "page": "/travel-yeosu.html",
     "channel": "Organic Search",
-    "users": 16,
-    "sessions": 16,
-    "avgSec": 64,
-    "engRate": 75,
-    "bounce": 25
-   },
-   {
-    "page": "/percent_calculator.html",
-    "channel": "Organic Search",
-    "users": 8,
-    "sessions": 8,
-    "avgSec": 27,
-    "engRate": 75,
-    "bounce": 25
-   },
-   {
-    "page": "/travel-muju.html",
-    "channel": "Organic Search",
     "users": 13,
     "sessions": 13,
-    "avgSec": 64,
-    "engRate": 76.9,
-    "bounce": 23.1
+    "avgSec": 44,
+    "engRate": 69.2,
+    "bounce": 30.8
    },
    {
     "page": "/wind_chill_calculator.html",
     "channel": "Organic Search",
     "users": 13,
     "sessions": 13,
-    "avgSec": 42,
-    "engRate": 76.9,
-    "bounce": 23.1
+    "avgSec": 37,
+    "engRate": 69.2,
+    "bounce": 30.8
+   },
+   {
+    "page": "/travel-fukuoka.html",
+    "channel": "Organic Search",
+    "users": 13,
+    "sessions": 13,
+    "avgSec": 26,
+    "engRate": 69.2,
+    "bounce": 30.8
+   },
+   {
+    "page": "/kerosene_heating_cost_calculator.html",
+    "channel": "Organic Search",
+    "users": 36,
+    "sessions": 39,
+    "avgSec": 86,
+    "engRate": 71.8,
+    "bounce": 28.2
    },
    {
     "page": "/travel-singapore.html",
     "channel": "Organic Search",
-    "users": 9,
-    "sessions": 9,
-    "avgSec": 41,
-    "engRate": 77.8,
-    "bounce": 22.2
+    "users": 12,
+    "sessions": 12,
+    "avgSec": 44,
+    "engRate": 75,
+    "bounce": 25
    },
    {
-    "page": "/travel-tongyeong.html",
+    "page": "/shop-east-europe-3countries.html",
     "channel": "Organic Search",
-    "users": 5,
-    "sessions": 5,
-    "avgSec": 130,
-    "engRate": 80,
-    "bounce": 20
-   },
-   {
-    "page": "/travel-gangneung.html",
-    "channel": "Organic Search",
-    "users": 5,
-    "sessions": 5,
-    "avgSec": 120,
-    "engRate": 80,
-    "bounce": 20
-   },
-   {
-    "page": "/guide-interior-cost-by-pyeong.html",
-    "channel": "Organic Search",
-    "users": 5,
-    "sessions": 5,
-    "avgSec": 87,
-    "engRate": 80,
-    "bounce": 20
-   },
-   {
-    "page": "/travel-taipei.html",
-    "channel": "Organic Search",
-    "users": 5,
-    "sessions": 5,
-    "avgSec": 54,
-    "engRate": 80,
-    "bounce": 20
-   },
-   {
-    "page": "/travel-gyeongju.html",
-    "channel": "Organic Search",
-    "users": 17,
-    "sessions": 17,
-    "avgSec": 100,
-    "engRate": 82.4,
-    "bounce": 17.6
+    "users": 8,
+    "sessions": 8,
+    "avgSec": 63,
+    "engRate": 75,
+    "bounce": 25
    },
    {
     "page": "/travel-bangkok.html",
     "channel": "Organic Search",
     "users": 17,
-    "sessions": 17,
-    "avgSec": 41,
-    "engRate": 82.4,
-    "bounce": 17.6
-   },
-   {
-    "page": "/travel-hongkong.html",
-    "channel": "Organic Search",
-    "users": 12,
-    "sessions": 12,
-    "avgSec": 102,
-    "engRate": 83.3,
-    "bounce": 16.7
+    "sessions": 18,
+    "avgSec": 39,
+    "engRate": 77.8,
+    "bounce": 22.2
    },
    {
     "page": "/travel-chuncheon.html",
     "channel": "Organic Search",
+    "users": 9,
+    "sessions": 10,
+    "avgSec": 84,
+    "engRate": 80,
+    "bounce": 20
+   },
+   {
+    "page": "/travel-pyeongchang.html",
+    "channel": "Organic Search",
+    "users": 5,
+    "sessions": 5,
+    "avgSec": 239,
+    "engRate": 80,
+    "bounce": 20
+   },
+   {
+    "page": "/travel-nhatrang.html",
+    "channel": "Organic Search",
+    "users": 19,
+    "sessions": 21,
+    "avgSec": 234,
+    "engRate": 81,
+    "bounce": 19
+   },
+   {
+    "page": "/travel-tokyo.html",
+    "channel": "Organic Search",
     "users": 5,
     "sessions": 6,
-    "avgSec": 83,
+    "avgSec": 186,
     "engRate": 83.3,
     "bounce": 16.7
    },
    {
-    "page": "/travel-danang.html",
+    "page": "/travel-gangneung.html",
     "channel": "Organic Search",
-    "users": 25,
-    "sessions": 26,
-    "avgSec": 87,
+    "users": 6,
+    "sessions": 6,
+    "avgSec": 148,
+    "engRate": 83.3,
+    "bounce": 16.7
+   },
+   {
+    "page": "/travel-taipei.html",
+    "channel": "Organic Search",
+    "users": 6,
+    "sessions": 6,
+    "avgSec": 53,
+    "engRate": 83.3,
+    "bounce": 16.7
+   },
+   {
+    "page": "/travel-gyeongju.html",
+    "channel": "Organic Search",
+    "users": 13,
+    "sessions": 13,
+    "avgSec": 104,
     "engRate": 84.6,
     "bounce": 15.4
    },
    {
-    "page": "/",
+    "page": "/travel-hongkong.html",
     "channel": "Organic Search",
-    "users": 9,
-    "sessions": 15,
-    "avgSec": 118,
-    "engRate": 86.7,
-    "bounce": 13.3
+    "users": 13,
+    "sessions": 13,
+    "avgSec": 75,
+    "engRate": 84.6,
+    "bounce": 15.4
    },
    {
     "page": "/travel-okinawa.html",
     "channel": "Organic Search",
-    "users": 31,
-    "sessions": 31,
-    "avgSec": 91,
-    "engRate": 87.1,
-    "bounce": 12.9
+    "users": 28,
+    "sessions": 28,
+    "avgSec": 92,
+    "engRate": 85.7,
+    "bounce": 14.3
    },
    {
-    "page": "/travel-taebaek.html",
+    "page": "/travel-tongyeong.html",
     "channel": "Organic Search",
-    "users": 8,
-    "sessions": 8,
-    "avgSec": 32,
+    "users": 6,
+    "sessions": 7,
+    "avgSec": 123,
+    "engRate": 85.7,
+    "bounce": 14.3
+   },
+   {
+    "page": "/guide-interior-cost-by-pyeong.html",
+    "channel": "Organic Search",
+    "users": 7,
+    "sessions": 7,
+    "avgSec": 80,
+    "engRate": 85.7,
+    "bounce": 14.3
+   },
+   {
+    "page": "/percent_calculator.html",
+    "channel": "Organic Search",
+    "users": 7,
+    "sessions": 7,
+    "avgSec": 31,
+    "engRate": 85.7,
+    "bounce": 14.3
+   },
+   {
+    "page": "/travel-asan.html",
+    "channel": "Organic Search",
+    "users": 16,
+    "sessions": 16,
+    "avgSec": 96,
     "engRate": 87.5,
     "bounce": 12.5
    }
@@ -2528,141 +2533,141 @@
   "topPages": [
    {
     "page": "/",
+    "users": 38,
+    "sessions": 67,
+    "avgSec": 8,
+    "engRate": 62.7,
+    "bounce": 37.3
+   },
+   {
+    "page": "/klink/",
+    "users": 37,
+    "sessions": 66,
+    "avgSec": 149,
+    "engRate": 87.9,
+    "bounce": 12.1
+   },
+   {
+    "page": "/kerosene_heating_cost_calculator.html",
     "users": 36,
-    "sessions": 70,
-    "avgSec": 9,
+    "sessions": 40,
+    "avgSec": 102,
     "engRate": 70,
     "bounce": 30
    },
    {
-    "page": "/klink/",
-    "users": 35,
-    "sessions": 67,
-    "avgSec": 144,
-    "engRate": 83.6,
-    "bounce": 16.4
-   },
-   {
     "page": "/week_number_calculator.html",
-    "users": 33,
-    "sessions": 38,
-    "avgSec": 21,
-    "engRate": 44.7,
-    "bounce": 55.3
-   },
-   {
-    "page": "/kerosene_heating_cost_calculator.html",
-    "users": 32,
-    "sessions": 34,
-    "avgSec": 93,
-    "engRate": 70.6,
-    "bounce": 29.4
-   },
-   {
-    "page": "/travel-okinawa.html",
-    "users": 31,
-    "sessions": 32,
-    "avgSec": 94,
-    "engRate": 84.4,
-    "bounce": 15.6
+    "users": 28,
+    "sessions": 33,
+    "avgSec": 22,
+    "engRate": 45.5,
+    "bounce": 54.5
    },
    {
     "page": "/travel-danang.html",
-    "users": 28,
+    "users": 29,
     "sessions": 31,
-    "avgSec": 74,
+    "avgSec": 79,
     "engRate": 74.2,
     "bounce": 25.8
    },
    {
-    "page": "/travel-asan.html",
-    "users": 19,
-    "sessions": 21,
-    "avgSec": 76,
-    "engRate": 81,
-    "bounce": 19
-   },
-   {
-    "page": "/travel-nhatrang.html",
-    "users": 18,
-    "sessions": 20,
-    "avgSec": 137,
-    "engRate": 70,
-    "bounce": 30
-   },
-   {
-    "page": "/travel-bangkok.html",
-    "users": 17,
-    "sessions": 19,
-    "avgSec": 41,
-    "engRate": 73.7,
-    "bounce": 26.3
-   },
-   {
-    "page": "/story/",
-    "users": 8,
-    "sessions": 19,
-    "avgSec": 56,
-    "engRate": 100,
-    "bounce": 0
-   },
-   {
-    "page": "/travel-gyeongju.html",
-    "users": 17,
-    "sessions": 18,
-    "avgSec": 97,
+    "page": "/travel-okinawa.html",
+    "users": 29,
+    "sessions": 30,
+    "avgSec": 86,
     "engRate": 83.3,
     "bounce": 16.7
    },
    {
-    "page": "/gpa_calculator.html",
-    "users": 17,
-    "sessions": 18,
-    "avgSec": 45,
-    "engRate": 66.7,
-    "bounce": 33.3
+    "page": "/travel-nhatrang.html",
+    "users": 19,
+    "sessions": 21,
+    "avgSec": 171,
+    "engRate": 81,
+    "bounce": 19
    },
    {
-    "page": "/gas_bill_calculator.html",
-    "users": 15,
-    "sessions": 17,
-    "avgSec": 97,
-    "engRate": 58.8,
-    "bounce": 41.2
+    "page": "/travel-bangkok.html",
+    "users": 17,
+    "sessions": 20,
+    "avgSec": 39,
+    "engRate": 70,
+    "bounce": 30
+   },
+   {
+    "page": "/travel-asan.html",
+    "users": 17,
+    "sessions": 19,
+    "avgSec": 73,
+    "engRate": 73.7,
+    "bounce": 26.3
    },
    {
     "page": "/travel-hongkong.html",
+    "users": 18,
+    "sessions": 19,
+    "avgSec": 43,
+    "engRate": 57.9,
+    "bounce": 42.1
+   },
+   {
+    "page": "/travel-fukuoka.html",
+    "users": 18,
+    "sessions": 18,
+    "avgSec": 19,
+    "engRate": 55.6,
+    "bounce": 44.4
+   },
+   {
+    "page": "/gas_bill_calculator.html",
     "users": 16,
     "sessions": 17,
-    "avgSec": 63,
+    "avgSec": 80,
     "engRate": 58.8,
     "bounce": 41.2
    },
    {
-    "page": "/travel-fukuoka.html",
-    "users": 17,
+    "page": "/gpa_calculator.html",
+    "users": 16,
     "sessions": 17,
-    "avgSec": 19,
-    "engRate": 52.9,
-    "bounce": 47.1
+    "avgSec": 49,
+    "engRate": 70.6,
+    "bounce": 29.4
+   },
+   {
+    "page": "/story/",
+    "users": 9,
+    "sessions": 17,
+    "avgSec": 49,
+    "engRate": 100,
+    "bounce": 0
+   },
+   {
+    "page": "/travel-singapore.html",
+    "users": 14,
+    "sessions": 15,
+    "avgSec": 40,
+    "engRate": 66.7,
+    "bounce": 33.3
    }
   ],
   "device": [
    {
     "name": "mobile",
-    "users": 453,
-    "sessions": 518,
-    "avgSec": 75,
-    "engRate": 68.5,
-    "bounce": 31.5
+    "users": 460,
+    "sessions": 525,
+    "avgSec": 79,
+    "engRate": 68.6,
+    "bounce": 31.4
    },
    {
     "name": "desktop",
-    "users": 425,
-    "sessions": 455,
-    "avgSec": 26,
-    "engRate": 33,
-    "bounce": 67
+    "users": 474,
+    "sessions": 504,
+    "avgSec": 24,
+    "engRate": 30.2,
+    "bounce": 69.8
    },
    {
     "name": "tablet",
@@ -2676,48 +2681,48 @@
   "channel": [
    {
     "name": "Organic Search",
-    "users": 559,
-    "sessions": 609,
-    "avgSec": 68,
-    "engRate": 71.8,
-    "bounce": 28.2
+    "users": 565,
+    "sessions": 620,
+    "avgSec": 76,
+    "engRate": 72.7,
+    "bounce": 27.3
    },
    {
     "name": "Direct",
-    "users": 263,
-    "sessions": 302,
-    "avgSec": 14,
-    "engRate": 17.9,
-    "bounce": 82.1
+    "users": 316,
+    "sessions": 349,
+    "avgSec": 12,
+    "engRate": 13.8,
+    "bounce": 86.2
    },
    {
     "name": "Organic Social",
-    "users": 51,
-    "sessions": 52,
+    "users": 47,
+    "sessions": 48,
     "avgSec": 2,
-    "engRate": 30.8,
-    "bounce": 69.2
+    "engRate": 29.2,
+    "bounce": 70.8
    },
    {
     "name": "AI Assistant",
-    "users": 10,
-    "sessions": 11,
-    "avgSec": 16,
-    "engRate": 27.3,
-    "bounce": 72.7
+    "users": 11,
+    "sessions": 12,
+    "avgSec": 18,
+    "engRate": 41.7,
+    "bounce": 58.3
    },
    {
     "name": "Unassigned",
-    "users": 7,
-    "sessions": 7,
-    "avgSec": 473,
-    "engRate": 14.3,
-    "bounce": 85.7
+    "users": 8,
+    "sessions": 8,
+    "avgSec": 141,
+    "engRate": 12.5,
+    "bounce": 87.5
    },
    {
     "name": "Referral",
-    "users": 3,
-    "sessions": 3,
+    "users": 4,
+    "sessions": 4,
     "avgSec": 2,
     "engRate": 0,
     "bounce": 100
@@ -2726,32 +2731,32 @@
   "visitor": [
    {
     "name": "new",
-    "users": 879,
-    "sessions": 880,
-    "avgSec": 48,
-    "engRate": 52.5,
-    "bounce": 47.5
+    "users": 936,
+    "sessions": 936,
+    "avgSec": 47,
+    "engRate": 50.3,
+    "bounce": 49.7
    },
    {
     "name": "returning",
-    "users": 55,
-    "sessions": 98,
-    "avgSec": 69,
-    "engRate": 50,
-    "bounce": 50
+    "users": 57,
+    "sessions": 94,
+    "avgSec": 74,
+    "engRate": 51.1,
+    "bounce": 48.9
    },
    {
-    "name": "(not set)",
+    "name": "",
     "users": 0,
-    "sessions": 3,
+    "sessions": 5,
     "avgSec": 0,
     "engRate": 0,
     "bounce": 100
    },
    {
-    "name": "",
+    "name": "(not set)",
     "users": 0,
-    "sessions": 1,
+    "sessions": 2,
     "avgSec": 0,
     "engRate": 0,
     "bounce": 100
@@ -2759,59 +2764,15 @@
   ]
  },
  "geo": {
-  "range": "2026-12-25 ~ 2026-12-27",
+  "range": "2026-12-26 ~ 2026-12-28",
   "byDate": {
-   "20261225": [
-    {
-     "country": "South Korea",
-     "sessions": 84,
-     "users": 77,
-     "avgSec": 95,
-     "engRate": 65.5
-    },
-    {
-     "country": "China",
-     "sessions": 5,
-     "users": 5,
-     "avgSec": 0,
-     "engRate": 0
-    },
-    {
-     "country": "United States",
-     "sessions": 5,
-     "users": 5,
-     "avgSec": 13,
-     "engRate": 40
-    },
-    {
-     "country": "Japan",
-     "sessions": 2,
-     "users": 2,
-     "avgSec": 97,
-     "engRate": 50
-    },
-    {
-     "country": "(not set)",
-     "sessions": 1,
-     "users": 1,
-     "avgSec": 279,
-     "engRate": 100
-    },
-    {
-     "country": "Ireland",
-     "sessions": 1,
-     "users": 1,
-     "avgSec": 0,
-     "engRate": 0
-    }
-   ],
    "20261226": [
     {
      "country": "South Korea",
      "sessions": 97,
      "users": 92,
      "avgSec": 80,
-     "engRate": 52.6
+     "engRate": 55.7
     },
     {
      "country": "China",
@@ -2859,24 +2820,24 @@
    "20261227": [
     {
      "country": "South Korea",
-     "sessions": 19,
-     "users": 18,
+     "sessions": 115,
+     "users": 106,
      "avgSec": 75,
-     "engRate": 52.6
+     "engRate": 63.5
     },
     {
      "country": "China",
-     "sessions": 11,
-     "users": 11,
+     "sessions": 45,
+     "users": 45,
      "avgSec": 0,
      "engRate": 0
     },
     {
      "country": "Sweden",
-     "sessions": 2,
-     "users": 2,
-     "avgSec": 4,
-     "engRate": 50
+     "sessions": 3,
+     "users": 3,
+     "avgSec": 5,
+     "engRate": 66.7
     },
     {
      "country": "United States",
@@ -2884,6 +2845,43 @@
      "users": 2,
      "avgSec": 4,
      "engRate": 50
+    },
+    {
+     "country": "France",
+     "sessions": 1,
+     "users": 1,
+     "avgSec": 0,
+     "engRate": 0
+    },
+    {
+     "country": "Japan",
+     "sessions": 1,
+     "users": 1,
+     "avgSec": 21,
+     "engRate": 100
+    }
+   ],
+   "20261228": [
+    {
+     "country": "China",
+     "sessions": 13,
+     "users": 13,
+     "avgSec": 0,
+     "engRate": 0
+    },
+    {
+     "country": "South Korea",
+     "sessions": 5,
+     "users": 5,
+     "avgSec": 53,
+     "engRate": 80
+    },
+    {
+     "country": "Thailand",
+     "sessions": 1,
+     "users": 1,
+     "avgSec": 12,
+     "engRate": 100
     }
    ]
   },
@@ -2895,7 +2893,7 @@
     "device": "desktop",
     "browser": "Chrome",
     "screen": "1600x1600",
-    "sessions": 25,
+    "sessions": 67,
     "engaged": 0,
     "sec": 0
    },
@@ -2912,36 +2910,36 @@
    },
    {
     "country": "China",
-    "city": "(not set)",
+    "city": "Wuhan",
     "source": "(direct) / (none)",
     "device": "desktop",
     "browser": "Chrome",
-    "screen": "375x812",
+    "screen": "1600x1600",
     "sessions": 2,
     "engaged": 0,
-    "sec": 0
+    "sec": 8
    },
    {
-    "country": "Ireland",
-    "city": "Dublin",
-    "source": "m.facebook.com / referral",
-    "device": "mobile",
+    "country": "China",
+    "city": "Xilingol League",
+    "source": "(direct) / (none)",
+    "device": "desktop",
     "browser": "Chrome",
-    "screen": "412x915",
+    "screen": "1600x1600",
     "sessions": 2,
     "engaged": 0,
-    "sec": 0
+    "sec": 5
    },
    {
-    "country": "United States",
-    "city": "Boardman",
+    "country": "Sweden",
+    "city": "Lulea",
     "source": "facebook.com / referral",
     "device": "desktop",
     "browser": "Chrome",
     "screen": "2000x2000",
     "sessions": 2,
-    "engaged": 0,
-    "sec": 0
+    "engaged": 2,
+    "sec": 14
    },
    {
     "country": "United States",
@@ -2966,19 +2964,8 @@
     "sec": 0
    },
    {
-    "country": "(not set)",
-    "city": "(not set)",
-    "source": "(direct) / (none)",
-    "device": "desktop",
-    "browser": "Chrome",
-    "screen": "1920x1080",
-    "sessions": 1,
-    "engaged": 1,
-    "sec": 279
-   },
-   {
     "country": "China",
-    "city": "Beijing",
+    "city": "",
     "source": "(direct) / (none)",
     "device": "desktop",
     "browser": "Chrome",
@@ -2989,7 +2976,7 @@
    },
    {
     "country": "China",
-    "city": "Sanya",
+    "city": "Hangzhou",
     "source": "(direct) / (none)",
     "device": "desktop",
     "browser": "Chrome",
@@ -3000,7 +2987,18 @@
    },
    {
     "country": "China",
-    "city": "Suzhou",
+    "city": "Shanghai",
+    "source": "(direct) / (none)",
+    "device": "mobile",
+    "browser": "Chrome",
+    "screen": "800x600",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "China",
+    "city": "Shenzhen",
     "source": "(direct) / (none)",
     "device": "desktop",
     "browser": "Chrome",
@@ -3011,25 +3009,58 @@
    },
    {
     "country": "China",
-    "city": "Xilingol League",
+    "city": "Zhuhai",
     "source": "(direct) / (none)",
     "device": "desktop",
     "browser": "Chrome",
-    "screen": "1600x1600",
+    "screen": "375x812",
     "sessions": 1,
     "engaged": 0,
-    "sec": 3
+    "sec": 0
+   },
+   {
+    "country": "France",
+    "city": "Aubervilliers",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "1280x800",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "Ireland",
+    "city": "Dublin",
+    "source": "m.facebook.com / referral",
+    "device": "mobile",
+    "browser": "Chrome",
+    "screen": "412x915",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
    },
    {
     "country": "Japan",
-    "city": "(not set)",
+    "city": "Chiyoda City",
     "source": "(direct) / (none)",
     "device": "desktop",
     "browser": "Chrome",
-    "screen": "1280x900",
+    "screen": "16384x16384",
     "sessions": 1,
     "engaged": 1,
-    "sec": 193
+    "sec": 0
+   },
+   {
+    "country": "Japan",
+    "city": "Chiyoda City",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "1910x993",
+    "sessions": 1,
+    "engaged": 1,
+    "sec": 21
    },
    {
     "country": "Japan",
@@ -3041,28 +3072,6 @@
     "sessions": 1,
     "engaged": 1,
     "sec": 11
-   },
-   {
-    "country": "Japan",
-    "city": "Chuo City",
-    "source": "m.search.naver.com / referral",
-    "device": "mobile",
-    "browser": "Whale Browser",
-    "screen": "412x1006",
-    "sessions": 1,
-    "engaged": 0,
-    "sec": 0
-   },
-   {
-    "country": "Sweden",
-    "city": "Lulea",
-    "source": "facebook.com / referral",
-    "device": "desktop",
-    "browser": "Chrome",
-    "screen": "2000x2000",
-    "sessions": 1,
-    "engaged": 1,
-    "sec": 7
    },
    {
     "country": "Sweden",
@@ -3087,6 +3096,17 @@
     "sec": 68
    },
    {
+    "country": "Thailand",
+    "city": "Chiang Mai",
+    "source": "m.search.naver.com / referral",
+    "device": "mobile",
+    "browser": "Whale Browser",
+    "screen": "339x735",
+    "sessions": 1,
+    "engaged": 1,
+    "sec": 12
+   },
+   {
     "country": "United States",
     "city": "Altoona",
     "source": "facebook.com / referral",
@@ -3096,39 +3116,6 @@
     "sessions": 1,
     "engaged": 0,
     "sec": 0
-   },
-   {
-    "country": "United States",
-    "city": "Forest City",
-    "source": "facebook.com / referral",
-    "device": "desktop",
-    "browser": "Chrome",
-    "screen": "2000x2000",
-    "sessions": 1,
-    "engaged": 1,
-    "sec": 7
-   },
-   {
-    "country": "United States",
-    "city": "Fort Worth",
-    "source": "m.facebook.com / referral",
-    "device": "mobile",
-    "browser": "Chrome",
-    "screen": "412x915",
-    "sessions": 1,
-    "engaged": 0,
-    "sec": 0
-   },
-   {
-    "country": "United States",
-    "city": "Wichita",
-    "source": "chatgpt.com / ai-assistant",
-    "device": "mobile",
-    "browser": "Samsung Internet",
-    "screen": "360x800",
-    "sessions": 1,
-    "engaged": 1,
-    "sec": 60
    },
    {
     "country": "Vietnam",
