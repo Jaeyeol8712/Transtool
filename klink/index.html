@@ -2183,6 +2183,8 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 .rh-cr{position:absolute;z-index:2;top:8px;right:10px;max-width:86%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--f5);color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .rh-cr a{color:#fff}
 @media (min-width:980px){.rh.rh-big{margin:18px 0 6px;border-radius:var(--r-md)}}
+/* 2026-12-27 K70 자동차로 오가기 */
+.t2-car{margin-bottom:10px}.k-bud2 .rows .t .k-carl{display:flex;gap:14px;margin-top:2px}.k-carl a{display:inline-flex;align-items:center;min-height:32px;color:#1D4ED8;font-size:var(--f4);font-weight:var(--w2);text-decoration:none}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>
@@ -2255,7 +2257,7 @@ const ICONS = {
   c_my: sv('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>'),
   c_fun: sv('<circle cx="12" cy="10" r="6.5"/><path d="M12 3.5v13M5.5 10h13M7.4 5.4l9.2 9.2M16.6 5.4l-9.2 9.2M9 21l3-4.5 3 4.5"/>')
 };
-const MODE_ICON = { walk: 'walk', subway: 'subway', taxi: 'taxi', car: 'taxi', rail: 'rail', flight: 'plane', airport: 'bus' };
+const MODE_ICON = { walk: 'walk', subway: 'subway', taxi: 'taxi', car: 'taxi', own: 'taxi', rail: 'rail', flight: 'plane', airport: 'bus' };
 
 </script>
 <script>
@@ -3276,18 +3278,23 @@ function interRegion(a, b) {
     const ride = Math.round((km / 780 * 60 + 35) / 5) * 5;
     return { mode: 'flight', min: ride + (A.cc === B.cc ? 110 : 190), ride, cost: 0, ov: true };
   }
+  if (ownCar(a) && ownCar(b)) { const ride = carMin(A, B); return { mode: 'own', min: ride, ride, cost: 0 }; }
   if (A.fly || B.fly) return { mode: 'flight', min: 70 + 100, ride: 70, cost: 70000 };
   let ride;
   if (a === 'seoul') ride = B.fromSeoul; else if (b === 'seoul') ride = A.fromSeoul;
   else ride = Math.round((hav(A, B) * 0.6 + 25) / 5) * 5;
   return { mode: 'rail', min: ride + 40, ride, cost: Math.round(ride * 360 / 100) * 100 };
 }
+/* 2026-12-27 K70 대표 컨펌: 국내 여행에서 내 자동차로 오가기(S.trip.car). 시간은 직선거리로만 어림(도로 1.25배, 평균 85km/h, 여유 15분). 제주·울릉도는 차로 바로 갈 수 없어 그대로 둔다 */
+const ownCar = r => !!(S.trip.car && tripAir().home && r && REGIONS[r] && !REGIONS[r].fly && r !== 'ulleungdo');
+const carMin = (a, b) => Math.round((hav(a, b) * 0.88 + 15) / 5) * 5;
 // airport <-> a point inside region r
 function airportLeg(code, pt, r) {
   const ap = AIRPORTS[code];
   if (ap.home) {   // 집 근처 역 ↔ 여행지: 같은 도시면 시내 이동, 제주는 항공, 나머지는 KTX·기차 (시간만 어림)
     if (ap.r === r) { const L = legBetween(ap, pt, r); return Object.assign({}, L, { home: true }); }
     const last = legBetween(REGIONS[r], pt, r);
+    if (ownCar(r) && !(ap.r && REGIONS[ap.r].fly)) return { mode: 'own', min: carMin(ap, pt), km: 0, cost: 0, via: true, home: true };
     if (REGIONS[r].fly || (ap.r && REGIONS[ap.r].fly)) return { mode: 'flight', min: 170 + last.min, km: 0, cost: 0, via: true, home: true };
     const ride = code === 'SEL' && REGIONS[r].fromSeoul ? REGIONS[r].fromSeoul : ap.r && REGIONS[ap.r] && r === 'seoul' && REGIONS[ap.r].fromSeoul ? REGIONS[ap.r].fromSeoul : Math.round((hav(ap, REGIONS[r]) * 0.6 + 25) / 5) * 5;
     return { mode: 'rail', min: ride + last.min, km: 0, cost: 0, via: true, home: true };
@@ -3476,7 +3483,7 @@ const isSaved = id => S.saved.includes(id);
 /* 12-24 K18: 고르지 않은 날짜를 정한 것처럼 보이지 않게. 자동으로 채운 날짜(12-05 결정)는 계산에만 쓰고 화면에는 '날짜 정하기' */
 const noDate = t => !!(t && t.nd && !t.pick);
 const ND_T = () => ({ ko: ['날짜 정하기', '날짜 안 정함'], en: ['Set dates', 'No dates yet'], zh: ['选择日期', '未定日期'], ja: ['日付を決める', '日付未定'] }[S.lang] || ['Set dates', 'No dates yet']);
-function planSig() { const a = tripAir(); return JSON.stringify([S.saved.slice().sort(), S.order, S.trip.start, S.trip.end, S.trip.pace, a.arr, S.trip.arrT, a.dep, S.trip.depT, S.stayOv]); }
+function planSig() { const a = tripAir(); return JSON.stringify([S.saved.slice().sort(), S.order, S.trip.start, S.trip.end, S.trip.pace, a.arr + (S.trip.car && a.home ? '~car' : ''), S.trip.arrT, a.dep, S.trip.depT, S.stayOv]); }
 
 </script>
 <script>
@@ -5118,11 +5125,12 @@ function openTrip(focus) {
         <div class="t2-dates"><label class="dbox t2-d"><b>${dl(t.start)}</b><input type="date" id="t-s" value="${t.start}"></label><span class="t2-ar">→</span><label class="dbox t2-d"><b>${dl(t.end)}</b><input type="date" id="t-e" value="${t.end}" min="${t.start}"></label></div>
         ${n >= 14 ? `<p class="note">${T.max14}</p>` : ''}</div>
       <div class="t2-f"><div class="t2-row t2-ppl"><span class="t2-l">인원</span><button class="t2-pm" data-pm="-1" aria-label="한 명 줄이기">−</button><b class="t2-pn">${t.people || 1}명</b><button class="t2-pm" data-pm="1" aria-label="한 명 늘리기">+</button></div></div>
-      <details class="t2-more"${more ? ' open' : ''}><summary><b>출발지·예산·하루 일정</b><small>${esc(an(t.arr))} ${hm(t.arrT)} · ${t.money ? manShort(+t.money).replace(/만$/, '만원') : '예산 없음'} · ${T.paces[t.pace][0]}</small></summary>
+      <details class="t2-more"${more ? ' open' : ''}><summary><b>출발지·예산·하루 일정</b><small>${esc(an(t.arr))} ${hm(t.arrT)}${H && t.car ? ' · ' + ownT(0) : ''} · ${t.money ? manShort(+t.money).replace(/만$/, '만원') : '예산 없음'} · ${T.paces[t.pace][0]}</small></summary>
       <div class="t2-f"><div class="t2-l">${H ? '오가는 길' : '항공편'}</div>
+        ${H ? `<div class="t2-chips t2-car" role="group" aria-label="${ownT(2)}">${[0, 1].map(v => `<button type="button" data-car="${v}" class="${!!t.car === !!v ? 'on' : ''}" aria-pressed="${!!t.car === !!v}">${ownT(v ? 0 : 1)}</button>`).join('')}</div>${t.car ? `<p class="t2-note">${ownT(5)}</p>` : ''}` : ''}
         <div class="t2-row"><span class="t2-k">${H ? '가는 날' : '도착'}</span><select id="t-aa" class="t2-s">${apOpts(t.arr)}</select><span>${H ? '에서' : ''}</span><select id="t-at" class="t2-s">${hOpts(t.arrT)}</select><span>${H ? '출발' : '도착'}</span></div>
         <div class="t2-row"><span class="t2-k">${H ? '오는 날' : '출발'}</span>${t.diffBack ? `<select id="t-da" class="t2-s">${apOpts(t.dep)}</select>` : `<span class="t2-same">${esc(an(t.arr))}</span>`}<span>${H ? '에' : ''}</span><select id="t-dt" class="t2-s">${hOpts(t.depT)}</select><span>${H ? '도착' : '출발'}</span></div>
-        <label class="t2-chk"><input type="checkbox" id="t-diff" ${t.diffBack ? 'checked' : ''}> ${H ? '돌아오는 역이 달라요' : '돌아오는 공항이 달라요'}</label></div>
+        <label class="t2-chk"><input type="checkbox" id="t-diff" ${t.diffBack ? 'checked' : ''}> ${H ? (t.car ? '돌아오는 곳이 달라요' : '돌아오는 역이 달라요') : '돌아오는 공항이 달라요'}</label></div>
       <div class="t2-f"><div class="t2-l">예산<small>${t.people || 1}명 합계</small></div>
         <label class="t2-money"><input id="t-m" type="text" inputmode="numeric" placeholder="예산 (비워 둬도 돼요)" value="${t.money ? (+t.money).toLocaleString() : ''}"><span>원</span></label>
         <div class="t2-chips t2-mq">${[200000, 300000, 500000, 1000000, 2000000].map(v => `<button data-mq="${v}" class="${+t.money === v ? 'on' : ''}">${v / 10000}만</button>`).join('')}</div></div>
@@ -5143,6 +5151,7 @@ function openTrip(focus) {
     $('#t-diff', m).onchange = e => { t.diffBack = e.target.checked; if (!t.diffBack) t.dep = t.arr; re(); };
     $('#t-at', m).onchange = e => t.arrT = +e.target.value; $('#t-dt', m).onchange = e => t.depT = +e.target.value;
     $$('[data-kind]', m).forEach(b => b.onclick = () => { t.kind = b.dataset.kind; setKindTimes(t, t.kind); fix(); re(); });
+    $$('[data-car]', m).forEach(b => b.onclick = () => { if (b.dataset.car === '1') t.car = 1; else delete t.car; re(); });   /* K70 */
     $$('[data-pace]', m).forEach(b => b.onclick = () => { t.pace = +b.dataset.pace; re(); });
     $$('[data-close]', m).forEach(b => b.onclick = closeModal);
     $('#t-ok', m).onclick = () => { const kc = S.trip.kind !== t.kind, was = S.trip; delete t.diffBack; delete t.auto; t.pick = focus === 'from' && noDate(was) && t.start === was.start && t.end === was.end ? 0 : 1; if (seen) t.fromOk = 1; S.trip = t; if (kc) { S.ui.scope = t.kind === 'ov' ? 'ov' : 'kr'; if (S.ui.lvl !== 'korea' && isOv(S.ui.r) !== (t.kind === 'ov')) { S.ui.lvl = 'korea'; S.ui.r = null; S.ui.d = null; S.ui.sel = null; } } const re2 = v3Redate(was), fx = window.__v3fixAfter, willFix = fx && S.plan && S.plan.days.length === fx; window.__v3fixAfter = 0; persist(); closeModal(); if (!willFix || /다시/.test(re2)) toast(re2 || T.tripSaved); else if (S.lang !== 'ko') toast(PSW()[0]);   /* 한국어는 마이 여행 위의 '일정을 확정했어요' 하나만 */
@@ -5337,7 +5346,10 @@ function slotOf(o) { const e = o.e;
 function slotLbl(o, prev) {
   if (o.e.k === 'arrive' || o.e.k === 'depart') return hm(o.start);
   const s = slotOf(o); return prev && !['arrive', 'depart'].includes(prev.e.k) && slotOf(prev) === s ? '' : s; }
-function modeLabel(leg) { const k = { walk: 'mWalk', subway: 'mSubway', taxi: 'mTaxi', car: 'mCar', rail: 'mRail', flight: 'mFlight', airport: 'mAirport' }[leg.mode];
+const OWN_T = { ko: ['자동차', '기차·버스', '어떻게 가세요?', '통행료', '기름값', '시간은 거리로 어림했어요. 막히면 더 걸려요'], en: ['Car', 'Train or bus', 'How will you travel?', 'Tolls', 'Fuel', 'Time is estimated from distance. Traffic can add more'], zh: ['自驾', '火车·大巴', '怎么去？', '过路费', '油费', '时间按距离估算，堵车会更久'], ja: ['車', '列車・バス', '移動手段', '通行料', 'ガソリン代', '時間は距離からの目安です。渋滞で延びます'] };
+const ownT = i => (OWN_T[S.lang] || OWN_T.en)[i];
+const isOwn = L => !!(L && L.mode === 'own');
+function modeLabel(leg) { if (isOwn(leg)) return ownT(0); const k = { walk: 'mWalk', subway: 'mSubway', taxi: 'mTaxi', car: 'mCar', rail: 'mRail', flight: 'mFlight', airport: 'mAirport' }[leg.mode];
   return leg.ov && T[k + 'Ov'] ? T[k + 'Ov'] : T[k]; }
 /* 12-25 K54: 출발지를 고르기 전에는 '서울 출발'로 정해진 것처럼 보이지 않게. 계산은 서울 기준으로 하고 그렇다고 적는다 */
 const FROM_T = { ko: ['출발지 정하기', a => `지금은 ${a} 출발로 계산했어요`], en: ['Set where you leave from', a => `Calculated from ${a} for now`], zh: ['选择出发地', a => `目前按从${a}出发计算`], ja: ['出発地を決める', a => `今は${a}出発で計算しています`] };
@@ -5448,7 +5460,8 @@ function budgetBox(P, inFold) {
   const row = c => { const k = c[0], t = catL(k), v = b.by[k], uk = k === 'ticket' && unk ? `<small>${esc(B.unk(unk))}</small>` : '', blank = b.L.filter(e => e.cat === k && e.amt == null).length;
     if (!v) return `<li class="no">${ic(k)}<span class="t">${t}${uk}</span>${k === 'stay' ? add('expStay', t) : add('expCat', t, k)}</li>`;
     return `<li><button type="button" class="r" data-act="expCat" data-v="${k}" aria-label="${t} ${esc(won(v))}">${ic(k)}<span class="t">${t}${blank ? `<small>${esc(B.blank(blank))}</small>` : uk}</span><b>${esc(won(v))}</b><em aria-hidden="true">›</em></button></li>`; };
-  const far = miss.far ? `<li class="no">${ic('far')}<span class="t">${esc(B.far)}</span>${add('expFar', B.far)}</li>` : '';
+  const calcA = (f, t, k) => `<a href="/${f}.html" target="_blank" rel="noopener" data-track="klink-car-${k}">${esc(t)} ›</a>`;   /* K70: 자동차로 가면 통행료·기름값 계산기로 바로 */
+  const far = miss.far ? `<li class="no">${ic('far')}<span class="t">${esc(B.far)}${S.trip.car && tripAir().home && S.lang === 'ko' ? `<small class="k-carl">${calcA('highway_toll_calculator', ownT(3), 'toll')}${calcA('fuel_economy_calculator', ownT(4), 'fuel')}</small>` : ''}</span>${add('expFar', B.far)}</li>` : '';
   const one = n > 1 && b.used ? `<span class="one">${esc(B.one(won(Math.round(b.used / n)), b.money))}</span>` : '';
   const head = b.money
     ? `<div class="h"><span>${esc(over ? B.overT : B.left)}</span><button type="button" class="lk" data-act="trip" data-v="money">${esc(B.chg)}</button></div>
@@ -5552,7 +5565,7 @@ function panelPlan() {
     const e = o.e, sp = !['place', 'meal'].includes(e.k), p = e.id ? PBY[e.id] : null;
     const tags = (o.flags || []).map(flagPill).join('') + (e.k === 'meal' ? `<span class="pill" style="background:#FFF1E3;color:#B5560F">${e.slot === 'dinner' ? T.dinner : T.lunch}</span>` : '');
     const sub = p ? `${esc(T.cats[p.c])} · ${F.dur(p.h * 60)}` : (e.k === 'transfer' ? `${T.mRail === modeLabel(o.leg || {}) ? '' : ''}${esc(rn(e.from))} → ${esc(rn(e.to))}` : '');
-    const icon = sp ? ({ arrive: tripAir().home ? 'rail' : 'plane', depart: tripAir().home ? 'rail' : 'plane', transfer: (o.leg && o.leg.mode === 'flight') ? 'plane' : 'rail', checkout: 'house', stay: 'house', start: 'house', end: 'house' }[e.k]) : null;
+    const icon = sp ? ({ arrive: tripAir().home ? (ownCar(P.days[i].r) ? 'taxi' : 'rail') : 'plane', depart: tripAir().home ? (ownCar(P.days[i].r) ? 'taxi' : 'rail') : 'plane', transfer: (o.leg && o.leg.mode === 'flight') ? 'plane' : isOwn(o.leg) ? 'taxi' : 'rail', checkout: 'house', stay: 'house', start: 'house', end: 'house' }[e.k]) : null;
     tl += `<div class="ent ${sp ? 'sp' : ''} ${e.k === 'meal' ? 'meal' : ''} ${k === 0 ? 'first' : ''} ${k === last ? 'last' : ''}">
       <div class="tm">${slotLbl(o, rows[k - 1])}</div><div class="rl"><i>${sp ? ICONS[icon] : (o.num || '')}</i></div>
       <div class="bx">${p ? `<button class="tx" style="text-align:left" data-act="openPlace" data-v="${p.id}">` : '<div class="tx">'}<div class="nm">${o.e.k === 'arrive' && fromAsk() ? `<button type="button" class="k-from" data-act="tripFrom">${esc(FROM_T[S.lang][0])} ›</button></div><div class="sub">${esc(FROM_T[S.lang][1](an(o.e.ap)))}</div><div hidden>` : ''}${esc(entryName(o))}</div>${sub ? `<div class="sub">${sub}</div>` : ''}${p && okNow(p.id) ? `<div class="k-eok">${ICONS.check}<span${/\d:\d/.test(okTxt(p.id)) ? ' class="n"' : ''}>${esc(okTxt(p.id))}</span></div>` : ''}${p && S.course && S.course.ai && S.aiWhy && S.aiWhy[p.id] ? `<div class="ai-why"><span class="ai-b sm">AI</span>${esc(S.aiWhy[p.id])}</div>` : ''}${tags ? `<div class="tags">${tags}</div>` : ''}${p ? '</button>' : '</div>'}${p ? entPh(p) : ''}
@@ -5633,7 +5646,7 @@ function panelPlan() {
         if (r === 'jeju') return out.slice(0, 0).concat([`${sn(s.id)}에서 제주공항`, `제주공항 → 김포공항 항공편`], code === 'ICN' ? ['김포공항에서 공항철도로 인천공항'] : []);
         return out.concat(back, RAIL[r] && RAIL[r][0] === '용산역' ? ['용산역에서 지하철 1호선으로 서울역'] : [], fin); };
       const rows = [];
-      const row2 = (k, from, to, L, steps) => { if (!steps || !steps.length || S.lang !== 'ko') return row(k, from, to, L);
+      const row2 = (k, from, to, L, steps) => { if (isOwn(L)) return row(k, from, to, L); if (!steps || !steps.length || S.lang !== 'ko') return row(k, from, to, L);
         const l = lk(L.mode); return `<div class="k-tr k-tr2"><span class="k">${k}</span><span class="tx"><b>${esc(from)} → ${esc(to)}</b><ol class="k-st">${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol><small>약 ${F.dur(L.min)}${l ? ` · <a href="${l[0]}" target="_blank" rel="noopener">${l[1]} 예매 ›</a>` : ''}</small></span></div>`; };
       try { rows.push(row2(KW[0], an(ta.arr), `${rn(R[0])} ${KW[4]}${sn(st0.id)}`, airportLeg(ta.arr, st0, R[0]), arrSteps(ta.arr, R[0], st0))); } catch (e) {}
       R.forEach((r, k) => { if (k) { const t = interRegion(R[k - 1], r); if (t) rows.push(row2(KW[1], rn(R[k - 1]), rn(r), Object.assign({}, t, { min: t.ride || t.min }), isOv(r) || isOv(R[k - 1]) ? null : between(R[k - 1], r, STAY_BY[P.stays[r]]))); } });

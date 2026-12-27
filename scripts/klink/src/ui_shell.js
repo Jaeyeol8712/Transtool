@@ -640,11 +640,12 @@ function openTrip(focus) {
         <div class="t2-dates"><label class="dbox t2-d"><b>${dl(t.start)}</b><input type="date" id="t-s" value="${t.start}"></label><span class="t2-ar">→</span><label class="dbox t2-d"><b>${dl(t.end)}</b><input type="date" id="t-e" value="${t.end}" min="${t.start}"></label></div>
         ${n >= 14 ? `<p class="note">${T.max14}</p>` : ''}</div>
       <div class="t2-f"><div class="t2-row t2-ppl"><span class="t2-l">인원</span><button class="t2-pm" data-pm="-1" aria-label="한 명 줄이기">−</button><b class="t2-pn">${t.people || 1}명</b><button class="t2-pm" data-pm="1" aria-label="한 명 늘리기">+</button></div></div>
-      <details class="t2-more"${more ? ' open' : ''}><summary><b>출발지·예산·하루 일정</b><small>${esc(an(t.arr))} ${hm(t.arrT)} · ${t.money ? manShort(+t.money).replace(/만$/, '만원') : '예산 없음'} · ${T.paces[t.pace][0]}</small></summary>
+      <details class="t2-more"${more ? ' open' : ''}><summary><b>출발지·예산·하루 일정</b><small>${esc(an(t.arr))} ${hm(t.arrT)}${H && t.car ? ' · ' + ownT(0) : ''} · ${t.money ? manShort(+t.money).replace(/만$/, '만원') : '예산 없음'} · ${T.paces[t.pace][0]}</small></summary>
       <div class="t2-f"><div class="t2-l">${H ? '오가는 길' : '항공편'}</div>
+        ${H ? `<div class="t2-chips t2-car" role="group" aria-label="${ownT(2)}">${[0, 1].map(v => `<button type="button" data-car="${v}" class="${!!t.car === !!v ? 'on' : ''}" aria-pressed="${!!t.car === !!v}">${ownT(v ? 0 : 1)}</button>`).join('')}</div>${t.car ? `<p class="t2-note">${ownT(5)}</p>` : ''}` : ''}
         <div class="t2-row"><span class="t2-k">${H ? '가는 날' : '도착'}</span><select id="t-aa" class="t2-s">${apOpts(t.arr)}</select><span>${H ? '에서' : ''}</span><select id="t-at" class="t2-s">${hOpts(t.arrT)}</select><span>${H ? '출발' : '도착'}</span></div>
         <div class="t2-row"><span class="t2-k">${H ? '오는 날' : '출발'}</span>${t.diffBack ? `<select id="t-da" class="t2-s">${apOpts(t.dep)}</select>` : `<span class="t2-same">${esc(an(t.arr))}</span>`}<span>${H ? '에' : ''}</span><select id="t-dt" class="t2-s">${hOpts(t.depT)}</select><span>${H ? '도착' : '출발'}</span></div>
-        <label class="t2-chk"><input type="checkbox" id="t-diff" ${t.diffBack ? 'checked' : ''}> ${H ? '돌아오는 역이 달라요' : '돌아오는 공항이 달라요'}</label></div>
+        <label class="t2-chk"><input type="checkbox" id="t-diff" ${t.diffBack ? 'checked' : ''}> ${H ? (t.car ? '돌아오는 곳이 달라요' : '돌아오는 역이 달라요') : '돌아오는 공항이 달라요'}</label></div>
       <div class="t2-f"><div class="t2-l">예산<small>${t.people || 1}명 합계</small></div>
         <label class="t2-money"><input id="t-m" type="text" inputmode="numeric" placeholder="예산 (비워 둬도 돼요)" value="${t.money ? (+t.money).toLocaleString() : ''}"><span>원</span></label>
         <div class="t2-chips t2-mq">${[200000, 300000, 500000, 1000000, 2000000].map(v => `<button data-mq="${v}" class="${+t.money === v ? 'on' : ''}">${v / 10000}만</button>`).join('')}</div></div>
@@ -665,6 +666,7 @@ function openTrip(focus) {
     $('#t-diff', m).onchange = e => { t.diffBack = e.target.checked; if (!t.diffBack) t.dep = t.arr; re(); };
     $('#t-at', m).onchange = e => t.arrT = +e.target.value; $('#t-dt', m).onchange = e => t.depT = +e.target.value;
     $$('[data-kind]', m).forEach(b => b.onclick = () => { t.kind = b.dataset.kind; setKindTimes(t, t.kind); fix(); re(); });
+    $$('[data-car]', m).forEach(b => b.onclick = () => { if (b.dataset.car === '1') t.car = 1; else delete t.car; re(); });   /* K70 */
     $$('[data-pace]', m).forEach(b => b.onclick = () => { t.pace = +b.dataset.pace; re(); });
     $$('[data-close]', m).forEach(b => b.onclick = closeModal);
     $('#t-ok', m).onclick = () => { const kc = S.trip.kind !== t.kind, was = S.trip; delete t.diffBack; delete t.auto; t.pick = focus === 'from' && noDate(was) && t.start === was.start && t.end === was.end ? 0 : 1; if (seen) t.fromOk = 1; S.trip = t; if (kc) { S.ui.scope = t.kind === 'ov' ? 'ov' : 'kr'; if (S.ui.lvl !== 'korea' && isOv(S.ui.r) !== (t.kind === 'ov')) { S.ui.lvl = 'korea'; S.ui.r = null; S.ui.d = null; S.ui.sel = null; } } const re2 = v3Redate(was), fx = window.__v3fixAfter, willFix = fx && S.plan && S.plan.days.length === fx; window.__v3fixAfter = 0; persist(); closeModal(); if (!willFix || /다시/.test(re2)) toast(re2 || T.tripSaved); else if (S.lang !== 'ko') toast(PSW()[0]);   /* 한국어는 마이 여행 위의 '일정을 확정했어요' 하나만 */

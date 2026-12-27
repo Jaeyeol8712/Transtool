@@ -53,4 +53,4 @@ const ICONS = {
   c_my: sv('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>'),
   c_fun: sv('<circle cx="12" cy="10" r="6.5"/><path d="M12 3.5v13M5.5 10h13M7.4 5.4l9.2 9.2M16.6 5.4l-9.2 9.2M9 21l3-4.5 3 4.5"/>')
 };
-const MODE_ICON = { walk: 'walk', subway: 'subway', taxi: 'taxi', car: 'taxi', rail: 'rail', flight: 'plane', airport: 'bus' };
+const MODE_ICON = { walk: 'walk', subway: 'subway', taxi: 'taxi', car: 'taxi', own: 'taxi', rail: 'rail', flight: 'plane', airport: 'bus' };

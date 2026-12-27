@@ -645,18 +645,23 @@ function interRegion(a, b) {
     const ride = Math.round((km / 780 * 60 + 35) / 5) * 5;
     return { mode: 'flight', min: ride + (A.cc === B.cc ? 110 : 190), ride, cost: 0, ov: true };
   }
+  if (ownCar(a) && ownCar(b)) { const ride = carMin(A, B); return { mode: 'own', min: ride, ride, cost: 0 }; }
   if (A.fly || B.fly) return { mode: 'flight', min: 70 + 100, ride: 70, cost: 70000 };
   let ride;
   if (a === 'seoul') ride = B.fromSeoul; else if (b === 'seoul') ride = A.fromSeoul;
   else ride = Math.round((hav(A, B) * 0.6 + 25) / 5) * 5;
   return { mode: 'rail', min: ride + 40, ride, cost: Math.round(ride * 360 / 100) * 100 };
 }
+/* 2026-12-27 K70 대표 컨펌: 국내 여행에서 내 자동차로 오가기(S.trip.car). 시간은 직선거리로만 어림(도로 1.25배, 평균 85km/h, 여유 15분). 제주·울릉도는 차로 바로 갈 수 없어 그대로 둔다 */
+const ownCar = r => !!(S.trip.car && tripAir().home && r && REGIONS[r] && !REGIONS[r].fly && r !== 'ulleungdo');
+const carMin = (a, b) => Math.round((hav(a, b) * 0.88 + 15) / 5) * 5;
 // airport <-> a point inside region r
 function airportLeg(code, pt, r) {
   const ap = AIRPORTS[code];
   if (ap.home) {   // 집 근처 역 ↔ 여행지: 같은 도시면 시내 이동, 제주는 항공, 나머지는 KTX·기차 (시간만 어림)
     if (ap.r === r) { const L = legBetween(ap, pt, r); return Object.assign({}, L, { home: true }); }
     const last = legBetween(REGIONS[r], pt, r);
+    if (ownCar(r) && !(ap.r && REGIONS[ap.r].fly)) return { mode: 'own', min: carMin(ap, pt), km: 0, cost: 0, via: true, home: true };
     if (REGIONS[r].fly || (ap.r && REGIONS[ap.r].fly)) return { mode: 'flight', min: 170 + last.min, km: 0, cost: 0, via: true, home: true };
     const ride = code === 'SEL' && REGIONS[r].fromSeoul ? REGIONS[r].fromSeoul : ap.r && REGIONS[ap.r] && r === 'seoul' && REGIONS[ap.r].fromSeoul ? REGIONS[ap.r].fromSeoul : Math.round((hav(ap, REGIONS[r]) * 0.6 + 25) / 5) * 5;
     return { mode: 'rail', min: ride + last.min, km: 0, cost: 0, via: true, home: true };
@@ -845,4 +850,4 @@ const isSaved = id => S.saved.includes(id);
 /* 12-24 K18: 고르지 않은 날짜를 정한 것처럼 보이지 않게. 자동으로 채운 날짜(12-05 결정)는 계산에만 쓰고 화면에는 '날짜 정하기' */
 const noDate = t => !!(t && t.nd && !t.pick);
 const ND_T = () => ({ ko: ['날짜 정하기', '날짜 안 정함'], en: ['Set dates', 'No dates yet'], zh: ['选择日期', '未定日期'], ja: ['日付を決める', '日付未定'] }[S.lang] || ['Set dates', 'No dates yet']);
-function planSig() { const a = tripAir(); return JSON.stringify([S.saved.slice().sort(), S.order, S.trip.start, S.trip.end, S.trip.pace, a.arr, S.trip.arrT, a.dep, S.trip.depT, S.stayOv]); }
+function planSig() { const a = tripAir(); return JSON.stringify([S.saved.slice().sort(), S.order, S.trip.start, S.trip.end, S.trip.pace, a.arr + (S.trip.car && a.home ? '~car' : ''), S.trip.arrT, a.dep, S.trip.depT, S.stayOv]); }

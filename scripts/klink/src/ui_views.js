@@ -40,7 +40,10 @@ function slotOf(o) { const e = o.e;
 function slotLbl(o, prev) {
   if (o.e.k === 'arrive' || o.e.k === 'depart') return hm(o.start);
   const s = slotOf(o); return prev && !['arrive', 'depart'].includes(prev.e.k) && slotOf(prev) === s ? '' : s; }
-function modeLabel(leg) { const k = { walk: 'mWalk', subway: 'mSubway', taxi: 'mTaxi', car: 'mCar', rail: 'mRail', flight: 'mFlight', airport: 'mAirport' }[leg.mode];
+const OWN_T = { ko: ['자동차', '기차·버스', '어떻게 가세요?', '통행료', '기름값', '시간은 거리로 어림했어요. 막히면 더 걸려요'], en: ['Car', 'Train or bus', 'How will you travel?', 'Tolls', 'Fuel', 'Time is estimated from distance. Traffic can add more'], zh: ['自驾', '火车·大巴', '怎么去？', '过路费', '油费', '时间按距离估算，堵车会更久'], ja: ['車', '列車・バス', '移動手段', '通行料', 'ガソリン代', '時間は距離からの目安です。渋滞で延びます'] };
+const ownT = i => (OWN_T[S.lang] || OWN_T.en)[i];
+const isOwn = L => !!(L && L.mode === 'own');
+function modeLabel(leg) { if (isOwn(leg)) return ownT(0); const k = { walk: 'mWalk', subway: 'mSubway', taxi: 'mTaxi', car: 'mCar', rail: 'mRail', flight: 'mFlight', airport: 'mAirport' }[leg.mode];
   return leg.ov && T[k + 'Ov'] ? T[k + 'Ov'] : T[k]; }
 /* 12-25 K54: 출발지를 고르기 전에는 '서울 출발'로 정해진 것처럼 보이지 않게. 계산은 서울 기준으로 하고 그렇다고 적는다 */
 const FROM_T = { ko: ['출발지 정하기', a => `지금은 ${a} 출발로 계산했어요`], en: ['Set where you leave from', a => `Calculated from ${a} for now`], zh: ['选择出发地', a => `目前按从${a}出发计算`], ja: ['出発地を決める', a => `今は${a}出発で計算しています`] };
@@ -151,7 +154,8 @@ function budgetBox(P, inFold) {
   const row = c => { const k = c[0], t = catL(k), v = b.by[k], uk = k === 'ticket' && unk ? `<small>${esc(B.unk(unk))}</small>` : '', blank = b.L.filter(e => e.cat === k && e.amt == null).length;
     if (!v) return `<li class="no">${ic(k)}<span class="t">${t}${uk}</span>${k === 'stay' ? add('expStay', t) : add('expCat', t, k)}</li>`;
     return `<li><button type="button" class="r" data-act="expCat" data-v="${k}" aria-label="${t} ${esc(won(v))}">${ic(k)}<span class="t">${t}${blank ? `<small>${esc(B.blank(blank))}</small>` : uk}</span><b>${esc(won(v))}</b><em aria-hidden="true">›</em></button></li>`; };
-  const far = miss.far ? `<li class="no">${ic('far')}<span class="t">${esc(B.far)}</span>${add('expFar', B.far)}</li>` : '';
+  const calcA = (f, t, k) => `<a href="/${f}.html" target="_blank" rel="noopener" data-track="klink-car-${k}">${esc(t)} ›</a>`;   /* K70: 자동차로 가면 통행료·기름값 계산기로 바로 */
+  const far = miss.far ? `<li class="no">${ic('far')}<span class="t">${esc(B.far)}${S.trip.car && tripAir().home && S.lang === 'ko' ? `<small class="k-carl">${calcA('highway_toll_calculator', ownT(3), 'toll')}${calcA('fuel_economy_calculator', ownT(4), 'fuel')}</small>` : ''}</span>${add('expFar', B.far)}</li>` : '';
   const one = n > 1 && b.used ? `<span class="one">${esc(B.one(won(Math.round(b.used / n)), b.money))}</span>` : '';
   const head = b.money
     ? `<div class="h"><span>${esc(over ? B.overT : B.left)}</span><button type="button" class="lk" data-act="trip" data-v="money">${esc(B.chg)}</button></div>
@@ -255,7 +259,7 @@ function panelPlan() {
     const e = o.e, sp = !['place', 'meal'].includes(e.k), p = e.id ? PBY[e.id] : null;
     const tags = (o.flags || []).map(flagPill).join('') + (e.k === 'meal' ? `<span class="pill" style="background:#FFF1E3;color:#B5560F">${e.slot === 'dinner' ? T.dinner : T.lunch}</span>` : '');
     const sub = p ? `${esc(T.cats[p.c])} · ${F.dur(p.h * 60)}` : (e.k === 'transfer' ? `${T.mRail === modeLabel(o.leg || {}) ? '' : ''}${esc(rn(e.from))} → ${esc(rn(e.to))}` : '');
-    const icon = sp ? ({ arrive: tripAir().home ? 'rail' : 'plane', depart: tripAir().home ? 'rail' : 'plane', transfer: (o.leg && o.leg.mode === 'flight') ? 'plane' : 'rail', checkout: 'house', stay: 'house', start: 'house', end: 'house' }[e.k]) : null;
+    const icon = sp ? ({ arrive: tripAir().home ? (ownCar(P.days[i].r) ? 'taxi' : 'rail') : 'plane', depart: tripAir().home ? (ownCar(P.days[i].r) ? 'taxi' : 'rail') : 'plane', transfer: (o.leg && o.leg.mode === 'flight') ? 'plane' : isOwn(o.leg) ? 'taxi' : 'rail', checkout: 'house', stay: 'house', start: 'house', end: 'house' }[e.k]) : null;
     tl += `<div class="ent ${sp ? 'sp' : ''} ${e.k === 'meal' ? 'meal' : ''} ${k === 0 ? 'first' : ''} ${k === last ? 'last' : ''}">
       <div class="tm">${slotLbl(o, rows[k - 1])}</div><div class="rl"><i>${sp ? ICONS[icon] : (o.num || '')}</i></div>
       <div class="bx">${p ? `<button class="tx" style="text-align:left" data-act="openPlace" data-v="${p.id}">` : '<div class="tx">'}<div class="nm">${o.e.k === 'arrive' && fromAsk() ? `<button type="button" class="k-from" data-act="tripFrom">${esc(FROM_T[S.lang][0])} ›</button></div><div class="sub">${esc(FROM_T[S.lang][1](an(o.e.ap)))}</div><div hidden>` : ''}${esc(entryName(o))}</div>${sub ? `<div class="sub">${sub}</div>` : ''}${p && okNow(p.id) ? `<div class="k-eok">${ICONS.check}<span${/\d:\d/.test(okTxt(p.id)) ? ' class="n"' : ''}>${esc(okTxt(p.id))}</span></div>` : ''}${p && S.course && S.course.ai && S.aiWhy && S.aiWhy[p.id] ? `<div class="ai-why"><span class="ai-b sm">AI</span>${esc(S.aiWhy[p.id])}</div>` : ''}${tags ? `<div class="tags">${tags}</div>` : ''}${p ? '</button>' : '</div>'}${p ? entPh(p) : ''}
@@ -336,7 +340,7 @@ function panelPlan() {
         if (r === 'jeju') return out.slice(0, 0).concat([`${sn(s.id)}에서 제주공항`, `제주공항 → 김포공항 항공편`], code === 'ICN' ? ['김포공항에서 공항철도로 인천공항'] : []);
         return out.concat(back, RAIL[r] && RAIL[r][0] === '용산역' ? ['용산역에서 지하철 1호선으로 서울역'] : [], fin); };
       const rows = [];
-      const row2 = (k, from, to, L, steps) => { if (!steps || !steps.length || S.lang !== 'ko') return row(k, from, to, L);
+      const row2 = (k, from, to, L, steps) => { if (isOwn(L)) return row(k, from, to, L); if (!steps || !steps.length || S.lang !== 'ko') return row(k, from, to, L);
         const l = lk(L.mode); return `<div class="k-tr k-tr2"><span class="k">${k}</span><span class="tx"><b>${esc(from)} → ${esc(to)}</b><ol class="k-st">${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol><small>약 ${F.dur(L.min)}${l ? ` · <a href="${l[0]}" target="_blank" rel="noopener">${l[1]} 예매 ›</a>` : ''}</small></span></div>`; };
       try { rows.push(row2(KW[0], an(ta.arr), `${rn(R[0])} ${KW[4]}${sn(st0.id)}`, airportLeg(ta.arr, st0, R[0]), arrSteps(ta.arr, R[0], st0))); } catch (e) {}
       R.forEach((r, k) => { if (k) { const t = interRegion(R[k - 1], r); if (t) rows.push(row2(KW[1], rn(R[k - 1]), rn(r), Object.assign({}, t, { min: t.ride || t.min }), isOv(r) || isOv(R[k - 1]) ? null : between(R[k - 1], r, STAY_BY[P.stays[r]]))); } });

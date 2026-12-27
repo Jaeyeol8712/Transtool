@@ -1013,3 +1013,5 @@ button.v3-plus,button.v3-mbt{font-family:inherit;cursor:pointer}button.v3-mbt{bo
 .rh-cr{position:absolute;z-index:2;top:8px;right:10px;max-width:86%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--f5);color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .rh-cr a{color:#fff}
 @media (min-width:980px){.rh.rh-big{margin:18px 0 6px;border-radius:var(--r-md)}}
+/* 2026-12-27 K70 자동차로 오가기 */
+.t2-car{margin-bottom:10px}.k-bud2 .rows .t .k-carl{display:flex;gap:14px;margin-top:2px}.k-carl a{display:inline-flex;align-items:center;min-height:32px;color:#1D4ED8;font-size:var(--f4);font-weight:var(--w2);text-decoration:none}
