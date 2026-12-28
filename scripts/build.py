@@ -2537,7 +2537,7 @@ def course_check(c, late, PBY):
         li = []
         for x, (a, b) in zip(d, P_):
             num += 1; g += f'<circle cx="{a:.0f}" cy="{b:.0f}" r="11" fill="{c_}"/><text x="{a:.0f}" y="{b + 4.5:.0f}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">{num}</text>'
-            li.append(f'<span class="kx-s"><i style="background:{c_}">{num}</i>{esc(x["n"]["ko"])}' + ('<em title="시간·요금 확인함">✓</em>' if good[x["id"]] else "") + "</span>")
+            li.append(f'<span class="kx-s" data-p="{x["id"]}"><i style="background:{c_}">{num}</i>{esc(x["n"]["ko"])}' + ('<em title="시간·요금 확인함">✓</em>' if good[x["id"]] else "") + "</span>")
         rows += f'<li><b>{i + 1 + (1 if late else 0)}일</b><span class="kx-ss">{"".join(li)}</span></li>'
     svg = f'<svg class="kx-map" viewBox="0 0 340 170" role="img" aria-label="코스 동선 약도">{g}</svg><p class="kx-mn">번호 순서를 곧게 이은 약도예요. 실제 길과 달라요.</p>' if num > 1 else ""
     ok = f'<p class="kx-ok">✓ {n}곳 모두 시간·요금 확인</p>' if k == n else f'<p class="kx-ok">✓ {n}곳 중 {k}곳 시간·요금 확인 · 나머지는 가기 전에 확인하세요</p>' if k else ""
@@ -4610,6 +4610,7 @@ def main():
     build_llms()
     m = build_search_index()
     import hub_v2; hub_v2.run(ROOT, hub_v2_data())
+    import calc_fields; print('이어지는 계산기 칸', *calc_fields.run(ROOT, write))   # 2026-12-29 E28
     import hub_tools_data; print('견주기·맛집 자료', *hub_tools_data.run(ROOT, write))   # 2026-12-28 F38·F39
     for f in PAGES:      # 화면을 마지막으로 다듬은 뒤, 검색용 질문을 화면과 맞춘다
         if os.path.exists(f):

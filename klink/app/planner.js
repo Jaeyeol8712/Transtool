@@ -110,12 +110,15 @@ function orderDayPlaces(ids, stay, t0, r) {
 }
 
 /* ---------- day windows ---------- */
+/* 12-29 K111 하루 나서는 시각·마치는 시각: S.trip.hd[날짜 번호]는 그날만, S.trip.hr 은 모든 날. 정하지 않으면 여행 속도대로 */
+const hrOf = i => (S.trip.hd && S.trip.hd[i]) || S.trip.hr || null;
+const paceAt = i => { const p = PACE[S.trip.pace], h = hrOf(i); return h ? Object.assign({}, p, { start: h[0], end: h[1] }) : p; };
 function dayWindow(plan, i) {
-  const day = plan.days[i], pace = PACE[S.trip.pace], stay = STAY_BY[plan.stays[day.r]];
+  const day = plan.days[i], pace = paceAt(i), stay = STAY_BY[plan.stays[day.r]];
   let start = pace.start, end = pace.end;
   const ta = tripAir();
   if (day.first) start = Math.max(start, S.trip.arrT + arrBuf() + airportLeg(ta.arr, stay, day.r).min / 60 + 0.35);
-  else if (day.transfer) start = Math.max(start, 9 + interRegion(plan.days[i - 1].r, day.r).min / 60 + 0.6);
+  else if (day.transfer) start = Math.max(start, (hrOf(i) ? pace.start : 9) + interRegion(plan.days[i - 1].r, day.r).min / 60 + 0.6);
   if (day.last) end = Math.min(end, S.trip.depT - depBuf() - airportLeg(ta.dep, stay, day.r).min / 60 - 0.35);
   end = Math.max(end, start + 0.5);
   const meals = (start <= 13 && end >= 12.5 ? 60 : 0) + (start <= 18.5 && end >= 19 ? 75 : 0);
@@ -340,7 +343,7 @@ function generatePlan() {
 function dayOver(plan, i) {
   const sc = scheduleDay(plan, i), w = dayWindow(plan, i), last = sc.rows[sc.rows.length - 1];
   const late = sc.rows.filter(o => (o.e.k === 'place' || o.e.k === 'meal') && o.flags.some(f => f[0] === 'late' || f[0] === 'shut' || f[0] === 'closed'));
-  const over = plan.days[i].last ? last.start > S.trip.depT - depBuf() + 0.05 : last.start > w.end + 0.75;
+  const over = plan.days[i].last ? last.start > S.trip.depT - depBuf() + 0.05 : last.start > w.end + (hrOf(i) ? 0.25 : 0.75);
   return { over, late, sc };
 }
 function fitRegion(plan, idx, unsched) {
@@ -383,14 +386,14 @@ function entriesOf(plan, i) {
   return L;
 }
 function scheduleDay(plan, i) {
-  const day = plan.days[i], r = day.r, pace = PACE[S.trip.pace], L = entriesOf(plan, i), out = [];
+  const day = plan.days[i], r = day.r, pace = paceAt(i), L = entriesOf(plan, i), out = [];
   let t, pos, n = 0, cost = 0, moveMin = 0, airMin = 0;
   const people = Math.max(1, S.trip.people);
   for (let k = 0; k < L.length; k++) {
     const e = L[k], o = { e, flags: [] };
     if (k === 0) {
       if (e.k === 'arrive') { t = S.trip.arrT; o.start = t; o.end = t + arrBuf(); pos = AIRPORTS[e.ap]; }
-      else if (e.k === 'checkout') { t = 9; o.start = t; o.end = t; pos = e.stay; }
+      else if (e.k === 'checkout') { t = hrOf(i) ? pace.start : 9; o.start = t; o.end = t; pos = e.stay; }
       else { t = pace.start; o.start = t; o.end = t; pos = e.stay; }
       t = o.end; out.push(o); continue;
     }

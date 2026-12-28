@@ -35,12 +35,28 @@ def run(root, write):
                 if c: o['c'] = c[1] + ' (교통·숙박 제외)'
         b = re.search(r'비행 (?:시간(?:은|이)? )?(약 \d+시간(?: \d+분)?(?:\s*~\s*\d+시간)?)', re.sub(r'<[^>]+>', '', s))
         if b: o['m'] = '비행 ' + b[1]
+        else:                                                    # 12-29 F49: '인천에서 직항으로 약 …', '인천 → 세부 … 약 …' 으로 적은 글도 읽는다(다른 도시로 가는 줄은 빼고)
+            y = re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', '', s))); z = re.search(r'인천에서 (?:비행기로|직항(?:으로)?) (약 \d+시간(?: \d+분)?)', y)
+            if not z:
+                z = re.search(r'인천 → ([가-힣]+)[^약→]{0,40}(약 \d+시간(?: \d+분)?)', y); nm0 = o['n']
+                z = z if z and (z[1] in nm0 or nm0 in z[1]) else None
+            if z: o['m'] = '비행 ' + z[z.lastindex]
+        if o.get('m'): pass
         elif fs.get(k): v = fs[k]; o['m'] = '서울에서 약 ' + (f'{v // 60}시간' if v >= 60 else '') + (f' {v % 60}분' if v % 60 else '')
+        # 12-29 F49 돈·이동 시간으로 고르기: 국내는 코스 상자의 1인 예상(입장료·식사), 이동은 분으로
+        w = re.search(r'class="kx-sum" data-one="(\d+)"', s)
+        if w and int(w[1]) > 0: o['w'] = int(w[1])
+        q = re.search(r'(?:(\d+)시간)?(?: ?(\d+)분)?$', o.get('m', '').split('~')[0].strip())
+        if q and (q[1] or q[2]): o['i'] = int(q[1] or 0) * 60 + int(q[2] or 0)
         o['t'] = '·'.join(TAG[x] for x in f.split() if x in TAG)
         if k in R:
             o['k'] = k; o['p'] = cnt.get(k, 0)
             if (ar.get(k) or {}).get('courses'): o['k2'] = 1
         out[k] = {x: y for x, y in o.items() if y}
+    for k, v in out.items():                                     # 주제 글(오사카성, 다낭 바나힐)은 그 도시까지 가는 시간을 쓴다
+        if 'i' not in v:
+            c = out.get(k.split('-')[0], {})
+            if c.get('i') and k.split('-')[0] != k: v['i'] = c['i']; v.setdefault('m', c.get('m', ''))
     write('assets/compare.json', json.dumps(out, ensure_ascii=False, separators=(',', ':')))
     fh = rd('food.html'); area = {}; tb = [re.sub(r' \d+$', '', H.unescape(x)) for x in re.findall(r'data-t="g\d+"[^>]*>(.*?)</button>', fh)]
     for i, g in enumerate(re.findall(r'<div class="hub-tiles hub-g" data-k="g\d+"[^>]*>(.*?)</div>', fh, re.S)):

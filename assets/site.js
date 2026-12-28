@@ -350,6 +350,25 @@
     if (n) o.push(n.toLocaleString());
     return o.join(' ') + ' 원';
   };
+  /* 2026-12-29 E25: 원·만 원 칸에 '3억 5천'처럼 적어도 계산한다. 화면에는 적은 그대로 두고, 계산식이 값을 읽을 때 숫자로 바꿔 준다(쉼표도 뺀다) */
+  var MU = { '조': 1e12, '억': 1e8, '만': 1e4 }, SU = { '천': 1e3, '백': 100, '십': 10 };
+  var money = function (t, man, big) {       /* 적은 글자 → 원. 숫자로 볼 수 없으면 null */
+    t = String(t).replace(/[\s,]|원$/g, ''); if (!/[조억만천백십]/.test(t)) return null; if (/[^\d.조억만천백십]/.test(t) || !/\d/.test(t)) return null;
+    var sum = 0, last = 0, m, re = /([\d.천백십]*)([조억만]?)/g, sub = function (s) { var v = 0, n, r = /(\d+(?:\.\d+)?)?([천백십]?)/g; while ((n = r.exec(s)) && n[0]) v += (n[1] ? parseFloat(n[1]) : 1) * (SU[n[2]] || 1); return v; };
+    while ((m = re.exec(t)) && m[0]) { var v = sub(m[1]); if (m[2]) { sum += (m[1] ? v : 1) * MU[m[2]]; last = MU[m[2]]; } else if (m[1]) { sum += v * (last === 1e12 ? 1e8 : last === 1e8 ? 1e4 : last ? 1 : man || big ? 1e4 : 1); last = 1; } }
+    return isFinite(sum) ? sum : null; };
+  var proto = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  var speak = function (el, man) {
+    if (el.type !== 'number' || !proto || el.readOnly || el.dataset.uk) return; var ph = parseFloat(String(el.getAttribute('placeholder') || proto.get.call(el) || '').replace(/[^\d.]/g, '')) || 0, big = !man && ph >= 1e7, v0 = proto.get.call(el); el.dataset.uk = 1;
+    el.type = 'text'; el.setAttribute('inputmode', 'decimal'); el.setAttribute('autocomplete', 'off'); proto.set.call(el, v0);
+    Object.defineProperty(el, 'value', { configurable: true, enumerable: true, get: function () { var t = proto.get.call(el), n = money(t, man, big); return n === null ? t.replace(/(\d),(?=\d)/g, '$1').trim() : String(Math.round(n / (man ? 1e4 : 1) * 1e4) / 1e4); }, set: function (v) { proto.set.call(el, v); } });
+    var row = null, thumb = window.matchMedia && matchMedia('(pointer:coarse)').matches; el.addEventListener('focus', function () { if (!thumb) return; if (!row) { row = document.createElement('div'); row.className = 'at-uk'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', '단위 넣기'); ['억', '천', '백', '만'].forEach(function (u) { var b = document.createElement('button'); b.type = 'button'; b.textContent = u; row.appendChild(b); }); var d = document.createElement('button'); d.type = 'button'; d.className = 'd'; d.textContent = '지우기'; row.appendChild(d);
+        row.addEventListener('pointerdown', function (e) { e.preventDefault(); }); row.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        row.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.stopPropagation(); var t = proto.get.call(el); if (b.className === 'd') t = ''; else { if (!/\d\s*$/.test(t) && !(/천$|백$/.test(t.trim()) && b.textContent === '만')) return; t = t.replace(/\s+$/, '') + b.textContent + (/억|만/.test(b.textContent) ? ' ' : ''); } proto.set.call(el, t); el.dispatchEvent(new Event('input', { bubbles: true })); if (typeof again === 'function') again({ isTrusted: true, target: el }); el.focus({ preventScroll: true }); try { el.setSelectionRange(t.length, t.length); } catch (x) {} });
+        after(el, row); } row.hidden = false; });
+    el.addEventListener('blur', function () { if (row) setTimeout(function () { if (document.activeElement !== el) row.hidden = true; }, 400);   /* 바로 숨기면 아래 단추가 움직여 누름이 빗나간다 */
+      var t = proto.get.call(el), n = money(t, man, big); if (n !== null || /^\d[\d,]*$/.test(t.trim())) { var q = n !== null ? n / (man ? 1e4 : 1) : parseFloat(t.replace(/,/g, '')); if (isFinite(q) && Math.round(q) === q) proto.set.call(el, q.toLocaleString()); } });
+  };
   var fields = [].slice.call(document.querySelectorAll('.at-tool input, main .app input'));
   fields.forEach(function (el) {
     if (!/^(number|text|tel)$/.test(el.type)) return;
@@ -359,12 +378,14 @@
     if (!un && el.type !== 'checkbox' && el.offsetWidth > 130) {   /* 2026-12-24 E8: 단위를 칸 안에 크게 */
       if (/만 ?원/.test(t)) el.classList.add('at-u-man'); else if (/(?:^|[\s(,·])원(?=[),]|$)/.test(t)) el.classList.add('at-u-won');
     }
-    var isWon = u ? u === '원' : /(?:^|[\s(,·])원(?=[),]|$)/.test(t) && !/만 ?원|원\/|\/원/.test(t);
-    if (!isWon) return;
+    var isWon = u ? u === '원' : /(?:^|[\s(,·])원(?=[),]|$)/.test(t) && !/만 ?원|원\/|\/원/.test(t), isMan = u ? /^만 ?원$/.test(u) : /만 ?원/.test(t) && !/만 ?원\//.test(t);
+    if (isWon || isMan) speak(el, isMan);
+    if (!isWon && !isMan) return;
     var r = null;
     var show = function () {
       var n = parseFloat(String(el.value).replace(/,/g, ''));
-      if (!(n >= 10000)) { if (r) r.hidden = true; return; }
+      if (isMan) n *= 1e4;
+      if (!(n >= (isMan ? 1e7 : 10000))) { if (r) r.hidden = true; return; }
       if (!r) { r = document.createElement('p'); r.className = 'at-read'; r.setAttribute('aria-live', 'polite'); after(el, r); }
       r.hidden = false; r.textContent = won(n);
     };
@@ -440,7 +461,7 @@
   var name = ((document.querySelector('h1') || {}).textContent || '').trim();
   var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set: function (k, v) { try { if (v) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (e) {} } };
   var seen = function (x) { return x.getClientRects().length > 0; };
-  var btns = app ? [] : [].filter.call(box.querySelectorAll('button'), function (b) { return !/추가|복사|다운로드|기준|지우|자동|→|^[−+-]$/.test(b.textContent.trim()); });
+  var btns = app ? [] : [].filter.call(box.querySelectorAll('button'), function (b) { return !/추가|복사|다운로드|기준|지우|자동(?!차)|→|^[−+-]$/.test(b.textContent.trim()); });
   var btnFor = function (el) { var a = btns.filter(function (b) { return seen(b) && (el.compareDocumentPosition(b) & 4); }); return a[0] || btns.filter(seen).pop() || null; };
   var out = function () {                    /* 결과가 나오는 곳 */
     var r = app ? box.querySelector('.col-r .card') : box.querySelector('.result');
@@ -469,7 +490,7 @@
       var t = labelOf(x), m = t.match(/\(([^()\d]{1,4})\)\s*$/), u = m ? m[1].replace(/^연 /, '') : ((x.parentElement.querySelector('.unit') || {}).textContent || '').trim(), n = parseFloat(x.value);
       if (!t || t.length > 24) return '';
       if (x.tagName === 'SELECT') return t.replace(/\s*\([^()]*\)\s*$/, '') + ' ' + x.options[x.selectedIndex].text.trim();
-      return t.replace(/\s*\([^()]*\)\s*$/, '') + ' ' + (u === '원' && n >= 1e4 ? won(n) : (x.type === 'number' ? n.toLocaleString() : x.value) + u);
+      return t.replace(/\s*\([^()]*\)\s*$/, '') + ' ' + (u === '원' && n >= 1e4 ? won(n) : (x.type === 'number' || (x.dataset.uk && isFinite(n)) ? n.toLocaleString() : x.value) + u);
     }).filter(Boolean);
     return o.length && o.length < 8 ? '넣은 값: ' + o.join(', ') + '\n' : '';
   };
@@ -494,7 +515,7 @@
     if (!PRIV && box.querySelector('input,select')) { var nt = document.createElement('small'); nt.textContent = '보내는 링크에는 넣은 값이 담겨요'; tail.appendChild(nt); }
     var r = out().pop(); if (app) r.appendChild(tail); else r.insertAdjacentElement('afterend', tail);
     /* 2026-12-28 E17~E19 그림·견주기·거꾸로: 처음 계산한 뒤에만 받는다 */
-    if (!PRIV && !/\/embed\//.test(location.pathname) && box.querySelector('input,select')) { var cs = document.createElement('script'); cs.src = '/assets/calc-plus.js?v=1228b'; cs.async = true; cs.onload = function () { try { window.atCalcPlus({ box: box, tail: tail, out: out, lines: lines, press: press, btns: btns.filter(seen), labelOf: labelOf, app: app, given: given, cost: TRIP && /budget|travel|trip/.test(location.pathname) && !/cash_amount|budget_left/.test(location.pathname) ? cost : null }); } catch (e) { console.error(e); } }; document.head.appendChild(cs); }
+    if (!PRIV && !/\/embed\//.test(location.pathname) && box.querySelector('input,select')) { var cs = document.createElement('script'); cs.src = '/assets/calc-plus.js?v=1229'; cs.async = true; cs.onload = function () { try { window.atCalcPlus({ box: box, tail: tail, out: out, lines: lines, press: press, btns: btns.filter(seen), labelOf: labelOf, app: app, given: given, cost: TRIP && /budget|travel|trip/.test(location.pathname) && !/cash_amount|budget_left/.test(location.pathname) ? cost : null }); } catch (e) { console.error(e); } }; document.head.appendChild(cs); }
   };
   /* 2026-12-28 C10: 아주 큰 값을 넣으면 'NaN원·∞원'이 나오던 것 — 결과를 가리고 이유를 알려 준다 */
   var huge = function () { var bad = /NaN|Infinity|∞/.test(out().map(function (r) { return r.textContent; }).join(' ')), p = box.querySelector('.at-huge'); if (!bad) { if (p) p.remove(); [].forEach.call(box.querySelectorAll('.at-hide'), function (r) { r.classList.remove('at-hide'); }); return false; }
@@ -777,6 +798,9 @@
     var done = function () { say('링크를 복사했어요'); };
     if (navigator.clipboard) navigator.clipboard.writeText(u).then(done, function () { say(u); }); else say(u);
   });
+  /* 2026-12-29 F47 글 읽어 주기: 계산기·추천 글은 빼고, 누를 때 바로 받는다 */
+  if (window.speechSynthesis && window.SpeechSynthesisUtterance && !doc.querySelector('.at-tool') && !/^\/shop-/.test(path)) btn('글 읽어 주기', '듣기', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h3l4 3.5v-11L8 10zM15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg>', function () {
+    if (window.atRead) { if (atRead.tts()) atRead.stop(); else atRead.say(); } else { window.atReadGo = 1; if (window.atReadLoad) atReadLoad(); } });
   crumb.appendChild(box);
 
   /* 2026-12-24 F15: 글 끝에 '틀린 정보 알리기' — 메일 제목에 글 이름과 주소를 채워 준다 */
@@ -798,6 +822,14 @@
   window.atKeep = function (on, p) { if (!page.test(p)) return; if (on) reg().then(function () { return save(p); }); else caches.delete('saved:' + p).then(function () { if (!get().length) navigator.serviceWorker.getRegistration('/').then(function (r) { if (r && r.scope === location.origin + '/') r.unregister(); }); }); };
   var L = get().map(function (x) { return x && x.u; }).filter(function (u) { return page.test(u || ''); }); if (!L.length) return;
   addEventListener('load', function () { setTimeout(function () { if (navigator.onLine === false) return; reg(); if (L.indexOf(me) >= 0) save(me); caches.keys().then(function (K) { K.forEach(function (k) { if (/^saved:/.test(k) && L.indexOf(k.slice(6)) < 0) caches.delete(k); }); }); }, 2500); });
+})();
+
+/* 2026-12-29 F45~F52 글 읽기 도구(장소 카드·원으로 보기·읽어 주기·목차·오늘 여는 곳·달력·사진 크게): 글이 다 뜬 뒤에 받는다. 추천 글과 목록 쪽에서는 받지 않는다. 계산기는 사진과 날짜만 */
+(function () {
+  var p = location.pathname; if (!document.querySelector('.at-crumb') || !document.querySelector('main, article') || document.body.classList.contains('hub2') || /^\/(shop-|klink|embed|story|index|search|404|sitemap|about|privacy|terms|contact|editorial)/.test(p) || p === '/') return;
+  var on = 0; window.atReadLoad = function () { if (on) return; on = 1; var s = document.createElement('script'); s.src = '/assets/read-plus.js?v=1229'; s.async = true; document.head.appendChild(s); };
+  var go = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(window.atReadLoad, { timeout: 2500 }); };
+  if (document.readyState === 'complete') go(); else addEventListener('load', go);
 })();
 
 /* 2026-12-28 F44: 긴 표를 싼 순·짧은 순으로. 6줄 넘고 숫자가 있는 칸만. 처음 순서는 그대로 두고, 누르면 작은 것부터 → 큰 것부터 → 처음 순서. 모르는 값은 늘 맨 아래 */
@@ -875,7 +907,7 @@
 })();
 
 /* 2026-12-28 F38 여행지 견주기 · F39 맛집 오늘 여는 곳·지도: 목록 두 쪽에서만 받는다 */
-(function () { if (!document.body.classList.contains('hub2') || !/\/(travel|food)(\.html)?$/.test(location.pathname)) return; var s = document.createElement('script'); s.src = '/assets/hub-tools.js?v=1228'; s.async = true; document.head.appendChild(s); })();
+(function () { if (!document.body.classList.contains('hub2') || !/\/(travel|food)(\.html)?$/.test(location.pathname)) return; var s = document.createElement('script'); s.src = '/assets/hub-tools.js?v=1229'; s.async = true; document.head.appendChild(s); })();
 
 /* 2026-12-28 F40 여행 글에서 내 날짜로 코스 확인: 날짜를 고를 때만 자료를 받는다. 글 내용은 그대로 */
 (function () {

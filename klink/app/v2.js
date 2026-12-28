@@ -387,7 +387,7 @@ setTimeout(() => { try { if (sessionStorage.getItem('klink-reset')) { sessionSto
     en: { h: 'My trip', empty: 'Nothing saved yet', emptyS: 'Add places from the list or the map', quick: 'Start with a route', n: n => `${n} saved`, make: 'Make plan', view: 'Open plan', prep: 'Before you go · Share', days: 'By day', free: 'Empty', stale: 'Saved places changed · Re-plan', est: 'Estimates may differ', saved: 'Saved', more: n => `+${n}` } };
   const sideHtml = () => {
     const t = ST[S.lang] || ST.en, n = S.saved.filter(id => PBY[id]).length, ds = tripDates();
-    const head = `<div class="ks-hd"><div>${noDate(S.trip) ? '' : `<small>${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</small>`}<h2>${esc(t.h)}</h2></div>${n ? `<span class="ks-n">${esc(t.n(n))}</span>` : ''}</div>`;
+    const head = `<div class="ks-hd"><div>${noDate(S.trip) ? '' : `<small>${esc(T.mdShort(toDate(ds[0])))} – ${esc(T.mdShort(toDate(ds[ds.length - 1])))}</small>`}<h2>${esc(t.h)}</h2>${n && !(S.plan && S.plan.sig === planSig()) ? '<small class="t5-pk"></small>' : ''}</div>${n ? `<span class="ks-n">${esc(t.n(n))}</span>` : ''}</div>`;
     if (!n) return head + `<div class="ks-empty"><b>${esc(t.empty)}</b><p>${esc(t.emptyS)}</p>${S.ui.tab === 'map' ? '' : `<button class="btn soft" data-act="toMap">${esc(t.quick)}</button>`}</div>`;
     const P = S.plan, fresh = P && P.sig === planSig();
     let body = '';

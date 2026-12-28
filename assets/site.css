@@ -2279,7 +2279,7 @@ form.has-sg{position:relative}
 .at-sg li.on a,.at-sg a:hover{background:var(--at-sunk)}
 html body :is(.ah-links a,.ah-regs .ah-reg,.ah-chips a,.at-popq a,.at-sg a,.at-sg,.hub-cond button){box-sizing:border-box}
 .at-list .t .n{vertical-align:middle;position:relative;top:-1px}
-body .hub-list.all a:is(.nc,.nm),body .hub-list a:is(.nc,.nm),body .hub-tiles.all a:is(.nc,.nm){display:none!important}
+body .hub-list.all a:is(.nc,.nm,.nb),body .hub-list a:is(.nc,.nm,.nb),body .hub-tiles.all a:is(.nc,.nm){display:none!important}
 body .hub-more[style*="none"]{display:none!important}
 @media(min-width:44rem){body .ah-regs li:has(.is-all){grid-column:1/-1}}
 html body .at-list .t .n{vertical-align:-3px!important;position:static}
@@ -2389,3 +2389,12 @@ html body .at-content>.head .b-hph figcaption a{color:#fff!important}
 /* 뒤늦게 붙는 칸의 자리를 미리 비워 화면이 밀리지 않게 한다 */
 .b-ktop:has(a[href*="#course-"]):not(.cdx)::after{content:"";display:block;height:113px}.at-tool[data-ask]::before{content:"";display:block;height:86px}@media (min-width:700px){.at-tool[data-ask]::before{height:84px}}
 .at-hide{display:none!important}
+/* 2026-12-29 F49 돈·시간으로 고르기 */
+.ht-cmp[aria-expanded=true]{background:#1D4ED8;color:#fff}.ht-pick{margin:0 0 12px;padding:16px;border-radius:16px;background:#EEF3FF}.ht-pick label{display:block;margin:0 0 14px}.ht-pick label[hidden]{display:none}.ht-pick label span{display:flex;justify-content:space-between;gap:10px;font-size:15px}.ht-pick output{color:#1D4ED8;font-weight:800}.ht-pick input{display:block;width:100%;height:34px;margin:4px 0 0;accent-color:#1D4ED8;cursor:pointer}.ht-pick .r{margin:0;font-size:16px;font-weight:800}.ht-pick .ht-n{margin:4px 0 0}.hub-list .ht-v{display:block;margin-top:3px;font-size:14px;font-weight:700;color:#1D4ED8}
+body .hub-more[hidden]{display:none!important}.ht-pick .ht-n[hidden]{display:none}body .hub-list a .ht-v{margin:0 0 0 auto;text-align:right}
+/* 2026-12-29 E25~E29 계산기 */
+.cp-sl .v{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin:0 0 14px!important;padding:12px 14px;border-radius:12px;background:#EEF3FF}.cp-sl .v small{font-size:15px;color:#33405F}.cp-sl .v b{font-size:20px;font-weight:800;color:#1D4ED8;font-variant-numeric:tabular-nums;word-break:keep-all}.cp-sl label{display:block;margin:0 0 6px!important}.cp-sl label>span{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600;color:#33405F}.cp-sl label b{color:#0D1B3E;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.cp-sl input[type=range]{display:block;width:100%!important;height:36px!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;accent-color:#1D4ED8;cursor:pointer}
+.at-calc-next a .cp-to{margin-left:auto;padding:3px 9px;border-radius:8px;background:#EAF0FF;color:#1D4ED8;font-size:14px;font-weight:700;white-space:nowrap}
+html body main table tr.cp-me.cp-me>*{background:#EAF0FF!important;font-weight:700}main table .cp-mb.cp-mb{display:block;width:max-content;margin:4px 0 0;word-break:keep-all!important;white-space:nowrap!important;padding:1px 7px;border-radius:7px;background:#1D4ED8;color:#fff;font-size:14px;font-weight:700;white-space:nowrap}
+.at-uk{display:flex;gap:6px;margin:6px 0 12px}.at-uk[hidden]{display:none!important}html body .at-uk button{flex:1;min-width:0;width:auto;min-height:44px;height:44px;margin:0;padding:0;border:1px solid #C9D2E6;border-radius:11px;background:#fff;color:#1D4ED8;font:700 16px/1 var(--at-font);box-shadow:none;cursor:pointer}html body .at-uk button.d{color:#5B6478}
+

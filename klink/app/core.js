@@ -638,7 +638,7 @@ function legRaw(a, b, r) {
   if (km > 0.9 && inCar(r)) return { mode: 'own', min: km < 22 ? Math.round(6 + km * 1.3 * 1.9) : Math.round(10 + km * 1.3 * 1.25), km, cost: 0 };   /* 12-27 K75: 차로 간 여행은 여행지 안에서도 차로. 기름값·주차비는 직접 넣는다 */
   if (km > 0.35 && km <= 0.9 && S.trip.easy) return { mode: 'taxi', min: Math.round(5 + km * 1.3 * 1.9), km, cost: 4800, group: true };   /* 12-28 K85 덜 걷기 */
   if (km <= 0.9) return { mode: 'walk', min: Math.max(4, Math.round(km * 1.25 / 4.5 * 60)), km, cost: 0 };
-  if (REGIONS[r] && REGIONS[r].sub && km < 30) return { mode: 'subway', min: Math.round(10 + km * 1.25 * 2.1), km, cost: 1500 };
+  if (REGIONS[r] && REGIONS[r].sub && km < 30 && !(S.trip.mv === 'taxi' && km < 22)) return { mode: 'subway', min: Math.round(10 + km * 1.25 * 2.1), km, cost: 1500 };
   if (km < 22) return { mode: 'taxi', min: Math.round(6 + km * 1.3 * 1.9), km, cost: Math.round((4800 + Math.max(0, km * 1.3 - 1.6) * 760) / 100) * 100, group: true };
   return { mode: 'car', min: Math.round(10 + km * 1.3 * 1.25), km, cost: Math.round((4800 + km * 1.3 * 760) / 1000) * 1000, group: true };
 }
