@@ -391,6 +391,7 @@ function scheduleDay(plan, i) {
       let b = a, soft = a;
       if (e.k === 'meal') soft = e.slot === 'dinner' ? (a >= 12 ? Math.max(a, 17.5) : a) : (a >= 9.5 ? Math.max(a, 11.5) : a);
       else if (p && p.best === 'night' && a >= 15) soft = Math.max(a, 18); else if (p && p.best === 'eve' && a >= 14) soft = Math.max(a, 16);
+      if (e.at != null) { soft = Math.max(a, e.at); o.flags.push(['fix', e.at]); if (a - e.at > 0.09) o.flags.push(['fixLate', Math.round((a - e.at) * 60)]); }   /* 12-28 K78 */
       if (soft - a > 0.75) o.flags.push(['free', Math.round((soft - a) * 60)]);
       b = soft;
       if (p) { if (p.o[0] > b) { const w0 = b; b = p.o[0];

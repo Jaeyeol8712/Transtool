@@ -431,7 +431,11 @@ const STAYS = [
   ["gwangju_stay", "gwangju", 35.1478, 126.9185, ["문화전당·충장로 (동구)", "文化殿堂·忠壮路（东区）", "ACC & Chungjang-ro (Dong-gu)", "文化殿堂・忠壮路（東区）"], ["원도심 명소와 동명동 카페를 걸어서 다녀요", "步行游览老城景点与东明洞咖啡街", "Walk to old-town sights and Dongmyeong-dong cafés", "旧市街の名所と東明洞カフェを歩いて回れる"]],
   ["gwangju_stay2", "gwangju", 35.1377, 126.7906, ["광주송정역 주변 (광산구)", "光州松汀站周边（光山区）", "Gwangju Songjeong Station (Gwangsan-gu)", "光州松汀駅周辺（光山区）"], ["KTX를 타기 편하고 떡갈비 거리가 가까워요", "乘坐KTX方便，靠近牛肉饼街", "Handy for KTX and close to Tteokgalbi Street", "KTXに便利でトッカルビ通りも近い"]],
 ].concat(OVD.stays).map(([id, r, lat, lng, t, st]) => ({ id, r, lat, lng, t, st }));
-const STAY_BY = Object.fromEntries(STAYS.map(s => [s.id, s]));
+/* 2026-12-28 K79 내 숙소: 'mys~지역~위도~경도~이름' 꼴 id 하나에 위치를 담아, 저장·되돌리기·함께 고치기가 그대로 되게 한다 */
+const isMyStay = id => typeof id === 'string' && id.startsWith('mys~');
+const myStayId = (r, p) => `mys~${r}~${(+p.lat).toFixed(5)}~${(+p.lng).toFixed(5)}~${String(p.n || '').replace(/[~<>"`]/g, ' ').trim().slice(0, 40)}`;
+const MYSTAY = {};
+const STAY_BY = new Proxy(Object.fromEntries(STAYS.map(s => [s.id, s])), { get(o, k) { if (!isMyStay(k)) return o[k]; if (MYSTAY[k]) return MYSTAY[k]; const [, r, a, b, n] = k.split('~'), lat = +a, lng = +b; if (!REGIONS[r] || !(Math.abs(lat) <= 90) || !(Math.abs(lng) <= 180) || !n) return undefined; return MYSTAY[k] = { id: k, r, lat, lng, my: 1, t: [n, n, n, n], st: ['', '', '', ''] }; } });
 const REGION_TAG = {
   gwangju: ["국립아시아문화전당과 양림동, 무등산이 있는 예술과 역사의 도시", "拥有国立亚洲文化殿堂、杨林洞与无等山的艺术历史之城", "City of art and history with the ACC, Yangnim-dong and Mudeungsan", "国立アジア文化殿堂と楊林洞、無等山がある芸術と歴史の街"],
   seosan: ["해미읍성과 마애삼존불, 간월암의 서해 고을", "海美邑城、磨崖三尊佛和看月庵的西海岸小城", "West-coast town of Haemieupseong, a cliff Buddha triad and Ganworam", "海美邑城と磨崖三尊仏、看月庵の西海岸の町"],
@@ -632,6 +636,7 @@ function legRaw(a, b, r) {
   const km = hav(a, b);
   if (km < 0.05) return { mode: 'walk', min: 0, km: 0, cost: 0 };
   if (km > 0.9 && inCar(r)) return { mode: 'own', min: km < 22 ? Math.round(6 + km * 1.3 * 1.9) : Math.round(10 + km * 1.3 * 1.25), km, cost: 0 };   /* 12-27 K75: 차로 간 여행은 여행지 안에서도 차로. 기름값·주차비는 직접 넣는다 */
+  if (km > 0.35 && km <= 0.9 && S.trip.easy) return { mode: 'taxi', min: Math.round(5 + km * 1.3 * 1.9), km, cost: 4800, group: true };   /* 12-28 K85 덜 걷기 */
   if (km <= 0.9) return { mode: 'walk', min: Math.max(4, Math.round(km * 1.25 / 4.5 * 60)), km, cost: 0 };
   if (REGIONS[r] && REGIONS[r].sub && km < 30) return { mode: 'subway', min: Math.round(10 + km * 1.25 * 2.1), km, cost: 1500 };
   if (km < 22) return { mode: 'taxi', min: Math.round(6 + km * 1.3 * 1.9), km, cost: Math.round((4800 + Math.max(0, km * 1.3 - 1.6) * 760) / 100) * 100, group: true };

@@ -190,7 +190,7 @@ open(os.path.join(os.path.dirname(os.path.abspath(out)), 'checked.json'), 'w', e
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import specialty as _spcm
 _spc = json.dumps(_spcm.parse(os.path.abspath(os.path.join(root, '..', '..')))[0], ensure_ascii=False, separators=(',', ':')); spcv = hashlib.md5(_spc.encode()).hexdigest()[:8]
 open(os.path.join(os.path.dirname(os.path.abspath(out)), 'specialty.json'), 'w', encoding='utf-8').write(_spc)
-js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'prepctx.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'triplog.js', 'co.js', 'events.js', 'check.js', 'mapview.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
+js = ['icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'prepctx.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'triplog.js', 'co.js', 'events.js', 'check.js', 'trip2.js', 'mapview.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
 # 2026-12-23: 파일이 달라도 같은 이름을 두 번 만들면 화면이 통째로 안 뜬다 → 그 자리에서 멈춘다
 _seen = {}
 for _f in js:

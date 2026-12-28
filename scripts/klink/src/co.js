@@ -51,7 +51,7 @@ async function coReq(m, path, b) {
 }
 
 /* ---------- 일정 한 벌: 꺼내기 · 다듬기 · 견주기 ---------- */
-function coSnap() { const s = Share.snapshot(); return coNorm({ trip: s.trip, saved: s.saved, order: s.order, stayOv: s.stayOv, course: s.course, my: s.my, plan: S.plan }); }
+function coSnap() { const s = Share.snapshot(); return coNorm({ trip: s.trip, saved: s.saved, order: s.order, stayOv: S.stayOv, course: s.course, my: s.my, plan: S.plan }); }
 /* 남이 보낸 값이므로 글자를 거르고, 모르는 장소·지역은 뺀다 */
 function coClean(x, d = 0) {
   if (d > 8) return null; if (typeof x === 'string') return x.replace(/[<>"`]/g, '').slice(0, 200); if (typeof x === 'number') return Number.isFinite(x) ? x : 0; if (typeof x === 'boolean' || x == null) return x == null ? null : x;
@@ -66,7 +66,7 @@ function coNorm(sn) {
     q.days = p.days.slice(0, 40).map(d => { const o = coClean(Object.assign({}, d, { stops: null })); o.stops = (Array.isArray(d.stops) ? d.stops : []).map(x => coClean(x)).filter(x => x && (x.k === 'place' || x.k === 'meal') && (x.id ? PBY[x.id] : x.k === 'meal')); return o; }); out.plan = q; }
   return out;
 }
-const coSig = s => J([s.trip, [...s.saved].sort(), s.order, s.stayOv, Object.keys(s.my || {}).sort(), s.plan ? [s.plan.days.map(d => [d.date, d.r, d.stops.map(x => [x.k, x.id || 0, x.slot || 0])]), s.plan.stays, !!s.plan.fixed] : 0]);
+const coSig = s => J([s.trip, [...s.saved].sort(), s.order, s.stayOv, Object.keys(s.my || {}).sort(), s.plan ? [s.plan.days.map(d => [d.date, d.r, d.stops.map(x => [x.k, x.id || 0, x.slot || 0, x.at || 0])]), s.plan.stays, !!s.plan.fixed] : 0]);
 const coHash = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };
 /* 날짜 안의 칸 이름표: 장소는 id, 빈 식사 칸은 '_날짜번호_끼니' */
 const coKeys = p => { const m = new Map(); if (p) p.days.forEach((d, i) => { const n = {}; d.stops.forEach((x, j) => { let k = x.id; if (!k) { const b = `_${i}_${x.slot || 'x'}`; n[b] = (n[b] || 0) + 1; k = b + n[b]; } if (!m.has(k)) m.set(k, { d: i, j, x, k }); }); }); return m; };

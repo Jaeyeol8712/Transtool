@@ -9,6 +9,7 @@ self.addEventListener('fetch', e => {
   const page = same && r.mode === 'navigate' && (u.pathname === '/klink/' || u.pathname === '/klink/index.html');
   const data = same && r.mode !== 'navigate' && (u.pathname.startsWith('/klink/') || u.pathname.startsWith('/assets/photos/')) && !page;
   const lib = /^(fonts\.googleapis\.com|fonts\.gstatic\.com|unpkg\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)$/.test(u.host);
+  if (same && r.mode === 'navigate' && u.pathname === '/klink/my-trip.html') { e.respondWith((async () => (await (await caches.open(C)).match('/klink/my-trip.html')) || fetch(r))()); return; }   // 2026-12-28 K86 휴대폰에 담은 여행
   if (page) { e.respondWith((async () => { const c = await caches.open(C);
     try { const res = await fetch(r); if (res.ok) c.put('/klink/', res.clone()); return res; }
     catch (err) { return (await c.match('/klink/')) || Response.error(); } })()); return; }
