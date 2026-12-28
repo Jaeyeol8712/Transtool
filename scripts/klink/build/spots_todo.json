@@ -1,6 +1,6 @@
 {
- "done": 1063,
- "todo": 2528,
+ "done": 1066,
+ "todo": 2525,
  "regions": {
   "jeonju": [
    {
@@ -102,11 +102,6 @@
    }
   ],
   "suncheon": [
-   {
-    "id": "sc_yongsan",
-    "name": "용산전망대",
-    "guide": true
-   },
    {
     "id": "sc_songgwang",
     "name": "송광사",
@@ -1183,11 +1178,6 @@
    }
   ],
   "jeju": [
-   {
-    "id": "jeju_olle",
-    "name": "서귀포매일올레시장",
-    "guide": false
-   },
    {
     "id": "jeju_noodle",
     "name": "국수문화거리",
@@ -2291,11 +2281,6 @@
    }
   ],
   "inje": [
-   {
-    "id": "inje_birch",
-    "name": "원대리 자작나무숲",
-    "guide": true
-   },
    {
     "id": "inje_baekdamsa",
     "name": "백담사",

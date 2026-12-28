@@ -923,7 +923,7 @@ P hn_hoalo palace 21.0254 105.8465 0.75 | 호아로 수용소|火炉监狱|Hoa L
 P hn_egg food 21.0340 105.8520 0.5 | 하노이 에그커피|河内鸡蛋咖啡|Hanoi Egg Coffee|エッグコーヒー | 달걀 크림 커피 | Coffee topped with egg cream
 P hn_bunbo food 21.0300 105.8490 0.5 | 분짜 (하노이 명물)|烤肉米线|Bun Cha|ブンチャー | 숯불 고기 쌀국수 | Grilled pork with noodles
 P hn_longbien nature 21.0432 105.8584 0.5 | 롱비엔 다리|龙编桥|Long Bien Bridge|ロンビエン橋 | 프랑스 시대 철교 | French-era iron bridge
-P hn_ngocson palace 21.0307 105.8524 0.5 | 응옥썬 사원·더후크 다리|玉山祠|Ngoc Son Temple|玉山祠 | 붉은 다리 호수 사원 | Lake temple with red bridge
+P hn_ngocson palace 21.0307 105.8524 0.5 o=7-18 | 응옥썬 사원·더후크 다리|玉山祠|Ngoc Son Temple|玉山祠 | 붉은 다리 호수 사원 | Lake temple with red bridge
 P hn_weekend night 21.0320 105.8520 1 | 호안끼엠 주말 보행자 거리|还剑湖步行街|Hoan Kiem Weekend Walking Street|ホアンキエム歩行者天国 | 주말 밤 보행자 거리 | Weekend night pedestrian zone
 P hanoi_st_josephs_cathedral palace 21.0286 105.8489 .5 | 성 요셉 성당|河内圣约瑟夫大教堂|St. Joseph's Cathedral|ハノイ大教会 | 구시가지 옆 고딕 성당 | Gothic cathedral by the Old Quarter
 P hanoi_vietnamese_womens_museum palace 21.0234 105.8516 1 | 베트남 여성 박물관|越南妇女博物馆|Vietnamese Women's Museum|ベトナム女性博物館 | 여성의 삶과 역사 전시 | Lives and history of Vietnamese women
