@@ -99,7 +99,7 @@ function v2Courses() {
   if (!out.length) return '';
   return `<section class="v2-sec" aria-labelledby="v2-ch"><div class="v2-sh"><h2 id="v2-ch">${esc(t.courses)}</h2></div><p class="v2-sub">${esc(t.coursesSub)}</p>
     <div class="v2-crs">${out.map(({ r, k, c }) => { const days = c.days.filter(d => d.ids.some(id => PBY[id]));
-      return `<article class="v2-crs-c"><small>${esc(rn(r))}</small><b lang="ko">${esc(c.t.replace(/\s*—.*$/, ''))}</b>
+      return `<article class="v2-crs-c"><small>${esc(rn(r))}</small>${S.lang !== 'ko' && /^(\d박 ?\d일|당일|하루)/.test(c.t) ? `<b>${esc(F.nights(crsDays(c).length))}</b>` : `<b lang="ko">${esc(c.t.replace(/\s*—.*$/, ''))}</b>`}
         <ol class="v2-line">${days.slice(0, 4).map((d, i) => `<li style="--c:${V2_COL[i % V2_COL.length]}"><i></i><span>${esc(d.ids.filter(id => PBY[id]).slice(0, 2).map(pn).join(' · '))}</span></li>`).join('')}</ol>
         <button class="v2-btn sm" data-act="loadCourse" data-v="${r}:${k}">${esc(t.load)}</button></article>`; }).join('')}</div></section>`;
 }
