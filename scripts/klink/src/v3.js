@@ -490,7 +490,7 @@ function v3Route() {
         ${tl || `<p class="v3-none">${ko ? '아직 장소가 없어요' : 'No places yet'}</p>`}
         <button type="button" class="v3-add" data-act="addStop" data-v="${k}">＋ ${esc(W[0])}</button>
         <div class="v3-xb">${isDesk() ? '' : xb('map', W[1])}${send ? xb('send', W[2]) : ''}${xb('more', W[3])}</div>
-        ${X === 'map' && !isDesk() ? '<div class="routebox inline" id="rbox"></div>' : X === 'send' ? send : X === 'more' ? `<div class="v3-xm"><button type="button" data-act="optDay" data-v="${k}">${esc(W[4])}</button><button type="button" data-act="expDay" data-v="${k}">${esc(W[5])}</button><button type="button" data-act="rainDay" data-v="${k}">${esc(ckT().rain)}</button></div>` : ''}</section>`;
+        ${X === 'map' && !isDesk() ? '<div class="routebox inline" id="rbox"></div>' : X === 'send' ? send : X === 'more' ? `<div class="v3-xm"><button type="button" data-act="optDay" data-v="${k}">${esc(W[4])}</button><button type="button" data-act="expDay" data-v="${k}">${esc(W[5])}</button><button type="button" data-act="rainDay" data-v="${k}">${esc(ckT().rain)}</button><button type="button" data-act="spOpen" data-v="${k}">${esc(spT().m)}</button></div>` : ''}</section>`;
     }).join('');
     const unsH = uns.length ? `<div class="sec" id="k-uns"><h3>${esc(W[7])}</h3></div>${[...old.querySelectorAll('.list')].filter(e => e.querySelector('[data-act="placeUns"],.prow')).map(e => e.outerHTML).join('')}` : '';
     const ban = all('.banner'), rt = R1 > 1 ? cut('.k-sum .route') : '';

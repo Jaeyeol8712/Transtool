@@ -785,16 +785,19 @@ function kToken() {
   return fetch(K_API + '/auth/refresh', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: a.refresh_token }) })
     .then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.access_token) return null; try { localStorage.setItem('at_story_auth', JSON.stringify(j)); } catch (e) {} return j.access_token; }).catch(() => null);
 }
+/* 12-28 U21: 같은 저장 자리에 사이트(site.js)가 둔 담은 글(art·artx)을 지운 채 올리지 않는다. 받은 적이 없으면 이 기기의 목록으로 */
+let ART = null;
+function cloudJSON() { const o = JSON.parse(stateJSON()); delete o.art; delete o.artx; let a = ART; if (!a && Date.now() >= Date.UTC(2027, 0, 4, 15)) try { const L = JSON.parse(localStorage.getItem('at_saved') || '[]'), X = JSON.parse(localStorage.getItem('at_saved_x') || '{}'); if ((L || []).length || Object.keys(X || {}).length) a = [L, X]; } catch (e) {} if (a) { if (a[0]) o.art = a[0]; if (a[1]) o.artx = a[1]; } return JSON.stringify(o); }
 function cloudPush(now) {
   if (!MEMBER) return; clearTimeout(cloudT);
-  const go = () => kToken().then(t => { if (!t) return; const body = stateJSON(); if (body.length > 190000) return;
+  const go = () => kToken().then(t => { if (!t) return; const body = cloudJSON(); if (body.length > 190000) return; try { localStorage.setItem('klink-put', String(Date.now())); } catch (e) {}
     return fetch(K_API + '/klink/state', { method: 'PUT', keepalive: body.length < 60000, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t }, body }); }).catch(() => {});
   if (now) go(); else cloudT = setTimeout(go, 2000);
 }
 function cloudPull() {   // 열 때 계정 기록이 이 기기보다 새로우면 그것으로 바꾼다. 계정이 비어 있으면 이 기기 기록을 올린다.
   if (!MEMBER || /[?&]trip=/.test(location.search)) return;
   return kToken().then(t => t && fetch(K_API + '/klink/state', { headers: { Authorization: 'Bearer ' + t } })).then(r => r && r.ok ? r.json() : null).then(j => {
-    if (!j) return;
+    if (!j) return; if (j.data && (j.data.art || j.data.artx)) { ART = [j.data.art, j.data.artx]; delete j.data.art; delete j.data.artx; }
     const d = idNow(j.data);
     if (!d || d.v !== 3) { if (S.saved.length || S.plan || (S.trips || []).length) cloudPush(true); return; }
     if ((d._at || 0) <= LOAD_AT) { if (LOAD_AT > (d._at || 0)) cloudPush(true); return; }
