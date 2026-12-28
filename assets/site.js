@@ -493,6 +493,8 @@
     if (box.querySelector('input,select')) add('처음부터', reset);
     if (!PRIV && box.querySelector('input,select')) { var nt = document.createElement('small'); nt.textContent = '보내는 링크에는 넣은 값이 담겨요'; tail.appendChild(nt); }
     var r = out().pop(); if (app) r.appendChild(tail); else r.insertAdjacentElement('afterend', tail);
+    /* 2026-12-28 E17~E19 그림·견주기·거꾸로: 처음 계산한 뒤에만 받는다 */
+    if (!PRIV && !/\/embed\//.test(location.pathname) && box.querySelector('input,select')) { var cs = document.createElement('script'); cs.src = '/assets/calc-plus.js?v=1228'; cs.async = true; cs.onload = function () { try { window.atCalcPlus({ box: box, tail: tail, out: out, lines: lines, press: press, btns: btns.filter(seen), labelOf: labelOf, app: app }); } catch (e) { console.error(e); } }; document.head.appendChild(cs); }
   };
   var press = function (b) {                 /* 화면을 움직이거나 알림을 띄우지 않고 다시 계산 */
     quiet = true; fail = false;
@@ -648,6 +650,7 @@
   /* 2026-12-28 대표 컨펌 E14: 칸이 8개 넘는 계산기는 꼭 필요한 것만 하나씩 묻는다. 계산식·칸·기본값은 그대로이고, 원래 칸에 값을 넣어 준다 */
   (function () {
     var F = [].filter.call(box.querySelectorAll('input,select'), function (x) { return seen(x) && !/^(file|button|submit|hidden|range)$/.test(x.type); });
+    box.removeAttribute('data-ask');
     if (app || F.length < 8 || !btns.length || /\/(gpa|subscription_total|christmas_gift)/.test(location.pathname)) return;
     var own = function (x) { return x.labels && x.labels[0] ? x.labels[0].textContent : x.getAttribute('aria-label') || ''; };
     var lab = function (x) { var t = own(x), i = F.indexOf(x), j = i; if (!t && !x.value) { while (j > 0 && !t) t = own(F[--j]); if (t && x.placeholder) t += ' — ' + x.placeholder.replace(/,?\s*예:.*$/, ''); } return t.replace(/\s+/g, ' ').trim(); };
@@ -820,3 +823,30 @@
 
 /* 2026-12-28 F38 여행지 견주기 · F39 맛집 오늘 여는 곳·지도: 목록 두 쪽에서만 받는다 */
 (function () { if (!document.body.classList.contains('hub2') || !/\/(travel|food)(\.html)?$/.test(location.pathname)) return; var s = document.createElement('script'); s.src = '/assets/hub-tools.js?v=1228'; s.async = true; document.head.appendChild(s); })();
+
+/* 2026-12-28 F40 여행 글에서 내 날짜로 코스 확인: 날짜를 고를 때만 자료를 받는다. 글 내용은 그대로 */
+(function () {
+  var a = document.querySelector('.b-ktop a[href*="#course-"]'), m = a && /#course-([a-z_]+)-(\d+)$/.exec(a.getAttribute('href')); if (!m) return;
+  var p = a.closest('.b-ktop'), W = '일월화수목금토', D = function (s) { var x = s.split('-'); return new Date(+x[0], x[1] - 1, +x[2]); }, Y = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }, plus = function (s, n) { var d = D(s); d.setDate(d.getDate() + n); return Y(d); }, L = function (s) { var d = D(s); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + W[d.getDay()] + ')'; }, esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var box = document.createElement('div'), today = Y(new Date()), s0 = '', e0 = '', data = null; box.className = 'cd'; box.innerHTML = '<div class="cd-d" role="group" aria-label="여행 날짜"><label><small>가는 날</small><b>고르기</b><input type="date" min="' + today + '"></label><i aria-hidden="true">~</i><label><small>오는 날</small><b>고르기</b><input type="date" min="' + today + '"></label></div><div class="cd-r" aria-live="polite"></div>'; p.insertAdjacentElement('afterend', box); p.classList.add('cdx');
+  var I = box.querySelectorAll('input'), B = box.querySelectorAll('b'), R = box.querySelector('.cd-r');
+  box.addEventListener('click', function (e) { var l = e.target.closest('label'); if (!l) return; var i = l.querySelector('input'); if (e.target !== i && i.showPicker) { e.preventDefault(); try { i.showPicker(); } catch (x) { i.focus(); } } });
+  var show = function () {
+    if (!s0) return; if (!data) { R.innerHTML = '<p>확인하고 있어요…</p>'; fetch('/assets/course-check.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { data = j[m[1]] || []; show(); }).catch(function () { R.innerHTML = '<p>지금은 확인하지 못했어요. 잠시 뒤 다시 골라 주세요</p>'; }); return; }
+    var n = e0 ? Math.round((D(e0) - D(s0)) / 864e5) + 1 : 0, k = +m[2]; if (n) data.forEach(function (c, i) { if (Math.abs(c.length - n) < Math.abs(data[k].length - n)) k = i; }); var c = data[k]; if (!c) { R.innerHTML = ''; return; }
+    var off = 0, unk = 0, html = c.map(function (d, i) { var dt = plus(s0, i), w = D(dt).getDay(), mo = D(dt).getMonth() + 1; return d.length ? '<li class="d">' + (i + 1) + '일차 · ' + L(dt) + '</li>' + d.map(function (x) { var se = x[2], sea = se && !(se[0] <= se[1] ? mo >= se[0] && mo <= se[1] : mo >= se[0] || mo <= se[1]), cl = x[1].indexOf(w) >= 0, t = sea ? '이 시기에는 운영하지 않아요' : cl ? '이날 쉬어요' : x[3] ? '여는 날이에요' : '시간 확인 필요'; if (sea || cl) off++; else if (!x[3]) unk++; return '<li class="' + (sea || cl ? 'x' : x[3] ? 'o' : 'q') + '"><i aria-hidden="true">' + (sea || cl ? '!' : x[3] ? '✓' : '?') + '</i>' + esc(x[0]) + '<small>' + t + '</small></li>'; }).join('') : ''; }).join('');
+    R.innerHTML = '<p><b>' + (off ? off + '곳이 쉬어요' : unk ? '쉬는 곳은 없고, ' + unk + '곳은 확인이 필요해요' : '모두 여는 날이에요') + '</b>' + (n && n !== c.length ? '<small>이 글에서 가장 가까운 ' + (c.length > 1 ? (c.length - 1) + '박 ' + c.length + '일' : '당일') + ' 코스로 확인했어요</small>' : '') + '</p><ul>' + html + '</ul><a href="/klink/#course-' + m[1] + '-' + k + '@' + s0 + '" data-klink-from="' + location.pathname.replace(/^\/|\.html$/g, '') + '" data-klink-kind="date">이 날짜로 일정 만들기 ›</a>'; if (window.gtag) gtag('event', 'course_date', { off: off, unk: unk });
+  };
+  [0, 1].forEach(function (i) { I[i].addEventListener('change', function () { var x = I[i].value; if (!x) return; if (x < today) x = today; if (!i) { var keep = s0 && e0 ? Math.round((D(e0) - D(s0)) / 864e5) : -1; s0 = x; if (keep >= 0) e0 = plus(x, keep); else if (e0 && e0 < s0) e0 = s0; } else { e0 = x; if (!s0 || s0 > e0) s0 = x; } if (e0 && plus(s0, 13) < e0) e0 = plus(s0, 13); I[0].value = s0; I[1].value = e0; I[1].min = s0; B[0].textContent = L(s0); B[1].textContent = e0 ? L(e0) : '고르기'; show(); }); });
+})();
+/* 2026-12-28 U25 화면 고장 · U26 느낀 속도: 무엇이 고장 났는지와 세 가지 속도만 GA로 보낸다. 넣은 값·이름·주소 뒤 글자는 보내지 않는다 */
+(function () {
+  var n = 0, seen = {}, ev = function (k, id, v) { if (window.gtag) gtag('event', k, { link_id: id, value: v }); };
+  var clean = function (t) { return String(t || '').replace(/https?:\/\/[^\s?#]*\/|[?#]\S*/g, '').replace(/["'`“”‘’][^"'`“”‘’]*["'`“”‘’]/g, '…').replace(/\d{3,}/g, '#').replace(/[가-힣]{2,}/g, '…').slice(0, 80); };
+  var bad = function (m, f, l) { var id = clean(m) + ' @' + clean(String(f || '').split('/').pop()) + ':' + (l || 0); if (n > 3 || seen[id] || /Script error|ResizeObserver|adsbygoogle|googletag|clarity|extension:/i.test(m + f)) return; seen[id] = 1; n++; ev('screen_error', id, 1); };
+  addEventListener('error', function (e) { if (e.message) bad(e.message, e.filename, e.lineno); }); addEventListener('unhandledrejection', function (e) { var r = e.reason; bad(r && r.message || 'promise', (r && r.stack || '').split('\n')[1] || '', 0); });
+  if (!window.PerformanceObserver) return; var lcp = 0, cls = 0, inp = 0, sent = 0, ob = function (t, f, o) { try { new PerformanceObserver(function (l) { l.getEntries().forEach(f); }).observe(Object.assign({ type: t, buffered: true }, o || {})); } catch (e) {} };
+  ob('largest-contentful-paint', function (e) { lcp = e.startTime; }); ob('layout-shift', function (e) { if (!e.hadRecentInput) cls += e.value; }); ob('event', function (e) { if (e.interactionId) inp = Math.max(inp, e.duration); }, { durationThreshold: 40 });
+  var go = function () { if (sent || document.visibilityState !== 'hidden' || !lcp) return; sent = 1; var g = function (v, a, b) { return v <= a ? 'good' : v <= b ? 'mid' : 'slow'; }; ev('speed_lcp', g(lcp, 2500, 4000), Math.round(lcp)); ev('speed_cls', g(cls, .1, .25), Math.round(cls * 1000)); if (inp) ev('speed_inp', g(inp, 200, 500), Math.round(inp)); };
+  document.addEventListener('visibilitychange', go);
+})();

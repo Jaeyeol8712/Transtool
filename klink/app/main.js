@@ -4,7 +4,8 @@ function init() {
   let l = S.lang;
   if (!l || !I18N[l]) { const n = (navigator.language || 'en').toLowerCase(); l = n.startsWith('zh') ? 'zh' : n.startsWith('ja') ? 'ja' : n.startsWith('ko') ? 'ko' : 'en'; }
   let h = (location.hash || '').slice(1), course = null;
-  { const m = /^course-(.+)-(\d+)$/.exec(h); if (m && REGIONS[m[1]]) { h = m[1]; course = `${m[1]}:${m[2]}`; } }
+  let cDate = '';   /* 2026-12-28 F40 글에서 고른 날짜: #course-<지역>-<n>@2027-01-09 */
+  { const m = /^course-([a-z_]+)-(\d+)(?:@(\d{4}-\d{2}-\d{2}))?$/.exec(h); if (m && REGIONS[m[1]]) { h = m[1]; course = `${m[1]}:${m[2]}`; cDate = m[3] && m[3] >= ymd(new Date()) ? m[3] : ''; } }
   /* 2026-12-27 F36 경비 계산기에서: #go:<지역>:<박>:<인원>:<예산 원> — 날수·인원·예산을 채우고 날수가 가장 가까운 코스를 담는다 */
   let goPlan = null; { const m = /^go:([a-z_]+):(\d{1,2}):(\d{1,2}):(\d{0,9})$/.exec(h); if (m && REGIONS[m[1]]) { h = m[1]; goPlan = { r: h, n: Math.min(13, +m[2]), ppl: Math.max(1, Math.min(20, +m[3])), won: +m[4] || 0 }; if (!S.lang) l = 'ko'; if (!isOv(h)) S.trip.kind = 'kr'; } }
   let mbtiPlan = null;   // 2026-12-18 MBTI 여행 성향 테스트 '떠몽이 일정'을 그대로 K링크 일정으로: #mbti:<지역>:<MBTI>:<인원>:<1일차 id,id~2일차 id,id>
@@ -25,7 +26,7 @@ function init() {
   loadAround(() => { if (S.ui.tab !== 'saved') renderPanel(); try { renderStage(true); } catch (e) {}
     if (goPlan) { const g = goPlan; goPlan = null; try { const k = v3Fresh(); if (k) { S.trip.people = g.ppl; if (g.won) S.trip.money = g.won; const cs = ((aroundRegion(g.r) || {}).courses || []).filter(c => c.days.some(d => d.ids.some(id => PBY[id])));
       if (cs.length) { let b = 0; cs.forEach((c, i) => { if (Math.abs(crsDays(c).length - g.n - 1) < Math.abs(crsDays(cs[b]).length - g.n - 1)) b = i; }); loadCourse(g.r + ':' + b); } else { S.trip.end = addDays(S.trip.start, g.n); persist(); openRegion(g.r); } track('klink_from_calc', { region: g.r }); v3Kept(k); } } catch (e) { console.error(e); } try { history.replaceState(null, '', '#' + g.r); } catch (e) {} }
-    if (course) { const c = course; course = null; try { loadCourse(c); } catch (e) { console.error(e); } } });   // 2026-12-23 글의 '이 코스 담기' 링크: 코스 자료를 받은 뒤에 담는다(전에는 자료보다 먼저 불려 지역만 열렸다)
+    if (course) { const c = course; course = null; try { loadCourse(c); if (cDate && S.plan) { const was = JSON.parse(JSON.stringify(S.trip)), n = tripDates().length; S.trip.start = cDate; S.trip.end = addDays(cDate, n - 1); S.trip.pick = 1; S.trip.nd = 0; v3Redate(was); persist(); renderAll(true); } } catch (e) { console.error(e); } } });   // 2026-12-23 글의 '이 코스 담기' 링크: 코스 자료를 받은 뒤에 담는다(전에는 자료보다 먼저 불려 지역만 열렸다)
   renderChrome(); renderPanel(); safeStage();
   if (course) { try { history.replaceState(null, '', '#' + h); } catch (e) {} }
   if (mbtiPlan) { try { const k = v3Fresh(); if (k) { loadMbtiPlan(mbtiPlan); v3Kept(k); } } catch (e) { console.error(e); } try { history.replaceState(null, '', '#' + h); } catch (e) {} }

@@ -55,5 +55,20 @@ def run(root, write):
         if not hit: continue
         L.append({k: v for k, v in dict(n=p['n']['ko'], d=(p.get('d') or {}).get('ko'), a=area[hit][0], g=area[hit][1], u='/' + hit, y=p['lat'], x=p['lng'], w=1 if p.get('ax') else 0, h=z.get('hours') or '', o=p.get('closed') or []).items() if v not in ('', 0, None)})
         L[-1].setdefault('o', [])
+    # F40 여행 글에서 내 날짜로 코스 확인: 지역마다 추천 코스의 장소 이름·쉬는 요일·여는 계절·시간 확인 여부 (assets/course-check.json)
+    BY = {p['id']: p for p in P}; sp = json.loads(rd('klink/around.json')).get('spots', {}); cc = {}
+    def known(p):
+        h = str((((sp.get(p['id']) or {}).get('s') or {}).get('facts') or {}).get('hours') or '')
+        if h: return bool(re.search(r'\d|상시|24시간|언제나|연중|자유', h)) and not re.match(r'^(현지|방문 전|공식)?\s*확인', h)
+        return not p.get('est') and not p.get('hx')
+    for r, x in ar.items():
+        cs = [[[[BY[i]['n']['ko'], BY[i].get('closed') or [], BY[i].get('season') or 0, 1 if known(BY[i]) else 0] for i in d['ids'] if i in BY] for d in c['days']] for c in (x.get('courses') or []) if any(i in BY for d in c['days'] for i in d['ids'])]
+        if cs: cc[r] = cs
+    write('assets/course-check.json', json.dumps(cc, ensure_ascii=False, separators=(',', ':')))
     write('assets/shops.json', json.dumps(L, ensure_ascii=False, separators=(',', ':')))
+    # E14 '하나씩 답하기'가 뜨는 계산기: 자리를 미리 비운다(site.css .at-tool[data-ask])
+    for f in json.loads(rd('scripts/ask_pages.json')):
+        if os.path.exists(os.path.join(root, f)):
+            t = rd(f); u = re.sub(r'(<(?:div|section)[^>]*class="[^"]*\bat-tool\b[^"]*")(?![^>]*data-ask)', r'\1 data-ask="1"', t, count=1)
+            if u != t: write(f, u)
     return len(out), len(L)
