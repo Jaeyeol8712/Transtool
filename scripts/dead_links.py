@@ -17,7 +17,9 @@ def run(root):
             u = m[2].split('#')[0]
             if u not in K: return m[0]
             c[0] += 1
-            return f'<a{m[1]}href="{html.escape(K[u])}"{m[3]}>{m[4]}</a>' if K[u] else f'<span class="gone">{m[4]} (지금은 없는 쪽)</span>'
+            new, _, name = K[u].partition('|')   # '새 주소|새 이름' 으로 적으면 이름도 바꾼다(확인한 날은 살린다)
+            if new: d = re.search(r'\s*\(확인 [\d.]+\)', m[4]); return f'<a{m[1]}href="{html.escape(new)}"{m[3]}>{html.escape(name, quote=False) + (d[0] if d else "") if name else m[4]}</a>'
+            return f'<span class="gone">{m[4]} (지금은 없는 쪽)</span>'
         t = rx.sub(sub, s)
         if c[0]: open(p, 'w', encoding='utf-8').write(t); n += c[0]; f += 1
     return n, f
