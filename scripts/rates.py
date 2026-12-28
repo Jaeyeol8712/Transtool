@@ -23,6 +23,12 @@ def rules():
 
 def run(check=False):
     bad = []
+    q = os.path.join(ROOT, 'assets/calc-more.js'); s = open(q, encoding='utf-8').read()   # E21 퇴사할 때 받을 돈의 하루 상한·하한
+    t, n = re.subn(r'(2026: \[)' + num + ', ' + num + r'(\], 2027: \[)' + num + ', ' + num, lambda m: f"{m[1]}{g(A['ubHi'])}, {g(A['ubLo'])}{m[2]}{g(B['ubHi'])}, {g(B['ubLo'])}", s)
+    if n != 1: bad.append('calc-more.js: 실업급여 하루 금액 자리를 찾지 못함')
+    elif t != s:
+        if check: bad.append('calc-more.js: rates.json 과 값이 다름')
+        else: open(q, 'w', encoding='utf-8').write(t); print('고침 calc-more.js')
     for f, L in rules().items():
         for p in (f'src/tools/{f}.html', f'{f}.html', f'embed/{f}.html'):
             q = os.path.join(ROOT, p)

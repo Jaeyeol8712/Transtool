@@ -1,6 +1,6 @@
 <label for="esD">시험일</label>
 <input id="esD" type="date"/>
-<p class="hint">2027학년도 수능은 2026년 11월 19일(목)입니다.</p>
+<p class="hint">2028학년도 수능은 2027년 11월 18일(목)입니다.</p>
 <label for="esH">하루 공부 시간 (시간)</label>
 <input id="esH" type="number" inputmode="decimal" placeholder="8"/>
 <label for="esR">일주일에 쉬는 날</label>
@@ -15,7 +15,7 @@
 <div class="result-row"><span class="result-label">과목당 시간</span><span class="result-value" id="esSub" style="font-size:1.1rem;color:var(--text);">-</span></div>
 </div>
 <script>
-(function(){var t=new Date(),s=new Date(2026,10,19);if(t<=s)document.getElementById('esD').value='2026-11-19';})();
+(function(){var t=new Date(),L=['2026-11-19','2027-11-18','2028-11-16'];for(var i=0;i<L.length;i++){var p=L[i].split('-');if(t<=new Date(+p[0],p[1]-1,+p[2])){document.getElementById('esD').value=L[i];break}}})();
 function esCalc(left,h,rest,subj){var days=Math.round(left*(7-rest)/7),hours=days*h;return {days:days,hours:hours,per:subj>0?hours/subj:null};}
 function calcEs(){
  var v=document.getElementById('esD').value,h=parseFloat(document.getElementById('esH').value),

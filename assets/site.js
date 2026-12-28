@@ -465,8 +465,8 @@
     return o.join('\n');
   };
   var given = function () {                  /* 넣은 값 한 줄 */
-    var o = [].filter.call(box.querySelectorAll('input,select'), function (x) { return seen(x) && x.value && !/^(checkbox|radio|button|submit|file)$/.test(x.type); }).map(function (x) {
-      var t = labelOf(x), m = t.match(/\(([^()\d]{1,4})\)\s*$/), u = m ? m[1] : ((x.parentElement.querySelector('.unit') || {}).textContent || '').trim(), n = parseFloat(x.value);
+    var o = [].filter.call(box.querySelectorAll('input,select'), function (x) { return seen(x) && x.value && !x.closest('.cp') && !/^(checkbox|radio|button|submit|file)$/.test(x.type); }).map(function (x) {
+      var t = labelOf(x), m = t.match(/\(([^()\d]{1,4})\)\s*$/), u = m ? m[1].replace(/^연 /, '') : ((x.parentElement.querySelector('.unit') || {}).textContent || '').trim(), n = parseFloat(x.value);
       if (!t || t.length > 24) return '';
       if (x.tagName === 'SELECT') return t.replace(/\s*\([^()]*\)\s*$/, '') + ' ' + x.options[x.selectedIndex].text.trim();
       return t.replace(/\s*\([^()]*\)\s*$/, '') + ' ' + (u === '원' && n >= 1e4 ? won(n) : (x.type === 'number' ? n.toLocaleString() : x.value) + u);
@@ -494,7 +494,7 @@
     if (!PRIV && box.querySelector('input,select')) { var nt = document.createElement('small'); nt.textContent = '보내는 링크에는 넣은 값이 담겨요'; tail.appendChild(nt); }
     var r = out().pop(); if (app) r.appendChild(tail); else r.insertAdjacentElement('afterend', tail);
     /* 2026-12-28 E17~E19 그림·견주기·거꾸로: 처음 계산한 뒤에만 받는다 */
-    if (!PRIV && !/\/embed\//.test(location.pathname) && box.querySelector('input,select')) { var cs = document.createElement('script'); cs.src = '/assets/calc-plus.js?v=1228'; cs.async = true; cs.onload = function () { try { window.atCalcPlus({ box: box, tail: tail, out: out, lines: lines, press: press, btns: btns.filter(seen), labelOf: labelOf, app: app }); } catch (e) { console.error(e); } }; document.head.appendChild(cs); }
+    if (!PRIV && !/\/embed\//.test(location.pathname) && box.querySelector('input,select')) { var cs = document.createElement('script'); cs.src = '/assets/calc-plus.js?v=1228b'; cs.async = true; cs.onload = function () { try { window.atCalcPlus({ box: box, tail: tail, out: out, lines: lines, press: press, btns: btns.filter(seen), labelOf: labelOf, app: app, given: given, cost: TRIP && /budget|travel|trip/.test(location.pathname) && !/cash_amount|budget_left/.test(location.pathname) ? cost : null }); } catch (e) { console.error(e); } }; document.head.appendChild(cs); }
   };
   /* 2026-12-28 C10: 아주 큰 값을 넣으면 'NaN원·∞원'이 나오던 것 — 결과를 가리고 이유를 알려 준다 */
   var huge = function () { var bad = /NaN|Infinity|∞/.test(out().map(function (r) { return r.textContent; }).join(' ')), p = box.querySelector('.at-huge'); if (!bad) { if (p) p.remove(); [].forEach.call(box.querySelectorAll('.at-hide'), function (r) { r.classList.remove('at-hide'); }); return false; }
@@ -617,7 +617,7 @@
   };
   var pack = function () {
     var v = {}, g = groups.map(function (q) { return [].indexOf.call(q.children, q.querySelector('.on')); }), st = steps.map(num), k = 0;
-    [].forEach.call(box.querySelectorAll('input,select'), function (x) { if (!x.id || !seen(x) || /^(file|button|submit|hidden|password)$/.test(x.type)) return; var c = x.type === 'checkbox' || x.type === 'radio' ? x.checked : x.value; if (c !== first[x.id] && String(c).length < 40) { v[x.id] = c; k++; } });
+    [].forEach.call(box.querySelectorAll('input,select'), function (x) { if (!x.id || !seen(x) || x.closest('.cp') || /^(file|button|submit|hidden|password)$/.test(x.type)) return; var c = x.type === 'checkbox' || x.type === 'radio' ? x.checked : x.value; if (c !== first[x.id] && String(c).length < 40) { v[x.id] = c; k++; } });
     if (g.join() === seg0.join()) g = 0; if (st.join() === base.join()) st = 0; if (!k && !g && !st) return '';
     var j = JSON.stringify([v, g, st]); return j.length > 900 ? '' : btoa(unescape(encodeURIComponent(j))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   };
