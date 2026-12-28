@@ -171,10 +171,10 @@ spotreg, spotv = [], '0'
 if around != 'null':
     import hashlib
     _A = json.loads(around); _sp = _A.get('spots') or {}
-    # 2026-12-28 꿀팁의 짧은 말(build/tips_short.json: {장소: [[원문 앞 10자, 짧은 말], …]}). 원문이 바뀌면 앞글자가 달라져 저절로 빠지고 원문이 그대로 나온다
-    _tsp = os.path.join(root, 'build', 'tips_short.json')
-    for _id, _L in (json.load(open(_tsp, encoding='utf-8')) if os.path.exists(_tsp) else {}).items():
-        _s = (_sp.get(_id) or {}).get('s') or {}; _m = dict(_L); _k = [_m.get(x[:10], '') for x in _s.get('tips') or []]
+    # 2026-12-28 꿀팁의 짧은 말(build/tips_short.json, tools/tips_short.py). 원문이 바뀌면 저절로 빠지고 원문이 그대로 나온다
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tips_short as _tsm
+    for _id, _m in _tsm.load().items():
+        _s = (_sp.get(_id) or {}).get('s') or {}; _k = [_m.get(_tsm.mark(x), '') for x in _s.get('tips') or []]
         if any(_k): _s['k'] = _k
     _reg = {p['id']: p['r'] for p in json.loads(places_all)}
     _by = {}
