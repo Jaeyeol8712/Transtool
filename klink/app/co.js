@@ -66,7 +66,7 @@ function coNorm(sn) {
     q.days = p.days.slice(0, 40).map(d => { const o = coClean(Object.assign({}, d, { stops: null })); o.stops = (Array.isArray(d.stops) ? d.stops : []).map(x => coClean(x)).filter(x => x && (x.k === 'place' || x.k === 'meal') && (x.id ? PBY[x.id] : x.k === 'meal')); return o; }); out.plan = q; }
   return out;
 }
-const coSig = s => J([s.trip, [...s.saved].sort(), s.order, s.stayOv, Object.keys(s.my || {}).sort(), s.plan ? [s.plan.days.map(d => [d.date, d.r, d.stops.map(x => [x.k, x.id || 0, x.slot || 0, x.at || 0])]), s.plan.stays, !!s.plan.fixed] : 0]);
+const coSig = s => J([s.trip, [...s.saved].sort(), s.order, s.stayOv, Object.keys(s.my || {}).sort(), s.plan ? [s.plan.days.map(d => { const o = [d.date, d.r, d.stops.map(x => [x.k, x.id || 0, x.slot || 0, x.at || 0])]; if (d.sp) o.push(d.sp, d.stops.map(x => x.sp || 0)); return o; }), s.plan.stays, !!s.plan.fixed] : 0]);
 const coHash = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };
 /* 날짜 안의 칸 이름표: 장소는 id, 빈 식사 칸은 '_날짜번호_끼니' */
 const coKeys = p => { const m = new Map(); if (p) p.days.forEach((d, i) => { const n = {}; d.stops.forEach((x, j) => { let k = x.id; if (!k) { const b = `_${i}_${x.slot || 'x'}`; n[b] = (n[b] || 0) + 1; k = b + n[b]; } if (!m.has(k)) m.set(k, { d: i, j, x, k }); }); }); return m; };
@@ -87,6 +87,7 @@ function coMerge(B, M, T) {
   for (const [k, h] of z) { const o = a.get(k), now = at(); if (!o) { if (!now.has(k)) put(k, h); } else if (o.d !== h.d) { if (now.has(k)) { rm(k); put(k, h); } } else if (J(o.x) !== J(h.x)) { const p = now.get(k); if (p) res.days[p.d].stops[p.j] = cp(h.x); } }
   for (let d = 0; d < nd; d++) { const seq = (m, o) => [...m.values()].filter(v => v.d === d && o.has(v.k) && o.get(v.k).d === d).sort((p, q) => p.j - q.j).map(v => v.k), s1 = seq(a, z), s2 = seq(z, a); if (J(s1) === J(s2)) continue;   // 그날 순서만 바뀐 것
     const now = at(), hit = [...now.values()].filter(v => v.d === d && s2.includes(v.k)).sort((p, q) => p.j - q.j), slots = hit.map(v => v.j), want = s2.filter(k => hit.some(v => v.k === k)), xs = want.map(k => now.get(k).x); slots.forEach((j, i) => { res.days[d].stops[j] = xs[i]; }); }
+  for (let d = 0; d < nd; d++) { const f = (from.days[d] || {}).sp, g = (to.days[d] || {}).sp; if (J(f || 0) !== J(g || 0)) { if (g) res.days[d].sp = cp(g); else delete res.days[d].sp; } }   /* K108 따로 다니기 */
   res.stays = kw(from.stays, to.stays, P.stays); if (!!from.fixed !== !!to.fixed) { if (to.fixed) res.fixed = to.fixed; else delete res.fixed; }
   const inn = new Set([...at().keys()]), fu = new Set((from.unsched || []).map(u => u.id)), tu = new Set((to.unsched || []).map(u => u.id));
   res.unsched = [...(P.unsched || []).filter(u => !(fu.has(u.id) && !tu.has(u.id))), ...(to.unsched || []).filter(u => !fu.has(u.id))].filter((u, i, L) => !inn.has(u.id) && R.saved.includes(u.id) && L.findIndex(v => v.id === u.id) === i);

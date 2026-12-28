@@ -728,13 +728,14 @@
   /* 담아 둔 글: 홈 맨 위 (F13) */
   var saved = get('at_saved') || [], ok = function (x) { return x && /^\/[\w\-\/.]*$/.test(x.u) && x.n; };
   var home = doc.getElementById('my-saved');
-  if (home && saved.filter(ok).length) {
-    home.hidden = false;
-    var ul = home.querySelector('ul');
-    saved.filter(ok).slice(0, 6).forEach(function (x) { var li = doc.createElement('li'), a = doc.createElement('a'); a.href = x.u; a.textContent = x.n; li.appendChild(a); ul.appendChild(li); });
+  var drawSaved = function () {
+    var L = (get('at_saved') || []).filter(ok); if (!home) return; home.hidden = !L.length;
+    var ul = home.querySelector('ul'), old = home.querySelector('.my-mk'); ul.textContent = ''; if (old) old.remove();
+    L.slice(0, 6).forEach(function (x) { var li = doc.createElement('li'), a = doc.createElement('a'); a.href = x.u; a.textContent = x.n; li.appendChild(a); ul.appendChild(li); });
     /* 2026-12-28 F41 담은 글로 일정 한 번에 */
-    if (saved.filter(ok).some(function (x) { return /^\/(travel|season)-/.test(x.u); })) { var mk = doc.createElement('a'); mk.className = 'my-mk'; mk.href = '/klink/#saved'; mk.textContent = '담은 글로 일정 만들기'; mk.addEventListener('click', function () { ev('saved_to_trip'); }); ul.insertAdjacentElement('afterend', mk); }
-  }
+    if (L.some(function (x) { return /^\/(travel|season)-/.test(x.u); })) { var mk = doc.createElement('a'); mk.className = 'my-mk'; mk.href = '/klink/#saved'; mk.textContent = '담은 글로 일정 만들기'; mk.addEventListener('click', function () { ev('saved_to_trip'); }); ul.insertAdjacentElement('afterend', mk); }
+  };
+  drawSaved(); window.atSavedDraw = drawSaved;   /* U21 이 계정에서 받아 온 뒤 다시 그린다 */
 
   /* 2026-12-28 대표 컨펌 U20: 홈에서 짜던 여행 이어 하기. K링크가 남긴 이름·날짜만 읽는다(비회원은 이 탭, 회원은 이 기기). 없으면 홈은 그대로 */
   var nowBox = doc.getElementById('my-now');
@@ -767,9 +768,9 @@
   var s = btn('나중에 볼 글로 담기', '담기', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>', function (b) {
     var a = (get('at_saved') || []).filter(function (x) { return x.u !== path; }), on = b.getAttribute('aria-pressed') !== 'true';
     if (on) a.unshift({ u: path, n: name, t: Date.now() });
-    put('at_saved', a.length ? a.slice(0, 50) : null); b.setAttribute('aria-pressed', on); if (window.atKeep) atKeep(on, path); say(on ? '홈에서 다시 볼 수 있어요' : '담기를 풀었어요'); ev('article_save', { on: on ? 1 : 0 });
+    put('at_saved', a.length ? a.slice(0, 50) : null); b.setAttribute('aria-pressed', on); if (window.atKeep) atKeep(on, path); if (window.atSync) atSync(on, path); say(on ? '홈에서 다시 볼 수 있어요' : '담기를 풀었어요'); ev('article_save', { on: on ? 1 : 0 });
   });
-  s.setAttribute('aria-pressed', has);
+  s.setAttribute('aria-pressed', has); s.className = 'at-heart';
   btn('공유하기', '공유', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M6 12v7h12v-7"/></svg>', function () {
     var u = location.origin + path; ev('article_share', { method: navigator.share ? 'share' : 'copy' });
     if (navigator.share) { navigator.share({ title: name, url: u }).catch(function () {}); return; }
@@ -901,4 +902,26 @@
   ob('largest-contentful-paint', function (e) { lcp = e.startTime; }); ob('layout-shift', function (e) { if (!e.hadRecentInput) cls += e.value; }); ob('event', function (e) { if (e.interactionId) inp = Math.max(inp, e.duration); }, { durationThreshold: 40 });
   var go = function () { if (sent || document.visibilityState !== 'hidden' || !lcp) return; sent = 1; var g = function (v, a, b) { return v <= a ? 'good' : v <= b ? 'mid' : 'slow'; }; ev('speed_lcp', g(lcp, 2500, 4000), Math.round(lcp)); ev('speed_cls', g(cls, .1, .25), Math.round(cls * 1000)); if (inp) ev('speed_inp', g(inp, 200, 500), Math.round(inp)); };
   document.addEventListener('visibilitychange', go);
+})();
+
+/* 2026-12-28 대표 컨펌 U21: 로그인한 분이 담은 글을 다른 기기에서도. 처리방침에 12-28 에 알리고 2027-01-05 0시부터 켠다. 서버는 그대로 두고, 회원의 K링크 저장 자리(/klink/state)에 art(담은 글)·artx(푼 글과 시각)만 더한다 — 여행 일정 값은 받은 그대로 돌려보낸다.
+   합치는 법: 양쪽 글을 모두 살리고, 푼 시각이 담은 시각보다 늦은 글만 뺀다. 로그아웃하면 계정에서 온 목록은 이 기기에서 지운다(계정에는 남는다). K링크(core.js cloudJSON)도 이 두 값을 지킨다 */
+(function () {
+  if (Date.now() < Date.UTC(2027, 0, 4, 15) || !window.fetch || /^\/(klink|embed)\//.test(location.pathname)) return;
+  var API = 'https://aroundtool-api.aroundtool.workers.dev', rd = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, wr = function (k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  var au = rd('at_story_auth');
+  if (!au || !au.access_token) { if (rd('at_saved_m')) { (rd('at_saved') || []).forEach(function (x) { if (window.atKeep && x) atKeep(false, x.u); }); wr('at_saved', null); wr('at_saved_m', null); wr('at_saved_x', null); if (window.atSavedDraw) atSavedDraw(); } return; }
+  var ok = function (x) { return x && typeof x.u === 'string' && /^\/[\w\-\/.]{1,120}$/.test(x.u) && x.n; }, token = function () { if (au.expires_at - Date.now() / 1e3 > 60) return Promise.resolve(au.access_token); if (!au.refresh_token) return Promise.reject();
+    return fetch(API + '/auth/refresh', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: au.refresh_token }) }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j || !j.access_token) throw 0; au = j; wr('at_story_auth', j); return j.access_token; }); };
+  var merge = function (a, b, xa, xb) { var X = {}, M = {}, old = Date.now() - 120 * 864e5; [xa || {}, xb || {}].forEach(function (o) { Object.keys(o).forEach(function (u) { var t = +o[u] || 0; if (t > old && t > (X[u] || 0)) X[u] = t; }); }); (a || []).concat(b || []).filter(ok).forEach(function (x) { var t = +x.t || 1, c = M[x.u]; if (!c || t > c.t) M[x.u] = { u: x.u, n: String(x.n).slice(0, 80), t: t }; });
+    var L = Object.keys(M).map(function (u) { return M[u]; }).filter(function (x) { return !(X[x.u] >= x.t); }).sort(function (p, q) { return q.t - p.t; }).slice(0, 50); L.forEach(function (x) { delete X[x.u]; }); return [L, X]; };
+  var key = function (L, X) { return JSON.stringify([(L || []).filter(ok).map(function (x) { return x.u; }).sort(), Object.keys(X || {}).sort()]); }, busy = null;
+  var sync = function () { if (busy) return busy; if (Date.now() - (+rd('klink-put') || 0) < 5000) { return new Promise(function (r) { setTimeout(r, 5000); }).then(sync); }   /* K링크가 막 저장했으면 기다린다 */
+    return busy = token().then(function (t) { var H = { Authorization: 'Bearer ' + t }; return fetch(API + '/klink/state', { headers: H }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { var d = j && j.data && j.data.v === 3 && Array.isArray(j.data.saved) ? j.data : { v: 3, saved: [], _at: 0 }, m = merge(rd('at_saved'), d.art, rd('at_saved_x'), d.artx), was = key(rd('at_saved'), {});
+      wr('at_saved', m[0].length ? m[0] : null); wr('at_saved_x', Object.keys(m[1]).length ? m[1] : null); wr('at_saved_m', 1); try { sessionStorage.setItem('at_sy', Date.now()); } catch (e) {}
+      if (was !== key(m[0], {})) { if (window.atSavedDraw) atSavedDraw(); var h = document.querySelector('.at-heart'); if (h) h.setAttribute('aria-pressed', m[0].some(function (x) { return x.u === location.pathname; })); }
+      if (key(d.art, d.artx) === key(m[0], m[1])) return; d.art = m[0]; d.artx = m[1]; var body = JSON.stringify(d); if (body.length > 190000) return; return fetch(API + '/klink/state', { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: H.Authorization }, body: body }); }); }).catch(function () {}).then(function () { busy = null; }); };
+  var tm = null; window.atSync = function (on, u) { var X = rd('at_saved_x') || {}; if (on) delete X[u]; else X[u] = Date.now(); wr('at_saved_x', Object.keys(X).length ? X : null); clearTimeout(tm); tm = setTimeout(sync, 1200); };
+  var last = 0; try { last = +sessionStorage.getItem('at_sy') || 0; } catch (e) {} if (Date.now() - last > (location.pathname === '/' || location.pathname === '/index.html' ? 3e5 : 18e5)) setTimeout(sync, 1500);
+  addEventListener('pagehide', function () { if (tm) { clearTimeout(tm); tm = null; try { sessionStorage.removeItem('at_sy'); } catch (e) {} } });   /* 바로 나가면 다음 쪽에서 맞춘다 */
 })();

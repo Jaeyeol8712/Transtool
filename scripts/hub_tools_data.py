@@ -71,4 +71,61 @@ def run(root, write):
         if os.path.exists(os.path.join(root, f)):
             t = rd(f); u = re.sub(r'(<(?:div|section)[^>]*class="[^"]*\bat-tool\b[^"]*")(?![^>]*data-ask)', r'\1 data-ask="1"', t, count=1)
             if u != t: write(f, u)
-    return len(out), len(L)
+    return len(out), len(L), travel_map(root, write, P, R, ar)
+
+
+# F43 여행 글을 지도에서 고르기(2026-12-28 대표 시안 승인): 나라 윤곽·지역 자리·그 지역 글·추천 코스 첫날·대표 사진. 글 목록(travel.html)과 K링크에 있는 것만 모은다. '지도'를 눌렀을 때만 받는다
+BIG = 'seoul busan jeju gyeongju gangneung jeonju yeosu sokcho daegu andong danyang tongyeong mokpo ulleungdo osaka tokyo sapporo okinawa taipei hongkong bangkok danang singapore cebu guam bali shanghai beijing hanoi hochiminh fukuoka kualalumpur phuket kagoshima boracay kaohsiung qingdao'.split()
+
+
+def travel_map(root, write, P, R, ar):
+    rd = lambda f: open(os.path.join(root, f), encoding='utf-8').read()
+    fr = json.loads(rd('klink/from.json')) if os.path.exists(os.path.join(root, 'klink/from.json')) else {}
+    base = json.loads(rd('klink/geo/_base.json')); core = rd('scripts/klink/src/core.js')
+    LL = {m[1]: (float(m[2]), float(m[3])) for m in re.finditer(r"(?m)^\s*'?([a-z_]+)'?:\s*\{\s*lat:\s*([\d.-]+),\s*lng:\s*([\d.-]+)", core)}
+    ov = json.loads(rd('scripts/klink/build/overseas.json')); CC = ov['countries']
+    for k, v in ov['regions'].items(): LL.setdefault(k, (v.get('lat'), v.get('lng')))
+    W = 358
+    def proj(x0, x1, y0, y1, k):
+        s = W / ((x1 - x0) * k); return (lambda x, y: (round((x - x0) * k * s, 1), round((y1 - y) * s, 1))), [W, round((y1 - y0) * s)]
+    def path(rings, f, box=None, tol=0):
+        o = []
+        for r in rings:
+            if box and not any(box[0] < x < box[1] and box[2] < y < box[3] for x, y in r): continue
+            q = []
+            for x, y in r:
+                z = f(x, y)
+                if not q or abs(z[0] - q[-1][0]) + abs(z[1] - q[-1][1]) > tol: q.append(z)
+            if len(q) > 2: o.append('M' + 'L'.join(f'{a:g},{b:g}' for a, b in q) + 'z')
+        return ''.join(o)
+    f0, b0 = proj(125.9, 131.05, 33.05, 38.65, .8); f1, b1 = proj(94, 150, -11, 46, .94)
+    M = [{'b': b0, 'd': path(base['korea'], f0, tol=.6)}, {'b': b1, 'd': path(base['world'], f1, (90, 154, -14, 50), .4)}]
+    BY = {p['id']: p for p in P}; sp = json.loads(rd('klink/around.json')).get('spots', {}); th = rd('travel.html'); L = {}
+    for g in (0, 1):
+        m = re.search(r'<div class="hub-list hub-g" data-k="g%d"[^>]*>(.*?)</div>' % g, th, re.S)
+        for u, n in re.findall(r'<a href="/([\w-]+)\.html"[^>]*>(.*?)</a>', m[1] if m else ''):
+            r = (fr.get(u) or [None])[0]
+            if r and LL.get(r) and LL[r][0]: L.setdefault(r, [g, []])[1].append((u, H.unescape(re.sub('<[^>]+>', '', n))))
+    strip = lambda s: re.sub(r'\s+', ' ', H.unescape(re.sub('<[^>]+>', '', s))).strip(); O = []
+    for r, (g, A) in L.items():
+        A.sort(key=lambda x: (x[0] != 'travel-' + r, len(x[0]))); x, y = (f0, f1)[g](LL[r][1], LL[r][0]); ph = None
+        for u, _ in A[:3]:
+            s = rd(u + '.html'); m = re.search(r'class="b-hph[^"]*"><img src="([^"]+)" alt="([^"]*)"[^>]*>\s*<figcaption>(.*?)</figcaption>', s, re.S)
+            if m: ph = [m[1], H.unescape(m[2]), strip(m[3])]; break
+        cs = ((ar.get(r) or {}).get('courses') or [])[:1]; ids = [i for d in cs[0]['days'] for i in d['ids'] if i in BY] if cs else []
+        if not ph:
+            for i in ids:
+                q = ((sp.get(i) or {}).get('s') or {}).get('photo')
+                if q: ph = [q['src'], q.get('alt') or BY[i]['n']['ko'], '사진 ' + ' · '.join(z for z in (q.get('by') or q.get('credit') or '', q.get('lic') or q.get('license') or '') if z)]; break
+        if not ph:   # 첫 화면 사진도 코스 사진도 없으면 글 안의 첫 사진(출처 줄이 있는 것만)
+            for u, _ in A[:4]:
+                m = re.search(r'<img src="(/assets/photos/[\w.-]+\.jpg)" alt="([^"]*)"[^>]*>\s*<figcaption>(.*?)</figcaption>', rd(u + '.html'), re.S)
+                if m: ph = [m[1], H.unescape(m[2]), re.sub(r'^.*?(사진 )', r'\1', strip(m[3]))]; break
+        o = {'k': r, 'n': (R.get(r) or {}).get('name') or r, 'm': g, 'x': x, 'y': y, 'a': [[u, n] for u, n in A]}
+        if g: o['c'] = CC.get((R.get(r) or {}).get('cc') or '', [''])[0]
+        if ids: o['d'] = len(cs[0]['days']); o['s'] = [[BY[i]['n']['ko'], (((sp.get(i) or {}).get('s') or {}).get('photo') or {}).get('src', '')] for i in [i for i in cs[0]['days'][0]['ids'] if i in BY][:4]]
+        if ph: o['p'] = ph
+        if r in BIG: o['b'] = BIG.index(r) + 1
+        O.append(o)
+    O.sort(key=lambda o: (o['m'], o['n'])); write('assets/travel-map.json', json.dumps({'m': M, 'r': O}, ensure_ascii=False, separators=(',', ':')))
+    return len(O)
