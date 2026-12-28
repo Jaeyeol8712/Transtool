@@ -4354,10 +4354,15 @@ def build_sitemap_xml():
 
 def build_feed():
     items = []
+    # 2026-12-29 대표 지시: 전체 주소는 sitemap.xml 이 맡고, feed 는 '최근에 쓰거나 고친 글'만 담는다 (구글 권고).
+    # 기준일 = 사이트맵 수정일과 같은 값(본문이 실제로 바뀐 날, 없으면 발행일). 최신순 FEED_MAX 개.
+    FEED_MAX = 30
+    def _mod(q):
+        return max(filter(None, [body_date(q["file"]), q["date"]]))
     ps = sorted([q for q in all_index_pages() if q["section"] in ("food", "trip", "guide", "tools", "connect")],
-                key=lambda q: (q["date"], q["file"]), reverse=True)
+                key=lambda q: (_mod(q), q["file"]), reverse=True)[:FEED_MAX]
     for q in ps:
-        d = datetime.strptime(q["date"], "%Y-%m-%d").replace(hour=9, tzinfo=KST)
+        d = datetime.strptime(_mod(q), "%Y-%m-%d").replace(hour=9, tzinfo=KST)
         cat = {"food": "맛집", "trip": "여행", "guide": "가이드", "tools": "생활툴", "connect": "추천 모음"}[q["section"]]
         items.append(f"""    <item>
       <title>{esc(q['title'])}</title>
@@ -4367,7 +4372,7 @@ def build_feed():
       <description>{esc(q['desc'])}</description>
       <pubDate>{format_datetime(d)}</pubDate>
     </item>""")
-    now = datetime.strptime(TODAY, "%Y-%m-%d").replace(hour=9, tzinfo=KST)
+    now = datetime.now(KST)   # 빌드한 시각 (TODAY 는 고정값이라 feed 갱신 신호가 되지 못했다)
     write("feed.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
