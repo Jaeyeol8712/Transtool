@@ -3733,6 +3733,7 @@ def build_home():
 <a class="ah-bn is-mt" href="/{MBTI_FILE}"><span class="ah-bn-ic" aria-hidden="true"><img src="/klink/img/ttmong.webp" alt="떠몽이 캐릭터" width="52" height="52" loading="eager"></span><span class="ah-bn-tx"><b>MBTI 여행 성향 테스트</b><span>12문항, 나는 어떤 여행 떠몽이?</span></span><span class="ah-bn-go" aria-hidden="true"><i>›</i><em>테스트 하기 ›</em></span></a>
 <a class="ah-bn is-tj" href="/tojeong_bigyeol_2027.html"><span class="ah-bn-ic" aria-hidden="true">🐑</span><span class="ah-bn-tx"><b>2027 토정비결</b><span>음력 생일만 넣으면 무료로</span></span><span class="ah-bn-go" aria-hidden="true"><i>›</i><em>운세 보기 ›</em></span></a>
 </div>
+<section class="ah-card" id="my-now" aria-labelledby="ah-now" hidden><div class="ah-head"><h2 id="ah-now">이어 하기</h2></div></section>
 <section class="ah-card" id="my-saved" aria-labelledby="ah-saved" hidden><div class="ah-head"><h2 id="ah-saved">담아 둔 글</h2></div><ul class="ah-links"></ul></section>
 <div class="ah-row">
   <section class="ah-card" aria-labelledby="ah-trip">
@@ -4601,6 +4602,7 @@ def main():
     build_llms()
     m = build_search_index()
     import hub_v2; hub_v2.run(ROOT, hub_v2_data())
+    import hub_tools_data; print('견주기·맛집 자료', *hub_tools_data.run(ROOT, write))   # 2026-12-28 F38·F39
     for f in PAGES:      # 화면을 마지막으로 다듬은 뒤, 검색용 질문을 화면과 맞춘다
         if os.path.exists(f):
             s = open(f, encoding="utf-8").read()

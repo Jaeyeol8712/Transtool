@@ -484,8 +484,14 @@
       if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, old); else old();
       if (window.gtag) gtag('event', 'calc_copy', { calc: location.pathname });
     });
-    if (navigator.share) add('보내기', function () { navigator.share({ title: name, text: text(), url: url }).catch(function () {}); if (window.gtag) gtag('event', 'calc_share', { calc: location.pathname }); });
+    /* 2026-12-28 E15 넣은 값까지 보내기: 값은 주소의 # 뒤에만 둔다(서버로 가지 않고 검색 주소도 늘지 않는다). 건강·생년월일 계산기는 뺀다 */
+    var full = function () { var v = pack(); return v ? url + '#v=' + v : url; };
+    if (!navigator.share && !PRIV && box.querySelector('input,select')) { var lk = add('값 담긴 링크 복사', function () { var t = full(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { lk.textContent = '복사했어요'; setTimeout(function () { lk.textContent = '값 담긴 링크 복사'; }, 1800); }, function () { prompt('링크', t); }); if (window.gtag) gtag('event', 'calc_link', { calc: location.pathname }); }); }
+    /* 2026-12-28 E16 계산한 여행비를 K링크 내 여행 경비로 */
+    if (TRIP && cost()) add('내 여행 경비에 담기', function () { var c = cost(); if (window.gtag) gtag('event', 'calc_to_klink', { calc: location.pathname }); location.href = '/klink/#exp:' + c[1] + ':' + c[0] + ':' + encodeURIComponent(name.replace(/ ?계산기.*$/, '').slice(0, 30)); });
+    if (navigator.share) add('보내기', function () { navigator.share({ title: name, text: text(), url: full() }).catch(function () {}); if (window.gtag) gtag('event', 'calc_share', { calc: location.pathname }); });
     if (box.querySelector('input,select')) add('처음부터', reset);
+    if (!PRIV && box.querySelector('input,select')) { var nt = document.createElement('small'); nt.textContent = '보내는 링크에는 넣은 값이 담겨요'; tail.appendChild(nt); }
     var r = out().pop(); if (app) r.appendChild(tail); else r.insertAdjacentElement('afterend', tail);
   };
   var press = function (b) {                 /* 화면을 움직이거나 알림을 띄우지 않고 다시 계산 */
@@ -595,6 +601,28 @@
     }, 500);
   };
   var reset = function () { clearTimeout(save.t); var a = store.get(key) || {}; delete a[location.pathname]; store.set(key, Object.keys(a).length ? a : null); used = {}; mine = {}; try { history.scrollRestoration = 'manual'; } catch (e) {} scrollTo(0, 0); location.reload(); };
+  /* 2026-12-28 E15·E16 */
+  var TRIP = /여행/.test((document.querySelector('.at-crumb') || {}).textContent || '') && !/\/embed\/|_vs_|compare|domestic_trip_cost|jr_pass/.test(location.pathname);   /* 둘을 견주는 계산기는 어느 쪽을 담을지 몰라 뺀다 */
+  var cost = function () {
+    var L = lines().split('\n').filter(function (x) { return !/1인|하루|1박|1km|당 |남는|차이|환율|절약/.test(x.split(':')[0]); }), T = L.filter(function (x) { return /합계|총|전체|비용|경비|요금|금액/.test(x.split(':')[0]); }).concat(L), m = null;
+    for (var i = 0; i < T.length && !m; i++) { var a = T[i].match(/(\d[\d,]*)\s*(만\s*)?원?\s*~\s*(\d[\d,]*)\s*(만\s*)?원/), b = T[i].match(/(\d[\d,]*)\s*(만\s*)?원/), n = function (x, u) { return +x.replace(/,/g, '') * (u ? 1e4 : 1); }; if (a) m = Math.round((n(a[1], a[2] || a[4]) + n(a[3], a[4])) / 2); else if (b) m = n(b[1], b[2]); if (m && (m < 100 || m > 1e8)) m = null; }
+    var p = location.pathname; return m ? [Math.round(m), /ticket|admission|fee_|_fee/.test(p) ? 'ticket' : /toll|fuel|rent|ktx|jr_pass|taxi|flight|train|drive/.test(p) ? 'move' : /hotel|accommodation|lodging/.test(p) ? 'stay' : /food|meal|restaurant/.test(p) ? 'food' : 'etc'] : null;
+  };
+  var pack = function () {
+    var v = {}, g = groups.map(function (q) { return [].indexOf.call(q.children, q.querySelector('.on')); }), st = steps.map(num), k = 0;
+    [].forEach.call(box.querySelectorAll('input,select'), function (x) { if (!x.id || !seen(x) || /^(file|button|submit|hidden|password)$/.test(x.type)) return; var c = x.type === 'checkbox' || x.type === 'radio' ? x.checked : x.value; if (c !== first[x.id] && String(c).length < 40) { v[x.id] = c; k++; } });
+    if (g.join() === seg0.join()) g = 0; if (st.join() === base.join()) st = 0; if (!k && !g && !st) return '';
+    var j = JSON.stringify([v, g, st]); return j.length > 900 ? '' : btoa(unescape(encodeURIComponent(j))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  };
+  var got = null; if (!PRIV) try { var hv = /^#v=([\w-]{4,1400})$/.exec(location.hash); if (hv) got = JSON.parse(decodeURIComponent(escape(atob(hv[1].replace(/-/g, '+').replace(/_/g, '/'))))); } catch (e) { got = null; }
+  if (got && got[0] && typeof got[0] === 'object') {
+    if (Array.isArray(got[1]) && got[1].length === groups.length) groups.forEach(function (g, i) { var b = g.children[got[1][i]]; if (b && got[1][i] !== seg0[i]) b.click(); });
+    if (Array.isArray(got[2]) && got[2].length === steps.length) steps.forEach(function (st, i) { var d = got[2][i] - base[i], b = st.querySelectorAll('button'); if (b.length === 2) for (var n = 0; n < Math.min(30, Math.abs(d)); n++) b[d > 0 ? 1 : 0].click(); });
+    Object.keys(got[0]).slice(0, 60).forEach(function (id) { var x = document.getElementById(id), v = got[0][id]; if (!x || !box.contains(x) || !x.matches('input,select')) return; if (x.type === 'checkbox' || x.type === 'radio') x.checked = v === true; else x.value = String(v).slice(0, 40); x.dispatchEvent(new Event('input', { bubbles: true })); x.dispatchEvent(new Event('change', { bubbles: true })); });
+    mine = {}; var gn = document.createElement('p'); gn.className = 'at-prev'; gn.innerHTML = '받은 값으로 계산했어요 <button type="button">내 값으로 새로 하기</button>'; gn.querySelector('button').addEventListener('click', function () { history.replaceState(null, '', location.pathname); reset(); });
+    (app ? box.querySelector('.col-l .card') || box : box).insertAdjacentElement('afterbegin', gn);
+    setTimeout(function () { var b = btns.filter(seen)[0]; if (b) { press(b); if (!fail && out().length) { if (ran.indexOf(b) < 0) ran.push(b); bar(); } } else bar(); }, 60);
+  }
   if (KEEP && !PRIV && mine.d && day - mine.d <= 90) {
     var hit = 0;
     if (mine.g && mine.g.length === groups.length) groups.forEach(function (g, i) { var b = g.children[mine.g[i]]; if (b && mine.g[i] !== seg0[i]) { b.click(); hit++; } });
@@ -616,6 +644,33 @@
     var b0 = btns.filter(seen)[0];
     if (b0) { press(b0); if (!fail && out().length) { ran.push(b0); bar(); } }
   }
+
+  /* 2026-12-28 대표 컨펌 E14: 칸이 8개 넘는 계산기는 꼭 필요한 것만 하나씩 묻는다. 계산식·칸·기본값은 그대로이고, 원래 칸에 값을 넣어 준다 */
+  (function () {
+    var F = [].filter.call(box.querySelectorAll('input,select'), function (x) { return seen(x) && !/^(file|button|submit|hidden|range)$/.test(x.type); });
+    if (app || F.length < 8 || !btns.length || /\/(gpa|subscription_total|christmas_gift)/.test(location.pathname)) return;
+    var own = function (x) { return x.labels && x.labels[0] ? x.labels[0].textContent : x.getAttribute('aria-label') || ''; };
+    var lab = function (x) { var t = own(x), i = F.indexOf(x), j = i; if (!t && !x.value) { while (j > 0 && !t) t = own(F[--j]); if (t && x.placeholder) t += ' — ' + x.placeholder.replace(/,?\s*예:.*$/, ''); } return t.replace(/\s+/g, ' ').trim(); };
+    var must = F.filter(function (x) { if (/^(checkbox|radio)$/.test(x.type)) return false; if (!lab(x)) return false; if (x.tagName === 'SELECT') return true; if (!x.value) return !/선택|없으면|안 가면|안 타면|비우|비움/.test(lab(x) + x.placeholder); return /\((명|박|일|회)\b|\((명|박|일|회)[,)]|인원|어른|성인|어린이|청소년|며칠/.test(lab(x)) && !/원[,)]|요금|환율/.test(lab(x)); });
+    if (!must.length || must.length > 10) return;
+    var rest = F.filter(function (x) { return must.indexOf(x) < 0 && x.value; }).length;
+    var go = document.createElement('p'); go.className = 'at-ask'; go.innerHTML = '<span>칸이 많죠? <b>' + must.length + '개만</b> 물어볼게요</span><button type="button">하나씩 답하기</button>';
+    box.insertAdjacentElement('afterbegin', go);
+    go.querySelector('button').addEventListener('click', function () {
+      var i = 0, w = document.createElement('div'), from = this; w.className = 'at-step'; w.innerHTML = '<div role="dialog" aria-modal="true" aria-label="하나씩 답하기"><button type="button" class="x" aria-label="닫기">×</button><i><u></u></i><small></small><label></label><div class="f"></div><div class="b"><button type="button" class="p">이전</button><button type="button" class="n">다음</button></div></div>'; document.body.appendChild(w);
+      var q = function (s) { return w.querySelector(s); }, cur, end = function () { w.remove(); document.removeEventListener('keydown', key2, true); try { from.focus({ preventScroll: true }); } catch (e) {} };
+      var put = function () { var x = must[i]; if (cur.value !== x.value) { x.value = cur.value; x.dispatchEvent(new Event('input', { bubbles: true })); x.dispatchEvent(new Event('change', { bubbles: true })); used[x.id] = 1; } };
+      var draw = function () {
+        while (i < must.length && !seen(must[i])) i++;                 /* 앞에서 고른 것 때문에 숨은 칸은 건너뛴다 */
+        var x = must[i]; q('u').style.width = (i + 1) / must.length * 100 + '%'; q('small').textContent = (i + 1) + ' / ' + must.length; q('label').textContent = lab(x);
+        cur = x.cloneNode(true); cur.removeAttribute('class'); cur.id = 'at-step-in'; cur.value = x.value; q('label').htmlFor = cur.id; q('.f').innerHTML = ''; q('.f').appendChild(cur); q('.p').disabled = !i; q('.n').textContent = i === must.length - 1 ? '결과 보기' : '다음'; cur.focus(); if (cur.select) try { cur.select(); } catch (e) {}
+      };
+      var next = function () { put(); if (i < must.length - 1) { i++; if (must.slice(i).some(seen)) { draw(); return; } } end(); var b = btnFor(must[must.length - 1]) || btns.filter(seen)[0]; if (b) b.click(); if (rest && !box.querySelector('.at-ask-n')) { var o = out().pop(); if (o) { var n = document.createElement('p'); n.className = 'at-ask-n'; n.textContent = '요금처럼 묻지 않은 ' + rest + '칸은 넣어 둔 값으로 계산했어요. 위에서 고칠 수 있어요'; o.insertAdjacentElement('beforebegin', n); } } if (window.gtag) gtag('event', 'calc_step', { calc: location.pathname }); };
+      var key2 = function (e) { if (e.key === 'Escape') { e.preventDefault(); end(); } else if (e.key === 'Enter' && e.target === cur && !e.isComposing) { e.preventDefault(); e.stopPropagation(); next(); } else if (e.key === 'Tab') { var f = [].filter.call(w.querySelectorAll('button:not([disabled]),input,select'), function () { return true; }), a = document.activeElement; if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } } };
+      document.addEventListener('keydown', key2, true); q('.x').addEventListener('click', end); w.addEventListener('click', function (e) { if (e.target === w) end(); });
+      q('.n').addEventListener('click', next); q('.p').addEventListener('click', function () { put(); var j = i - 1; while (j > 0 && !seen(must[j])) j--; i = Math.max(0, j); draw(); }); draw(); if (window.gtag) gtag('event', 'calc_step_open', { calc: location.pathname });
+    });
+  })();
 })();
 
 /* 2026-12-23 대표 컨펌 E6: 계산기 목록 맨 위에 이 기기에서 최근 쓴 계산기 3개 */
@@ -671,6 +726,22 @@
     saved.filter(ok).slice(0, 6).forEach(function (x) { var li = doc.createElement('li'), a = doc.createElement('a'); a.href = x.u; a.textContent = x.n; li.appendChild(a); ul.appendChild(li); });
   }
 
+  /* 2026-12-28 대표 컨펌 U20: 홈에서 짜던 여행 이어 하기. K링크가 남긴 이름·날짜만 읽는다(비회원은 이 탭, 회원은 이 기기). 없으면 홈은 그대로 */
+  var nowBox = doc.getElementById('my-now');
+  if (nowBox) (function () {
+    var t = null; try { t = JSON.parse(sessionStorage.getItem('klink-now') || localStorage.getItem('klink-now') || 'null'); } catch (e) {}
+    var today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), h = '';
+    if (t && t.n && !(t.d && t.e && t.e < today)) {
+      var dd = t.d ? Math.round((Date.parse(t.d) - Date.parse(today)) / 864e5) : null;
+      var li = doc.createElement('a'); li.className = 'my-trip'; li.href = '/klink/#now'; var b = doc.createElement('b'), s = doc.createElement('small'), g = doc.createElement('em');
+      b.textContent = String(t.n).slice(0, 40); s.textContent = dd === null ? '날짜를 정하면 며칠 남았는지 보여요' : dd > 0 ? dd + '일 남았어요' : dd === 0 ? '오늘 출발이에요' : '여행 중이에요'; g.textContent = t.f ? '일정 보기' : '이어서 짜기';
+      li.appendChild(b); li.appendChild(s); li.appendChild(g); nowBox.appendChild(li); h = 1; li.addEventListener('click', function () { ev('home_resume', { to: 'klink' }); });
+    }
+    var rc = (get('at_recent') || []).filter(function (x) { return x && /^\/[\w-]+\.html$/.test(x.u) && x.n; }).slice(0, 3);
+    if (rc.length) { var u2 = doc.createElement('ul'); u2.className = 'ah-links'; rc.forEach(function (x) { var l = doc.createElement('li'), a = doc.createElement('a'); a.href = x.u; a.textContent = x.n; l.appendChild(a); u2.appendChild(l); }); nowBox.appendChild(u2); h = 1; }
+    if (h) nowBox.hidden = false;
+  })();
+
   /* 글 위쪽 버튼: 글자 크게 · 담기 · 공유 (F14 · F13 · F6) */
   var crumb = doc.querySelector('.at-crumb'), h1 = doc.querySelector('h1');
   if (!crumb || !h1 || !doc.querySelector('main, article') || doc.body.classList.contains('hub2') || /^\/(index|search|404|sitemap|about|privacy|terms|contact|editorial|story|klink)?(\.html|\/|$)/.test(location.pathname)) return;
@@ -711,7 +782,7 @@
   var on = function (e) {
     var i = e.target; if (!i.matches || !i.matches('input[name="q"][type="search"]')) return;
     document.removeEventListener('focusin', on);
-    var s = document.createElement('script'); s.src = '/assets/suggest.js?v=1224'; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = '/assets/suggest.js?v=1228'; document.head.appendChild(s);
   };
   document.addEventListener('focusin', on);
 })();
@@ -746,3 +817,6 @@
     window.addEventListener('afterprint', end); window.print();
   };
 })();
+
+/* 2026-12-28 F38 여행지 견주기 · F39 맛집 오늘 여는 곳·지도: 목록 두 쪽에서만 받는다 */
+(function () { if (!document.body.classList.contains('hub2') || !/\/(travel|food)(\.html)?$/.test(location.pathname)) return; var s = document.createElement('script'); s.src = '/assets/hub-tools.js?v=1228'; s.async = true; document.head.appendChild(s); })();
