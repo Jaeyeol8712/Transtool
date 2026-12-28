@@ -171,6 +171,11 @@ spotreg, spotv = [], '0'
 if around != 'null':
     import hashlib
     _A = json.loads(around); _sp = _A.get('spots') or {}
+    # 2026-12-28 꿀팁의 짧은 말(build/tips_short.json: {장소: [[원문 앞 10자, 짧은 말], …]}). 원문이 바뀌면 앞글자가 달라져 저절로 빠지고 원문이 그대로 나온다
+    _tsp = os.path.join(root, 'build', 'tips_short.json')
+    for _id, _L in (json.load(open(_tsp, encoding='utf-8')) if os.path.exists(_tsp) else {}).items():
+        _s = (_sp.get(_id) or {}).get('s') or {}; _m = dict(_L); _k = [_m.get(x[:10], '') for x in _s.get('tips') or []]
+        if any(_k): _s['k'] = _k
     _reg = {p['id']: p['r'] for p in json.loads(places_all)}
     _by = {}
     for _id, _v in _sp.items(): _by.setdefault(_reg.get(_id, '_etc'), {})[_id] = _v
@@ -199,7 +204,7 @@ open(os.path.join(os.path.dirname(os.path.abspath(out)), 'checked.json'), 'w', e
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import specialty as _spcm
 _spc = json.dumps(_spcm.parse(os.path.abspath(os.path.join(root, '..', '..')))[0], ensure_ascii=False, separators=(',', ':')); spcv = hashlib.md5(_spc.encode()).hexdigest()[:8]
 open(os.path.join(os.path.dirname(os.path.abspath(out)), 'specialty.json'), 'w', encoding='utf-8').write(_spc)
-js = ['watch.js', 'icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'prepctx.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'triplog.js', 'co.js', 'events.js', 'check.js', 'trip2.js', 'trip3.js', 'trip4.js', 'mapview.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
+js = ['watch.js', 'icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'prepctx.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'triplog.js', 'co.js', 'events.js', 'check.js', 'trip2.js', 'trip3.js', 'trip4.js', 'lite.js', 'mapview.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
 # 2026-12-23: 파일이 달라도 같은 이름을 두 번 만들면 화면이 통째로 안 뜬다 → 그 자리에서 멈춘다
 _seen = {}
 for _f in js:

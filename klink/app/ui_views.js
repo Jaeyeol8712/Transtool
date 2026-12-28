@@ -192,7 +192,7 @@ function stayAllow(P) {
 function expModal(edit, pre) {
   const P = S.plan, days = P ? P.days : [], e0 = edit || pre || { cat: 'food', amt: null, d: Math.min(S.ui.day || 0, Math.max(0, days.length - 1)), memo: '' }, st = Object.assign({}, e0), X = XT();
   const draw = m => {
-    m.innerHTML = `<h2 class="h2" style="margin-bottom:4px">${esc(edit ? X.eT : X.aT)}</h2><p class="lead" style="margin-bottom:12px">${esc(edit && edit.auto ? X.eS : X.aS)}</p>
+    m.innerHTML = `<h2 class="h2" style="margin-bottom:4px">${esc(edit ? X.eT : X.aT)}</h2>${(edit && edit.auto ? X.eS : X.aS) ? `<p class="lead" style="margin-bottom:12px">${esc(edit && edit.auto ? X.eS : X.aS)}</p>` : ''}
       <div class="ex-cats">${EXP_CATS.map(c => `<button data-cat="${c[0]}" class="${st.cat === c[0] ? 'on' : ''}" style="--c:${EXP_COL[c[0]]}">${esc(catL(c[0]))}</button>`).join('')}</div>
       <label class="ex-amt"><input id="ex-a" type="text" inputmode="numeric" placeholder="${esc(X.ph)}" value="${st.amt ? st.amt.toLocaleString() : ''}"><span>${esc(X.won)}</span></label>
       <div class="ex-q">${[1000, 5000, 10000, 50000].map(v => `<button data-q="${v}">+${manShort(v)}</button>`).join('')}<button data-q="0">${esc(X.clr)}</button></div>
