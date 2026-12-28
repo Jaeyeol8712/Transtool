@@ -4614,6 +4614,7 @@ def main():
             if t != s:
                 open(f, "w", encoding="utf-8").write(t)
     mark_google_hide()
+    import css_split; print('모양 파일', *css_split.run(ROOT))   # 2026-12-28 U27 쪽 종류마다 쓰는 모양만
     print(f"shop_posts={len(SHOP)} live={len(SHOP_LIVE)}")
     print(f"pages={len(PAGES)} tools={N_TOOLS} food_boards={len(FOOD)} places={N_PLACES} gu={N_GU} sitemap={n} search={m}")
 
