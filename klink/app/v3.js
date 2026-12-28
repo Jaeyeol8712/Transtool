@@ -77,6 +77,7 @@ const AI_N = () => { try { return +localStorage.getItem('klink-ai-n') || 0; } ca
     const body = S.aiRes ? v3Result() : `<form class="v3-ask" onsubmit="event.preventDefault();ACT.aiAsk()">
       <label for="ai-q" class="vh">떠몽이에게 물어볼 여행</label>
       <input id="ai-q" type="text" maxlength="100" autocomplete="off" enterkeyhint="send" placeholder="예: 주말에 혼자 바다여행 가기 좋은 곳" value="${esc(S.ui.aiQ || '')}">
+      ${typeof hdBox === 'function' ? hdBox() : ''}
       <button type="submit" class="v3-go">${S.ui.aiFail ? '다시 묻기' : '떠몽이에게 코스 받기'}</button></form>
       ${S.ui.aiFail || S.ui.aiQ ? '' : `<div class="v3-eg" role="group" aria-label="이렇게 물어보세요">${AI_EG.map((x, i) => `<button type="button" data-act="aiEg" data-v="${i}">${esc(x)}</button>`).join('')}</div>`}
       ${S.ui.aiFail ? '<div class="v3-fail" role="alert"><b>떠몽이가 지금 답하지 못했어요</b><div><button type="button" class="btn ghost" data-act="v2go" data-v="map">지도에서 고르기</button><button type="button" class="btn ghost" data-act="v3Hot">인기 코스 보기</button></div></div>' : ''}

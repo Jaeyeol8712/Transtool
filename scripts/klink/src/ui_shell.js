@@ -639,6 +639,7 @@ function openTrip(focus) {
     m.innerHTML = `<button class="t2-x" data-close aria-label="닫기">×</button><h3 class="t2-h">${T.tripTitle}</h3>
       <div class="t2-f"><div class="t2-l">날짜<small>${n > 0 ? F.nights(n) : ''}</small></div>
         <div class="t2-dates"><label class="dbox t2-d"><b>${dl(t.start)}</b><input type="date" id="t-s" value="${t.start}"></label><span class="t2-ar">→</span><label class="dbox t2-d"><b>${dl(t.end)}</b><input type="date" id="t-e" value="${t.end}" min="${t.start}"></label></div>
+        <div class="t2-chips t3-nt" role="group" aria-label="${esc(F.nights(2))}">${[1, 2, 3].map(k => `<button type="button" data-nt="${k}" class="${n === k ? 'on' : ''}" aria-pressed="${n === k}">${esc(F.nights(k))}</button>`).join('')}</div>
         ${n >= 14 ? `<p class="note">${T.max14}</p>` : ''}</div>
       <div class="t2-f"><div class="t2-row t2-ppl"><span class="t2-l">인원</span><button class="t2-pm" data-pm="-1" aria-label="한 명 줄이기">−</button><b class="t2-pn">${t.people || 1}명</b><button class="t2-pm" data-pm="1" aria-label="한 명 늘리기">+</button></div></div>
       <details class="t2-more"${more ? ' open' : ''}><summary><b>출발지·예산·하루 일정</b><small>${esc(an(t.arr))} ${hm(t.arrT)}${H && t.car ? ' · ' + ownT(0) : ''} · ${t.money ? manShort(+t.money).replace(/만$/, '만원') : '예산 없음'} · ${T.paces[t.pace][0]}</small></summary>
@@ -658,6 +659,7 @@ function openTrip(focus) {
     const re = () => { const y = m.scrollTop; draw(m); m.scrollTop = y; };
     $('#t-s', m).onchange = e => { t.start = e.target.value || t.start; if (t.end < t.start) t.end = t.start; if (addDays(t.start, 13) < t.end) t.end = addDays(t.start, 13); re(); };
     $('#t-e', m).onchange = e => { t.end = e.target.value || t.end; if (t.end < t.start) t.end = t.start; if (addDays(t.start, 13) < t.end) t.end = addDays(t.start, 13); re(); };
+    $$('[data-nt]', m).forEach(b => b.onclick = () => { t.end = addDays(t.start, +b.dataset.nt - 1); re(); });   /* K88 */
     $$('.dbox', m).forEach(b => b.onclick = e => { const i = b.querySelector('input'); if (e.target !== i) { try { i.showPicker(); } catch (er) { i.focus(); } } });
     const mIn = $('#t-m', m), mNum = () => +String(mIn.value).replace(/[^0-9]/g, '') || 0, band = () => { const pp = t.money / Math.max(1, t.people || 1); t.budget = !t.money ? t.budget : pp <= 500000 ? 0 : pp <= 1000000 ? 1 : 2; };
     mIn.oninput = () => { const v = mNum(); mIn.value = v ? v.toLocaleString() : ''; t.money = v || null; band(); $$('[data-mq]', m).forEach(b => b.classList.toggle('on', +b.dataset.mq === v)); };

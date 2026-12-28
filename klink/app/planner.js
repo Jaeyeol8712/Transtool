@@ -56,6 +56,14 @@ function orderPath(ids, start) {
   }
   return seq.map(p => p.id);
 }
+/* 12-28 K93 해 뜨고 지는 시각: 위치와 날짜로 계산(미국 해양대기청 공식). 날짜를 안 정했거나 시간대를 모르면 쓰지 않는다 */
+const SUN_TZ = { kr: 9, jp: 9, cn: 8, tw: 8, hk: 8, mo: 8, sg: 8, my: 8, ph: 8, th: 7, vn: 7, kh: 7, la: 7, gu: 10, mp: 10 };
+function sunOf(p, date) { const R = REGIONS[p.r], cc = (R && R.cc) || 'kr', z = p.r === 'bali' ? 8 : SUN_TZ[cc]; if (z == null || !date || noDate(S.trip)) return null; const d = toDate(date), n = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 1)) / 864e5) + 1, g = 2 * Math.PI / 365 * (n - 1), D = Math.PI / 180;
+  const eq = 229.18 * (.000075 + .001868 * Math.cos(g) - .032077 * Math.sin(g) - .014615 * Math.cos(2 * g) - .040849 * Math.sin(2 * g)), dc = .006918 - .399912 * Math.cos(g) + .070257 * Math.sin(g) - .006758 * Math.cos(2 * g) + .000907 * Math.sin(2 * g) - .002697 * Math.cos(3 * g) + .00148 * Math.sin(3 * g);
+  const c = Math.cos(90.833 * D) / (Math.cos(p.lat * D) * Math.cos(dc)) - Math.tan(p.lat * D) * Math.tan(dc); if (Math.abs(c) > 1) return null; const h = Math.acos(c) / D, noon = 720 - 4 * p.lng - eq + z * 60; return { rise: (noon - 4 * h) / 60, set: (noon + 4 * h) / 60 }; }
+const SUNSET = p => !!p && p.c !== 'food' && p.c !== 'palace' && /노을|일몰|낙조|선셋|해넘이/.test((p.n.ko || '') + ((p.d && p.d.ko) || ''));
+const nightAt = (p, date) => { const s = sunOf(p, date); return s ? clamp(s.set + .3, 17.5, 20) : 18; };
+const duskAt = (p, date) => { const s = sunOf(p, date); return s && SUNSET(p) ? clamp(s.set - .75, 15.5, 19) : 16; };
 function earliest(p) { let e = p.o[0]; if (p.best === 'night') e = Math.max(e, 18); else if (p.best === 'eve') e = Math.max(e, 16); return e; }
 /* 2026-12-23: o[1]이 '닫는 시간'이 아니라 '마지막 입장 시간'인 곳 — 한라산 영실은 정오까지 들어가면 되는데 정오에 끝나야 하는 것으로 계산해 늘 빠졌다 */
 const LAST_IN = new Set(['jj_halla']);
@@ -354,8 +362,10 @@ function fitRegion(plan, idx, unsched) {
 }
 
 /* ---------- schedule for display ---------- */
+const oneDay = plan => plan.days.length === 1 && !isOv(plan.days[0].r) && plan.days[0].stops.length > 0;
 function entriesOf(plan, i) {
   const day = plan.days[i], stay = STAY_BY[plan.stays[day.r]], L = [];
+  if (oneDay(plan)) { L.push({ k: 'arrive', ap: tripAir().arr }); day.stops.forEach((s, si) => L.push(Object.assign({ si }, s))); L.push({ k: 'depart', ap: tripAir().dep }); return L; }   /* 12-28 K89 당일치기에는 숙소가 없다 */
   if (day.first) { L.push({ k: 'arrive', ap: tripAir().arr }); L.push({ k: 'stay', stay, drop: true }); }
   else if (day.transfer) { const ps = STAY_BY[plan.stays[plan.days[i - 1].r]]; L.push({ k: 'checkout', stay: ps }); L.push({ k: 'transfer', from: plan.days[i - 1].r, to: day.r }); L.push({ k: 'stay', stay, drop: true }); }
   else L.push({ k: 'start', stay });
@@ -381,16 +391,16 @@ function scheduleDay(plan, i) {
     else if (e.k === 'transfer') leg = interRegion(e.from, e.to);
     else if (e.k === 'stay' && L[k - 1].k === 'transfer') leg = { mode: REGIONS[r].sub ? 'subway' : 'taxi', min: 15, cost: isOv(r) ? 0 : REGIONS[r].sub ? 1500 : 6000, group: !REGIONS[r].sub, ov: isOv(r) };
     else if (e.k === 'depart') leg = airportLeg(e.ap, pos, r);
-    else { const tgt = e.id ? PBY[e.id] : (e.stay || null); leg = tgt ? legBetween(pos, tgt, r) : null; }
+    else { const tgt = e.id ? PBY[e.id] : (e.stay || null); leg = L[k - 1].k === 'arrive' ? airportLeg(L[k - 1].ap, tgt || REGIONS[r], r) : tgt ? legBetween(pos, tgt, r) : null; if (L[k - 1].k === 'arrive' && !tgt) pos = REGIONS[r]; }
     if (leg && leg.min) { o.leg = leg; moveMin += leg.min; cost += leg.group ? leg.cost / people : leg.cost;
       /* 2026-12-19 대표: 공항·역 오가기와 지역 사이 이동은 '여행지 안 이동'과 나눠 보여 준다 */
-      if (e.k === 'depart' || e.k === 'transfer' || (e.k === 'stay' && (L[k - 1].k === 'arrive' || L[k - 1].k === 'transfer'))) { o.leg.far = true; airMin += leg.min; } }
+      if (e.k === 'depart' || e.k === 'transfer' || L[k - 1].k === 'arrive' || (e.k === 'stay' && L[k - 1].k === 'transfer')) { o.leg.far = true; airMin += leg.min; } }
     const a = t + (leg ? leg.min / 60 : 0);
     if (e.k === 'place' || e.k === 'meal') {
       const p = e.id ? PBY[e.id] : null, dur = p ? p.h : 1;
       let b = a, soft = a;
       if (e.k === 'meal') soft = e.slot === 'dinner' ? (a >= 12 ? Math.max(a, 17.5) : a) : (a >= 9.5 ? Math.max(a, 11.5) : a);
-      else if (p && p.best === 'night' && a >= 15) soft = Math.max(a, 18); else if (p && p.best === 'eve' && a >= 14) soft = Math.max(a, 16);
+      else if (p && p.best === 'night' && a >= 15) soft = Math.max(a, nightAt(p, day.date)); else if (p && (p.best === 'eve' || SUNSET(p)) && a >= 14) soft = Math.max(a, duskAt(p, day.date));   /* 12-28 K93 */
       if (e.at != null) { soft = Math.max(a, e.at); o.flags.push(['fix', e.at]); if (a - e.at > 0.09) o.flags.push(['fixLate', Math.round((a - e.at) * 60)]); }   /* 12-28 K78 */
       if (soft - a > 0.75) o.flags.push(['free', Math.round((soft - a) * 60)]);
       b = soft;
@@ -400,7 +410,7 @@ function scheduleDay(plan, i) {
           else if (b - w0 > 0.3) o.flags.push(['wait', Math.round((b - w0) * 60)]); }
         if (!inSeason(p, day.date)) o.flags.push(['season']); else if (!openOn(p, day.date)) o.flags.push(['closed']);
         else if (b >= p.o[1]) o.flags.push(['shut']); else if (b + dur > p.o[1] + 0.1 && !LAST_IN.has(p.id)) o.flags.push(['late']);
-        if (p.best === 'night' && b < 17.5) o.flags.push(['night']); else if (p.best === 'eve' && b < 15.5) o.flags.push(['eve']);
+        if (p.best === 'night' && b < nightAt(p, day.date) - .6) o.flags.push(['night']); else if (p.best === 'eve' && b < 15.5) o.flags.push(['eve']); if (SUNSET(p) || p.best === 'night') { const s = sunOf(p, day.date); if (s) o.flags.push(['sun', s.set]); }
         if (!isOv(r)) cost += p.cost || (e.k === 'meal' && !p.pz ? 12000 : 0); pos = p; }
       else if (!isOv(r)) cost += 12000;
       if (e.sug) o.flags.push(['sug']);

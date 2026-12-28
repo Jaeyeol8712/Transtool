@@ -77,9 +77,11 @@ ACT.aiAsk = async () => {
   if (!j || !REGIONS[j.region]) { aiLog({ q, src: 'fail' }); S.ui.aiFail = 1; $$('.toast').forEach(x => x.remove()); renderPanel(); return; }
   const r = j.region, ov = isOv(r);
   // 날짜: 질문에 있으면 그대로, 기간만 있으면 지금 시작일에 맞춰, 없으면 지금 K링크 날짜 그대로(위쪽 날짜 칩에서 바꿀 수 있음)
-  if (j.start) { S.trip.start = j.start; S.trip.nd = 0; }
+  const hd = S.ui.hd;   /* 12-28 대표: 첫 화면에서 고른 날짜가 있으면 그 날짜로 */
+  if (hd) { S.trip.start = hd.s; S.trip.end = hd.e; S.trip.nd = 0; S.trip.pick = 1; }
+  else if (j.start) { S.trip.start = j.start; S.trip.nd = 0; }
   const len = tripDates().length - 1;
-  if (j.start || j.nights != null) S.trip.end = addDays(S.trip.start, j.nights != null ? Math.min(2, j.nights) : Math.min(2, Math.max(0, len)));
+  if (!hd && (j.start || j.nights != null)) S.trip.end = addDays(S.trip.start, j.nights != null ? Math.min(2, j.nights) : Math.min(2, Math.max(0, len)));
   if (j.people) S.trip.people = j.people;
   S.trip.kind = ov ? 'ov' : 'kr'; setKindTimes(S.trip, S.trip.kind); S.ui.scope = ov ? 'ov' : 'kr';
   const A = { pace: mbPace(t), crowd: t ? t.crowd : 'mix', comp: j.comp || '', wish: j.wish || q.slice(0, 60), q };
