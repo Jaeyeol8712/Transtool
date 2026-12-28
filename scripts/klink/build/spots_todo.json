@@ -1491,7 +1491,7 @@
    {
     "id": "jeongseon_gariwangsan_cable_car",
     "name": "가리왕산 케이블카",
-    "guide": false
+    "guide": true
    },
    {
     "id": "jeongseon_manhangjae_pass",

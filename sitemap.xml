@@ -2995,7 +2995,8 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-jeongseon.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/jeongseon-jeongseon-byeongbangchi.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-jeonju-attractions.html</loc>
@@ -3128,7 +3129,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-muju.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1215s-deogyu.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1215s-deogyu-path.jpg</image:loc></image:image>
   </url>
@@ -3282,8 +3283,9 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-pyeongchang.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-pyeongchang-samyang.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/pyeongchang-pyeongchang-woljeongsa.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-qingdao-beer-museum.html</loc>

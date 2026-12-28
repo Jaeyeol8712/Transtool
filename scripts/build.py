@@ -784,6 +784,9 @@ for _f in ("travel-cheongju-cheongnamdae.html", "travel-cheongju-attractions.htm
 # 2026-12-23 달랏 크레이지 하우스 시간·담양 메타세쿼이아길 요금과 상품권 환급을 공식 내용으로 (대표 승인 12-23 23:40)
 for _f in ("travel-dalat-attractions.html", "travel-damyang-attractions.html", "damyang_ticket_family_calculator.html"):
     PAGES[_f]["updated"] = "2026-12-23"
+# 2026-12-28 간판 글 보강(대표 순서 12/28): 무주·평창·정선 (블로그형)
+for _f in ("travel-muju.html", "travel-pyeongchang.html", "travel-jeongseon.html"):
+    PAGES[_f]["updated"] = "2026-12-28"
 # 2026-12-24 토정비결: 애니메이션 화면·계산 바로잡음(태세수 19)·풀이와 표 보강 (대표 지시)
 PAGES["tojeong_bigyeol_2027.html"].update(updated="2026-12-24", og="/assets/og/tojeong-2027.jpg", og_alt="붉은 양과 다섯 봉우리 그림의 2027 토정비결")
 PAGES["sinnyeon_unse.html"].update(updated="2026-12-24", og="/assets/og/sinnyeon-2027.jpg", og_alt="열두 띠가 해를 둘러싼 2027 신년운세 그림")
