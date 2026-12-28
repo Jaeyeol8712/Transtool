@@ -624,8 +624,15 @@ async function siteKpi() {
     const bot = await ga(s7, y, ["date", "country"], ["sessions", "engagedSessions"], { andGroup: { expressions: [
       { filter: { fieldName: "sessionSourceMedium", stringFilter: { value: "(direct) / (none)" } } }, { filter: { fieldName: "deviceCategory", stringFilter: { value: "desktop" } } },
       { notExpression: { filter: { fieldName: "country", stringFilter: { value: "South Korea" } } } }] } }, 1000);
-    const B = {}; bot.forEach((x) => { B[x.d[0]] = (B[x.d[0]] || 0) + Math.max(0, x.m[0] - x.m[1]); });
-    people = { note: "bot = 직접 유입·PC·해외·바로 나간 방문(추정). people = 전체 방문 - bot", daily: all.map((x) => ({ date: x.d[0], sessions: x.m[0], users: x.m[1], bot: B[x.d[0]] || 0, people: x.m[0] - (B[x.d[0]] || 0) })).sort((a, b) => a.date.localeCompare(b.date)) };
+    // 2026-12-28 대표 컨펌: 화면 1280x900인 리눅스 PC와, 해외에서 온 페이스북 확인 방문도 기계로 본다(머문 것으로 잡혀도 뺀다). 앞 기준과 겹치는 방문은 한 번만 센다
+    const bot2 = await ga(s7, y, ["date", "country", "sessionSourceMedium", "deviceCategory", "operatingSystem", "screenResolution"], ["sessions", "engagedSessions"], { orGroup: { expressions: [
+      { andGroup: { expressions: [{ filter: { fieldName: "operatingSystem", stringFilter: { value: "Linux" } } }, { filter: { fieldName: "screenResolution", stringFilter: { value: "1280x900" } } }] } },
+      { andGroup: { expressions: [{ filter: { fieldName: "sessionSource", stringFilter: { matchType: "CONTAINS", value: "facebook" } } }, { notExpression: { filter: { fieldName: "country", stringFilter: { value: "South Korea" } } } }] } }] } }, 1000);
+    const B = {}, K = {}; const put = (d, k, n) => { B[d] = (B[d] || 0) + n; (K[d] = K[d] || { far: 0, linux: 0, facebook: 0 })[k] += n; };
+    bot.forEach((x) => put(x.d[0], "far", Math.max(0, x.m[0] - x.m[1])));
+    bot2.forEach((x) => { const [d, c, sm, dev, os, scr] = x.d, seen = sm === "(direct) / (none)" && dev === "desktop" && c !== "South Korea"; put(d, os === "Linux" && scr === "1280x900" ? "linux" : "facebook", seen ? x.m[1] : x.m[0]); });
+    people = { rule: "기계 추정 기준: ① 직접 유입 · PC · 해외 · 바로 나감 ② 리눅스 PC 1280x900 ③ 해외에서 온 페이스북 확인 방문", since: "2026-12-29",
+      note: "bot = 기계 추정(①+②+③, 겹치면 한 번). people = 전체 방문 - bot. kinds = far ①, linux ②, facebook ③. 2026-12-29 보고부터 ②③을 더해서, 그 전 보고의 '사람 방문(추정)'과는 바로 견주지 않는다(아래 7일 값은 모두 새 기준)", kinds: K, daily: all.map((x) => ({ date: x.d[0], sessions: x.m[0], users: x.m[1], bot: B[x.d[0]] || 0, people: x.m[0] - (B[x.d[0]] || 0) })).sort((a, b) => a.date.localeCompare(b.date)) };
   } catch (e) { people = { error: e.message }; }
   // 2026-12-24 대표 지시: 실제 가입 수(카카오/구글) — Supabase 회원 DB. 이메일 등 개인정보는 읽어도 저장하지 않고 날짜·가입 방식만 센다.
   let signups = null;
