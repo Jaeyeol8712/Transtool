@@ -784,8 +784,8 @@ for _f in ("travel-cheongju-cheongnamdae.html", "travel-cheongju-attractions.htm
 # 2026-12-23 달랏 크레이지 하우스 시간·담양 메타세쿼이아길 요금과 상품권 환급을 공식 내용으로 (대표 승인 12-23 23:40)
 for _f in ("travel-dalat-attractions.html", "travel-damyang-attractions.html", "damyang_ticket_family_calculator.html"):
     PAGES[_f]["updated"] = "2026-12-23"
-# 2026-12-28 간판 글 보강(대표 순서 12/28): 무주·평창·정선 (블로그형)
-for _f in ("travel-muju.html", "travel-pyeongchang.html", "travel-jeongseon.html"):
+# 2026-12-28 간판 글 보강(대표 순서 12/28): 무주·평창·정선·춘천·퍼센트·학점 계산기 (블로그형)
+for _f in ("travel-muju.html", "travel-pyeongchang.html", "travel-jeongseon.html", "travel-chuncheon.html", "percent_calculator.html", "gpa_calculator.html"):
     PAGES[_f]["updated"] = "2026-12-28"
 # 2026-12-24 토정비결: 애니메이션 화면·계산 바로잡음(태세수 19)·풀이와 표 보강 (대표 지시)
 PAGES["tojeong_bigyeol_2027.html"].update(updated="2026-12-24", og="/assets/og/tojeong-2027.jpg", og_alt="붉은 양과 다섯 봉우리 그림의 2027 토정비결")
@@ -909,7 +909,7 @@ SEO_FIX = {
         "서울 용산구 생선구이 백반 노포 대원식당(다이닝코드 용산동 노포 부문 ★4.5)과 후암로 순대국가마솥족발(순대국 ★4.7). 선정 근거와 확인하지 못한 항목, 단점을 함께 밝혔습니다."),
     # 2026-11-01 i261101-08: 서치 콘솔(10.02~10.30) 노출 상위 다음 10개 페이지 검색어 반영
     "percent_calculator.html": ("퍼센트 계산기 — 백분율 계산기, 몇 %인지·N% 값 바로 계산",
-        "전체 × N ÷ 100, 일부 ÷ 전체 × 100 공식으로 백분율을 바로 계산합니다. 전체의 N%가 얼마인지, 일부가 전체의 몇 %인지 구하고 부가세·할인 전 가격 역산, %와 %p 차이, 금액별 퍼센트 표를 정리했습니다."),
+        "5,000원 20% 할인은 4,000원, 1억의 1%는 100만 원, 6,600원 영수증의 부가세는 600원입니다. 전체의 N%와 일부가 전체의 몇 %인지 빈칸에 숫자만 넣어 바로 계산하고, 5000*0.8 같은 곱셈 값도 표로 정리했습니다."),
     "yongsan-usadan.html": ("우사단로 이슬람 거리 — 이태원 서울중앙성원 앞 할랄 음식 거리 안내", None),
     "acquisition_tax_calculator.html": ("부동산 취득세 계산기 — 주택 취득세·지방교육세·농특세 계산 (생애최초·신생아 감면)", None),
     "increase_decrease_calculator.html": ("증감률 계산기 — 증가율 계산·감소율 계산 공식 (%·%p)",

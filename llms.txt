@@ -111,7 +111,7 @@
 - [체감온도](https://www.aroundtool.com/wind_chill_calculator.html): 기온(℃)과 풍속(m/s)을 넣으면 기상청이 쓰는 겨울철 체감온도 식으로 체감온도를 계산하고, 낮음·보통·추움·주의·위험 단계와 옷차림을 알려 줍니다.
 - [할인율](https://www.aroundtool.com/discount_calculator.html): 원래 가격과 할인율(%)을 넣으면 할인 금액과 최종 결제 금액을 계산합니다. 중복 할인(20% + 10%)이 30%가 아닌 이유, 할인 후 가격에서 정가를 거꾸로 구하는 방법도 함께 설명합니다.
 - [할인율 역산](https://www.aroundtool.com/discount_rate_calculator.html): 원래 가격과 할인된 가격을 넣으면 실제 할인율(%)과 할인받은 금액을 계산합니다. ‘최대 70%’ 광고의 실제 할인율 확인, 중복 할인 실질 할인율, 할인율 공식 예시를 함께 제공합니다.
-- [퍼센트](https://www.aroundtool.com/percent_calculator.html): 전체 × N ÷ 100, 일부 ÷ 전체 × 100 공식으로 백분율을 바로 계산합니다. 전체의 N%가 얼마인지, 일부가 전체의 몇 %인지 구하고 부가세·할인 전 가격 역산, %와 %p 차이, 금액별 퍼센트 표를 정리했습니다.
+- [퍼센트](https://www.aroundtool.com/percent_calculator.html): 5,000원 20% 할인은 4,000원, 1억의 1%는 100만 원, 6,600원 영수증의 부가세는 600원입니다. 전체의 N%와 일부가 전체의 몇 %인지 빈칸에 숫자만 넣어 바로 계산하고, 5000*0.8 같은 곱셈 값도 표로 정리했습니다.
 - [더치페이](https://www.aroundtool.com/dutch_pay_calculator.html): 총 결제 금액과 인원수를 넣으면 1인당 부담액을 100원 단위로 올림해 계산하고 남는 금액까지 보여줍니다. 회식·여행 경비 정산 팁과 술 안 마신 사람 따로 계산하는 방법도 정리했습니다.
 - [전기요금](https://www.aroundtool.com/electricity_bill_calculator.html): 한 달 전기 사용량(kWh)을 넣으면 주택용 저압 누진제 기준 기본요금, 전력량요금, 기후환경·연료비조정요금, 부가세와 전력기금을 더한 예상 청구액을 계산합니다. 7~8월 하계 완화 구간도 반영합니다.
 - [도시가스 요금](https://www.aroundtool.com/gas_bill_calculator.html): 전월·당월 가스 계량기 지침을 넣으면 사용량(㎥)과 열량 환산, 기본요금, 부가세를 더한 예상 도시가스 요금을 계산합니다. 계량기 읽는 법과 지역별 요금 차이도 함께 설명합니다.
@@ -130,7 +130,7 @@
 - [취업운세](https://www.aroundtool.com/job_fortune_teller.html): 이름을 넣으면 오늘의 취업·면접 응원 메시지를 무작위로 보여주는 재미용 도구입니다. 결과는 과학적 근거가 없으며, 면접 직전 긴장을 푸는 체크리스트와 자기소개서 글자수 점검 도구를 함께 안내합니다.
 - [수면 시간](https://www.aroundtool.com/sleep_calculator.html): 일어날 시각을 넣으면 90분 수면 주기에 맞춘 잠자리 시각을, 지금 잔다면 일어나기 좋은 시각을 알려 줍니다. 잠드는 데 걸리는 시간도 반영합니다.
 - [단위 변환](https://www.aroundtool.com/unit_converter.html): 길이(mm·cm·m·km·인치·피트·야드·마일), 무게(g·kg·톤·파운드·온스·근), 온도(섭씨·화씨)를 한 번에 변환합니다. 고기 한 근 600g, 채소 한 근 375g 기준도 넣었습니다.
-- [학점](https://www.aroundtool.com/gpa_calculator.html): 과목별 학점과 성적(A+~F)을 넣으면 4.5 만점 또는 4.3 만점 기준 평균 평점을 계산합니다. 학점 가중 평균으로 계산하며 과목을 원하는 만큼 추가할 수 있습니다.
+- [학점](https://www.aroundtool.com/gpa_calculator.html): 3학점 A+와 2학점 B0의 평균 평점은 3.90입니다. 4.5·4.3 만점 기준으로 계산하고, 누적 90학점 3.40에서 평점 3.5가 되려면 다음 15학점에 4.10이 필요하다는 표도 담았습니다.
 - [몇 주차](https://www.aroundtool.com/week_number_calculator.html): 날짜를 넣으면 ISO 8601 기준 올해 몇 주차인지, 이번 달 몇째 주인지, 올해 며칠이 지났고 며칠 남았는지 계산합니다. 업무 보고·학사 일정·임신 주수 외 일정 관리에 쓰세요.
 
 ### 여행
@@ -487,7 +487,7 @@
 - [무주 스키 여행](https://www.aroundtool.com/travel-muju.html): 무주 당일 코스는 덕유산 곤돌라 어른 왕복 27,000원, 2명 1박 2일은 곤돌라·곤충박물관·머루와인동굴 입장료 68,000원입니다. 뚜벅이 셔틀 시간과 아이 요금도 담았습니다.
 - [단양 여행](https://www.aroundtool.com/travel-danyang.html): 단양 여행 코스. 도담삼봉, 만천하스카이워크, 단양강 잔도, 고수동굴, 구경시장을 당일·1박 2일로 묶고 KTX 이음 이동 시간을 정리했습니다.
 - [포천 여행](https://www.aroundtool.com/travel-pocheon.html): 포천 당일 여행 코스. 산정호수 둘레길, 포천아트밸리, 허브아일랜드 야간 불빛, 일동·신북 온천을 묶고 서울에서 이동 시간을 정리했습니다.
-- [춘천 여행](https://www.aroundtool.com/travel-chuncheon.html): 춘천 여행 코스. 남이섬, 소양강 스카이워크, 삼악산 케이블카, 명동 닭갈비골목, 김유정역을 당일·1박 2일로 묶고 ITX·전철 이동 시간을 정리했습니다.
+- [춘천 여행](https://www.aroundtool.com/travel-chuncheon.html): 춘천 당일 코스는 남이섬 19,000원·소양강 스카이워크 2,000원·삼악산 케이블카 24,000원 중 두 곳입니다. 1월 9~31일 화천 산천어축제 입장료와 시간, ITX 이동 시간도 담았습니다.
 - [안동 여행](https://www.aroundtool.com/travel-andong.html): 안동 여행 코스를 당일·1박 2일로 묶고 하회마을 입장료 5,000원과 겨울 운영 시간, 도산서원 2,000원, 부용대를 2026년 12월 기준으로 정리했습니다.
 - [가오슝 여행](https://www.aroundtool.com/travel-kaohsiung.html): 가오슝 여행 코스. 보얼예술특구, 치진섬, 연지담 용호탑, 리우허·루이펑 야시장, 타이난 당일치기를 2박 3일·3박 4일로 묶고 비행·MRT·페리 이동 시간을 정리했습니다.
 - [푸꾸옥 여행](https://www.aroundtool.com/travel-phuquoc.html): 푸꾸옥 여행 코스. 사오 해변, 혼텀 케이블카, 선셋타운, 빈원더스·사파리, 즈엉동 야시장을 3박 5일·4박 6일로 묶고 비행·섬 안 이동 시간과 건기 정보를 정리했습니다.
