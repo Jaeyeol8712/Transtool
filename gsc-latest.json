@@ -1,0 +1,2100 @@
+{
+ "site": "sc-domain:aroundtool.com",
+ "range": {
+  "startDate": "2026-11-28",
+  "endDate": "2026-12-26"
+ },
+ "total": {
+  "clicks": 3,
+  "impressions": 263
+ },
+ "daily": [
+  {
+   "date": "2026-11-28",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 47.3
+  },
+  {
+   "date": "2026-11-29",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 28.7
+  },
+  {
+   "date": "2026-11-30",
+   "clicks": 1,
+   "impressions": 10,
+   "ctr": 10,
+   "position": 19.1
+  },
+  {
+   "date": "2026-12-01",
+   "clicks": 0,
+   "impressions": 7,
+   "ctr": 0,
+   "position": 58
+  },
+  {
+   "date": "2026-12-02",
+   "clicks": 0,
+   "impressions": 11,
+   "ctr": 0,
+   "position": 37
+  },
+  {
+   "date": "2026-12-03",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 13.3
+  },
+  {
+   "date": "2026-12-04",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 3.5
+  },
+  {
+   "date": "2026-12-05",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 49.2
+  },
+  {
+   "date": "2026-12-06",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 37.7
+  },
+  {
+   "date": "2026-12-07",
+   "clicks": 0,
+   "impressions": 18,
+   "ctr": 0,
+   "position": 42.7
+  },
+  {
+   "date": "2026-12-08",
+   "clicks": 0,
+   "impressions": 5,
+   "ctr": 0,
+   "position": 35.2
+  },
+  {
+   "date": "2026-12-09",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 35
+  },
+  {
+   "date": "2026-12-10",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 36
+  },
+  {
+   "date": "2026-12-11",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 42.7
+  },
+  {
+   "date": "2026-12-12",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 30.8
+  },
+  {
+   "date": "2026-12-13",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 7.3
+  },
+  {
+   "date": "2026-12-14",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 42.7
+  },
+  {
+   "date": "2026-12-15",
+   "clicks": 1,
+   "impressions": 21,
+   "ctr": 4.8,
+   "position": 7.4
+  },
+  {
+   "date": "2026-12-16",
+   "clicks": 0,
+   "impressions": 20,
+   "ctr": 0,
+   "position": 2.1
+  },
+  {
+   "date": "2026-12-17",
+   "clicks": 0,
+   "impressions": 18,
+   "ctr": 0,
+   "position": 6.5
+  },
+  {
+   "date": "2026-12-18",
+   "clicks": 0,
+   "impressions": 13,
+   "ctr": 0,
+   "position": 24.2
+  },
+  {
+   "date": "2026-12-19",
+   "clicks": 0,
+   "impressions": 9,
+   "ctr": 0,
+   "position": 35.6
+  },
+  {
+   "date": "2026-12-20",
+   "clicks": 0,
+   "impressions": 13,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "date": "2026-12-21",
+   "clicks": 0,
+   "impressions": 11,
+   "ctr": 0,
+   "position": 17.9
+  },
+  {
+   "date": "2026-12-22",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "date": "2026-12-23",
+   "clicks": 1,
+   "impressions": 15,
+   "ctr": 6.7,
+   "position": 1.5
+  },
+  {
+   "date": "2026-12-24",
+   "clicks": 0,
+   "impressions": 14,
+   "ctr": 0,
+   "position": 1.3
+  },
+  {
+   "date": "2026-12-25",
+   "clicks": 0,
+   "impressions": 13,
+   "ctr": 0,
+   "position": 1.2
+  },
+  {
+   "date": "2026-12-26",
+   "clicks": 0,
+   "impressions": 10,
+   "ctr": 0,
+   "position": 10.2
+  }
+ ],
+ "queries": [
+  {
+   "query": "typical total near me",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "query": "국제선 도착시간",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 21
+  },
+  {
+   "query": "남해 1박2일 여행코스",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 39
+  },
+  {
+   "query": "남해 2박 3일 여행코스",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 37
+  },
+  {
+   "query": "다낭 여행 코스",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 63
+  },
+  {
+   "query": "디퓨저 패키지",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 87
+  },
+  {
+   "query": "마카오여행코스",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 54.8
+  },
+  {
+   "query": "모슬포 방어",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 63
+  },
+  {
+   "query": "보령 여행 1박2일",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 49
+  },
+  {
+   "query": "속초 도루묵",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 61
+  },
+  {
+   "query": "송바돔",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 16
+  },
+  {
+   "query": "시차",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 79
+  },
+  {
+   "query": "시차계산기",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 3
+  },
+  {
+   "query": "싱가폴 4박 5일",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 41.8
+  },
+  {
+   "query": "여수 1박2일",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 38
+  },
+  {
+   "query": "여수 2박3일",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 44
+  },
+  {
+   "query": "여수 여행 동선",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 41
+  },
+  {
+   "query": "여수 여행 코스 1박 2일",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 39
+  },
+  {
+   "query": "여행 경로 사이트",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 71
+  },
+  {
+   "query": "영덕 대게 철",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 52
+  },
+  {
+   "query": "오사카 아키하바라 거리",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 45
+  },
+  {
+   "query": "오키나와 4박5일 일정",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 54
+  },
+  {
+   "query": "우한에서 상하이",
+   "clicks": 0,
+   "impressions": 5,
+   "ctr": 0,
+   "position": 48.2
+  },
+  {
+   "query": "이성당 본점",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 20
+  },
+  {
+   "query": "임진강매운탕",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 44
+  },
+  {
+   "query": "제주월동무",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 73
+  },
+  {
+   "query": "제주한라봉",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 51
+  },
+  {
+   "query": "치앙마이 여행 코스",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 59
+  },
+  {
+   "query": "타이중 2박3일",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 43
+  },
+  {
+   "query": "타이중 여행",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 65
+  },
+  {
+   "query": "타이중여행",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 72
+  },
+  {
+   "query": "태국 치앙마이 여행",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 63
+  },
+  {
+   "query": "태백 1박 2일 여행코스",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 49
+  },
+  {
+   "query": "통영굴",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 114
+  },
+  {
+   "query": "포항 운하",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 27
+  },
+  {
+   "query": "하코다테",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 28
+  },
+  {
+   "query": "하코다테 3박 4일 디시",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 42
+  },
+  {
+   "query": "하코다테 여행 동선",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 69.5
+  },
+  {
+   "query": "하코다테 여행 코스",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 72
+  },
+  {
+   "query": "학점 4.3 만점 대학",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 23
+  },
+  {
+   "query": "할 사람 띄어쓰기",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 34
+  },
+  {
+   "query": "함박마을 맛집",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 16
+  },
+  {
+   "query": "해운대 미슐랭",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 41
+  }
+ ],
+ "pages": [
+  {
+   "page": "https://www.aroundtool.com/",
+   "clicks": 1,
+   "impressions": 87,
+   "ctr": 1.1,
+   "position": 4.1
+  },
+  {
+   "page": "https://www.aroundtool.com/caffeine_intake_calculator.html",
+   "clicks": 1,
+   "impressions": 37,
+   "ctr": 2.7,
+   "position": 1.7
+  },
+  {
+   "page": "https://www.aroundtool.com/season-noryangjin-winter-hoe.html",
+   "clicks": 1,
+   "impressions": 4,
+   "ctr": 25,
+   "position": 21.3
+  },
+  {
+   "page": "http://aroundtool.com/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "page": "https://www.aroundtool.com/about.html",
+   "clicks": 0,
+   "impressions": 14,
+   "ctr": 0,
+   "position": 5.9
+  },
+  {
+   "page": "https://www.aroundtool.com/accommodation_cost_compare_calculator.html",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 5.3
+  },
+  {
+   "page": "https://www.aroundtool.com/airport_departure_time_calculator.html",
+   "clicks": 0,
+   "impressions": 23,
+   "ctr": 0,
+   "position": 4.6
+  },
+  {
+   "page": "https://www.aroundtool.com/airport_transport_compare_calculator.html",
+   "clicks": 0,
+   "impressions": 25,
+   "ctr": 0,
+   "position": 3.1
+  },
+  {
+   "page": "https://www.aroundtool.com/alcohol_calorie_calculator.html",
+   "clicks": 0,
+   "impressions": 11,
+   "ctr": 0,
+   "position": 6.9
+  },
+  {
+   "page": "https://www.aroundtool.com/andong_trip_budget_calculator.html",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 3.3
+  },
+  {
+   "page": "https://www.aroundtool.com/apartment_fee_per_area_calculator.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "page": "https://www.aroundtool.com/bmi_calculator",
+   "clicks": 0,
+   "impressions": 12,
+   "ctr": 0,
+   "position": 3
+  },
+  {
+   "page": "https://www.aroundtool.com/bmr_calculator",
+   "clicks": 0,
+   "impressions": 10,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "page": "https://www.aroundtool.com/camping_gear_calculator.html",
+   "clicks": 0,
+   "impressions": 11,
+   "ctr": 0,
+   "position": 5.8
+  },
+  {
+   "page": "https://www.aroundtool.com/capital_gains_tax_calculator.html",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 3
+  },
+  {
+   "page": "https://www.aroundtool.com/car_tax_calculator",
+   "clicks": 0,
+   "impressions": 13,
+   "ctr": 0,
+   "position": 7.2
+  },
+  {
+   "page": "https://www.aroundtool.com/character_counter.html",
+   "clicks": 0,
+   "impressions": 9,
+   "ctr": 0,
+   "position": 3.3
+  },
+  {
+   "page": "https://www.aroundtool.com/chuncheon_skywalk_cable_ticket_calculator.html",
+   "clicks": 0,
+   "impressions": 27,
+   "ctr": 0,
+   "position": 5.7
+  },
+  {
+   "page": "https://www.aroundtool.com/coffee_spending_calculator.html",
+   "clicks": 0,
+   "impressions": 11,
+   "ctr": 0,
+   "position": 9.5
+  },
+  {
+   "page": "https://www.aroundtool.com/compound_calculator.html",
+   "clicks": 0,
+   "impressions": 11,
+   "ctr": 0,
+   "position": 8.4
+  },
+  {
+   "page": "https://www.aroundtool.com/currency_exchange_fee_calculator.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "page": "https://www.aroundtool.com/daejeon-donggu.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 46
+  },
+  {
+   "page": "https://www.aroundtool.com/damyang_ticket_family_calculator.html",
+   "clicks": 0,
+   "impressions": 27,
+   "ctr": 0,
+   "position": 2
+  },
+  {
+   "page": "https://www.aroundtool.com/dew_point_calculator.html",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 5.2
+  },
+  {
+   "page": "https://www.aroundtool.com/donation_tax_credit_calculator.html",
+   "clicks": 0,
+   "impressions": 15,
+   "ctr": 0,
+   "position": 4.1
+  },
+  {
+   "page": "https://www.aroundtool.com/duty_free_limit_calculator.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 5.5
+  },
+  {
+   "page": "https://www.aroundtool.com/etc.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "page": "https://www.aroundtool.com/ev_charging_cost_calculator.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "page": "https://www.aroundtool.com/excess_baggage_fee_calculator.html",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 4.2
+  },
+  {
+   "page": "https://www.aroundtool.com/exchange_rate_calculator.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 26
+  },
+  {
+   "page": "https://www.aroundtool.com/food.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 2
+  },
+  {
+   "page": "https://www.aroundtool.com/freelancer_tax_calculator",
+   "clicks": 0,
+   "impressions": 36,
+   "ctr": 0,
+   "position": 5.4
+  },
+  {
+   "page": "https://www.aroundtool.com/fuel_economy_calculator",
+   "clicks": 0,
+   "impressions": 10,
+   "ctr": 0,
+   "position": 7.4
+  },
+  {
+   "page": "https://www.aroundtool.com/gangnam-sul-anju.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 4
+  },
+  {
+   "page": "https://www.aroundtool.com/gangnam.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 24
+  },
+  {
+   "page": "https://www.aroundtool.com/gas_bill_calculator",
+   "clicks": 0,
+   "impressions": 9,
+   "ctr": 0,
+   "position": 8.1
+  },
+  {
+   "page": "https://www.aroundtool.com/gas_bill_calculator.html",
+   "clicks": 0,
+   "impressions": 11,
+   "ctr": 0,
+   "position": 3.2
+  },
+  {
+   "page": "https://www.aroundtool.com/gpa_calculator.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 12
+  },
+  {
+   "page": "https://www.aroundtool.com/grave_weeding_calculator.html",
+   "clicks": 0,
+   "impressions": 10,
+   "ctr": 0,
+   "position": 7.6
+  },
+  {
+   "page": "https://www.aroundtool.com/guide-black-ice-safe-driving.html",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 48.3
+  },
+  {
+   "page": "https://www.aroundtool.com/guide-car-insurance-renewal-discount.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "page": "https://www.aroundtool.com/guide-carbon-monoxide-poisoning-prevention.html",
+   "clicks": 0,
+   "impressions": 7,
+   "ctr": 0,
+   "position": 2.4
+  },
+  {
+   "page": "https://www.aroundtool.com/guide-donation-receipt-issue.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 78
+  },
+  {
+   "page": "https://www.aroundtool.com/guide-drunk-driving-penalty.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "page": "https://www.aroundtool.com/guide-earned-income-credit-schedule-2026.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "page": "https://www.aroundtool.com/guide-heavy-snow-action-guide.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 41.5
+  },
+  {
+   "page": "https://www.aroundtool.com/guide-holidays-2027.html",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 6.2
+  },
+  {
+   "page": "https://www.aroundtool.com/guide-loan-repayment-methods.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "page": "https://www.aroundtool.com/guide-lotto-prize-tax.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "page": "https://www.aroundtool.com/guide-vat-filing-schedule.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "page": "https://www.aroundtool.com/guide-winter-electric-gas-safety-check.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 42.5
+  },
+  {
+   "page": "https://www.aroundtool.com/guide-winter-fuel-economy.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "page": "https://www.aroundtool.com/guide-winter-indoor-humidity-humidifier.html",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 7.3
+  },
+  {
+   "page": "https://www.aroundtool.com/guide-year-end-checklist-dec31.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "page": "https://www.aroundtool.com/haeundae-gogi.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 14
+  },
+  {
+   "page": "https://www.aroundtool.com/haeundae-michelin.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 41
+  },
+  {
+   "page": "https://www.aroundtool.com/haeundae.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 27
+  },
+  {
+   "page": "https://www.aroundtool.com/heart_rate_zone_calculator.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 13
+  },
+  {
+   "page": "https://www.aroundtool.com/hkd_hongkong_budget_calculator.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "page": "https://www.aroundtool.com/hourly_monthly_wage_calculator.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 4
+  },
+  {
+   "page": "https://www.aroundtool.com/humidifier_electricity_cost_calculator.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "page": "https://www.aroundtool.com/incheon_airport_parking_calculator.html",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 2.8
+  },
+  {
+   "page": "https://www.aroundtool.com/index.html",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 1.7
+  },
+  {
+   "page": "https://www.aroundtool.com/japan_travel_calculator.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 4
+  },
+  {
+   "page": "https://www.aroundtool.com/jeju-jejusi-gukmul-myeon.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 31
+  },
+  {
+   "page": "https://www.aroundtool.com/jeju-jejusi-hyangto.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 17
+  },
+  {
+   "page": "https://www.aroundtool.com/jeju-jejusi-sul-anju.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "page": "https://www.aroundtool.com/jeju-seogwipo-sul-anju.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "page": "https://www.aroundtool.com/job_fortune_teller",
+   "clicks": 0,
+   "impressions": 33,
+   "ctr": 0,
+   "position": 8.5
+  },
+  {
+   "page": "https://www.aroundtool.com/jongno.html",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 4.7
+  },
+  {
+   "page": "https://www.aroundtool.com/klink/",
+   "clicks": 0,
+   "impressions": 37,
+   "ctr": 0,
+   "position": 6.5
+  },
+  {
+   "page": "https://www.aroundtool.com/kpass_refund_calculator.html",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "page": "https://www.aroundtool.com/lotto_generator",
+   "clicks": 0,
+   "impressions": 36,
+   "ctr": 0,
+   "position": 7.6
+  },
+  {
+   "page": "https://www.aroundtool.com/mapo-michelin-hansik.html",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 9.7
+  },
+  {
+   "page": "https://www.aroundtool.com/monthly_rent_tax_credit_calculator.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "page": "https://www.aroundtool.com/namhae_trip_budget_calculator.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "page": "https://www.aroundtool.com/overseas_card_fee_calculator.html",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "page": "https://www.aroundtool.com/overseas_travel_budget_calculator.html",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 3.2
+  },
+  {
+   "page": "https://www.aroundtool.com/party_drink_calculator.html",
+   "clicks": 0,
+   "impressions": 9,
+   "ctr": 0,
+   "position": 4.8
+  },
+  {
+   "page": "https://www.aroundtool.com/pension_db_dc_compare_calculator.html",
+   "clicks": 0,
+   "impressions": 5,
+   "ctr": 0,
+   "position": 8.2
+  },
+  {
+   "page": "https://www.aroundtool.com/percent_calculator.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "page": "https://www.aroundtool.com/pet_age_calculator.html",
+   "clicks": 0,
+   "impressions": 10,
+   "ctr": 0,
+   "position": 6.7
+  },
+  {
+   "page": "https://www.aroundtool.com/prepayment_penalty_calculator",
+   "clicks": 0,
+   "impressions": 10,
+   "ctr": 0,
+   "position": 7.8
+  },
+  {
+   "page": "https://www.aroundtool.com/privacy.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "page": "https://www.aroundtool.com/pyeong_calculator.html",
+   "clicks": 0,
+   "impressions": 12,
+   "ctr": 0,
+   "position": 4.3
+  },
+  {
+   "page": "https://www.aroundtool.com/rental_car_total_cost_calculator.html",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 9.5
+  },
+  {
+   "page": "https://www.aroundtool.com/roaming_esim_compare_calculator.html",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 6.5
+  },
+  {
+   "page": "https://www.aroundtool.com/season-gunsan-isungdang.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 20
+  },
+  {
+   "page": "https://www.aroundtool.com/season-gwangcheon-saeujeot.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 18
+  },
+  {
+   "page": "https://www.aroundtool.com/season-jeju-hallabong.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 51
+  },
+  {
+   "page": "https://www.aroundtool.com/season-jeju-woldongmu.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 73
+  },
+  {
+   "page": "https://www.aroundtool.com/season-moseulpo-bangeo.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 63
+  },
+  {
+   "page": "https://www.aroundtool.com/season-paju-food.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 44.5
+  },
+  {
+   "page": "https://www.aroundtool.com/season-sokcho-dorumuk.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 61
+  },
+  {
+   "page": "https://www.aroundtool.com/season-tongyeong-gul.html",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 35.3
+  },
+  {
+   "page": "https://www.aroundtool.com/season-yeongdeok-daege.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 31
+  },
+  {
+   "page": "https://www.aroundtool.com/seoul-winter.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 18
+  },
+  {
+   "page": "https://www.aroundtool.com/shop-danang-5days.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 3
+  },
+  {
+   "page": "https://www.aroundtool.com/shop-east-europe-3countries.html",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 14.7
+  },
+  {
+   "page": "https://www.aroundtool.com/shop-hongkong-deal-travel.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 43
+  },
+  {
+   "page": "https://www.aroundtool.com/shop-premium-diffuser-gift.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 65.5
+  },
+  {
+   "page": "https://www.aroundtool.com/shop-pulio-neck-shoulder-tapping.html",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 8.7
+  },
+  {
+   "page": "https://www.aroundtool.com/shop-queens-collagen-rg3.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "page": "https://www.aroundtool.com/shop-sydney-7days-full.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 45
+  },
+  {
+   "page": "https://www.aroundtool.com/shop-turkiye-9days.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "page": "https://www.aroundtool.com/shop-west-europe-4-10days.html",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 9.5
+  },
+  {
+   "page": "https://www.aroundtool.com/sitemap.html",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 5.3
+  },
+  {
+   "page": "https://www.aroundtool.com/spacing_checker.html",
+   "clicks": 0,
+   "impressions": 7,
+   "ctr": 0,
+   "position": 12
+  },
+  {
+   "page": "https://www.aroundtool.com/speed_distance_time_calculator.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "page": "https://www.aroundtool.com/stock_average_price_calculator.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "page": "https://www.aroundtool.com/time_difference_calculator.html",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 17.8
+  },
+  {
+   "page": "https://www.aroundtool.com/tip_calculator.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "page": "https://www.aroundtool.com/tire_date_calculator",
+   "clicks": 0,
+   "impressions": 8,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "page": "https://www.aroundtool.com/tojeong_bigyeol_2027.html",
+   "clicks": 0,
+   "impressions": 45,
+   "ctr": 0,
+   "position": 3.9
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-andong.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 21
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-beppu.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-bohol.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 28.5
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-boryeong.html",
+   "clicks": 0,
+   "impressions": 12,
+   "ctr": 0,
+   "position": 25.6
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-boseong.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 16
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-busan.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-cheongju.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-chiangmai.html",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 60.3
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-damyang.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 14
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-danang.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 41.5
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-fukuoka.html",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 9.5
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-ganghwa.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-gangneung.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 31
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-gapyeong.html",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-hadong.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-hakodate.html",
+   "clicks": 0,
+   "impressions": 18,
+   "ctr": 0,
+   "position": 25.3
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-hochiminh.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 8.5
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-hongcheon.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-hongkong.html",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 8.8
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-inje.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-jeongseon.html",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 12.3
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-kagoshima.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-kaohsiung.html",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 9.3
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-kotakinabalu.html",
+   "clicks": 0,
+   "impressions": 7,
+   "ctr": 0,
+   "position": 14
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-kyoto.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 18
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-macau.html",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 41.5
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-mokpo.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 15
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-muju.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 13
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-namhae-german-village.html",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 6.3
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-namhae.html",
+   "clicks": 0,
+   "impressions": 17,
+   "ctr": 0,
+   "position": 13.8
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-namwon.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-okinawa.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 59
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-osaka.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 45
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-phuquoc.html",
+   "clicks": 0,
+   "impressions": 13,
+   "ctr": 0,
+   "position": 7.5
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-pohang.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 12
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-pyeongchang.html",
+   "clicks": 0,
+   "impressions": 5,
+   "ctr": 0,
+   "position": 10.4
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-saipan.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-samcheok.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 17
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-shanghai.html",
+   "clicks": 0,
+   "impressions": 8,
+   "ctr": 0,
+   "position": 33.3
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-shizuoka.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 75
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-singapore.html",
+   "clicks": 0,
+   "impressions": 15,
+   "ctr": 0,
+   "position": 17.7
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-taean.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 18
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-taebaek.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 51
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-taichung.html",
+   "clicks": 0,
+   "impressions": 24,
+   "ctr": 0,
+   "position": 19
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-taipei.html",
+   "clicks": 0,
+   "impressions": 5,
+   "ctr": 0,
+   "position": 11.4
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-takamatsu.html",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 9.3
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-tokyo.html",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 3
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-tongyeong.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 17
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-yeongwol.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 12
+  },
+  {
+   "page": "https://www.aroundtool.com/travel-yeosu.html",
+   "clicks": 0,
+   "impressions": 20,
+   "ctr": 0,
+   "position": 35
+  },
+  {
+   "page": "https://www.aroundtool.com/travel.html",
+   "clicks": 0,
+   "impressions": 38,
+   "ctr": 0,
+   "position": 2.9
+  },
+  {
+   "page": "https://www.aroundtool.com/volumetric_weight_calculator.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "page": "https://www.aroundtool.com/window_bubble_wrap_calculator.html",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 2.3
+  },
+  {
+   "page": "https://www.aroundtool.com/yeonsu-bapjip.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "page": "https://www.aroundtool.com/yeonsu-gogi.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "page": "https://www.aroundtool.com/yeonsu-gukmul-myeon.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 3
+  },
+  {
+   "page": "https://www.aroundtool.com/yeonsu-hambak.html",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 17
+  },
+  {
+   "page": "https://www.aroundtool.com/yeonsu-sul-anju.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "page": "https://www.aroundtool.com/yeonsu.html",
+   "clicks": 0,
+   "impressions": 8,
+   "ctr": 0,
+   "position": 9.4
+  },
+  {
+   "page": "https://www.aroundtool.com/yongsan-cafe.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 15
+  },
+  {
+   "page": "https://www.aroundtool.com/yongsan-gogi.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "page": "https://www.aroundtool.com/yongsan-sul-anju.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  }
+ ],
+ "queryPages": [
+  {
+   "query": "typical total near me",
+   "page": "https://www.aroundtool.com/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "query": "국제선 도착시간",
+   "page": "https://www.aroundtool.com/airport_departure_time_calculator.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 21
+  },
+  {
+   "query": "남해 1박2일 여행코스",
+   "page": "https://www.aroundtool.com/travel-namhae.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 39
+  },
+  {
+   "query": "남해 2박 3일 여행코스",
+   "page": "https://www.aroundtool.com/travel-namhae.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 37
+  },
+  {
+   "query": "다낭 여행 코스",
+   "page": "https://www.aroundtool.com/travel-danang.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 63
+  },
+  {
+   "query": "디퓨저 패키지",
+   "page": "https://www.aroundtool.com/shop-premium-diffuser-gift.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 87
+  },
+  {
+   "query": "마카오여행코스",
+   "page": "https://www.aroundtool.com/travel-macau.html",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 54.8
+  },
+  {
+   "query": "모슬포 방어",
+   "page": "https://www.aroundtool.com/season-moseulpo-bangeo.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 63
+  },
+  {
+   "query": "보령 여행 1박2일",
+   "page": "https://www.aroundtool.com/travel-boryeong.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 49
+  },
+  {
+   "query": "속초 도루묵",
+   "page": "https://www.aroundtool.com/season-sokcho-dorumuk.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 61
+  },
+  {
+   "query": "송바돔",
+   "page": "https://www.aroundtool.com/yeonsu.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 16
+  },
+  {
+   "query": "시차",
+   "page": "https://www.aroundtool.com/time_difference_calculator.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 79
+  },
+  {
+   "query": "시차계산기",
+   "page": "https://www.aroundtool.com/time_difference_calculator.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 3
+  },
+  {
+   "query": "싱가폴 4박 5일",
+   "page": "https://www.aroundtool.com/travel-singapore.html",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 41.8
+  },
+  {
+   "query": "여수 1박2일",
+   "page": "https://www.aroundtool.com/travel-yeosu.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 38
+  },
+  {
+   "query": "여수 2박3일",
+   "page": "https://www.aroundtool.com/travel-yeosu.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 44
+  },
+  {
+   "query": "여수 여행 동선",
+   "page": "https://www.aroundtool.com/travel-yeosu.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 41
+  },
+  {
+   "query": "여수 여행 코스 1박 2일",
+   "page": "https://www.aroundtool.com/travel-yeosu.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 39
+  },
+  {
+   "query": "여행 경로 사이트",
+   "page": "https://www.aroundtool.com/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 71
+  },
+  {
+   "query": "영덕 대게 철",
+   "page": "https://www.aroundtool.com/season-yeongdeok-daege.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 52
+  },
+  {
+   "query": "오사카 아키하바라 거리",
+   "page": "https://www.aroundtool.com/travel-osaka.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 45
+  },
+  {
+   "query": "오키나와 4박5일 일정",
+   "page": "https://www.aroundtool.com/travel-okinawa.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 54
+  },
+  {
+   "query": "우한에서 상하이",
+   "page": "https://www.aroundtool.com/travel-shanghai.html",
+   "clicks": 0,
+   "impressions": 5,
+   "ctr": 0,
+   "position": 48.2
+  },
+  {
+   "query": "이성당 본점",
+   "page": "https://www.aroundtool.com/season-gunsan-isungdang.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 20
+  },
+  {
+   "query": "임진강매운탕",
+   "page": "https://www.aroundtool.com/season-paju-food.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 44
+  },
+  {
+   "query": "제주월동무",
+   "page": "https://www.aroundtool.com/season-jeju-woldongmu.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 73
+  },
+  {
+   "query": "제주한라봉",
+   "page": "https://www.aroundtool.com/season-jeju-hallabong.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 51
+  },
+  {
+   "query": "치앙마이 여행 코스",
+   "page": "https://www.aroundtool.com/travel-chiangmai.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 59
+  },
+  {
+   "query": "타이중 2박3일",
+   "page": "https://www.aroundtool.com/travel-taichung.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 43
+  },
+  {
+   "query": "타이중 여행",
+   "page": "https://www.aroundtool.com/travel-taichung.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 65
+  },
+  {
+   "query": "타이중여행",
+   "page": "https://www.aroundtool.com/travel-taichung.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 72
+  },
+  {
+   "query": "태국 치앙마이 여행",
+   "page": "https://www.aroundtool.com/travel-chiangmai.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 63
+  },
+  {
+   "query": "태백 1박 2일 여행코스",
+   "page": "https://www.aroundtool.com/travel-taebaek.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 49
+  },
+  {
+   "query": "통영굴",
+   "page": "https://www.aroundtool.com/season-tongyeong-gul.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 114
+  },
+  {
+   "query": "포항 운하",
+   "page": "https://www.aroundtool.com/travel.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 27
+  },
+  {
+   "query": "하코다테",
+   "page": "https://www.aroundtool.com/travel-hakodate.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 28
+  },
+  {
+   "query": "하코다테 3박 4일 디시",
+   "page": "https://www.aroundtool.com/travel-hakodate.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 42
+  },
+  {
+   "query": "하코다테 여행 동선",
+   "page": "https://www.aroundtool.com/travel-hakodate.html",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 69.5
+  },
+  {
+   "query": "하코다테 여행 코스",
+   "page": "https://www.aroundtool.com/travel-hakodate.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 72
+  },
+  {
+   "query": "학점 4.3 만점 대학",
+   "page": "https://www.aroundtool.com/gpa_calculator.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 23
+  },
+  {
+   "query": "할 사람 띄어쓰기",
+   "page": "https://www.aroundtool.com/spacing_checker.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 34
+  },
+  {
+   "query": "함박마을 맛집",
+   "page": "https://www.aroundtool.com/yeonsu-hambak.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 16
+  },
+  {
+   "query": "해운대 미슐랭",
+   "page": "https://www.aroundtool.com/haeundae-michelin.html",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 41
+  }
+ ],
+ "opportunities": []
+}
