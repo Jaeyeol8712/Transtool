@@ -8,7 +8,14 @@ const wd = date => toDate(date).getDay();
 const monthOf = date => toDate(date).getMonth() + 1;
 function inSeason(p, date) { if (p.ev) return noDate(S.trip) ? evLive(p) : !!p.ev.s && date >= p.ev.s && date <= p.ev.e;   // 12-24 행사는 열리는 날에만
   if (!p.season) return true; const m = monthOf(date); const [a, b] = p.season; return a <= b ? m >= a && m <= b : m >= a || m <= b; }
-function openOn(p, date) { return (noDate(S.trip) || !(p.closed || []).includes(wd(date))) && inSeason(p, date); }   // 12-24 K18: 날짜를 안 정했으면 쉬는 요일로 빼지 않는다. 날짜를 정하면 그날 쉬는 곳에 '휴무' 표시가 나온다
+/* 12-28 C12 달마다 쉬는 날(첫째 월요일)·해마다 쉬는 날(1월 1일, 설·추석, 연말연시). 설·추석 날짜는 관공서 공휴일로 해마다 더한다 */
+const LUNAR = { 2027: ['02-07', '09-15'], 2028: ['01-27', '10-03'] };
+function dayOff(p, date) { if ((p.closed || []).includes(wd(date))) return true; const d = toDate(date), md = date.slice(5);
+  if (p.cn && d.getDay() === p.cn[1]) { const k = Math.ceil(d.getDate() / 7), end = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); if (p.cn[0].includes(k) || (p.cn[0].includes(9) && d.getDate() + 7 > end)) return true; }
+  for (const x of p.cx || []) { if (x === 'n') { if (md === '01-01') return true; continue; } if (Array.isArray(x)) { if (x[0] <= x[1] ? md >= x[0] && md <= x[1] : md >= x[0] || md <= x[1]) return true; continue; }
+    const L = LUNAR[d.getFullYear()]; if (!L) continue; const h = L[/s/i.test(x) ? 0 : 1], y = date.slice(0, 5); if (x === x.toLowerCase() ? md === h : date >= addDays(y + h, -1) && date <= addDays(y + h, 1)) return true; }
+  return false; }
+function openOn(p, date) { return (noDate(S.trip) || !dayOff(p, date)) && inSeason(p, date); }   // 12-24 K18: 날짜를 안 정했으면 쉬는 요일로 빼지 않는다. 날짜를 정하면 그날 쉬는 곳에 '휴무' 표시가 나온다
 function bucketOf(p) { if (p.best === 'night') return 3; if (p.best === 'eve') return 2; if (p.best === 'am' || p.o[1] <= 17.5) return 0; return 1; }
 const loadOf = p => p.h * 60 + (REGIONS[p.r].sub ? 25 : 45);
 const TOP = new Set(['gbg','bukchon','cdg','namsan','gwangjang','lotte','hongdae','seongsu','deoksugung','museum','bs_haeundae','bs_gamcheon','bs_gwangan','bs_jagalchi','bs_taejongdae','jj_seongsan','jj_udo','jj_halla','gj_bulguksa','gj_seokguram','gj_daereung','gj_wolji','gn_anmok','gn_gyeongpo','jn_hanok','ys_odong','ys_night','ys_cable']);
@@ -411,7 +418,7 @@ function scheduleDay(plan, i) {
         if (!inSeason(p, day.date)) o.flags.push(['season']); else if (!openOn(p, day.date)) o.flags.push(['closed']);
         else if (b >= p.o[1]) o.flags.push(['shut']); else if (b + dur > p.o[1] + 0.1 && !LAST_IN.has(p.id)) o.flags.push(['late']);
         if (p.best === 'night' && b < nightAt(p, day.date) - .6) o.flags.push(['night']); else if (p.best === 'eve' && b < 15.5) o.flags.push(['eve']); if (SUNSET(p) || p.best === 'night') { const s = sunOf(p, day.date); if (s) o.flags.push(['sun', s.set]); }
-        if (!isOv(r)) cost += p.cost || (e.k === 'meal' && !p.pz ? 12000 : 0); pos = p; }
+        if (!isOv(r)) cost += (p.cost && !isFood(p) && (S.trip.kid || S.trip.sen) ? tixAll(p) / people : p.cost) || (e.k === 'meal' && !p.pz ? 12000 : 0); pos = p; }
       else if (!isOv(r)) cost += 12000;
       if (e.sug) o.flags.push(['sug']);
       o.start = b; o.end = b + dur; o.num = ++n;

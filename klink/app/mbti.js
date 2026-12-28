@@ -74,14 +74,15 @@ ACT.aiAsk = async () => {
   S.ui.aiFail = 0; toast('떠몽이(A.I)가 질문을 읽고 있어요…'); track('klink_ai_ask', { mbti: t ? t.mbti : '' });
   let j = null;
   try { const res = await fetch(AI_API + '/ai/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, mbti: t ? t.mbti : '', today: ymd(new Date()), regions: regs }) }); j = res.ok ? await res.json() : null; } catch (e) {}
-  if (!j || !REGIONS[j.region]) { aiLog({ q, src: 'fail' }); S.ui.aiFail = 1; $$('.toast').forEach(x => x.remove()); renderPanel(); return; }
+  if (!j || !REGIONS[j.region]) { aiLog({ q, src: 'fail' }); if (askRule(q)) return; S.ui.aiFail = 1; $$('.toast').forEach(x => x.remove()); renderPanel(); return; }
   const r = j.region, ov = isOv(r);
   // 날짜: 질문에 있으면 그대로, 기간만 있으면 지금 시작일에 맞춰, 없으면 지금 K링크 날짜 그대로(위쪽 날짜 칩에서 바꿀 수 있음)
   const hd = S.ui.hd;   /* 12-28 대표: 첫 화면에서 고른 날짜가 있으면 그 날짜로 */
   if (hd) { S.trip.start = hd.s; S.trip.end = hd.e; S.trip.nd = 0; S.trip.pick = 1; }
   else if (j.start) { S.trip.start = j.start; S.trip.nd = 0; }
   const len = tripDates().length - 1;
-  if (!hd && (j.start || j.nights != null)) S.trip.end = addDays(S.trip.start, j.nights != null ? Math.min(2, j.nights) : Math.min(2, Math.max(0, len)));
+  { const nq = nightsOf(q); if (nq != null) j.nights = nq; }   /* K99 */
+  if (!hd && (j.start || j.nights != null)) S.trip.end = addDays(S.trip.start, j.nights != null ? Math.min(6, j.nights) : Math.min(6, Math.max(0, len)));
   if (j.people) S.trip.people = j.people;
   S.trip.kind = ov ? 'ov' : 'kr'; setKindTimes(S.trip, S.trip.kind); S.ui.scope = ov ? 'ov' : 'kr';
   const A = { pace: mbPace(t), crowd: t ? t.crowd : 'mix', comp: j.comp || '', wish: j.wish || q.slice(0, 60), q };
@@ -175,7 +176,7 @@ async function aiCourse(r, A) {
     loadMbtiPlan({ r, mbti: t ? t.mbti : 'AI', ppl: S.trip.people, days: j.days.map(d => d.map(x => x.id)) }); log('ai');
     S.course.ai = true; persist(); renderPanel(); toast('떠몽이(A.I)가 고른 코스로 일정을 짰어요');
   } else if (t) { S.aiWhy = null; S.aiNote = ''; ACT.mbtiCourse(r); log('rule'); toast('AI가 바빠서 내 성향 기준으로 골랐어요'); }
-  else { log('fail'); toast('AI가 지금 바빠요. 잠시 뒤 다시 눌러 주세요'); }
+  else { const D = ruleDays(r, nd, per, A.q || A.wish || ''); if (D.length) { S.aiWhy = null; S.aiAskWhy = t4().rest; loadMbtiPlan({ r, mbti: 'THEME', ppl: S.trip.people, days: D }); S.aiAskWhy = ''; log('rule'); } else { log('fail'); toast('AI가 지금 바빠요. 잠시 뒤 다시 눌러 주세요'); } }   /* K100 */
 }
 ACT.mbtiCourse = r => {
   const t = mbtiOn(r); if (!t) return;

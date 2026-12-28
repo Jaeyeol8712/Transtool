@@ -1,0 +1,593 @@
+{
+"jj_udo": {
+"tr": "s"
+},
+"geoje_oedo": {
+"tr": "s"
+},
+"wando_cheongsando": {
+"tr": "s"
+},
+"ulleungdo_dokdo": {
+"tr": "s"
+},
+"goheung_yeonhongdo": {
+"tr": "s"
+},
+"jeju_gapado_island": {
+"tr": "s"
+},
+"jeju_marado_island": {
+"tr": "s"
+},
+"yeosu_geumodo_bireong_gil": {
+"tr": "s",
+"mt": 1
+},
+"yeosu_geomundo_island": {
+"tr": "s"
+},
+"tongyeong_yokjido_island": {
+"tr": "s"
+},
+"tongyeong_jangsado_sea_park": {
+"tr": "s"
+},
+"tongyeong_saryangdo_island": {
+"tr": "s"
+},
+"geoje_jisimdo_island": {
+"tr": "s",
+"bk": [
+"a",
+0,
+[
+"동백철 주말 배표",
+"ferry on camellia-season weekends",
+"山茶花季周末船票",
+"椿の季節の週末の船"
+]
+]
+},
+"mokpo_oedaldo_island": {
+"tr": "s"
+},
+"incheon_deokjeokdo_island": {
+"tr": "s"
+},
+"boryeong_sapsido_island": {
+"tr": "s"
+},
+"boryeong_oeyeondo_island": {
+"tr": "s"
+},
+"fk_nokonoshima": {
+"tr": "s"
+},
+"okinawa_tokashiki_island": {
+"tr": "s"
+},
+"okinawa_zamami_island": {
+"tr": "s"
+},
+"okinawa_kudaka_island": {
+"tr": "s"
+},
+"tm_naoshima": {
+"tr": "s",
+"bk": [
+"m",
+0,
+[
+"미술관",
+"museums",
+"美术馆",
+"美術館"
+]
+]
+},
+"tm_shodo": {
+"tr": "s"
+},
+"hongkong_lamma_island": {
+"tr": "s"
+},
+"hk_cheungchau": {
+"tr": "s"
+},
+"danang_cham_islands": {
+"tr": "s"
+},
+"kk_sapi": {
+"tr": "s"
+},
+"kk_manukan": {
+"tr": "s",
+"bk": [
+"a",
+0,
+[
+"배",
+"boat",
+"船",
+"船"
+]
+]
+},
+"sn_managaha": {
+"tr": "s"
+},
+"pk_freedom": {
+"tr": "s"
+},
+"pk_phiphi": {
+"tr": "s"
+},
+"pt_kohlarn": {
+"tr": "s"
+},
+"pt_tawaen": {
+"tr": "s"
+},
+"nk_gunkanjima": {
+"tr": "s"
+},
+"smn_ganryu": {
+"tr": "s"
+},
+"kbi_railay": {
+"tr": "s"
+},
+"yl_turtle": {
+"tr": "s"
+},
+"kt_xiaoliuqiu": {
+"tr": "s"
+},
+"lb_giliair": {
+"tr": "s"
+},
+"lb_gilimeno": {
+"tr": "s"
+},
+"xm_gulangyu": {
+"tr": "s",
+"bk": [
+"m",
+0,
+[
+"배",
+"ferry",
+"轮渡",
+"フェリー"
+]
+]
+},
+"tongyeong_somaemuldo_island": {
+"tr": "st"
+},
+"boryeong_muchangpo": {
+"tr": "t"
+},
+"jindo_sea": {
+"tr": "t"
+},
+"buan_chaeseokgang": {
+"tr": "t"
+},
+"seosan_ganwolam": {
+"tr": "t"
+},
+"tm_angel": {
+"tr": "t"
+},
+"bh_virgin": {
+"tr": "t"
+},
+"sgo_magpupungko": {
+"tr": "t"
+},
+"pp_luli": {
+"tr": "t"
+},
+"kbi_fourisland": {
+"tr": "t"
+},
+"jeju_yongmeori_coast": {
+"tr": "t"
+},
+"mp_yudal": {
+"mt": 1
+},
+"danyang_gudambong": {
+"mt": 1
+},
+"namwon_baraebong": {
+"mt": 1
+},
+"jeongseon_mindungsan": {
+"mt": 1
+},
+"ganghwa_manisan": {
+"mt": 1
+},
+"buan_jikso": {
+"mt": 1
+},
+"yeongju_huibang": {
+"mt": 1
+},
+"cheongsong_juwangsan": {
+"mt": 1
+},
+"sancheong_jungsan": {
+"mt": 1
+},
+"hapcheon_hwangmae": {
+"mt": 1
+},
+"jinan_maisan": {
+"mt": 1
+},
+"bonghwa_cheongnyang": {
+"mt": 1
+},
+"goesan_sanmagi": {
+"mt": 1
+},
+"hongseong_yongbong": {
+"mt": 1
+},
+"wanju_daedunsan": {
+"mt": 1
+},
+"jeongeup_naejang": {
+"mt": 1
+},
+"gimje_moak": {
+"mt": 1
+},
+"sunchang_gangcheon": {
+"mt": 1
+},
+"jangheung_cheonggwan": {
+"mt": 1
+},
+"goheung_palyeongsan": {
+"mt": 1
+},
+"gwangyang_baegunsan": {
+"mt": 1
+},
+"hwacheon_bisugumi": {
+"mt": 1
+},
+"taebaek_taebaeksan": {
+"mt": 1
+},
+"changnyeong_hwawang": {
+"mt": 1
+},
+"jeju_saryeoni_forest_path": {
+"mt": 1
+},
+"jeju_abu_oreum": {
+"mt": 1
+},
+"danyang_sobaeksan_national_park": {
+"mt": 1
+},
+"gapyeong_yeoninsan_provincial_park": {
+"mt": 1
+},
+"gapyeong_myeongjisan_mountain": {
+"mt": 1
+},
+"gapyeong_yumyeongsan_mountain": {
+"mt": 1
+},
+"suncheon_jogyesan_mountain": {
+"mt": 1
+},
+"taean_baekhwasan_mountain": {
+"mt": 1
+},
+"pyeongchang_seonjaryeong_pass": {
+"mt": 1
+},
+"pyeongchang_odaesan_national_park": {
+"mt": 1
+},
+"pocheon_myeongseongsan_mountain": {
+"mt": 1
+},
+"gwangju_mudeung": {
+"mt": 1
+},
+"tokyo_mount_takao": {
+"mt": 1
+},
+"os_minoo": {
+"mt": 1
+},
+"nhatrang_ba_ho_waterfall": {
+"mt": 1
+},
+"cl_pinatubo": {
+"mt": 1
+},
+"bali_mount_batur": {
+"mt": 1
+},
+"bali_sekumpul_waterfall": {
+"mt": 1
+},
+"qd_laoshan": {
+"mt": 1,
+"bk": [
+"m",
+7
+]
+},
+"sa_lao_chai": {
+"mt": 1
+},
+"hue_bachma": {
+"mt": 1
+},
+"pn_national": {
+"mt": 1
+},
+"xa_huashan": {
+"mt": 1
+},
+"cd_qingcheng": {
+"mt": 1
+},
+"hh_kaengkrachan": {
+"mt": 1
+},
+"kcb_erawan": {
+"mt": 1
+},
+"lb_rinjani": {
+"mt": 1
+},
+"lbj_cunca": {
+"mt": 1
+},
+"cdg": {
+"bk": [
+"m",
+0,
+[
+"후원",
+"Secret Garden",
+"后苑",
+"後苑"
+]
+]
+},
+"deoksugung": {
+"bk": [
+"m",
+0,
+[
+"석조전 안",
+"Seokjojeon interior",
+"石造殿内部",
+"石造殿の内部"
+]
+]
+},
+"gp_railbike": {
+"bk": [
+"a",
+0
+]
+},
+"pyeongchang_baengnyong_cave": {
+"bk": [
+"m",
+0
+]
+},
+"muju_deogyusan": {
+"bk": [
+"m",
+14,
+[
+"주말·공휴일",
+"weekends and holidays",
+"周末和公休日",
+"週末・祝日"
+]
+]
+},
+"chuncheon_gangchon_rail_park": {
+"bk": [
+"a",
+0
+]
+},
+"pc_arboretum": {
+"bk": [
+"m",
+0,
+[
+"차로 갈 때",
+"by car",
+"自驾时",
+"車で行く場合"
+]
+]
+},
+"seoul_national_folk_museum": {
+"bk": [
+"a",
+0,
+[
+"어린이박물관",
+"Children's Museum",
+"儿童博物馆",
+"こども博物館"
+]
+]
+},
+"seoul_war_memorial_korea": {
+"bk": [
+"a",
+0,
+[
+"어린이박물관",
+"Children's Museum",
+"儿童博物馆",
+"こども博物館"
+]
+]
+},
+"ok_shuri": {
+"bk": [
+"m",
+0,
+[
+"정전 안",
+"main hall interior",
+"正殿内部",
+"正殿の内部"
+]
+]
+},
+"hk_ngongping": {
+"bk": [
+"a",
+14
+]
+},
+"mc_tower": {
+"bk": [
+"m",
+0,
+[
+"스카이워크",
+"Skywalk",
+"空中漫步",
+"スカイウォーク"
+]
+]
+},
+"sg_mbs": {
+"bk": [
+"a",
+0,
+[
+"전망대",
+"observation deck",
+"观景台",
+"展望台"
+]
+]
+},
+"bl_kelingking": {
+"bk": [
+"a",
+0,
+[
+"연휴 배표",
+"holiday boat tickets",
+"假期船票",
+"連休の船"
+]
+]
+},
+"qd_beer": {
+"bk": [
+"m",
+0
+]
+},
+"hs_peace": {
+"bk": [
+"a",
+0,
+[
+"자료관 일부 시간대",
+"museum, some time slots",
+"资料馆部分时段",
+"資料館の一部時間帯"
+]
+]
+},
+"bj_forbidden": {
+"bk": [
+"m",
+7
+]
+},
+"bj_tiananmen": {
+"bk": [
+"m",
+0
+]
+},
+"sh_yuyuan": {
+"bk": [
+"a",
+0
+]
+},
+"mz_takachiho": {
+"bk": [
+"m",
+14,
+[
+"보트",
+"boat",
+"划船",
+"ボート"
+]
+]
+},
+"yf_bus": {
+"bk": [
+"m",
+0
+]
+},
+"sp_shiroi": {
+"bk": [
+"a",
+0,
+[
+"체험",
+"workshops",
+"体验",
+"体験"
+]
+]
+},
+"ph_lighthouse": {
+"bk": [
+"a",
+0
+]
+},
+"gurye_nogodan": {
+"mt": 1
+},
+"boeun_sejo": {
+"mt": 1
+},
+"yeongam_wolchul": {
+"mt": 1
+},
+"sokcho_biseondae_rock": {
+"mt": 1
+},
+"sokcho_ulsanbawi_rock": {
+"mt": 1
+},
+"ulsan_ganwoljae_pass": {
+"mt": 1
+}
+}

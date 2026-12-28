@@ -358,7 +358,7 @@ NEW = [
     ("jn_jeondong", "palace", "jeonju", 0, {}, "전주시 완산구 태조로 51",
      ["전동성당", "1914년 지어진 로마네스크 성당"], ["殿洞圣堂", "1914 年建成的罗马式教堂"],
      ["Jeondong Cathedral", "Romanesque church built in 1914"], ["殿洞聖堂", "1914年建築のロマネスク様式の聖堂"]),
-    ("ys_aqua", "fun", "yeosu", 33000, {}, "여수시 오동도로 61-11",
+    ("ys_aqua", "fun", "yeosu", 37900, {}, "여수시 오동도로 61-11",
      ["아쿠아플라넷 여수", "벨루가가 있는 대형 아쿠아리움"], ["丽水 Aqua Planet", "有白鲸的大型水族馆"],
      ["Aqua Planet Yeosu", "Big aquarium with belugas"], ["アクアプラネット麗水", "ベルーガがいる大型水族館"]),
     ("ys_dolsanpark", "night", "yeosu", 0, {}, "여수시 돌산읍 돌산로 3600",

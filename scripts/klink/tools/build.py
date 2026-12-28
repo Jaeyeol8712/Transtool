@@ -40,6 +40,11 @@ for _p in _P:
         if _nn or _dd: _packs[_l][_p['id']] = [_nn or 0, _dd or 0]
     _p['n'] = {k: v for k, v in _n.items() if k in _keepn}
     _p['d'] = {k: v for k, v in _d.items() if k == 'ko'} or {k: v for k, v in _d.items() if k == 'en'}
+# 2026-12-28 C12 화면에 보이는 운영 시간·쉬는 날을 일정 계산에도 그대로 쓴다 + 배·물때·산·예약 표시(build/flags.json)
+import hours_sync as _hs
+_apf = sys.argv[3] if len(sys.argv) > 3 else ''
+_hsn = _hs.apply(_P, (_jm.load(open(_apf, encoding='utf-8')).get('spots') or {}) if _apf and os.path.exists(_apf) else {}, _jm.load(open(os.path.join(root, 'build', 'flags.json'), encoding='utf-8')))
+print('여는 시간 맞춤', _hsn)
 _DEF = {'rsv': False, 'prem': False, 'closed': [], 'cost': None, 'meal': None, 'st': '', 'est': None}   # 2026-12-13 가볍게: 기본값은 빼고 core.js 가 채운다
 _P = [{k: v for k, v in p.items() if not (k in _DEF and v == _DEF[k])} for p in _P]
 # 2026-12-14 가볍게: 해외 장소는 페이지에 싣지 않고 klink/places-ov.json 으로 나눠, 시작 직후(또는 해외가 필요할 때) 받는다
@@ -192,7 +197,7 @@ open(os.path.join(os.path.dirname(os.path.abspath(out)), 'checked.json'), 'w', e
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import specialty as _spcm
 _spc = json.dumps(_spcm.parse(os.path.abspath(os.path.join(root, '..', '..')))[0], ensure_ascii=False, separators=(',', ':')); spcv = hashlib.md5(_spc.encode()).hexdigest()[:8]
 open(os.path.join(os.path.dirname(os.path.abspath(out)), 'specialty.json'), 'w', encoding='utf-8').write(_spc)
-js = ['watch.js', 'icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'prepctx.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'triplog.js', 'co.js', 'events.js', 'check.js', 'trip2.js', 'trip3.js', 'mapview.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
+js = ['watch.js', 'icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'prepctx.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'triplog.js', 'co.js', 'events.js', 'check.js', 'trip2.js', 'trip3.js', 'trip4.js', 'mapview.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
 # 2026-12-23: 파일이 달라도 같은 이름을 두 번 만들면 화면이 통째로 안 뜬다 → 그 자리에서 멈춘다
 _seen = {}
 for _f in js:

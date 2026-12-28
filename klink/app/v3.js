@@ -469,7 +469,7 @@ function v3Route() {
         ${others.length ? `<button type="button" class="v3-row" data-act="v2go" data-v="mine"><span><b>지금 짜는 여행</b> · ${others.slice(0, 2).map(x => { const L = tripLabel(x); return esc(L.name + (x.plan ? ' ' + nn(x.plan.days.length, x.trip) : '')) + ' · ' + (x.plan && x.plan.fixed ? '정한 일정' : '짜는 중'); }).join(' / ')}</span><i>${others.length}개 ›</i></button>` : ''}</div>`; }
     const seg = ['route', 'cost', 'prep'].includes(S.ui.planSeg) ? S.ui.planSeg : 'route';
     const { head, bar, i } = v3Route(), P = S.plan, ko = S.lang === 'ko', R1 = new Set(P.days.map(d => d.r)).size;
-    if (seg === 'cost') return `<div class="v3-plan">${head}${bar}${budgetBox(P)}</div>`;
+    if (seg === 'cost') return `<div class="v3-plan">${head}${bar}${budgetBox(P)}${passBox(P)}</div>`;
     if (seg === 'prep') return `<div class="v3-plan">${head}${bar}<div class="v3-prep">${panelPrep()}</div></div>`;
     /* 시간표·교통편·숙소는 원래 화면에서 만든 것을 가져와 한 화면에 다시 놓는다 */
     const wasO = S.ui.dayOpen; S.ui.dayOpen = true; const tp = document.createElement('template'); try { tp.innerHTML = _pp4.apply(this, arguments); } finally { S.ui.dayOpen = wasO; }

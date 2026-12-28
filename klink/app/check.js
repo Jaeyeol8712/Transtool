@@ -59,7 +59,7 @@ ACT.preGo = async id => {
   const P = S.plan, t = ckT(); if (!P) return; try { await loadSpots([...new Set(P.days.map(d => d.r))]); } catch (e) {}
   const seen = new Set(), L = [];
   P.days.forEach((d, i) => d.stops.forEach(s => { const p = s.id && PBY[s.id]; if (!p || p.my || seen.has(p.id)) return; seen.add(p.id); const w = [];
-    if (!openOn(p, d.date)) w.push(t.off(F.date(d.date))); if (!hoursKnown(p)) w.push(t.hrs); if (!feeKnown(p)) w.push(t.fee); if (p.rsv) w.push(t.rsv);
+    if (!openOn(p, d.date)) w.push(t.off(F.date(d.date))); if (!hoursKnown(p)) w.push(t.hrs); if (!feeKnown(p)) w.push(t.fee); if (p.bk) w.push(bkTxt(p)); else if (p.rsv) w.push(t.rsv); if (p.tr) w.push(trTxt(p));
     if (w.length) L.push([i, p, w, factSrc(spotOf(p.id).s)]); }));
   track('klink_before', { n: L.length });
   openModal(`<h3>${esc(t.preH)}</h3>${L.length ? `<ul class="ck-pre">${L.map(([i, p, w, sr]) => `<li><span class="tx"><b>${esc(pn(p.id))}</b><small>${esc(T.day(i + 1))} · ${esc(w.join(' · '))}</small></span>${sr ? `<a class="btn sm ghost" href="${esc(sr[1])}" target="_blank" rel="noopener">${esc(t.src)}</a>` : `<button type="button" class="btn sm ghost" data-p="${p.id}">${esc(t.see)}</button>`}</li>`).join('')}</ul>` : `<p class="ck-ok">${CHK_IC}<b>${esc(t.preOk)}</b></p>`}<p class="v3-note">${esc(t.preS)}</p>`,
@@ -104,7 +104,7 @@ ACT.pasteOpen = () => { track('klink_paste', { a: 'open' });
         return `<li class="pk-day">${i + 1}일차${date ? ` · ${esc(F.date(date))}` : ''}</li>` + ids.map((id, k) => { const p = PBY[id], w = [], q = PBY[ids[k - 1]]; let st = 'ok';
           if (q) { const km = hav(q, p), mi = q.r === p.r ? legBetween(q, p, p.r).min : Math.round(km * .88 + 15); if (mi >= 60) { w.push(`앞 장소에서 약 ${F.dur(mi)}`); st = 'far'; } }
           if (!hoursKnown(p) || !feeKnown(p)) { w.unshift(`${!hoursKnown(p) ? '시간' : ''}${!hoursKnown(p) && !feeKnown(p) ? '·' : ''}${!feeKnown(p) ? '요금' : ''} 확인 필요`); if (st === 'ok') st = 'unk'; } else w.unshift(okTxt(id));
-          const c = (p.closed || []).length ? (date ? (p.closed.includes(toDate(date).getDay()) ? '이날 쉬어요' : '') : F.closed(p)) : ''; if (c) { w.unshift(c); if (date) st = 'off'; } if (date && !inSeason(p, date)) { w.unshift('이 시기에는 운영하지 않아요'); st = 'off'; }
+          const c = date ? (dayOff(p, date) ? '이날 쉬어요' : '') : (p.closed || []).length ? F.closed(p) : ''; if (c) { w.unshift(c); if (date) st = 'off'; } if (date && !inSeason(p, date)) { w.unshift('이 시기에는 운영하지 않아요'); st = 'off'; }
           if (st === 'off' || st === 'far') bad++; else if (st === 'unk') unk++;
           return `<li class="${st}"><i aria-hidden="true">${st === 'ok' ? '✓' : st === 'unk' ? '?' : '!'}</i><span><b>${esc(pn(id))}</b><small>${esc(w.join(' · '))}</small></span></li>`; }).join(''); }).join('');
       const n = R.days.flat().length, one = rs.length === 1;
