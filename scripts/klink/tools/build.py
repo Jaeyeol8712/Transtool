@@ -152,6 +152,8 @@ for _x in json.load(open(os.path.join(root, 'build', 'regions.json'), encoding='
 <body style="font-family:sans-serif;padding:24px"><p><a href="/klink/">K링크에서 일정 열기</a></p></body></html>
 ''')
 _g['sh'] = _shr
+_bt = json.dumps({k: _g.pop(k) for k in ('korea', 'world') if k in _g}, ensure_ascii=False, separators=(',', ':'))   # 2026-12-28 K80: 나라 윤곽은 그림 지도를 열 때만 받는다
+open(os.path.join(os.path.dirname(os.path.abspath(out)), 'geo', '_base.json'), 'w', encoding='utf-8').write(_bt); _g['bv'] = __import__('hashlib').md5(_bt.encode()).hexdigest()[:8]
 geo = json.dumps(_g, ensure_ascii=False, separators=(',', ':'))
 ovp = os.path.join(root, 'build', 'overseas.json')
 ov = _jm.dumps(_jm.load(open(ovp, encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) if os.path.exists(ovp) else 'null'
@@ -238,17 +240,34 @@ html = f'''<!DOCTYPE html>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P78J66BB"></script>
 <script>window.dataLayer=window.dataLayer||[];dataLayer.push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});</script>
 <!-- 2026-12-23 K5: 지도 도구(d3·maplibre)는 지도가 필요할 때 받는다(src/mapgl.js klLibs). 우리 서버에서 바로 -->
-<link rel="preload" href="around-lite.json" as="fetch" crossorigin>
+<link rel="preload" href="around-lite.json" as="fetch" crossorigin fetchpriority="low">
 <script>document.documentElement.className+=' js'</script><style>.js #seo{{display:none}}#k3boot{{display:none}}.js #k3boot{{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#F5F6F1}}#k3boot i{{width:22px;height:22px;border:3px solid #D5DAF3;border-top-color:#2443E8;border-radius:50%;animation:k3b .8s linear infinite}}@keyframes k3b{{to{{transform:rotate(1turn)}}}}</style>
 </head>
 <body>
-<div id="k3boot" aria-hidden="true"><img src="/assets/brand/aroundtool-logo.webp" alt="" width="124" height="39"><i></i></div>
+<div id="k3boot" aria-hidden="true"><img src="/assets/brand/aroundtool-logo.webp" alt="어라운드툴" width="124" height="39"><i></i></div>
 {static}
 <script>(function(){{try{{var l=null;try{{l=(JSON.parse(localStorage.getItem('klink-v3')||'{{}}')||{{}}).lang}}catch(e){{}}if(!l&&!/^#course-/.test(location.hash)){{var n=(navigator.language||'en').toLowerCase();l=n.indexOf('zh')==0?'zh':n.indexOf('ja')==0?'ja':n.indexOf('ko')==0?'ko':'en'}}if(l&&l!=='ko'&&{_ivj}[l])document.write('<script src="/klink/i18n/'+l+'.js?v='+{_ivj}[l]+'"><\\/script>')}}catch(e){{}}}})();window.__PL_IV__={_ivj};</script>
 <script>window.__PLACES__={places};window.__EVENTS__={events};window.__GEO__={geo};window.__OV__={ov};window.__AROUND__=null;window.__SPOTREG__={json.dumps(spotreg)};window.__SPOTV__='{spotv}';window.__GEOV__='{geov}';window.__PLOV__='{plov}';window.__TRIPV__='{tripv}';window.__SPCV__='{spcv}';</script>
 ''' + '\n'.join(f'<script>\n{src(f)}\n</script>' for f in js) + '\n</body>\n</html>\n'
-open(out, 'w', encoding='utf-8').write(html)
-print('bytes', len(html.encode('utf-8')))
+# 2026-12-28 대표 컨펌 K80: 한 파일 2MB이던 것을 화면 글(첫 화면·검색에 보이는 부분)과 app/ 파일로 나눈다. 내용·순서는 그대로다.
+# 주소 뒤 ?v= 는 내용으로 만든 값이라, 바뀐 파일만 다시 받는다(sw.js).
+_ad = os.path.join(os.path.dirname(os.path.abspath(out)), 'app'); os.makedirs(_ad, exist_ok=True); _keep = set()
+def _ext(name, txt):
+    _keep.add(name); open(os.path.join(_ad, name), 'w', encoding='utf-8').write(txt); return f'/klink/app/{name}?v=' + hashlib.md5(txt.encode()).hexdigest()[:8]
+_css = f"\n{src('style.css')}\n{src('v2.css')}\n"; page = html
+assert page.count('<style>' + _css + '</style>') == 1
+_cu = _ext('app.css', _css); page = page.replace('<style>' + _css + '</style>', f'<link rel="stylesheet" id="kcss" href="{_cu}" media="print">')   # 화면을 그릴 때 ui_shell.js 가 켠다(몸통을 비우면 아래 것이 사라지므로)
+_bd = '<i></i></div>\n'; assert page.count('<div id="k3boot"') == 1; _i = page.index(_bd, page.index('<div id="k3boot"')) + len(_bd)
+page = page[:_i] + f'<link rel="stylesheet" href="{_cu}">\n' + page[_i:]   # 여는 화면(#k3boot)은 모양 파일을 기다리지 않고 바로 뜬다
+_a = page.index('<script>window.__PLACES__='); _b = page.index('</script>', _a)
+page = page[:_a] + f'<script src="{_ext("data.js", page[_a + 8:_b])}">' + page[_b:]
+for f in js:
+    _t = f'<script>\n{src(f)}\n</script>'; assert page.count(_t) == 1, f
+    page = page.replace(_t, f'<script src="{_ext(os.path.basename(f), src(f))}"></script>')
+for _o in os.listdir(_ad):
+    if _o not in _keep: os.remove(os.path.join(_ad, _o))   # 소스에서 이름이 바뀐 옛 묶음
+open(out, 'w', encoding='utf-8').write(page)
+print('bytes', len(page.encode('utf-8')), 'app', sum(os.path.getsize(os.path.join(_ad, x)) for x in _keep))
 # 마이페이지·글쓰기의 장소 이름표도 함께 갱신 (장소를 넣고 build_story.py를 잊어 어제 것이 남던 문제, 2026-12-23)
 import re as _re
 _sp = os.path.join(os.path.dirname(os.path.abspath(out)), '..', 'story', 'places.json')

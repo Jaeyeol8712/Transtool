@@ -25,6 +25,7 @@ function loadGeo(rs) {
   for (const M of [MapSVG, MapGL]) {
     wrap(M, 'showRegion', r => [r]);
     wrap(M, 'showRoute', (plan, i) => [plan && plan.days[i] && plan.days[i].r]);
-    for (const fn of ['showKorea', 'showWorld']) { const o = M[fn]; if (typeof o === 'function') M[fn] = function (...a) { ticket++; return o.apply(M, a); }; }
+    for (const fn of ['showKorea', 'showWorld']) { const o = M[fn]; if (typeof o === 'function') M[fn] = function (...a) { const t = ++ticket; if (M !== MapSVG || GEO.korea) return o.apply(M, a);
+      fetch(`/klink/geo/_base.json?v=${GEO.bv || 1}`).then(x => { if (!x.ok) throw new Error(x.status); return x.json(); }).then(j => { Object.assign(GEO, j); if (t === ticket) o.apply(M, a); }).catch(e => console.error('geo', e)); }; }
   }
 })();
