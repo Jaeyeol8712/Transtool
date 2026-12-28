@@ -732,6 +732,8 @@
     home.hidden = false;
     var ul = home.querySelector('ul');
     saved.filter(ok).slice(0, 6).forEach(function (x) { var li = doc.createElement('li'), a = doc.createElement('a'); a.href = x.u; a.textContent = x.n; li.appendChild(a); ul.appendChild(li); });
+    /* 2026-12-28 F41 담은 글로 일정 한 번에 */
+    if (saved.filter(ok).some(function (x) { return /^\/(travel|season)-/.test(x.u); })) { var mk = doc.createElement('a'); mk.className = 'my-mk'; mk.href = '/klink/#saved'; mk.textContent = '담은 글로 일정 만들기'; mk.addEventListener('click', function () { ev('saved_to_trip'); }); ul.insertAdjacentElement('afterend', mk); }
   }
 
   /* 2026-12-28 대표 컨펌 U20: 홈에서 짜던 여행 이어 하기. K링크가 남긴 이름·날짜만 읽는다(비회원은 이 탭, 회원은 이 기기). 없으면 홈은 그대로 */
@@ -783,6 +785,39 @@
     ra.href = 'mailto:aroundtool2026@gmail.com?subject=' + encodeURIComponent('[정보 오류] ' + name) + '&body=' + encodeURIComponent('페이지: ' + location.origin + path + '\n틀린 부분: \n맞는 내용(근거가 있으면 함께): \n');
     ra.addEventListener('click', function () { ev('report_error', {}); }); rp.appendChild(ra); end.appendChild(rp);
   }
+})();
+
+/* 2026-12-28 F44: 긴 표를 싼 순·짧은 순으로. 6줄 넘고 숫자가 있는 칸만. 처음 순서는 그대로 두고, 누르면 작은 것부터 → 큰 것부터 → 처음 순서. 모르는 값은 늘 맨 아래 */
+(function () {
+  var T = [].filter.call(document.querySelectorAll('main table'), function (t) { return t.tBodies.length === 1 && t.tBodies[0].rows.length > 6 && t.tHead && t.tHead.rows.length === 1 && !t.closest('.at-tool,.cp,.kx,.at-app,.calendar') && !t.querySelector('[rowspan],[colspan]'); }); if (!T.length || !window.IntersectionObserver) return;
+  var U = { '원': 1, '만': 1e4, '천': 1e3, '억': 1e8 }, END = /^(합계|총계|계|총합|평균|전체)( |$|\()/;
+  var val = function (s) {                   /* [값, 단위] · 모르면 null */
+    s = s.replace(/\s+/g, ' ').trim(); if (!s || /^[-–—·]$|확인|문의|미정|변동|별도|마다 다름/.test(s) && !/\d/.test(s)) return null; if (/^(무료|없음|0원)/.test(s)) return [0, /무료|원/.test(s) ? '원' : ''];
+    var m; if ((m = /^(?:약 )?(\d{1,2}):(\d\d)/.exec(s))) return [+m[1] * 60 + +m[2], '시각']; if ((m = /^(?:약 )?(?:(\d+)시간)? ?(?:(\d+)분)?/.exec(s)) && (m[1] || m[2])) return [(+m[1] || 0) * 60 + (+m[2] || 0), '분']; if (/^\d{1,2}월|^\d{1,2}\/\d{1,2}|^\d{4}[.\-]|^\d+·\d/.test(s)) return null;
+    if (!(m = /^(?:약|최대|최소|어른|성인|일반|대인|연|월|하루|1인)? ?([₩$¥€£]|NT\$|HK\$|US\$)? ?([+−\-]?\d[\d,]*(?:\.\d+)?)((?: ?[~\-–] ?\d[\d,.]*)?) ?([가-힣A-Za-z%㎡㎥℃°]*)(?: ?(\d[\d,]*)(만|천)?)?/.exec(s))) return null;
+    var n = parseFloat(m[2].replace(/,/g, '').replace('−', '-')), u = m[4] || m[1] || '', w = /^(억|만|천)(.*)/.exec(u); if (w) { n *= U[w[1]]; if (m[5] && !m[3]) n += +m[5].replace(/,/g, '') * (U[m[6]] || 1); u = w[2] || '원'; } if (u === 'km') { n *= 1000; u = 'm'; } if (u === 'kg') { n *= 1000; u = 'g'; } return isFinite(n) ? [n, u.replace(/(부터|까지|정도|이상|이하|내외|선)$/, '')] : null; };
+  var set = function (t) {
+    var R = [].slice.call(t.tBodies[0].rows), H = t.tHead.rows[0].cells, st = [-1, 0]; if (!H[0] || !H[0].getClientRects().length) return; var any = 0;
+    [].forEach.call(H, function (h, c) {
+      if (!c || h.querySelector('a,button,input') || /알아둘|특징|메모|설명|비고|내용|볼거리|하는 일/.test(h.textContent)) return; var V = R.map(function (x) { return x.cells[c] && !END.test(x.cells[0].textContent.trim()) ? val(x.cells[c].textContent) : null; }), k = V.filter(Boolean), us = {}; k.forEach(function (v) { if (v[0] !== 0 || v[1]) us[v[1]] = 1; }); if (k.length < 5 || k.length < R.length * .6 || Object.keys(us).length > 1) return; var a = k.map(function (v) { return v[0]; }); if (Math.max.apply(null, a) === Math.min.apply(null, a)) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'at-sb'; while (h.firstChild) b.appendChild(h.firstChild); h.appendChild(b); any = 1;
+      b.addEventListener('click', function () { var d = st[0] === c ? (st[1] === 1 ? -1 : st[1] === -1 ? 0 : 1) : 1; st = [c, d]; var O = R.map(function (x, i) { return [x, V[i], i]; }); if (d) O.sort(function (x, y) { if (!x[1] || !y[1]) return x[1] ? -1 : y[1] ? 1 : x[2] - y[2]; return (x[1][0] - y[1][0]) * d || x[2] - y[2]; }); var f = document.createDocumentFragment(); O.forEach(function (x) { f.appendChild(x[0]); }); t.tBodies[0].appendChild(f);
+        [].forEach.call(H, function (q) { q.removeAttribute('aria-sort'); }); if (d) h.setAttribute('aria-sort', d > 0 ? 'ascending' : 'descending'); if (window.gtag) gtag('event', 'table_sort', { p: location.pathname }); });
+    }); if (any) t.classList.add('at-sortable'); };
+  var io = new IntersectionObserver(function (E) { E.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); set(e.target); } }); }, { rootMargin: '300px' }); T.forEach(function (t) { io.observe(t); });
+})();
+
+/* 2026-12-28 F42: 찾기 결과에서 글 속 그 자리로. #h=소제목 이면 글자로 찾고, 접힌 칸 안이면 펼친다 */
+(function () {
+  var h = location.hash.slice(1); if (!h) return; var n = 0, k = function (s) { return s.replace(/\s/g, ''); }, y0 = null, own = 0, moved = false; ['wheel', 'touchmove', 'keydown'].forEach(function (t) { addEventListener(t, function () { moved = true; }, { passive: true, once: true }); });
+  var go = function () {
+    var e = null; try { if (/^h=/.test(h)) { var w = k(decodeURIComponent(h.slice(2))); e = [].filter.call(document.querySelectorAll('main h2,main h3,main summary'), function (x) { return k(x.textContent) === w; })[0]; } else if (/^[\w-]+$/.test(h)) e = document.getElementById(h); } catch (z) {}
+    if (!e) return; var hid = false, d; for (d = e; d; d = d.parentElement) if (d.tagName === 'DETAILS' && !d.open) { d.open = true; hid = true; }
+    if (hid) own = 1; if (!/^h=/.test(h) && !own) return; if (y0 !== null && moved) return;
+    var sb = document.documentElement.style; sb.scrollBehavior = 'auto'; scrollTo(0, Math.max(0, e.getBoundingClientRect().top + scrollY - 56)); sb.scrollBehavior = ''; y0 = scrollY; if (!n++) { e.tabIndex = e.tagName === 'SUMMARY' ? 0 : -1; if (e.tagName !== 'SUMMARY') e.style.outline = 'none'; e.focus({ preventScroll: true }); }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  addEventListener('load', function () { setTimeout(go, 60); });
 })();
 
 /* 2026-12-23 대표 컨펌 F2: 검색창을 누르면 자동 후보를 받는다 */

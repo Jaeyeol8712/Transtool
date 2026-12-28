@@ -140,13 +140,22 @@
       info.innerHTML = '<b>' + esc(nick || (fixed ? terms.join(' ') : q)) + '</b> ' + hits.length.toLocaleString() + '건' + (near ? ' <span class="fx">‘' + esc(q) + '’ 글은 없어 가까운 ' + esc(near) + '을 보여 드려요</span>' : fixed || nick ? ' <span class="fx">‘' + esc(q) + '’ 검색 결과</span>' : '');
       if (tabs) { var ks = ORDER.filter(function (k) { return C[k]; }); tabs.innerHTML = ks.length > 1 ? ['전체'].concat(ks).map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === cur) + '">' + k + (k === '전체' ? '' : ' <i>' + C[k].toLocaleString() + '</i>') + '</button>'; }).join('') : ''; }
       if (!hits.length) { box.innerHTML = '<li class="at-empty"><b>찾은 글이 없어요</b><span>다른 말로 찾거나 아래에서 골라 보세요</span><span class="tr all"><a href="/tools.html">계산기 모두 보기</a><a href="/etc.html">가이드 모두 보기</a></span><span class="tr">' + ['오사카 여행', '환율', '부산 맛집', '연봉 실수령액'].map(function (w) { return '<a href="/search.html?q=' + encodeURIComponent(w) + '">' + w + '</a>'; }).join('') + '</span></li>'; return; }
-      box.innerHTML = show.slice(0, lim).map(function (x) { return '<li><a href="' + esc(x.d.u) + '"><span class="u">' + esc(kind(x.d)) + '</span><b>' + mk(x.d.t) + '</b>' + (x.d.d ? '<small>' + mk(x.d.d) + '</small>' : '') + '</a></li>'; }).join('') +
+      box.innerHTML = show.slice(0, lim).map(function (x) { return '<li><a href="' + esc(x.d.u) + '"><span class="u">' + esc(kind(x.d)) + '</span><b>' + mk(x.d.t) + '</b>' + (x.d.d ? '<small>' + mk(x.d.d) + '</small>' : '') + '</a>' + (x.hd ? '<p class="hd">' + x.hd.map(function (h) { return '<a href="' + esc(x.d.u + (h[0] ? '#' + h[0] : '#h=' + encodeURIComponent(h[1]))) + '"><span>' + mk(h[1]) + '</span></a>'; }).join('') + '</p>' : '') + '</li>'; }).join('') +
         (show.length > lim ? '<li class="more"><button type="button" data-more>' + (show.length - lim).toLocaleString() + '건 더 보기</button></li>' : '');
     };
     if (tabs) tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { cur = b.getAttribute('data-k'); lim = 20; draw(); } });
     box.addEventListener('click', function (e) { if (e.target.closest('[data-more]')) { lim += 30; draw(); } });
     draw();
     if (window.gtag) gtag('event', 'site_search', { search_term: q, results: hits.length, fixed: fixed ? 1 : 0 });
+
+    /* 2026-12-28 F42 글 속 그 자리로: 지역 이름 말고 찾는 말이 더 있을 때만 소제목 자료를 받는다 */
+    var SYN = [['주차', '주차장'], ['요금', '입장료', '가격', '비용', '이용료', '얼마인', '얼마예', '얼마나들', '경비', '예산'], ['시간', '시간표', '운영시간', '영업시간'], ['교통', '가는법', '가는길', '버스', '뚜벅이', '이동'], ['예약', '예매'], ['쉬는날', '휴무', '휴관']], GEN = /^(여행|맛집|추천|정리|후기|국내|해외|방법|계산기|계산|곳|\d박\d일|\d일)$/;
+    var want = []; terms.concat(src.split(/\s+/).map(norm)).forEach(function (t) { if (t.length > 1 && !RN[t] && !GEN.test(t) && want.indexOf(t) < 0 && !terms.some(function (z) { return z !== t && t.indexOf(z) >= 0 && terms.length > 1; })) want.push(t); });
+    if (want.length) get('/assets/search-heads.json').then(function (HD) { if (!HD) return; var forms = function (t) { var g = SYN.filter(function (x) { return x.indexOf(t) >= 0; })[0]; return (g || []).concat(ALT[t] || [t]); }, wv = function (t) { return wt[t] || 1.5; }, inHits = {}, n = 0;
+      var find = function (d) { var L = HD[d.u], miss = want.filter(function (t) { return !forms(t).some(function (z) { return d.a.indexOf(z) >= 0; }); }), best = [], top = 0; if (!L || !miss.length) return null; L.forEach(function (h) { var k = norm(h[1]), got = miss.filter(function (t) { return forms(t).some(function (z) { return k.indexOf(z) >= 0; }); }), exact = got.filter(function (t) { return k.indexOf(t) >= 0; }).length, v = got.length * 2 + exact; if (!got.length) return; if (v > top) { top = v; best = []; } if (v === top && best.length < 2) best.push(h); }); return best.length ? [best, top] : null; };
+      hits.forEach(function (x) { inHits[x.d.u] = 1; if (x.d.p) return; var f = find(x.d); if (f) { x.hd = f[0]; x.s += Math.min(4, f[1]) * .6; n++; } });
+      if (main && !RN[main] && !theme) docs.forEach(function (d) { if (d.p || d.ev || inHits[d.u] || !HD[d.u]) return; var L = HD[d.u].filter(function (h) { return norm(h[1]).indexOf(main) >= 0; }); if (L.length) { hits.push({ d: d, s: wv(main) * .9, hd: L.slice(0, 2) }); n++; } });
+      if (n) { hits.sort(function (a, b) { return b.s - a.s || a.d.a.length - b.d.a.length; }); draw(); if (window.gtag) gtag('event', 'search_heads', { n: n }); } });
 
     /* 이야기: 공개된 글만, 뒤에서 받아 붙인다 */
     var API = 'https://aroundtool-api.aroundtool.workers.dev/stories', seen = 0, st = [];

@@ -4616,6 +4616,8 @@ def main():
     mark_google_hide()
     import rates as _rt; [print('✗ 기준값', x) for x in _rt.run()]   # 2026-12-28 U30 기준값 한곳(scripts/rates.json)
     import dead_links; print('없어진 바깥 링크', *dead_links.run(ROOT))   # 2026-12-28 C14
+    import heads as _hd; print('글 속 소제목', *_hd.run())   # 2026-12-28 F42 찾기에서 글 속 그 자리로
+    import saved_map as _sm; print('글과 K링크', *_sm.run())   # 2026-12-28 F41 담아 둔 글로 일정
     import css_split; print('모양 파일', *css_split.run(ROOT))   # 2026-12-28 U27 쪽 종류마다 쓰는 모양만
     print(f"shop_posts={len(SHOP)} live={len(SHOP_LIVE)}")
     print(f"pages={len(PAGES)} tools={N_TOOLS} food_boards={len(FOOD)} places={N_PLACES} gu={N_GU} sitemap={n} search={m}")

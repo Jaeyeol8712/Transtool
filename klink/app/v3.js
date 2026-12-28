@@ -23,7 +23,7 @@ V2_IC.theme = '<svg class="o" viewBox="0 0 24 24" aria-hidden="true" fill="none"
 function v3Splash() {
   /* 2026-12-19 14:08 대표: 그날 처음 열었을 때, 또는 창을 닫고 다시 왔을 때(새 세션) 나온다. 이야기에서 '가져오기'로 온 때와 같은 창 안에서 오갈 때는 안 나옴 */
   try {
-    if (/^#(story=|exp:|now$)/.test(location.hash) || /[?&](from|co)=/.test(location.search)) return false;
+    if (/^#(story=|exp:|now$|saved$)/.test(location.hash) || /[?&](from|co)=/.test(location.search)) return false;
     const today = ymd(new Date()), seen = sessionStorage.getItem('klink-ses');
     sessionStorage.setItem('klink-ses', '1');
     if (seen && localStorage.getItem('klink-splash') === today) return false;
