@@ -8927,7 +8927,7 @@ const whoL = () => { const n = ppl(), W = Array.isArray(S.who) ? S.who : []; ret
 { const _em = expModal; expModal = function (edit, pre) {
     const P = S.plan, C = curOf(P), t = t2(), n = whoL(), e0 = edit || pre || {}, st = { fx: e0.fx ? e0.fx : null, by: e0.by == null ? null : e0.by, for: e0.for ? e0.for.slice() : null }, L0 = new Set(expList().map(x => x.id)); let R = e0.fx ? e0.fx.r : S.fxr && C && S.fxr[C[0]] ? S.fxr[C[0]] : C ? C[2] : 0, Rd = e0.fx ? e0.fx.d : '';
     const _om = openModal; openModal = function (h, draw) { openModal = _om; return _om(h, m => { draw(m); const wire = () => {
-        const amt = $('.ex-amt', m), a = $('#ex-a', m); if (!a || $('.t2-x1', m)) return; const box = document.createElement('div'); box.className = 't2-x1';
+        const amt = $('.ex-amt', m), a = $('#ex-a', m); if (!a || $('.t2-x2', m)) return; const box = document.createElement('div'); box.className = 't2-x1';
         const cur = C ? `<div class="v3-gseg" role="group">${[[0, t.won], [1, curNm(C)]].map(([k, l]) => `<button type="button" data-fx="${k}" aria-pressed="${!!k === !!st.fx}" class="${!!k === !!st.fx ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>` : '';
         box.innerHTML = cur; if (cur) amt.before(box); const un = $('span', amt), q = $('.ex-q', m), num = () => +String(a.value).replace(/[^0-9]/g, '') || 0;
         const low = document.createElement('div'); low.className = 't2-x2'; q.after(low);
