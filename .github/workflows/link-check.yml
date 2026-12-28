@@ -1,0 +1,28 @@
+name: 바깥 링크 확인 (수동)
+
+# 글 속 바깥 링크가 살아 있는지 손으로 한 번씩 확인합니다. 결과는 link-check 브랜치의 links.json (정해진 시간에는 돌지 않습니다)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node scripts/link_check.mjs
+      - name: 저장
+        run: |
+          cp _lc/links.json /tmp/links.json
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin link-check; then git checkout -q -f -B link-check FETCH_HEAD; else git checkout -q --orphan link-check; git rm -rq --cached . 2>/dev/null || true; fi
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/links.json .
+          git add -A && git commit -qm "링크 확인 [skip ci]" && git push -q origin link-check
