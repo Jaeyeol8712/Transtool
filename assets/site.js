@@ -496,11 +496,14 @@
     /* 2026-12-28 E17~E19 그림·견주기·거꾸로: 처음 계산한 뒤에만 받는다 */
     if (!PRIV && !/\/embed\//.test(location.pathname) && box.querySelector('input,select')) { var cs = document.createElement('script'); cs.src = '/assets/calc-plus.js?v=1228'; cs.async = true; cs.onload = function () { try { window.atCalcPlus({ box: box, tail: tail, out: out, lines: lines, press: press, btns: btns.filter(seen), labelOf: labelOf, app: app }); } catch (e) { console.error(e); } }; document.head.appendChild(cs); }
   };
+  /* 2026-12-28 C10: 아주 큰 값을 넣으면 'NaN원·∞원'이 나오던 것 — 결과를 가리고 이유를 알려 준다 */
+  var huge = function () { var bad = /NaN|Infinity|∞/.test(out().map(function (r) { return r.textContent; }).join(' ')), p = box.querySelector('.at-huge'); if (!bad) { if (p) p.remove(); [].forEach.call(box.querySelectorAll('.at-hide'), function (r) { r.classList.remove('at-hide'); }); return false; }
+    out().forEach(function (r) { r.classList.add('at-hide'); }); if (!p) { p = document.createElement('p'); p.className = 'at-err at-huge'; p.setAttribute('role', 'alert'); p.textContent = '계산할 수 없는 값이에요. 넣은 숫자가 너무 크지 않은지 봐 주세요'; (btns[0] || box.lastElementChild).insertAdjacentElement('afterend', p); } return true; };
   var press = function (b) {                 /* 화면을 움직이거나 알림을 띄우지 않고 다시 계산 */
     quiet = true; fail = false;
     var sv = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function () {};
     try { b.click(); } catch (e) { fail = true; }
-    Element.prototype.scrollIntoView = sv; quiet = false;
+    Element.prototype.scrollIntoView = sv; quiet = false; [].forEach.call(box.querySelectorAll('.at-hide'), function (r) { r.classList.remove('at-hide'); }); huge();
     out().forEach(function (r) { r.classList.toggle('at-old', fail); });
   };
   var loud = window.alert;
@@ -510,7 +513,9 @@
     var b = e.target.closest && e.target.closest('button');
     if (!b || quiet || btns.indexOf(b) < 0) return;
     setTimeout(function () {
+      [].forEach.call(box.querySelectorAll('.at-hide'), function (r) { r.classList.remove('at-hide'); });
       if (fail || !out().length) return;
+      if (huge()) { if (ran.indexOf(b) < 0) ran.push(b); return; }
       if (ran.indexOf(b) < 0) ran.push(b); out().forEach(function (r) { r.classList.remove('at-old'); });
       if (!made) { made = true; remember(); }
       bar();
