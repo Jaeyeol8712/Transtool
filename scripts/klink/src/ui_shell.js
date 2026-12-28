@@ -453,7 +453,7 @@ function placeDetail2(id) {
   const { p, lk, items } = p2Data(id), sp = lk.s, F_ = sp ? sp.facts : null, D = DL();
   let shopN = 0; const near = p.na ? [] : PLACES.filter(q => q.r === p.r && q.id !== id && !q.na).map(q => [hav(p, q), q]).sort((a, b) => a[0] - b[0]).filter(x => !x[1].shop || ++shopN < 2).slice(0, 3);   // 12-24 맛집은 한 곳까지
   const nearHtml = near.map(([d, q]) => { const ph = spotOf(q.id).s && spotOf(q.id).s.photo; return `<button class="p2-near" data-act="place" data-v="${q.id}">${ph ? `<img src="${esc(ph.src)}" alt="${esc(ph.alt)}" loading="lazy">` : `<span class="p2-noph" style="background:${CATS[q.c].col}">${catIcon(q.c)}</span>`}<b>${esc(pn(q.id))}</b><small>${esc(T.cats[q.c])} · ${esc(D.km(d < 10 ? d.toFixed(1) : Math.round(d)))}</small></button>`; }).join('');
-  const short = v => esc(String(v || '').split(/\s*[·(]/)[0].replace('방문 전 확인', '확인 필요'));
+  const short = (v, fee) => { let x = String(v || ''), a = x.split(/\s*[·(]/)[0]; const ok = /무료|\d|확인|유료|다름|없음|변동|free|check|免|無料|[¥$₩]/i; if (fee && !ok.test(a)) { const q = x.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').split(/ · |, |\. /).map(z => z.trim()).filter(Boolean); a = q.find(z => ok.test(z)) || (/확인/.test(x) ? '확인 필요' : q[0] || a); } return esc(a.replace('방문 전 확인', '확인 필요')); };   /* 12-28 '대릉원·첨성대 무료'가 '대릉원'으로만 보이던 것 */
   /* 12-23: 확인 전(est)인 0원은 무료가 아니라 '현지 확인'. 외국어는 사실만 짧게 옮긴다 */
   const fo = feeOf(p), fee = fo.known ? (KOFF() ? factTr(fo.t, 'fee') : fo.t) : T.localCheck, bestL = D[p.best] || D.any;
   const cut1 = v => String(v || '').split(/\s*[·(]/)[0].trim(), wT = F_ && KOFF() ? factTr(cut1(F_.when), 'when') : '';
@@ -470,7 +470,7 @@ function placeDetail2(id) {
     <div class="p2-path"><button data-act="korea">${esc(isOv(p.r) ? countryName(REGIONS[p.r].cc) : T.korea)}</button> › <button data-act="region" data-v="${p.r}">${esc(rn(p.r))}</button> › <span>${esc(dn(p.dist))}</span></div>
     <h2 class="p2-name">${esc(pn(id))}</h2><p class="p2-one">${esc(pd(id))}</p>
     ${tipL.length ? `<div class="p2-tips"><h3>${esc(D.tips)}</h3><ol>${tipL.slice(0, 3).map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>` : (!SPOT_DONE[p.r] && (window.__SPOTREG__ || []).includes(p.r) ? `<div class="k-skel" aria-hidden="true"><i style="width:38%"></i><i></i><i style="width:82%"></i></div>` : '')}
-    <div class="p2-nums">${nums.map(([v, k]) => `<div><b>${short(v)}</b><small>${k}</small></div>`).join('')}</div>
+    <div class="p2-nums">${nums.map(([v, k], i) => `<div><b>${short(v, !i)}</b><small>${k}</small></div>`).join('')}</div>
     ${p.shop ? `<p class="p2-sub">${esc(KOFF() ? stationOf(p) : p.st)}${p.lo ? ` · ${LOC_CHECK[S.lang] || LOC_CHECK.en}` : ''}<br>${shopHours(p).replace(/ · /g, ', ').split(/(?<=,) /).filter(Boolean).map(x => `<span style="white-space:nowrap">${esc(x)}</span>`).join(' ')}</p>` : ''}
     <p class="p2-sub"${p.shop ? ' hidden' : ''}>${(p.shop ? [] : KOFF() ? [stationOf(p), F_ && F_.hours ? factTr(String(F_.hours).split(' · ')[0], 'hours') : '', offDay(p)] : [p.st || (F_ && F_.access), F_ && F_.hours ? String(F_.hours).split(' · ')[0] : '', offDay(p)]).filter(Boolean).map(esc).join(' · ')}</p>
     ${!KOFF() && sp && sp.see && sp.see.length ? `<div class="p2-see"><h3>볼거리</h3><ul>${sp.see.slice(0, 3).map(([a, b]) => `<li><b>${esc(a)}</b>${esc(String(b || ''))}</li>`).join('')}</ul></div>` : ''}

@@ -45,6 +45,8 @@ import hours_sync as _hs
 _apf = sys.argv[3] if len(sys.argv) > 3 else ''
 _hsn = _hs.apply(_P, (_jm.load(open(_apf, encoding='utf-8')).get('spots') or {}) if _apf and os.path.exists(_apf) else {}, _jm.load(open(os.path.join(root, 'build', 'flags.json'), encoding='utf-8')))
 print('여는 시간 맞춤', _hsn)
+import access_sync as _as   # 2026-12-28 C15 주차·유모차·휠체어 · K109 시장 쉬는 날·장날
+print('주차·다니기·장날·쉬는 날', _as.apply(_P, (_jm.load(open(_apf, encoding='utf-8')).get('spots') or {}) if _apf and os.path.exists(_apf) else {}, _jm.load(open(os.path.join(root, 'build', 'access.json'), encoding='utf-8')))[:4])
 _DEF = {'rsv': False, 'prem': False, 'closed': [], 'cost': None, 'meal': None, 'st': '', 'est': None}   # 2026-12-13 가볍게: 기본값은 빼고 core.js 가 채운다
 _P = [{k: v for k, v in p.items() if not (k in _DEF and v == _DEF[k])} for p in _P]
 # 2026-12-14 가볍게: 해외 장소는 페이지에 싣지 않고 klink/places-ov.json 으로 나눠, 시작 직후(또는 해외가 필요할 때) 받는다

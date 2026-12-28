@@ -10,9 +10,10 @@ function inSeason(p, date) { if (p.ev) return noDate(S.trip) ? evLive(p) : !!p.e
   if (!p.season) return true; const m = monthOf(date); const [a, b] = p.season; return a <= b ? m >= a && m <= b : m >= a || m <= b; }
 /* 12-28 C12 달마다 쉬는 날(첫째 월요일)·해마다 쉬는 날(1월 1일, 설·추석, 연말연시). 설·추석 날짜는 관공서 공휴일로 해마다 더한다 */
 const LUNAR = { 2027: ['02-07', '09-15'], 2028: ['01-27', '10-03'] };
-function dayOff(p, date) { if ((p.closed || []).includes(wd(date))) return true; const d = toDate(date), md = date.slice(5);
+const mkDay = (p, date) => !!p.mk && p.mk[0].includes(+date.slice(-1));   /* K109 장날: 날짜 끝자리 */
+function dayOff(p, date) { if (p.mk && p.closed && mkDay(p, date)) return false; if ((p.closed || []).includes(wd(date))) return true; const d = toDate(date), md = date.slice(5);
   if (p.cn && d.getDay() === p.cn[1]) { const k = Math.ceil(d.getDate() / 7), end = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); if (p.cn[0].includes(k) || (p.cn[0].includes(9) && d.getDate() + 7 > end)) return true; }
-  for (const x of p.cx || []) { if (x === 'n') { if (md === '01-01') return true; continue; } if (Array.isArray(x)) { if (x[0] <= x[1] ? md >= x[0] && md <= x[1] : md >= x[0] || md <= x[1]) return true; continue; }
+  for (const x of p.cx || []) { if (/^d\d+$/.test(x)) { if (d.getDate() === +x.slice(1)) return true; continue; } if (x === 'n') { if (md === '01-01') return true; continue; } if (Array.isArray(x)) { if (x[0] <= x[1] ? md >= x[0] && md <= x[1] : md >= x[0] || md <= x[1]) return true; continue; }
     const L = LUNAR[d.getFullYear()]; if (!L) continue; const h = L[/s/i.test(x) ? 0 : 1], y = date.slice(0, 5); if (x === x.toLowerCase() ? md === h : date >= addDays(y + h, -1) && date <= addDays(y + h, 1)) return true; }
   return false; }
 function openOn(p, date) { return (noDate(S.trip) || !dayOff(p, date)) && inSeason(p, date); }   // 12-24 K18: 날짜를 안 정했으면 쉬는 요일로 빼지 않는다. 날짜를 정하면 그날 쉬는 곳에 '휴무' 표시가 나온다

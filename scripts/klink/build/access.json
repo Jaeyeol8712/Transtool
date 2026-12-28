@@ -1,0 +1,442 @@
+{
+"by_gungnamji": {
+"w": [
+"rent"
+]
+},
+"gp_jat_forest": {
+"w": [
+"ok"
+]
+},
+"ty_yisunsin": {
+"w": [
+"ok"
+]
+},
+"pc_sanjeong": {
+"w": [
+"flat"
+]
+},
+"tc_sunmoon": {
+"w": [
+"flat"
+]
+},
+"zj_jinbian": {
+"w": [
+"flat"
+]
+},
+"ic_jjajang_museum": {
+"w": [
+"nost"
+]
+},
+"pj_wisdom": {
+"w": [
+"nost"
+]
+},
+"cj_suamgol": {
+"w": [
+"slope",
+"nost"
+]
+},
+"nh_garden": {
+"w": [
+"slope"
+]
+},
+"pj_dmz": {
+"w": [
+"lim",
+"open"
+]
+},
+"sd_godaido": {
+"w": [
+"lim"
+]
+},
+"sd_oshima": {
+"w": [
+"stairs"
+]
+},
+"ph_spacewalk": {
+"w": [
+"stairs"
+]
+},
+"dn_marble": {
+"w": [
+"stairs"
+]
+},
+"bs_yonggung": {
+"w": [
+"stairs"
+]
+},
+"busan_jeoryeong_coastal_walk": {
+"w": [
+"stairs"
+]
+},
+"yeosu_gosodong_angel_mural": {
+"w": [
+"slope",
+"stairs"
+]
+},
+"bali_tegenungan_waterfall": {
+"w": [
+"stairs"
+]
+},
+"kb_ijinkan": {
+"w": [
+"slope",
+"stairs"
+]
+},
+"pq_sunset": {
+"w": [
+"slope",
+"stairs"
+]
+},
+"gyeongju_gyeongju_national_museum": {
+"w": [
+"rent",
+"rents",
+"wc"
+],
+"s": "경상북도 열린관광지 안내 gb.go.kr",
+"p": [
+"y"
+]
+},
+"gyeongju_gyeongju_east_palace": {
+"w": [
+"rent",
+"rents",
+"wc"
+],
+"s": "경상북도 열린관광지 안내 gb.go.kr",
+"p": [
+"y"
+]
+},
+"gyeongju_gyeongju_expo_park": {
+"w": [
+"rent",
+"rents",
+"wc"
+],
+"s": "경상북도 열린관광지 안내 gb.go.kr",
+"p": [
+"y"
+]
+},
+"gj_daereung": {
+"w": [
+"rent",
+"rents",
+"wc"
+],
+"s": "경상북도 열린관광지 안내 gb.go.kr",
+"p": [
+"y"
+]
+},
+"gj_hwangni": {
+"w": [
+"step0",
+"wc"
+],
+"s": "한국관광공사 2026 열린여행 주간 안내서 https://access.visitkorea.or.kr/"
+},
+"gj_gyochon": {
+"w": [
+"step0",
+"wc"
+],
+"s": "한국관광공사 2026 열린여행 주간 안내서 https://access.visitkorea.or.kr/"
+},
+"chuncheon_legoland": {
+"w": [
+"open"
+],
+"s": "한국관광공사 2025년 열린관광지 선정 발표"
+},
+"cc_kimyujeong": {
+"w": [
+"open"
+],
+"s": "한국관광공사 2025년 열린관광지 선정 발표"
+},
+"jeongeup_naejang": {
+"w": [
+"open"
+],
+"s": "한국관광공사 2025년 열린관광지 선정 발표"
+},
+"gimcheon_sanggwang": {
+"w": [
+"open"
+],
+"s": "한국관광공사 2025년 열린관광지 선정 발표"
+},
+"yeongju_insam": {
+"mk": [
+[
+3,
+8
+],
+1
+],
+"s": "경상북도 전통시장 안내 https://www.gb.go.kr/Main/design/section/economy/trad_market.htm"
+},
+"mungyeong_market": {
+"mk": [
+[
+3,
+8
+],
+1
+],
+"s": "경상북도 전통시장 안내 https://www.gb.go.kr/Main/design/section/economy/trad_market.htm"
+},
+"cheongsong_market": {
+"mk": [
+[
+4,
+9
+],
+0
+],
+"s": "경상북도 전통시장 안내 https://www.gb.go.kr/Main/design/section/economy/trad_market.htm"
+},
+"goryeong_market": {
+"mk": [
+[
+4,
+9
+],
+0
+],
+"s": "경상북도 전통시장 안내 https://www.gb.go.kr/Main/design/section/economy/trad_market.htm"
+},
+"yeongcheon_market": {
+"mk": [
+[
+2,
+7
+],
+1
+],
+"s": "경상북도 전통시장 안내 https://www.gb.go.kr/Main/design/section/economy/trad_market.htm"
+},
+"cheongdo_market": {
+"mk": [
+[
+4,
+9
+],
+0
+],
+"s": "경상북도 전통시장 안내 https://www.gb.go.kr/Main/design/section/economy/trad_market.htm"
+},
+"yecheon_market": {
+"mk": [
+[
+2,
+7
+],
+1
+],
+"s": "경상북도 전통시장 안내 https://www.gb.go.kr/Main/design/section/economy/trad_market.htm"
+},
+"sangju_market": {
+"mk": [
+[
+2,
+7
+],
+1
+],
+"s": "경상북도 전통시장 안내 https://www.gb.go.kr/Main/design/section/economy/trad_market.htm"
+},
+"gimcheon_market": {
+"mk": [
+[
+5,
+0
+],
+1
+],
+"s": "경상북도 전통시장 안내 https://www.gb.go.kr/Main/design/section/economy/trad_market.htm"
+},
+"uiseong_market": {
+"mk": [
+[
+2,
+7
+],
+0
+],
+"s": "경상북도 전통시장 안내 https://www.gb.go.kr/Main/design/section/economy/trad_market.htm"
+},
+"gyeongju_seongdong": {
+"mk": [
+[
+2,
+7
+],
+1
+],
+"s": "경상북도 전통시장 안내 https://www.gb.go.kr/Main/design/section/economy/trad_market.htm"
+},
+"gp_jat_market": {
+"mk": [
+[
+5,
+0
+],
+1
+],
+"s": "명소 안내 글"
+},
+"muju_market": {
+"mk": [
+[
+1,
+6
+],
+1
+],
+"s": "명소 안내 글"
+},
+"dy_market": {
+"mk": [
+[
+1,
+6
+],
+1
+],
+"s": "명소 안내 글"
+},
+"sc_utjang": {
+"mk": [
+[
+5,
+0
+],
+1
+],
+"s": "명소 안내 글",
+"closed": [
+2,
+3
+]
+},
+"jc_jungang": {
+"mk": [
+[
+3,
+8
+],
+1
+],
+"s": "명소 안내 글"
+},
+"as_market": {
+"mk": [
+[
+4,
+9
+],
+1
+],
+"s": "명소 안내 글"
+},
+"cj_yukgeori": {
+"mk": [
+[
+2,
+7
+],
+1
+],
+"s": "명소 안내 글"
+},
+"nh_market": {
+"mk": [
+[
+2,
+7
+],
+1
+],
+"s": "명소 안내 글",
+"cx": [
+"d1",
+"d16"
+]
+},
+"bs_jagalchi": {
+"cn": [
+[
+1,
+3,
+5
+],
+2
+],
+"s": "명소 안내 글"
+},
+"dg_seomun": {
+"cn": [
+[
+1,
+3
+],
+0
+],
+"s": "명소 안내 글"
+},
+"ok_makishi": {
+"cn": [
+[
+4
+],
+0
+],
+"s": "명소 안내 글"
+},
+"bp_jigokumushi": {
+"cn": [
+[
+3
+],
+3
+],
+"s": "명소 안내 글"
+},
+"tk_tsukiji": {
+"closed": [
+0,
+3
+],
+"s": "명소 안내 글"
+},
+"gn_jungang": {
+"od": 1,
+"s": "강릉시 관광 안내 gn.go.kr (연중개방)"
+}
+}

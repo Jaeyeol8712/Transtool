@@ -767,7 +767,7 @@
   var s = btn('나중에 볼 글로 담기', '담기', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>', function (b) {
     var a = (get('at_saved') || []).filter(function (x) { return x.u !== path; }), on = b.getAttribute('aria-pressed') !== 'true';
     if (on) a.unshift({ u: path, n: name, t: Date.now() });
-    put('at_saved', a.length ? a.slice(0, 50) : null); b.setAttribute('aria-pressed', on); say(on ? '홈에서 다시 볼 수 있어요' : '담기를 풀었어요'); ev('article_save', { on: on ? 1 : 0 });
+    put('at_saved', a.length ? a.slice(0, 50) : null); b.setAttribute('aria-pressed', on); if (window.atKeep) atKeep(on, path); say(on ? '홈에서 다시 볼 수 있어요' : '담기를 풀었어요'); ev('article_save', { on: on ? 1 : 0 });
   });
   s.setAttribute('aria-pressed', has);
   btn('공유하기', '공유', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M6 12v7h12v-7"/></svg>', function () {
@@ -785,6 +785,18 @@
     ra.href = 'mailto:aroundtool2026@gmail.com?subject=' + encodeURIComponent('[정보 오류] ' + name) + '&body=' + encodeURIComponent('페이지: ' + location.origin + path + '\n틀린 부분: \n맞는 내용(근거가 있으면 함께): \n');
     ra.addEventListener('click', function () { ev('report_error', {}); }); rp.appendChild(ra); end.appendChild(rp);
   }
+})();
+
+/* 2026-12-28 U31: 담은 글을 인터넷 없이도. 처리방침에 12-28 에 알리고 2027-01-05 0시부터 켠다. 글마다 저장 칸(saved:/주소) 하나, 담기를 풀면 지운다. 담은 글이 없는 분에게는 아무것도 하지 않는다 */
+(function () {
+  if (Date.now() < Date.UTC(2027, 0, 4, 15) || !('serviceWorker' in navigator) || !window.caches || /^\/(klink|embed)\//.test(location.pathname)) return;
+  var get = function () { try { return JSON.parse(localStorage.getItem('at_saved') || '[]') || []; } catch (e) { return []; } }, me = location.pathname, page = /^\/[\w-]+\.html$/;
+  var files = function () { var L = [], add = function (u) { try { var x = new URL(u, location.href); if (x.origin === location.origin && /^\/assets\//.test(x.pathname) && L.indexOf(x.href) < 0) L.push(x.href); } catch (e) {} }; [].forEach.call(document.querySelectorAll('link[rel~=stylesheet],link[rel~=icon],script[src],main img,header img'), function (n) { add(n.currentSrc || n.href || n.src); }); return L.slice(0, 80); };
+  var save = function (p) { return caches.open('saved:' + p).then(function (c) { return fetch(p).then(function (r) { if (!r.ok) throw 0; return c.put(location.origin + p, r); }).then(function () { return Promise.all(files().map(function (u) { return c.match(u).then(function (h) { return h || c.add(u).catch(function () {}); }); })); }); }).catch(function () {}); };
+  var reg = function () { return navigator.serviceWorker.register('/saved-sw.js', { scope: '/' }).catch(function () {}); };
+  window.atKeep = function (on, p) { if (!page.test(p)) return; if (on) reg().then(function () { return save(p); }); else caches.delete('saved:' + p).then(function () { if (!get().length) navigator.serviceWorker.getRegistration('/').then(function (r) { if (r && r.scope === location.origin + '/') r.unregister(); }); }); };
+  var L = get().map(function (x) { return x && x.u; }).filter(function (u) { return page.test(u || ''); }); if (!L.length) return;
+  addEventListener('load', function () { setTimeout(function () { if (navigator.onLine === false) return; reg(); if (L.indexOf(me) >= 0) save(me); caches.keys().then(function (K) { K.forEach(function (k) { if (/^saved:/.test(k) && L.indexOf(k.slice(6)) < 0) caches.delete(k); }); }); }, 2500); });
 })();
 
 /* 2026-12-28 F44: 긴 표를 싼 순·짧은 순으로. 6줄 넘고 숫자가 있는 칸만. 처음 순서는 그대로 두고, 누르면 작은 것부터 → 큰 것부터 → 처음 순서. 모르는 값은 늘 맨 아래 */
