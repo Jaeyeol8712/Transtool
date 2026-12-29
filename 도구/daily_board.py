@@ -112,6 +112,9 @@ def more(k, d, site=None, work=None):
     su = k.get('signups') or {}
     if su.get('totalMembers') is not None:
         o['members'] = su['totalMembers']
+        ac = su.get('activity') or {}
+        if su.get('date') == x and ac.get('members') is not None:   # 합친 사람 수만. 회원 한 사람씩의 자료는 다루지 않는다
+            o['act'] = {i: ac.get(i) for i in ('admins', 'members', 'provider', 'login', 'again', 'type', 'trip', 'story')}
     if work is not None:
         o['work'] = [{'id': r[0], 'g': r[1], 't': r[2]} for r in work.get(x, [])]
     return o
@@ -182,7 +185,7 @@ def day_doc(k, day, site=None, sheet=None, index=None, work=None):
 
 def series(k, work=None):
     """월별 문서: media[날짜]=[합계,네이버,다음,구글,빙,AI,직접,기타], users[날짜], gsc[날짜]=[노출,클릭,순위],
-    people[날짜]=[전체 방문,기계 추정,사람], signups[날짜]=[카카오,구글,기타], logins[날짜]=횟수, klink[날짜]=[그날까지 7일 동안 연 사람,담기,일정,확정,공유·저장], work[날짜]=끝난 업무 수 [t,e,f,u,k,c,r]"""
+    people[날짜]=[전체 방문,기계 추정,사람], signups[날짜]=[카카오,구글,기타], logins[날짜]=횟수, klink[날짜]=[그날까지 7일 동안 연 사람,담기,일정,확정,공유·저장], act[날짜]=대표 계정을 뺀 [회원,그날 로그인,그날 여행 저장,여행 저장한 회원 모두,쓴 글 모두], work[날짜]=끝난 업무 수 [t,e,f,u,k,c,r]"""
     o = {}
     put = lambda date, key, val: o.setdefault(date[:7], {}).setdefault(key, {}).__setitem__(date, val)
     for r in (k.get('media') or {}).get('daily', []):
@@ -199,6 +202,10 @@ def series(k, work=None):
             put(iso(r['date']), 'people', [r['sessions'], r['bot'], r['people']])
     for r in (k.get('signups') or {}).get('daily', []):
         put(r['date'], 'signups', [r['kakao'], r['google'], r['other']])
+    su = k.get('signups') or {}
+    ac = su.get('activity') or {}
+    if su.get('date') and ac.get('members') is not None:
+        put(su['date'], 'act', [ac['members'], ac['login']['d1'], ac['trip']['d1'], ac['trip']['users'], ac['story']['posts']])
     for r in (k.get('logins') or {}).get('daily', []):
         put(iso(r['date']), 'logins', r['events'])
     kl = (k.get('klink') or {}).get('cur') or {}
