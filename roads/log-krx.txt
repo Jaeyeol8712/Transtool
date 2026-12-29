@@ -1,0 +1,35 @@
+-rw-r--r-- 1 runner runner 296655412 Dec 29 02:19 south-korea.osm.pbf
+-rw-r--r-- 1 runner runner 68279953 Dec 29 02:20 south-korea-a.osm.pbf
+total 66700
+drwxr-xr-x 4 runner root       4096 Dec 29 02:20 .
+drwxr-xr-x 3 root   root       4096 Dec 29 02:17 ..
+-rw-r--r-- 1 runner runner     2438 Dec 29 02:19 area.geojson
+-rw-r--r-- 1 runner runner 68279934 Dec 29 02:20 area.osm.pbf
+drwxr-xr-x 2 runner runner     4096 Dec 29 02:18 out
+drwxr-xr-x 3 runner runner     4096 Dec 29 02:18 pf
+역 261 화장실 1909 주차 24744 이름 174338
+장소 456 이름 맞음 344
+jeju 91 3781
+yeosu 30 497
+mokpo 23 300
+danyang 30 428
+pohang 29 404
+daegu 32 525
+chuncheon 30 436
+ulsan 27 338
+wonju 12 59
+jecheon 14 81
+asan 15 101
+yangyang 19 168
+taean 22 211
+boryeong 20 177
+yangpyeong 10 40
+donghae 17 137
+goseong 11 48
+hongcheon 11 31
+haenam 10 35
+buan 10 39
+yeoju 11 54
+ulleungdo 13 66
+hwasun 11 47
+지역 23 8003
