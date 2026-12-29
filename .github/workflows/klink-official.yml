@@ -1,0 +1,29 @@
+name: K링크 공식 누리집 시간 찾기 (손으로 돌림)
+
+# 2026-12-29 C16·C17·C21. data-run 가지에서 scripts/klink/roads/official-run.json 을 바꾸면 돈다. 결과는 klink-data 가지에 보통 올리기로 더한다.
+on:
+  push:
+    branches: [data-run]
+    paths: ["scripts/klink/roads/official-run.json"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3]
+    env:
+      WORK: /tmp/w
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p /tmp/w/out; export TAG=$(jq -r .tag scripts/klink/roads/official-run.json)
+          timeout 80m python3 scripts/klink/roads/official.py ${{ matrix.k }} 4
+      - if: always()
+        run: bash scripts/klink/roads/save.sh official /tmp/w/out "공식 누리집 ${{ matrix.k }}"
