@@ -4,6 +4,7 @@
 import { stories, me } from './stories.js';
 import { co } from './co.js';
 import { moim } from './moim.js';
+import { jb, LIM } from './size.js';
 const ORIGINS = ['https://www.aroundtool.com', 'https://aroundtool.com'];
 const MAX_BYTES = 18000, DAY_LIMIT = 50;
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
@@ -41,6 +42,7 @@ export default {
       if (raw.length > MAX_BYTES) return json(req, { error: 'too_large' }, 413);
       let data; try { data = JSON.parse(raw); } catch (e) { return json(req, { error: 'bad_json' }, 400); }
       if (!validTrip(data)) return json(req, { error: 'bad_trip' }, 400);
+      if (jb(data) + 4 > LIM) return json(req, { error: 'too_large' }, 413);   // 한글이 많으면 글자 수보다 크다
       delete data.co;   // co 는 서버만 붙이는 표시(co.js 1, moim.js 'moim'). 밖에서 넣어 가짜 모임방을 만들지 못하게
       const ip = req.headers.get('CF-Connecting-IP') || 'none';
       const ipHash = await sha(ip + '|' + new Date().toISOString().slice(0, 10) + '|aroundtool');

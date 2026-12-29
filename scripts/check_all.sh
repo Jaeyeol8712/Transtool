@@ -13,7 +13,7 @@ python3 scripts/story_gate.py | tail -1 || exit 1
 python3 scripts/test/fee_check.py || { echo '✗ 같은 곳의 요금이 서로 다름'; exit 1; }
 python3 scripts/test/hours_check.py || { echo '✗ 같은 곳의 여는 시간이 새로 달라짐. 확인한 까닭 있는 차이면 hours_check.py --ok'; exit 1; }
 python3 scripts/rates.py --check || { echo '✗ 계산기 기준값이 scripts/rates.json 과 다름'; exit 1; }
-node scripts/test/moim_check.mjs || { echo '✗ 모임 서버: 권한이나 비공개가 지켜지지 않음. 올리지 않는다'; exit 1; }
+node scripts/test/moim_check.mjs || { echo '✗ 모임·같이 고치기 서버: 권한·비공개·저장이 지켜지지 않음. 올리지 않는다'; exit 1; }
 PORT=8790; python3 -m http.server $PORT > /dev/null 2>&1 & SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT; sleep 1
 export NODE_PATH="${NODE_PATH:-$(npm root -g)}"
 BASE=http://localhost:$PORT node scripts/test/smoke.mjs || { echo '✗ 화면 시험에서 틀린 것이 있음. 올리지 않는다'; exit 1; }

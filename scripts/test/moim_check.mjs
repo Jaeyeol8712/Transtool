@@ -1,4 +1,4 @@
-// 여행 이야기 모임 서버(workers/api/src/moim.js) 시험. 진짜 서버 없이 Supabase 를 흉내 내어 돌린다.
+// 여행 이야기 모임(workers/api/src/moim.js)과 같이 고치기(co.js) 서버 시험. 진짜 서버 없이 Supabase 를 흉내 내어 돌린다.
 //   node scripts/test/moim_check.mjs            권한·비공개·동시에 누르기·탈퇴 시험
 //   node scripts/test/moim_check.mjs --serve 8799 [--open]   화면 시험용 가짜 서버(이용자는 토큰으로 고름)
 import http from 'node:http';
@@ -185,8 +185,19 @@ if (process.argv.includes('--serve')) {
   later(11); sent = 0; for (let i = 0; i < 40; i++) { r = await say(C[3 + i % 3], '다'.repeat(500)); if (r._s === 200) sent++; } t('자리가 다 찬 방에서도 긴 글이 저장된다', sent === 40);
   later(60 * 24 * 33); r = await call(OPEN, 'boss', 'POST', `/moim/${L}/meet`, big(20)); t('지난 정모를 덜어 내고 새 정모를 연다', r._s === 200 && r.data.meets.length <= ids3.length + 1);
   r = await call(OPEN, 'boss', 'DELETE', '/moim/' + L); t('방을 지우면 지난 대화 줄도 지워진다', r.ok === true && !DB.has(L) && pages().length === 0); skew = 0;
-  // 가짜 표가 실제 표와 같은 곳에서 거절하는지 (2026-12-29 실제 표로 잰 값: 영문 19,818자까지 됨·19,838자는 안 됨 / 한글 6,605자까지 됨)
+  // 같이 고치기: 실제 표처럼 2만 바이트에서 거절될 때도, 몇 번을 고치든 저장돼야 한다 (2026-12-29 실제 표로 잰 값: 영문 19,818자까지 됨·19,838자는 안 됨 / 한글 6,605자까지 됨)
   const probe = (c, n) => pgSize({ co: 'moim', v: 1, own: 'x', hn: '', nm: '', ds: '', st: 'off', ms: [], tn: 0, tl: [], ban: [], f: c.repeat(n) });
   t('가짜 표의 크기 셈이 실제 표와 같다', probe('a', 19818) <= 20000 && probe('a', 19838) > 20000 && probe('가', 6605) <= 20000 && probe('가', 6625) > 20000);
-  console.log(`모임 서버 시험 ${ok + bad.length}개 · 통과 ${ok} · 틀림 ${bad.length}`); bad.forEach(x => console.log('  ✗ ' + x)); process.exit(bad.length ? 1 : 0);
+  const snap = (n, k = 0, memo = 0) => ({ trip: { start: '2027-01-02', end: day(n), adults: 2, kids: 0, style: 'normal' }, saved: Array.from({ length: n * 4 }, (_, i) => 'ys_place_' + i), order: ['yeosu'], stayOv: {}, course: { id: 'yeosu', i: 0 }, my: memo ? { my_abcd: { n: '가'.repeat(memo) } } : {}, plan: { days: Array.from({ length: n }, (_, i) => ({ date: '2027-01-0' + (i % 9 + 1), r: 'yeosu', stops: Array.from({ length: 4 }, (_, j) => ({ k: 'place', id: 'ys_place_' + ((i * 4 + j + k) % (n * 4)), at: 540 + j * 97, slot: null })) })), stays: { yeosu: 'ys_stay' }, fixed: false } });
+  for (const [n, times, keep] of [[2, 60, 6], [7, 40, 1], [14, 20, 0]]) {
+    const c = await call(OPEN, null, 'POST', '/co', { n: '미나', snap: snap(n) }), id2 = c.id; let good = c._s === 201 ? 1 : 0, rev = 1;
+    for (let i = 1; i <= times; i++) { const q = await call(OPEN, null, 'PUT', '/co/' + id2, { rev, u: c.u, snap: snap(n, i), ops: [{ k: 'add', id: 'ys_place_1', c: 2, t: '여수 해상케이블카' }], by: {} }); if (q._s === 200) { good++; rev = q.rev; } }
+    t(`같이 고치기 ${n}일 일정을 ${times}번 고쳐도 저장된다`, good === times + 1 && rev === times + 1);
+    const at = async x => (await call(OPEN, null, 'GET', `/co/${id2}/at/${x}`)); const now = await at(rev), g = await call(OPEN, null, 'GET', '/co/' + id2);
+    t(`같이 고치기 ${n}일: 지금 일정이 맞다`, now._s === 200 && now.snap.plan.days[0].stops[0].id === 'ys_place_' + (times % (n * 4)) && JSON.stringify(g.snap) === JSON.stringify(now.snap) && g.log.length >= 3);
+    let back = 0; while (back < 20 && (await at(rev - 1 - back))._s === 200) back++; t(`같이 고치기 ${n}일: 되돌릴 일정이 ${keep}개 이상`, back >= keep); t(`같이 고치기 ${n}일: 아주 오래된 것은 410`, (await at(1))._s === 410);
+  }
+  t('같이 고치기: 너무 큰 일정은 413', (await call(OPEN, null, 'POST', '/co', { n: '미나', snap: snap(2, 0, 7000) }))._s === 413);
+  t('일정 저장: 한글이 많아 표보다 크면 413', (await call(OPEN, null, 'POST', '/trips', { v: 1, saved: [], trip: {}, memo: '가'.repeat(7000) }))._s === 413);
+  console.log(`모임·같이 고치기 서버 시험 ${ok + bad.length}개 · 통과 ${ok} · 틀림 ${bad.length}`); bad.forEach(x => console.log('  ✗ ' + x)); process.exit(bad.length ? 1 : 0);
 }

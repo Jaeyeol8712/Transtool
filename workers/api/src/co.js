@@ -8,12 +8,20 @@
 //   DELETE /co/:id             {key}  모두의 같이 고치기를 끝내고 서버에서 지운다
 // 저장: Supabase trips 표의 data 칸(아이디 8자는 표의 제약. data.co=1 인 줄만 여기서 다루고 /trips/:id 로는 열리지 않는다). 이름은 10자까지 별명. 1년 동안 아무도 안 고치면 api-maintain.yml 이 지운다.
 // rev = 일정이 바뀐 횟수, v = 저장 횟수(사람이 늘어도 오른다). 저장은 v 가 그대로일 때만 되므로 둘이 동시에 눌러도 서로 지우지 않는다.
+// 크기: 표의 한 줄은 2만 바이트까지다. 1박 2일 일정 한 벌이 1.5KB라 12번치를 다 담으면 넘쳐 저장이 막힌다(2026-12-29 찾음) → fit 이 저장 전에 덜어 낸다.
+import { jb, LIM } from './size.js';
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
 const MAX = 26000, HIST = 12, LOG = 30, MAX_P = 12;
 const rid = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => ABC[x % ABC.length]).join('');
 const nm = v => String(typeof v === 'string' ? v : '').replace(/[<>"'`&\\{}\[\]\n\r\t]/g, '').replace(/\s+/g, ' ').trim().slice(0, 10);
 const okId = v => typeof v === 'string' && /^\w{1,60}$/.test(v);
 
+// 넘치면 덜 중요한 것부터 덜어 낸다: 오래된 기록 → 오래된 '그때 일정'. 지금 일정은 줄이지 않는다. 그래도 넘치면 false
+const fit = d => {
+  let n = jb(d) + 4; const cut = (a, keep) => { while (n > LIM && a.length > keep) n -= jb(a.shift()) + 4; };
+  cut(d.log, 15); cut(d.hist, 1); cut(d.log, 3); cut(d.hist, 0); return n <= LIM;
+};
+const BIG = new Error('too_large');
 function snapOk(d) {
   if (!d || typeof d !== 'object' || Array.isArray(d)) return false;
   if (!Array.isArray(d.saved) || d.saved.length > 200 || !d.saved.every(okId)) return false;
@@ -38,7 +46,7 @@ export async function co(req, env, p, H) {
   const url = new URL(req.url);
   const sel = 'select=v:data->v,rev:data->rev,snap:data->snap,people:data->people,by:data->by,log:data->log';
   const row = async q => { const r = await sb(env, `trips?id=eq.${id}&data->>co=eq.1&${q}`); if (!r.ok) throw new Error('db ' + r.status); return (await r.json())[0] || null; };
-  const save = async d => { const was = d.v; d.v = was + 1; const r = await sb(env, `trips?id=eq.${id}&data->>v=eq.${was}`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ data: d, last_viewed_at: new Date().toISOString() }) }); if (!r.ok) throw new Error('db ' + r.status); return (await r.json()).length > 0; };
+  const save = async d => { const was = d.v; d.v = was + 1; if (!fit(d)) throw BIG; const r = await sb(env, `trips?id=eq.${id}&data->>v=eq.${was}`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ data: d, last_viewed_at: new Date().toISOString() }) }); if (!r.ok) throw new Error('db ' + r.status); return (await r.json()).length > 0; };
   // 하루 횟수는 캐시에만 둔다(IP 는 저장하지 않고 하루짜리 해시만)
   const limit = async (kind, max) => { const day = new Date().toISOString().slice(0, 10), k = new Request('https://ai-cache.aroundtool/co-' + kind + '/' + await sha((req.headers.get('CF-Connecting-IP') || 'none') + '|' + day)); const h = await caches.default.match(k), n = h ? +(await h.text()) || 0 : 0; if (n >= max) return true; await caches.default.put(k, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=86400' } })); return false; };
   const body = async () => { const raw = await req.text(); if (raw.length > MAX) return { err: json(req, { error: 'too_large' }, 413) }; try { return { b: JSON.parse(raw.replace(/[<>]/g, '')) }; } catch (e) { return { err: json(req, { error: 'bad_json' }, 400) }; } };
@@ -50,7 +58,8 @@ export async function co(req, env, p, H) {
       if (!snapOk(b.snap)) return json(req, { error: 'bad_trip' }, 400);
       if (await limit('new', 30)) return json(req, { error: 'rate_limited' }, 429);
       const key = rid(24), u = rid(6), snap = pickSnap(b.snap), people = [{ u, n }], log = [{ r: 1, u, at: Date.now(), ops: [{ k: 'make' }] }];
-      const data = { co: 1, v: 1, rev: 1, snap, people, by: {}, log, hist: [{ r: 1, s: snap }], key: await sha(key + '|co') };
+      const data = { co: 1, v: 1, rev: 1, snap, people, by: {}, log, hist: [], key: await sha(key + '|co') };   // hist = 고치기 전 일정들(지금 것은 snap)
+      if (!fit(data)) throw BIG;
       const nid = rid(8), ipHash = await sha((req.headers.get('CF-Connecting-IP') || 'none') + '|' + new Date().toISOString().slice(0, 10) + '|aroundtool');
       const r = await sb(env, 'trips', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ id: nid, data, ip_hash: ipHash, last_viewed_at: new Date().toISOString() }) });
       return r.ok ? json(req, { id: nid, key, u, v: 1, rev: 1, people, by: {}, log }, 201) : json(req, { error: 'db', status: r.status }, 502);
@@ -62,8 +71,8 @@ export async function co(req, env, p, H) {
       return json(req, d, 200, { 'Cache-Control': 'no-store' });
     }
     if (act === 'at' && m === 'GET') {
-      const d = await row('select=hist:data->hist'); if (!d) return json(req, { error: 'not_found' }, 404);
-      const h = (d.hist || []).find(x => x.r === +head[3]); return h ? json(req, { snap: h.s }, 200, { 'Cache-Control': 'no-store' }) : json(req, { error: 'gone' }, 410);
+      const d = await row('select=hist:data->hist,rev:data->rev,snap:data->snap'); if (!d) return json(req, { error: 'not_found' }, 404);
+      const h = d.rev === +head[3] ? { s: d.snap } : (d.hist || []).find(x => x.r === +head[3]); return h ? json(req, { snap: h.s }, 200, { 'Cache-Control': 'no-store' }) : json(req, { error: 'gone' }, 410);
     }
     const { b, err } = await body(); if (err) return err; if (!b || typeof b !== 'object') return json(req, { error: 'bad_json' }, 400);
     if (await limit('put', 1500)) return json(req, { error: 'rate_limited' }, 429);
@@ -97,11 +106,12 @@ export async function co(req, env, p, H) {
       if (!d.people.some(q => q.u === b.u)) return json(req, { error: 'who' }, 403);
       const now = () => ({ v: d.v, rev: d.rev, snap: d.snap, people: d.people, by: d.by, log: d.log });
       if (d.rev !== b.rev) return json(req, { error: 'conflict', ...now() }, 409);
+      d.hist = [...d.hist.filter(h => h.r !== d.rev), { r: d.rev, s: d.snap }].slice(-HIST);
       d.rev += 1; d.snap = pickSnap(b.snap); d.by = pickBy(b.by, d.people);
-      d.log = [...d.log, { r: d.rev, u: b.u, at: Date.now(), ops: pickOps(b.ops) }].slice(-LOG); d.hist = [...d.hist, { r: d.rev, s: d.snap }].slice(-HIST);
+      d.log = [...d.log, { r: d.rev, u: b.u, at: Date.now(), ops: pickOps(b.ops) }].slice(-LOG);
       if (!(await save(d))) { const c = await row(sel); return c ? json(req, { error: 'conflict', ...c }, 409) : json(req, { error: 'not_found' }, 404); }
       return json(req, { v: d.v, rev: d.rev, people: d.people, by: d.by, log: d.log });
     }
     return json(req, { error: 'method' }, 405);
-  } catch (e) { return json(req, { error: 'db' }, 502); }
+  } catch (e) { return e === BIG ? json(req, { error: 'too_large' }, 413) : json(req, { error: 'db' }, 502); }
 }
