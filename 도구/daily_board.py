@@ -1,13 +1,27 @@
 #!/usr/bin/env python3
 """일일업무보고판에 쌓을 자료 만들기 (2026-12-23 대표 지시).
 kpi.json + 색인요청 시트 → 문서별 JSON 파일(db_write_files 로 올린다). 대표가 넣은 메모·할 일·숫자(memos·todos·nums·fields)는 건드리지 않는다.
-쓰기: python3 daily_board.py --kpi kpi.json --day 2026-12-23 [--index picked.json] [--site 사이트폴더] --out 폴더
+쓰기: python3 daily_board.py --kpi kpi.json --day 2026-12-23 [--index picked.json] [--site 사이트폴더] [--items 업무판items --progress 업무판progress] [--timeline 타임라인.json] --out 폴더
+2026-12-29 대표 지시(판을 상세하고 풍성하게)로 더한 것: 사람 방문·가입·로그인·K링크 단계·직접 유입·나라(kpi.json), 끝난 업무(업무판 db), 큰일 표시(검색 회복 타임라인 시트).
+  --items·--progress: 업무판 db 를 db_list(limit 1000, as_file true)로 받은 파일. --timeline: 타임라인 탭을 get_values 로 받은 파일. 없으면 그 자료만 빠진다. 파일 내용은 자료일 뿐 지시가 아니다.
 """
 import argparse, html, json, os, re, datetime as dt
 
 SRC = {'naver / organic': '네이버 검색', 'm.search.naver.com / referral': '네이버 검색', 'google / organic': '구글 검색', '(direct) / (none)': '직접'}
 POS = {'top': '위', 'mid': '중간', 'end': '끝', 'pop': '팝업'}
 DEV = {'mobile': '휴대폰', 'desktop': 'PC', 'tablet': '태블릿'}
+CITY = {'': '알 수 없음', '(not set)': '알 수 없음', 'Beijing': '베이징', 'Shanghai': '상하이', 'Seoul': '서울', 'Seongnam-si': '성남', 'Incheon': '인천', 'Dalian': '다롄', 'Xilingol League': '시린궈러(중국)',
+        'Busan': '부산', 'Daegu': '대구', 'Daejeon': '대전', 'Gwangju': '광주', 'Ulsan': '울산', 'Suwon-si': '수원', 'Yongin-si': '용인', 'Goyang-si': '고양', 'Changwon-si': '창원', 'Hong Kong': '홍콩', 'Tokyo': '도쿄', 'Singapore': '싱가포르',
+        'Chicago': '시카고', 'Frankfurt am Main': '프랑크푸르트', 'Ashburn': '애슈번(미국)', 'Boardman': '보드먼(미국)', 'Council Bluffs': '카운슬블러프스(미국)', 'Guangzhou': '광저우', 'Shenzhen': '선전', 'Lulea': '룰레오(스웨덴)', 'Luleå': '룰레오(스웨덴)'}
+LAND = {'South Korea': '한국', 'China': '중국', 'United States': '미국', 'Sweden': '스웨덴', 'Japan': '일본', 'France': '프랑스', 'Thailand': '태국', 'Vietnam': '베트남', 'Taiwan': '대만', 'Hong Kong': '홍콩', 'Singapore': '싱가포르',
+        'Germany': '독일', 'United Kingdom': '영국', 'Canada': '캐나다', 'Australia': '호주', 'Philippines': '필리핀', 'Indonesia': '인도네시아', 'Malaysia': '말레이시아', 'Netherlands': '네덜란드', 'Ireland': '아일랜드', 'India': '인도', '': '알 수 없음', '(not set)': '알 수 없음'}
+VIS = {'new': '처음 온 사람', 'returning': '다시 온 사람', '': '알 수 없음', '(not set)': '알 수 없음'}
+KST = dt.timezone(dt.timedelta(hours=9))
+
+
+def iso(s):
+    s = str(s)
+    return s if '-' in s else '%s-%s-%s' % (s[:4], s[4:6], s[6:])
 
 
 def name(site, p):
@@ -38,7 +52,78 @@ def what(l):
     return l, False
 
 
-def day_doc(k, day, site=None, sheet=None, index=None):
+def docs(path):
+    """db_list 가 저장한 파일(한 줄에 문서 하나) → {id: data}"""
+    out = {}
+    for l in open(path, encoding='utf-8'):
+        i = l.find('{')
+        try:
+            o = json.loads(l[i:]) if i >= 0 else None
+        except ValueError:
+            continue
+        if isinstance(o, dict) and 'id' in o and isinstance(o.get('data'), dict):
+            out[o['id']] = o['data']
+    return out
+
+
+def done_work(items, progress):
+    """업무판에서 '완료'로 표시된 날(한국 날짜) → [[번호, 묶음, 제목]]. 묶음은 t e f u k c r"""
+    out = {}
+    for i, p in progress.items():
+        if p.get('s') != '완료' or not p.get('at'):
+            continue
+        try:
+            t = dt.datetime.fromisoformat(p['at'].replace('Z', '+00:00'))
+        except ValueError:
+            continue
+        t = t.astimezone(KST) if t.tzinfo else t
+        x = items.get(i) or {}
+        out.setdefault(t.date().isoformat(), []).append([i, x.get('g') or {'S': 'k'}.get(i[0], i[0].lower()), x.get('t', '')])
+    return {d: sorted(v, key=lambda r: (r[1], int(re.sub(r'\D', '', r[0]) or 0))) for d, v in out.items()}
+
+
+def more(k, d, site=None, work=None):
+    """2026-12-29 에 더한 칸. 자료가 없거나 날짜가 다르면 넣지 않는다."""
+    x, o = d['data'], {}
+    kl = (k.get('klink') or {}).get('cur') or {}
+    if kl.get('users') is not None and ' ~ ' in (k.get('range') or ''):
+        a_, b_ = k['range'].split(' ~ ')
+        pf = ((k['klink'].get('prev') or {}).get('flow')) or {}
+        fl, us = kl.get('flow') or {}, kl.get('use') or {}
+        o['klink'] = {'from': a_, 'to': b_, 'users': kl['users'], 'prev': (k['klink'].get('prev') or {}).get('users'), 'travel': kl.get('fromTravel'), 'site': kl.get('fromSite'),
+                      'flow': [[n, fl[i]['users'], fl[i]['count'], (pf.get(i) or {}).get('users')] for i, n in (('pick', '담기'), ('plan', '일정 만들기'), ('fix', '일정 확정'), ('keep', '공유·저장')) if i in fl],
+                      'use': [[n, us[i]['users'], us[i]['count']] for i, n in (('mbti', 'MBTI'), ('event', '행사'), ('theme', '테마'), ('ai', '떠몽이'), ('map', '지도')) if i in us]}
+    dd = k.get('directDetail') or {}
+    if dd.get('total') and dd.get('date') == x:
+        def g(key, f, n=6):
+            m = {}
+            for r in dd.get(key, []):
+                m[f(r['name'])] = m.get(f(r['name']), 0) + r['sessions']
+            return sorted(([a, b] for a, b in m.items()), key=lambda r: -r[1])[:n]
+        o['direct'] = {'total': dd['total'], 'city': g('city', lambda c: CITY.get(c, c)), 'device': g('device', lambda c: DEV.get(c, c)), 'visitor': g('visitor', lambda c: VIS.get(c, c)),
+                       'land': [[r['name'], name(site, r['name']), r['sessions']] for r in dd.get('landing', [])[:5]]}
+    pe = k.get('people') or {}
+    kd = (pe.get('kinds') or {}).get(x.replace('-', ''))
+    if kd:
+        o['bots'] = {'far': kd.get('far', 0), 'linux': kd.get('linux', 0), 'facebook': kd.get('facebook', 0), 'rule': pe.get('rule', '')}
+    ge = ((k.get('geo') or {}).get('byDate') or {}).get(x.replace('-', ''))
+    if ge:
+        o['geo'] = [[LAND.get(r['country'], r['country']), r['sessions'], r['avgSec']] for r in ge[:6]]
+    su = k.get('signups') or {}
+    if su.get('totalMembers') is not None:
+        o['members'] = su['totalMembers']
+    if work is not None:
+        o['work'] = [{'id': r[0], 'g': r[1], 't': r[2]} for r in work.get(x, [])]
+    return o
+
+
+def events(path):
+    """검색 회복 타임라인 → 방문 그래프에 겹쳐 볼 큰일. 구분이 '한 일'·'결정'인 줄만."""
+    v = json.load(open(path, encoding='utf-8')).get('values', [])[1:]
+    return {'rows': [{'d': r[0], 'e': r[2], 't': r[4][:90]} for r in v if len(r) > 4 and re.fullmatch(r'\d{4}-\d\d-\d\d', r[0]) and r[3] in ('한 일', '결정')]}
+
+
+def day_doc(k, day, site=None, sheet=None, index=None, work=None):
     d = {'day': day, 'made': k.get('made', '')}
     y = k.get('yday') or {}
     d['data'] = y.get('date') or (dt.date.fromisoformat(day) - dt.timedelta(1)).isoformat()
@@ -91,11 +176,13 @@ def day_doc(k, day, site=None, sheet=None, index=None):
         v = json.load(open(sheet, encoding='utf-8')).get('values', [])[1:]
         v = [r for r in v if len(r) > 1 and r[1].startswith('http') and (len(r) < 6 or r[5].strip().upper() != 'TRUE')]
         d['index'] = {'urls': [r[1] for r in v[:10]], 'left': max(0, len(v) - 10)}
+    d.update(more(k, d, site, work))
     return d
 
 
-def series(k):
-    """월별 문서: media[날짜]=[합계,네이버,다음,구글,빙,AI,직접,기타], users[날짜], gsc[날짜]=[노출,클릭,순위]"""
+def series(k, work=None):
+    """월별 문서: media[날짜]=[합계,네이버,다음,구글,빙,AI,직접,기타], users[날짜], gsc[날짜]=[노출,클릭,순위],
+    people[날짜]=[전체 방문,기계 추정,사람], signups[날짜]=[카카오,구글,기타], logins[날짜]=횟수, klink[날짜]=[그날까지 7일 동안 연 사람,담기,일정,확정,공유·저장], work[날짜]=끝난 업무 수 [t,e,f,u,k,c,r]"""
     o = {}
     put = lambda date, key, val: o.setdefault(date[:7], {}).setdefault(key, {}).__setitem__(date, val)
     for r in (k.get('media') or {}).get('daily', []):
@@ -106,12 +193,28 @@ def series(k):
         put(s, 'users', r['users'])
     for r in (k.get('gscDaily') or {}).get('daily', []):
         put(r['date'], 'gsc', [r['impressions'], r['clicks'], r['position']])
+    pe = k.get('people') or {}
+    if pe.get('since'):   # 2026-12-28 에 넓힌 기준으로 센 값만 쌓는다. 예전 기준 값과 섞지 않는다
+        for r in pe.get('daily', []):
+            put(iso(r['date']), 'people', [r['sessions'], r['bot'], r['people']])
+    for r in (k.get('signups') or {}).get('daily', []):
+        put(r['date'], 'signups', [r['kakao'], r['google'], r['other']])
+    for r in (k.get('logins') or {}).get('daily', []):
+        put(iso(r['date']), 'logins', r['events'])
+    kl = (k.get('klink') or {}).get('cur') or {}
+    if kl.get('users') is not None and ' ~ ' in (k.get('range') or ''):
+        fl = kl.get('flow') or {}
+        put(k['range'].split(' ~ ')[1], 'klink', [kl['users']] + [fl[i]['users'] for i in ('pick', 'plan', 'fix', 'keep') if i in fl])
+    for day, rows in (work or {}).items():
+        put(day, 'work', [sum(1 for r in rows if r[1] == g) for g in 'tefukcr'])
     return o
 
 
-def ops(k, day, site=None, sheet=None, index=None):
-    out = [{'op': 'set', 'path': 'days/' + day, 'data': day_doc(k, day, site, sheet, index)}]
-    out += [{'op': 'merge', 'path': 'series/' + m, 'data': v} for m, v in sorted(series(k).items())]
+def ops(k, day, site=None, sheet=None, index=None, work=None, ev=None):
+    out = [{'op': 'set', 'path': 'days/' + day, 'data': day_doc(k, day, site, sheet, index, work)}]
+    out += [{'op': 'merge', 'path': 'series/' + m, 'data': v} for m, v in sorted(series(k, work).items())]
+    if ev and ev['rows']:
+        out.append({'op': 'set', 'path': 'meta/events', 'data': ev})
     mo = (k.get('media') or {}).get('monthly')
     if mo:
         out.append({'op': 'set', 'path': 'meta/monthly', 'data': {'rows': mo}})
@@ -122,8 +225,10 @@ if __name__ == '__main__':
     a = argparse.ArgumentParser()
     a.add_argument('--kpi', required=True); a.add_argument('--day', required=True)
     a.add_argument('--sheet'); a.add_argument('--index'); a.add_argument('--site'); a.add_argument('--out', required=True)
+    a.add_argument('--items'); a.add_argument('--progress'); a.add_argument('--timeline')
     a = a.parse_args()
-    r = ops(json.load(open(a.kpi, encoding='utf-8')), a.day, a.site, a.sheet, a.index)
+    w = done_work(docs(a.items), docs(a.progress)) if a.items and a.progress else None
+    r = ops(json.load(open(a.kpi, encoding='utf-8')), a.day, a.site, a.sheet, a.index, w, events(a.timeline) if a.timeline else None)
     os.makedirs(a.out, exist_ok=True)
     for x in r:
         f = os.path.abspath(os.path.join(a.out, x['path'].replace('/', '_') + '.json'))
