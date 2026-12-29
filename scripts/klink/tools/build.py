@@ -204,7 +204,11 @@ open(os.path.join(os.path.dirname(os.path.abspath(out)), 'checked.json'), 'w', e
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import specialty as _spcm
 _spc = json.dumps(_spcm.parse(os.path.abspath(os.path.join(root, '..', '..')))[0], ensure_ascii=False, separators=(',', ':')); spcv = hashlib.md5(_spc.encode()).hexdigest()[:8]
 open(os.path.join(os.path.dirname(os.path.abspath(out)), 'specialty.json'), 'w', encoding='utf-8').write(_spc)
-js = ['watch.js', 'icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'prepctx.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'triplog.js', 'co.js', 'events.js', 'check.js', 'trip2.js', 'trip3.js', 'trip4.js', 'ask.js', 'split.js', 'lite.js', 'trip5.js', 'trip6.js', 'trip7.js', 'mapview.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
+# 2026-12-29 K130 실제 길로 잰 시간(klink/way). tools/ways.py 가 만들어 둔 파일이 있는 지역만 알린다
+import hashlib as _hl
+_wd = os.path.join(os.path.dirname(os.path.abspath(sys.argv[2])), 'way'); _wf = sorted(f for f in (os.listdir(_wd) if os.path.isdir(_wd) else []) if f.endswith('.json'))
+_wayr = [f[:-5] for f in _wf if not f.endswith('-g.json') and f != 'inter.json']; _wayi = 'inter.json' in _wf; _wayv = _hl.md5(b''.join(open(os.path.join(_wd, f), 'rb').read() for f in _wf)).hexdigest()[:8] if _wf else '0'
+js = ['watch.js', 'icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'prepctx.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'triplog.js', 'co.js', 'events.js', 'check.js', 'trip2.js', 'trip3.js', 'trip4.js', 'ask.js', 'split.js', 'lite.js', 'trip5.js', 'trip6.js', 'trip7.js', 'way.js', 'mapview.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
 # 2026-12-23: 파일이 달라도 같은 이름을 두 번 만들면 화면이 통째로 안 뜬다 → 그 자리에서 멈춘다
 _seen = {}
 for _f in js:
@@ -259,7 +263,7 @@ html = f'''<!DOCTYPE html>
 <div id="k3boot" aria-hidden="true"><img src="/assets/brand/aroundtool-logo.webp" alt="어라운드툴" width="124" height="39"><i></i></div>
 {static}
 <script>(function(){{try{{var l=null;try{{l=(JSON.parse(localStorage.getItem('klink-v3')||'{{}}')||{{}}).lang}}catch(e){{}}if(!l&&!/^#course-/.test(location.hash)){{var n=(navigator.language||'en').toLowerCase();l=n.indexOf('zh')==0?'zh':n.indexOf('ja')==0?'ja':n.indexOf('ko')==0?'ko':'en'}}if(l&&l!=='ko'&&{_ivj}[l])document.write('<script src="/klink/i18n/'+l+'.js?v='+{_ivj}[l]+'"><\\/script>')}}catch(e){{}}}})();window.__PL_IV__={_ivj};</script>
-<script>window.__PLACES__={places};window.__EVENTS__={events};window.__GEO__={geo};window.__OV__={ov};window.__AROUND__=null;window.__SPOTREG__={json.dumps(spotreg)};window.__SPOTV__='{spotv}';window.__GEOV__='{geov}';window.__PLOV__='{plov}';window.__TRIPV__='{tripv}';window.__SPCV__='{spcv}';</script>
+<script>window.__PLACES__={places};window.__EVENTS__={events};window.__GEO__={geo};window.__OV__={ov};window.__AROUND__=null;window.__SPOTREG__={json.dumps(spotreg)};window.__WAYR__={json.dumps(_wayr)};window.__WAYV__='{_wayv}';window.__WAYI__={1 if _wayi else 0};window.__SPOTV__='{spotv}';window.__GEOV__='{geov}';window.__PLOV__='{plov}';window.__TRIPV__='{tripv}';window.__SPCV__='{spcv}';</script>
 ''' + '\n'.join(f'<script>\n{src(f)}\n</script>' for f in js) + '\n</body>\n</html>\n'
 # 2026-12-28 대표 컨펌 K80: 한 파일 2MB이던 것을 화면 글(첫 화면·검색에 보이는 부분)과 app/ 파일로 나눈다. 내용·순서는 그대로다.
 # 주소 뒤 ?v= 는 내용으로 만든 값이라, 바뀐 파일만 다시 받는다(sw.js).

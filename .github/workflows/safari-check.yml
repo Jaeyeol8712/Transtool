@@ -23,6 +23,7 @@ jobs:
       - name: 준비
         run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y > /dev/null && npm i --no-save playwright@1 > /dev/null && npx playwright install --with-deps webkit > /dev/null
       - name: 시험
+        shell: bash
         run: |
           python3 -m http.server 8770 > /dev/null 2>&1 &
           sleep 2

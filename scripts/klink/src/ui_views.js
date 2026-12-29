@@ -255,7 +255,7 @@ function panelPlan() {
   const rows = sc.rows, last = rows.length - 1;
   let tl = '';
   rows.forEach((o, k) => {
-    if (o.leg && o.leg.min) tl += `<div class="seg"><span></span><span class="rl"></span><div class="sg">${ICONS[MODE_ICON[o.leg.mode]] || ''}<span><b>${modeLabel(o.leg)} ${F.dur(o.leg.min)}</b>${o.leg.km ? ` · ${o.leg.km < 1 ? Math.round(o.leg.km * 1000) + 'm' : o.leg.km.toFixed(1) + 'km'}` : ''}</span></div></div>`;
+    if (o.leg && o.leg.min) tl += `<div class="seg"><span></span><span class="rl"></span><div class="sg">${ICONS[MODE_ICON[o.leg.mode]] || ''}<span><b>${modeLabel(o.leg)} ${F.dur(o.leg.min)}</b>${o.leg.km ? ` · ${o.leg.km < 1 ? Math.round(o.leg.km * 1000) + 'm' : o.leg.km.toFixed(1) + 'km'}` : ''}${o.leg.mode === 'walk' && o.leg.up >= 30 ? `<em class="wy-up">${esc(wyT().up(Math.round(o.leg.up / 5) * 5))}</em>` : ''}</span></div></div>`;
     const e = o.e, sp = !['place', 'meal'].includes(e.k), p = e.id ? PBY[e.id] : null;
     const tags = (o.flags || []).map(flagPill).join('') + (e.k === 'meal' ? `<span class="pill" style="background:#FFF1E3;color:#B5560F">${e.slot === 'dinner' ? T.dinner : T.lunch}</span>` : '');
     const sub = p ? `${esc(T.cats[p.c])} · ${F.dur(p.h * 60)}` : (e.k === 'transfer' ? `${T.mRail === modeLabel(o.leg || {}) ? '' : ''}${esc(rn(e.from))} → ${esc(rn(e.to))}` : '');

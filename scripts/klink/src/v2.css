@@ -1194,3 +1194,7 @@ g.pin.t6-on circle{fill:#FF5500!important}g.pin.t6-on text{fill:#fff!important}.
 .t7-lk{margin-left:auto;min-height:40px;padding:0 4px;border:0;background:none;color:#1D4ED8;font:inherit;font-size:var(--f4);font-weight:var(--w2);cursor:pointer}.t7-lk.b{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;margin:0 0 8px;padding:0 12px;border-radius:12px;background:#EAF0FF}.t7-lk.b svg{width:18px;height:18px}
 @media(prefers-reduced-motion:reduce){.t7-ln .on{transform:none}}
 .t7-hg>:last-child:nth-child(odd){grid-column:1/-1}
+/* 2026-12-29 K131~K133 실제 길·오르막·둘레 */
+.g-go{width:20px;height:20px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 2px 8px rgba(13,27,62,.4)}
+.wy-up{margin-left:6px;padding:1px 7px;border-radius:99px;background:#FFF1E8;color:#9A3412;font-style:normal;font-size:var(--f5);font-weight:var(--w2);white-space:nowrap}
+.wy-n{margin:12px 0 0}.wy-n ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.wy-n li{display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border-radius:99px;background:#F1F5FF;font-size:var(--f4);color:var(--ink)}.wy-n li svg{width:17px;height:17px;color:#1D4ED8;flex:none}.wy-n li b{font-weight:var(--w1);color:#1D4ED8}.wy-n li i{font-style:normal;font-size:var(--f5);color:#667085}.wy-n small{display:block;margin:6px 2px 0;font-size:var(--f5);color:#667085}

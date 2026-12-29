@@ -200,7 +200,8 @@ const MapSVG = (() => {
       if (d < .01) { dx = Math.cos(c * 2.4); dy = Math.sin(c * 2.4); d = 1; }
       const m = (28 - d) / 2, ux = dx / d, uy = dy / d; if (A.k !== 'stay') A.xy = [A.xy[0] - ux * m, A.xy[1] - uy * m]; B.xy = [B.xy[0] + ux * m * (A.k === 'stay' ? 2 : 1), B.xy[1] + uy * m * (A.k === 'stay' ? 2 : 1)];
     }
-    const line2 = [...data.map(d => d.xy), data[0].xy];
+    data[0].id0 = stay.id; const L2 = data.map((d, k) => { const e = data[(k + 1) % data.length], w = d === e ? null : wayLine({ id: d.id || d.id0, lat: d.lat, lng: d.lng }, { id: e.id || e.id0, lat: e.lat, lng: e.lng }, r); return [d.xy, ...(w && w.real ? w.xy.slice(1, -1).map(p => P(p[0], p[1])) : [])]; });   /* 2026-12-29 K131 실제 길 모양 */
+    const line2 = [...L2.flat(), data[0].xy]; if (wayHas(r) && !(WYG[r] && WYD[r])) { const c0 = ctx; Promise.all([wayLoad([r]), wayGeo([r])]).then(() => { if (mode === 'route' && ctx === c0 && WYG[r]) showRoute(plan, i, opts); }); }
     gPins.selectAll('path.route').datum(line2);
     const g = gPins.selectAll('g.pin').data(data).enter().append('g').attr('class', 'pin');
     g.filter(d => d.k === 'stay').each(function () { const s = d3.select(this); s.append('circle').attr('r', 14).attr('fill', '#141A2E').attr('stroke', '#fff').attr('stroke-width', 2.5); s.append('g').attr('transform', 'translate(-8,-8)').html(ICONS.house.replace('<svg ', '<svg width="16" height="16" color="#fff" ')); });
@@ -212,6 +213,8 @@ const MapSVG = (() => {
     place();
   }
 
+  /* K131 미리 보기: 길을 따라 점이 움직인다 */
+  function travel(xy, ms, c) { if (!proj || !gPins || xy.length < 2) return; const d = { xy: P(xy[0][0], xy[0][1]) }, g = gPins.append('g').attr('class', 'pin t6-goer').datum(d); g.append('circle').attr('r', 8).attr('fill', c).attr('stroke', '#fff').attr('stroke-width', 3); wayRun(xy, ms, q => { d.xy = P(q[0], q[1]); const [x, y] = tp(d.xy); g.attr('transform', `translate(${x},${y})`); }, () => g.remove()); }
   /* ---------- camera helpers ---------- */
   function focusOn(lat, lng, k) {
     if (!proj) return; const [x, y] = P(lng, lat), p = pads(); const cy = (p.t + p.h - p.b) / 2, cx = (p.l + p.w - p.r) / 2;
@@ -234,5 +237,5 @@ const MapSVG = (() => {
     const d = rings.map(rg => 'M' + rg.filter((_, i) => i % 2 === 0 || rg.length < 40).map(([x, y]) => `${((x - x0) * sc + ox).toFixed(1)} ${((y - y0) * sc + oy).toFixed(1)}`).join('L') + 'Z').join('');
     return (thumbs[r] = `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="${d}" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>`);
   }
-  return { thumb, mount, showKorea, showWorld, showRegion, showRoute, refresh, focusOn, zoomBy, onResize, get mode() { return mode; }, get host() { return host; } };
+  return { thumb, mount, showKorea, showWorld, showRegion, showRoute, travel, refresh, focusOn, zoomBy, onResize, get mode() { return mode; }, get host() { return host; } };
 })();
