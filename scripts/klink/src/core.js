@@ -662,7 +662,7 @@ function interRegion(a, b) {
 /* 2026-12-27 K70 대표 컨펌: 국내 여행에서 내 자동차로 오가기(S.trip.car). 시간은 직선거리로만 어림(도로 1.25배, 평균 85km/h, 여유 15분). 제주·울릉도는 차로 바로 갈 수 없어 그대로 둔다 */
 const ownCar = r => !!(S.trip.car && tripAir().home && r && REGIONS[r] && !REGIONS[r].fly && r !== 'ulleungdo');
 const inCar = r => !!(S.trip.car && r && REGIONS[r] && !isOv(r) && r !== 'ulleungdo' && tripAir().home);
-const carMin = (a, b) => Math.round((hav(a, b) * 0.88 + 15) / 5) * 5;
+const carMin = (a, b) => (typeof wayInter === 'function' && wayInter(a, b)) || Math.round((hav(a, b) * 0.88 + 15) / 5) * 5;
 // airport <-> a point inside region r
 function airportLeg(code, pt, r) {
   const ap = AIRPORTS[code];

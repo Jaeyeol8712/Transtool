@@ -40,7 +40,7 @@ function slotOf(o) { const e = o.e;
 function slotLbl(o, prev) {
   if (o.e.k === 'arrive' || o.e.k === 'depart') return hm(o.start);
   const s = slotOf(o); return prev && !['arrive', 'depart'].includes(prev.e.k) && slotOf(prev) === s ? '' : s; }
-const OWN_T = { ko: ['자동차', '기차·버스', '어떻게 가세요?', '통행료', '기름값', '시간은 거리로 어림했어요. 막히면 더 걸려요'], en: ['Car', 'Train or bus', 'How will you travel?', 'Tolls', 'Fuel', 'Time is estimated from distance. Traffic can add more'], zh: ['自驾', '火车·大巴', '怎么去？', '过路费', '油费', '时间按距离估算，堵车会更久'], ja: ['車', '列車・バス', '移動手段', '通行料', 'ガソリン代', '時間は距離からの目安です。渋滞で延びます'] };
+const OWN_T = { ko: ['자동차', '기차·버스', '어떻게 가세요?', '통행료', '기름값', '시간은 지도의 길로 계산했어요. 막히면 더 걸려요'], en: ['Car', 'Train or bus', 'How will you travel?', 'Tolls', 'Fuel', 'Time is estimated from map routes. Traffic can add more'], zh: ['自驾', '火车·大巴', '怎么去？', '过路费', '油费', '时间按地图道路估算，堵车会更久'], ja: ['車', '列車・バス', '移動手段', '通行料', 'ガソリン代', '時間は地図の道からの目安です。渋滞で延びます'] };
 const ownT = i => (OWN_T[S.lang] || OWN_T.en)[i];
 const isOwn = L => !!(L && L.mode === 'own');
 function modeLabel(leg) { if (isOwn(leg)) return ownT(0); const k = { walk: 'mWalk', subway: 'mSubway', taxi: 'mTaxi', car: 'mCar', rail: 'mRail', flight: 'mFlight', airport: 'mAirport' }[leg.mode];
@@ -255,7 +255,7 @@ function panelPlan() {
   const rows = sc.rows, last = rows.length - 1;
   let tl = '';
   rows.forEach((o, k) => {
-    if (o.leg && o.leg.min) tl += `<div class="seg"><span></span><span class="rl"></span><div class="sg">${ICONS[MODE_ICON[o.leg.mode]] || ''}<span><b>${modeLabel(o.leg)} ${F.dur(o.leg.min)}</b>${o.leg.km ? ` · ${o.leg.km < 1 ? Math.round(o.leg.km * 1000) + 'm' : o.leg.km.toFixed(1) + 'km'}` : ''}</span></div></div>`;
+    if (o.leg && o.leg.min) tl += `<div class="seg"><span></span><span class="rl"></span><div class="sg">${ICONS[MODE_ICON[o.leg.mode]] || ''}<span><b>${modeLabel(o.leg)} ${F.dur(o.leg.min)}</b>${o.leg.km ? ` · ${o.leg.km < 1 ? Math.round(o.leg.km * 1000) + 'm' : o.leg.km.toFixed(1) + 'km'}` : ''}${o.leg.mode === 'walk' && o.leg.up >= 30 ? `<em class="wy-up">${esc(wyT().up(Math.round(o.leg.up / 5) * 5))}</em>` : ''}</span></div></div>`;
     const e = o.e, sp = !['place', 'meal'].includes(e.k), p = e.id ? PBY[e.id] : null;
     const tags = (o.flags || []).map(flagPill).join('') + (e.k === 'meal' ? `<span class="pill" style="background:#FFF1E3;color:#B5560F">${e.slot === 'dinner' ? T.dinner : T.lunch}</span>` : '');
     const sub = p ? `${esc(T.cats[p.c])} · ${F.dur(p.h * 60)}` : (e.k === 'transfer' ? `${T.mRail === modeLabel(o.leg || {}) ? '' : ''}${esc(rn(e.from))} → ${esc(rn(e.to))}` : '');

@@ -75,6 +75,7 @@ ACT.aiAsk = async () => {
   let j = null;
   try { const res = await fetch(AI_API + '/ai/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, mbti: t ? t.mbti : '', today: ymd(new Date()), regions: regs }) }); j = res.ok ? await res.json() : null; } catch (e) {}
   if (!j || !REGIONS[j.region]) { aiLog({ q, src: 'fail' }); if (askRule(q)) return; S.ui.aiFail = 1; $$('.toast').forEach(x => x.remove()); renderPanel(); return; }
+  const RD = askRead(q); { const f = askFix(q, j.region); if (f !== j.region) { j.region = f; j.why = ''; } }   /* 2026-12-29 K134 빼 달라는 곳·출발지·거리는 우리가 한 번 더 본다 */
   const r = j.region, ov = isOv(r);
   // 날짜: 질문에 있으면 그대로, 기간만 있으면 지금 시작일에 맞춰, 없으면 지금 K링크 날짜 그대로(위쪽 날짜 칩에서 바꿀 수 있음)
   const hd = S.ui.hd;   /* 12-28 대표: 첫 화면에서 고른 날짜가 있으면 그 날짜로 */
@@ -83,10 +84,11 @@ ACT.aiAsk = async () => {
   const len = tripDates().length - 1;
   { const nq = nightsOf(q); if (nq != null) j.nights = nq; }   /* K99 */
   if (!hd && (j.start || j.nights != null)) S.trip.end = addDays(S.trip.start, j.nights != null ? Math.min(6, j.nights) : Math.min(6, Math.max(0, len)));
-  if (j.people) S.trip.people = j.people;
+  if (j.people || RD.people) S.trip.people = RD.people || j.people;
+  if (!ov && RD.home) { S.trip.arr = RD.home; S.trip.dep = RD.home; } if (RD.noCar || RD.rail) S.trip.car = 0; else if (!ov && RD.car) S.trip.car = 1; if (RD.easy) S.trip.easy = 1; if (RD.won) S.trip.money = RD.won;
   S.trip.kind = ov ? 'ov' : 'kr'; setKindTimes(S.trip, S.trip.kind); S.ui.scope = ov ? 'ov' : 'kr';
-  const A = { pace: mbPace(t), crowd: t ? t.crowd : 'mix', comp: j.comp || '', wish: j.wish || q.slice(0, 60), q };
-  S.aiAsk = A; S.aiAskWhy = j.why || '';
+  const A = { pace: RD.pace || mbPace(t), crowd: RD.quiet ? 'quiet' : t ? t.crowd : 'mix', comp: j.comp || '', wish: j.wish || q.slice(0, 60), q };
+  S.aiAsk = A; S.aiAskWhy = j.why || askSay(RD, r);
   const go2 = () => aiCourse(r, A);
   if (ov) ovLoad(go2); else go2();   // ovLoad 는 이미 받아 둔 상태면 바로 go2 를 부른다. 두 번 부르면 카드 없이 플래너로 들어가 버림(12-23 고침)
 };
@@ -148,7 +150,8 @@ const AI_WISH = [[/카페|커피|디저트/, p => p.c === 'cafe'], [/야경|밤|
 function aiPool(r, A, t, need, max) {
   const w = String(A.q || A.wish || ''), ws = w.split(/[\s,·]+/).map(x => x.replace(/(에서|이랑|랑|하고|으로|로|을|를|이|가|은|는|에|도|과|와)$/, '')).filter(x => x.length > 1 && !/^(여행|코스|가고|싶어|싶어요|추천|혼자|부모님|아이|친구|\d박|\d일|\d박\d일)$/.test(x) && x !== rn(r));
   const hit = p => ws.some(x => (p.n.ko + ' ' + (p.d.ko || '')).includes(x)) || AI_WISH.some(([re, f]) => re.test(w) && f(p)), like = p => t ? mbtiW(t, p) : 0;
-  const L = PLACES.filter(p => p.r === r && !p.far && !p.shop).map((p, i) => ({ p, i, h: hit(p) ? 1 : 0, ok: factOk(p.id) ? 1 : 0, m: like(p) })).sort((a, b) => b.h - a.h || b.ok - a.ok || b.m - a.m || a.i - b.i);
+  const RD = askRead(w), no = p => !RD.must.includes(p.id) && RD.notW.some(x => ASK_M[x](p));   /* 2026-12-29 K134 '산 말고'는 산을 보내지 않는다 */
+  const L = PLACES.filter(p => p.r === r && (!p.far || RD.must.includes(p.id)) && !p.shop && !no(p)).map((p, i) => ({ p, i, h: hit(p) ? 1 : 0, ok: factOk(p.id) ? 1 : 0, m: like(p) })).sort((a, b) => b.h - a.h || b.ok - a.ok || b.m - a.m || a.i - b.i);
   const few = L.filter(x => x.ok).length >= need * 2; let n = 0;
   return L.filter(x => !few || x.ok || x.h || n++ < 6).slice(0, max).map(x => x.p);
 }

@@ -140,7 +140,7 @@ ACT.settle = () => { const t = t2(), n = whoL(), x = settle(), w = v => S.lang =
 { const _ot = openTaxi; openTaxi = function () { const r = _ot.apply(this, arguments), m = $('.scrim .modal'); if (m) m.classList.add('t2-big'); track('klink_local_name', {}); return r; }; }
 
 /* ---------- K85 덜 걷기 ---------- */
-const walkKm = i => scheduleDay(S.plan, i).rows.reduce((a, o) => a + (o.leg && o.leg.mode === 'walk' ? (o.leg.km || 0) * 1.25 : 0), 0);
+const walkKm = i => scheduleDay(S.plan, i).rows.reduce((a, o) => a + (o.leg && o.leg.mode === 'walk' ? (o.leg.km || 0) * (o.leg.way ? 1 : 1.25) : 0), 0);
 ACT.easyWalk = () => { const i = S.ui.day, t = t2(), a = walkKm(i), back = undoSnap(), on = !S.trip.easy; S.trip.easy = on ? 1 : 0; const b = walkKm(i); if (on && a - b < .1) { S.trip.easy = 0; toast(t.easyN); return; } persist(); reDraw(); track('klink_easy_walk', { on }); undoBar(on ? `${t.easyD(kmT(a), kmT(b))}` : t.easyU, () => { S.trip.easy = on ? 0 : 1; back(); }); };
 
 /* ---------- K86 인터넷 없이 보기: 지금 일정을 글자와 약도만 있는 한 쪽으로 만들어 저장소(cache)에 넣는다 ---------- */

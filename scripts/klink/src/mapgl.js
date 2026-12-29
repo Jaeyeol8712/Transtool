@@ -57,7 +57,8 @@ const MapGL = (() => {
     m.addLayer({ id: 'dist-fill', type: 'fill', source: 'dist', paint: { 'fill-color': ['case', ['get', 'on'], '#2443E8', ['get', 'saved'], '#FF4F7B', '#2443E8'], 'fill-opacity': ['case', ['get', 'on'], 0.1, ['get', 'saved'], 0.06, 0.035] } });
     m.addLayer({ id: 'dist-line', type: 'line', source: 'dist', paint: { 'line-color': ['case', ['get', 'on'], '#2443E8', '#7F92EE'], 'line-width': ['case', ['get', 'on'], 2.2, 1.3], 'line-opacity': 0.7, 'line-dasharray': [3, 2] } });
     m.addLayer({ id: 'route-case', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-width': 8, 'line-opacity': 0.9 } });
-    m.addLayer({ id: 'route-line', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'c'], 'line-width': 4.5 } });
+    m.addLayer({ id: 'route-dash', type: 'line', source: 'route', filter: ['==', ['get', 's'], 1], layout: { 'line-cap': 'butt', 'line-join': 'round' }, paint: { 'line-color': ['get', 'c'], 'line-width': 3.5, 'line-dasharray': [1.6, 1.4] } });
+    m.addLayer({ id: 'route-line', type: 'line', source: 'route', filter: ['!=', ['get', 's'], 1], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'c'], 'line-width': 4.5 } });
   }
   // 지도 글자: 고른 언어 이름이 있는 것만 보여 준다(외국어 글자가 잔뜩 깔리지 않게).
   // 한국 지도를 한국어로 볼 때는 원래 이름(한글)을 쓰고, 영어는 로마자 이름으로 채운다. 나라·도시 이름만 예외로 로마자를 보탠다.
@@ -202,6 +203,8 @@ const MapGL = (() => {
       const mk = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([lng, lat]).addTo(inst.map); inst.cl.push(mk);
     }
   }
+  /* K131 미리 보기: 길을 따라 점이 움직인다 */
+  function travel(xy, ms, c) { if (!I || !I.map || xy.length < 2) return; const el = mkEl('div', 'g-go', ''); el.style.setProperty('--c', c); const mk = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(xy[0]).addTo(I.map); I.markers.push(mk); wayRun(xy, ms, q => mk.setLngLat(q), () => mk.remove()); }
   function refresh(opts) { Object.assign(ctx, opts || {}); if (mode === 'region' && I) run(inst => draw(inst, ctx.r, false)); }
 
   /* ---------- 날짜별 동선 ---------- */
@@ -211,7 +214,7 @@ const MapGL = (() => {
       const day = plan.days[i], r = day.r, sc = scheduleDay(plan, i), stay = STAY_BY[plan.stays[r]], col = LINE[i % LINE.length];
       const pts = [{ k: 'stay', lat: stay.lat, lng: stay.lng }];
       sc.rows.forEach(o => { const id = o.e.id; if (id && PBY[id].r === r) pts.push({ k: o.e.k, id, n: o.num, lat: PBY[id].lat, lng: PBY[id].lng }); });
-      inst.map.getSource('route').setData({ type: 'Feature', properties: { c: col }, geometry: { type: 'LineString', coordinates: [...pts, pts[0]].map(p => [p.lng, p.lat]) } });
+      pts[0].id = stay.id; const put = () => { try { inst.map.getSource('route').setData(wayFC(pts, r, col)); } catch (e) {} }; put(); if (wayHas(r) && !(WYG[r] && WYD[r])) { const c0 = ctx; Promise.all([wayLoad([r]), wayGeo([r])]).then(() => { if (mode === 'route' && ctx === c0) put(); }); }
       marker(inst, stay.lng, stay.lat, mkEl('div', 'g-stay', `${ICONS.house}<span class="lb">${esc(sn(stay.id))}</span>`), 'center');
       for (const p of pts.slice(1)) {
         const el = mkEl('button', 'g-num' + (p.k === 'meal' ? ' meal' : ''), `<b style="--c:${col}">${p.n || ''}</b><span class="lb">${esc(pn(p.id))}</span>`, () => selectPlace(p.id));
@@ -237,7 +240,7 @@ const MapGL = (() => {
     if (!I) return; run(inst => { set3dRaw(inst, on);
       inst.map.easeTo({ pitch: on ? 55 : 0, zoom: on ? Math.max(inst.map.getZoom(), 15) : inst.map.getZoom(), padding: pads(), duration: 800 }); });
   }
-  return { STYLE, restyle, glOK, mount, showKorea, showWorld, showRegion, showRoute, refresh, focusOn, zoomBy, onResize, set3d, gl: true,
+  return { STYLE, restyle, glOK, mount, showKorea, showWorld, showRegion, showRoute, travel, refresh, focusOn, zoomBy, onResize, set3d, gl: true,
     get mode() { return mode; }, get host() { return I && I.el; } };
 })();
 

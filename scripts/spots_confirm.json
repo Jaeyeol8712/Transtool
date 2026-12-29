@@ -1,4 +1,16 @@
 {
+ "ad_dosan": {
+  "facts": {
+   "hours": "2~10월 09:00~18:00, 11~1월 09:00~17:00 (입장 마감 30분 전), 정기 휴무 없음"
+  },
+  "src": [
+   [
+    "안동 도산서원 공식 안내",
+    "https://www.andong.go.kr/dosanseowon/main.do"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
  "asan_jijunghae": {
   "facts": {
    "stay": "약 1시간",
@@ -58,6 +70,18 @@
    "1월 1일과 설·추석 당일에도 쉽니다."
   ]
  },
+ "bp_takasaki": {
+  "facts": {
+   "hours": "09:00~17:00 (입장 마감 16:30) · 연중무휴"
+  },
+  "src": [
+   [
+    "다카사키야마 자연동물원 공식 안내",
+    "https://www.takasakiyama.jp/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
  "busan_millak_park": {
   "facts": {
    "stay": "약 1시간",
@@ -76,6 +100,18 @@
   "k": 1,
   "one": "광안리해수욕장 옆 바닷가 공원입니다. 광안대교 야경이 보입니다.",
   "tips": []
+ },
+ "busan_sea_life_busan": {
+  "facts": {
+   "hours": "평일 10:00~19:00, 주말·공휴일 20:00까지 (1시간 전 입장 마감)"
+  },
+  "src": [
+   [
+    "씨라이프 부산아쿠아리움 공식 안내",
+    "https://www.visitsealife.com/busan/"
+   ]
+  ],
+  "checked": "2026-12-29"
  },
  "cb_ayala": {
   "facts": {
@@ -133,6 +169,18 @@
   "tips": [
    "요로즈야는 화요일에 쉽니다."
   ]
+ },
+ "fk_hakata_machiya": {
+  "facts": {
+   "hours": "10:00~18:00 (입장 마감 17:30) · 넷째 월요일 휴관(공휴일이면 다음 평일)"
+  },
+  "src": [
+   [
+    "하카타 마치야 향토관 공식 안내",
+    "https://hakatamachiya.com/"
+   ]
+  ],
+  "checked": "2026-12-29"
  },
  "fk_kyuhaku": {
   "facts": {
@@ -195,6 +243,30 @@
   ],
   "checked": "2026-12-27"
  },
+ "fk_uminonakamichi": {
+  "facts": {
+   "hours": "11~2월 09:30~17:00, 3~10월 09:30~17:30 · 화요일 휴원(겨울·6~7월·9월) · 12/31·1/1 휴원"
+  },
+  "src": [
+   [
+    "우미노나카미치 해변공원 공식 안내",
+    "https://uminaka-park.jp/guide/open-hour/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "gangneung_haslla_art_world": {
+  "facts": {
+   "hours": "09:00~18:00 · 연중무휴"
+  },
+  "src": [
+   [
+    "하슬라아트월드 공식 안내",
+    "https://www.museumhaslla.com"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
  "gn_gyeongpoho": {
   "facts": {
    "stay": "약 1시간",
@@ -232,6 +304,42 @@
   "k": 1,
   "one": "기차역 바로 앞에 바다가 펼쳐지는 곳입니다. 해돋이 명소입니다.",
   "tips": []
+ },
+ "gp_petitefrance": {
+  "facts": {
+   "hours": "09:00~18:00 (계절·날씨에 따라 폐장 시간 바뀜), 연중무휴"
+  },
+  "src": [
+   [
+    "쁘띠프랑스 공식 안내",
+    "http://www.pfcamp.com/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "gwangju_artmuseum": {
+  "facts": {
+   "hours": "10:00~18:00 · 월요일, 1월 1일, 설·추석 당일 휴관"
+  },
+  "src": [
+   [
+    "광주시립미술관 공식 안내",
+    "https://gjartmuse.jeonnam-gwangju.go.kr/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "gyeongju_bunhwangsa_temple": {
+  "facts": {
+   "hours": "겨울(11~3월) 09:00~17:00, 4~10월 17:30까지 · 연중무휴"
+  },
+  "src": [
+   [
+    "분황사 공식 안내",
+    "http://www.bunhwangsa.org"
+   ]
+  ],
+  "checked": "2026-12-29"
  },
  "gyeongju_yangdong": {
   "facts": {
@@ -317,6 +425,30 @@
   ],
   "checked": "2026-12-28"
  },
+ "hongkong_hong_kong_palace": {
+  "facts": {
+   "hours": "월·수·목·일 10:00~18:00, 금·토·공휴일 10:00~20:00 · 화요일 휴관(공휴일 제외) · 설날과 다음 날 휴관"
+  },
+  "src": [
+   [
+    "홍콩 고궁박물관 공식 안내",
+    "https://www.hkpm.org.hk/en/home"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "incheon_incheon_national_maritime": {
+  "facts": {
+   "hours": "10:00~18:00 (입장 마감 17:30) · 월요일·1월 1일·설·추석 당일 휴무"
+  },
+  "src": [
+   [
+    "국립인천해양박물관 공식 안내",
+    "https://www.inmm.or.kr/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
  "incheon_wolmido": {
   "facts": {
    "stay": "약 1시간 30분",
@@ -380,6 +512,18 @@
    "주차는 처음 30분 무료, 1시간 2,000원입니다."
   ]
  },
+ "jj_seongsan": {
+  "facts": {
+   "hours": "11~2월 06:00~18:00 · 3·4·9·10월 05:00~19:00 · 5~8월 04:30~20:00 · 매달 첫째 월요일 휴무(공휴일이면 다음 날)"
+  },
+  "src": [
+   [
+    "성산일출봉 공식 안내",
+    "https://visitjeju.net/en/detail/view?contentsid=CONT_000000000500349"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
  "jn_hyanggyo": {
   "facts": {
    "stay": "약 45분",
@@ -400,6 +544,78 @@
   "tips": [
    "월요일이 공휴일이면 다음 날 쉽니다."
   ]
+ },
+ "kb_nunobiki": {
+  "facts": {
+   "hours": "09:30~17:15 (내려오는 막차 16:45) · 허브원 10:00~17:00 (가든 입장 마감 16:30)"
+  },
+  "src": [
+   [
+    "누노비키 허브원·로프웨이 공식 안내",
+    "https://www.kobeherb.com/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "kb_tower": {
+  "facts": {
+   "hours": "09:00~23:00 · 연중무휴 (점검·대관 날 제외)"
+  },
+  "src": [
+   [
+    "고베 포트 타워 공식 안내",
+    "https://www.kobe-port-tower.com/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "ky_ginkakuji": {
+  "facts": {
+   "hours": "3~11월 08:30~17:00, 12~2월 09:00~16:30"
+  },
+  "src": [
+   [
+    "은각사 공식 안내",
+    "https://www.shokoku-ji.jp/ginkakuji/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "ky_kenninji": {
+  "facts": {
+   "hours": "10:00~17:00 (접수 마감 16:30)"
+  },
+  "src": [
+   [
+    "겐닌지 공식 안내",
+    "https://www.kenninji.jp/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "ky_kodaiji": {
+  "facts": {
+   "hours": "09:00~17:30 (접수 마감 17:00) · 밤 특별 관람 때는 22:00까지"
+  },
+  "src": [
+   [
+    "고다이지 공식 안내",
+    "https://www.kodaiji.com/haikan.html"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "ky_uji": {
+  "facts": {
+   "hours": "08:45~17:30 (접수 마감 17:15) · 봉황당 안은 따로 접수"
+  },
+  "src": [
+   [
+    "우지 뵤도인 공식 안내",
+    "https://www.byodoin.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29"
  },
  "muju_bandi": {
   "facts": {
@@ -531,6 +747,54 @@
    "월요일이 공휴일이면 다음 날 쉽니다. 설·추석 당일도 쉽니다."
   ]
  },
+ "my_castle": {
+  "facts": {
+   "hours": "천수 09:00~17:00 (8월 ~17:30, 12~1월 ~16:30, 입장 마감 30분 전). 로프웨이 08:30~17:30 · 12월 셋째 수요일 휴무"
+  },
+  "src": [
+   [
+    "마쓰야마성 공식 안내",
+    "https://www.matsuyamajo.jp/guide/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "ng_inuyama": {
+  "facts": {
+   "hours": "09:00~17:00 (입장 마감 16:30) · 12/29~12/31 휴무"
+  },
+  "src": [
+   [
+    "이누야마성 공식 안내",
+    "https://inuyama-castle.jp/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "ng_scmaglev": {
+  "facts": {
+   "hours": "10:00~17:30 (입장 마감 17:00) · 화요일 휴관(공휴일이면 다음 날)"
+  },
+  "src": [
+   [
+    "리니어·철도관 공식 안내",
+    "https://museum.jr-central.co.jp/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "ng_toyota": {
+  "facts": {
+   "hours": "09:30~17:00 (입장 마감 16:30) · 월요일 휴관(공휴일이면 다음 날) · 연말연시 휴관"
+  },
+  "src": [
+   [
+    "도요타 산업기술기념관 공식 안내",
+    "https://www.tcmit.org/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
  "ok_american": {
   "facts": {
    "hours": "가게마다 다름 · 관광안내소 09:00~18:00",
@@ -593,6 +857,54 @@
   "tips": [
    "골목 도로는 일방통행이라 차로 가면 위치를 미리 확인하세요."
   ]
+ },
+ "okinawa_fukushuen_garden": {
+  "facts": {
+   "hours": "09:00~21:00 · 수요일 휴원(공휴일이면 다음 날)"
+  },
+  "src": [
+   [
+    "후쿠슈엔 공식 안내",
+    "https://www.fksn-okinawa.jp/about/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "okinawa_okinawa_prefectural_museum": {
+  "facts": {
+   "hours": "09:00~18:00 (입장 마감 17:30) · 월요일 휴관(공휴일이면 다음 평일)"
+  },
+  "src": [
+   [
+    "오키나와 현립박물관·미술관 공식 안내",
+    "https://okimu.jp/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "os_harukas": {
+  "facts": {
+   "hours": "09:00~22:00 · 연중무휴"
+  },
+  "src": [
+   [
+    "아베노 하루카스 300 공식 안내",
+    "https://www.abenoharukas-300.jp/service/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "qd_beer": {
+  "facts": {
+   "hours": "1~4월 08:30~17:30 (입장 마감 16:30), 5~6월 08:00~18:30 (입장 마감 17:30), 9~10월 08:00~18:30"
+  },
+  "src": [
+   [
+    "칭다오 맥주 박물관 공식 안내",
+    "https://www.tsingtaomuseum.com/"
+   ]
+  ],
+  "checked": "2026-12-29"
  },
  "sc_yongsan": {
   "facts": {
@@ -703,6 +1015,18 @@
    "어린이는 동물원 S$34, 나이트 사파리 S$41입니다."
   ]
  },
+ "sp_shiroi": {
+  "facts": {
+   "hours": "10:00~17:00 (유료 구역 입장 마감 15:30) · 날마다 다르니 방문 전 확인 · 1/1~1/2 휴업"
+  },
+  "src": [
+   [
+    "시로이 코이비토 파크 공식 안내",
+    "https://www.shiroikoibitopark.jp/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
  "taebaek_cheoram": {
   "facts": {
    "stay": "약 1시간",
@@ -722,6 +1046,54 @@
   "one": "옛 탄광촌의 상가 건물을 남겨 전시 공간으로 쓰는 마을입니다.",
   "tips": []
  },
+ "tk_rikugien": {
+  "facts": {
+   "hours": "09:00~17:00 (입장 마감 16:30) · 12/29~1/1 휴원"
+  },
+  "src": [
+   [
+    "리쿠기엔 공식 안내",
+    "https://www.tokyo-park.or.jp/park/rikugien/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "tokyo_koishikawa_korakuen": {
+  "facts": {
+   "hours": "09:00~17:00 (입장 마감 16:30) · 12/29~1/1 휴원"
+  },
+  "src": [
+   [
+    "고이시카와 고라쿠엔 공식 안내",
+    "https://www.tokyo-park.or.jp/park/koishikawakorakuen/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "tp_cks": {
+  "facts": {
+   "hours": "09:00~18:00 · 공원은 05:00~24:00 · 설 전날·설날·2/28 등 휴관"
+  },
+  "src": [
+   [
+    "중정기념당 공식 안내",
+    "https://www.cksmh.gov.tw/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "tp_longshan": {
+  "facts": {
+   "hours": "06:00~22:00 (입장 마감 21:45) · 연중무휴 (명절은 따로 안내)"
+  },
+  "src": [
+   [
+    "룽산사 공식 안내",
+    "https://www.lungshan.org.tw/ko/visit"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
  "ty_jungang": {
   "facts": {
    "hours": "가게마다 다름 · 쉬는 날도 가게마다 다름",
@@ -734,6 +1106,18 @@
    ]
   ],
   "checked": "2026-12-28"
+ },
+ "ty_luge": {
+  "facts": {
+   "hours": "10:00~18:00 (표는 17:40까지, 계절·날씨에 따라 다름) · 연중무휴"
+  },
+  "src": [
+   [
+    "스카이라인 루지 통영 공식 안내",
+    "https://tongyeong.skylineluge.kr/visiting-us/open-hours/"
+   ]
+  ],
+  "checked": "2026-12-29"
  },
  "ys_market": {
   "facts": {
