@@ -27,7 +27,7 @@ const run = (at = 0) => p.evaluate(at => { const box = document.querySelector('.
 const read = () => p.evaluate(() => { const box = document.querySelector('.at-tool, main .app'), R = box.querySelector('.result') || box.querySelector('.col-r') || box; return R.getClientRects().length ? R.innerText : ''; });
 let ok = 0, no = [];
 for (const [c, V, A, at = 0] of CASES) { await p.goto(`http://localhost:8765/${c}_calculator.html`); for (const k in V) { const t = await p.$eval('#' + k, e => e.tagName); t === 'SELECT' ? await p.selectOption('#' + k, String(V[k])[0] === '#' ? { index: +V[k].slice(1) } : String(V[k])) : await p.fill('#' + k, String(V[k])); } await run(at); await p.waitForTimeout(80);
-  for (const k in A) { if (A[k] == null) continue; const g = await p.$eval(k[0] === '.' ? k : '#' + k, e => e.textContent); const n = +((/-?[\d,]+(?:\.\d+)?/.exec(g) || ['NaN'])[0].replace(/,/g, '')); if (Math.abs(n - A[k]) <= 1) ok++; else no.push(`${c} ${k}: ${g} ≠ ${A[k]}`); } }
+  for (const k in A) { if (A[k] == null) continue; const g = await p.$eval(k[0] === '.' ? k : '#' + k, e => e.textContent); const n = +((/[은는] (-?[\d,]+(?:\.\d+)?)%?입니다/.exec(g) || /(-?[\d,]+(?:\.\d+)?)/.exec(g) || [0, 'NaN'])[1].replace(/,/g, '')); if (Math.abs(n - A[k]) <= 1) ok++; else no.push(`${c} ${k}: ${g} ≠ ${A[k]}`); } }
 console.log(`정답 맞춰 보기: 맞음 ${ok}, 틀림 ${no.length}`, no);
 if (process.argv[2] === 'fast') { await b.close(); process.exit(no.length ? 1 : 0); }
 const L = fs.readdirSync('.').filter(x => /_(calculator|converter)\.html$/.test(x) && !/http-equiv="refresh"/.test(fs.readFileSync(x, 'utf8')) && (!process.argv[2] || x >= process.argv[2])), W = []; let n = 0; const odd = t => /NaN|undefined|Infinity|∞|\[object|null/.exec(t);

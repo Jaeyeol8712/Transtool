@@ -23,25 +23,24 @@
  <input id="p1_pct" placeholder="%" style="margin-bottom:0; min-width:0; flex:1 1 0;" type="number"/> <span style="white-space:nowrap">%는?</span>
  <button onclick="calcP1()" style="flex:1 1 100%; padding:12px;">계산</button>
 </div>
-<div id="res1" style="color:var(--primary); font-weight:700; margin-bottom:24px;"></div>
+<div id="res1" role="status" aria-live="polite" style="font-size:1.1rem; color:var(--primary); font-weight:700; margin-bottom:24px;"></div>
 <p style="font-weight:600; margin-bottom:10px; font-size:0.95rem; color:var(--text);">일부는 전체의 몇 %일까요?</p>
 <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
 <input id="p2_total" placeholder="전체" style="margin-bottom:0; min-width:0; flex:1 1 0;" type="number"/> 중 
  <input id="p2_part" placeholder="일부" style="margin-bottom:0; min-width:0; flex:1 1 0;" type="number"/> <span style="white-space:nowrap">은(는)?</span>
  <button onclick="calcP2()" style="flex:1 1 100%; padding:12px;">계산</button>
 </div>
-<div id="res2" style="color:var(--primary); font-weight:700; margin-top:12px;"></div>
+<div id="res2" role="status" aria-live="polite" style="font-size:1.1rem; color:var(--primary); font-weight:700; margin-top:12px;"></div>
 <script>
- function calcP1(){
- const t = parseFloat(document.getElementById('p1_total').value);
- const p = parseFloat(document.getElementById('p1_pct').value);
- if(t && p) document.getElementById('res1').textContent = '= ' + (t * (p/100)).toLocaleString();
+ function pNum(n){ return (Math.round(n*10000)/10000).toLocaleString('ko-KR',{maximumFractionDigits:4}); }
+ function pJosa(n){ return /[013678]$/.test(pNum(n)) ? '은' : '는'; }
+ function pSay(id, ids, make){
+ var v = ids.map(function(x){ return parseFloat(document.getElementById(x).value); }), i = v.findIndex(isNaN), o = document.getElementById(id);
+ if(i >= 0){ o.textContent = '빈칸에 숫자를 넣어 주세요.'; document.getElementById(ids[i]).focus(); return; }
+ o.textContent = make(v[0], v[1]);
  }
- function calcP2(){
- const t = parseFloat(document.getElementById('p2_total').value);
- const p = parseFloat(document.getElementById('p2_part').value);
- if(t && p) document.getElementById('res2').textContent = '= ' + ((p/t)*100).toFixed(2) + ' %';
- }
+ function calcP1(){ pSay('res1', ['p1_total','p1_pct'], function(t,p){ return pNum(t) + '의 ' + pNum(p) + '%는 ' + pNum(t*p/100) + '입니다.'; }); }
+ function calcP2(){ pSay('res2', ['p2_total','p2_part'], function(t,p){ return t === 0 ? '전체가 0이면 계산할 수 없습니다.' : pNum(t) + ' 중 ' + pNum(p) + pJosa(p) + ' ' + pNum(p/t*100) + '%입니다.'; }); }
  </script>
 </section>
 <p class="at-embed-credit">계산기 제공 <a href="https://www.aroundtool.com/percent_calculator.html?utm_source=embed&amp;utm_campaign=percent_calculator" target="_blank" rel="noopener">어라운드툴 퍼센트 계산기</a></p>
