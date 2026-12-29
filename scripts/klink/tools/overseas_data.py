@@ -182,7 +182,7 @@ P ky_sannenzaka shop 34.9960 135.7810 1 | 산넨자카·니넨자카||Sannenzaka
 P ky_kodaiji palace 35.0003 135.7806 1 | 고다이지|高台寺|Kodaiji Temple|高台寺 | 대나무숲 정원 절 | Temple with bamboo garden
 P ky_yasaka palace 35.0036 135.7783 0.5 | 야사카 신사|八坂神社|Yasaka Shrine|八坂神社 | 기온 입구 신사 | Shrine at the head of Gion
 P ky_philosopher nature 35.0251 135.7962 1 | 철학의 길|哲学之道|Philosopher's Path|哲学の道 | 수로 따라 벚꽃 산책로 | Canal-side cherry walk
-P ky_ginkakuji palace 35.0269 135.7984 1 | 은각사|银阁寺|Ginkaku-ji|銀閣寺 | 모래 정원 절 | Temple with a sand garden
+P ky_ginkakuji palace 35.0269 135.7984 1 o=9-16.5 | 은각사|银阁寺|Ginkaku-ji|銀閣寺 | 모래 정원 절 | Temple with a sand garden
 P ky_nanzenji palace 35.0111 135.7921 1 | 난젠지|南禅寺|Nanzen-ji|南禅寺 | 붉은 벽돌 수로각 절 | Temple with a brick aqueduct
 P ky_kenninji palace 35.0003 135.7737 0.75 | 겐닌지|建仁寺|Kennin-ji|建仁寺 | 풍신뇌신도·쌍룡 천장 | Wind and thunder gods screen
 P ky_heian palace 35.0161 135.7829 0.75 | 헤이안 신궁|平安神宫|Heian Shrine|平安神宮 | 큰 붉은 도리이 | Giant red torii gate
@@ -233,7 +233,7 @@ P ky_kiyamachi food 35.0100 135.7705 1 eve | 기야마치 거리||Kiyamachi|木�
 P ky_ramenkoji food 34.9850 135.7590 1 lunch | 교토 라멘 고지||Kyoto Ramen Koji|京都拉麺小路 | 교토역 빌딩 10층 라멘 가게 모음 | Ramen shops on the 10th floor of Kyoto Station
 P ky_kawaramachi shop 35.0037 135.7682 1.5 | 시조 가와라마치||Shijo Kawaramachi|四条河原町 | 백화점이 모인 교토 번화가 | Kyoto's main shopping crossroads
 P ky_teramachi shop 35.0050 135.7677 1 | 데라마치·신쿄고쿠 상점가||Teramachi & Shinkyogoku|寺町・新京極 | 지붕 덮인 상점가 | Covered shopping arcades
-P ky_station shop 34.9867 135.7585 1.5 | 교토역 빌딩||Kyoto Station Building|京都駅ビル | 역과 백화점·식당가가 한 건물 | Station building with department store and restaurants
+P ky_station shop 34.9867 135.7585 1.5 o=10-22 | 교토역 빌딩||Kyoto Station Building|京都駅ビル | 역과 백화점·식당가가 한 건물 | Station building with department store and restaurants
 P ky_nijo palace 35.0140 135.7485 1.5 | 니조성|二条城|Nijo Castle|二条城 | 쇼군의 성 · 꾀꼬리 마루 | Shogun's castle with nightingale floors
 P ky_sanjusangendo palace 34.9891 135.7717 0.75 | 산주산겐도|三十三间堂|Sanjusangen-do|三十三間堂 | 천 개의 관음상 | Hall of 1,001 Kannon statues
 P ky_toji palace 34.9819 135.7498 0.75 | 도지|东寺|To-ji Temple|東寺 | 일본 최고 목조 오층탑 | Japan's tallest wooden pagoda
@@ -517,7 +517,7 @@ Z kg_z1 | 시내 | City centre
 P kg_tenmonkan shop 31.5907 130.5553 1.25 | 덴몬칸||Tenmonkan|天文館 | 아케이드 번화가 | Covered downtown arcades
 P kg_shiroyama night 31.5975 130.5497 0.75 eve | 시로야마 전망대||Shiroyama Observatory|城山展望台 | 시내와 사쿠라지마가 보이는 전망대 | Lookout over the city and Sakurajima
 P kg_tenmonkan_food food 31.5901 130.5546 1 | 덴몬칸 시로쿠마·흑돼지|天文馆白熊刨冰|Tenmonkan Shirokuma & Kurobuta|天文館しろくま | 빙수 시로쿠마와 흑돼지 | Shirokuma shaved ice and black pork
-P kg_aquarium fun 31.5960 130.5648 1.5 | 가고시마 수족관|鹿儿岛水族馆|Kagoshima City Aquarium|いおワールドかごしま水族館 | 고래상어가 있는 항구 수족관 | Harbour aquarium with a whale shark
+P kg_aquarium fun 31.5960 130.5648 1.5 o=9.5-18 | 가고시마 수족관|鹿儿岛水族馆|Kagoshima City Aquarium|いおワールドかごしま水族館 | 고래상어가 있는 항구 수족관 | Harbour aquarium with a whale shark
 P kg_shiroyama_food food 31.5847 130.5435 1 | 가고시마 중앙역 주변 먹거리|鹿儿岛中央站美食|Kagoshima-Chuo Food Streets|鹿児島中央駅グルメ | 역 앞 골목 이자카야 | Izakaya lanes by the station
 P kg_reimeikan palace 31.5986 130.5545 1 | 레이메이칸 (가고시마 역사박물관)|黎明馆|Reimeikan Museum|黎明館 | 성터 역사 박물관 | History museum on castle grounds
 P kg_kurobuta food 31.5901 130.5546 1 | 가고시마 흑돼지 샤브샤브|黑猪涮锅|Kagoshima Kurobuta Shabu|黒豚しゃぶしゃぶ | 흑돼지 전골 | Black pork hot pot
@@ -948,7 +948,7 @@ P hn_mua nature 20.2287 105.9352 1.5 | 무아 동굴 전망대|舞洞|Hang Mua V
 P hanoi_hoa_lu_ancient palace 20.2823 105.9034 1.5 | 호아루 고도|华闾古都|Hoa Lu Ancient Capital|古都ホアルー | 닌빈의 10세기 옛 도읍 | 10th-century capital in Ninh Binh
 P hanoi_bai_dinh_pagoda palace 20.2769 105.8628 2 | 바이딘 사원|拜顶寺|Bai Dinh Pagoda|バイディン寺 | 닌빈의 거대한 불교 사원 | Vast Buddhist complex in Ninh Binh
 Z hn_z4 | 하롱베이 | Ha Long Bay
-P hn_halong nature 20.9101 107.1839 6 | 하롱베이||Ha Long Bay| | 섬 사이를 도는 크루즈 · 차 약 2시간 30분 | Cruise among limestone islands, about 2.5 h by car
+P hn_halong nature 20.9101 107.1839 6 o=6.5-18.5 | 하롱베이||Ha Long Bay| | 섬 사이를 도는 크루즈 · 차 약 2시간 30분 | Cruise among limestone islands, about 2.5 h by car
 
 C hochiminh vn 10.7769 106.7009 0 330 | 호치민|胡志明市|Ho Chi Minh City|ホーチミン | 시장과 프랑스풍 건물, 근교 투어 | Markets, colonial buildings and day tours
 A SGN 10.8188 106.6520 40 | 떤선녓공항|新山一机场|Tan Son Nhat (SGN)|タンソンニャット空港
@@ -2484,7 +2484,7 @@ S sh2_stay_beach 33.6800 135.3400 | 시라라하마 해변 주변|白良浜周�
 S sh2_stay_station 33.6650 135.3800 | 시라하마역 주변|白滨站|Shirahama Station|白浜駅周辺 | 기차 이용 | Train access
 Z shm_z1 | 시라하마 | Shirahama
 P shm_beach nature 33.6816 135.3447 1 | 시라라하마 해변|白良浜|Shirarahama Beach|白良浜 | 하얀 모래 해변 | White-sand beach
-P shm_adventure fun 33.6659 135.3724 5 | 어드벤처 월드|冒险大世界|Adventure World|アドベンチャーワールド | 동물·사파리와 놀이기구 | Animals, safari and rides and rides
+P shm_adventure fun 33.6659 135.3724 5 | 어드벤처 월드|冒险大世界|Adventure World|アドベンチャーワールド | 동물·사파리와 놀이기구 | Animals, safari and rides
 P shm_sandanbeki nature 33.6640 135.3350 1 | 산단베키|三段壁|Sandanbeki Cliffs|三段壁 | 절벽 동굴 | Sea cliffs and cave
 P shm_senjojiki nature 33.6720 135.3314 0.5 | 센조지키|千叠敷|Senjojiki|千畳敷 | 넓은 바위 해안 노을 | Rock terraces at sunset
 P shm_engetsu nature 33.6900 135.3364 0.5 eve | 엔게쓰토|圆月岛|Engetsu Island|円月島 | 구멍 뚫린 섬 노을 | Holed island at sunset

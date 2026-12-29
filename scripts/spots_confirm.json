@@ -412,6 +412,23 @@
    "태풍 3호 이상이나 적색·흑색 폭우 경보가 내리면 쉽니다."
   ]
  },
+ "hn_halong": {
+  "facts": {
+   "hours": "06:30~18:30 (당일 관람) · 배 시간은 배마다 다름",
+   "fee": "200,000동부터 (당일, 항로에 따라 250,000동까지, 배 요금 별도)"
+  },
+  "src": [
+   [
+    "하롱베이 관리위원회 — 항로별 입장료와 관람 시간",
+    "https://halongbay.com.vn/en/p/58-muc-phi-tham-quan-vinh-ha-long"
+   ],
+   [
+    "베트남 관광청 — 하롱베이·깟바 세계자연유산",
+    "https://vietnam.travel/things-to-do/ha-long-bay-cat-ba-archipelago-recognised-unesco%E2%80%99s-world-natural-heritage"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
  "hn_ngocson": {
   "facts": {
    "hours": "월~금 07:00~18:00 · 토·일 07:00~22:00",
@@ -569,14 +586,53 @@
   ],
   "checked": "2026-12-29"
  },
- "ky_ginkakuji": {
+ "kg_aquarium": {
   "facts": {
-   "hours": "3~11월 08:30~17:00, 12~2월 09:00~16:30"
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:30~18:00 (입장 마감 17:00) · 12월 첫째 월요일부터 4일 휴관",
+   "fee": "어른 2,000엔 (초·중학생 1,000엔)"
   },
   "src": [
    [
-    "은각사 공식 안내",
-    "https://www.shokoku-ji.jp/ginkakuji/"
+    "가고시마 수족관 공식 — 한국어 안내",
+    "http://ioworld.jp/korea"
+   ],
+   [
+    "가고시마 수족관 공식 — 영업 안내",
+    "https://ioworld.jp/information"
+   ],
+   [
+    "가고시마시 — 가고시마 수족관",
+    "https://www.city.kagoshima.lg.jp/mobile/kanshin/shisetsu/kanko/022.html"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "가고시마 항구에 있는 수족관입니다. 5월 연휴와 여름방학 주말에는 21:00까지 여는 날이 있습니다.",
+  "tips": [
+   "연말연시에는 쉬지 않고 평소처럼 엽니다.",
+   "초등학생보다 어린 아이는 무료입니다."
+  ]
+ },
+ "ky_ginkakuji": {
+  "facts": {
+   "hours": "12~2월 09:00~16:30, 3~11월 08:30~17:00 · 쉬는 날 없음",
+   "fee": "어른 1,000엔 (고등학생부터 어른, 초·중학생 500엔)"
+  },
+  "src": [
+   [
+    "은각사 공식 — 자주 묻는 질문(관람 시간)",
+    "https://www.shokoku-ji.jp/ginkakuji/faq/"
+   ],
+   [
+    "은각사 공식 — 2026년 4월 1일 요금 변경 안내",
+    "https://www.shokoku-ji.jp/ginkakuji/news/%E3%80%90%E9%87%8D%E8%A6%81%E3%80%91%E3%80%80%E5%8F%82%E6%8B%9D%E5%BF%97%E7%B4%8D%E6%96%99%E6%94%B9%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E5%B9%B44%E6%9C%881%E6%97%A5%E3%82%88/"
+   ],
+   [
+    "교토시 관광 공식 — 은각사",
+    "https://ja.kyoto.travel/tourism/single01.php?tourism_id=308"
    ]
   ],
   "checked": "2026-12-29"
@@ -605,6 +661,32 @@
   ],
   "checked": "2026-12-29"
  },
+ "ky_station": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "교토역",
+   "hours": "대계단 06:00~23:00, 10층 하늘길 10:00~22:00 · 가게 시간은 가게마다 다름",
+   "fee": "가게마다 다름"
+  },
+  "src": [
+   [
+    "교토역 빌딩 공식 — 광장 안내",
+    "https://www.kyoto-station-building.co.jp/service/square/"
+   ],
+   [
+    "교토역 빌딩 공식 — 자주 묻는 질문",
+    "https://www.kyoto-station-building.co.jp/qa/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "역과 백화점, 식당가가 한 건물에 있습니다. 대계단과 10층 하늘길(스카이웨이)을 걸어서 둘러봅니다.",
+  "tips": [
+   "10층 하늘길 조명은 17:00~22:00에 켜집니다.",
+   "옥상 광장은 공사로 막혀 있어 지금은 올라갈 수 없습니다."
+  ]
+ },
  "ky_uji": {
   "facts": {
    "hours": "08:45~17:30 (접수 마감 17:15) · 봉황당 안은 따로 접수"
@@ -613,6 +695,23 @@
    [
     "우지 뵤도인 공식 안내",
     "https://www.byodoin.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "mp_yudal": {
+  "facts": {
+   "hours": "연중무휴",
+   "fee": "무료 (유달공원 주차 중형차 30분 500원, 하루 3,000원)"
+  },
+  "src": [
+   [
+    "목포시 목포문화관광 — 유달산",
+    "https://www.mokpo.go.kr/tour/attraction/park?mode=view&idx=7428"
+   ],
+   [
+    "목포시 목포문화관광 — 입장료 및 주차요금",
+    "https://art.mokpo.go.kr/tour/tourguide/information/admission"
    ]
   ],
   "checked": "2026-12-29"
@@ -890,6 +989,23 @@
    [
     "아베노 하루카스 300 공식 안내",
     "https://www.abenoharukas-300.jp/service/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "pc_galbi": {
+  "facts": {
+   "hours": "가게마다 다름 · 쉬는 날도 가게마다 다름",
+   "fee": "입장 무료, 음식값은 가게마다 다름"
+  },
+  "src": [
+   [
+    "K-TRIP TIPS — 포천 이동갈비마을",
+    "https://www.ktriptips.com/eng/tourspot/2041823"
+   ],
+   [
+    "대한민국 구석구석 — 포천 이동갈비마을",
+    "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=414d0dbd-0060-4759-a782-954eef7caa14"
    ]
   ],
   "checked": "2026-12-29"
