@@ -1,0 +1,15 @@
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1094 ms: Could not connect to server
+Traceback (most recent call last):
+  File "/home/runner/work/Transtool/Transtool/scripts/klink/roads/run.py", line 239, in <module>
+    {'pbf': pbf, 'poi': poi, 'way': way}[sys.argv[2]]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/Transtool/Transtool/scripts/klink/roads/run.py", line 33, in pbf
+    n = u.split('/')[-1]; sh(f'curl -fsSL --retry 5 -o {n}.osm.pbf https://download.geofabrik.de/{u}-latest.osm.pbf && ls -la {n}.osm.pbf')
+                          ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Transtool/Transtool/scripts/klink/roads/run.py", line 15, in <lambda>
+    sh = lambda c: subprocess.run(c, shell=True, check=True)
+                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command 'curl -fsSL --retry 5 -o taiwan.osm.pbf https://download.geofabrik.de/asia/taiwan-latest.osm.pbf && ls -la taiwan.osm.pbf' returned non-zero exit status 7.
