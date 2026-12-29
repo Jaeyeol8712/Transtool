@@ -84,3 +84,4 @@ ACT.spcAdd = id => { const P = S.plan, r = PBY[id].r; track('klink_spc_market', 
 /* ui_shell.js 의 길찾기·구역 버튼 */
 ACT.navPick = (id, el) => openMenu(el, navUrls(PBY[id]).map(x => ({ icon: 'pin', label: esc(x.l), fn: () => { track('klink_nav', { app: x.k, from: 'dock' }); window.open(x.u, '_blank', 'noopener'); } })));
 ACT.zoneAll = r => { S.ui.zAll = r; renderPanel(); };
+ACT.zoneRest = r => { S.ui.zx = S.ui.zx === r ? '' : r; renderPanel(); const e = document.querySelector('.k-fchips'); if (S.ui.zx && e && e.previousElementSibling) e.previousElementSibling.scrollIntoView({ block: 'center' }); };

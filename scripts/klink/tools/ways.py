@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """2026-12-29 대표 컨펌 K130~K133: 깃허브 작업(klink-roads)이 klink-data 가지에 만든 길 자료를 K링크가 읽는 작은 파일로 바꾼다.
 쓰는 법: python3 scripts/klink/tools/ways.py <klink-data 를 푼 폴더>
-  klink/way/<지역>.json   i 이름표 · f 걷는 거리(10m) · c 자동차 시간(초) · d 찻길 거리(10m) · u 오르내림(m, 걷는 길) · n 가까운 역·화장실·주차장
+  klink/way/<지역>.json   i 이름표 · f 걷는 거리(10m) · c 자동차 시간(초) · d 찻길 거리(10m) · u 오르내림(m, 걷는 길) · n 가까운 역·화장실·주차장 · w 공식 누리집 · a 한 줄 소개
   klink/way/<지역>-g.json 길 모양(누를 때만 받는다)
   klink/way/inter.json    국내 출발 도시 28곳과 지역 113곳 사이 자동차 시간(분)
 값은 앞 번호 < 뒤 번호인 짝만 한 줄로 늘어놓는다. 0 은 모름. 자료: © OpenStreetMap 기여자(ODbL), 높이 SRTM"""
@@ -11,6 +11,7 @@ W = lambda p, x: open(p, 'w', encoding='utf-8').write(json.dumps(x, ensure_ascii
 B = os.path.join(T, 'scripts', 'klink', 'build'); KNOW = {p['id'] for f in ('places.json', 'shops.json') for p in json.load(open(os.path.join(B, f), encoding='utf-8'))}
 ST = json.load(open(os.path.join(B, 'station_ko.json'), encoding='utf-8')) if os.path.exists(os.path.join(B, 'station_ko.json')) else {}
 OW = json.load(open(os.path.join(B, 'official.json'), encoding='utf-8')) if os.path.exists(os.path.join(B, 'official.json')) else {}
+AB = json.load(open(os.path.join(B, 'about.json'), encoding='utf-8')) if os.path.exists(os.path.join(B, 'about.json')) else {}
 POI = {}
 for f in sorted(glob.glob(R + '/roads/poi-*.json')): POI.update(json.load(open(f, encoding='utf-8')))
 SKIP_ST = {}
@@ -54,6 +55,8 @@ def main():
         if N: o['n'] = N
         w = {x: OW[x] for x in I if x in OW}
         if w: o['w'] = w                      # C20 공식 누리집(열리는 것을 확인한 주소만). 고칠 때는 build/official.json
+        a = {x: AB[x] for x in I if x in AB}
+        if a: o['a'] = a                      # C19 한 줄 소개 [한국어, 영어, 중국어, 일본어]. 고칠 때는 tools/about_add.py
         W(f'{O}/{r}.json', o); G = {k: [v.get('f', [0])[0], v.get('c', [0])[0]] for k, v in d['geo'].items()}; W(f'{O}/{r}-g.json', G); regs.append(r); tot[0] += n * (n - 1) // 2; tot[1] += len(G); tot[2] += len(N)
     p = R + '/roads/inter-kr.json'
     if os.path.exists(p):

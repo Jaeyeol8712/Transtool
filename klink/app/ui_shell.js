@@ -215,17 +215,18 @@ function panelMap0() {
       ${OVD.order.map(cc => { const rs = OV_IDS.filter(r => REGIONS[r].cc === cc); return rs.length ? `<details class="k-cc"><summary><b>${esc(countryName(cc))}</b><span>${rs.length}</span></summary><div class="k-rcs">${rs.map(chip).join('')}</div></details>` : ''; }).join('')}`;
   }
   const r = S.ui.r, inD = lvl === 'district', ds = GEO.regions[r].districts;
-  const list = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d) && kindOk(p) && condOk(p));
+  const zx = !inD && S.ui.zx === r, zOk = p => !zx || !p.dist || !ds.some(d => d.id === p.dist);   // 2026-12-29 U33 '그 밖': 구역에 들지 않는 곳만 (눌러도 아무 일이 없던 것)
+  const list = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d) && zOk(p) && kindOk(p) && condOk(p));
   const head = inD
     ? `<div class="eyebrow"><button data-act="region" data-v="${r}">${esc(rn(r))}</button><span class="sep">›</span><span>${esc(dn(S.ui.d))}</span></div><h1 class="h1">${esc(dn(S.ui.d))}</h1>`
     : `<div class="eyebrow"><button data-act="korea">${esc(isOv(r) ? `${T.scopeOv} · ${countryName(REGIONS[r].cc)}` : T.korea)}</button><span class="sep">›</span><span>${esc(rn(r))}</span></div>${regionHero(r)}
        <div class="sec"><h3>${T.pickDistrict}</h3></div>
        <div class="chips k-zones">${zoneChips(r, ds)}</div>`;
   // 2026-12-14 깔끔하게: '전체'일 때는 종류가 고루 섞인 대표 8곳만, 나머지는 '더 보기'. 종류 칩은 한 줄 + 개수.
-  const base = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d));
+  const base = PLACES.filter(p => p.r === r && (!inD || p.dist === S.ui.d) && zOk(p));
   let top = list, rest = [];
   const cd = condList();   // 2026-12-23 대표 컨펌 K13: 무료·비 오는 날·밤
-  if (cd.length || fltKind() !== 'all') { top = list.slice(0, 20); rest = list.slice(20); }
+  if (zx || cd.length || fltKind() !== 'all') { top = list.slice(0, 20); rest = list.slice(20); }
   else if (list.length > 10) {
     const pool = {}; for (const p of list) (pool[p.c] = pool[p.c] || []).push(p);
     for (const c in pool) pool[c].sort((a, b) => (a.far ? 1 : 0) - (b.far ? 1 : 0));
@@ -238,7 +239,7 @@ function panelMap0() {
   return `${head}
     ${inD ? '' : mbtiCourseBtn(r)}
     ${!inD && fltKind() === 'all' && !cd.length ? evSection(r) : ''}
-    <div class="sec"><h3>${rest.length && !cd.length && fltKind() === 'all' ? (!inD && mbtiOn(r) ? `${mbtiOn(r).mbti} 떠몽이 추천 장소` : '대표 장소') : (inD ? T.inDistrict : T.allPlaces)}</h3><small>${rest.length && !cd.length && fltKind() === 'all' ? `${top.length} / ${list.length}` : list.length}</small></div>
+    <div class="sec"><h3>${zx ? ({ ko: '그 밖의 장소', en: 'Elsewhere', zh: '其他地点', ja: 'その他の場所' }[S.lang] || 'Elsewhere') : rest.length && !cd.length && fltKind() === 'all' ? (!inD && mbtiOn(r) ? `${mbtiOn(r).mbti} 떠몽이 추천 장소` : '대표 장소') : (inD ? T.inDistrict : T.allPlaces)}</h3><small>${!zx && rest.length && !cd.length && fltKind() === 'all' ? `${top.length} / ${list.length}` : list.length}</small></div>
     <div class="chips k-fchips">${pick6(base).map(x => `<button class="chip ${x.on ? 'on' : ''}" data-act="pick6" data-v="${x.k}" aria-pressed="${x.on}">${esc(x.t)}<span class="k-fn">${x.n}</span></button>`).join('')}</div>
     <div class="list k-short">${top.map(p => placeRow(p, { sub: ' ' })).join('') || `<div class="empty">${cd.length ? esc(DL().none) : T.noneFilter}</div>`}</div>
     ${rest.length ? `<details class="k-pmore2"><summary>장소 ${rest.length}곳 더 보기</summary><div class="list k-short">${rest.map(p => placeRow(p, { sub: ' ' })).join('')}</div></details>` : ''}`;
@@ -430,7 +431,7 @@ function zoneChips(r, ds) {
   const all = PLACES.filter(p => p.r === r), other = all.length - all.filter(p => p.dist && ds.some(d => d.id === p.dist)).length, W = { ko: ['그 밖', '더 보기'], en: ['Elsewhere', 'More'], zh: ['其他', '更多'], ja: ['その他', 'もっと見る'] }[S.lang] || ['Elsewhere', 'More'];
   const n = x => `<span class="muted" style="font-weight:var(--w3)">${x}</span>`, pin = ICONS.pin.replace('<svg ', '<svg width="16" height="16" ');
   const L = ds.map(d => [d.ids.length, `<button class="chip" data-act="district" data-v="${d.id}">${pin}${esc(tr4(d.n))}${n(d.ids.length)}</button>`]);
-  const tail = other > 0 && other < all.length ? [`<button class="chip" data-act="rhList">${W[0]}${n(other)}</button>`] : [];
+  const tail = other > 0 && other < all.length ? [`<button class="chip ${S.ui.zx === r ? 'on' : ''}" data-act="zoneRest" data-v="${r}" aria-pressed="${S.ui.zx === r}">${W[0]}${n(other)}</button>`] : [];
   if (L.length + tail.length <= 6 || S.ui.zAll === r) return L.map(x => x[1]).concat(tail).join('');
   return L.sort((a, b) => b[0] - a[0]).slice(0, 5).map(x => x[1]).join('') + `<button class="chip k-zmore" data-act="zoneAll" data-v="${r}" aria-expanded="false">${W[1]}</button>`;
 }

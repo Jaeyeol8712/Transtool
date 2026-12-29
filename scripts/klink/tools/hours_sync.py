@@ -56,11 +56,12 @@ def closed_of(h):
     """매주 쉬는 요일만. '첫째·셋째 월요일'처럼 달마다 다른 것, 딸린 시설만 쉬는 것은 넣지 않는다"""
     out = set()
     x = re.sub(r'\((?:공휴일|법정)[^)]*\)', '', h)
+    for _ in range(3): x = re.sub(r'(?<![가-힣])([월화수목금토일])([·,]) ?(?=[월화수목금토일](?:요일|[·,]))', r'\1요일\2', x)   # '월·금요일' → '월요일·금요일'
     for m in re.finditer(r'((?:매주 )?(?:[월화수목금토일]요일)(?:[·,] ?(?:[월화수목금토일]요일|\d{1,2}월 \d{1,2}일|설[^,)]{0,8}|추석[^,)]{0,8}|공휴일[^,)]{0,8}))*) ?(?:당일 |연휴 |은 |정기 )?(?:휴무|휴관|휴원|휴장|쉼|쉬는)', x):
         pre = x[:m.start()]
         if re.search(r'(?:첫째|둘째|셋째|넷째|다섯째|마지막(?: 주)?|홀수|짝수|격주)[·,~ ]*(?:주 )?$', pre): continue
         if re.search(r'(?:은|는|관|원|실|방|동|구역|층|월|건물|시설|온실) $', pre) and not re.search(r'[·,] $', pre): continue
-        if re.search(r'많음|표기|대부분', x[m.end():m.end() + 6]): continue
+        if re.search(r'많음|표기|대부분|안내', x[m.end():m.end() + 6]): continue
         if re.search(r'상시|24시간|거리|골목|야외', h): continue
         if re.search(r'일부 구역|\d월 [월화수목금토일]요일', x[max(0, m.start() - 12):m.end()]): continue
         for d in re.findall(r'([월화수목금토일])요일', m[1]): out.add(WD.index(d))
