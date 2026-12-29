@@ -11,6 +11,44 @@
   ],
   "checked": "2026-12-29"
  },
+ "ao_asamushi": {
+  "facts": {
+   "stay": "약 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "10:00~19:00 (일부 가게는 다름)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "A-FACTORY 공식 안내",
+    "https://afactory-abc.com/service/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "2010년 신칸센 개통에 맞춰 문 연 시장입니다.",
+  "tips": []
+ },
+ "ao_nebuta": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~18:00 (입장 마감 17:30)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "네부타의 집 와랏세 공식 안내",
+    "https://www.nebuta.jp/warasse/event/2026/08/94.html"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "최근 축제에 나온 네부타 수레를 전시하는 곳입니다.",
+  "tips": []
+ },
  "asan_jijunghae": {
   "facts": {
    "stay": "약 1시간",
@@ -28,6 +66,120 @@
   "checked": "2026-12-24",
   "k": 1,
   "one": "흰 벽 건물에 카페와 가게가 모인 거리입니다.",
+  "tips": []
+ },
+ "bali_penglipuran_village": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "08:00~18:30 · 매일 운영",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "뻥리뿌란 전통마을 공식 안내",
+    "https://penglipuran.com/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "대숲 옆 깔끔한 전통 마을입니다.",
+  "tips": []
+ },
+ "bangkok_sea_life_bangkok": {
+  "facts": {
+   "stay": "약 2시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "10:00~20:00 (입장 마감 19:00) · 매일 운영",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "시라이프 방콕 공식 안내",
+    "https://www.visitsealife.com/bangkok/plan/before-you-visit/opening-hours/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "시암파라곤 지하에 있는 수족관입니다.",
+  "tips": []
+ },
+ "bangkok_siam_amazing_park": {
+  "facts": {
+   "stay": "약 5시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "10:00~18:00",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "시암 어메이징 파크 공식 안내",
+    "https://www.siamamazingpark.com/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "워터파크가 있는 놀이공원입니다.",
+  "tips": []
+ },
+ "bk_erawanmuseum": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~18:00 (입장권 판매 17:00까지) · 매일 운영",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "에라완 박물관 공식 안내",
+    "https://erawanmuseum.com/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "머리가 셋인 코끼리 모양 건물의 박물관입니다.",
+  "tips": []
+ },
+ "bk_rattanakosin": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:00 (공휴일에도 열어요) · 월요일 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "라따나꼬신 전시관 공식 안내",
+    "https://www.nitasrattanakosin.com/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "왕궁 가까이에서 방콕 옛 도심의 역사를 보여 주는 전시관입니다.",
+  "tips": []
+ },
+ "bonghwa_arboretum": {
+  "facts": {
+   "stay": "약 2시간",
+   "when": "낮",
+   "access": "봉화군 춘양면 백두대간수목원로 1501",
+   "hours": "09:00~17:00 (입장 마감 16:00) · 월요일, 1/1 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "국립백두대간수목원 공식 안내",
+    "https://bdna.koagi.or.kr/bdna/index.do"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "총면적 5,179ha, 산림청 수목원입니다.",
   "tips": []
  },
  "boryeong_cheonbuk": {
@@ -69,6 +221,25 @@
   "tips": [
    "1월 1일과 설·추석 당일에도 쉽니다."
   ]
+ },
+ "bp_beppu_tower": {
+  "facts": {
+   "stay": "약 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:30~21:30",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "벳푸 타워 공식 안내",
+    "https://bepputower.co.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "레트로 전망 타워입니다.",
+  "tips": []
  },
  "bp_takasaki": {
   "facts": {
@@ -132,6 +303,25 @@
   "one": "세부 시내에 있는 대형 쇼핑몰입니다. 월요일부터 일요일까지 여는 시간이 같습니다.",
   "tips": []
  },
+ "chuncheon_legoland": {
+  "facts": {
+   "stay": "약 4시간",
+   "when": "낮",
+   "access": "춘천시 하중도길 128",
+   "hours": "10:00~17:00 (날마다 다르니 공식 달력 확인)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "레고랜드 코리아 공식 안내",
+    "https://www.legoland.kr"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "하중도에 있는 레고 테마파크입니다.",
+  "tips": []
+ },
  "dy_market": {
   "facts": {
    "hours": "가게마다 다름 · 장날 끝자리 1·6일 · 쉬는 날도 가게마다 다름",
@@ -169,6 +359,25 @@
   "tips": [
    "요로즈야는 화요일에 쉽니다."
   ]
+ },
+ "fk_fukuokatower": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:30~22:00 (입장 마감 21:30)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "후쿠오카 타워 공식 안내",
+    "https://www.fukuokatower.co.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "바닷가에 있는 전망 타워입니다.",
+  "tips": []
  },
  "fk_hakata_machiya": {
   "facts": {
@@ -255,6 +464,82 @@
   ],
   "checked": "2026-12-29"
  },
+ "fukuoka_fukuoka_art_museum": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:30~17:30 (입장 마감 17:00) · 월요일 휴관 (공휴일이면 다음 평일), 12/28~1/4 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "후쿠오카시 미술관 공식 안내",
+    "https://www.fukuoka-art-museum.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "오호리 공원 옆 미술관입니다.",
+  "tips": []
+ },
+ "fukuoka_fukuoka_city_museum": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:30~17:30 (입장 마감 17:00) · 월요일 휴관 (공휴일이면 다음 평일)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "후쿠오카시 박물관 공식 안내",
+    "https://museum.city.fukuoka.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "금인을 전시하는 모모치의 박물관입니다.",
+  "tips": []
+ },
+ "fukuoka_hakata_port_tower": {
+  "facts": {
+   "stay": "약 30분",
+   "when": "해 질 무렵",
+   "access": "",
+   "hours": "10:00~20:00 (입장 마감 19:40) · 수요일 휴관 (공휴일이면 다음 평일), 12/29~1/3 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "하카타 포트타워 공식 안내",
+    "https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/port_museum.html#02"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "무료로 오르는 항구 전망대입니다.",
+  "tips": []
+ },
+ "fukuoka_nanzoin_temple": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:00 (접수 마감 16:30)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "난조인 공식 안내",
+    "https://nanzoin.net/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "길이 41m 청동 와불입니다.",
+  "tips": []
+ },
  "gangneung_haslla_art_world": {
   "facts": {
    "hours": "09:00~18:00 · 연중무휴"
@@ -303,6 +588,44 @@
   "checked": "2026-12-24",
   "k": 1,
   "one": "기차역 바로 앞에 바다가 펼쳐지는 곳입니다. 해돋이 명소입니다.",
+  "tips": []
+ },
+ "gn_seongyojang": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "낮",
+   "access": "강릉시 운정길 63",
+   "hours": "하절기 09:00~18:00 (매표 마감 17:30) · 동절기 09:00~17:00",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "강릉선교장 공식 안내",
+    "https://knsgj.net/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "조선 후기 사대부가 살던 큰 한옥입니다. 경포호와 가까워 함께 묶기 좋습니다.",
+  "tips": []
+ },
+ "goheung_naro": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "낮",
+   "access": "고흥군 봉래면 하반로 490",
+   "hours": "10:00~17:30 · 월요일, 1/1 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "나로우주센터 우주과학관 공식 안내",
+    "https://www.kari.re.kr/kor/153/spcCntr"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "로켓·인공위성·우주탐사를 다룬 과학관입니다.",
   "tips": []
  },
  "gp_petitefrance": {
@@ -366,6 +689,75 @@
    "주민이 사는 마을이니 집 안을 함부로 들여다보지 마세요."
   ]
  },
+ "ha_openair": {
+  "facts": {
+   "stay": "약 2시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:00 (입장 마감 16:30) · 연중무휴",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "하코네 조각의 숲 미술관 공식 안내",
+    "https://www.hakone-oam.or.jp/info/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "1969년 문 연 일본 첫 야외 미술관입니다.",
+  "tips": []
+ },
+ "ha_sekisho": {
+  "facts": {
+   "stay": "약 45분",
+   "when": "언제나",
+   "access": "",
+   "hours": "3~11월 09:00~17:00 · 12~2월 09:00~16:30 (입장 마감 30분 전) · 연중무휴",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "하코네 세키쇼 공식 안내",
+    "https://www.hakonesekisyo.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "에도 시대 검문소입니다.",
+  "tips": []
+ },
+ "ha_shrine": {
+  "facts": {
+   "hours": "보물전 09:00~16:30 (입장 마감 16:00) · 경내 시간은 방문 전 확인"
+  },
+  "src": [
+   [
+    "하코네 신사 공식 안내",
+    "https://hakonejinja.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "hd_church": {
+  "facts": {
+   "stay": "약 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "월~금 10:00~17:00 (11·12·3월은 16:00까지) · 주말은 방문 전 확인",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "하리스토스 정교회 공식 안내",
+    "https://www.orthodox-hakodate.jp/services"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "흰 러시아 정교회입니다.",
+  "tips": []
+ },
  "hk_ferry": {
   "facts": {
    "hours": "06:30~23:30 · 매일 (침사추이↔센트럴)",
@@ -386,6 +778,18 @@
    ]
   ],
   "checked": "2026-12-26"
+ },
+ "hk_m_plus": {
+  "facts": {
+   "hours": "화~목·주말 10:00~18:00, 금요일 22:00까지 · 월요일 휴관 (공휴일은 개관)"
+  },
+  "src": [
+   [
+    "M+ 박물관 공식 안내",
+    "https://www.mplus.org.hk/en/plan-your-visit/"
+   ]
+  ],
+  "checked": "2026-12-29"
  },
  "hk_symphony": {
   "facts": {
@@ -411,6 +815,44 @@
   "tips": [
    "태풍 3호 이상이나 적색·흑색 폭우 경보가 내리면 쉽니다."
   ]
+ },
+ "hk_wongtaisin": {
+  "facts": {
+   "stay": "약 45분",
+   "when": "언제나",
+   "access": "",
+   "hours": "07:30~16:30 (음력 1일·15일은 21:00까지)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "웡타이신 사원 공식 안내",
+    "http://www.wongtaisintemple.org.hk/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "소원을 비는 사람이 많이 찾는 도교 사원입니다.",
+  "tips": []
+ },
+ "hl_pine": {
+  "facts": {
+   "stay": "약 45분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~18:00 (입장 마감 17:30) · 매달 둘째 화요일 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "송위안 별관 공식 안내",
+    "https://www.pinegarden.com.tw/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "언덕 위 소나무 숲에 남은 옛 관사를 전시와 산책 공간으로 쓰는 곳입니다.",
+  "tips": []
  },
  "hn_halong": {
   "facts": {
@@ -450,6 +892,94 @@
    [
     "홍콩 고궁박물관 공식 안내",
     "https://www.hkpm.org.hk/en/home"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "hs_daishoin": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "08:00~17:00",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "다이쇼인 공식 안내",
+    "https://daisho-in.com/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "미센산 아래 절입니다.",
+  "tips": []
+ },
+ "hs_kure": {
+  "facts": {
+   "stay": "약 2시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~18:00 (입장 마감 17:30) · 화요일 휴관 (공휴일이면 다음 날)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "구레 야마토 박물관 공식 안내",
+    "https://yamato-museum.com/%e6%9d%a5%e9%a4%a8%e6%a1%88%e5%86%85/%e3%81%94%e5%88%a9%e7%94%a8%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "전함 모형 박물관입니다.",
+  "tips": []
+ },
+ "hs_museum2": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "12~2월 07:30~18:00 · 3~7월, 9~11월 19:00까지 (입장 마감 30분 전) · 12/30, 12/31과 2월 중순 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "히로시마 평화기념자료관 공식 안내",
+    "https://hpmmuseum.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "원폭 피해를 기록한 박물관입니다.",
+  "tips": []
+ },
+ "hs_orizuru": {
+  "facts": {
+   "stay": "약 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "10:00~18:00 · 쉬는 날은 방문 전 확인",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "오리즈루 타워 공식 안내",
+    "https://www.orizurutower.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "원폭 돔 옆 전망대입니다.",
+  "tips": []
+ },
+ "hs_peace": {
+  "facts": {
+   "hours": "상시 개방 · 연중무휴 (자료관은 따로)"
+  },
+  "src": [
+   [
+    "평화기념공원 공식 안내",
+    "https://www.city.hiroshima.lg.jp/living/park-green/1005983/1026353/1003127.html"
    ]
   ],
   "checked": "2026-12-29"
@@ -508,6 +1038,44 @@
    "날씨에 따라 입산을 막을 수 있으니 033-463-0044 에 먼저 확인하세요."
   ]
  },
+ "ise_okage": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:30~17:00 (계절에 따라 다름)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "오카게 요코초 공식 안내",
+    "https://okageyokocho.com/guide/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "에도풍 먹거리 골목입니다.",
+  "tips": []
+ },
+ "ise_toba_aquarium": {
+  "facts": {
+   "stay": "약 2시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:30~17:00 (입장 마감 16:00) · 연중무휴",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "도바 수족관 공식 안내",
+    "https://aquarium.co.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "2021년 기준으로 생물 약 1,200종을 보여 주는 수족관입니다.",
+  "tips": []
+ },
  "jeju_olle": {
   "facts": {
    "stay": "약 1시간",
@@ -562,6 +1130,18 @@
    "월요일이 공휴일이면 다음 날 쉽니다."
   ]
  },
+ "kb_ikuta": {
+  "facts": {
+   "hours": "이쿠타의 숲 10:00~15:00 · 경내 시간은 방문 전 확인"
+  },
+  "src": [
+   [
+    "이쿠타 신사 공식 안내",
+    "https://ikutajinja.or.jp/newyear"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
  "kb_nunobiki": {
   "facts": {
    "hours": "09:30~17:15 (내려오는 막차 16:45) · 허브원 10:00~17:00 (가든 입장 마감 16:30)"
@@ -585,6 +1165,120 @@
    ]
   ],
   "checked": "2026-12-29"
+ },
+ "kcb_museum": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~16:00 · 매일 운영",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "태국-버마 철도 센터 공식 안내",
+    "http://www.tbrconline.com/visitor.htm"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "태국·버마 철도의 역사를 다룬 박물관입니다.",
+  "tips": []
+ },
+ "kcz_castle": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:00 (입장 마감 16:30) · 12/26~1/1 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "고치성 공식 안내",
+    "https://kochipark.jp/kochijyo/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "나라에서 사적으로 지정한 성입니다.",
+  "tips": []
+ },
+ "kcz_hirome": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "월~토 10:00~23:00 · 일요일은 방문 전 확인",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "히로메 시장 공식 안내",
+    "https://www.hirome.co.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "가쓰오 다타키를 맛보는 시장입니다.",
+  "tips": []
+ },
+ "kcz_makino": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:00 (입장 마감 16:30) · 12/27~1/1 휴원",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "마키노 식물원 공식 안내",
+    "https://www.makino.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "산 위 큰 식물원입니다.",
+  "tips": []
+ },
+ "kcz_ryoma": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:00 (입장 마감 16:30)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "고치현립 사카모토 료마 기념관 공식 안내",
+    "https://ryoma-kinenkan.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "사카모토 료마를 다룬 기념관입니다. 옥상에서 태평양이 보입니다.",
+  "tips": []
+ },
+ "kcz_ryugado": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "11~1월 08:30~16:30 (입장 마감 16:30) · 다른 달은 방문 전 확인",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "류가도 동굴 공식 안내",
+    "https://ryugadou.or.jp/info/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "일본 3대 석회암 동굴로 꼽히는 곳입니다.",
+  "tips": []
  },
  "kg_aquarium": {
   "facts": {
@@ -615,6 +1309,158 @@
    "연말연시에는 쉬지 않고 평소처럼 엽니다.",
    "초등학생보다 어린 아이는 무료입니다."
   ]
+ },
+ "kg_shoko": {
+  "facts": {
+   "stay": "약 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:00 · 3월 첫째 일요일 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "쇼코슈세이칸 공식 안내",
+    "https://www.shuseikan.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "근대 산업 유산을 다룬 박물관입니다.",
+  "tips": []
+ },
+ "kij_pier": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~19:00 (가게마다 다름) · 연중무휴",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "피아 반다이 공식 안내",
+    "https://www.bandai-nigiwai.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "해산물 시장과 식당이 모인 곳입니다.",
+  "tips": []
+ },
+ "kl_thean": {
+  "facts": {
+   "stay": "약 45분",
+   "when": "언제나",
+   "access": "",
+   "hours": "본당 08:00~20:00 · 매일 열어요",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "천후궁 공식 안내",
+    "https://www.hainannet.com.my/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "언덕 위 중국 사원입니다.",
+  "tips": []
+ },
+ "kq_castle": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~18:00 (계절에 따라 20:00까지, 입장 마감 30분 전)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "고쿠라성 공식 안내",
+    "https://kokura-castle.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "에도 시대 고쿠라번의 관청이 있던 성입니다.",
+  "tips": []
+ },
+ "kq_garden": {
+  "facts": {
+   "stay": "약 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~18:00 (계절에 따라 20:00까지, 입장 마감 30분 전)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "고쿠라성 정원 공식 안내",
+    "https://kokura-castle.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "무가 저택을 되살린 정원입니다.",
+  "tips": []
+ },
+ "kq_manga": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "11:00~19:00 (입장 마감 18:30) · 화요일 휴관 (공휴일이면 다음 날)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "기타큐슈 만화 박물관 공식 안내",
+    "https://www.ktqmm.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "만화 작품과 자료를 모은 박물관입니다.",
+  "tips": []
+ },
+ "kq_riverwalk": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "가게 10:00~20:00 · 연중무휴",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "리버워크 기타큐슈 공식 안내",
+    "https://riverwalk.co.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "강가에 있는 알록달록한 쇼핑몰입니다.",
+  "tips": []
+ },
+ "kt_aquarium": {
+  "facts": {
+   "stay": "약 3시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:00 (7·8월 18:00까지) · 화요일 휴관 (공휴일은 정상 운영)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "국립해양생물박물관 공식 안내",
+    "https://www.nmmba.gov.tw/cp.aspx?n=A6476B49BA86BBD5&s=B3CCAAE6060F5DB7"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "타이완 남쪽 바다를 주제로 한 큰 수족관입니다. 매표는 문 닫기 1시간 전에 끝납니다.",
+  "tips": []
  },
  "ky_ginkakuji": {
   "facts": {
@@ -649,6 +1495,37 @@
   ],
   "checked": "2026-12-29"
  },
+ "ky_kitano": {
+  "facts": {
+   "stay": "약 45분",
+   "when": "언제나",
+   "access": "",
+   "hours": "07:00~17:00",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "기타노 텐만구 공식 안내",
+    "https://kitanotenmangu.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "매화로 이름난 신사입니다.",
+  "tips": []
+ },
+ "ky_kiyomizu": {
+  "facts": {
+   "hours": "06:00~18:00 (7·8월 18:30까지) · 봄·여름·가을 야간 특별 관람은 21:00 접수 마감"
+  },
+  "src": [
+   [
+    "기요미즈데라 공식 안내",
+    "https://www.kiyomizudera.or.jp/news/open-hour.php"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
  "ky_kodaiji": {
   "facts": {
    "hours": "09:00~17:30 (접수 마감 17:00) · 밤 특별 관람 때는 22:00까지"
@@ -660,6 +1537,44 @@
    ]
   ],
   "checked": "2026-12-29"
+ },
+ "ky_nijo": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "08:45~16:00 (17:00에 문을 닫아요)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "니조성 공식 안내",
+    "https://nijo-jocastle.city.kyoto.lg.jp/?lang=en"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "쇼군이 머물던 성입니다. 걸으면 소리가 나는 마루가 있습니다.",
+  "tips": []
+ },
+ "ky_nishiki": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "10:00~18:00 안팎 (가게마다 다름)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "니시키 시장 공식 안내",
+    "https://www.kyoto-nishiki.or.jp/manner/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "교토의 부엌으로 불리는 시장 골목입니다.",
+  "tips": []
  },
  "ky_station": {
   "facts": {
@@ -687,6 +1602,44 @@
    "옥상 광장은 공사로 막혀 있어 지금은 올라갈 수 없습니다."
   ]
  },
+ "ky_tofukuji": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "4~10월 09:00~16:00 · 다른 계절은 방문 전 확인",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "도후쿠지 공식 안내",
+    "https://tofukuji.jp/guide/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "단풍철 다리 풍경으로 이름난 절입니다.",
+  "tips": []
+ },
+ "ky_toji": {
+  "facts": {
+   "stay": "약 45분",
+   "when": "언제나",
+   "access": "",
+   "hours": "금당·강당 08:00~17:00 (접수 마감 16:30)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "도지 공식 안내",
+    "https://toji.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "목조 오층탑으로 이름난 절입니다.",
+  "tips": []
+ },
  "ky_uji": {
   "facts": {
    "hours": "08:45~17:30 (접수 마감 17:15) · 봉황당 안은 따로 접수"
@@ -698,6 +1651,158 @@
    ]
   ],
   "checked": "2026-12-29"
+ },
+ "kyoto_daigoji_temple": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "3월~12월 첫째 일요일 09:00~17:00 · 그 뒤 겨울 09:00~16:30",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "다이고지 공식 안내",
+    "https://www.daigoji.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "벚꽃과 오층탑의 세계유산입니다.",
+  "tips": []
+ },
+ "kyoto_higashi_honganji": {
+  "facts": {
+   "stay": "약 45분",
+   "when": "언제나",
+   "access": "",
+   "hours": "3~10월 05:50~17:30 · 11~2월 06:20~16:30",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "히가시혼간지 공식 안내",
+    "https://www.higashihonganji.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "교토역에서 가까운 큰 목조 불당입니다.",
+  "tips": []
+ },
+ "kyoto_kyoto_international_manga": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "10:00~17:00 · 쉬는 날은 공식 달력 확인",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "교토 국제만화박물관 공식 안내",
+    "https://kyotomm.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "만화책 벽이 있는 옛 학교 건물입니다.",
+  "tips": []
+ },
+ "kyoto_sanzenin_temple": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "3~10월 09:00~17:00 · 11월 08:45~16:45 · 겨울은 16:30까지",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "산젠인 공식 안내",
+    "https://www.sanzenin.or.jp/guide/info"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "오하라의 이끼 정원입니다.",
+  "tips": []
+ },
+ "kyoto_shorenin_temple": {
+  "facts": {
+   "stay": "약 45분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:00 (접수 마감 16:30)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "쇼렌인 공식 안내",
+    "https://www.shorenin.com/haikan/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "큰 녹나무가 있는 조용한 절입니다.",
+  "tips": []
+ },
+ "kz_ishikawa": {
+  "facts": {
+   "stay": "약 45분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:30~18:00 (입장 마감 17:30)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "이시카와 현립 미술관 공식 안내",
+    "https://www.ishibi.pref.ishikawa.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "공예 작품을 많이 보여 주는 미술관입니다.",
+  "tips": []
+ },
+ "kz_museum2": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:30~17:00 (입장 마감 16:30) · 월요일 휴관 (공휴일이면 다음 평일), 12/29~1/3 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "스즈키 다이세쓰관 공식 안내",
+    "https://www.kanazawa-museum.jp/daisetz/access.html"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "물의 정원을 보며 생각에 잠기는 건축으로 알려진 기념관입니다.",
+  "tips": []
+ },
+ "mlk_babanyonya": {
+  "facts": {
+   "stay": "약 45분",
+   "when": "언제나",
+   "access": "",
+   "hours": "평일 10:00~16:15, 주말 10:00~16:45 · 화요일 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "바바뇨냐 헤리티지 박물관 공식 안내",
+    "https://www.babanyonyamuseum.com/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "중국계와 말레이 문화가 섞인 바바뇨냐 이야기를 담은 박물관입니다.",
+  "tips": []
  },
  "mp_yudal": {
   "facts": {
@@ -715,6 +1820,82 @@
    ]
   ],
   "checked": "2026-12-29"
+ },
+ "mtm_castle": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "08:30~17:00 (입장 마감 16:30) · 12/29~12/31 휴관, 1/1~1/3은 10:00~15:30",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "마쓰모토성 공식 안내",
+    "https://www.matsumoto-castle.jp/topics/7466.html"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "천수가 일본 국보인 성입니다.",
+  "tips": []
+ },
+ "mtm_daio": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "3~11월 08:00~17:00 · 겨울 시간은 방문 전 확인 · 12/31 휴무",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "다이오 와사비 농장 공식 안내",
+    "https://www.daiowasabi.co.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "맑은 물에서 와사비를 기르는 농장입니다.",
+  "tips": []
+ },
+ "mtm_kaichi": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:00 (입장 마감 16:30) · 12~2월은 화요일 휴관, 12/29~1/3 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "구 가이치 학교 공식 안내",
+    "https://matsu-haku.com/kaichi/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "국보로 지정된 서양식 옛 학교입니다.",
+  "tips": []
+ },
+ "mtm_ukiyoe": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "10:00~17:00 (입장 마감 16:30) · 쉬는 날은 방문 전 확인",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "일본 우키요에 박물관 공식 안내",
+    "http://www.japan-ukiyoe-museum.com/guide/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "우키요에 판화를 모은 박물관입니다.",
+  "tips": []
  },
  "muju_bandi": {
   "facts": {
@@ -846,6 +2027,44 @@
    "월요일이 공휴일이면 다음 날 쉽니다. 설·추석 당일도 쉽니다."
   ]
  },
+ "my_asuka": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "1층 욕실 06:00~23:00 (입장 마감 22:30) · 2층 06:00~22:00 (입장 마감 21:00)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "도고온천 별관 아스카노유 공식 안내",
+    "https://dogo.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "아스카 양식 별관 온천입니다.",
+  "tips": []
+ },
+ "my_bansuiso": {
+  "facts": {
+   "stay": "약 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~18:00 · 월요일 휴관 (공휴일은 개관)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "반스이소 공식 안내",
+    "https://www.bansuisou.org/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "1922년에 지은 프랑스풍 저택입니다.",
+  "tips": []
+ },
  "my_castle": {
   "facts": {
    "hours": "천수 09:00~17:00 (8월 ~17:30, 12~1월 ~16:30, 입장 마감 30분 전). 로프웨이 08:30~17:30 · 12월 셋째 수요일 휴무"
@@ -857,6 +2076,63 @@
    ]
   ],
   "checked": "2026-12-29"
+ },
+ "my_shiki": {
+  "facts": {
+   "stay": "약 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "5~10월 09:00~18:00 · 11~4월 09:00~17:00 (입장 마감 30분 전) · 휴관일은 달력 확인",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "시키 기념 박물관 공식 안내",
+    "https://shiki-museum.com/visit/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "하이쿠 시인 박물관입니다.",
+  "tips": []
+ },
+ "naju_museum": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "낮",
+   "access": "나주시 반남면 고분로 747",
+   "hours": "09:00~18:00 · 월요일, 1/1, 설날·추석 당일 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "국립나주박물관 공식 안내",
+    "https://naju.museum.go.kr/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "2013년 문을 연 국립박물관입니다.",
+  "tips": []
+ },
+ "ng_ghibli": {
+  "facts": {
+   "stay": "약 3시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "평일 10:00~17:00, 주말·공휴일 09:00~17:00 · 쉬는 날은 공식 달력 확인",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "지브리 파크 공식 안내",
+    "https://ghibli-park.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "예약제 지브리 테마 공원입니다.",
+  "tips": []
  },
  "ng_inuyama": {
   "facts": {
@@ -870,6 +2146,25 @@
   ],
   "checked": "2026-12-29"
  },
+ "ng_legoland": {
+  "facts": {
+   "stay": "약 3시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:30~18:00 (날마다 다르니 방문 전 확인)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "레고랜드 재팬 공식 안내",
+    "https://www.legoland.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "어린이 레고 테마파크입니다.",
+  "tips": []
+ },
  "ng_scmaglev": {
   "facts": {
    "hours": "10:00~17:30 (입장 마감 17:00) · 화요일 휴관(공휴일이면 다음 날)"
@@ -882,6 +2177,25 @@
   ],
   "checked": "2026-12-29"
  },
+ "ng_shirotori": {
+  "facts": {
+   "stay": "약 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:00 (입장 마감 16:30)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "시라토리 정원 공식 안내",
+    "https://www.shirotori-garden.jp/guidance/index.html"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "일본식 회유 정원입니다.",
+  "tips": []
+ },
  "ng_toyota": {
   "facts": {
    "hours": "09:30~17:00 (입장 마감 16:30) · 월요일 휴관(공휴일이면 다음 날) · 연말연시 휴관"
@@ -890,6 +2204,87 @@
    [
     "도요타 산업기술기념관 공식 안내",
     "https://www.tcmit.org/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "nk_museum": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "08:30~17:30 (5~8월 18:30까지, 입장 마감 30분 전) · 12/29~12/31 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "나가사키 원폭자료관 공식 안내",
+    "https://nabmuseum.jp/genbaku/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "원폭 피해를 기록한 자료관입니다.",
+  "tips": []
+ },
+ "nr_kasuga_lanterns": {
+  "facts": {
+   "stay": "약 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "경내 문 여는 시각 07:00~17:00",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "가스가타이샤 등롱길 공식 안내",
+    "https://www.kasugataisha.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "석등 수천 개가 늘어선 길입니다.",
+  "tips": []
+ },
+ "nr_museum": {
+  "facts": {
+   "hours": "09:30~17:00 (입장 마감 16:30) · 월요일 휴관 (공휴일이면 다음 날)"
+  },
+  "src": [
+   [
+    "나라시 관광협회 — 나라 국립박물관",
+    "https://narashikanko.or.jp/en/spot/detail_10043.html"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "nr_yakushiji": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:00 (입장 마감 16:30)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "야쿠시지 공식 안내",
+    "https://www.yakushiji.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "붉은 회랑과 탑이 있는 절입니다.",
+  "tips": []
+ },
+ "nw_silsang": {
+  "facts": {
+   "hours": "수요일 휴무 (수행의 날) · 그 밖의 날은 연중 개방, 시간은 방문 전 확인"
+  },
+  "src": [
+   [
+    "실상사 공식 안내",
+    "https://silsangsa.or.kr/visit"
    ]
   ],
   "checked": "2026-12-29"
@@ -914,6 +2309,25 @@
    ]
   ],
   "checked": "2026-12-25"
+ },
+ "ok_nakijin": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "08:00~18:00 (입장 마감 17:30) · 5~8월은 19:00까지",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "나키진 성터 공식 안내",
+    "https://www.nakijinjoseki-osi.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "성벽 위에서 바다가 보이는 성터입니다.",
+  "tips": []
  },
  "ok_naminoue": {
   "facts": {
@@ -969,6 +2383,25 @@
   ],
   "checked": "2026-12-29"
  },
+ "okinawa_katsuren_castle_ruins": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~18:00 (입장 마감 17:30) · 연중무휴",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "가쓰렌 성터 공식 안내",
+    "https://www.katsuren-jo.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "언덕 위 곡선 성벽의 세계유산입니다.",
+  "tips": []
+ },
  "okinawa_okinawa_prefectural_museum": {
   "facts": {
    "hours": "09:00~18:00 (입장 마감 17:30) · 월요일 휴관(공휴일이면 다음 평일)"
@@ -981,6 +2414,63 @@
   ],
   "checked": "2026-12-29"
  },
+ "okj_korakuen": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "10/1~3/19 08:00~17:00 (입장 마감 16:45) · 3/20~9/30 07:30~18:00 (입장 마감 17:45)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "고라쿠엔 공식 안내",
+    "https://okayama-korakuen.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "일본 3대 정원 가운데 하나로 꼽히는 정원입니다.",
+  "tips": []
+ },
+ "okj_ohara": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:00 (입장 마감 16:30, 겨울은 15:00까지) · 월요일, 12/28~12/31 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "오하라 미술관 공식 안내",
+    "https://www.ohara.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "일본 첫 사립 서양 미술관입니다.",
+  "tips": []
+ },
+ "os_cupnoodle": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:30~16:30 (입장 마감 15:30) · 쉬는 날은 방문 전 확인",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "컵누들 뮤지엄 오사카 이케다 공식 안내",
+    "https://www.cupnoodles-museum.jp/ja/osaka_ikeda/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "라면 만들기를 체험하는 박물관입니다.",
+  "tips": []
+ },
  "os_harukas": {
   "facts": {
    "hours": "09:00~22:00 · 연중무휴"
@@ -989,6 +2479,56 @@
    [
     "아베노 하루카스 300 공식 안내",
     "https://www.abenoharukas-300.jp/service/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "osaka_isshinji_temple": {
+  "facts": {
+   "stay": "약 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "산문 05:00~18:00 · 연중무휴",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "잇신지 공식 안내",
+    "https://www.isshinji.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "현대적인 산문이 있는 절입니다.",
+  "tips": []
+ },
+ "osaka_national_museum_art": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "10:00~17:00 (입장 마감 16:30) · 월요일 휴관 (공휴일이면 다음 날), 12/28~1/4와 전시 교체 기간 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "국립국제미술관 공식 안내",
+    "https://www.nmao.go.jp/visit/admission/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "나카노시마의 지하 현대미술관입니다.",
+  "tips": []
+ },
+ "osaka_tennoji_zoo": {
+  "facts": {
+   "hours": "09:30~17:00 (입장 마감 16:00) · 월요일 휴원 (공휴일이면 다음 날), 12/29~1/1 휴원"
+  },
+  "src": [
+   [
+    "덴노지 동물원 공식 안내",
+    "https://www.tennojizoo.jp/"
    ]
   ],
   "checked": "2026-12-29"
@@ -1022,6 +2562,63 @@
   ],
   "checked": "2026-12-29"
  },
+ "sapporo_historical_village_hokkaido": {
+  "facts": {
+   "stay": "약 2시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "5~9월 09:00~17:00 (입장 마감 16:30) · 12/28~1/4 휴관 · 다른 달은 방문 전 확인",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "홋카이도 개척촌 공식 안내",
+    "https://www.kaitaku.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "개척 시대 건물을 옮겨 놓은 마을입니다.",
+  "tips": []
+ },
+ "sapporo_otaru_aquarium": {
+  "facts": {
+   "stay": "약 2시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "겨울 10:00~16:00 (입장 마감 15:30) · 3월 중순~10/15 09:00~17:00 · 11/24~12/11 등 쉬는 기간 있음",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "오타루 수족관 공식 안내",
+    "https://otaru-aq.jp/guide/openningtime"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "바다표범과 펭귄을 보는 수족관입니다.",
+  "tips": []
+ },
+ "sapporo_sapporo_art_park": {
+  "facts": {
+   "stay": "약 2시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:45~17:00 (6~8월 17:30까지) · 11/4~4/28은 월요일 휴원, 12/29~1/3 휴원",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "삿포로 예술의 숲 공식 안내",
+    "https://artpark.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "숲속 야외 조각 미술관입니다.",
+  "tips": []
+ },
  "sc_yongsan": {
   "facts": {
    "stay": "약 1시간",
@@ -1046,6 +2643,44 @@
   "tips": [
    "3~4월과 9~10월은 18:00, 5~8월은 19:00까지입니다."
   ]
+ },
+ "sd_entsuin": {
+  "facts": {
+   "stay": "약 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "4~11월 09:00~16:00 · 12~3월 09:00~15:30 · 연중무휴",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "엔쓰인 공식 안내",
+    "https://www.entuuin.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "이끼 정원이 있는 절입니다.",
+  "tips": []
+ },
+ "seocheon_marine": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "낮",
+   "access": "서천군 장항읍 장산로 101번길 75",
+   "hours": "09:30~18:00 · 월요일, 1/1, 설날·추석 당일 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "국립해양생물자원관 공식 안내",
+    "https://www.mabik.re.kr/kor/sub01_01_01.do"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "바다 생물 전시관입니다.",
+  "tips": []
  },
  "sg_chinatown": {
   "facts": {
@@ -1131,6 +2766,25 @@
    "어린이는 동물원 S$34, 나이트 사파리 S$41입니다."
   ]
  },
+ "sp_hitsujigaoka": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "6~9월 09:00~18:00 · 10~5월 09:00~17:00 (입장 마감 15분 전) · 2027/4/1부터 공사로 휴업",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "히쓰지가오카 전망대 공식 안내",
+    "https://www.hitsujigaoka.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "클라크 박사 동상이 있는 전망대입니다.",
+  "tips": []
+ },
  "sp_shiroi": {
   "facts": {
    "hours": "10:00~17:00 (유료 구역 입장 마감 15:30) · 날마다 다르니 방문 전 확인 · 1/1~1/2 휴업"
@@ -1142,6 +2796,63 @@
    ]
   ],
   "checked": "2026-12-29"
+ },
+ "sz_dream": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "가게 10:00~20:00 · 식당 11:00~21:00",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "에스펄스 드림플라자 공식 안내",
+    "https://www.dream-plaza.co.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "시미즈항에 있는 쇼핑몰입니다.",
+  "tips": []
+ },
+ "sz_mishima": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "08:30~17:00 (계절에 따라 09:00부터) · 연중무휴",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "미시마 스카이워크 공식 안내",
+    "https://mishima-skywalk.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "후지산이 보이는 현수교입니다.",
+  "tips": []
+ },
+ "sz_toro": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "유적 공원 24시간 · 박물관 09:00~16:30, 월요일 휴관 (공휴일이면 다음 날)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "도로 유적 공식 안내",
+    "https://www.shizuoka-toromuseum.jp/guide/admission/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "1세기 무렵 야요이 시대 마을 유적입니다.",
+  "tips": []
  },
  "taebaek_cheoram": {
   "facts": {
@@ -1162,6 +2873,94 @@
   "one": "옛 탄광촌의 상가 건물을 남겨 전시 공간으로 쓰는 마을입니다.",
   "tips": []
  },
+ "taipei_taipei_fine_arts": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:30~17:30 (토요일 20:30까지) · 월요일 휴관",
+   "fee": "어른 NT$30"
+  },
+  "src": [
+   [
+    "타이베이 시립미술관 공식 안내",
+    "https://www.tfam.museum/Common/editor.aspx?id=230&ddlLang=zh-tw"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "하얀 건물에서 현대미술을 보는 시립 미술관입니다. 토요일은 밤까지 열어 저녁 일정으로도 넣기 좋습니다.",
+  "tips": []
+ },
+ "tk_gyoen": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "월요일 휴원 (공휴일이면 다음 평일), 12/29~1/3 휴원 · 벚꽃·국화철은 월요일도 09:00부터 열어요",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "신주쿠 교엔 공식 안내",
+    "https://policies.env.go.jp/national-garden/shinjukugyoen/guide/information/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "봄 벚꽃으로 이름난 큰 정원입니다.",
+  "tips": []
+ },
+ "tk_hamarikyu": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:00 (입장 마감 16:30) · 12/29~1/1 휴원",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "하마리큐 정원 공식 안내",
+    "https://www.tokyo-park.or.jp/park/hama-rikyu/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "바닷물이 드나드는 연못과 찻집이 있는 정원입니다.",
+  "tips": []
+ },
+ "tk_kiyosumi": {
+  "facts": {
+   "hours": "09:00~17:00 (입장 마감 16:30) · 12/29~1/1 휴원"
+  },
+  "src": [
+   [
+    "기요스미 정원 공식 안내",
+    "https://www.tokyo-park.or.jp/park/kiyosumi/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "tk_nikko": {
+  "facts": {
+   "stay": "약 5시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "4~10월 09:00~17:00 · 11~3월 09:00~16:00",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "닛코 도쇼구 공식 안내",
+    "https://toshogu.jp/pages/25/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "화려한 세계유산 신사입니다.",
+  "tips": []
+ },
  "tk_rikugien": {
   "facts": {
    "hours": "09:00~17:00 (입장 마감 16:30) · 12/29~1/1 휴원"
@@ -1174,6 +2973,151 @@
   ],
   "checked": "2026-12-29"
  },
+ "tk_skytree": {
+  "facts": {
+   "hours": "09:00~22:30 (입장 마감 21:30) · 날마다 다르니 방문 전 확인"
+  },
+  "src": [
+   [
+    "도쿄 스카이트리 타운·솔라마치 공식 안내",
+    "https://www.tokyo-skytree.jp/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "tk_tokyotower": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~23:00 (입장 마감 22:30)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "도쿄 타워 공식 안내",
+    "https://en.tokyotower.co.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "붉은 전망 타워입니다.",
+  "tips": []
+ },
+ "tks_awaodori": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:00 (시설마다 다름) · 2·6·9·12월 둘째 수요일, 12/28~1/1 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "아와오도리 회관 공식 안내",
+    "https://www.awaodori-kaikan.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "비잔 산 기슭에서 아와오도리 춤을 보여 주는 회관입니다.",
+  "tips": []
+ },
+ "tks_castle": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "공원은 늘 열려 있어요 · 옛 저택 정원 09:00~17:00 (입장 마감 16:30), 월요일 휴원",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "도쿠시마 중앙공원 공식 안내",
+    "https://www.city.tokushima.tokushima.jp/shisetsu/park/chuo.html"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "성터는 국가 사적, 정원은 국가 명승입니다.",
+  "tips": []
+ },
+ "tks_otsuka": {
+  "facts": {
+   "stay": "약 3시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:30~17:00 (입장권 판매 16:00까지) · 월요일 휴관 (공휴일이면 다음 날)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "오쓰카 국제미술관 공식 안내",
+    "https://o-museum.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "1998년 문 연 일본에서 손꼽히게 큰 미술관입니다.",
+  "tips": []
+ },
+ "tks_uzunomichi": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:00 (입장 마감 16:30)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "우즈노미치 공식 안내",
+    "https://www.uzunomichi.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "오나루토교 아래 약 450m 산책로입니다.",
+  "tips": []
+ },
+ "tm_shikoku_mura": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:30~17:00 (입장 마감 16:30) · 화요일 휴무 (공휴일이면 다음 날)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "시코쿠무라 공식 안내",
+    "https://www.shikokumura.or.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "옛 민가 야외 박물관입니다.",
+  "tips": []
+ },
+ "tn_museum": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~18:00 · 월요일 휴관 (공휴일이면 열고 연휴 다음 날 쉼)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "국립대만문학관 공식 안내",
+    "https://www.nmtl.gov.tw/cp.aspx?n=3800"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "옛 관청 건물에 꾸민 타이완 문학 박물관입니다.",
+  "tips": []
+ },
  "tokyo_koishikawa_korakuen": {
   "facts": {
    "hours": "09:00~17:00 (입장 마감 16:30) · 12/29~1/1 휴원"
@@ -1185,6 +3129,120 @@
    ]
   ],
   "checked": "2026-12-29"
+ },
+ "tokyo_national_art_center": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "10:00~18:00 (입장 마감 17:30) · 화요일 휴관 (공휴일이면 다음 평일)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "국립신미술관 공식 안내",
+    "https://www.nact.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "물결 모양 유리 건물의 미술관입니다.",
+  "tips": []
+ },
+ "tokyo_national_museum_western": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:30~17:30 (금·토 20:00까지, 입장 마감 30분 전) · 월요일 휴관 (공휴일이면 다음 평일)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "국립서양미술관 공식 안내",
+    "https://www.nmwa.go.jp/jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "르코르뷔지에가 설계한 우에노 미술관입니다.",
+  "tips": []
+ },
+ "tokyo_zojoji_temple": {
+  "facts": {
+   "stay": "약 45분",
+   "when": "언제나",
+   "access": "",
+   "hours": "보물전 평일 11:00~15:00, 주말·공휴일 10:00~16:00 (화요일 휴관) · 경내 시간은 방문 전 확인",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "조조지 공식 안내",
+    "https://www.zojoji.or.jp/news/1396.html"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "도쿄타워가 뒤로 보이는 절입니다.",
+  "tips": []
+ },
+ "toy_glass": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:30~18:00 · 쉬는 날은 공식 달력 확인",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "도야마 유리 미술관 공식 안내",
+    "https://toyama-glass-art-museum.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "유리 예술을 보여 주는 미술관입니다.",
+  "tips": []
+ },
+ "toy_kansui": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "공원 상시 개방 · 전망탑 09:00~21:30",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "후간 운하 간스이 공원 공식 안내",
+    "https://www.kansui-park.jp/access/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "운하 공원과 전망 다리입니다.",
+  "tips": []
+ },
+ "toy_zuiryuji": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~16:30 · 12/10~1/31은 16:00까지",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "즈이류지 공식 안내",
+    "https://www.zuiryuji.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "국보 선종 사찰입니다.",
+  "tips": []
  },
  "tp_cks": {
   "facts": {
@@ -1234,6 +3292,132 @@
    ]
   ],
   "checked": "2026-12-29"
+ },
+ "xa_forest": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~18:00 (입장 마감 17:00) · 월요일은 방문 전 확인",
+   "fee": "10위안"
+  },
+  "src": [
+   [
+    "비림 박물관 공식 안내",
+    "https://www.beilin-museum.com/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "비석 숲 박물관입니다.",
+  "tips": []
+ },
+ "xa_museum": {
+  "facts": {
+   "stay": "약 2시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "09:00~17:30 (입장 마감 16:30) · 월요일 휴관 (공휴일은 개관)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "섬서역사박물관 공식 안내",
+    "https://www.sxhm.com/guide.html"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "예약제 역사 박물관입니다.",
+  "tips": []
+ },
+ "yangpyeong_semiwon": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "낮",
+   "access": "양평군 양서면 양수로 93",
+   "hours": "09:00~18:00 (입장 마감 17:30) · 월요일 휴관 · 겨울 휴관 기간은 공지 확인",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "세미원 공식 안내",
+    "http://www.semiwon.or.kr/content.htm?page_id=guide"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "연꽃과 배다리가 있는 물가 정원입니다.",
+  "tips": []
+ },
+ "yk_chinatown": {
+  "facts": {
+   "hours": "10:00~20:00 안팎 (가게마다 다름)"
+  },
+  "src": [
+   [
+    "요코하마 차이나타운 공식 안내",
+    "https://www.chinatown.or.jp/guide/chinatown80/"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "yk_marine": {
+  "facts": {
+   "stay": "약 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "10:00~17:00 (입장 마감 16:30) · 월요일 휴관 (공휴일이면 다음 평일)",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "히카와마루 공식 안내",
+    "https://hikawamaru.nyk.com/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "1930년에 만든 여객선, 지금은 떠 있는 전시관입니다.",
+  "tips": []
+ },
+ "yk_queens": {
+  "facts": {
+   "stay": "약 1시간",
+   "when": "언제나",
+   "access": "",
+   "hours": "가게 11:00~20:00 · 식당 11:00~22:00",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "퀸즈 스퀘어·마크이즈 공식 안내",
+    "https://qsy-tqc.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "미나토미라이에 있는 쇼핑몰입니다.",
+  "tips": []
+ },
+ "yk_ramen": {
+  "facts": {
+   "stay": "약 1시간 30분",
+   "when": "언제나",
+   "access": "",
+   "hours": "평일 11:00~21:00, 휴일 10:30~21:00 (주문 마감 30분 전) · 12/31, 1/1 휴관",
+   "fee": "확인 필요"
+  },
+  "src": [
+   [
+    "신요코하마 라멘 박물관 공식 안내",
+    "https://www.raumen.co.jp/"
+   ]
+  ],
+  "checked": "2026-12-29",
+  "k": 1,
+  "one": "여러 지역 라멘을 한곳에서 맛보는 박물관입니다.",
+  "tips": []
  },
  "ys_market": {
   "facts": {
