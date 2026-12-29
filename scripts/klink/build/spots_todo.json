@@ -1,6 +1,6 @@
 {
- "done": 1068,
- "todo": 2523,
+ "done": 1176,
+ "todo": 2415,
  "regions": {
   "jeonju": [
    {
@@ -150,28 +150,6 @@
    {
     "id": "suncheon_suncheon_christian_history",
     "name": "순천시기독교역사박물관",
-    "guide": false
-   }
-  ],
-  "gangneung": [
-   {
-    "id": "gn_seongyojang",
-    "name": "선교장",
-    "guide": true
-   },
-   {
-    "id": "gangneung_sacheon",
-    "name": "사천진항 물회 거리",
-    "guide": false
-   },
-   {
-    "id": "gangneung_gangmun",
-    "name": "강문해변 카페거리",
-    "guide": false
-   },
-   {
-    "id": "gangneung_gangneung_daedohobu_government",
-    "name": "강릉대도호부관아",
     "guide": false
    }
   ],
@@ -376,11 +354,6 @@
    }
   ],
   "chuncheon": [
-   {
-    "id": "chuncheon_legoland",
-    "name": "레고랜드 코리아",
-    "guide": false
-   },
    {
     "id": "chuncheon_cheongpyeongsa",
     "name": "청평사",
@@ -1261,6 +1234,23 @@
     "guide": false
    }
   ],
+  "gangneung": [
+   {
+    "id": "gangneung_sacheon",
+    "name": "사천진항 물회 거리",
+    "guide": false
+   },
+   {
+    "id": "gangneung_gangmun",
+    "name": "강문해변 카페거리",
+    "guide": false
+   },
+   {
+    "id": "gangneung_gangneung_daedohobu_government",
+    "name": "강릉대도호부관아",
+    "guide": false
+   }
+  ],
   "geoje": [
    {
     "id": "geoje_windhill",
@@ -2096,11 +2086,6 @@
    {
     "id": "yangpyeong_dumulmeori",
     "name": "두물머리",
-    "guide": true
-   },
-   {
-    "id": "yangpyeong_semiwon",
-    "name": "세미원",
     "guide": true
    },
    {
@@ -3489,11 +3474,6 @@
     "guide": false
    },
    {
-    "id": "bonghwa_arboretum",
-    "name": "국립백두대간수목원",
-    "guide": false
-   },
-   {
     "id": "bonghwa_dakssil",
     "name": "닭실마을",
     "guide": false
@@ -3936,11 +3916,6 @@
     "guide": false
    },
    {
-    "id": "seocheon_marine",
-    "name": "국립해양생물자원관",
-    "guide": false
-   },
-   {
     "id": "seocheon_skywalk",
     "name": "장항스카이워크",
     "guide": false
@@ -4361,11 +4336,6 @@
     "guide": false
    },
    {
-    "id": "naju_museum",
-    "name": "국립나주박물관",
-    "guide": false
-   },
-   {
     "id": "naju_bulhoesa",
     "name": "불회사",
     "guide": false
@@ -4471,11 +4441,6 @@
    }
   ],
   "goheung": [
-   {
-    "id": "goheung_naro",
-    "name": "나로우주센터 우주과학관",
-    "guide": false
-   },
    {
     "id": "goheung_sorokdo",
     "name": "소록도",
@@ -4828,11 +4793,6 @@
     "guide": false
    },
    {
-    "id": "tokyo_national_museum_western",
-    "name": "국립서양미술관",
-    "guide": false
-   },
-   {
     "id": "tk_ebisu",
     "name": "에비스 요코초",
     "guide": true
@@ -4888,18 +4848,8 @@
     "guide": false
    },
    {
-    "id": "tokyo_national_art_center",
-    "name": "국립신미술관",
-    "guide": false
-   },
-   {
     "id": "tk_harmonica",
     "name": "기치조지 하모니카 요코초",
-    "guide": true
-   },
-   {
-    "id": "tk_gyoen",
-    "name": "신주쿠 교엔",
     "guide": true
    },
    {
@@ -4958,11 +4908,6 @@
     "guide": false
    },
    {
-    "id": "tk_nikko",
-    "name": "닛코 도쇼구",
-    "guide": false
-   },
-   {
     "id": "tk_kawagoe",
     "name": "가와고에 구라즈쿠리 거리",
     "guide": false
@@ -5008,16 +4953,6 @@
     "guide": true
    },
    {
-    "id": "tk_tokyotower",
-    "name": "도쿄 타워",
-    "guide": true
-   },
-   {
-    "id": "tk_hamarikyu",
-    "name": "하마리큐 정원",
-    "guide": false
-   },
-   {
     "id": "tk_marunouchi",
     "name": "마루노우치 KITTE 옥상정원",
     "guide": false
@@ -5025,11 +4960,6 @@
    {
     "id": "tk_nihonbashi",
     "name": "니혼바시",
-    "guide": false
-   },
-   {
-    "id": "tokyo_zojoji_temple",
-    "name": "조조지",
     "guide": false
    }
   ],
@@ -5155,19 +5085,9 @@
     "guide": true
    },
    {
-    "id": "osaka_national_museum_art",
-    "name": "국립국제미술관",
-    "guide": false
-   },
-   {
     "id": "osaka_osaka_museum_housing",
     "name": "오사카 주택박물관",
     "guide": true
-   },
-   {
-    "id": "osaka_isshinji_temple",
-    "name": "잇신지",
-    "guide": false
    },
    {
     "id": "osaka_expocity",
@@ -5183,11 +5103,6 @@
     "id": "os_tempozan",
     "name": "덴포잔 대관람차",
     "guide": false
-   },
-   {
-    "id": "os_cupnoodle",
-    "name": "컵누들 뮤지엄 오사카 이케다",
-    "guide": true
    },
    {
     "id": "os_ussgate",
@@ -5247,11 +5162,6 @@
     "guide": false
    },
    {
-    "id": "kyoto_shorenin_temple",
-    "name": "쇼렌인",
-    "guide": false
-   },
-   {
     "id": "kyoto_maruyama_park",
     "name": "마루야마 공원",
     "guide": false
@@ -5262,18 +5172,8 @@
     "guide": true
    },
    {
-    "id": "ky_tofukuji",
-    "name": "도후쿠지",
-    "guide": false
-   },
-   {
     "id": "ky_fushimi_boat",
     "name": "짓코쿠부네 뱃놀이",
-    "guide": false
-   },
-   {
-    "id": "kyoto_daigoji_temple",
-    "name": "다이고지",
     "guide": false
    },
    {
@@ -5352,11 +5252,6 @@
     "guide": false
    },
    {
-    "id": "ky_kitano",
-    "name": "기타노 텐만구",
-    "guide": true
-   },
-   {
     "id": "ky_shimogamo",
     "name": "시모가모 신사",
     "guide": true
@@ -5367,11 +5262,6 @@
     "guide": false
    },
    {
-    "id": "kyoto_sanzenin_temple",
-    "name": "산젠인",
-    "guide": false
-   },
-   {
     "id": "kyoto_ninnaji_temple",
     "name": "닌나지",
     "guide": false
@@ -5379,11 +5269,6 @@
    {
     "id": "kyoto_toei_kyoto_studio",
     "name": "도에이 우즈마사 영화촌",
-    "guide": false
-   },
-   {
-    "id": "ky_nishiki",
-    "name": "니시키 시장",
     "guide": false
    },
    {
@@ -5412,19 +5297,9 @@
     "guide": false
    },
    {
-    "id": "ky_nijo",
-    "name": "니조성",
-    "guide": false
-   },
-   {
     "id": "ky_sanjusangendo",
     "name": "산주산겐도",
     "guide": false
-   },
-   {
-    "id": "ky_toji",
-    "name": "도지",
-    "guide": true
    },
    {
     "id": "ky_aquarium",
@@ -5445,16 +5320,6 @@
     "id": "kyoto_nishi_honganji",
     "name": "니시혼간지",
     "guide": false
-   },
-   {
-    "id": "kyoto_higashi_honganji",
-    "name": "히가시혼간지",
-    "guide": false
-   },
-   {
-    "id": "kyoto_kyoto_international_manga",
-    "name": "교토 국제만화박물관",
-    "guide": true
    },
    {
     "id": "kyoto_kyoto_national_museum",
@@ -5549,11 +5414,6 @@
     "guide": false
    },
    {
-    "id": "fk_fukuokatower",
-    "name": "후쿠오카 타워",
-    "guide": true
-   },
-   {
     "id": "fk_momochi",
     "name": "모모치 해변",
     "guide": false
@@ -5584,23 +5444,8 @@
     "guide": false
    },
    {
-    "id": "fukuoka_fukuoka_city_museum",
-    "name": "후쿠오카시 박물관",
-    "guide": false
-   },
-   {
-    "id": "fukuoka_fukuoka_art_museum",
-    "name": "후쿠오카시 미술관",
-    "guide": false
-   },
-   {
     "id": "fukuoka_fukuoka_paypay_dome",
     "name": "후쿠오카 PayPay돔",
-    "guide": true
-   },
-   {
-    "id": "fukuoka_hakata_port_tower",
-    "name": "하카타 포트타워",
     "guide": true
    },
    {
@@ -5616,11 +5461,6 @@
    {
     "id": "fk_yanagawa",
     "name": "야나가와 뱃놀이",
-    "guide": false
-   },
-   {
-    "id": "fukuoka_nanzoin_temple",
-    "name": "난조인",
     "guide": false
    },
    {
@@ -5656,11 +5496,6 @@
     "guide": false
    },
    {
-    "id": "sp_hitsujigaoka",
-    "name": "히쓰지가오카 전망대",
-    "guide": true
-   },
-   {
     "id": "sp_mitsui",
     "name": "삿포로역 쇼핑 (JR 타워·스텔라)",
     "guide": true
@@ -5674,11 +5509,6 @@
     "id": "sapporo_maruyama_zoo",
     "name": "마루야마 동물원",
     "guide": false
-   },
-   {
-    "id": "sapporo_historical_village_hokkaido",
-    "name": "홋카이도 개척촌",
-    "guide": true
    },
    {
     "id": "sapporo_hokkaido_museum",
@@ -5706,11 +5536,6 @@
     "guide": false
    },
    {
-    "id": "sapporo_sapporo_art_park",
-    "name": "삿포로 예술의 숲",
-    "guide": true
-   },
-   {
     "id": "sapporo_hoheikyo_dam",
     "name": "호헤이쿄 댐",
     "guide": false
@@ -5723,11 +5548,6 @@
    {
     "id": "sp_tenguyama",
     "name": "덴구야마 로프웨이",
-    "guide": true
-   },
-   {
-    "id": "sapporo_otaru_aquarium",
-    "name": "오타루 수족관",
     "guide": true
    },
    {
@@ -5793,11 +5613,6 @@
     "guide": false
    },
    {
-    "id": "okinawa_katsuren_castle_ruins",
-    "name": "가쓰렌 성터",
-    "guide": false
-   },
-   {
     "id": "okinawa_tokashiki_island",
     "name": "도카시키섬",
     "guide": false
@@ -5853,11 +5668,6 @@
     "guide": false
    },
    {
-    "id": "ok_nakijin",
-    "name": "나키진 성터",
-    "guide": false
-   },
-   {
     "id": "ok_kourijima",
     "name": "고우리섬 하트록",
     "guide": false
@@ -5889,16 +5699,6 @@
    }
   ],
   "nagoya": [
-   {
-    "id": "ng_legoland",
-    "name": "레고랜드 재팬",
-    "guide": false
-   },
-   {
-    "id": "ng_ghibli",
-    "name": "지브리 파크",
-    "guide": false
-   },
    {
     "id": "ng_osu_food",
     "name": "오스 상점가 먹거리",
@@ -5935,11 +5735,6 @@
     "guide": false
    },
    {
-    "id": "ng_shirotori",
-    "name": "시라토리 정원",
-    "guide": false
-   },
-   {
     "id": "ng_nagashima",
     "name": "나가시마 스파랜드",
     "guide": false
@@ -5970,11 +5765,6 @@
     "id": "hd_luckypierrot",
     "name": "하코다테 햄버거 명물 (지역 체인)",
     "guide": true
-   },
-   {
-    "id": "hd_church",
-    "name": "하리스토스 정교회",
-    "guide": false
    },
    {
     "id": "hd_kaisendon",
@@ -6042,11 +5832,6 @@
     "id": "bp_suginoi",
     "name": "스기노이 호텔 아쿠아가든",
     "guide": false
-   },
-   {
-    "id": "bp_beppu_tower",
-    "name": "벳푸 타워",
-    "guide": true
    }
   ],
   "matsuyama": [
@@ -6066,11 +5851,6 @@
     "guide": true
    },
    {
-    "id": "my_asuka",
-    "name": "도고온천 별관 아스카노유",
-    "guide": true
-   },
-   {
     "id": "my_bocchan_train",
     "name": "봇짱 열차",
     "guide": true
@@ -6081,19 +5861,9 @@
     "guide": true
    },
    {
-    "id": "my_bansuiso",
-    "name": "반스이소",
-    "guide": false
-   },
-   {
     "id": "my_taimeshi",
     "name": "마쓰야마 도미밥",
     "guide": true
-   },
-   {
-    "id": "my_shiki",
-    "name": "시키 기념 박물관",
-    "guide": false
    },
    {
     "id": "my_iyo",
@@ -6153,11 +5923,6 @@
     "guide": false
    },
    {
-    "id": "kg_shoko",
-    "name": "쇼코슈세이칸",
-    "guide": false
-   },
-   {
     "id": "kg_yunohira",
     "name": "유노히라 전망소",
     "guide": false
@@ -6184,11 +5949,6 @@
    }
   ],
   "shizuoka": [
-   {
-    "id": "sz_toro",
-    "name": "도로 유적",
-    "guide": false
-   },
    {
     "id": "sz_tea",
     "name": "후지노쿠니 차의 도시 뮤지엄",
@@ -6220,11 +5980,6 @@
     "guide": false
    },
    {
-    "id": "sz_mishima",
-    "name": "미시마 스카이워크",
-    "guide": false
-   },
-   {
     "id": "sz_hamanako",
     "name": "하마나호",
     "guide": false
@@ -6243,11 +5998,6 @@
     "id": "sz_kunozan",
     "name": "구노잔 도쇼구",
     "guide": true
-   },
-   {
-    "id": "sz_dream",
-    "name": "에스펄스 드림플라자",
-    "guide": false
    },
    {
     "id": "sz_satta",
@@ -6299,11 +6049,6 @@
    {
     "id": "tm_marugame",
     "name": "마루가메성",
-    "guide": false
-   },
-   {
-    "id": "tm_shikoku_mura",
-    "name": "시코쿠무라",
     "guide": false
    },
    {
@@ -6467,11 +6212,6 @@
     "id": "taipei_martyrs_shrine",
     "name": "충렬사",
     "guide": false
-   },
-   {
-    "id": "taipei_taipei_fine_arts",
-    "name": "타이베이 시립미술관",
-    "guide": true
    },
    {
     "id": "taipei_dalongdong_baoan_temple",
@@ -6853,11 +6593,6 @@
     "id": "hk_mkfood",
     "name": "몽콕 길거리 음식 거리",
     "guide": true
-   },
-   {
-    "id": "hk_wongtaisin",
-    "name": "웡타이신 사원",
-    "guide": false
    },
    {
     "id": "hk_chilin",
@@ -7516,11 +7251,6 @@
     "guide": false
    },
    {
-    "id": "bk_rattanakosin",
-    "name": "라따나꼬신 전시관",
-    "guide": false
-   },
-   {
     "id": "bangkok_wat_paknam_phasi",
     "name": "왓 빡남",
     "guide": false
@@ -7636,11 +7366,6 @@
     "guide": false
    },
    {
-    "id": "bangkok_sea_life_bangkok",
-    "name": "시라이프 방콕",
-    "guide": true
-   },
-   {
     "id": "bangkok_bangkok_art_culture",
     "name": "방콕 아트앤컬처센터",
     "guide": true
@@ -7676,11 +7401,6 @@
     "guide": false
    },
    {
-    "id": "bk_erawanmuseum",
-    "name": "에라완 박물관",
-    "guide": true
-   },
-   {
     "id": "bk_amphawa",
     "name": "암파와 수상시장",
     "guide": true
@@ -7689,11 +7409,6 @@
     "id": "bangkok_safari_world",
     "name": "사파리 월드",
     "guide": false
-   },
-   {
-    "id": "bangkok_siam_amazing_park",
-    "name": "시암 어메이징 파크",
-    "guide": true
    },
    {
     "id": "bangkok_ko_kret",
@@ -8248,11 +7963,6 @@
     "guide": false
    },
    {
-    "id": "kl_thean",
-    "name": "천후궁",
-    "guide": false
-   },
-   {
     "id": "kl_fireflies",
     "name": "쿠알라 셀랑고르 반딧불",
     "guide": true
@@ -8508,11 +8218,6 @@
    {
     "id": "bali_sekumpul_waterfall",
     "name": "스꿈뿔 폭포",
-    "guide": false
-   },
-   {
-    "id": "bali_penglipuran_village",
-    "name": "뻥리뿌란 전통마을",
     "guide": false
    },
    {
@@ -8787,11 +8492,6 @@
     "guide": true
    },
    {
-    "id": "nk_museum",
-    "name": "나가사키 원폭자료관",
-    "guide": true
-   },
-   {
     "id": "nk_urakami",
     "name": "우라카미 천주당",
     "guide": true
@@ -8801,11 +8501,6 @@
    {
     "id": "hs_dome",
     "name": "원폭 돔",
-    "guide": true
-   },
-   {
-    "id": "hs_museum2",
-    "name": "히로시마 평화기념자료관",
     "guide": true
    },
    {
@@ -8824,16 +8519,6 @@
     "guide": false
    },
    {
-    "id": "hs_orizuru",
-    "name": "오리즈루 타워",
-    "guide": false
-   },
-   {
-    "id": "hs_kure",
-    "name": "구레 야마토 박물관",
-    "guide": true
-   },
-   {
     "id": "hs_tsukemen",
     "name": "히로시마 쓰케멘·굴",
     "guide": true
@@ -8847,11 +8532,6 @@
     "id": "hs_omotesando",
     "name": "미야지마 오모테산도 상점가",
     "guide": true
-   },
-   {
-    "id": "hs_daishoin",
-    "name": "다이쇼인",
-    "guide": false
    },
    {
     "id": "hs_momiji",
@@ -9079,11 +8759,6 @@
     "guide": false
    },
    {
-    "id": "ha_openair",
-    "name": "하코네 조각의 숲 미술관",
-    "guide": true
-   },
-   {
     "id": "ha_kuroegg",
     "name": "오와쿠다니 검은 달걀",
     "guide": true
@@ -9102,11 +8777,6 @@
     "id": "ha_onshi",
     "name": "온시하코네 공원",
     "guide": false
-   },
-   {
-    "id": "ha_sekisho",
-    "name": "하코네 세키쇼",
-    "guide": true
    },
    {
     "id": "ha_cedar",
@@ -9161,16 +8831,6 @@
     "guide": false
    },
    {
-    "id": "nr_yakushiji",
-    "name": "야쿠시지",
-    "guide": false
-   },
-   {
-    "id": "nr_kasuga_lanterns",
-    "name": "가스가타이샤 등롱길",
-    "guide": true
-   },
-   {
     "id": "nr_kakinoha",
     "name": "나라마치 감잎 초밥",
     "guide": true
@@ -9181,11 +8841,6 @@
     "id": "kz_omicho_food",
     "name": "오미초 해산물 덮밥",
     "guide": true
-   },
-   {
-    "id": "kz_museum2",
-    "name": "스즈키 다이세쓰관",
-    "guide": false
    },
    {
     "id": "kz_curry",
@@ -9216,11 +8871,6 @@
     "id": "kz_samurai",
     "name": "노무라 가문 무사 저택",
     "guide": false
-   },
-   {
-    "id": "kz_ishikawa",
-    "name": "이시카와 현립 미술관",
-    "guide": true
    },
    {
     "id": "kz_kazue",
@@ -9297,11 +8947,6 @@
     "guide": false
    },
    {
-    "id": "yk_ramen",
-    "name": "신요코하마 라멘 박물관",
-    "guide": false
-   },
-   {
     "id": "yk_landmark",
     "name": "랜드마크 타워 스카이가든",
     "guide": false
@@ -9309,11 +8954,6 @@
    {
     "id": "yk_kishamichi",
     "name": "기샤미치 산책로",
-    "guide": false
-   },
-   {
-    "id": "yk_queens",
-    "name": "퀸즈 스퀘어·마크이즈",
     "guide": false
    },
    {
@@ -9329,11 +8969,6 @@
    {
     "id": "yk_harbor",
     "name": "항구가 보이는 언덕 공원",
-    "guide": false
-   },
-   {
-    "id": "yk_marine",
-    "name": "히카와마루",
     "guide": false
    },
    {
@@ -9470,11 +9105,6 @@
    {
     "id": "sd_oyster",
     "name": "마쓰시마 굴구이",
-    "guide": false
-   },
-   {
-    "id": "sd_entsuin",
-    "name": "엔쓰인",
     "guide": false
    },
    {
@@ -9953,11 +9583,6 @@
     "guide": false
    },
    {
-    "id": "hl_pine",
-    "name": "송위안 별관",
-    "guide": false
-   },
-   {
     "id": "hl_culture",
     "name": "화롄 문화창의산업원구",
     "guide": false
@@ -10082,11 +9707,6 @@
    {
     "id": "tn_tianhou",
     "name": "대천후궁",
-    "guide": false
-   },
-   {
-    "id": "tn_museum",
-    "name": "국립대만문학관",
     "guide": false
    },
    {
@@ -10408,11 +10028,6 @@
     "guide": false
    },
    {
-    "id": "xa_forest",
-    "name": "비림 박물관",
-    "guide": false
-   },
-   {
     "id": "xa_mosque",
     "name": "시안 대청진사",
     "guide": false
@@ -10435,11 +10050,6 @@
    {
     "id": "xa_datang",
     "name": "대당불야성",
-    "guide": false
-   },
-   {
-    "id": "xa_museum",
-    "name": "섬서역사박물관",
     "guide": false
    },
    {
@@ -11074,11 +10684,6 @@
     "guide": false
    },
    {
-    "id": "mlk_babanyonya",
-    "name": "바바뇨냐 헤리티지 박물관",
-    "guide": false
-   },
-   {
     "id": "mlk_chenghoon",
     "name": "쳉훈텡 사원",
     "guide": false
@@ -11285,33 +10890,13 @@
   ],
   "kitakyushu": [
    {
-    "id": "kq_castle",
-    "name": "고쿠라성",
-    "guide": false
-   },
-   {
     "id": "kq_tanga",
     "name": "단가 시장",
     "guide": false
    },
    {
-    "id": "kq_riverwalk",
-    "name": "리버워크 기타큐슈",
-    "guide": false
-   },
-   {
     "id": "kq_yakiudon",
     "name": "고쿠라 야키우동",
-    "guide": false
-   },
-   {
-    "id": "kq_garden",
-    "name": "고쿠라성 정원",
-    "guide": false
-   },
-   {
-    "id": "kq_manga",
-    "name": "기타큐슈 만화 박물관",
     "guide": false
    },
    {
@@ -11357,18 +10942,8 @@
   ],
   "aomori": [
    {
-    "id": "ao_nebuta",
-    "name": "네부타의 집 와랏세",
-    "guide": false
-   },
-   {
     "id": "ao_furukawa",
     "name": "노케돈 (후루카와 시장)",
-    "guide": false
-   },
-   {
-    "id": "ao_asamushi",
-    "name": "A-FACTORY (사과 시드르 공방)",
     "guide": false
    },
    {
@@ -11729,11 +11304,6 @@
     "guide": false
    },
    {
-    "id": "tks_awaodori",
-    "name": "아와오도리 회관",
-    "guide": false
-   },
-   {
     "id": "tks_shinmachi",
     "name": "신마치가와 수변공원",
     "guide": false
@@ -11744,23 +11314,8 @@
     "guide": false
    },
    {
-    "id": "tks_castle",
-    "name": "도쿠시마 중앙공원 (성터)",
-    "guide": false
-   },
-   {
     "id": "tks_uzushio",
     "name": "나루토 소용돌이 관조선",
-    "guide": false
-   },
-   {
-    "id": "tks_uzunomichi",
-    "name": "우즈노미치",
-    "guide": false
-   },
-   {
-    "id": "tks_otsuka",
-    "name": "오쓰카 국제미술관",
     "guide": false
    },
    {
@@ -11791,16 +11346,6 @@
   ],
   "kochi": [
    {
-    "id": "kcz_castle",
-    "name": "고치성",
-    "guide": false
-   },
-   {
-    "id": "kcz_hirome",
-    "name": "히로메 시장",
-    "guide": false
-   },
-   {
     "id": "kcz_sundaymarket",
     "name": "일요시",
     "guide": false
@@ -11821,11 +11366,6 @@
     "guide": false
    },
    {
-    "id": "kcz_ryoma",
-    "name": "고치현립 사카모토 료마 기념관",
-    "guide": false
-   },
-   {
     "id": "kcz_godaisan",
     "name": "고다이산 전망대",
     "guide": false
@@ -11836,18 +11376,8 @@
     "guide": false
    },
    {
-    "id": "kcz_makino",
-    "name": "마키노 식물원",
-    "guide": false
-   },
-   {
     "id": "kcz_niyodo",
     "name": "니요도강",
-    "guide": false
-   },
-   {
-    "id": "kcz_ryugado",
-    "name": "류가도 동굴",
     "guide": false
    },
    {
@@ -11857,11 +11387,6 @@
    }
   ],
   "matsumoto": [
-   {
-    "id": "mtm_castle",
-    "name": "마쓰모토성",
-    "guide": false
-   },
    {
     "id": "mtm_nawate",
     "name": "나와테 거리",
@@ -11873,23 +11398,8 @@
     "guide": false
    },
    {
-    "id": "mtm_kaichi",
-    "name": "구 가이치 학교",
-    "guide": false
-   },
-   {
     "id": "mtm_soba",
     "name": "신슈 소바",
-    "guide": false
-   },
-   {
-    "id": "mtm_ukiyoe",
-    "name": "일본 우키요에 박물관",
-    "guide": false
-   },
-   {
-    "id": "mtm_daio",
-    "name": "다이오 와사비 농장",
     "guide": false
    },
    {
@@ -11920,11 +11430,6 @@
   ],
   "okayama": [
    {
-    "id": "okj_korakuen",
-    "name": "고라쿠엔",
-    "guide": false
-   },
-   {
     "id": "okj_castle",
     "name": "오카야마성",
     "guide": false
@@ -11947,11 +11452,6 @@
    {
     "id": "okj_bikan",
     "name": "구라시키 미관지구",
-    "guide": false
-   },
-   {
-    "id": "okj_ohara",
-    "name": "오하라 미술관",
     "guide": false
    },
    {
@@ -11987,16 +11487,6 @@
   ],
   "toyama": [
    {
-    "id": "toy_kansui",
-    "name": "후간 운하 간스이 공원",
-    "guide": false
-   },
-   {
-    "id": "toy_glass",
-    "name": "도야마 유리 미술관",
-    "guide": false
-   },
-   {
     "id": "toy_castle",
     "name": "도야마성 공원",
     "guide": false
@@ -12014,11 +11504,6 @@
    {
     "id": "toy_iwase",
     "name": "이와세 옛 거리",
-    "guide": false
-   },
-   {
-    "id": "toy_zuiryuji",
-    "name": "즈이류지",
     "guide": false
    },
    {
@@ -12061,11 +11546,6 @@
    {
     "id": "kij_toki",
     "name": "도키메세 전망실",
-    "guide": false
-   },
-   {
-    "id": "kij_pier",
-    "name": "피아 반다이",
     "guide": false
    },
    {
@@ -12126,11 +11606,6 @@
     "guide": false
    },
    {
-    "id": "ise_okage",
-    "name": "오카게 요코초",
-    "guide": false
-   },
-   {
     "id": "ise_udon",
     "name": "이세 우동",
     "guide": false
@@ -12143,11 +11618,6 @@
    {
     "id": "ise_meotoiwa",
     "name": "메오토이와",
-    "guide": false
-   },
-   {
-    "id": "ise_toba_aquarium",
-    "name": "도바 수족관",
     "guide": false
    },
    {
@@ -12282,11 +11752,6 @@
    {
     "id": "kt_hengchun",
     "name": "헝춘 고성",
-    "guide": false
-   },
-   {
-    "id": "kt_aquarium",
-    "name": "국립해양생물박물관",
     "guide": false
    },
    {
@@ -12428,11 +11893,6 @@
    {
     "id": "kcb_cemetery",
     "name": "깐짜나부리 연합군 묘지",
-    "guide": false
-   },
-   {
-    "id": "kcb_museum",
-    "name": "태국-버마 철도 센터",
     "guide": false
    },
    {
