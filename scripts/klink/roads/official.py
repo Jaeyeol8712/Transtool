@@ -53,7 +53,7 @@ def one(q):
     for u in [u for u in q['u'] if urllib.parse.urlparse(u).netloc in MY][:2]:
         g, e = get(u)
         if not g: r['p'].append([u, e]); continue
-        base, h = g; S = [(base, lines(h))]; c = {}
+        base, h = g; S = [(base, lines(h))]; c = {}; tt = re.search(r'(?is)<title[^>]*>(.*?)</title>', h); r['p'].append(['title', html.unescape(re.sub(r'\s+', ' ', tt[1])).strip()[:90] if tt else '', base])
         for m in re.finditer(r'(?is)<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', h):
             t = re.sub(r'<[^>]+>|\s+', ' ', m[2]).strip()[:60]; v = urllib.parse.urljoin(base, html.unescape(m[1]))
             if urllib.parse.urlparse(v).netloc != urllib.parse.urlparse(base).netloc or v == base or re.search(r'\.(pdf|jpg|png|zip|hwp)$', v, re.I): continue
