@@ -1,0 +1,13 @@
+-rw-r--r-- 1 runner runner 526620795 Dec 29 02:22 chubu.osm.pbf
+-rw-r--r-- 1 runner runner 1929417 Dec 29 02:23 chubu-a.osm.pbf
+total 1908
+drwxr-xr-x 4 runner root      4096 Dec 29 02:23 .
+drwxr-xr-x 3 root   root      4096 Dec 29 02:17 ..
+-rw-r--r-- 1 runner runner     243 Dec 29 02:22 area.geojson
+-rw-r--r-- 1 runner runner 1929398 Dec 29 02:23 area.osm.pbf
+drwxr-xr-x 2 runner runner    4096 Dec 29 02:18 out
+drwxr-xr-x 3 runner runner    4096 Dec 29 02:18 pf
+역 5 화장실 47 주차 226 이름 1223
+장소 15 이름 맞음 12
+karuizawa 18 157
+지역 1 157
