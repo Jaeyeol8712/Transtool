@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://www.aroundtool.com/exchange_rate_calculator.html">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/site.css?v=ff3187bb">
+<link rel="stylesheet" href="/assets/site.css?v=c568cfc6">
 <style>html body{background:#fff!important}.at-tool{margin:0;max-width:none;border:1px solid var(--at-line-2);border-radius:16px}
 .at-embed-credit{margin:.6rem 0 0;font-size:.8125rem;color:var(--at-sub);text-align:right}
 .at-embed-credit a{color:var(--at-ink);font-weight:700;text-decoration:none}.at-embed-credit a:hover{text-decoration:underline}</style>
@@ -19,7 +19,7 @@
 .at-tool .fx-out{font-size:1.75rem;font-weight:800;letter-spacing:-0.03em;color:var(--at-brand-ink);font-variant-numeric:tabular-nums;margin:.25rem 0 0}
 .at-tool .fx-sub{font-size:.8125rem;color:var(--at-sub);margin:.25rem 0 0}
 </style>
-
+<script src="/assets/fx-year.js?v=1229b" defer></script>
 </head>
 <body style="padding:8px">
 <section class="at-tool" aria-label="환율 계산기">
@@ -49,6 +49,8 @@
 <p class="fx-out" id="fxOut">-</p>
 <p class="fx-sub" id="fxSub"></p>
 </div>
+<div class="fx-year" id="fxYear" aria-live="polite"></div>
+
 <script>
 (function(){
  /* 참고 환율: API 응답이 없을 때만 사용합니다. 정확한 값은 환율 칸에 직접 입력하세요. */

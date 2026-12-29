@@ -4612,6 +4612,9 @@ def main():
     import hub_v2; hub_v2.run(ROOT, hub_v2_data())
     import calc_fields; print('이어지는 계산기 칸', *calc_fields.run(ROOT, write))   # 2026-12-29 E28
     import hub_tools_data; print('견주기·맛집 자료', *hub_tools_data.run(ROOT, write))   # 2026-12-28 F38·F39
+    import carry_data; print('비행기 물건', carry_data.build(ROOT))   # 2026-12-29 F53
+    import trip_jump; print('여행으로 잇기', *trip_jump.run(ROOT, write))   # 2026-12-29 R32
+    import main_link; print('대표 글로 잇기', sum(len(v) for v in main_link.run(ROOT, write).values()))   # 2026-12-29 R31
     for f in PAGES:      # 화면을 마지막으로 다듬은 뒤, 검색용 질문을 화면과 맞춘다
         if os.path.exists(f):
             s = open(f, encoding="utf-8").read()

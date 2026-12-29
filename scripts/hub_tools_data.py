@@ -69,7 +69,7 @@ def run(root, write):
             x = next((w for w in [p['n']['ko']] + (z.get('names') or []) if H.escape(w, quote=False) in s or w in s), None)
             if x: hit = u; break
         if not hit: continue
-        L.append({k: v for k, v in dict(n=p['n']['ko'], d=(p.get('d') or {}).get('ko'), a=area[hit][0], g=area[hit][1], u='/' + hit, y=p['lat'], x=p['lng'], w=1 if p.get('ax') else 0, h=z.get('hours') or '', o=p.get('closed') or []).items() if v not in ('', 0, None)})
+        L.append({k: v for k, v in dict(k=p['id'], n=p['n']['ko'], d=(p.get('d') or {}).get('ko'), a=area[hit][0], g=area[hit][1], u='/' + hit, y=p['lat'], x=p['lng'], w=1 if p.get('ax') else 0, h=z.get('hours') or '', o=p.get('closed') or []).items() if v not in ('', 0, None)})
         L[-1].setdefault('o', [])
     # F40 여행 글에서 내 날짜로 코스 확인: 지역마다 추천 코스의 장소 이름·쉬는 요일·여는 계절·시간 확인 여부 (assets/course-check.json)
     BY = {p['id']: p for p in P}; sp = json.loads(rd('klink/around.json')).get('spots', {}); cc = {}
@@ -86,6 +86,11 @@ def run(root, write):
     for f in json.loads(rd('scripts/ask_pages.json')):
         if os.path.exists(os.path.join(root, f)):
             t = rd(f); u = re.sub(r'(<(?:div|section)[^>]*class="[^"]*\bat-tool\b[^"]*")(?![^>]*data-ask)', r'\1 data-ask="1"', t, count=1)
+            if u != t: write(f, u)
+    # 2026-12-29 E30 '한 줄로 넣기'가 뜨는 계산기: 자리를 미리 비운다(site.css .at-tool[data-line])
+    for f in json.loads(rd('scripts/line_pages.json')):
+        if os.path.exists(os.path.join(root, f)):
+            t = rd(f); u = re.sub(r'(<(?:div|section)[^>]*class="[^"]*\bat-tool\b[^"]*")(?![^>]*data-(?:line|ask))', r'\1 data-line="1"', t, count=1)
             if u != t: write(f, u)
     return len(out), len(L), travel_map(root, write, P, R, ar)
 
