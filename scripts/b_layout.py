@@ -148,6 +148,7 @@ def _js_filled(t):
 
 def _label_tables(root, blog=False):
     for t in root.find_all("table"):
+        if t.find_parent(class_="wt"): continue      # 2026-12-29 R33 이동 시간표는 휴대폰에서도 표 그대로
         for g in t.find_all("colgroup", class_="b-cg"):
             g.decompose()
         cls = [c for c in (t.get("class") or []) if c not in ("b-stack", "b-stack2", "b-tight", "b-tiny", "b-auto", "b-h2", "b-txt")]

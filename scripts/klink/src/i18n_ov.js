@@ -10,7 +10,7 @@ Object.assign(I18N.ko, {
   tripLeadOv: c => `${c} 여행이에요. 현지 공항 도착·출국 시각을 알려 주시면 그 시간에 맞춰 일정을 짜요.`,
   tab_prep: '준비', mRailOv: '기차·버스', mFlightOv: '항공편', mAirportOv: '공항 이동', mCarOv: '차량·투어',
   priceLocal: '숙소 요금은 예약 사이트에서 확인하세요', daySumOv: (n, mv) => `${n}곳 · 이동 ${mv}`,
-  planNoteOv: '이동 시간은 거리로 계산한 예상치예요. 해외 장소의 운영 시간은 일반적인 기준으로 잡았으니 방문 전에 공식 안내를 확인해 주세요. 입장료·교통비는 현지 요금이라 합계에 넣지 않았어요.',
+  planNoteOv: '이동 시간은 지도의 길로 계산한 예상치예요. 해외 장소의 운영 시간은 일반적인 기준으로 잡았으니 방문 전에 공식 안내를 확인해 주세요. 입장료·교통비는 현지 요금이라 합계에 넣지 않았어요.',
   toPrep: '여행 준비 보기', prepTitle: '여행 준비', prepLead: '떠나기 전에 필요한 계산과 확인할 것을 어라운드툴에서 모았어요.',
   prepTrip: '여행 가이드', prepTools: '계산기', prepGuides: '준비 가이드',
   introP: '지도를 둘러보며 가고 싶은 곳을 담으세요. 국내는 3D 거리에서, 해외는 도시 지도에서 고르면 거리와 운영 시간을 따져 날짜별 동선과 숙소 위치를 추천해 드려요.',
@@ -26,7 +26,7 @@ Object.assign(I18N.zh, {
   tripLeadOv: c => `${c}旅行。请告诉我们当地机场的到达和离境时间，我们会据此安排行程。`,
   tab_prep: '准备', mRailOv: '火车·巴士', mFlightOv: '航班', mAirportOv: '机场交通', mCarOv: '包车·跟团',
   priceLocal: '住宿价格请在预订网站确认', daySumOv: (n, mv) => `${n} 处 · 交通 ${mv}`,
-  planNoteOv: '交通时间按距离估算。海外地点的营业时间按一般情况计算，请在出发前查看官方信息。门票和交通费为当地价格，未计入合计。',
+  planNoteOv: '交通时间按地图道路估算。海外地点的营业时间按一般情况计算，请在出发前查看官方信息。门票和交通费为当地价格，未计入合计。',
   toPrep: '查看旅行准备', prepTitle: '旅行准备', prepLead: '出发前需要的计算和注意事项，来自 AroundTool。',
   prepTrip: '旅行指南', prepTools: '计算器', prepGuides: '准备指南',
   introP: '浏览地图，收藏想去的地方。韩国可以走进 3D 街区，海外在城市地图上选择，我们会根据距离和营业时间推荐每天的路线和住宿区域。',
@@ -41,7 +41,7 @@ Object.assign(I18N.en, {
   tripLeadOv: c => `Trip to ${c}. Tell us when you land at and leave from the local airport and we will plan around it.`,
   tab_prep: 'Prep', mRailOv: 'Train / bus', mFlightOv: 'Flight', mAirportOv: 'Airport transfer', mCarOv: 'Car / tour',
   priceLocal: 'Check room rates on a booking site', daySumOv: (n, mv) => `${n} places · ${mv} travel`,
-  planNoteOv: 'Travel times are estimates based on distance. Opening hours for overseas places use typical values, so check official information before you go. Admission and transport are local prices and are not included in the total.',
+  planNoteOv: 'Travel times are estimates based on map routes. Opening hours for overseas places use typical values, so check official information before you go. Admission and transport are local prices and are not included in the total.',
   toPrep: 'See trip prep', prepTitle: 'Trip prep', prepLead: 'Calculators and checklists for before you leave, from AroundTool.',
   prepTrip: 'Travel guides', prepTools: 'Calculators', prepGuides: 'Prep guides',
   introP: 'Browse the map and save the places you like — 3D streets in Korea, city maps overseas. We check distances and opening hours to suggest the best route for each day and where to stay.',
@@ -56,7 +56,7 @@ Object.assign(I18N.ja, {
   tripLeadOv: c => `${c}旅行です。現地空港の到着・出国時刻を教えていただければ、それに合わせて日程を組みます。`,
   tab_prep: '準備', mRailOv: '電車・バス', mFlightOv: '航空便', mAirportOv: '空港アクセス', mCarOv: '車・ツアー',
   priceLocal: '宿泊料金は予約サイトでご確認ください', daySumOv: (n, mv) => `${n}か所 · 移動 ${mv}`,
-  planNoteOv: '移動時間は距離から計算した目安です。海外スポットの営業時間は一般的な基準で計算しているため、出発前に公式情報をご確認ください。入場料・交通費は現地料金のため合計に含めていません。',
+  planNoteOv: '移動時間は地図の道から計算した目安です。海外スポットの営業時間は一般的な基準で計算しているため、出発前に公式情報をご確認ください。入場料・交通費は現地料金のため合計に含めていません。',
   toPrep: '旅の準備を見る', prepTitle: '旅の準備', prepLead: '出発前に必要な計算と確認事項をAroundToolからまとめました。',
   prepTrip: '旅行ガイド', prepTools: '計算ツール', prepGuides: '準備ガイド',
   introP: '地図を見ながら行きたい場所を保存しましょう。韓国は3Dストリート、海外は都市の地図で選ぶと、距離と営業時間から日ごとのルートと宿泊エリアを提案します。',
@@ -89,28 +89,28 @@ Object.assign(I18N.ja, {
 });
 /* 2026-11-12 K링크 정리: 예약·결제 대행 대신 어라운드툴 콘텐츠(추천 코스·맛집 기록·준비 계산기)를 잇는다 */
 Object.assign(I18N.ko, {
-  planNote: '이동 시간은 거리로 계산한 예상치예요. 운영 시간·요금·휴무일은 방문 전에 공식 안내로 확인하세요.',
+  planNote: '이동 시간은 지도의 길로 계산한 예상치예요. 운영 시간·요금·휴무일은 방문 전에 공식 안내로 확인하세요.',
   slotAm: '오전', slotPm: '오후', slotEve: '저녁', totalPlaces: '일정에 넣은 곳',
   coursesTitle: '어라운드툴 추천 코스', coursesSub: '여행 가이드의 코스를 그대로 담아요', courseLoad: '이 코스 담기', courseOpen: '가이드 보기',
   courseLoaded: n => `코스의 ${n}곳을 담고 일정을 짰어요`, courseStops: n => `${n}곳`,
   tripsTitle: '이 장소가 나오는 여행 글', foodTitle: '어라운드툴 맛집·먹거리 기록', foodSub: '이 근처를 다룬 글'
 });
 Object.assign(I18N.zh, {
-  planNote: '交通时间是按距离估算的。营业时间、费用和休息日请在出发前查看官方信息。',
+  planNote: '交通时间是按地图道路估算的。营业时间、费用和休息日请在出发前查看官方信息。',
   slotAm: '上午', slotPm: '下午', slotEve: '晚上', totalPlaces: '行程中的地点',
   coursesTitle: 'AroundTool 推荐路线', coursesSub: '直接载入旅行指南里的路线', courseLoad: '载入这条路线', courseOpen: '查看指南',
   courseLoaded: n => `已载入路线中的 ${n} 个地点并生成行程`, courseStops: n => `${n} 处`,
   tripsTitle: '提到这里的旅行文章', foodTitle: 'AroundTool 美食记录', foodSub: '介绍这一带的文章'
 });
 Object.assign(I18N.en, {
-  planNote: 'Travel times are estimates based on distance. Check official information for hours, prices and closing days before you go.',
+  planNote: 'Travel times are estimates based on map routes. Check official information for hours, prices and closing days before you go.',
   slotAm: 'Morning', slotPm: 'Afternoon', slotEve: 'Evening', totalPlaces: 'Places in plan',
   coursesTitle: 'AroundTool routes', coursesSub: 'Load a route from our travel guides', courseLoad: 'Use this route', courseOpen: 'Read guide',
   courseLoaded: n => `Added ${n} places from the route and built your plan`, courseStops: n => `${n} stops`,
   tripsTitle: 'Also in these travel guides', foodTitle: 'AroundTool food notes', foodSub: 'Articles about this area'
 });
 Object.assign(I18N.ja, {
-  planNote: '移動時間は距離からの目安です。営業時間・料金・定休日は出発前に公式情報でご確認ください。',
+  planNote: '移動時間は地図の道からの目安です。営業時間・料金・定休日は出発前に公式情報でご確認ください。',
   slotAm: '午前', slotPm: '午後', slotEve: '夜', totalPlaces: '日程に入れた場所',
   coursesTitle: 'AroundTool おすすめコース', coursesSub: '旅行ガイドのコースをそのまま入れます', courseLoad: 'このコースを入れる', courseOpen: 'ガイドを見る',
   courseLoaded: n => `コースの${n}か所を入れて日程を作りました`, courseStops: n => `${n}か所`,

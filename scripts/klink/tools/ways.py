@@ -10,8 +10,9 @@ R = sys.argv[1]; T = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.
 W = lambda p, x: open(p, 'w', encoding='utf-8').write(json.dumps(x, ensure_ascii=False, separators=(',', ':')))
 B = os.path.join(T, 'scripts', 'klink', 'build'); KNOW = {p['id'] for f in ('places.json', 'shops.json') for p in json.load(open(os.path.join(B, f), encoding='utf-8'))}
 ST = json.load(open(os.path.join(B, 'station_ko.json'), encoding='utf-8')) if os.path.exists(os.path.join(B, 'station_ko.json')) else {}
+OW = json.load(open(os.path.join(B, 'official.json'), encoding='utf-8')) if os.path.exists(os.path.join(B, 'official.json')) else {}
 POI = {}
-for f in glob.glob(R + '/roads/poi-*.json'): POI.update(json.load(open(f, encoding='utf-8')))
+for f in sorted(glob.glob(R + '/roads/poi-*.json')): POI.update(json.load(open(f, encoding='utf-8')))
 SKIP_ST = {}
 
 
@@ -33,6 +34,9 @@ def main():
     for f in sorted(glob.glob(R + '/roads/way-*.json')):
         d = json.load(open(f, encoding='utf-8')); r = d['r']; I = d['id']; n = len(I); F = []; C = []; D = []; U = []; keep = [k for k, x in enumerate(I) if x[0] == '@' or x in KNOW or True]
         ok = lambda k, m: d['snap'][k][m] is not None and d['snap'][k][m] <= (700 if m == 0 else 450)
+        # 차가 바로 앞까지 못 가도(700m~2.5km) 걸어서 이어진 곳이면 차 시간에 걷는 시간을 더한다(오동도·봉정사·성산일출봉). 배를 타야 하는 섬은 걷는 길이 끊겨 있어 빠진다
+        far = lambda k: 700 < (d['snap'][k][0] or 0) <= 2500 and ok(k, 1) and I[k][0] != '@' and any(d['foot'][k][z] for z in range(n) if z != k and I[z][0] != '@' and (d['snap'][z][0] or 9e9) <= 400)
+        FW = {k: d['snap'][k][0] * 1.3 / 1.17 / 1.35 for k in range(n) if far(k)}; okc = lambda k: ok(k, 0) or k in FW
         up = {}
         for k, v in d['geo'].items():
             if 'f' in v and len(v['f']) > 1 and v['f'][1]: up[k] = v['f'][1]
@@ -41,12 +45,14 @@ def main():
                 x = d['foot'][a][b]; y = d['foot'][b][a]; ft = min(z for z in (x, y) if z is not None) if (x is not None or y is not None) and ok(a, 1) and ok(b, 1) else 0
                 if ft: ft += d['snap'][a][1] + d['snap'][b][1]
                 p, q = d['car'][a][b], d['car'][b][a]; L = [z for z in (p, q) if z]
-                c = sum(z[0] for z in L) / len(L) if L and ok(a, 0) and ok(b, 0) else 0; m = sum(z[1] for z in L) / len(L) if c else 0
+                c = sum(z[0] for z in L) / len(L) + FW.get(a, 0) + FW.get(b, 0) if L and okc(a) and okc(b) else 0; m = sum(z[1] for z in L) / len(L) if c else 0
                 F.append(round(ft / 10)); C.append(round(c)); D.append(round(m / 10)); g = up.get(I[a] + '~' + I[b]); net = g[0] - g[1] if g else 0; U.append(net if g and abs(net) >= 25 and g[2] >= 7 else 0)
         o = {'i': I, 'f': F, 'c': C, 'd': D}
         if any(U): o['u'] = {k: v for k, v in enumerate(U) if v}
         N = {x: near(x, r, 0) for x in I if x[0] != '@' and x in KNOW}; N = {k: v for k, v in N.items() if v}
         if N: o['n'] = N
+        w = {x: OW[x] for x in I if x in OW}
+        if w: o['w'] = w                      # C20 공식 누리집(열리는 것을 확인한 주소만). 고칠 때는 build/official.json
         W(f'{O}/{r}.json', o); G = {k: [v.get('f', [0])[0], v.get('c', [0])[0]] for k, v in d['geo'].items()}; W(f'{O}/{r}-g.json', G); regs.append(r); tot[0] += n * (n - 1) // 2; tot[1] += len(G); tot[2] += len(N)
     p = R + '/roads/inter-kr.json'
     if os.path.exists(p):

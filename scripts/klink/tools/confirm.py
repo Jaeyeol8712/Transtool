@@ -4,7 +4,7 @@
 쓰는 법: python3 scripts/klink/tools/confirm.py facts.json
 facts.json = {"장소 id": {
   "hours": "09:00~18:00 (입장 마감 17:00) · 월요일 휴관",      꼭: 숫자나 '상시 개방·가게마다 다름'이 있어야 한다. '확인 필요'만 쓰지 않는다
-  "fee": "어른 5,000원",                                     꼭: 금액이나 '무료·가게마다 다름'. 해외는 현지 돈 그대로
+  "fee": "어른 5,000원",                                     꼭(이미 안내가 있으면 빼도 된다. 그 줄은 그대로 둔다): 금액이나 '무료·가게마다 다름'. 해외는 현지 돈 그대로
   "src": [["무주군 — 반디랜드", "https://…"]],                꼭: 직접 연 공식 안내(그곳 누리집·지자체·관광청·관광공사) 1개 이상
   "one": "한두 문장", "stay": "약 1시간", "when": "낮", "access": "주소나 역", "tips": ["한 줄"],   안내가 없던 곳은 one 을 꼭 쓴다. 꿀팁을 넣었으면 사이트를 만든 뒤 tips_short.py 로 짧은 말도 넣는다
   "o": [9, 18], "closed": [1], "cost": 5000}}                 일정 계산용: 여는·닫는 시(겨울 기준), 쉬는 요일(0=일 … 6=토), 국내 요금(원)
@@ -23,6 +23,7 @@ bad = []
 for i, f in F.items():
     if i not in P: bad.append(f'{i}: 없는 장소'); continue
     for k in ('hours', 'fee'):
+        if k not in f and i in SPOTS and k == 'fee': continue   # 2026-12-29 시간만 확인했으면 요금 줄은 그대로 둔다
         if not ok(f.get(k)): bad.append(f'{i}: {k} 에 숫자나 뜻이 없음 → {f.get(k)}')
         elif len(f[k]) > 90: bad.append(f'{i}: {k} 가 너무 김({len(f[k])}자, 90자 안)')
     if not [u for _, u in f.get('src', []) if u.startswith('http') and 'aroundtool.com' not in u]: bad.append(f'{i}: 공식 출처 주소가 없음')

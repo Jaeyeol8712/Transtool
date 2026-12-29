@@ -20,7 +20,7 @@ for i, o in enumerate(O):
         b = {x.lstrip('0') for x in num(t)}
         if '…' in t: E.append(f'{i} {k} 줄임표')
         for x in b - a:
-            if not any(x in (y + '000', y + '00', y + '0000') for y in re.findall(r'\d+', o[4])): E.append(f'{i} {k} 없는 숫자 {x}: {o[4]} → {t}')
+            if not any(x in (y + '000', y + '00', y + '0000', y + '30') for y in re.findall(r'\d+', o[4])): E.append(f'{i} {k} 없는 숫자 {x}: {o[4]} → {t}')
         for x in a - b:
             if not re.search(x[:-2] or x, t) : E.append(f'{i} {k} 빠진 숫자 {x}: {o[4]} → {t}')
 if E: raise SystemExit('넣지 않았습니다\n- ' + '\n- '.join(E))

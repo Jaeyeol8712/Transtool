@@ -6615,5 +6615,2817 @@
    "祈りの建物の中は撮影禁止",
    "Grabが便利"
   ]
+ },
+ "cj_cheongnamdae": {
+  "en": [
+   "Buy tickets at the gate, no booking",
+   "Tickets until 15:30 in Dec–Jan",
+   "Same day as Munui Cultural Heritage Complex"
+  ],
+  "zh": [
+   "无需预约，售票处购票",
+   "12~1月售票到15:30",
+   "与文义文化遗产园同一天"
+  ],
+  "ja": [
+   "予約なしでチケット売り場で購入",
+   "12〜1月は券の販売15:30まで",
+   "文義文化財団地と同じ日に"
+  ]
+ },
+ "cj_mmca": {
+  "en": [
+   "5F free for 24 & under and 65+, with ID",
+   "Parking free for 2 hours",
+   "Closed Mon; check on holidays"
+  ],
+  "zh": [
+   "24岁以下·65岁以上5楼也免费，带证件",
+   "停车2小时免费",
+   "周一休，公休日请确认"
+  ],
+  "ja": [
+   "24歳以下・65歳以上は5階も無料、身分証を",
+   "駐車2時間無料",
+   "月曜休み、祝日は確認"
+  ]
+ },
+ "cj_munui": {
+  "en": [
+   "No credit cards; bring cash",
+   "Closed Mon; visit the Daecheong side Tue–Sun",
+   "Last entry 16:00 in winter"
+  ],
+  "zh": [
+   "不能刷卡，备现金",
+   "周一休，大清湖一带周二~日去",
+   "冬季最晚入场16:00"
+  ],
+  "ja": [
+   "カード不可、現金を用意",
+   "月曜休み、大清湖側は火〜日に",
+   "冬は最終入場16:00"
+  ]
+ },
+ "cj_sangdang": {
+  "en": [
+   "Guided talks near South Gate, 043-201-0202",
+   "Full loop over 4 km; short: South Gate–Dongjangdae",
+   "Fortress by day, Suamgol at dusk"
+  ],
+  "zh": [
+   "南门有讲解 043-201-0202",
+   "一圈4公里多，短走南门~东将台",
+   "白天山城，傍晚寿岩谷"
+  ],
+  "ja": [
+   "南門側で解説、043-201-0202",
+   "一周4km以上、短くは南門〜東将台",
+   "昼は山城、夕方はスアムゴル"
+  ]
+ },
+ "cj_seomun": {
+  "en": [
+   "Parking free within 10 min, max ₩8,000 a day",
+   "Days off vary; call ahead",
+   "Seongan-gil by day, here in the evening"
+  ],
+  "zh": [
+   "10分钟内免费，每天最多8,000韩元",
+   "各店休息不同，电话确认",
+   "白天逛城内路，晚上来"
+  ],
+  "ja": [
+   "10分以内無料、1日最大8,000ウォン",
+   "店ごとに休みが違う、電話で確認",
+   "昼はソンアンギル、夕方に寄る"
+  ]
+ },
+ "cj_seongan": {
+  "en": [
+   "Afternoon is best for walking",
+   "Use Seomun Market public parking",
+   "South: pork street and Yukgeori Market"
+  ],
+  "zh": [
+   "下午逛更舒服",
+   "用西门市场公营停车场",
+   "往南是五花肉街·六岔路市场"
+  ],
+  "ja": [
+   "散策は午後が楽",
+   "西門市場の公営駐車場などを",
+   "南へサムギョプサル通り・六叉路市場"
+  ]
+ },
+ "cj_suamgol": {
+  "en": [
+   "Avoid after 21:00; come at dusk",
+   "Steep lanes; hard for strollers",
+   "Quiet near homes; photograph murals only"
+  ],
+  "zh": [
+   "21点后请勿来，傍晚去",
+   "坡巷，婴儿车不便",
+   "住家前安静，只拍壁画"
+  ],
+  "ja": [
+   "21時以降は控えて、夕暮れに",
+   "坂の路地、ベビーカーは不便",
+   "家の前は静かに、写真は壁画だけ"
+  ]
+ },
+ "cj_yukgeori": {
+  "en": [
+   "Dawn market early morning only",
+   "Five-day market on dates ending 2 or 7; busier",
+   "Namjudong Haejangguk 6:00–15:00, closed Mon"
+  ],
+  "zh": [
+   "凌晨市场只在清晨",
+   "逢2·7日集市，更热闹",
+   "南州洞解酒汤 6:00~15:00，周一休"
+  ],
+  "ja": [
+   "朝市は早朝だけ",
+   "2・7のつく日は五日市、より混雑",
+   "ナムジュドンヘジャングク 6:00〜15:00、月休"
+  ]
+ },
+ "cm_chediluang": {
+  "en": [
+   "Morning with Wat Phra Singh; Sundays on to the market",
+   "Cover shoulders and knees"
+  ],
+  "zh": [
+   "上午与帕辛寺一起，周日可到夜市",
+   "衣服需遮肩·膝"
+  ],
+  "ja": [
+   "午前にワット・プラシンと、日曜は夜市まで",
+   "肩と膝が隠れる服で"
+  ]
+ },
+ "cm_doisuthep": {
+  "en": [
+   "Take the cable car if tired",
+   "Then on to Nimmanhaemin"
+  ],
+  "zh": [
+   "累的话坐缆车",
+   "接着去宁曼路"
+  ],
+  "ja": [
+   "きつければケーブルカーで",
+   "その後はニマンヘミンへ"
+  ]
+ },
+ "cm_nimman": {
+  "en": [
+   "On the way down from Doi Suthep",
+   "We name shops only when officially confirmed"
+  ],
+  "zh": [
+   "从素贴山下来时顺路",
+   "只介绍有官方依据的店名"
+  ],
+  "ja": [
+   "ドイステープから下りる途中に",
+   "店名は公式の根拠があるものだけ案内"
+  ]
+ },
+ "cm_phrasingh": {
+  "en": [
+   "Walk from Wat Chedi Luang",
+   "Shoes off; cover shoulders and knees"
+  ],
+  "zh": [
+   "从契迪龙寺步行",
+   "脱鞋，遮住肩·膝"
+  ],
+  "ja": [
+   "ワット・チェディルアンから歩いて",
+   "靴を脱ぎ、肩と膝を隠す"
+  ]
+ },
+ "cm_sunday": {
+  "en": [
+   "Sunday evenings only",
+   "Come early, around sunset"
+  ],
+  "zh": [
+   "只在周日晚上",
+   "日落时早点来"
+  ],
+  "ja": [
+   "日曜の夜だけ",
+   "日暮れ頃に早めに"
+  ]
+ },
+ "cc_dakgalbi": {
+  "en": [
+   "Hours vary; check if late",
+   "Walk to Yukrim Hill and the central market",
+   "Call 033-250-4312"
+  ],
+  "zh": [
+   "各店时间不同，晚了请确认",
+   "步行可到育林坡·中央市场",
+   "咨询 033-250-4312"
+  ],
+  "ja": [
+   "店ごとに時間が違う、遅いなら確認",
+   "ユンニム峠・中央市場まで歩いて",
+   "問い合わせ 033-250-4312"
+  ]
+ },
+ "cc_gongjicheon": {
+  "en": [
+   "Rent a bike for the Uiam Lake path",
+   "Crowded in cherry blossom season",
+   "With the Samaksan cable car"
+  ],
+  "zh": [
+   "租自行车骑衣岩湖路",
+   "春天樱花季拥挤",
+   "与三岳山缆车一起"
+  ],
+  "ja": [
+   "自転車を借りて衣岩湖の道へ",
+   "春の桜の時期は混雑",
+   "三岳山ロープウェイと一緒に"
+  ]
+ },
+ "cc_kimyujeong": {
+  "en": [
+   "Closed Mondays",
+   "Free parking, 033-261-4650",
+   "Check rail bike booking and times separately"
+  ],
+  "zh": [
+   "周一休息",
+   "停车免费 033-261-4650",
+   "铁路自行车预约·时间另确认"
+  ],
+  "ja": [
+   "月曜休み",
+   "駐車無料、033-261-4650",
+   "レールバイクの予約・時間は別に確認"
+  ]
+ },
+ "cc_makguksu": {
+  "en": [
+   "Hands-on hall closes 16:30",
+   "Free parking, 033-244-8869",
+   "Then Soyangho makguksu street"
+  ],
+  "zh": [
+   "体验馆16:30结束",
+   "停车免费 033-244-8869",
+   "体验后去昭阳湖荞麦面街"
+  ],
+  "ja": [
+   "体験館は16:30まで",
+   "駐車無料、033-244-8869",
+   "体験の後は昭陽湖のマッククス通りへ"
+  ]
+ },
+ "cc_samak_cable": {
+  "en": [
+   "Last boarding 1 h before close; 17:00 winter weekdays",
+   "No pets in crystal cabins or on the trail",
+   "May end early; check the site"
+  ],
+  "zh": [
+   "关前1小时停止乘坐，冬季平日17:00",
+   "水晶车厢·步道不能带宠物",
+   "可能提前结束，看官网"
+  ],
+  "ja": [
+   "乗車は終了1時間前まで、冬の平日17:00",
+   "クリスタルキャビン・遊歩道はペット不可",
+   "早く終わることあり、公式サイトで確認"
+  ]
+ },
+ "cc_skywalk": {
+  "en": [
+   "Fee returned as a ₩2,000 voucher",
+   "Free entry still needs a ticket and ID",
+   "Lights after sunset; closes 17:30 Oct–Mar"
+  ],
+  "zh": [
+   "门票返还等额商品券(2,000韩元)",
+   "免费对象也需票和证件",
+   "日落后亮灯，10~3月17:30关"
+  ],
+  "ja": [
+   "入場料分の商品券(2,000ウォン)が戻る",
+   "無料対象も券と身分証が必要",
+   "日没後ライトアップ、10〜3月は17:30まで"
+  ]
+ },
+ "cc_soyang_dam": {
+  "en": [
+   "Summit road closes in bad weather",
+   "Check the Cheongpyeongsa boat times and fares",
+   "With the Makguksu Museum"
+  ],
+  "zh": [
+   "天气不好时山顶路封闭",
+   "清平寺船班·票价请事先确认",
+   "与荞麦面体验博物馆一起"
+  ],
+  "ja": [
+   "悪天候で頂上の道は通行止め",
+   "清平寺の船の時間・料金は事前に確認",
+   "マッククス体験博物館と一緒に"
+  ]
+ },
+ "chuncheon_animation_museum_toy": {
+  "en": [
+   "Check robot show times first",
+   "If Monday is a holiday, closed the next day"
+  ],
+  "zh": [
+   "先看机器人表演时间",
+   "周一逢公休日则次日休"
+  ],
+  "ja": [
+   "ロボット公演の時間を先に確認",
+   "月曜が祝日なら翌日休み"
+  ]
+ },
+ "chuncheon_book_printing_museum": {
+  "en": [
+   "With the rail bike at Gimyujeong Station",
+   "For activities arrive 1 hour before closing"
+  ],
+  "zh": [
+   "与金裕贞站铁路自行车一起",
+   "体验请在关门前1小时到"
+  ],
+  "ja": [
+   "金裕貞駅のレールバイクと一緒に",
+   "体験は閉館1時間前までに到着"
+  ]
+ },
+ "chuncheon_chuncheon_national_museum": {
+  "en": [
+   "The Arhat room is dark and quiet",
+   "If Monday is a holiday, closed next weekday"
+  ],
+  "zh": [
+   "罗汉展厅昏暗安静",
+   "周一逢公休日则次个工作日休"
+  ],
+  "ja": [
+   "羅漢の展示室は暗く静か",
+   "月曜が祝日なら翌平日休館"
+  ]
+ },
+ "chuncheon_deungseon_falls": {
+  "en": [
+   "Iron stairs are slippery",
+   "Use the voucher in Chuncheon shops"
+  ],
+  "zh": [
+   "铁台阶注意滑",
+   "商品券可在春川市内店用"
+  ],
+  "ja": [
+   "鉄の階段は滑るので注意",
+   "商品券は春川市内の店で"
+  ]
+ },
+ "chuncheon_gangchon_rail_park": {
+  "en": [
+   "Often sold out on weekends; book ahead",
+   "Bring gloves and a blanket"
+  ],
+  "zh": [
+   "周末常售完，提前预约",
+   "带手套·毛毯"
+  ],
+  "ja": [
+   "週末は売り切れ多い、事前予約",
+   "手袋・ひざ掛けを"
+  ]
+ },
+ "chuncheon_gangwon_provincial_flower": {
+  "en": [
+   "Greenhouse on rainy days",
+   "On the way to Soyanggang Dam"
+  ],
+  "zh": [
+   "雨天去温室",
+   "去昭阳江大坝的路上"
+  ],
+  "ja": [
+   "雨の日は温室へ",
+   "昭陽江ダムへ行く途中に"
+  ]
+ },
+ "chuncheon_gugok_falls": {
+  "en": [
+   "About 20 min from the ticket booth to the falls",
+   "Match the Gangchon Station bus"
+  ],
+  "zh": [
+   "从售票处到瀑布约20分钟",
+   "配合江村站公交时间"
+  ],
+  "ja": [
+   "チケット売り場から滝まで約20分",
+   "江村駅のバスの時間に合わせて"
+  ]
+ },
+ "chuncheon_happy_farm": {
+  "en": [
+   "Uphill; wear comfy shoes",
+   "About 30 min by car; few buses"
+  ],
+  "zh": [
+   "有上坡，穿舒适的鞋",
+   "从市区开车约30分钟，公交少"
+  ],
+  "ja": [
+   "丘の上り坂、歩きやすい靴で",
+   "市内から車で約30分、バスは少ない"
+  ]
+ },
+ "chuncheon_jade_garden": {
+  "en": [
+   "About 2 hours round trip uphill in the woods",
+   "Check the shuttle from Gulbongsan Station"
+  ],
+  "zh": [
+   "往返约2小时上坡林路",
+   "确认窟峰山站接驳车"
+  ],
+  "ja": [
+   "往復約2時間の上り森道",
+   "屈峰山駅のシャトル運行を確認"
+  ]
+ },
+ "chuncheon_samaksan_mountain": {
+  "en": [
+   "Rocky path from Uiam ticket booth; gloves",
+   "Cable car for kids and parents"
+  ],
+  "zh": [
+   "衣岩售票处一侧岩路，戴手套",
+   "孩子·父母坐缆车"
+  ],
+  "ja": [
+   "衣岩売り場側は岩道、手袋を",
+   "子ども・両親はロープウェイで"
+  ]
+ },
+ "chuncheon_yungnim_hill_street": {
+  "en": [
+   "Many shops closed Mon–Tue; go on weekends",
+   "Walk from Dakgalbi Alley"
+  ],
+  "zh": [
+   "周一·二多店休息，周末去",
+   "从铁板鸡巷步行"
+  ],
+  "ja": [
+   "月・火休みの店が多い、週末に",
+   "タッカルビ通りから歩いて"
+  ]
+ },
+ "cl_angeles": {
+  "en": [
+   "Walk the old buildings near the church",
+   "We name shops only when officially confirmed"
+  ],
+  "zh": [
+   "步行看教堂附近老建筑",
+   "只介绍有官方依据的店名"
+  ],
+  "ja": [
+   "聖堂近くの古い建物を歩いて",
+   "店名は公式の根拠があるものだけ案内"
+  ]
+ },
+ "cl_freeport": {
+  "en": [
+   "Near the airport; arrival or departure day",
+   "Close to downtown Angeles by car"
+  ],
+  "zh": [
+   "近机场，适合到达或离开日",
+   "开车离安赫莱斯市区近"
+  ],
+  "ja": [
+   "空港近く、到着日か出発日に",
+   "アンヘレス市内と車で近い"
+  ]
+ },
+ "cl_pinatubo": {
+  "en": [
+   "Entry may be restricted; ask a licensed operator",
+   "Check the volcano alert level"
+  ],
+  "zh": [
+   "有时禁止入山，向许可机构确认",
+   "确认火山警戒级别"
+  ],
+  "ja": [
+   "入山規制あり、許可業者で確認",
+   "火山の警戒レベルを確認"
+  ]
+ },
+ "cl_subic": {
+  "en": [
+   "Hours vary by facility",
+   "Take a full day for it"
+  ],
+  "zh": [
+   "各设施时间不同",
+   "单独安排一天"
+  ],
+  "ja": [
+   "施設ごとに時間が違う",
+   "1日取って日帰りで"
+  ]
+ },
+ "daegu_arc_museum": {
+  "en": [
+   "Strong winter wind; dress warmly",
+   "Easier by car"
+  ],
+  "zh": [
+   "冬季风大，注意保暖",
+   "开车方便"
+  ],
+  "ja": [
+   "冬は風が強い、暖かく",
+   "車が便利"
+  ]
+ },
+ "daegu_arte_suseong_land": {
+  "en": [
+   "Check height limits before buying tickets",
+   "If Monday is a holiday, closed next weekday"
+  ],
+  "zh": [
+   "买票前先看身高限制",
+   "周一逢公休日则次个工作日休"
+  ],
+  "ja": [
+   "身長制限を確認してから券を",
+   "月曜が祝日なら翌平日休み"
+  ]
+ },
+ "daegu_biseulsan_mountain": {
+  "en": [
+   "Early morning in azalea season",
+   "Crampons in winter"
+  ],
+  "zh": [
+   "杜鹃花季清晨去",
+   "冬季带冰爪"
+  ],
+  "ja": [
+   "ツツジの時期は早朝に",
+   "冬はアイゼンを"
+  ]
+ },
+ "daegu_daegu_art_museum": {
+  "en": [
+   "Check shuttle and bus times",
+   "Only partly open between exhibitions"
+  ],
+  "zh": [
+   "确认接驳车·公交时间",
+   "换展时只开放部分"
+  ],
+  "ja": [
+   "シャトル・バスの時間を確認",
+   "展示替え中は一部だけ開館"
+  ]
+ },
+ "daegu_daegu_modern_history": {
+  "en": [
+   "Starting point of the modern culture alley",
+   "40 minutes is enough"
+  ],
+  "zh": [
+   "近代文化胡同的起点",
+   "40分钟可看完"
+  ],
+  "ja": [
+   "近代文化路地の出発点",
+   "40分で回れます"
+  ]
+ },
+ "daegu_daegu_national_museum": {
+  "en": [
+   "If Monday is a holiday, closed next weekday",
+   "With Suseong Lake"
+  ],
+  "zh": [
+   "周一逢公休日则次个工作日休",
+   "与寿城池一起"
+  ],
+  "ja": [
+   "月曜が祝日なら翌平日休館",
+   "寿城池と一緒に"
+  ]
+ },
+ "daegu_daegu_national_science": {
+  "en": [
+   "Get planetarium tickets first",
+   "Quiet at lunchtime"
+  ],
+  "zh": [
+   "天象厅等先取票",
+   "午饭时间人少"
+  ],
+  "ja": [
+   "プラネタリウムなどは先に券を",
+   "昼食時が空いています"
+  ]
+ },
+ "daegu_dalseong_park": {
+  "en": [
+   "30 min around the earthen fortress",
+   "Walk from Seomun Market"
+  ],
+  "zh": [
+   "土城一圈30分钟",
+   "从西门市场步行"
+  ],
+  "ja": [
+   "土城を一周30分",
+   "西門市場から歩いて"
+  ]
+ },
+ "daegu_dodongseowon_confucian_academy": {
+  "en": [
+   "Crowded in ginkgo season, early Nov",
+   "With other Dalseong stops"
+  ],
+  "zh": [
+   "11月初银杏季拥挤",
+   "与达城郡行程一起"
+  ],
+  "ja": [
+   "11月初めのイチョウの時期は混雑",
+   "達城郡の日程と一緒に"
+  ]
+ },
+ "daegu_mabijeong_mural_village": {
+  "en": [
+   "40 minutes is enough",
+   "Park below and walk up"
+  ],
+  "zh": [
+   "40分钟足够",
+   "停在下面停车场再走"
+  ],
+  "ja": [
+   "40分で十分",
+   "下の駐車場に停めて歩く"
+  ]
+ },
+ "daegu_song_hae_park": {
+  "en": [
+   "Loop takes a little over an hour",
+   "Close to Mabijeong Mural Village by car"
+  ],
+  "zh": [
+   "一圈1小时多一点",
+   "开车离马飞亭壁画村近"
+  ],
+  "ja": [
+   "一周1時間少し",
+   "馬飛亭壁画村と車で近い"
+  ]
+ },
+ "dg_apsan": {
+  "en": [
+   "Night view Fri–Sun evenings; check weather",
+   "Parking ₩1,000 for 2 h, then ₩2,000",
+   "Call 053-656-2994"
+  ],
+  "zh": [
+   "夜景周五~日晚上，看天气",
+   "停车2小时1,000韩元，超过2,000",
+   "咨询 053-656-2994"
+  ],
+  "ja": [
+   "夜景は金〜日の夜、天気を確認",
+   "駐車2時間1,000ウォン、超えると2,000ウォン",
+   "問い合わせ 053-656-2994"
+  ]
+ },
+ "dg_dongseongno": {
+  "en": [
+   "Dinner at Dongin-dong braised rib alley",
+   "Walk from the modern alley and Cheongna Hill"
+  ],
+  "zh": [
+   "晚上去东仁洞炖排骨街",
+   "从近代胡同·青萝坡步行"
+  ],
+  "ja": [
+   "夜は東仁洞のチムカルビ通りで",
+   "近代路地・青蘿の丘から歩いて"
+  ]
+ },
+ "dg_eworld": {
+  "en": [
+   "Night pass from 17:00 ₩35,000 (₩14,000 less)",
+   "Tower only: observatory ticket ₩15,000",
+   "Free up to 35 months"
+  ],
+  "zh": [
+   "夜场票17点起35,000韩元(便宜14,000)",
+   "只看83塔：观景票15,000韩元",
+   "35个月以下免费"
+  ],
+  "ja": [
+   "夜間券は17時から35,000ウォン(14,000ウォン安い)",
+   "83タワーだけなら展望券15,000ウォン",
+   "35か月以下無料"
+  ]
+ },
+ "dg_kimkwangseok": {
+  "en": [
+   "No parking lot; use public transport",
+   "Kim Kwang-seok song contest in autumn",
+   "Call 053-627-1337"
+  ],
+  "zh": [
+   "无专用停车场，坐公交",
+   "秋天有金光石歌曲大赛",
+   "咨询 053-627-1337"
+  ],
+  "ja": [
+   "専用駐車場なし、公共交通で",
+   "秋にキム・グァンソクの歌の大会",
+   "問い合わせ 053-627-1337"
+  ]
+ },
+ "dg_modern": {
+  "en": [
+   "Starting point of Alley Tour course 2",
+   "No parking; house interiors not open"
+  ],
+  "zh": [
+   "胡同之旅2号线起点",
+   "无停车场，住宅内部不开放"
+  ],
+  "ja": [
+   "路地ツアー2コースの出発点",
+   "駐車場なし、住宅の内部は非公開"
+  ]
+ },
+ "dg_palgong": {
+  "en": [
+   "Hours change monthly, 0507-1406-8801",
+   "Parking is free",
+   "Round trip ₩12,000 for 65+"
+  ],
+  "zh": [
+   "每月时间不同 0507-1406-8801",
+   "停车免费",
+   "65岁以上往返12,000韩元"
+  ],
+  "ja": [
+   "運行時間は月ごとに違う、0507-1406-8801",
+   "駐車は無料",
+   "65歳以上は往復12,000ウォン"
+  ]
+ },
+ "dg_seomun": {
+  "en": [
+   "Closed 1st and 3rd Sundays",
+   "Night market Fri–Sun evenings only",
+   "Large parking lot, 053-421-3339"
+  ],
+  "zh": [
+   "每月第1·3个周日休",
+   "夜市只在周五~日晚上",
+   "大型停车场 053-421-3339"
+  ],
+  "ja": [
+   "第1・第3日曜休み",
+   "夜市は金〜日の夜だけ",
+   "大型駐車場、053-421-3339"
+  ]
+ },
+ "dg_suseong": {
+  "en": [
+   "Musical fountain May–Oct, 053-761-0645",
+   "About 2,020 m around, 30–40 min"
+  ],
+  "zh": [
+   "音乐喷泉5~10月 053-761-0645",
+   "一圈约2,020米，30~40分钟"
+  ],
+  "ja": [
+   "音楽噴水は5〜10月、053-761-0645",
+   "一周約2,020m、30〜40分"
+  ]
+ },
+ "daejeon_bomunsan_mountain": {
+  "en": [
+   "About 1 hour from Daesa-dong to the top",
+   "Barley rice alley at the foot"
+  ],
+  "zh": [
+   "从大寺洞到山顶约1小时",
+   "山下有大麦饭街"
+  ],
+  "ja": [
+   "大寺洞から頂上まで約1時間",
+   "ふもとに麦ごはん通り"
+  ]
+ },
+ "daejeon_currency_museum": {
+  "en": [
+   "Closed over Seollal holidays",
+   "Pretty cherry blossoms in spring"
+  ],
+  "zh": [
+   "春节连休休馆",
+   "春天门前樱花很美"
+  ],
+  "ja": [
+   "旧正月連休は休館",
+   "春は前の道の桜がきれい"
+  ]
+ },
+ "daejeon_daejeon_modern_history": {
+  "en": [
+   "Walk from Sungsimdang and Eunhaengjeong",
+   "If Monday is a holiday, closed the next day"
+  ],
+  "zh": [
+   "从圣心堂·银杏亭步行",
+   "周一逢公休日则次日休"
+  ],
+  "ja": [
+   "聖心堂・ウヌンジョンイから歩いて",
+   "月曜が祝日なら翌日休み"
+  ]
+ },
+ "daejeon_daejeon_museum_art": {
+  "en": [
+   "Right next to Hanbat Arboretum",
+   "Check special exhibit prices separately"
+  ],
+  "zh": [
+   "就在韩巴树木园旁",
+   "特展票价另确认"
+  ],
+  "ja": [
+   "ハンバッ樹木園のすぐ隣",
+   "特別展の料金は別に確認"
+  ]
+ },
+ "daejeon_dongchundang_house": {
+  "en": [
+   "30 minutes is enough",
+   "Visible over the wall even when closed"
+  ],
+  "zh": [
+   "30分钟足够",
+   "关门时也能从墙外看"
+  ],
+  "ja": [
+   "30分で十分",
+   "閉まっていても塀の外から見えます"
+  ]
+ },
+ "daejeon_geological_museum": {
+  "en": [
+   "1 hour, with the National Science Museum",
+   "Inside the research complex; check buses"
+  ],
+  "zh": [
+   "1小时，与国立中央科学馆一起",
+   "在研究园区内，确认公交"
+  ],
+  "ja": [
+   "1時間、国立中央科学館と一緒に",
+   "研究団地の中、バスの時間を確認"
+  ]
+ },
+ "daejeon_ppuri_park": {
+  "en": [
+   "Good for grandparents and kids",
+   "Close to Daejeon O-World"
+  ],
+  "zh": [
+   "适合祖父母和孩子一起",
+   "离大田O-World近"
+  ],
+  "ja": [
+   "祖父母と子どもに向いています",
+   "大田オーワールドに近い"
+  ]
+ },
+ "daejeon_sangso_dong_forest": {
+  "en": [
+   "Ice garden: check photos around mid-January",
+   "Parking fills early on weekend days"
+  ],
+  "zh": [
+   "冰雪园1月中旬看照片再去",
+   "周末白天停车场很早满"
+  ],
+  "ja": [
+   "氷の園は1月中旬に写真で確認",
+   "週末の昼は駐車場がすぐ満車"
+  ]
+ },
+ "daejeon_sikjangsan_observatory": {
+  "en": [
+   "Narrow winding road at night; drive slowly",
+   "Long parking lines on weekend evenings"
+  ],
+  "zh": [
+   "夜路窄弯多，慢行",
+   "周末晚上停车排队长"
+  ],
+  "ja": [
+   "夜道は狭く曲がる、ゆっくり運転",
+   "週末の夜は駐車待ちが長い"
+  ]
+ },
+ "dj_daecheong": {
+  "en": [
+   "Water Culture Center hours: 042-930-7332",
+   "Same day as Gyejoksan red clay trail",
+   "Car is easier than public transport"
+  ],
+  "zh": [
+   "水文化馆时间 042-930-7332",
+   "与鸡足山黄土路同一天",
+   "开车比公交方便"
+  ],
+  "ja": [
+   "水文化館の時間は 042-930-7332",
+   "鶏足山の黄土の道と同じ日に",
+   "公共交通より車が便利"
+  ]
+ },
+ "dj_footbath": {
+  "en": [
+   "Bring a towel",
+   "No parking; walk from Yuseong Spa Station",
+   "Open to 22:00; stop by after dinner"
+  ],
+  "zh": [
+   "带毛巾",
+   "无停车场，从儒城温泉站步行",
+   "到22:00，晚饭后去"
+  ],
+  "ja": [
+   "タオルを",
+   "駐車場なし、儒城温泉駅から歩いて",
+   "22:00まで、夕食後に"
+  ]
+ },
+ "dj_gyejok": {
+  "en": [
+   "Foot-washing area; bring a towel",
+   "Weekend concerts Apr–Oct only",
+   "Clay is cold and slippery in winter"
+  ],
+  "zh": [
+   "有洗脚处，带毛巾",
+   "周末演出仅4~10月",
+   "冬季黄土又冷又滑"
+  ],
+  "ja": [
+   "足洗い場あり、タオルを",
+   "週末の公演は4〜10月だけ",
+   "冬は黄土が冷たく滑る"
+  ]
+ },
+ "dj_hanbat": {
+  "en": [
+   "Greenhouse closed Mon, West Garden Tue",
+   "Parking free 3 h; walk to Hanbit Tower",
+   "Tropical house last entry 17:30"
+  ],
+  "zh": [
+   "温室周一休，西园周二休",
+   "停车3小时免费，步行到韩光塔",
+   "热带植物馆最晚入场17:30"
+  ],
+  "ja": [
+   "温室は月、西園は火休み",
+   "駐車3時間無料、ハンビッ塔まで歩いて",
+   "熱帯植物園の最終入場17:30"
+  ]
+ },
+ "dj_hanbit": {
+  "en": [
+   "Closed Mondays (Science Museum too)",
+   "Elevator takes 20; mornings are quiet",
+   "Walk with the arboretum and Expo Bridge"
+  ],
+  "zh": [
+   "周一休(国立中央科学馆也休)",
+   "电梯每次20人，上午人少",
+   "与树木园·EXPO桥步行可达"
+  ],
+  "ja": [
+   "月曜休み(国立中央科学館も)",
+   "エレベーター20人ずつ、午前が空く",
+   "樹木園・エキスポ橋と歩いて"
+  ]
+ },
+ "dj_jangtae": {
+  "en": [
+   "Suspension bridge closes 17:00 in winter",
+   "Few buses; car is easier",
+   "Check-in 15:00, out 11:00, 042-583-0094"
+  ],
+  "zh": [
+   "冬季吊桥17:00关",
+   "公交少，开车方便",
+   "入住15:00·退房11:00 042-583-0094"
+  ],
+  "ja": [
+   "冬はつり橋が17:00まで",
+   "バスは少ない、車が便利",
+   "チェックイン15:00・アウト11:00、042-583-0094"
+  ]
+ },
+ "dj_jungang": {
+  "en": [
+   "Days off vary by shop",
+   "Walk from Daejeon Station, before or after KTX",
+   "Walk to Sungsimdang"
+  ],
+  "zh": [
+   "各店休息不同",
+   "从大田站步行，KTX前后",
+   "步行到圣心堂"
+  ],
+  "ja": [
+   "店ごとに休みが違う",
+   "大田駅から歩いて、KTXの前後に",
+   "聖心堂まで歩いて"
+  ]
+ },
+ "dj_science": {
+  "en": [
+   "Reserved halls: check science.go.kr",
+   "If Monday is a holiday, closed Tuesday",
+   "Parking ₩4,000 for 5 hours"
+  ],
+  "zh": [
+   "预约馆看 science.go.kr",
+   "周一逢公休日则周二休",
+   "停车5小时4,000韩元"
+  ],
+  "ja": [
+   "予約館は science.go.kr で確認",
+   "月曜が祝日なら火曜休み",
+   "駐車5時間4,000ウォン"
+  ]
+ },
+ "eat_jinrojip": {
+  "en": [
+   "Finish with kalguksu noodles",
+   "Radish kimchi and dongchimi cool the heat"
+  ],
+  "zh": [
+   "最后加刀切面",
+   "萝卜泡菜·水萝卜解辣"
+  ],
+  "ja": [
+   "締めはカルグクス",
+   "大根キムチ・トンチミで辛さを和らげる"
+  ]
+ },
+ "eat_ossi": {
+  "en": [
+   "Try it with the spicy kimchi"
+  ],
+  "zh": [
+   "配辣泡菜吃"
+  ],
+  "ja": [
+   "激辛キムチを添えて"
+  ]
+ },
+ "eat_seongsimdang": {
+  "en": [
+   "Cakes are at the separate Cake Boutique"
+  ],
+  "zh": [
+   "蛋糕在“Cake Boutique”店"
+  ],
+  "ja": [
+   "ケーキは別店「ケイクブティック」"
+  ]
+ },
+ "dl_cathedral": {
+  "en": [
+   "During Mass, view from outside only",
+   "Cover shoulders and knees",
+   "Busy at Christmas; go early in the day"
+  ],
+  "zh": [
+   "弥撒时只能在外面看",
+   "衣服需遮肩·膝",
+   "圣诞节拥挤，白天早点去"
+  ],
+  "ja": [
+   "ミサ中は外からだけ",
+   "肩と膝が隠れる服で",
+   "クリスマスは混雑、昼の早めに"
+  ]
+ },
+ "dl_crazyhouse": {
+  "en": [
+   "Come at 08:30; groups arrive from 10",
+   "Narrow, high stairs; hold kids' hands"
+  ],
+  "zh": [
+   "08:30就去，10点起团体多",
+   "楼梯窄又高，牵好孩子"
+  ],
+  "ja": [
+   "08:30に合わせて、10時から団体",
+   "階段が狭く高い、子どもの手を"
+  ]
+ },
+ "dl_datanla": {
+  "en": [
+   "Weekday mornings; coaster waits 45 min on weekends",
+   "Decide how you'll return before buying",
+   "Same day as Truc Lam and Robin Hill"
+  ],
+  "zh": [
+   "平日上午去，周末滑车等45分钟",
+   "买票前先想好怎么返回",
+   "与竹林禅院·罗宾山同一天"
+  ],
+  "ja": [
+   "平日の午前に、週末はコースター45分待ち",
+   "帰り方まで決めてから券を",
+   "竹林禅院・ロビンヒルと同じ日に"
+  ]
+ },
+ "dl_domaine": {
+  "en": [
+   "Quiet, neat clothes",
+   "5 min by car from downtown"
+  ],
+  "zh": [
+   "保持安静，衣着端庄",
+   "从市区开车5分钟"
+  ],
+  "ja": [
+   "静かに、きちんとした服で",
+   "市内から車で5分"
+  ]
+ },
+ "dl_elephantfalls": {
+  "en": [
+   "Very slippery; after rain view from above only",
+   "About 40 min away; pair with a coffee farm"
+  ],
+  "zh": [
+   "非常滑，雨后只在上面看",
+   "离市区约40分钟，与咖啡园一起"
+  ],
+  "ja": [
+   "とても滑る、雨の後は上からだけ",
+   "市内から約40分、コーヒー農園と一緒に"
+  ]
+ },
+ "dl_langbiang": {
+  "en": [
+   "Clouds in the afternoon; go early",
+   "Alone: single ticket; group: one jeep for 6",
+   "Chilly on top; water and jacket"
+  ],
+  "zh": [
+   "下午多云，清晨去",
+   "一人买单人票，多人包6人车",
+   "山上凉，带水·外套"
+  ],
+  "ja": [
+   "午後は雲、朝早く",
+   "1人なら1人券、大勢なら6人で1台",
+   "山の上は肌寒い、水と上着"
+  ]
+ },
+ "dl_nightmarket": {
+  "en": [
+   "Beware pickpockets; bag in front",
+   "Chilly evenings; bring a jacket",
+   "Ask prices first; have small change"
+  ],
+  "zh": [
+   "小心扒手，包放前面",
+   "晚上凉，带外套",
+   "先问价，备零钱"
+  ],
+  "ja": [
+   "スリ注意、かばんは前に",
+   "夜は肌寒い、上着を",
+   "値段を先に聞き、小銭を用意"
+  ]
+ },
+ "dl_station": {
+  "en": [
+   "Tourist train leaves when enough people gather",
+   "7 km to Linh Phuoc Pagoda in Trai Mat"
+  ],
+  "zh": [
+   "观光火车凑够人才开",
+   "到灵福寺7公里"
+  ],
+  "ja": [
+   "観光列車は人が集まると出発",
+   "チャイマットのリンフオック寺まで7km"
+  ]
+ },
+ "dl_truclam": {
+  "en": [
+   "Cable car stops for lunch; go before 11:30",
+   "Cover shoulders and knees",
+   "Ride one way, then walk to the lake"
+  ],
+  "zh": [
+   "缆车午休，11点半前去",
+   "遮住肩膀·膝盖",
+   "单程坐过去，走到湖边"
+  ],
+  "ja": [
+   "ケーブルカーは昼休みあり、11時半前に",
+   "肩と膝を隠す",
+   "片道で渡り湖まで歩く"
+  ]
+ },
+ "dl_tuyenlam": {
+  "en": [
+   "Half a day with Truc Lam and Robin Hill",
+   "Plan your taxi or Grab back"
+  ],
+  "zh": [
+   "与竹林禅院·罗宾山合计半天",
+   "提前想好回程出租·Grab"
+  ],
+  "ja": [
+   "竹林禅院・ロビンヒルと半日",
+   "帰りのタクシー・Grabを先に考えて"
+  ]
+ },
+ "dl_xuanhuong": {
+  "en": [
+   "Go counterclockwise; watch for motorbikes",
+   "Swan boats are stopped; ask at the pier",
+   "Agree on carriage price; don't touch horses"
+  ],
+  "zh": [
+   "逆时针走，小心摩托车",
+   "鸭子船停运，先到码头问",
+   "马车先问价，勿摸马"
+  ],
+  "ja": [
+   "反時計回りに、バイクに注意",
+   "アヒルボートは休止中、乗り場で確認",
+   "馬車は値段を先に、馬に触らない"
+  ]
+ },
+ "dm_gasa": {
+  "en": [
+   "Free; after Soswaewon",
+   "Closes 17:00 in winter; by early afternoon",
+   "Call 061-380-2700"
+  ],
+  "zh": [
+   "免费，潇洒园之后去",
+   "冬季17:00关，下午早点去",
+   "咨询 061-380-2700"
+  ],
+  "ja": [
+   "無料、瀟灑園の次に",
+   "冬は17:00まで、午後早めに",
+   "問い合わせ 061-380-2700"
+  ]
+ },
+ "dm_gwanbang": {
+  "en": [
+   "Free; open even after Juknokwon closes",
+   "Walk with Juknokwon and Noodle Street",
+   "Shady even on summer afternoons"
+  ],
+  "zh": [
+   "免费，竹绿苑关后也能去",
+   "与竹绿苑·面条街步行可达",
+   "夏天中午也有树荫"
+  ],
+  "ja": [
+   "無料、竹緑苑が閉まった後でも",
+   "竹緑苑・麺通りと歩いて",
+   "夏の昼でも木陰"
+  ]
+ },
+ "dm_juknokwon": {
+  "en": [
+   "Last entry 17:30 in winter (Nov–Feb)",
+   "Free entry still needs ID",
+   "Walk to Gwanbangjerim and Noodle Street"
+  ],
+  "zh": [
+   "冬季(11~2月)最晚入场17:30",
+   "免费对象也需证件",
+   "步行到官防堤林·面条街"
+  ],
+  "ja": [
+   "冬(11〜2月)は最終入場17:30",
+   "無料対象も身分証が必要",
+   "官防堤林・麺通りへ歩いて"
+  ]
+ },
+ "dm_metaprovence": {
+  "en": [
+   "No entry fee; paid section is separate",
+   "Some shops close in the evening",
+   "Call 061-383-1710"
+  ],
+  "zh": [
+   "不收门票，收费段另计",
+   "晚上有店关门",
+   "咨询 061-383-1710"
+  ],
+  "ja": [
+   "入場料なし、有料区間は別",
+   "夜は閉まる店あり",
+   "問い合わせ 061-383-1710"
+  ]
+ },
+ "dm_metasequoia": {
+  "en": [
+   "Fee returned as a Damyang voucher",
+   "Closes 18:00; hurry for winter sunset",
+   "Parking and toilets, 061-380-3149"
+  ],
+  "zh": [
+   "门票返还等额潭阳商品券",
+   "18:00关，冬季看晚霞要快",
+   "停车场·洗手间 061-380-3149"
+  ],
+  "ja": [
+   "入場料分の潭陽商品券が戻る",
+   "18:00まで、冬の夕焼けは急いで",
+   "駐車場・トイレ、061-380-3149"
+  ]
+ },
+ "dm_noodle": {
+  "en": [
+   "Add a pancake: pajeon or yukjeon",
+   "Days off vary; check if late",
+   "Walk with Juknokwon and Gwanbangjerim"
+  ],
+  "zh": [
+   "配葱饼·肉饼",
+   "各店休息不同，晚了请确认",
+   "与竹绿苑·官防堤林步行可达"
+  ],
+  "ja": [
+   "パジョン・ユッチョンを添えて",
+   "店ごとに休みが違う、遅いなら確認",
+   "竹緑苑・官防堤林と歩いて"
+  ]
+ },
+ "dm_soswaewon": {
+  "en": [
+   "Closes 17:00 in winter; go in the morning",
+   "Free entry needs ID, 061-381-0115",
+   "With the Gasa Literature Museum"
+  ],
+  "zh": [
+   "冬季17:00关，上午先去",
+   "免费对象带证件 061-381-0115",
+   "与韩国歌辞文学馆一起"
+  ],
+  "ja": [
+   "冬は17:00まで、午前に先に",
+   "無料対象も身分証、061-381-0115",
+   "韓国歌辞文学館と一緒に"
+  ]
+ },
+ "danyang_danuri_aquarium": {
+  "en": [
+   "Parking free 2 h for visitors",
+   "A few minutes' walk to Gugyeong Market"
+  ],
+  "zh": [
+   "参观者停车2小时免费",
+   "步行几分钟到九景市场"
+  ],
+  "ja": [
+   "観覧客は駐車2時間無料",
+   "九景市場まで徒歩数分"
+  ]
+ },
+ "danyang_dodam_garden": {
+  "en": [
+   "In winter enjoy the Dodamsambong view",
+   "Cross by sailboat when it runs"
+  ],
+  "zh": [
+   "冬季看岛潭三峰景色",
+   "黄布帆船开时可坐船过去"
+  ],
+  "ja": [
+   "冬は島潭三峰側の眺め",
+   "黄布帆船が動けば船で渡る"
+  ]
+ },
+ "danyang_guinsa_temple": {
+  "en": [
+   "Take the shuttle, then walk uphill",
+   "Same direction as Ondal tourist site"
+  ],
+  "zh": [
+   "坐接驳车，再走寺内上坡",
+   "与温达旅游区同方向"
+  ],
+  "ja": [
+   "シャトルに乗り、寺の中の坂を歩く",
+   "温達観光地と同じ方向"
+  ]
+ },
+ "danyang_haseonam_rock": {
+  "en": [
+   "Drive on to Jungseonam and Sangseonam",
+   "Water rises after rain; stay out"
+  ],
+  "zh": [
+   "开车依次到中仙岩·上仙岩",
+   "雨后水涨，勿下水"
+  ],
+  "ja": [
+   "中仙岩・上仙岩まで車で順に",
+   "雨の後は増水、入らない"
+  ]
+ },
+ "danyang_jungseonam_rock": {
+  "en": [
+   "Get closest to the rocks here",
+   "Wet rocks are slippery"
+  ],
+  "zh": [
+   "最近距离看岩石",
+   "湿石头易滑"
+  ],
+  "ja": [
+   "岩を一番近くで",
+   "濡れた岩は滑るので注意"
+  ]
+ },
+ "danyang_moss_tunnel": {
+  "en": [
+   "Cars use this road; look both ways",
+   "Moss is thin in winter; just pass by"
+  ],
+  "zh": [
+   "有车通行，注意前后",
+   "冬季苔藓少，顺路看"
+  ],
+  "ja": [
+   "車が通る道、前後を確認",
+   "冬はコケが薄い、通りがかりに"
+  ]
+ },
+ "danyang_ondal_cave": {
+  "en": [
+   "Always wear the helmet",
+   "Closes in heavy rain"
+  ],
+  "zh": [
+   "务必戴安全帽",
+   "大雨时关闭"
+  ],
+  "ja": [
+   "ヘルメットを必ず",
+   "大雨で閉鎖"
+  ]
+ },
+ "danyang_sangseonam_rock": {
+  "en": [
+   "20 minutes is enough",
+   "Traffic in summer from swimmers"
+  ],
+  "zh": [
+   "20分钟足够",
+   "夏季戏水人多堵车"
+  ],
+  "ja": [
+   "20分で十分",
+   "夏は水遊びで渋滞"
+  ]
+ },
+ "danyang_sobaeksan_national_park": {
+  "en": [
+   "Very strong wind on top; cover your face",
+   "Over 5 h round trip; start early"
+  ],
+  "zh": [
+   "山顶风极大，脸也要保暖",
+   "往返5小时多，早出发"
+  ],
+  "ja": [
+   "頂上は風がとても強い、顔まで防寒",
+   "往復5時間以上、早めに出発"
+  ]
+ },
+ "danyang_suyanggae_light_tunnel": {
+  "en": [
+   "Outdoor garden around sunset",
+   "The prehistory hall is open in the evening too"
+  ],
+  "zh": [
+   "户外庭园日落时去",
+   "史前遗物馆晚上也开"
+  ],
+  "ja": [
+   "屋外庭園は日暮れ頃に",
+   "先史遺物展示館も夜まで"
+  ]
+ },
+ "danyang_suyanggae_prehistory_museum": {
+  "en": [
+   "To see the Light Tunnel too, go Wed–Sun",
+   "30 minutes is enough"
+  ],
+  "zh": [
+   "还想看光隧道，周三~日去",
+   "30分钟可看完"
+  ],
+  "ja": [
+   "光のトンネルも見るなら水〜日に",
+   "30分で回れます"
+  ]
+ },
+ "dy_dodam": {
+  "en": [
+   "Sailboat ₩3,000, cruise ₩10,000",
+   "Near Danyang Station; good first stop"
+  ],
+  "zh": [
+   "帆船3,000韩元，游船10,000韩元",
+   "近丹阳站，适合第一站"
+  ],
+  "ja": [
+   "帆船3,000ウォン、遊覧船10,000ウォン",
+   "丹陽駅に近く最初の場所に"
+  ]
+ },
+ "dy_gosu": {
+  "en": [
+   "Stairs and tight passages; non-slip shoes",
+   "Call 043-422-3072"
+  ],
+  "zh": [
+   "台阶·窄道，穿防滑鞋",
+   "咨询 043-422-3072"
+  ],
+  "ja": [
+   "階段・狭い通路、滑らない靴で",
+   "問い合わせ 043-422-3072"
+  ]
+ },
+ "dy_jando": {
+  "en": [
+   "Walk one way to the Skywalk",
+   "Strong river wind; gloves and jacket"
+  ],
+  "zh": [
+   "单程走到天空步道",
+   "江风大，带手套·外套"
+  ],
+  "ja": [
+   "片道でスカイウォークまで歩く",
+   "川風が強い、手袋と上着"
+  ]
+ },
+ "dy_manchunha": {
+  "en": [
+   "Zipline closed Tue, no shuttle either",
+   "Buy the observatory ticket separately",
+   "With the riverside walk, use lots 3 or 6"
+  ],
+  "zh": [
+   "滑索周二休，也无接驳车",
+   "观景台门票另购",
+   "连栈道一起看，停3·6号停车场"
+  ],
+  "ja": [
+   "ジップワイヤーは火曜休み、シャトルもなし",
+   "展望台の入場券は別に",
+   "桟道まで見るなら3・6番駐車場"
+  ]
+ },
+ "dy_market": {
+  "en": [
+   "Order popular items first, then look around",
+   "Buy garlic last"
+  ],
+  "zh": [
+   "人气菜先点，再逛一圈",
+   "买大蒜放最后"
+  ],
+  "ja": [
+   "人気メニューは先に注文して一周",
+   "ニンニクを買うなら最後に"
+  ]
+ },
+ "dy_ondal": {
+  "en": [
+   "Tickets until 16:00 from December",
+   "Far from Danyang town; half a day",
+   "Call 043-423-8820"
+  ],
+  "zh": [
+   "12月起售票到16:00",
+   "离丹阳邑远，留半天",
+   "咨询 043-423-8820"
+  ],
+  "ja": [
+   "12月から券の販売は16:00まで",
+   "丹陽邑から遠いので半日",
+   "問い合わせ 043-423-8820"
+  ]
+ },
+ "dy_sainam": {
+  "en": [
+   "With Seonam Valley",
+   "Call 043-422-1146"
+  ],
+  "zh": [
+   "与仙岩溪谷一起",
+   "咨询 043-422-1146"
+  ],
+  "ja": [
+   "仙岩渓谷と一緒に",
+   "問い合わせ 043-422-1146"
+  ]
+ },
+ "geoje_chilcheondo_island": {
+  "en": [
+   "About 30 min around the island by car",
+   "Check whether it's closed Mondays"
+  ],
+  "zh": [
+   "开车环岛约30分钟",
+   "确认周一是否休馆"
+  ],
+  "ja": [
+   "島一周は車で約30分",
+   "月曜休館か確認"
+  ]
+ },
+ "geoje_geoje_botanic_garden": {
+  "en": [
+   "Hot and humid inside; leave coats in the car",
+   "Good on the first or last day"
+  ],
+  "zh": [
+   "里面又热又潮，外套放车上",
+   "适合首日或末日"
+  ],
+  "ja": [
+   "中は暑く湿気がある、上着は車に",
+   "初日か最終日に"
+  ]
+ },
+ "geoje_geoje_nature_art": {
+  "en": [
+   "A slow visit with parents",
+   "On the way to Hakdong pebble beach"
+  ],
+  "zh": [
+   "与父母慢慢逛",
+   "去鹤洞鹅卵石海滩路上"
+  ],
+  "ja": [
+   "両親とゆっくり",
+   "鶴洞モンドル海岸へ行く途中に"
+  ]
+ },
+ "geoje_geoje_shipbuilding_marine": {
+  "en": [
+   "If Monday is a holiday, closed next weekday",
+   "Next to Jisepo Port for Jisimdo boats"
+  ],
+  "zh": [
+   "周一逢公休日则次个工作日休",
+   "紧邻去只心岛的知世浦港"
+  ],
+  "ja": [
+   "月曜が祝日なら翌平日休館",
+   "只心島の船が出る知世浦港の隣"
+  ]
+ },
+ "geoje_geunpo_cave": {
+  "en": [
+   "Go at low tide; the entrance floods",
+   "Long photo lines on weekends; go early"
+  ],
+  "zh": [
+   "退潮时去，涨潮入口被淹",
+   "周末拍照排队，清晨去"
+  ],
+  "ja": [
+   "干潮に、満ちると入口が沈む",
+   "週末は写真の列、早朝に"
+  ]
+ },
+ "geoje_gonggoji": {
+  "en": [
+   "About 20 min from Yegu, steep steps",
+   "Same day as Jisimdo and Gujora"
+  ],
+  "zh": [
+   "从艺九村约20分钟，台阶陡",
+   "与只心岛·旧助罗同一天"
+  ],
+  "ja": [
+   "イェグ村から約20分、急な階段",
+   "只心島・旧助羅と同じ日に"
+  ]
+ },
+ "geoje_gujora_beach": {
+  "en": [
+   "Fix the cruise time first",
+   "10 min bamboo path"
+  ],
+  "zh": [
+   "先定好游船时间",
+   "竹林路10分钟"
+  ],
+  "ja": [
+   "遊覧船の時間を先に決める",
+   "竹林の道10分"
+  ]
+ },
+ "geoje_jisimdo_island": {
+  "en": [
+   "Loop within 2 hours; go in the morning",
+   "Book weekend boats early in camellia season"
+  ],
+  "zh": [
+   "一圈不到2小时，上午去",
+   "山茶花季周末船票提前订"
+  ],
+  "ja": [
+   "一周2時間以内、午前に",
+   "椿の時期の週末は船を事前予約"
+  ]
+ },
+ "geoje_myeongsa_beach": {
+  "en": [
+   "With Byeongdaedo view and Geunpo caves",
+   "Check summer notices for the dog zone"
+  ],
+  "zh": [
+   "与瓶台岛观景台·近浦洞窟一起",
+   "宠物区看夏季公告"
+  ],
+  "ja": [
+   "瓶台島展望台・近浦洞窟と一緒に",
+   "犬の区域は夏のお知らせを確認"
+  ]
+ },
+ "geoje_okpo_victory_memorial": {
+  "en": [
+   "Leads to the path below",
+   "On holiday Mondays, closed the next day"
+  ],
+  "zh": [
+   "连着下面的步道",
+   "连休中的周一则次日休"
+  ],
+  "ja": [
+   "下の遊歩道につながる",
+   "連休中の月曜は翌日休み"
+  ]
+ },
+ "geoje_wahyeon_beach": {
+  "en": [
+   "Quieter than Gujora; good for sand play",
+   "Lifeguards only in summer season"
+  ],
+  "zh": [
+   "比旧助罗清静，适合孩子玩沙",
+   "仅夏季有救生员"
+  ],
+  "ja": [
+   "旧助羅より静か、子どもと砂遊び",
+   "監視員は夏の開設期間だけ"
+  ]
+ },
+ "gm_beach": {
+  "en": [
+   "Stay inside the reef",
+   "Wear aqua shoes; coral and rocks",
+   "Nice sunset walk; little shade at noon"
+  ],
+  "zh": [
+   "只在礁内玩",
+   "穿水鞋，珊瑚·石头多",
+   "适合傍晚散步，中午少遮阴"
+  ],
+  "ja": [
+   "リーフの内側だけで",
+   "アクアシューズを、サンゴと石が多い",
+   "夕暮れの散歩によい、昼は日陰が少ない"
+  ]
+ },
+ "gm_chamorro": {
+  "en": [
+   "Night market only on Wednesday evenings",
+   "Small dollar bills in cash",
+   "Arrive at opening for shorter BBQ lines"
+  ],
+  "zh": [
+   "夜市只在周三晚上",
+   "带小额美元现金",
+   "一开门就去，烤肉排队短"
+  ],
+  "ja": [
+   "夜市は水曜の夜だけ",
+   "小額のドル紙幣を",
+   "開場直後ならバーベキューの列が短い"
+  ]
+ },
+ "gm_inarajan": {
+  "en": [
+   "Just look on high-surf days (6 ft)",
+   "Sharp rocks; aqua shoes a must",
+   "About 1 hour from Tumon; water and snacks"
+  ],
+  "zh": [
+   "浪高(6英尺)时只能观看",
+   "岩石锋利，必须穿水鞋",
+   "从杜梦开车约1小时，带水·零食"
+  ],
+  "ja": [
+   "波の高い日(6フィート)は見るだけ",
+   "岩が鋭い、アクアシューズ必須",
+   "タモンから車で約1時間、水とおやつ"
+  ]
+ },
+ "gm_lovers": {
+  "en": [
+   "Arrive 30 min early for sunset",
+   "Windy; hat with a strap",
+   "Check hours and fee: 671-647-4100"
+  ],
+  "zh": [
+   "看晚霞提前30分钟到",
+   "风大，帽子要有带子",
+   "时间·票价 671-647-4100"
+  ],
+  "ja": [
+   "夕焼けは30分早く到着",
+   "風が強い、帽子はひも付きで",
+   "時間・料金は 671-647-4100 で確認"
+  ]
+ },
+ "gm_shop": {
+  "en": [
+   "Guam is duty-free; pay the tag price",
+   "Micronesia Mall and outlets are outside Tumon",
+   "Shop indoors in the midday sun"
+  ],
+  "zh": [
+   "关岛免税，标价即付",
+   "密克罗尼西亚商场·奥特莱斯在杜梦外",
+   "中午太阳大时室内购物"
+  ],
+  "ja": [
+   "グアムは免税、値札どおり",
+   "マイクロネシアモール・アウトレットはタモン外",
+   "日差しの強い昼に屋内で買い物"
+  ]
+ },
+ "gs_chowon": {
+  "en": [
+   "Small building; photo waits",
+   "Walk to the museum and Dongguksa"
+  ],
+  "zh": [
+   "建筑小，拍照要等",
+   "步行到近代历史博物馆·东国寺"
+  ],
+  "ja": [
+   "建物が小さく写真は順番待ち",
+   "近代歴史博物館・東国寺と歩いて"
+  ]
+ },
+ "gs_dongguksa": {
+  "en": [
+   "Be quiet on the grounds",
+   "Walk from the Modern History Museum"
+  ],
+  "zh": [
+   "寺内请安静",
+   "从近代历史博物馆步行"
+  ],
+  "ja": [
+   "境内では静かに",
+   "近代歴史博物館から歩いて"
+  ]
+ },
+ "gs_eunpa": {
+  "en": [
+   "Musical fountain times: 063-454-4896",
+   "Focus on the Mulbit Bridge section"
+  ],
+  "zh": [
+   "音乐喷泉时间 063-454-4896",
+   "主要逛水光桥一段"
+  ],
+  "ja": [
+   "音楽噴水の時間 063-454-4896",
+   "ムルビッ橋の区間を中心に"
+  ]
+ },
+ "gs_market": {
+  "en": [
+   "Cooler bag for dried sole or crab",
+   "Holiday hours: see Gunsan City notice"
+  ],
+  "zh": [
+   "买舌鳎鱼干·酱蟹带保温袋",
+   "节日营业看群山市公告"
+  ],
+  "ja": [
+   "干しシタビラメ・カニ醤油漬けには保冷バッグ",
+   "名節の営業は群山市のお知らせで"
+  ]
+ },
+ "gs_museum": {
+  "en": [
+   "Combined ticket covers art museum and ship",
+   "ID for discounts or free entry"
+  ],
+  "zh": [
+   "通票可看近代美术馆·威凤舰",
+   "优惠·免票需证件"
+  ],
+  "ja": [
+   "共通券で近代美術館・威鳳艦まで",
+   "割引・無料は身分証"
+  ]
+ },
+ "gs_rail": {
+  "en": [
+   "Quiet early morning and late night",
+   "Narrow by the rails; don't block the way"
+  ],
+  "zh": [
+   "清晨·深夜人少",
+   "铁路旁很窄，勿挡路"
+  ],
+  "ja": [
+   "早朝・夜遅くは静か",
+   "線路脇は狭い、通行をふさがない"
+  ]
+ },
+ "gs_seonyudo": {
+  "en": [
+   "Check bus 99 times and stops",
+   "Zipline stops in bad weather"
+  ],
+  "zh": [
+   "确认99路公交时间·站点",
+   "滑索随天气停运"
+  ],
+  "ja": [
+   "99番バスの時間・停留所を確認",
+   "ジップラインは天候で休止"
+  ]
+ },
+ "eat_hwajeong": {
+  "en": [
+   "Free refills of bone broth"
+  ],
+  "zh": [
+   "骨头汤无限续"
+  ],
+  "ja": [
+   "骨スープおかわり自由"
+  ]
+ },
+ "eat_yudong_ori": {
+  "en": [
+   "Finish with rice or porridge"
+  ],
+  "zh": [
+   "最后来份饭或粥"
+  ],
+  "ja": [
+   "締めはご飯かおかゆ"
+  ]
+ },
+ "gwangju_acc": {
+  "en": [
+   "Wed and Sat until 20:00",
+   "May 18 Democracy Square in front"
+  ],
+  "zh": [
+   "周三·六到20点",
+   "前面就是5·18民主广场"
+  ],
+  "ja": [
+   "水・土は20時まで",
+   "目の前が5・18民主広場"
+  ]
+ },
+ "gwangju_artmuseum": {
+  "en": [
+   "Same park as the folk museum"
+  ],
+  "zh": [
+   "与历史民俗博物馆在同一公园"
+  ],
+  "ja": [
+   "歴史民俗博物館と同じ公園"
+  ]
+ },
+ "gwangju_cemetery": {
+  "en": [
+   "Last entry 17:00"
+  ],
+  "zh": [
+   "17点停止入场"
+  ],
+  "ja": [
+   "入場は17時まで"
+  ]
+ },
+ "gwangju_chungjangno": {
+  "en": [
+   "Hours differ by shop"
+  ],
+  "zh": [
+   "各店营业时间不同"
+  ],
+  "ja": [
+   "店ごとに営業時間が違う"
+  ]
+ },
+ "gwangju_cinema": {
+  "en": [
+   "Films and times: see the cinema's notice"
+  ],
+  "zh": [
+   "片目·时间看影院公告"
+  ],
+  "ja": [
+   "上映作・時間は劇場のお知らせで"
+  ]
+ },
+ "gwangju_daein": {
+  "en": [
+   "Check night market days first"
+  ],
+  "zh": [
+   "夜市开放日先确认"
+  ],
+  "ja": [
+   "夜市の日は先に確認"
+  ]
+ },
+ "gwangju_dongmyeong": {
+  "en": [
+   "Walk from the Asia Culture Center"
+  ],
+  "zh": [
+   "从亚洲文化殿堂步行"
+  ],
+  "ja": [
+   "アジア文化殿堂から歩いて"
+  ]
+ },
+ "gwangju_family": {
+  "en": [
+   "May close early for rain or cold; check site"
+  ],
+  "zh": [
+   "雨天·寒冷会提前关，看官网"
+  ],
+  "ja": [
+   "雨・寒さで早く閉まる、公式サイトで確認"
+  ]
+ },
+ "gwangju_folk": {
+  "en": [
+   "Also closed the day after holidays"
+  ],
+  "zh": [
+   "公休日次日也休"
+  ],
+  "ja": [
+   "祝日の翌日も休み"
+  ]
+ },
+ "gwangju_hwanbyeok": {
+  "en": [
+   "Park at the lake eco park and walk"
+  ],
+  "zh": [
+   "停在光州湖生态园再步行"
+  ],
+  "ja": [
+   "光州湖生態園に停めて歩く"
+  ]
+ },
+ "gwangju_jeonil": {
+  "en": [
+   "No parking; metro or bus"
+  ],
+  "zh": [
+   "无停车场，坐地铁·公交"
+  ],
+  "ja": [
+   "駐車場なし、地下鉄・バスで"
+  ]
+ },
+ "gwangju_kpop": {
+  "en": [
+   "Inside Chungjang-ro; see both"
+  ],
+  "zh": [
+   "在忠壮路内，一起看"
+  ],
+  "ja": [
+   "忠壮路の中、一緒に見る"
+  ]
+ },
+ "gwangju_lake": {
+  "en": [
+   "With Hwanbyeokdang and Soswaewon"
+  ],
+  "zh": [
+   "与环碧堂·潇洒园一起"
+  ],
+  "ja": [
+   "環碧堂・瀟灑園と一緒に"
+  ]
+ },
+ "gwangju_lift": {
+  "en": [
+   "Check fares: 062-221-2760"
+  ],
+  "zh": [
+   "票价 062-221-2760"
+  ],
+  "ja": [
+   "料金は 062-221-2760 で確認"
+  ]
+ },
+ "gwangju_minju": {
+  "en": [
+   "Walk with Jeonil Building 245 and ACC"
+  ],
+  "zh": [
+   "与全日大厦245·文化殿堂步行可达"
+  ],
+  "ja": [
+   "全日ビル245・文化殿堂と歩いて"
+  ]
+ },
+ "gwangju_mudeung": {
+  "en": [
+   "Winter hiking entry until 16:00",
+   "Some trails closed; check park notices"
+  ],
+  "zh": [
+   "冬季入山到16点",
+   "有封闭路段，看国立公园公告"
+  ],
+  "ja": [
+   "冬の入山は16時まで",
+   "通行止め区間あり、国立公園のお知らせを確認"
+  ]
+ },
+ "gwangju_museum": {
+  "en": [
+   "Children's museum until 17:00",
+   "Check Monday opening first"
+  ],
+  "zh": [
+   "儿童博物馆到17点",
+   "周一是否开放先确认"
+  ],
+  "ja": [
+   "子ども博物館は17時まで",
+   "月曜の開館は先に確認"
+  ]
+ },
+ "gwangju_namgwangju": {
+  "en": [
+   "Closed 1st and 3rd Sundays"
+  ],
+  "zh": [
+   "第1·3个周日休"
+  ],
+  "ja": [
+   "第1・第3日曜休み"
+  ]
+ },
+ "gwangju_penguin": {
+  "en": [
+   "Workshops closed Mondays",
+   "Book activities directly with workshops"
+  ],
+  "zh": [
+   "工坊周一休",
+   "体验直接向工坊申请"
+  ],
+  "ja": [
+   "工房は月曜休み",
+   "体験は工房に直接申込み"
+  ]
+ },
+ "gwangju_science": {
+  "en": [
+   "Planetarium and 4D hall cost extra"
+  ],
+  "zh": [
+   "天象厅·4D馆另收费"
+  ],
+  "ja": [
+   "プラネタリウム・4D館は別料金"
+  ]
+ },
+ "gwangju_songjeong": {
+  "en": [
+   "Before or after your KTX",
+   "Closed 2nd and 4th Mondays"
+  ],
+  "zh": [
+   "KTX前后去",
+   "第2·4个周一休"
+  ],
+  "ja": [
+   "KTXの前後に",
+   "第2・第4月曜休み"
+  ]
+ },
+ "gwangju_tower": {
+  "en": [
+   "Last entry 21:40",
+   "After Yangnim-dong"
+  ],
+  "zh": [
+   "最晚入场21:40",
+   "杨林洞之后去"
+  ],
+  "ja": [
+   "最終入場21:40",
+   "楊林洞の次に"
+  ]
+ },
+ "gwangju_tteok": {
+  "en": [
+   "Near Gwangju-Songjeong Stn; first or last day"
+  ],
+  "zh": [
+   "近光州松汀站，适合首日·末日"
+  ],
+  "ja": [
+   "光州松汀駅の近く、初日・最終日に"
+  ]
+ },
+ "gwangju_uijae": {
+  "en": [
+   "Apr–Sep until 17:30"
+  ],
+  "zh": [
+   "4~9月到17:30"
+  ],
+  "ja": [
+   "4〜9月は17:30まで"
+  ]
+ },
+ "gwangju_woljeong": {
+  "en": [
+   "Far from downtown; car is easier"
+  ],
+  "zh": [
+   "离市区远，开车方便"
+  ],
+  "ja": [
+   "市内から遠く車が便利"
+  ]
+ },
+ "gwangju_yangdong": {
+  "en": [
+   "Many close on 1st, 3rd, 5th Sundays"
+  ],
+  "zh": [
+   "第1·3·5个周日多休"
+  ],
+  "ja": [
+   "第1・3・5日曜は休みが多い"
+  ]
+ },
+ "gwangju_yangnim": {
+  "en": [
+   "Lee Jang-woo House closed Sundays",
+   "Wilson House can be seen any time"
+  ],
+  "zh": [
+   "李章雨故居周日休",
+   "禹一善故居随时可看"
+  ],
+  "ja": [
+   "イ・ジャンウ家屋は日曜休み",
+   "ウイルソン宅はいつでも見られます"
+  ]
+ },
+ "gwangju_zoo": {
+  "en": [
+   "Parking ₩1,000 for 5 h (small car)"
+  ],
+  "zh": [
+   "停车5小时1,000韩元(小型)"
+  ],
+  "ja": [
+   "駐車5時間1,000ウォン(小型)"
+  ]
+ },
+ "hd_asaichi": {
+  "en": [
+   "Many shops close around 14:00; go early",
+   "Squid fishing 6:30–13:30, off in bad weather",
+   "Bring cash; payment varies by shop"
+  ],
+  "zh": [
+   "很多店14点左右关，早上去",
+   "钓鱿鱼6:30~13:30，天气差停",
+   "带现金，各店支付方式不同"
+  ],
+  "ja": [
+   "14時頃に閉まる店が多い、朝に",
+   "イカ釣り6:30〜13:30、悪天候は休み",
+   "現金も用意、支払いは店ごとに違う"
+  ]
+ },
+ "hd_brick": {
+  "en": [
+   "Dec special lights 18:30, 19:30, 20:30",
+   "No event parking; take the tram",
+   "Shops close 19:00; shop first"
+  ],
+  "zh": [
+   "12月特别灯光18:30·19:30·20:30",
+   "活动无停车场，坐有轨电车",
+   "商店19:00关，先购物"
+  ],
+  "ja": [
+   "12月の特別ライト18:30・19:30・20:30",
+   "催しの駐車場なし、市電で",
+   "店は19:00まで、買い物を先に"
+  ]
+ },
+ "hd_goryokaku": {
+  "en": [
+   "See the star shape from the tower first",
+   "No parking; take the tram",
+   "Price rise planned April 2027; check"
+  ],
+  "zh": [
+   "先从塔上看星形",
+   "无停车场，坐市电",
+   "2027年4月预计涨价，请确认"
+  ],
+  "ja": [
+   "まずタワーから星形を見る",
+   "駐車場なし、市電で",
+   "2027年4月に値上げ予定、料金を確認"
+  ]
+ },
+ "hd_motomachi": {
+  "en": [
+   "Old Public Hall closed Dec 31–Jan 3",
+   "Ropeway at dusk for the night view",
+   "Icy slopes; non-slip shoes"
+  ],
+  "zh": [
+   "旧公会堂12/31~1/3休馆",
+   "傍晚坐缆车看夜景",
+   "坡路结冰，穿防滑鞋"
+  ],
+  "ja": [
+   "旧公会堂は12/31〜1/3休館",
+   "日暮れ頃ロープウェイで夜景まで",
+   "坂道が凍結、滑らない靴で"
+  ]
+ },
+ "hd_ropeway": {
+  "en": [
+   "Long lines at dusk; buy tickets ahead",
+   "Cards and IC accepted; no top-up",
+   "Mountain road closed in winter (to 2027/4/12); ropeway"
+  ],
+  "zh": [
+   "傍晚排队长，提前买票",
+   "可刷卡·IC，不能充值",
+   "冬季山路封闭(~2027/4/12)，坐缆车"
+  ],
+  "ja": [
+   "日暮れ頃は列が長い、前売りを",
+   "カード・IC可、チャージは不可",
+   "冬は山道通行止め(〜2027/4/12)、ロープウェイで"
+  ]
+ },
+ "hd_yunokawa": {
+  "en": [
+   "Bring a towel for the footbath",
+   "Near the airport; before your flight",
+   "For day bathing look for '日帰り温泉'"
+  ],
+  "zh": [
+   "足浴带毛巾",
+   "近机场，登机前去",
+   "当日泡汤看“日帰り温泉”列表"
+  ],
+  "ja": [
+   "足湯用にタオルを",
+   "空港近く、飛行機の前に",
+   "日帰りは「日帰り温泉」の一覧で"
+  ]
+ },
+ "ha_cablecar": {
+  "en": [
+   "Weekend morning lines at Gora; go early",
+   "Covered by the Hakone Freepass"
+  ],
+  "zh": [
+   "周末上午强罗站排队，早点去",
+   "可用周游券乘坐"
+  ],
+  "ja": [
+   "週末の午前は強羅駅で列、早い時間に",
+   "フリーパスで乗れます"
+  ]
+ },
+ "ha_cruise": {
+  "en": [
+   "Be at the port 10 min before departure",
+   "Cancelled in fog or wind; check status"
+  ],
+  "zh": [
+   "出发前10分钟到码头",
+   "雾·大风停航，确认运行"
+  ],
+  "ja": [
+   "出発10分前までに港へ",
+   "霧・強風で欠航、運航を確認"
+  ]
+ },
+ "ha_owakudani": {
+  "en": [
+   "Closes around 16:00; go by early afternoon",
+   "Volcanic activity may close it; check the day",
+   "Curry lunch on 2F of the station (10:30–16:30)"
+  ],
+  "zh": [
+   "16点左右关，下午早点去",
+   "视火山情况封闭，当天确认",
+   "车站2楼吃咖喱(10:30~16:30)"
+  ],
+  "ja": [
+   "16時頃まで、午後早めに",
+   "火山の状況で規制、当日確認",
+   "駅2階のカレーで昼食(10:30〜16:30)"
+  ]
+ },
+ "ha_ropeway": {
+  "en": [
+   "Closed for inspection at times; buses run instead",
+   "Stops in strong wind; check status",
+   "Mt. Fuji is clearest in the morning"
+  ],
+  "zh": [
+   "有检修停运期，有代替巴士",
+   "大风·恶劣天气停运，确认运行",
+   "上午看富士山清楚"
+  ],
+  "ja": [
+   "点検運休の期間あり、代行バス運行",
+   "強風・悪天候で運休、運行を確認",
+   "富士山は午前によく見えます"
+  ]
+ },
+ "ha_shrine": {
+  "en": [
+   "Torii photos early in the day",
+   "About 40 min by bus to Yumoto; go last"
+  ],
+  "zh": [
+   "鸟居拍照早点去",
+   "到汤本乘巴士约40分钟，放最后"
+  ],
+  "ja": [
+   "鳥居の写真は早い時間に",
+   "湯本までバス約40分、最後に"
+  ]
+ },
+ "ha_tozan": {
+  "en": [
+   "With the Freepass you can hop off midway",
+   "Leave Yumoto in the morning to fit one day"
+  ],
+  "zh": [
+   "有周游券可中途下车",
+   "上午从汤本出发才能一天走完"
+  ],
+  "ja": [
+   "フリーパスなら途中下車も可",
+   "午前に湯本を出れば1日で回れる"
+  ]
+ },
+ "ha_yumoto": {
+  "en": [
+   "Luggage storage from ¥900; travel light",
+   "Souvenir shop to 21:00; buy bento last",
+   "Evening bus jams; leave time for your train"
+  ],
+  "zh": [
+   "寄存行李900日元起，存了再逛",
+   "纪念品店到21点，便当最后买",
+   "傍晚巴士堵车，回程票留余地"
+  ],
+  "ja": [
+   "荷物預かり900円から、預けて回る",
+   "土産売り場は21時まで、弁当は最後に",
+   "夕方はバスが渋滞、帰りの切符は余裕を"
+  ]
+ },
+ "hanoi_st_josephs_cathedral": {
+  "en": [
+   "Quiet during Mass; avoid photos",
+   "5 min walk from Hoan Kiem Lake"
+  ],
+  "zh": [
+   "弥撒时安静，勿拍照",
+   "从还剑湖步行5分钟"
+  ],
+  "ja": [
+   "ミサの間は静かに、撮影は控えて",
+   "ホアンキエム湖から徒歩5分"
+  ]
+ },
+ "hn_36": {
+  "en": [
+   "Cross the street slowly at a steady pace",
+   "We name shops only when officially confirmed"
+  ],
+  "zh": [
+   "过马路匀速慢走",
+   "只介绍有官方依据的店名"
+  ],
+  "ja": [
+   "道は一定の速さでゆっくり渡る",
+   "店名は公式の根拠があるものだけ案内"
+  ]
+ },
+ "hn_ethnology": {
+  "en": [
+   "20–30 min by car from downtown; half a day",
+   "With kids, the outdoor yard"
+  ],
+  "zh": [
+   "从市区开车20~30分，留半天",
+   "带孩子去户外院子"
+  ],
+  "ja": [
+   "市内から車で20〜30分、半日",
+   "子どもとは屋外の庭へ"
+  ]
+ },
+ "hn_halong": {
+  "en": [
+   "Boats stop in typhoons; keep slack",
+   "Day trip means long travel; or a 1-night cruise"
+  ],
+  "zh": [
+   "台风时停船，行程留余地",
+   "当日往返路程长，也可住船一晚"
+  ],
+  "ja": [
+   "台風で船が止まる、余裕のある日程に",
+   "日帰りは移動が長い、1泊クルーズも"
+  ]
+ },
+ "hn_hcm": {
+  "en": [
+   "Closes yearly for maintenance; check",
+   "Neat clothes; no talking or photos inside"
+  ],
+  "zh": [
+   "每年有维护闭馆，看公告",
+   "衣着端庄，内部禁止说话·拍照"
+  ],
+  "ja": [
+   "毎年整備で休館、お知らせを確認",
+   "きちんとした服で、中では会話・撮影不可"
+  ]
+ },
+ "hn_hoankiem": {
+  "en": [
+   "Walk with the Old Quarter and puppet theatre",
+   "Crowded weekend evenings; mind belongings"
+  ],
+  "zh": [
+   "与36古街·水上木偶剧场步行可达",
+   "周末晚上拥挤，看好随身物"
+  ],
+  "ja": [
+   "旧市街・水上人形劇場と歩いて",
+   "週末の夜は混雑、持ち物に注意"
+  ]
+ },
+ "hn_longbien": {
+  "en": [
+   "Narrow footpath; watch for motorbikes",
+   "Close to Long Bien dawn market"
+  ],
+  "zh": [
+   "人行道窄，小心摩托车",
+   "离龙边早市近"
+  ],
+  "ja": [
+   "歩道が狭い、バイクに注意",
+   "ロンビエンの朝市に近い"
+  ]
+ },
+ "hn_ngocson": {
+  "en": [
+   "Cover shoulders and knees",
+   "Car-free streets on weekend evenings"
+  ],
+  "zh": [
+   "衣服需遮肩·膝",
+   "周末晚上为步行街"
+  ],
+  "ja": [
+   "肩と膝が隠れる服で",
+   "週末の夜は歩行者天国"
+  ]
+ },
+ "hn_onepillar": {
+  "en": [
+   "10 min is enough, with the mausoleum",
+   "Avoid shorts and sleeveless tops"
+  ],
+  "zh": [
+   "10分钟足够，与陵墓一起",
+   "不穿短裤和无袖"
+  ],
+  "ja": [
+   "10分で十分、廟と一緒に",
+   "短パンと袖なしは避けて"
+  ]
+ },
+ "hn_opera": {
+  "en": [
+   "To go inside, get a show ticket or tour",
+   "About 10 min walk from Hoan Kiem Lake"
+  ],
+  "zh": [
+   "要进去需演出票或导览",
+   "从还剑湖步行约10分钟"
+  ],
+  "ja": [
+   "中を見るなら公演券かツアー",
+   "ホアンキエム湖から徒歩約10分"
+  ]
+ },
+ "hn_temple": {
+  "en": [
+   "Morning, with the mausoleum and Ba Dinh Square",
+   "Some days busy with graduation photos"
+  ],
+  "zh": [
+   "上午与胡志明陵·巴亭广场一起",
+   "有时毕业照学生很多"
+  ],
+  "ja": [
+   "午前にホーチミン廟・バーディン広場と",
+   "卒業写真の学生で混む日あり"
+  ]
+ },
+ "hn_trainstreet": {
+  "en": [
+   "Often blocked; follow local instructions",
+   "Stay behind the chairs when trains pass"
+  ],
+  "zh": [
+   "常封闭，按当地指示",
+   "火车来时待在椅子内侧"
+  ],
+  "ja": [
+   "閉鎖の日が多い、現地の案内に従って",
+   "列車が来たら椅子の内側に"
+  ]
+ },
+ "hn_trangan": {
+  "en": [
+   "Bring a hat and water",
+   "Boats leave with several people"
+  ],
+  "zh": [
+   "带帽子·水",
+   "船凑几人一起出发"
+  ],
+  "ja": [
+   "帽子と水を",
+   "船は数人で一緒に出発"
+  ]
+ },
+ "hn_westlake": {
+  "en": [
+   "Sunset from a 2nd-floor café",
+   "Full loop is far; walk just a part"
+  ],
+  "zh": [
+   "在咖啡馆2楼看晚霞",
+   "一圈太远，只走一段"
+  ],
+  "ja": [
+   "カフェの2階から夕焼け",
+   "一周は遠い、一部だけ歩く"
+  ]
+ },
+ "hs_castle": {
+  "en": [
+   "Castle tower interior closed; short visit",
+   "No parking; tram or loop bus"
+  ],
+  "zh": [
+   "天守阁内不能进，短暂停留",
+   "无停车场，坐电车·循环巴士"
+  ],
+  "ja": [
+   "天守閣の中は入れません、短めに",
+   "駐車場なし、電車・循環バスで"
+  ]
+ },
+ "hs_itsukushima": {
+  "en": [
+   "Great torii under repair; may be covered",
+   "At low tide walk to the torii; check tide table"
+  ],
+  "zh": [
+   "大鸟居施工中，可能看不全",
+   "退潮可走到鸟居前，看潮汐表"
+  ],
+  "ja": [
+   "大鳥居は工事中、全体が見えないことも",
+   "干潮なら鳥居の前まで、潮見表を確認"
+  ]
+ },
+ "hs_misen": {
+  "en": [
+   "Last ride down 16:30; summit in the morning",
+   "Stops in strong wind; check in the morning"
+  ],
+  "zh": [
+   "末班下山16:30，上午登顶",
+   "大风停运，早上确认"
+  ],
+  "ja": [
+   "最終の下り16:30、頂上は午前に",
+   "強風で運休、朝に確認"
+  ]
+ },
+ "hs_okonomimura": {
+  "en": [
+   "Days off vary; go to a floor that's open",
+   "Near Hatchobori; easy to return after dinner"
+  ],
+  "zh": [
+   "各店休息不同，去开着的楼层",
+   "近八丁堀，晚饭后回去方便"
+  ],
+  "ja": [
+   "店ごとに休みが違う、開いている階へ",
+   "八丁堀の近く、夕食後に帰りやすい"
+  ]
  }
 }

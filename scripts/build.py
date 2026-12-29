@@ -51,7 +51,7 @@ try:
     PHOTOS = json.load(open(os.path.join(_ROOT, "scripts", "photos.json"), encoding="utf-8"))
 except FileNotFoundError:
     PHOTOS = {}
-LIC_NAME = {"cc0": "CC0", "pdm": "퍼블릭 도메인", "by": "CC BY", "by-sa": "CC BY-SA"}
+LIC_NAME = {"cc0": "CC0", "pdm": "퍼블릭 도메인", "by": "CC BY", "by-sa": "CC BY-SA", "kogl1": "공공누리 제1유형"}
 _SIZE = {}
 
 
@@ -2579,7 +2579,7 @@ def inject_klink_preview():
         if not f.startswith("travel-") or not os.path.exists(f):
             continue
         s = read(f); s0 = s
-        s = re.sub(r"<!-- at:kprev -->.*?<!-- /at:kprev -->\n?", "", s, flags=re.S)
+        s = re.sub(r"<!-- at:(way|kprev) -->.*?<!-- /at:\1 -->\n?", "", s, flags=re.S)      # at:way(이동 시간표)는 맨 뒤에 다시 넣는다
         rid = f[len("travel-"):-5]
         mini = rid not in KLINK_REGIONS and rid not in KLINK_OV      # 2026-12-23 R4: 세부 글(도톤보리·감천문화마을 …)도 같은 모양으로
         if mini:
@@ -4614,6 +4614,7 @@ def main():
     import hub_tools_data; print('견주기·맛집 자료', *hub_tools_data.run(ROOT, write))   # 2026-12-28 F38·F39
     import carry_data; print('비행기 물건', carry_data.build(ROOT))   # 2026-12-29 F53
     import trip_jump; print('여행으로 잇기', *trip_jump.run(ROOT, write))   # 2026-12-29 R32
+    import way_table; print('이동 시간표·쉬는 요일 글, 걸어서 갈 볼거리 글·곳', *way_table.run(ROOT, write))   # 2026-12-29 R33~R35
     import main_link; print('대표 글로 잇기', sum(len(v) for v in main_link.run(ROOT, write).values()))   # 2026-12-29 R31
     for f in PAGES:      # 화면을 마지막으로 다듬은 뒤, 검색용 질문을 화면과 맞춘다
         if os.path.exists(f):

@@ -40,7 +40,7 @@ function slotOf(o) { const e = o.e;
 function slotLbl(o, prev) {
   if (o.e.k === 'arrive' || o.e.k === 'depart') return hm(o.start);
   const s = slotOf(o); return prev && !['arrive', 'depart'].includes(prev.e.k) && slotOf(prev) === s ? '' : s; }
-const OWN_T = { ko: ['자동차', '기차·버스', '어떻게 가세요?', '통행료', '기름값', '시간은 거리로 어림했어요. 막히면 더 걸려요'], en: ['Car', 'Train or bus', 'How will you travel?', 'Tolls', 'Fuel', 'Time is estimated from distance. Traffic can add more'], zh: ['自驾', '火车·大巴', '怎么去？', '过路费', '油费', '时间按距离估算，堵车会更久'], ja: ['車', '列車・バス', '移動手段', '通行料', 'ガソリン代', '時間は距離からの目安です。渋滞で延びます'] };
+const OWN_T = { ko: ['자동차', '기차·버스', '어떻게 가세요?', '통행료', '기름값', '시간은 지도의 길로 계산했어요. 막히면 더 걸려요'], en: ['Car', 'Train or bus', 'How will you travel?', 'Tolls', 'Fuel', 'Time is estimated from map routes. Traffic can add more'], zh: ['自驾', '火车·大巴', '怎么去？', '过路费', '油费', '时间按地图道路估算，堵车会更久'], ja: ['車', '列車・バス', '移動手段', '通行料', 'ガソリン代', '時間は地図の道からの目安です。渋滞で延びます'] };
 const ownT = i => (OWN_T[S.lang] || OWN_T.en)[i];
 const isOwn = L => !!(L && L.mode === 'own');
 function modeLabel(leg) { if (isOwn(leg)) return ownT(0); const k = { walk: 'mWalk', subway: 'mSubway', taxi: 'mTaxi', car: 'mCar', rail: 'mRail', flight: 'mFlight', airport: 'mAirport' }[leg.mode];
