@@ -1,20 +1,20 @@
--rw-r--r-- 1 runner runner 617960798 Dec 29 01:55 philippines.osm.pbf
--rw-r--r-- 1 runner runner 119964876 Dec 29 01:55 philippines-a.osm.pbf
+-rw-r--r-- 1 runner runner 617960798 Dec 29 02:12 philippines.osm.pbf
+-rw-r--r-- 1 runner runner 119964876 Dec 29 02:12 philippines-a.osm.pbf
 total 117176
-drwxr-xr-x 4 runner root        4096 Dec 29 01:55 .
-drwxr-xr-x 3 root   root        4096 Dec 29 01:53 ..
--rw-r--r-- 1 runner runner       920 Dec 29 01:55 area.geojson
--rw-r--r-- 1 runner runner 119964857 Dec 29 01:55 area.osm.pbf
-drwxr-xr-x 2 runner runner      4096 Dec 29 01:53 out
-drwxr-xr-x 3 runner runner      4096 Dec 29 01:53 pf
+drwxr-xr-x 4 runner root        4096 Dec 29 02:12 .
+drwxr-xr-x 3 root   root        4096 Dec 29 02:10 ..
+-rw-r--r-- 1 runner runner       920 Dec 29 02:12 area.geojson
+-rw-r--r-- 1 runner runner 119964857 Dec 29 02:12 area.osm.pbf
+drwxr-xr-x 2 runner runner      4096 Dec 29 02:10 out
+drwxr-xr-x 3 runner runner      4096 Dec 29 02:10 pf
 역 156 화장실 1122 주차 12511 이름 183782
 장소 124 이름 맞음 107
-cebu 35 257
-bohol 16 21
-clark 15 68
+cebu 35 414
+bohol 16 97
+clark 15 90
 boracay 16 159
-manila 23 242
-elnido 17 69
-siargao 14 35
-puertoprincesa 14 48
-지역 8 899
+manila 23 261
+elnido 17 113
+siargao 14 88
+puertoprincesa 14 70
+지역 8 1292
