@@ -657,6 +657,36 @@ async function siteKpi() {
       row[pv === "kakao" ? "kakao" : pv === "google" ? "google" : "other"]++; row.total++;
     }
     signups = { date: iso(y), note: "Supabase 회원 DB 기준 가입 완료(한국 날짜)", totalMembers: users.length, daily };
+    // 2026-12-29 대표 지시: 회원 활동. 이 파일은 공개 브랜치에 올라가므로 합친 사람 수만 센다. 회원 한 사람씩의 줄·이름·id·시각은 넣지 않는다.
+    // K링크에 저장한 여행은 처리방침이 '본인만 볼 수 있다'고 약속하므로 내용은 열지 않고, 저장 파일이 있는지와 마지막 저장 때만 본다.
+    try {
+      const H = { apikey: SK, Authorization: "Bearer " + SK, "Content-Type": "application/json" };
+      const adm = new Set(users.filter((u) => u.app_metadata && u.app_metadata.story_admin === true).map((u) => u.id)), real = users.filter((u) => !adm.has(u.id)), ids = new Set(real.map((u) => u.id));
+      const from = (n) => iso(add(y, 1 - n)), since = (t, n) => !!t && kst(t) >= from(n), cnt = (f) => real.filter(f).length, pv = (u) => (u.app_metadata && u.app_metadata.provider) || "kakao";
+      const files = [];
+      for (let o = 0; o < 20000; o += 1000) {
+        const r = await fetch(`${SU}/storage/v1/object/list/klink`, { method: "POST", headers: H, body: JSON.stringify({ prefix: "", limit: 1000, offset: o }) });
+        if (!r.ok) throw new Error(`저장 목록 ${r.status}`);
+        const part = await r.json(); files.push(...part); if (part.length < 1000) break;
+      }
+      const saved = files.filter((f) => ids.has(String(f.name).replace(/\.json$/, "")));
+      const stories = [];
+      for (let o = 0; o < 20000; o += 1000) {
+        const r = await fetch(`${SU}/rest/v1/stories?select=user_id,status,views&status=neq.deleted&order=id&limit=1000&offset=${o}`, { headers: H });
+        if (!r.ok) throw new Error(`글 목록 ${r.status}`);
+        const part = await r.json(); stories.push(...part); if (part.length < 1000) break;
+      }
+      const mine = stories.filter((x) => ids.has(x.user_id));
+      signups.activity = {
+        note: "대표(관리자) 계정을 뺀 회원 수. 마지막 로그인·마지막 저장 날짜 기준(한국 날짜)", admins: adm.size, members: real.length,
+        provider: { kakao: cnt((u) => pv(u) === "kakao"), google: cnt((u) => pv(u) === "google"), other: cnt((u) => !["kakao", "google"].includes(pv(u))) },
+        login: { d1: cnt((u) => since(u.last_sign_in_at, 1)), d7: cnt((u) => since(u.last_sign_in_at, 7)), d30: cnt((u) => since(u.last_sign_in_at, 30)) },
+        again: cnt((u) => u.created_at && u.last_sign_in_at && kst(u.last_sign_in_at) > kst(u.created_at)),
+        type: cnt((u) => !!(u.app_metadata && u.app_metadata.travel_type)),
+        trip: { users: saved.length, d1: saved.filter((f) => since(f.updated_at, 1)).length, d7: saved.filter((f) => since(f.updated_at, 7)).length },
+        story: { users: new Set(mine.map((x) => x.user_id)).size, posts: mine.length, open: mine.filter((x) => x.status === "public").length, wait: mine.filter((x) => x.status === "pending").length, views: mine.reduce((n, x) => n + (+x.views || 0), 0) },
+      };
+    } catch (e) { signups.activity = { error: String(e.message).slice(0, 120) }; }
   } catch (e) { signups = { error: String(e.message).slice(0, 120) }; }
   // 2026-12-24 대표 지시: 체류시간 분석 — 최근 7일 평균 참여시간(사용자 1명당 초). GA4 는 개인 단위를 주지 않아 글·기기·채널·신규/재방문으로 나눈다.
   let dwell = null;
