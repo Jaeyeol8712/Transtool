@@ -1,19 +1,19 @@
--rw-r--r-- 1 runner runner 340672227 Dec 29 01:41 taiwan.osm.pbf
--rw-r--r-- 1 runner runner 225244304 Dec 29 01:41 taiwan-a.osm.pbf
+-rw-r--r-- 1 runner runner 340672227 Dec 29 01:55 taiwan.osm.pbf
+-rw-r--r-- 1 runner runner 225244304 Dec 29 01:56 taiwan-a.osm.pbf
 total 219988
-drwxr-xr-x 4 runner root        4096 Dec 29 01:41 .
-drwxr-xr-x 3 root   root        4096 Dec 29 01:39 ..
--rw-r--r-- 1 runner runner       823 Dec 29 01:41 area.geojson
--rw-r--r-- 1 runner runner 225244285 Dec 29 01:41 area.osm.pbf
-drwxr-xr-x 2 runner runner      4096 Dec 29 01:39 out
-drwxr-xr-x 3 runner runner      4096 Dec 29 01:39 pf
+drwxr-xr-x 4 runner root        4096 Dec 29 01:56 .
+drwxr-xr-x 3 root   root        4096 Dec 29 01:54 ..
+-rw-r--r-- 1 runner runner       823 Dec 29 01:55 area.geojson
+-rw-r--r-- 1 runner runner 225244285 Dec 29 01:56 area.osm.pbf
+drwxr-xr-x 2 runner runner      4096 Dec 29 01:54 out
+drwxr-xr-x 3 runner runner      4096 Dec 29 01:54 pf
 역 434 화장실 5314 주차 23705 이름 288422
 장소 169 이름 맞음 149
-taipei 60 1008
-kaohsiung 22 233
-taichung 21 127
-hualien 21 55
-tainan 23 250
-yilan 15 23
-kenting 15 51
-지역 7 1747
+taipei 60 1867
+kaohsiung 22 254
+taichung 21 217
+hualien 21 138
+tainan 23 296
+yilan 15 91
+kenting 15 79
+지역 7 2942
