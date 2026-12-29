@@ -4,17 +4,17 @@
    줄 모양은 모든 화면이 같다(.lk-list): 다른 곳으로 가는 줄은 파란 동그라미 화살표, 펼쳐지는 줄은 연파랑 동그라미 화살표.
    일정 화면은 look.js, 나머지 화면은 여기서 원래 화면이 만든 것을 옮긴다(글자는 네 나라 말 그대로). */
 const SM_T = {
-  ko: { zone: '구역', more: n => ` 외 ${n}`, file: '여행 파일 저장·열기', big: '글자 크게 보기', use: (a, b) => `떠몽이 ${a} · 여행 ${b}`, svc: '국내·해외 서비스 중', rel: '관련 글', guide: '여행 가이드', n: n => `${n}개`, card: '카드 문자로 넣기', spc: '추천 특산물' },
+  ko: { zone: '구역', more: n => ` 외 ${n}`, file: '여행 파일 저장·열기', use: (a, b) => `떠몽이 ${a} · 여행 ${b}`, svc: '국내·해외 서비스 중', rel: '관련 글', guide: '여행 가이드', n: n => `${n}개`, card: '카드 문자로 넣기', spc: '추천 특산물' },
   en: { zone: 'Areas', more: n => ` +${n}`, file: 'Save or open a trip file', rel: 'Related guides', guide: 'Travel guides', n: n => `${n}`, card: 'Add from a card text' },
   zh: { zone: '区域', more: n => ` 等${n + 1}个`, file: '保存或打开行程文件', rel: '相关文章', guide: '旅行指南', n: n => `${n}个`, card: '用刷卡短信添加', spc: '推荐特产' },
   ja: { zone: 'エリア', more: n => ` ほか${n}`, file: '旅行ファイルの保存・読み込み', rel: '関連記事', guide: '旅行ガイド', n: n => `${n}件`, card: 'カードの通知文から入れる', spc: 'おすすめ特産品' } };
 const smT = () => SM_T[S.lang] || SM_T.en;
 const smF = h => { const t = document.createElement('template'); t.innerHTML = h; return t.content; }, smH = f => { const d = document.createElement('div'); d.append(f); return d.innerHTML; };
 const smList = () => { const d = document.createElement('div'); d.className = 'lk-list'; return d; };
-/* 접는 줄. 다시 그려도 열어 둔 것은 열린 채로 */
+/* 접는 줄. 다시 그려도 열어 둔 것은 열린 채로. 지역·장소마다 다른 줄은 이름 뒤에 ':지역'을 붙인다 */
 const SM_O = {};
 const smFold = (k, nm, val, ...L) => { const d = document.createElement('details'); d.className = 'sm-f'; d.dataset.k = k; if (SM_O[k]) d.open = true; d.innerHTML = `<summary><b>${esc(nm)}</b>${val ? `<em>${esc(val)}</em>` : ''}</summary><div class="in"></div>`; d.lastChild.append(...L.filter(Boolean)); return d; };
-document.addEventListener('toggle', e => { const d = e.target; if (!d || !d.classList || !d.classList.contains('sm-f')) return; if (d.open && !SM_O[d.dataset.k]) track('klink_fold', { k: d.dataset.k }); SM_O[d.dataset.k] = d.open; }, true);
+document.addEventListener('toggle', e => { const d = e.target; if (!d || !d.classList || !d.classList.contains('sm-f')) return; if (d.open && !SM_O[d.dataset.k]) track('klink_fold', { k: d.dataset.k.split(':')[0] }); SM_O[d.dataset.k] = d.open; }, true);
 const smSec = e => { const s = e && e.previousElementSibling; return s && s.matches('.sec') ? s : null; };
 
 /* ---------- 경비: 큰 단추 하나(경비 추가), 카드 문자는 추가 창 안으로, 면세 한도는 한 줄로 ---------- */
@@ -63,17 +63,18 @@ const smDated = () => { const ok = (t, s, p) => t && !noDate(t) && ((s || []).le
 /* ---------- 지역: 사진은 낮게, 구역은 '대표 장소' 옆 단추로 접고, 종류는 한 줄로 ---------- */
 ACT.smZone = () => { SM_O.zone = !SM_O.zone; renderPanel(); };
 { const _m = panelMap; panelMap = function () {
-    const h = _m.apply(this, arguments); if (!/class="chips k-zones"/.test(h)) return h; const R = smF(h), z = R.querySelector('.k-zones'), zs = smSec(z), f = R.querySelector('.k-fchips'), fs = smSec(f); if (!f || !fs) return h; if (zs) zs.remove(); if (!z.children.length) { z.remove(); return smH(R); }
-    const EL = smList(); [...R.querySelectorAll('.sec')].forEach((e, i) => { const l = e.nextElementSibling; if (e === fs || !l || !l.matches('.list') || !l.querySelector('.ev-r,[data-act=place]') || fs.compareDocumentPosition(e) & 4) return; const nm = e.querySelector('h3').textContent.trim(), n = +((e.querySelector('small') || {}).textContent || 0), f1 = l.querySelector('.nm,b'), d = l.nextElementSibling; if (!EL.isConnected && !EL.parentNode) e.before(EL); EL.append(smFold('ev' + i, nm, (f1 ? [...f1.childNodes].filter(x => x.nodeType === 3).map(x => x.data).join('').trim() || f1.textContent.trim() : '') + (n > 1 ? smT().more(n - 1) : ''), l, d && d.matches('details.k-pmore2') ? d : null)); e.remove(); });
+    const h = _m.apply(this, arguments); if (!/class="chips k-zones"/.test(h)) return h; const R = smF(h), z = R.querySelector('.k-zones'), zs = smSec(z), f = R.querySelector('.k-fchips'), fs = smSec(f); if (!f || !fs) return h; if (zs) zs.remove();
+    const EL = smList(); [...R.querySelectorAll('.sec')].forEach((e, i) => { const l = e.nextElementSibling; if (e === fs || !l || !l.matches('.list') || !l.querySelector('.ev-r,[data-act=place]') || fs.compareDocumentPosition(e) & 4) return; const nm = e.querySelector('h3').textContent.trim(), n = +((e.querySelector('small') || {}).textContent || 0), f1 = l.querySelector('.nm,b'), d = l.nextElementSibling; if (!EL.isConnected && !EL.parentNode) e.before(EL); EL.append(smFold(`ev${i}:${S.ui.r}`, nm, (f1 ? [...f1.childNodes].filter(x => x.nodeType === 3).map(x => x.data).join('').trim() || f1.textContent.trim() : '') + (n > 1 ? smT().more(n - 1) : ''), l, d && d.matches('details.k-pmore2') ? d : null)); e.remove(); });
+    if (!z.children.length) { z.remove(); return smH(R); }
     const on = !!SM_O.zone || !!z.querySelector('.on'), sm = fs.querySelector('small'); if (sm) sm.remove(); fs.classList.add('sm-h'); fs.insertAdjacentHTML('beforeend', `<button type="button" class="sm-pill dn" data-act="smZone" aria-expanded="${on}"><span>${esc(smT().zone)}</span></button>`); fs.after(z); if (!on) z.hidden = true; return smH(R); }; }
 
 /* ---------- 장소: 답(요금·걸리는 시간·여는 시간·확인한 날)이 먼저, 관련 글은 한 줄로 ---------- */
-{ const _d = placeDetail2; placeDetail2 = function () {
+{ const _d = placeDetail2; placeDetail2 = function (id) {
     const h = _d.apply(this, arguments); if (!/class="p2-nums"/.test(h)) return h; const R = smF(h), q = s => R.querySelector(s), nums = q('.p2-nums'), bar = q('.lt-h'), chk = q('.p2-chk'), tips = q('.lt-tips,.p2-tips'), box = nums.parentElement;
     if (tips && tips.parentElement === box && tips.compareDocumentPosition(nums) & 4) { tips.before(nums); if (bar) nums.after(bar); }
     if (chk) (bar || nums).after(chk);
     R.querySelectorAll('.p2-near small').forEach(e => { const m = e.textContent.split(' · '); if (m.length > 1) e.textContent = m[m.length - 1]; });
     const L = smList(), vs = q('.t6-vb'), H = [...R.querySelectorAll('h3.p2-h.p2-line')], IT = [];
     H.forEach(x => { let n = x.nextElementSibling; while (n && n.matches('.p2-it,.p2-more')) { const m = n.nextElementSibling; if (n.matches('.p2-more')) IT.push(...n.querySelectorAll('.p2-it')); else IT.push(n); n = m; } });
-    const at = vs || H[0]; if (at) { const nr = q('.p2-nears'); if (nr) nr.after(L); else at.before(L); if (vs) { vs.className = 'sm-r'; const b = vs.querySelector('b'); vs.replaceChildren(b); L.append(vs); } if (IT.length) L.append(smFold('rel', smT().rel, smT().n(IT.length), ...IT)); H.forEach(x => x.remove()); R.querySelectorAll('details.p2-more').forEach(x => { if (!x.querySelector('.p2-it') && !x.querySelector('.list,.p2-chips')) x.remove(); }); }
+    const at = vs || H[0]; if (at) { const nr = q('.p2-nears'); if (nr) nr.after(L); else at.before(L); if (vs) { vs.className = 'sm-r'; const b = vs.querySelector('b'); vs.replaceChildren(b); L.append(vs); } if (IT.length) L.append(smFold('rel:' + id, smT().rel, smT().n(IT.length), ...IT)); H.forEach(x => x.remove()); R.querySelectorAll('details.p2-more').forEach(x => { if (!x.querySelector('.p2-it') && !x.querySelector('.list,.p2-chips')) x.remove(); }); }
     return smH(R); }; }
