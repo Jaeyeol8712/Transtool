@@ -1,0 +1,80 @@
+name: K링크 길·장소 자료 만들기 (손으로 돌림)
+
+# 2026-12-29 K130~K133·C18~C24. data-run 가지에서 scripts/klink/roads/run.json 을 바꾸면 돈다. 결과는 klink-data 가지에 보통 올리기로만 더한다(강제 덮어쓰기 없음).
+on:
+  push:
+    branches: [data-run]
+    paths: ["scripts/klink/roads/run.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      roads: ${{ steps.p.outputs.roads }}
+      wiki: ${{ steps.p.outputs.wiki }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          echo "roads=$(jq -c '.roads // []' scripts/klink/roads/run.json)" >> $GITHUB_OUTPUT
+          echo "wiki=$(jq -c '.wiki // []' scripts/klink/roads/run.json)" >> $GITHUB_OUTPUT
+
+  roads:
+    needs: plan
+    if: needs.plan.outputs.roads != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        g: ${{ fromJson(needs.plan.outputs.roads) }}
+    env:
+      WORK: /mnt/w
+      G: ${{ matrix.g }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 준비
+        run: |
+          sudo mkdir -p /mnt/w && sudo chown $USER /mnt/w
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          docker pull -q osrm/osrm-backend:v5.25.0
+          mkdir -p /mnt/w/pf && docker run --rm -v /mnt/w/pf:/o osrm/osrm-backend:v5.25.0 sh -c 'cp -r /opt/car.lua /opt/foot.lua /opt/lib /o/'
+          sudo chown -R $USER /mnt/w/pf && sed -i -E 's/^( *)ferry *= *5,?/\1/' /mnt/w/pf/car.lua /mnt/w/pf/foot.lua && grep -n "ferry" /mnt/w/pf/*.lua | head || true
+      - name: 길 자료 받아 자르기
+        run: python3 scripts/klink/roads/run.py $G pbf
+      - name: 둘레 시설과 이름
+        run: python3 scripts/klink/roads/run.py $G poi
+      - name: 길 재기
+        run: |
+          cd /mnt/w
+          O="docker run --rm -v /mnt/w:/d osrm/osrm-backend:v5.25.0"
+          build() { cp $1 $2.osm.pbf; $O osrm-extract -p /d/pf/$3.lua /d/$2.osm.pbf > $2.log 2>&1 || { tail -20 $2.log; exit 1; }; $O osrm-partition /d/$2.osrm >> $2.log 2>&1; $O osrm-customize /d/$2.osrm >> $2.log 2>&1; }
+          serve() { docker run -d --name s$2 -p $2:5000 -v /mnt/w:/d osrm/osrm-backend:v5.25.0 osrm-routed --algorithm mld --max-table-size 1000 /d/$1.osrm; }
+          build area.osm.pbf car car; build area.osm.pbf foot foot; serve car 5001; serve foot 5002
+          if [ "$G" = kr ]; then build south-korea.osm.pbf all car; serve all 5003; fi
+          sleep 20; cd $GITHUB_WORKSPACE; python3 scripts/klink/roads/run.py $G way
+      - name: 저장
+        if: always()
+        run: bash scripts/klink/roads/save.sh roads /mnt/w/out "길 자료 $G"
+
+  wiki:
+    needs: plan
+    if: needs.plan.outputs.wiki != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        k: ${{ fromJson(needs.plan.outputs.wiki) }}
+    env:
+      WORK: /tmp/w
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow; sudo apt-get update -qq; sudo apt-get install -y -qq fonts-noto-cjk
+      - run: python3 scripts/klink/roads/wiki.py ${{ matrix.k }} 6
+      - name: 저장
+        if: always()
+        run: bash scripts/klink/roads/save.sh wiki /tmp/w/out "장소 자료 ${{ matrix.k }}"
