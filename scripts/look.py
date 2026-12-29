@@ -116,8 +116,7 @@ def home(content, pls_days, nm, good, big, PHOTOS, who_of):
     """지금까지의 홈 내용(링크·글자)을 그대로 받아 자리와 모양만 바꾼다"""
     from bs4 import BeautifulSoup
     o = BeautifulSoup(content, "html.parser"); sec = lambda i: o.find(id=i).find_parent("section")
-    T = lambda e: esc(e.get_text(strip=True)); rid, k = HOME; al = [p for d in pls_days for p in d]
-    cp = next(x for x in al[2:] + al if photo(x["id"])[0])
+    T = lambda e: esc(e.get_text(strip=True))
     def big4(href, pic_, title, sub, cls): return f'<a class="{cls}" href="{href}">{pic_}<div class="tx"><b>{title}</b>{sub}</div>{GO}</a>'
     who = []
     def tiles(ul):
@@ -135,6 +134,7 @@ def home(content, pls_days, nm, good, big, PHOTOS, who_of):
     calc = "".join(f'<li><a href="{x["href"]}"><i>{x.find("svg")}</i><b>{T(x.b)}</b><span class="pc">{T(x.select_one(".ah-sub"))}</span></a></li>' for x in sec("ah-prep").select("a.ah-tile"))
     more = "".join(row(x, f"<b>{T(x)}</b>") for x in sec("ah-prep").select(".ah-chips a"))
     gd = "".join(row(x, f"<b>{T(x)}</b>") for x in sec("ah-guides").select(".ah-links a")); pick = ""
+    gd += f'<li><a href="{o.select("a.ah-bn")[1]["href"]}"><b>MBTI 여행 성향 테스트</b>{GO}</a></li>'   # 2026-12-30 배너를 뺐다. 이 쪽으로 오는 링크가 홈뿐이라 글자 한 줄은 남긴다
     for x in sec("ah-picks").select("a.ah-pick"):
         im = x.find("img"); at = " ".join(f'{a}="{esc(v)}"' for a, v in x.attrs.items() if a.startswith("data-") or a == "id"); s = x.select_one(".ah-pick-x")
         pick += f'<li><a href="{x["href"]}" {at}><span class="im"><img src="{im["src"]}" alt="{esc(im["alt"])}" width="{im.get("width", 320)}" height="{im.get("height", 240)}" loading="lazy" decoding="async">{GO}</span><h3>{T(x.h3)}</h3>' + (f'<span class="pc">{T(s)}</span>' if s else "") + "</a></li>"
@@ -144,9 +144,8 @@ def home(content, pls_days, nm, good, big, PHOTOS, who_of):
     return f"""<div class="hm">
 <section class="hm-go" aria-labelledby="ah-h1">
 {big4(b[0]["href"], '<img src="/assets/mong/acf.webp" alt="지도와 카메라를 든 떠몽이" width="360" height="360" fetchpriority="high">', "여행 일정 짜기", f'<h1 id="ah-h1">{h1.decode_contents()}</h1>', "g1")}
-{big4(f"/klink/#course-{rid}-{k}", pic(cp, eager=True), esc(nm) + " 코스", "<small>완성된 일정 그대로 보기</small>", "g2")}
-{big4(b[1]["href"], '<img src="/klink/img/ttmong.webp" alt="" width="96" height="96">', "MBTI 여행 성향 테스트", "<small>12문항, 나는 어떤 여행 떠몽이?</small>", "g3")}
-{big4(b[2]["href"], '<i class="em" aria-hidden="true">🐑</i>', "2027 토정비결", "<small>음력 생일만 넣으면 무료로</small>", "g4")}
+{big4("/moim/", '<img src="/assets/mong/moim.webp" alt="" width="360" height="360">', "여행 이야기 모임", '<small>소규모로 만나<br> 여행 이야기를 나눠요</small>', "g2")}
+{big4(b[2]["href"], '<i class="em" aria-hidden="true">🐑</i>', "2027 토정비결", "<small>음력 생일만 넣으면 무료로</small>", "g3")}
 </section>
 {sec("ah-now")}
 {sec("ah-saved")}
@@ -160,7 +159,7 @@ def home(content, pls_days, nm, good, big, PHOTOS, who_of):
 <section class="hm-c" aria-labelledby="ah-guides">{head("ah-guides")}<ul class="hm-li one">{gd}</ul></section>
 <section class="hm-c" aria-labelledby="ah-faq">{head("ah-faq")}{sec("ah-faq").select_one(".at-faq")}</section>
 </div>
-<details class="hm-cr"><summary>사진 출처</summary><p>코스 사진: {credits([cp])}</p><p>여행지 사진: {esc(", ".join(who))}</p></details>
+<details class="hm-cr"><summary>사진 출처</summary><p>여행지 사진: {esc(", ".join(who))}</p></details>
 </div>"""
 
 
