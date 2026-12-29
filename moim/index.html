@@ -274,10 +274,14 @@ function drawTalk(){
   drawMsgs();end();
   poll=setInterval(()=>{if(document.visibilityState!=='visible'||shut||b.disabled)return;const id=R.id,near=innerHeight+scrollY>document.documentElement.scrollHeight-220;api('/moim/'+id+'?v='+R.v).then(j=>{if(!j.data||!R||R.id!==id||TAB!=='talk'||!document.getElementById('talk'))return;const had=R.last;R=j.data;if(!R.talk){drawRoom();return}drawMsgs();if(near)end();else if(R.last>had)toast('새 글이 있어요')})},8000)}
 const end=()=>window.scrollTo(0,document.documentElement.scrollHeight);
-function drawMsgs(){const box=document.getElementById('talk');if(!box)return;box.innerHTML='';let d='';setRead(R.id,R.last);
-  if(R.more>0)box.appendChild(h('div',{style:'text-align:center;margin-top:10px'},[h('button',{type:'button',class:'tx',onclick:()=>api('/moim/'+R.id+'?all=1').then(j=>{if(j.data){R=j.data;drawMsgs()}})},['이전 글 '+R.more+'개 더 보기'])]));
-  if(!R.talk.length)box.appendChild(h('div',{class:'bx',style:'margin-top:14px'},[h('b',{style:'font-size:18px',text:'첫인사를 남겨 보세요'}),h('p',{class:'nt',style:'margin-top:4px',text:'어디를 다녀왔는지 한 줄이면 충분해요.'})]));
-  R.talk.forEach(m=>{const x=dayOf(m.at);if(x!==d){d=x;box.appendChild(h('p',{class:'dy',text:x}))}
+/* '이전 글 더 보기'로 받아 둔 앞의 대화(PAST). 새 글이 와도 접히지 않게 이어 붙이고, 오래된 글이 지워지면(pv) 다시 받는다 */
+let PAST=null;
+function older(b){if(b)b.disabled=true;const id=R.id;api('/moim/'+id+'?all=1').then(j=>{if(b)b.disabled=false;if(!R||R.id!==id)return;if(!j.data||!j.data.talk){if(b)toast(why(j));return}const e=document.documentElement,y=e.scrollHeight;R=j.data;PAST={id,upto:R.last,pv:R.pv,L:R.talk};drawMsgs();window.scrollBy(0,e.scrollHeight-y)})}
+function talks(){const f=R.talk.length?R.talk[0].i:1/0;if(!PAST||PAST.id!==R.id||(R.talk.length&&f>PAST.upto+1))return[R.talk,R.more];if(PAST.pv!==R.pv){PAST=null;older();return[R.talk,0]}return[PAST.L.filter(m=>m.i<f).concat(R.talk),0]}
+function drawMsgs(){const box=document.getElementById('talk');if(!box)return;const[L,more]=talks();box.innerHTML='';let d='';setRead(R.id,R.last);
+  if(more>0){const b=h('button',{type:'button',class:'tx',onclick:()=>older(b)},['이전 글 '+more+'개 더 보기']);box.appendChild(h('div',{style:'text-align:center;margin-top:10px'},[b]))}
+  if(!L.length)box.appendChild(h('div',{class:'bx',style:'margin-top:14px'},[h('b',{style:'font-size:18px',text:'첫인사를 남겨 보세요'}),h('p',{class:'nt',style:'margin-top:4px',text:'어디를 다녀왔는지 한 줄이면 충분해요.'})]));
+  L.forEach(m=>{const x=dayOf(m.at);if(x!==d){d=x;box.appendChild(h('p',{class:'dy',text:x}))}
     box.appendChild(h('div',{class:'ms'+(m.me?' me':'')},[h('span',{class:'by'},[m.me?null:h('b',{text:m.n}),(m.me?'':' ')+(m.host&&!m.me?'모임장 · ':'')+clock(m.at)+(m.rep?' · 신고 '+m.rep:'')]),h('div',{class:'ro'},[h('div',{class:'bb'},say(m.t)),(m.me||R.member||R.manage)?h('button',{type:'button',class:'mo','aria-label':'이 글 지우기·신고',onclick:()=>act(m)},['⋯']):null])]))})}
 function act(m){const run=(a,t)=>b=>{const e=b.currentTarget;e.disabled=true;api('/moim/'+R.id+'/'+a,'POST',{i:m.i}).then(j=>{e.disabled=false;if(j.data){R=j.data;shut();drawMsgs();toast(t)}else{shut();toast(why(j))}})},K=[h('p',{text:m.t.length>60?m.t.slice(0,60)+' …':m.t})];
   if(m.me||R.manage)K.push(btn('이 글 지우기',run('erase','글을 지웠어요'),'l r'));if(!m.me&&!R.manage)K.push(btn('신고하기',run('report','신고했어요. 두 명이 신고하면 글이 가려져요'),'l r'));K.push(btn('닫기',()=>shut(),'l'));sheet(m.me?'내가 쓴 글':m.n+'님의 글',K)}
