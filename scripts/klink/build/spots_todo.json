@@ -1,6 +1,6 @@
 {
- "done": 1066,
- "todo": 2525,
+ "done": 1068,
+ "todo": 2523,
  "regions": {
   "jeonju": [
    {
@@ -5412,11 +5412,6 @@
     "guide": false
    },
    {
-    "id": "ky_station",
-    "name": "교토역 빌딩",
-    "guide": true
-   },
-   {
     "id": "ky_nijo",
     "name": "니조성",
     "guide": false
@@ -6125,11 +6120,6 @@
    {
     "id": "kg_tenmonkan_food",
     "name": "덴몬칸 시로쿠마·흑돼지",
-    "guide": true
-   },
-   {
-    "id": "kg_aquarium",
-    "name": "가고시마 수족관",
     "guide": true
    },
    {
