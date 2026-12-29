@@ -1,0 +1,17 @@
+name: K링크 국내 시간·누리집 찾기 (손으로 돌림)
+on:
+  push:
+    branches: [data-run]
+    paths: ["scripts/klink/roads/ktrip-queue.json"]
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      WORK: /tmp/w
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/klink/roads/ktrip.py
+      - run: bash scripts/klink/roads/save.sh ktrip /tmp/w/out "국내 시간"
