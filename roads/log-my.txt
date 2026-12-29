@@ -1,15 +1,25 @@
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1223 ms: Could not connect to server
-Traceback (most recent call last):
-  File "/home/runner/work/Transtool/Transtool/scripts/klink/roads/run.py", line 242, in <module>
-    {'pbf': pbf, 'poi': poi, 'way': way}[sys.argv[2]]()
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/home/runner/work/Transtool/Transtool/scripts/klink/roads/run.py", line 32, in pbf
-    n = u.split('/')[-1]; sh(f'curl -fsSL --retry 5 -o {n}.osm.pbf https://download.geofabrik.de/{u}-latest.osm.pbf && ls -la {n}.osm.pbf')
-                          ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Transtool/Transtool/scripts/klink/roads/run.py", line 14, in <lambda>
-    sh = lambda c: subprocess.run(c, shell=True, check=True)
-                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/subprocess.py", line 578, in run
-    raise CalledProcessError(retcode, process.args,
-                             output=stdout, stderr=stderr)
-subprocess.CalledProcessError: Command 'curl -fsSL --retry 5 -o malaysia-singapore-brunei.osm.pbf https://download.geofabrik.de/asia/malaysia-singapore-brunei-latest.osm.pbf && ls -la malaysia-singapore-brunei.osm.pbf' returned non-zero exit status 7.
+-rw-r--r-- 1 runner runner 255702924 Dec 29 01:58 malaysia-singapore-brunei.osm.pbf
+-rw-r--r-- 1 runner runner 93947403 Dec 29 01:58 malaysia-singapore-brunei-a.osm.pbf
+-rw-r--r-- 1 runner runner 178030469 Dec 29 01:59 nusa-tenggara.osm.pbf
+-rw-r--r-- 1 runner runner 81262693 Dec 29 01:59 nusa-tenggara-a.osm.pbf
+total 172576
+drwxr-xr-x 4 runner root        4096 Dec 29 02:00 .
+drwxr-xr-x 3 root   root        4096 Dec 29 01:57 ..
+-rw-r--r-- 1 runner runner      1231 Dec 29 01:59 area.geojson
+-rw-r--r-- 1 runner runner 176696767 Dec 29 02:00 area.osm.pbf
+drwxr-xr-x 2 runner runner      4096 Dec 29 01:57 out
+drwxr-xr-x 3 runner runner      4096 Dec 29 01:57 pf
+역 926 화장실 2228 주차 19524 이름 230699
+장소 227 이름 맞음 194
+singapore 46 1159
+kualalumpur 27 358
+kotakinabalu 19 128
+bali 44 125
+penang 22 180
+langkawi 18 41
+yogyakarta 20 45
+malacca 18 192
+lombok 17 23
+labuanbajo 15 21
+ipoh 17 115
+지역 11 2387
