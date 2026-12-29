@@ -1,0 +1,19 @@
+-rw-r--r-- 1 runner runner 37640837 Dec 29 02:18 beijing.osm.pbf
+-rw-r--r-- 1 runner runner 21263925 Dec 29 02:18 beijing-a.osm.pbf
+-rw-r--r-- 1 runner runner 73130348 Dec 29 02:19 shandong.osm.pbf
+-rw-r--r-- 1 runner runner 4283002 Dec 29 02:19 shandong-a.osm.pbf
+-rw-r--r-- 1 runner runner 52685585 Dec 29 02:19 hunan.osm.pbf
+-rw-r--r-- 1 runner runner 981168 Dec 29 02:19 hunan-a.osm.pbf
+total 26016
+drwxr-xr-x 4 runner root       4096 Dec 29 02:19 .
+drwxr-xr-x 3 root   root       4096 Dec 29 02:17 ..
+-rw-r--r-- 1 runner runner      456 Dec 29 02:19 area.geojson
+-rw-r--r-- 1 runner runner 26618145 Dec 29 02:19 area.osm.pbf
+drwxr-xr-x 2 runner runner     4096 Dec 29 02:18 out
+drwxr-xr-x 3 runner runner     4096 Dec 29 02:18 pf
+역 665 화장실 1890 주차 6735 이름 93605
+장소 57 이름 맞음 52
+qingdao 23 273
+zhangjiajie 17 122
+beijing 22 205
+지역 3 600
