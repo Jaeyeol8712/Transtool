@@ -808,6 +808,15 @@
   /* 2026-12-29 F54 핵심만 보기: 긴 글에만. 누를 때 받아서 표와 답만 남긴다(read-more.js) */
   { var mn = doc.querySelector('main'); if (mn && !doc.querySelector('.at-tool') && mn.querySelectorAll('h2').length > 2 && mn.textContent.replace(/\s+/g, ' ').length > 2600) btn('핵심만 보기', '핵심만', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 11h8M5 16h11M18 11v6M15.5 14.5L18 17l2.5-2.5"/></svg>', function () {
     if (window.atCore) atCore.set(!atCore.on()); else { window.atCoreGo = 1; if (window.atReadLoad) atReadLoad(); } }).className = 'at-core'; }
+  /* 2026-12-29 새 모양 글: 담기·공유만 밖에 두고 나머지는 '더 보기' 안에 */
+  if (doc.body.classList.contains('lk-art')) {
+    var L = [].filter.call(box.children, function (b) { return !b.classList.contains('at-heart') && b.title !== '공유하기'; }), mn_ = doc.createElement('div'); mn_.className = 'lk-menu'; mn_.hidden = true;
+    var mb = btn('더 보기', '더 보기', '<svg class="dot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>', function (b) { mn_.hidden = !mn_.hidden; b.setAttribute('aria-expanded', !mn_.hidden); });
+    mb.setAttribute('aria-expanded', 'false'); L.forEach(function (b) { mn_.appendChild(b); }); box.appendChild(mn_);
+    var shut = function () { mn_.hidden = true; mb.setAttribute('aria-expanded', 'false'); };
+    doc.addEventListener('click', function (e) { if (!mb.contains(e.target) && !(mn_.contains(e.target) && e.target.closest('[aria-pressed]'))) shut(); });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mn_.hidden) { shut(); mb.focus(); } });
+  }
   crumb.appendChild(box);
 
   /* 2026-12-24 F15: 글 끝에 '틀린 정보 알리기' — 메일 제목에 글 이름과 주소를 채워 준다 */
@@ -918,9 +927,9 @@
 
 /* 2026-12-28 F40 여행 글에서 내 날짜로 코스 확인: 날짜를 고를 때만 자료를 받는다. 글 내용은 그대로 */
 (function () {
-  var a = document.querySelector('.b-ktop a[href*="#course-"]'), m = a && /#course-([a-z_]+)-(\d+)$/.exec(a.getAttribute('href')); if (!m) return;
+  var a = document.querySelector('.b-ktop a[href*="#course-"], .lk-co a.kx-btn[href*="#course-"]'), m = a && /#course-([a-z_]+)-(\d+)$/.exec(a.getAttribute('href')); if (!m) return;
   var p = a.closest('.b-ktop'), W = '일월화수목금토', D = function (s) { var x = s.split('-'); return new Date(+x[0], x[1] - 1, +x[2]); }, Y = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }, plus = function (s, n) { var d = D(s); d.setDate(d.getDate() + n); return Y(d); }, L = function (s) { var d = D(s); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + W[d.getDay()] + ')'; }, esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
-  var box = document.createElement('div'), today = Y(new Date()), s0 = '', e0 = '', data = null; box.className = 'cd'; box.innerHTML = '<div class="cd-d" role="group" aria-label="여행 날짜"><label><small>가는 날</small><b>고르기</b><input type="date" min="' + today + '"></label><i aria-hidden="true">~</i><label><small>오는 날</small><b>고르기</b><input type="date" min="' + today + '"></label></div><div class="cd-r" aria-live="polite"></div>'; p.insertAdjacentElement('afterend', box); p.classList.add('cdx');
+  var box = document.createElement('div'), today = Y(new Date()), s0 = '', e0 = '', data = null; box.className = 'cd'; box.innerHTML = '<div class="cd-d" role="group" aria-label="여행 날짜"><label><small>가는 날</small><b>고르기</b><input type="date" min="' + today + '"></label><i aria-hidden="true">~</i><label><small>오는 날</small><b>고르기</b><input type="date" min="' + today + '"></label></div><div class="cd-r" aria-live="polite"></div>'; if (p) { p.insertAdjacentElement('afterend', box); p.classList.add('cdx'); } else a.insertAdjacentElement('beforebegin', box);
   var I = box.querySelectorAll('input'), B = box.querySelectorAll('b'), R = box.querySelector('.cd-r');
   box.addEventListener('click', function (e) { var l = e.target.closest('label'); if (!l) return; var i = l.querySelector('input'); if (e.target !== i && i.showPicker) { e.preventDefault(); try { i.showPicker(); } catch (x) { i.focus(); } } });
   var show = function () {

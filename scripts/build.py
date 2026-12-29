@@ -2651,10 +2651,18 @@ def inject_klink_preview():
                    f'{mp}<ol class="kx-l">{rows}</ol>{okl}{short}{btn}'
                    f'<details class="kx-more"><summary>{"머무는 시간" if ov else "머무는 시간·요금"} 보기</summary>{"".join(days_html)}{cost}</details>'
                    f'<a class="kx-btn2" href="/klink/#{rid}" data-klink-from="{slug}" data-klink-kind="region">{esc(name)} 장소 직접 고르기 ›</a>{emb}</section><!-- /at:kprev -->\n')
-        blk = blk.replace("</section><!-- /at:kprev -->", klink_event_line(rid, slug) + "</section><!-- /at:kprev -->")
-        _KTOP[f] = (f'<p class="b-ktop"><a href="/klink/#course-{rid}-0" data-klink-from="{slug}" data-klink-kind="top">{esc(name + " " if mini else "")}{esc(term)} 코스 담기 ›</a></p>')
+        lk = f in LOOK.TRAVEL and not mini
+        if lk:
+            pls = [x for x in ([PBY[i] for i in d.get("ids", []) if i in PBY] for d in c["days"]) if x]
+            _r, sk, _o = course_check(c, c.get("late"), PBY); good = {x["id"]: bool(_CKJ(x["id"])) for d in pls for x in d}
+            blk = LOOK.course(rid, f"K링크로 본 {esc(name)} {esc(term)} 코스{'' if ov else '·예상 경비'}", pls, c.get("late"), rid in __import__("way_table").big_cities(ROOT), good, short, btn,
+                              f'<details class="kx-more"><summary>{"머무는 시간" if ov else "머무는 시간·요금"} 보기</summary>{"".join(days_html)}{cost}</details>', "",
+                              f'<a class="kx-btn2" href="/klink/#{rid}" data-klink-from="{slug}" data-klink-kind="region">{esc(name)} 장소 직접 고르기</a>', emb, sk, klink_event_line(rid, slug))
+        else: blk = blk.replace("</section><!-- /at:kprev -->", klink_event_line(rid, slug) + "</section><!-- /at:kprev -->")
+        _KTOP[f] = "" if lk else (f'<p class="b-ktop"><a href="/klink/#course-{rid}-0" data-klink-from="{slug}" data-klink-kind="top">{esc(name + " " if mini else "")}{esc(term)} 코스 담기 ›</a></p>')
         i = s.find("b-sum")
-        j = s.find("<section", i) if i >= 0 else s.find('<section class="b-card')
+        if lk and s.find("<main") >= 0: j = s.find(">", s.find("<main")) + 1      # 코스가 제목 바로 아래
+        else: j = s.find("<section", i) if i >= 0 else s.find('<section class="b-card')
         if j < 0:
             if s != s0: open(f, "w", encoding="utf-8").write(s)
             continue
@@ -2671,6 +2679,11 @@ _NX = None
 HEAD_PH = {"travel-singapore.html": "b-1210s-sentosaex-purple", "travel-kaohsiung.html": "b-1218-kh-bridge", "travel-taichung.html": "b-1218-tc-gaomei",
            "travel-chiangmai.html": "k-cm-doisuthep", "travel-asan.html": "k-as-gongseri", "travel-sokcho.html": "seoraksan-valley", "travel-jeju.html": "k-jj-seongsan",
            "travel-osaka.html": "osaka-castle", "travel-busan.html": "k-bs-gwangan", "travel-gyeongju.html": "k-gj-bulguksa"}
+
+
+import look as LOOK      # 2026-12-29 대표 '적용해': 사진·번호·잇는 선으로 보여 주는 홈과 여행 글 20개(scripts/look.py)
+HEAD_PH.update({f: n for f, n in LOOK.TRAVEL.items() if n})
+
 
 
 def head_photo(f):
@@ -3775,6 +3788,9 @@ def build_home():
     <div class="at-faq">{faqs}</div>
   </section>
 </div>"""
+    P_, _ = klink_places(); PB_ = {x["id"]: x for x in P_}; hr, hk = LOOK.HOME
+    hc = [c for c in klink_courses(hr, P_) if not c.get("auto")][hk]; hd = [[PB_[i] for i in d["ids"] if i in PB_] for d in hc["days"]]; course_check(hc, False, PB_)
+    content = LOOK.home(content, hd, f'{KLINK_REGIONS[hr][0]} {hc["t"].split(" — ")[0]}', {x["id"]: bool(_CKJ(x["id"])) for d in hd for x in d}, hr in __import__("way_table").big_cities(ROOT), PHOTOS, None)
     website = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": NAME, "alternateName": "AroundTool",
                "inLanguage": "ko-KR", "description": p["desc"], "publisher": {"@id": SITE + "/#org"},
                "potentialAction": {"@type": "SearchAction",
@@ -4631,6 +4647,7 @@ def main():
     import dead_links; print('없어진 바깥 링크', *dead_links.run(ROOT))   # 2026-12-28 C14
     import heads as _hd; print('글 속 소제목', *_hd.run())   # 2026-12-28 F42 찾기에서 글 속 그 자리로
     import saved_map as _sm; print('글과 K링크', *_sm.run())   # 2026-12-28 F41 담아 둔 글로 일정
+    print('새 모양 쪽', LOOK.run())
     import css_split; print('모양 파일', *css_split.run(ROOT))   # 2026-12-28 U27 쪽 종류마다 쓰는 모양만
     print(f"shop_posts={len(SHOP)} live={len(SHOP_LIVE)}")
     print(f"pages={len(PAGES)} tools={N_TOOLS} food_boards={len(FOOD)} places={N_PLACES} gu={N_GU} sitemap={n} search={m}")

@@ -205,7 +205,7 @@ const MapSVG = (() => {
     gPins.selectAll('path.route').datum(line2);
     const g = gPins.selectAll('g.pin').data(data).enter().append('g').attr('class', 'pin');
     g.filter(d => d.k === 'stay').each(function () { const s = d3.select(this); s.append('circle').attr('r', 14).attr('fill', '#141A2E').attr('stroke', '#fff').attr('stroke-width', 2.5); s.append('g').attr('transform', 'translate(-8,-8)').html(ICONS.house.replace('<svg ', '<svg width="16" height="16" color="#fff" ')); });
-    g.filter(d => d.k !== 'stay').each(function (d) { const s = d3.select(this); s.append('circle').attr('r', 12).attr('fill', '#fff').attr('stroke', d.k === 'meal' ? '#EF7C1C' : LINE[i % LINE.length]).attr('stroke-width', 3.5).style('filter', 'drop-shadow(0 2px 3px rgba(20,26,46,.25))');
+    g.filter(d => d.k !== 'stay').each(function (d) { const s = d3.select(this); s.append('circle').attr('r', 12).attr('fill', '#fff').attr('stroke', LINE[i % LINE.length]).attr('stroke-width', 3.5).style('filter', 'drop-shadow(0 2px 3px rgba(20,26,46,.25))');
       s.append('text').attr('text-anchor', 'middle').attr('dy', 4).attr('font-size', 11).attr('font-weight', 800).attr('fill', '#141A2E').text(d.n); });
     const small = p0.w < 520;
     for (const d of data) if (d.id && !small) addLabel(d.xy, esc(pn(d.id)), '', 1, { dy: 16 });

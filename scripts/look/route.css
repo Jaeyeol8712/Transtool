@@ -1,0 +1,68 @@
+/* 2026-12-29 디자인 시안: 이음선(번호·사진·선)과 공통 모양. 홈·여행 글이 함께 쓴다 */
+:root{--l-blue:#1D4ED8;--l-or:#FF5500;--l-ink:#0D1B3E;--l-sub:#5B6478;--l-bg:#F5F7FB;--l-line:#E3E8F2;--l-soft:#EAF0FF;--l-r:20px;--l-rb:14px}
+
+/* ---------- 이음선 ---------- */
+.rt{--g:#fff;--p:82px}
+.rt-day{--c:var(--l-blue);position:relative;margin:0}
+.rt-day.d2{--c:var(--l-or)}.rt-day.d3{--c:var(--l-ink)}
+.rt .rt-d{display:flex!important;align-items:center;gap:7px;margin:0 0 12px!important;font-size:15px!important;line-height:20px!important;font-weight:800!important;color:var(--l-ink)!important}
+.rt-d::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.rt-w{position:relative}
+.rt-ln{position:absolute!important;left:0;top:0;width:100%!important;height:100px!important;overflow:visible}
+.rt-ln path{fill:none;stroke:var(--c);stroke-width:5;vector-effect:non-scaling-stroke}
+.rt-ln path.w{stroke-dasharray:.1 9;stroke-linecap:round;stroke-width:5.5}
+.rt-st{list-style:none!important;margin:0!important;padding:0!important;display:grid!important;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative;counter-reset:none}
+.rt-st li{display:flex!important;flex-direction:column;align-items:center;margin:0!important;padding:0 4px!important;border:0!important;background:none!important;text-align:center;min-width:0}
+.rt-w+.rt-w{margin-top:18px}
+.rt-st li>span{display:flex!important;flex-direction:column;align-items:center;min-width:0;max-width:100%;margin:0!important;padding:0!important;border:0!important;background:none!important;font:inherit;color:inherit}
+.rt-ph{font-style:normal}.rt-ph .go{position:absolute;right:-5px;bottom:-3px;width:28px;height:28px;box-shadow:0 0 0 2.5px #fff}
+.rt-q,.rt-late{font-size:14px!important;line-height:1.4!important;color:var(--l-sub)!important;font-weight:600}
+.rt .rt-late{margin:0 0 10px!important}
+.rp-pk .rt-ph img{box-shadow:0 0 0 3px var(--g),0 0 0 8px var(--c)}
+.rt-st li::before,.rt-st li::after{content:none!important}
+.rt-ph{position:relative;display:block;width:var(--p);height:var(--p);margin:calc(50px - var(--p)/2) 0;transform:translateY(var(--y,0));flex:none}
+.rt-ph img,.rt-ph .no{display:grid!important;place-items:center;width:100%!important;height:100%!important;margin:0!important;border-radius:50%!important;object-fit:cover;background:var(--l-soft);color:var(--l-blue);box-shadow:0 0 0 3px var(--g),0 0 0 6px var(--c)}
+.rt-ph .no svg{width:34px;height:34px}
+.rt-ph b{position:absolute;left:-7px;top:-7px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2.5px var(--c);display:grid;place-items:center;font-size:15px;line-height:1;font-weight:800;color:var(--l-ink)}
+.rt-nm{display:block;white-space:normal!important;margin-top:12px;font-size:15px!important;line-height:1.35!important;font-weight:700!important;color:var(--l-ink)!important;max-width:7.6em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.rt-hop{position:absolute;top:50px;z-index:1;font-style:normal;width:0;height:0}
+.rt-hop span{position:absolute;left:0;top:-27px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:15px;font-size:14px;line-height:1;font-weight:700;color:var(--l-ink);white-space:nowrap}
+.rt-hop svg{width:18px;height:18px;flex:none}
+.rt-ok{display:inline-flex!important;align-items:center;gap:4px;margin:0!important;font-size:14px!important;line-height:1.4!important;font-weight:700!important;color:var(--l-blue)!important}
+.rt-ok svg{width:16px;height:16px;stroke-width:2.8}
+/* 셋째 날부터: 한 줄 */
+.rt-mini{--c:var(--l-ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;margin:16px 20px 0;padding:12px 0 0;border-top:1px solid var(--l-line)}
+.rt-mini.d4{--c:#6B8AE8}
+.rt-mini .rt-d{padding:0!important;margin:0!important}
+.rt-mini .rt-l{margin:0!important;grid-column:1;font-size:15px;line-height:1.45;font-weight:600;color:var(--l-sub);word-break:keep-all}
+.rt-l .kx-s{display:inline!important;margin:0!important;padding:0!important;border:0!important;background:none!important;font:inherit;color:var(--l-blue)!important;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.rt-ms{grid-area:1/2/3/3;position:relative;display:flex;gap:12px;padding:4px}
+.rt-ms::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:4px;margin-top:-2px;background:var(--c)}
+.rt-ms>i{position:relative;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--c);background:var(--l-soft);color:var(--l-blue);display:grid;place-items:center}
+.rt-ms i.no{width:40px!important;height:40px!important;box-shadow:none}.rt-ms img{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block}.rt-ms svg{width:20px;height:20px}
+/* 한 번만: 선이 이어지고, 닿는 곳의 사진이 뜬다 */
+@media (prefers-reduced-motion:no-preference){
+  .rt.run .rt-ln{animation:rt-draw .8s cubic-bezier(.45,.05,.35,1) backwards}.rt.run .d2 .rt-ln{animation-delay:.6s}
+}
+@keyframes rt-draw{from{clip-path:inset(-30px 100% -30px 0)}to{clip-path:inset(-30px 0 -30px 0)}}
+
+/* ---------- 큰 버튼은 하나 ---------- */
+.l-btn{display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 16px rgba(29,78,216,.28);min-height:54px;padding:0 22px;border-radius:var(--l-rb);background:var(--l-blue);color:#fff!important;font-size:17px;font-weight:800;text-decoration:none!important}
+.l-btn:hover{background:#1A45C0}
+.l-btn:focus-visible,.hm a:focus-visible{outline:3px solid var(--l-ink);outline-offset:3px}
+
+
+/* ---------- 누르는 곳 표시: 어디서나 이 셋 중 하나 (2026-12-29 대표 '클릭할 부분이 눈에 잘 안 띄어') ----------
+   1 파란 동그라미 화살표(.go)  2 연파랑 바탕에 파란 글자  3 채운 파란 단추 */
+.go{flex:none;display:grid!important;place-items:center;width:24px;height:24px;margin:0;border-radius:50%;background:var(--l-blue);color:#fff;font-style:normal}
+.go svg{width:14px!important;height:14px!important;display:block;margin:0!important}
+.l-btn .go{background:#fff;color:var(--l-blue)}
+
+/* 머리글의 로그인은 채우지 않는다: 채운 버튼은 화면마다 하나 */
+html body .at-header .at-login,html body .at-header a[href*="login=1"]{background:#fff!important;color:var(--l-blue)!important;box-shadow:inset 0 0 0 1.5px var(--l-blue)!important;border:0!important;border-radius:999px!important}
+
+/* 예전 코스 칸 모양(.kx .kx-s)이 끼어들지 않게 */
+.lk-co .kx-s[data-p]{white-space:normal;gap:0;border-radius:16px}
+.lk-co .kx-s[data-p] .rt-ph{display:block;width:var(--p);height:var(--p);border-radius:0;font-size:inherit}
+.lk-co .kx-s[data-p] .rt-ph .no{display:grid!important;width:100%!important;height:100%!important;color:var(--l-blue)}
+.lk-co .kx-s[data-p] .go{width:28px;height:28px}

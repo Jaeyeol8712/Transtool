@@ -90,6 +90,8 @@ def run(root, write):
         if b:
             sec = f'<!-- at:way --><section class="b-card wt" id="wt"><h2 class="sec"><span class="b-ht">{e(T)}</span></h2>{b}</section><!-- /at:way -->\n'
             k = t.find('<!-- /at:kprev -->'); k = k + len('<!-- /at:kprev -->') if k > 0 else t.find('<!-- at:spots -->')
+            if 'b-card lk-co kx' in t:      # 2026-12-29 새 모양 글: 코스 → 먼저 알아둘 것 → 이동 시간표
+                q = t.find('<section', t.find('b-sum', k)); k = q if q > 0 else k
             if k < 0: k = max(0, t.find('<section class="b-card')) or -1
             if k > 0:
                 t = t[:k] + sec + t[k:]; n += 1; q = t.find('class="b-chips"')

@@ -550,7 +550,7 @@ p{text-wrap:pretty}
 .gl-lbl-off .g-pin:not(.on):not(.saved) .lb{display:none}
 .g-num{position:relative;display:flex;flex-direction:column;align-items:center}
 .g-num b{width:28px;height:28px;border-radius:50%;background:var(--white);border:3.5px solid var(--c);display:grid;place-items:center;font-size:var(--f5);font-weight:var(--w1);box-shadow:0 2px 5px rgba(20,26,46,.25)}
-.g-num.meal b{border-color:#EF7C1C}
+
 .g-num .lb,.g-stay .lb{position:absolute;top:31px;background:var(--white);border-radius:7px;padding:2px 7px;font-size:var(--f5);font-weight:var(--w2);box-shadow:0 1px 5px rgba(20,26,46,.18);white-space:nowrap}
 .g-stay{position:relative;width:30px;height:30px;border-radius:50%;background:#141A2E;border:2.5px solid #fff;display:grid;place-items:center;color:#fff;box-shadow:0 2px 6px rgba(20,26,46,.3)}
 .g-stay svg{width:15px;height:15px}

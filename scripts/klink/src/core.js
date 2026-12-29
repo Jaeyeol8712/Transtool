@@ -29,7 +29,7 @@ const CATS = {
   cafe: { col: '#8C6A4B' }, kpop: { col: '#8E5BD8' }, night: { col: '#3B3FB6' }, nature: { col: '#0E9F8F' }, fun: { col: '#D99A00' }, my: { col: '#1B49D6' }
 };
 const CAT_ORDER = ['palace', 'nature', 'food', 'cafe', 'shop', 'night', 'kpop', 'fun'];
-const LINE = ['#2443E8', '#00A84D', '#EF7C1C', '#00A5DE', '#996CAC', '#CD7C2F', '#747F00', '#E6186C', '#8C7B5A', '#5E8E3E'];
+const LINE = ['#1D4ED8', '#FF5500', '#0D1B3E', '#6B8AE8'];   /* 2026-12-29 날짜 색: 홈·여행 글과 같게 */
 
 const REGIONS = {
   seoul:     { lat: 37.5600, lng: 126.9850, sub: true,  air: 'ICN', fromSeoul: 0,   t: ['서울', '首尔', 'Seoul', 'ソウル'] },

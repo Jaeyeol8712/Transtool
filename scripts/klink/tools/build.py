@@ -208,7 +208,7 @@ open(os.path.join(os.path.dirname(os.path.abspath(out)), 'specialty.json'), 'w',
 import hashlib as _hl
 _wd = os.path.join(os.path.dirname(os.path.abspath(sys.argv[2])), 'way'); _wf = sorted(f for f in (os.listdir(_wd) if os.path.isdir(_wd) else []) if f.endswith('.json'))
 _wayr = [f[:-5] for f in _wf if not f.endswith('-g.json') and f != 'inter.json']; _wayi = 'inter.json' in _wf; _wayv = _hl.md5(b''.join(open(os.path.join(_wd, f), 'rb').read() for f in _wf)).hexdigest()[:8] if _wf else '0'
-js = ['watch.js', 'icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'prepctx.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'triplog.js', 'co.js', 'events.js', 'check.js', 'trip2.js', 'trip3.js', 'trip4.js', 'ask.js', 'split.js', 'lite.js', 'trip5.js', 'trip6.js', 'trip7.js', 'way.js', 'mapview.js', 'main.js']   # 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
+js = ['watch.js', 'icons.js', 'i18n.js', 'i18n_ov.js', 'core.js', 'planner.js', 'map2d.js', 'mapgl.js', 'geo_lazy.js', 'ui_shell.js', 'facts.js', 'ui_views.js', 'ux.js', 'share.js', 'extras.js', 'prepctx.js', 'mobile.js', 'nav.js', 'v2.js', 'mbti.js', 'v3.js', 'triplog.js', 'co.js', 'events.js', 'check.js', 'trip2.js', 'trip3.js', 'trip4.js', 'ask.js', 'split.js', 'lite.js', 'trip5.js', 'trip6.js', 'trip7.js', 'way.js', 'mapview.js', 'look.js', 'main.js']   # look.js(2026-12-29)는 일정 화면을 마지막으로 다듬으므로 main 바로 앞. 2026-11-12: 3D 거리(three.js) 대신 실제 지도(MapLibre)의 3D 건물
 # 2026-12-23: 파일이 달라도 같은 이름을 두 번 만들면 화면이 통째로 안 뜬다 → 그 자리에서 멈춘다
 _seen = {}
 for _f in js:

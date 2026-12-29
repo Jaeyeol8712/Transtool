@@ -1200,3 +1200,117 @@ g.pin.t6-on circle{fill:#FF5500!important}g.pin.t6-on text{fill:#fff!important}.
 .wy-a{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:10px;margin:12px 0 0;padding:10px 12px;border-radius:14px;background:#EEF3FF;font-size:var(--f4);line-height:1.45;color:var(--ink);word-break:keep-all}.wy-a i{display:flex;width:34px;height:34px;border-radius:11px;background:#fff;color:#1D4ED8;align-items:center;justify-content:center}.wy-a i svg{width:19px;height:19px}
 .wy-n{margin:12px 0 0}.wy-w{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 0 8px;padding:0 16px;border-radius:14px;border:1.5px solid #C9D6F7;background:#fff;color:#1D4ED8;font-size:var(--f4);font-weight:var(--w1);text-decoration:none}.wy-w svg{width:18px;height:18px;flex:none}.wy-n ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.wy-n li{display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border-radius:99px;background:#F1F5FF;font-size:var(--f4);color:var(--ink)}.wy-n li svg{width:17px;height:17px;color:#1D4ED8;flex:none}.wy-n li b{font-weight:var(--w1);color:#1D4ED8}.wy-n li i{font-style:normal;font-size:var(--f5);color:#667085}.wy-n small{display:block;margin:6px 2px 0;font-size:var(--f5);color:#667085}
 .k-zones .chip.on .muted{color:#D5DDF0}
+
+/* 2026-12-29 디자인 시안: K링크 일정 화면. 파랑 하나·이음선·장소 먼저 */
+:root{--cobalt:#1D4ED8;--cobalt2:#1A45C0;--cobalt-soft:#EAF0FF;--ink:#0D1B3E;--paper:#F5F7FB;--mute:#5B6478}
+body,.panel,#panel{background-color:var(--paper)}
+#pin .v3-phd{align-items:flex-start;gap:0 12px;margin:0 0 12px;flex-wrap:wrap}
+#pin .v3-phd>div{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#pin .v3-phd h1{margin:4px 0 0!important;color:var(--ink)}
+.v3-phd{position:relative}
+.v3-phd .dd,.v3-phd .dd.tmp{position:absolute;right:0;top:9px;padding:0;border:0;background:none;color:var(--mute);font-weight:var(--w3)}
+.lk-when{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin-top:2px}
+.lk-when .v3-when{margin:0;min-height:44px;font-size:var(--f3)}
+.lk-when .t3-gb{display:inline-flex;align-items:center;gap:4px;width:auto;min-height:44px;margin:0;padding:0;background:none;border-radius:0}
+#pin .v3-pseg{margin:0}
+/* 하루: 카드 하나, 선은 사진 가운데를 지난다 */
+section.v3-day.on{--x:32px;padding:14px 16px;border-radius:20px;box-shadow:0 2px 10px rgba(13,27,62,.06);margin:12px 0}
+.v3-day.on>.h{flex-wrap:nowrap;gap:8px;min-height:44px}
+.v3-day.on>.h>b,.v3-day>.lt-d b{display:inline-flex;align-items:center;gap:8px;font-size:var(--f2);font-weight:var(--w1);color:var(--ink)}
+.v3-day.on>.h>b::before,.v3-day>.lt-d b::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.lk-act{display:flex;gap:8px;margin-left:auto}
+.lk-act button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 11px;border:0;border-radius:12px;background:var(--cobalt-soft);color:var(--cobalt);font:inherit;font-size:var(--f3);font-weight:var(--w2);cursor:pointer}
+.lk-act svg{width:20px;height:20px}.lk-act button[aria-expanded=true]{background:var(--cobalt);color:#fff}
+.v3-day .lt-m{gap:0;margin:6px 0 0;align-items:center}
+.lt-m li{display:inline-flex;gap:0;font-size:var(--f4);color:var(--mute)}.lt-m li>svg,.lt-m li button>svg:first-child{display:none}
+.lt-m li span{display:inline-flex;flex-direction:row-reverse;gap:4px;font-size:var(--f4);line-height:1.4}.lt-m li b{color:var(--ink);font-weight:var(--w2)}
+.lt-m li+li::before{content:"";width:3px;height:3px;border-radius:50%;background:#A9B3C8;margin:0 9px}
+.lt-m li button{display:inline-flex;align-items:center;gap:3px;min-height:44px;margin:-10px 0;padding:0;border:0;background:none;font:inherit;color:var(--mute)}.lt-m li button svg{width:14px;height:14px}
+/* 시간표 */
+.v3-day .tl{margin:12px 0 0;padding:0}
+.v3-day .ent,.v3-day .seg,html:lang(en) .v3-day .ent,html:lang(en) .v3-day .seg{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;column-gap:14px;align-items:center;margin:0;padding:0}
+.v3-day .ent::before,.v3-day .seg::before{content:"";position:absolute;left:calc(var(--x) - 2.5px);top:0;bottom:0;width:5px;background:var(--lc)}
+.v3-day .ent.first::before{top:50%}.v3-day .ent.last::before{bottom:50%}
+.v3-day .seg.w::before{background:radial-gradient(circle at 50% 50%,var(--lc) 2.4px,transparent 2.9px) 0 0/5px 9px repeat-y}
+.v3-day .ent .rl::before,.v3-day .seg .rl::before,.v3-day .ent .rl::after,.v3-day .seg .rl::after{content:none!important}
+.v3-day .ent .bx{display:contents}
+.v3-day .ent .tm{grid-area:1/2;padding:0;font-size:var(--f4);line-height:18px;font-weight:var(--w2);color:var(--mute)!important;text-align:left}
+.v3-day .ent .tm:empty{display:none}
+.v3-day .ent:not(.sp){grid-template-rows:auto auto;padding:7px 0}
+.v3-day .ent:not(.sp) .tm:not(:empty)~.bx .tx{padding-top:0}
+.v3-day .ent:not(.sp) .tx{grid-area:2/2;min-width:0;padding:0;border:0;background:none;font:inherit}
+.v3-day .ent .nm{font-size:var(--f2);font-weight:var(--w1);line-height:1.35;color:var(--ink)}
+.v3-day .ent .sub{margin:0;font-size:var(--f4);line-height:1.45;color:var(--mute)}
+.v3-day .ent .k-eok{margin:0}
+.v3-day .ent .tags{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.v3-day .ent .tags .pill{background:var(--paper);color:var(--mute);font-size:var(--f4);font-weight:var(--w2)}
+.v3-day .ent .tags .pill.ok{background:var(--cobalt-soft);color:var(--cobalt)}
+.v3-day .ent .more{grid-area:1/3/3/4;width:44px;height:44px;margin:0 -10px 0 0;align-self:center}
+.v3-day .ent .k-eph{grid-area:1/1/3/2;width:64px;height:64px;margin:6px 0;border-radius:50%;overflow:visible;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--lc);align-self:center;color:var(--cobalt)}
+.v3-day .ent .k-eph img{border-radius:50%}
+.v3-day .ent:not(.sp) .rl{grid-area:1/1/3/2;z-index:2;align-self:center;justify-self:start;width:64px;height:64px;display:block;pointer-events:none}
+.v3-day .ent:not(.sp) .rl i{position:absolute;left:-8px;top:-8px;width:26px;height:26px;margin:0;border:0!important;border-radius:50%;background:#fff!important;box-shadow:inset 0 0 0 2.5px var(--lc);color:var(--ink)!important;font-size:var(--f4);font-weight:var(--w1);line-height:1}
+/* 출발·짐·도착: 한 줄 */
+.v3-day .ent.sp,html:lang(en) .v3-day .ent.sp{grid-template-columns:64px max-content minmax(0,1fr);column-gap:0;min-height:32px}
+.v3-day .ent.sp .rl{grid-area:1/1;display:grid;place-items:center;z-index:1}
+.v3-day .ent.sp .rl i{margin:0;width:28px;height:28px;border:2.5px solid var(--lc);background:#fff;color:var(--ink)}
+.v3-day .ent.sp .rl i svg{width:14px;height:14px}
+.v3-day .ent.sp .tm{margin-left:14px;font-size:var(--f4);line-height:1.4}.v3-day .ent.sp .tm:empty{display:block;margin-left:6px}
+.v3-day .ent.sp .tx{grid-area:1/3;padding-left:8px}
+.v3-day .ent.sp .nm{font-size:var(--f3);font-weight:var(--w3);color:var(--ink)}
+.v3-day .ent.sp .k-from{min-height:32px;padding-top:0;padding-bottom:0}
+/* 이동 */
+.v3-day .seg{min-height:30px}.v3-day .ent.sp+.seg{min-height:22px}.v3-day .seg>span:first-child,.v3-day .seg>.rl{display:none}
+.v3-day .seg .sg{grid-column:2;padding:0;display:flex;align-items:center;gap:6px;font-size:var(--f4);color:var(--mute)}.v3-day .seg .sg b{color:var(--ink);font-weight:var(--w2)}.v3-day .seg .sg svg{width:17px;height:17px;flex:none}
+.v3-day .ent:not(.sp)+.ent:not(.sp){padding-top:14px}
+/* 장소 더하기 + 안내 */
+.lk-add{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.lk-add .v3-add{flex:none;width:auto;margin:0;padding:0;border:0;font-size:var(--f3)}.lk-add .k-draghint{margin:0 0 0 auto;padding:0;background:none;font-size:var(--f4);color:var(--mute)}
+/* 접힌 날: 같은 이음선을 작게 */
+button.v3-day{padding:16px;border-radius:20px;box-shadow:0 2px 10px rgba(13,27,62,.06)}
+.v3-day>.lt-d{gap:4px}
+.v3-day>.lt-phs{position:relative;gap:14px;margin:0 6px 0 0}.v3-day>.lt-phs::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:4px;margin-top:-2px;background:var(--c)}
+.v3-day>.lt-phs .lt-ph{margin:0;border:0;overflow:visible;box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--c)}.v3-day>.lt-phs .lt-ph img{border-radius:50%}
+/* 아래 줄 묶음 */
+.lk-list{background:#fff;border-radius:20px;box-shadow:0 2px 10px rgba(13,27,62,.06);padding:4px 16px;margin:12px 0 0}
+.lk-list>*{margin:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding-left:0!important;padding-right:0!important;border:0;border-top:1px solid var(--line)!important}.lk-list>*:first-child{border-top:0!important}
+.lk-list .v3-re{min-height:60px;padding:8px 0!important;color:var(--ink)}.lk-list .v3-re b{font-size:var(--f3);font-weight:var(--w2);color:var(--ink)}.lk-list .v3-re>svg:last-child{color:#98A2B3}
+.lk-list .v3-re.t5-city .lt-phs{width:auto}
+.lk-list .k-bud-d>summary{padding:12px 0!important;background:none!important;box-shadow:none!important}
+.lk-list .v3-ex{padding:0}.lk-list .v3-ex>*{margin:0}.lk-list .k-trd{border-radius:0!important;box-shadow:none!important;background:none!important;margin:0!important}.lk-list .k-trd>summary{padding:0!important;min-height:56px}
+.lk-list .v3-ex>.sec{margin:0;padding:12px 0 0;border-top:1px solid var(--line)}.lk-list .v3-ex>.sec h3{font-size:var(--f3)!important;font-weight:var(--w2)!important}
+.lk-list .k-stay{border-top:0!important}
+/* 내보내기 네 가지: 도구와 같은 모양 */
+.v3-plan .k-nexts{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:18px 0 0}
+.v3-plan .k-nexts button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;min-height:0;padding:4px 0;border:0;background:none;box-shadow:none;color:var(--ink);font-size:var(--f4);font-weight:var(--w2);text-wrap:balance}
+.v3-plan .k-nexts button svg{width:52px;height:52px;padding:14px;box-sizing:border-box;border-radius:50%;background:#fff;color:var(--cobalt);box-shadow:0 2px 10px rgba(13,27,62,.06)}
+.v3-plan .k-gline{margin:14px 0 0;background:none;padding:0 2px}.k-gline a{background:none;color:var(--cobalt)!important;padding:0;height:44px}
+/* 큰 단추 하나: 파랑 */
+.v3-dock{background:linear-gradient(rgba(245,247,251,0),var(--paper) 30%)}
+.v3-dock .v3-fixbtn{background:var(--cobalt);border-radius:16px}
+/* 도구 창 */
+.lk-sheet .lk-g{margin:14px 0 8px;font-size:var(--f4);font-weight:var(--w2);color:var(--mute)}
+.lk-tools{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 4px}
+.lk-tools button{display:flex;flex-direction:column;align-items:center;gap:7px;width:100%;min-height:84px;padding:2px 0;border:0;background:none;font:inherit;font-size:var(--f4);font-weight:var(--w2);line-height:1.3;color:var(--ink);word-break:keep-all;text-wrap:balance;cursor:pointer}
+.lk-tools i{width:52px;height:52px;border-radius:50%;background:var(--cobalt-soft);color:var(--cobalt);display:grid;place-items:center}.lk-tools svg{width:24px;height:24px}
+.lk-tools em{display:block;font-style:normal;font-weight:var(--w3);color:var(--mute);font-variant-numeric:tabular-nums}
+.lk-list .v3-re.t5-city .lt-ph{margin-left:-10px}.lk-list .v3-re.t5-city .lt-ph:first-child{margin-left:0}
+.lt-d em{white-space:nowrap}
+.v3-day .k-from{position:relative}.v3-day .k-from::after{content:"";position:absolute;inset:-6px -8px}
+.lt-go,.lk-list .lt-no,.lk-list .lt-no>*,.lk-list .k-stay .mt{color:var(--mute)!important}
+.badge{background:#1D4ED8!important}
+
+/* 누르는 곳: 연파랑 바탕의 파란 글자나 파란 동그라미 화살표 (2026-12-29) */
+.lk-when .v3-when,.lk-when .t3-gb{min-height:40px;margin:3px 0;padding:0 13px;border-radius:99px;background:var(--cobalt-soft);font-weight:var(--w2);font-size:var(--f4)}
+.lk-when .v3-when span,.lk-when .v3-when b{font-size:var(--f4);color:var(--cobalt)}
+.v3-day .lt-m li button{padding:0 9px;border-radius:99px;min-height:30px;margin:0 0 0 -2px;background:var(--cobalt-soft);color:var(--cobalt);position:relative}.lt-m li button::after{content:"";position:absolute;inset:-7px 0}.lt-m li button b{color:var(--cobalt)}
+.v3-day .ent .tx[data-act] .nm::after{content:"";display:inline-block;vertical-align:-4px;width:20px;height:20px;margin-left:6px;border-radius:50%;background:var(--cobalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 6l6 6-6 6'/%3E%3C/svg%3E") center/12px no-repeat}
+.v3-day .ent .more{color:var(--cobalt)}.v3-day .ent .more svg{width:32px;height:32px;padding:6px;box-sizing:border-box;border-radius:50%;background:var(--cobalt-soft)}
+.lk-add{border-top:0;padding-top:4px}.lk-add .v3-add{flex:1 1 100%;min-height:48px;border-radius:14px;background:var(--cobalt-soft);text-align:center;color:var(--cobalt)}.lk-add .k-draghint{margin:4px auto 0}
+.v3-day>.lt-go{width:26px;height:26px;border-radius:50%;background:var(--cobalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 6l6 6-6 6'/%3E%3C/svg%3E") center/15px no-repeat;font-size:0}
+.lk-list .v3-re>svg:last-child,.lk-list .k-trd>summary svg:last-child{color:var(--cobalt)!important}
+.lk-list .k-bud-d>summary .go,.lk-list .t7-lk{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:99px;background:var(--cobalt-soft);color:var(--cobalt)}
+.v3-plan .k-nexts button svg{background:var(--cobalt);color:#fff}.lk-tools i{background:var(--cobalt);color:#fff}
+.v3-plan .k-gline a{padding:0 14px;height:40px;border-radius:99px;background:var(--cobalt-soft)}
+.v3-dock .v3-fixbtn{box-shadow:0 6px 16px rgba(29,78,216,.28)}
+.v3-day .lt-m li span{white-space:nowrap}
