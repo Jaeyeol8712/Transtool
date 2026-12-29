@@ -371,7 +371,7 @@ setTimeout(() => { try { if (sessionStorage.getItem('klink-reset')) { sessionSto
     if (!el) { el = document.createElement('div'); el.id = 'k-tray'; el.className = 'k-tray'; main.appendChild(el); }
     const t = TR[S.lang] || TR.en, fresh = S.plan && S.plan.sig === planSig();
     const rs = [...new Set(S.saved.map(id => PBY[id] && PBY[id].r).filter(Boolean))];
-    const names = S.saved.slice(0, 2).map(id => PBY[id] ? pn(id) : '').filter(Boolean).join(' · ') + (n > 2 ? t.more(n - 2) : '');
+    const nm = S.saved.map(id => PBY[id] ? pn(id) : '').filter(Boolean), two = nm.slice(0, 2).join(' · '), k = two.length > 13 ? 1 : 2, names = nm.slice(0, k).join(' · ') + (n > k ? t.more(n - k) : '');   /* 12-29 긴 이름 둘이면 하나만: '…'로 잘리던 것 */
     el.hidden = false;
     el.innerHTML = `<div class="tx"><b>${esc(rs.slice(0, 2).map(rn).join(' · '))}${rs.length ? ' · ' : ''}${esc(t.n(n))}</b><small>${esc(names)}</small></div><button type="button" class="go">${esc(fresh ? t.view : t.make)}</button>`;
     el.querySelector('.go').onclick = () => { if (fresh) go('plan'); else ACT.genPlan(); };
