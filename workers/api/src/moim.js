@@ -126,7 +126,12 @@ export async function moim(req, env, url, p, H) {
   if (!g && p !== '/admin/host') return null;
   const id = g && g[1], act = g && g[2];
   try {
-    const u = await me(req, env);
+    // 누구에게나 같은 목록(?pub=1): 회원을 확인하지 않고, 브라우저가 잠깐 보관해 다시 열 때 바로 보인다
+    const pub = M === 'GET' && !id && g && url.searchParams.get('pub') === '1', who = pub ? null : me(req, env);
+    // 볼 때는 회원 확인과 읽기를 같이 시작한다(차례로 하면 그만큼 늦다)
+    const early = M === 'GET' && g && !act ? (id ? load(env, sb, id) : sb(env, `trips?${Q}&select=id,v:data->v,own:data->own,hn:data->hn,nm:data->nm,ds:data->ds,st:data->st,ms:data->ms,tn:data->tn,ban:data->ban&order=created_at.asc&limit=100`)) : null;
+    if (early) early.catch(() => 0);
+    const u = await who;
     let b = {};
     if (M !== 'GET') {
       if (!u) return no('login', 401);
@@ -151,14 +156,14 @@ export async function moim(req, env, url, p, H) {
 
     if (!id) {
       if (M === 'GET') {
-        const r = await sb(env, `trips?${Q}&select=id,v:data->v,own:data->own,hn:data->hn,nm:data->nm,ds:data->ds,st:data->st,ms:data->ms,tn:data->tn,ban:data->ban&order=created_at.asc&limit=100`);
+        const r = await early;
         if (!r.ok) return no('db', 502);
         const rows = (await r.json()).filter(d => d.st === 'on' || can(u, d) || isIn(d, u)).map(d => {
           const live = d.ms.filter(m => m.st !== 'off' && end(m) >= Date.now()).sort((a, c) => at(a) - at(c)), m = live.find(x => x.st === 'on' && left(x)) || live[0], mem = isIn(d, u);
           return { id: d.id, name: d.nm, desc: d.ds, host: d.hn, st: d.st, manage: can(u, d), member: mem, ...(mem || can(u, d) ? { last: d.tn } : {}),
             next: m ? { id: m.id, topic: m.tp, date: m.dt, time: m.tm, place: m.pl, seats: m.sz, n: m.pp.length + m.ex, left: left(m), st: m.st, me: !!u && m.pp.some(x => x.u === u.id) } : null };
         });
-        return json(req, { data: rows, open: started, from: new Date(from(env) + 324e5).toISOString().slice(0, 10), can: !!(u && (u.admin || u.host)), admin: !!(u && u.admin) }, 200, NS);
+        return json(req, { data: rows, open: started, from: new Date(from(env) + 324e5).toISOString().slice(0, 10), can: !!(u && (u.admin || u.host)), admin: !!(u && u.admin), ...(pub ? { t: Date.now() } : {}) }, 200, pub ? { 'Cache-Control': 'public, max-age=30' } : NS);
       }
       if (M !== 'POST') return no('method', 405);
       if (!u.admin && !u.host) return no('forbidden', 403);
@@ -179,7 +184,7 @@ export async function moim(req, env, url, p, H) {
 
     if (M === 'GET') {
       if (act) return no('method', 405);
-      const d = await load(env, sb, id);
+      const d = await early;
       if (!d || (d.st !== 'on' && !can(u, d) && !isIn(d, u))) return no('not_found', 404);
       if (+url.searchParams.get('v') === d.v) return json(req, { v: d.v }, 200, NS);
       return json(req, { data: await out(id, d, u, H, env, url.searchParams.get('all') === '1' && (can(u, d) || isIn(d, u)) ? await past(env, sb, d) : null) }, 200, NS);

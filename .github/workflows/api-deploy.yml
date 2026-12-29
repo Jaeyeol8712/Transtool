@@ -72,6 +72,9 @@ jobs:
             echo "모임 시험 방 넣기: $(mh -X POST "$TT" -d @/tmp/m1.json)"; MV=$(curl -s $B/moim/TESTmoim || true); ML=$(curl -s $B/moim || true)
             echo "모임방(방문자): $(echo "$MV" | jq -c '{n:.data.name,m:(.data.meets|length),left:.data.meets[0].left,talk:.data.talk,open:.data.open,from:.data.from}') / 목록에 있음: $(echo "$ML" | jq '[.data[]|select(.id=="TESTmoim")]|length') / 새는 것: $(echo "$MV$ML" | grep -c SECRET)"
             echo "일정 주소로는: $(curl -s -o /dev/null -w '%{http_code}' $B/trips/TESTmoim) / 비회원 열기: $(curl -s -o /dev/null -w '%{http_code}' -X POST $B/moim -H 'Origin: https://www.aroundtool.com' -d '{}') / 비회원 참석: $(curl -s -o /dev/null -w '%{http_code}' -X POST $B/moim/TESTmoim/join -H 'Origin: https://www.aroundtool.com' -d '{}') / 권한 주기: $(curl -s -o /dev/null -w '%{http_code}' -X POST $B/admin/host -H 'Origin: https://www.aroundtool.com' -d '{}')"
+            # 걸리는 시간(초): 서버만 / 목록 / 방 하나 / 표에서 목록 찾기 / 표에서 한 줄 찾기
+            tm() { for k in 1 2 3; do curl -s -o /dev/null -w '%{time_total} ' "$@"; done; }; dbt() { tm "$@" -H "apikey: $SUPABASE_SECRET_KEY" -H "Authorization: Bearer $SUPABASE_SECRET_KEY"; }
+            echo "시간 서버 $(tm $B/health)/ 목록 $(tm "$B/moim?pub=1")/ 방 $(tm $B/moim/TESTmoim)/ 표 목록 $(dbt "$TT?data-%3E%3Eco=eq.moim&select=id")/ 표 한 줄 $(dbt "$TT?id=eq.TESTmoim&select=id")"
             echo "시험 방 삭제: $(mh -X DELETE "$TT?id=eq.TESTmoim") / 뒤에 열기: $(curl -s -o /dev/null -w '%{http_code}' $B/moim/TESTmoim)"
             # 같이 고치기를 25번 이어서: 표 한 줄은 2만 바이트까지라, 오래된 일정을 덜어 내지 않으면 열 번 남짓에 막힌다
             S2=$(jq -nc '{trip:{start:"2027-01-02",end:"2027-01-03",adults:2},saved:[range(8)|"ys_place_\(.)"],order:["yeosu"],stayOv:{},my:{},plan:{days:[range(2)|{date:"2027-01-0\(.+2)",r:"yeosu",stops:[range(4)|{k:"place",id:"ys_place_\(.)",at:(540+.*97),slot:null}]}],stays:{yeosu:"ys_stay"},fixed:false}}')

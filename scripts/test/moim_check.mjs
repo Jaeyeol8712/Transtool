@@ -175,6 +175,7 @@ if (process.argv.includes('--serve')) {
     const Z = (await call(OPEN, C[3], 'GET', `/moim/${X}?all=1`)).data.talk, lost = ids.concat('긴글', '짧은글').filter(q => Z.filter(y => y.t.startsWith(q)).length !== 1);
     t(`엇갈려 옮겨도 빠지는 글이 없다${erase ? ' (그 사이 지운 글은 되살아나지 않는다)' : ''}: 빠짐 ${lost.length}`, ra._s === 200 && rb._s === 200 && !lost.length && !(ex && Z.some(y => y.t.startsWith(ex))) && Z.every((y, i) => !i || y.i > Z[i - 1].i)); await call(OPEN, 'boss', 'DELETE', '/moim/' + X);
   }
+  r = await call(OPEN, 'boss', 'GET', '/moim?pub=1'); const vz = await call(OPEN, null, 'GET', '/moim'); t('누구에게나 같은 목록(pub)은 대표가 불러도 방문자와 똑같다', r.t > 0 && r.can === false && JSON.stringify(r.data) === JSON.stringify(vz.data) && !r.data.some(x => x.manage || x.member || x.last !== undefined));
   // 이름 바꾸기·탈퇴·방 지우기가 지난 대화까지 닿는다
   await call(OPEN, C[1], 'POST', '/me/nick', { nick: '열두글자닉네임으로바꿈' }); A = await all(C[0]); t('이름을 바꾸면 지난 대화에서도 바뀐다', !JSON.stringify(A).includes('"회원1"') && A.talk.filter(x => x.n === '열두글자닉네임으로바꿈').length > 20);
   const g2 = idOf(C[2]); r = await call(OPEN, C[2], 'DELETE', '/me', { confirm: '탈퇴' }); t('탈퇴하면 지난 대화에서도 모두 지워진다', r.ok === true && ![...DB.values()].some(x => JSON.stringify(x).includes(g2)) && !(await all(C[0])).talk.some(x => x.n === '회원2'));

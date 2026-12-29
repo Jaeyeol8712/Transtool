@@ -9,7 +9,12 @@
 <link rel="canonical" href="https://www.aroundtool.com/moim/">
 <meta property="og:type" content="website"><meta property="og:title" content="여행 이야기 모임 | 어라운드툴"><meta property="og:description" content="여섯 명이 모여 두 시간 동안 여행 이야기를 나눠요."><meta property="og:url" content="https://www.aroundtool.com/moim/"><meta property="og:image" content="https://www.aroundtool.com/assets/og/og-default.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://aroundtool-api.aroundtool.workers.dev" crossorigin>
+<script>/* 글꼴과 화면을 기다리지 않고 서버에 먼저 물어본다(2026-12-30 '열리는거 너무 느려') */
+(function(){var A='https://aroundtool-api.aroundtool.workers.dev/moim',q=location.search,m=/[?&]id=([A-Za-z0-9]{8})(?:&|$)/.exec(q),l=0;try{l=localStorage.getItem('at_story_auth')}catch(e){}
+function g(u,o){return fetch(u,o).then(function(r){return r.json().then(function(j){j._s=r.status;return j})}).catch(function(){return{error:'net'}})}
+if(m){if(!l)window.MR=[m[1],g(A+'/'+m[1])]}else if(!/[?&](open|manage)=/.test(q))window.MO=g(A+'?pub=1',{cache:'force-cache'})})();</script>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>/*AT_HEADER_CSS*/</style>
 <style>
 /* 2026-12-29 대표: 그림 없이 글자만으로 모임이라는 것이 보이게(소모임 앱처럼), 박스는 진하게. 글자 14px 이상, 색은 파랑·주황·남색과 그 연한 색만 */
@@ -73,7 +78,7 @@ input::placeholder,textarea::placeholder{color:#66718A;font-weight:500}label{dis
 .sh h3{font-size:23px;line-height:1.35;font-weight:800;letter-spacing:-.03em}.sh p{font-size:16px;line-height:1.55;color:var(--sub);margin:8px 0 16px}.sh .ls{margin:0 0 18px}.sh small{display:block;font-size:14px;line-height:1.5;color:var(--sub);margin-top:14px;text-align:center}
 .kk{background:#FEE500;color:#191919}.gg{background:#fff;color:#1F1F1F;box-shadow:inset 0 0 0 1px #747775}.gg svg{width:19px;height:19px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);width:max-content;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;font-weight:700;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}.toast.on{opacity:1}
-.sk{height:150px;border-radius:20px;border:2px solid #D3DCEE;background:#fff}
+.sk{height:150px;border-radius:20px;border:2px solid #C2D0EA;background:#fff;display:grid;place-items:center;align-content:center;gap:12px;font-size:16px;font-weight:600;color:var(--sub);text-align:center}.sk .bt{width:auto;min-height:44px;padding:6px 18px}
 @media(min-width:900px){main{padding-top:34px}main.w{max-width:1216px}main.w h1{font-size:40px}main.w .gl{grid-template-columns:1fr 1fr;gap:18px}.sh{align-items:center}.sh>div{border-radius:24px;max-width:460px}.toast{bottom:40px}}
 @media(max-width:374px){h1{font-size:27px}.num b{font-size:27px}.nx .d{font-size:16px}}
 @media(hover:hover){.rm:hover .go,.bt:not(.l):not(.kk):not(.gg):hover{background:#1A45C0}}
@@ -82,7 +87,7 @@ input::placeholder,textarea::placeholder{color:#66718A;font-weight:500}label{dis
 </head>
 <body>
 <!--AT_HEADER-->
-<main id="app" class="w"><h1>여섯 명이 모이는<br>여행 이야기 모임</h1><div class="gl" style="margin-top:24px"><div class="sk"></div><div class="sk"></div></div></main>
+<main id="app" class="w"><h1>여섯 명이 모이는<br>여행 이야기 모임</h1><p class="ld">두 시간 동안 여행 이야기만 해요</p><div class="sk" style="margin-top:22px">모임을 불러오고 있어요</div><h2>이렇게 모여요</h2><div class="bx"><ul class="ls"><li>여섯 명쯤 모여 두 시간 이야기해요</li><li>처음 오는 분, 혼자 오는 분 환영해요</li><li>찻값은 각자 내요</li></ul></div></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
@@ -141,32 +146,35 @@ let poll=null,meReady=null;
 function go(u){history.pushState(null,'',u);route();window.scrollTo(0,0)}
 function link(u,c,k,l){const a=h('a',{href:u,class:c,'aria-label':l},k);a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();go(u)};return a}
 function page(wide,kids){clearInterval(poll);poll=null;app.className=wide?'w':'';app.innerHTML='';const b=document.getElementById('bar');if(b)b.remove();kids.forEach(x=>x&&app.appendChild(x))}
-const wait=()=>page(false,[h('div',{class:'sk'}),h('div',{class:'sk',style:'margin-top:14px'})]);
+const wait=n=>page(false,[link('/moim/','back',['‹ 모임 목록']),n?h('h1',{class:'m',text:n}):null,h('div',{class:'sk',style:'margin-top:14px'},['불러오고 있어요'])]);
 const fail=(t,f)=>page(false,[link('/moim/','back',['‹ 모임 목록']),h('div',{class:'bx'},[h('b',{style:'font-size:18px',text:t}),f?h('div',{style:'margin-top:14px'},[btn('다시 불러오기',f,'l')]):null])]);
 const num=m=>h('span',{class:'num'},[h('b',{text:m.n+'/'+m.seats}),h('small',{text:'명'}),h('em',{text:m.me?'참석해요':m.st==='full'?'모집 끝':m.left?m.left+'자리 남음':'자리 없음'})]);
 const unread=(id,last)=>last>((ls(READ)||{})[id]||0);
 function setRead(id,last){const r=ls(READ)||{};if(r[id]!==last){r[id]=last;ls(READ,r)}}
 
 /* ── 목록 ── */
+let VL=0,LIST=[];
 function viewList(){
   document.title='여행 이야기 모임 | 어라운드툴';
-  page(true,[h('h1',null,br('여섯 명이 모이는\n여행 이야기 모임')),h('p',{class:'ld',text:'두 시간 동안 여행 이야기만 해요'}),h('div',{class:'gl',style:'margin-top:22px'},[h('div',{class:'sk'}),h('div',{class:'sk'})])]);
-  api('/moim').then(j=>{if(Q().get('id')||Q().get('manage')||Q().get('open'))return;
-    if(!j.data){fail('모임을 불러오지 못했어요.',viewList);return}
-    const D=j.data,on=D.filter(r=>r.st==='on'),now=on.filter(r=>r.next&&(r.next.st==='on'&&r.next.left||r.next.me)),done=on.filter(r=>r.next&&now.indexOf(r)<0),soon=on.filter(r=>!r.next),by=(a,b)=>(a.next.date+a.next.time).localeCompare(b.next.date+b.next.time);
+  const my=++VL,here=()=>my===VL&&!Q().get('id')&&!Q().get('manage')&&!Q().get('open'),top=()=>[h('h1',null,br('여섯 명이 모이는\n여행 이야기 모임')),h('p',{class:'ld',text:'두 시간 동안 여행 이야기만 해요'})],how=()=>[h('h2',{text:'이렇게 모여요'}),h('div',{class:'bx'},[list(['여섯 명쯤 모여 두 시간 이야기해요','처음 오는 분, 혼자 오는 분 환영해요','찻값은 각자 내요'])])];
+  /* 누구에게나 같은 목록(pub)을 먼저 그리고, 로그인했으면 내 표시가 든 목록으로 바꾼다. 지난번에 받아 둔 목록이면 새것도 받는다 */
+  const pub=c=>fetch(API+'/moim?pub=1',{cache:c}).then(r=>r.json()).catch(()=>({error:'net'})),first=window.MO||pub('force-cache');window.MO=null;let seen='',mine=false,bad=0;const all=ls(KEY)?2:1;
+  const got=(j,own)=>{if(!here()||(mine&&!own))return;if(!j||!j.data){if(++bad>=all&&!seen)fail('모임을 불러오지 못했어요.',viewList);return}mine=mine||own;clearTimeout(slow);const s=JSON.stringify([j.data,j.can,j.from]);if(s!==seen){if(!seen)track('moim_list',{n:j.data.length});seen=s;draw(j)}if(!own&&all===1&&Date.now()-(j.t||0)>6e4&&!got.re){got.re=1;pub('reload').then(x=>got(x,false))}};
+  const sk=h('div',{class:'sk',style:'margin-top:22px'},['모임을 불러오고 있어요']),slow=setTimeout(()=>{if(here()&&!seen){sk.textContent='인터넷 연결이 느려요';sk.appendChild(btn('다시 불러오기',viewList,'l'))}},9000);
+  page(true,top().concat([sk],how()));first.then(j=>got(j,false));if(all===2)api('/moim').then(j=>got(j,true));
+  function draw(j){
+    const D=j.data;LIST=D;const on=D.filter(r=>r.st==='on'),now=on.filter(r=>r.next&&(r.next.st==='on'&&r.next.left||r.next.me)),done=on.filter(r=>r.next&&now.indexOf(r)<0),soon=on.filter(r=>!r.next),by=(a,b)=>(a.next.date+a.next.time).localeCompare(b.next.date+b.next.time);
     now.sort(by);done.sort(by);let k=0;
     const room=r=>{const m=r.next;return link('/moim/?id='+r.id,'rm '+(m&&done.indexOf(r)<0?'c'+(k++%2):'c2'),[h('span',{class:'tp'},[h('span',null,[h('b',{class:'nm',text:r.name}),r.desc?h('span',{class:'ds',text:r.desc}):null,r.last&&unread(r.id,r.last)?h('span',{class:'nw',text:'새 글이 있어요'}):null]),arrow()]),
       m?h('span',{class:'nx'},[h('span',null,[h('span',{class:'k',text:'다음 정모'}),h('b',{class:'d',text:day(m.date)+' '+time(m.time)}),h('span',{class:'p',text:m.place})]),num(m)]):h('span',{class:'nx'},[h('span',null,[h('span',{class:'k',text:'다음 정모'}),h('b',{class:'d',text:'날짜를 정하고 있어요'})])])])};
     const part=(t,a)=>a.length?[h('h2',{text:t}),h('div',{class:'gl'},a.map(room))]:[];
-    page(true,[h('h1',null,br('여섯 명이 모이는\n여행 이야기 모임')),h('p',{class:'ld',text:'두 시간 동안 여행 이야기만 해요'}),
-      j.can?h('div',{class:'g2',style:'margin-top:16px;max-width:460px'},[link('/moim/?open=1','bt',['정모 열기']),link('/moim/?manage=1','bt l',['모임 관리'])]):null].concat(part('지금 모집하고 있어요',now),part('모집을 마쳤어요',done),part('곧 열려요',soon),
+    page(true,top().concat([j.can?h('div',{class:'g2',style:'margin-top:16px;max-width:460px'},[link('/moim/?open=1','bt',['정모 열기']),link('/moim/?manage=1','bt l',['모임 관리'])]):null],part('지금 모집하고 있어요',now),part('모집을 마쳤어요',done),part('곧 열려요',soon),
       on.length?[]:[h('div',{class:'bx',style:'margin-top:22px'},[h('b',{class:'nm',text:'아직 열린 모임이 없어요'}),h('p',{class:'nt',style:'margin-top:4px',text:j.can?'정모를 열면 여기에 보여요.':'첫 모임을 준비하고 있어요. 열리면 여기에 보여요.'}),j.can?null:h('a',{class:'bt l',href:'/story/',style:'margin-top:14px'},['여행 이야기 보러 가기'])])],
-      on.length?[h('h2',{text:'이렇게 모여요'}),h('div',{class:'bx'},[list(['여섯 명쯤 모여 두 시간 이야기해요','처음 오는 분, 혼자 오는 분 환영해요','찻값은 각자 내요'])])]:[]));
-    track('moim_list',{n:on.length})})}
+      how()))}}
 
 /* ── 모임방 ── */
 let R=null,TAB='info';
-function viewRoom(id){wait();api('/moim/'+id).then(j=>{if(Q().get('id')!==id)return;if(!j.data){fail(j.error==='not_found'?'모임방을 찾을 수 없어요. 지워졌을 수 있어요.':'모임방을 불러오지 못했어요.',j.error==='not_found'?null:()=>viewRoom(id));return}
+function viewRoom(id){const n=LIST.filter(r=>r.id===id)[0],e=window.MR&&window.MR[0]===id&&window.MR[1];window.MR=null;wait(n&&n.name);Promise.all([e||api('/moim/'+id),meReady]).then(([j])=>{if(Q().get('id')!==id)return;if(!j.data){fail(j.error==='not_found'?'모임방을 찾을 수 없어요. 지워졌을 수 있어요.':'모임방을 불러오지 못했어요.',j.error==='not_found'?null:()=>viewRoom(id));return}
   R=j.data;TAB=Q().get('tab')==='talk'?'talk':'info';drawRoom();track('moim_open',{id:id});
   const w=Q().get('join');if(w){history.replaceState(null,'','/moim/?id='+id);const m=R.meets.filter(x=>x.id===w)[0];if(m&&!m.me&&ME)join(m)}})}
 function base(){const p=R.meets.filter(m=>!m.past)[0];return [link('/moim/','back',['‹ 모임 목록']),h('h1',{class:'m',text:R.name}),h('p',{class:'mt',text:(p?p.place+' · ':'')+'모임장 '+R.host})]}
@@ -278,7 +286,7 @@ function meetBox(slot,r,m){const put=(p,b,t)=>api('/moim/'+r.id+'/'+p,'POST',b).
 function rename(r){const a=h('input',{type:'text',maxlength:'20',id:'rn-a'}),b=h('input',{type:'text',maxlength:'60',id:'rn-b'}),er=h('p',{class:'er',role:'alert'});a.value=r.name;b.value=r.desc;sheet('모임방 이름 고치기',[h('label',{for:'rn-a',text:'모임방 이름'}),a,h('label',{for:'rn-b',text:'한 줄 소개'}),b,er,btn('저장하기',()=>api('/moim/'+r.id,'PATCH',{name:a.value,desc:b.value}).then(x=>{if(x.data){shut();toast('고쳤어요');viewManage()}else er.textContent=why(x)}))])}
 function wipe(r){const er=h('p',{class:'er',role:'alert'});sheet('모임방을 지울까요?',[h('p',{text:'\''+r.name+'\'의 정모와 대화가 모두 사라지고, 되돌릴 수 없어요. 잠시 감추려면 \'목록에서 내리기\'를 눌러 주세요.'}),er,btn('그대로 둘게요',()=>shut()),btn('모두 지우기',()=>api('/moim/'+r.id,'DELETE').then(x=>{if(x.ok){shut();toast('모임방을 지웠어요');viewManage()}else er.textContent=why(x)}),'l r')])}
 
-function route(){if(shut)shut();const q=Q();if(q.get('open'))return meReady.then(()=>viewForm(Q()));if(q.get('manage'))return meReady.then(viewManage);const id=q.get('id');if(id&&/^[A-Za-z0-9]{8}$/.test(id))return meReady.then(()=>viewRoom(id));viewList()}
+function route(){if(shut)shut();const q=Q();if(q.get('open'))return meReady.then(()=>viewForm(Q()));if(q.get('manage'))return meReady.then(viewManage);const id=q.get('id');if(id&&/^[A-Za-z0-9]{8}$/.test(id))return viewRoom(id);viewList()}
 window.addEventListener('popstate',route);
 drawWho();meReady=loadMe();route();
 })();
