@@ -9,7 +9,7 @@ import difflib, gzip, json, math, os, re, struct, subprocess, sys, time, urllib.
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); W = os.environ.get('WORK', '/mnt/w'); OUT = os.path.join(W, 'out'); os.makedirs(OUT, exist_ok=True)
 G = sys.argv[1]; Q = json.load(open(os.path.join(H, f'nodes-{G}.json'), encoding='utf-8'))
-SRC = {'kr': ['asia/south-korea'], 'jp': ['asia/japan/' + x for x in ('hokkaido', 'tohoku', 'kanto', 'chubu', 'kansai', 'chugoku', 'shikoku', 'kyushu')], 'tw': ['asia/taiwan'], 'cn': ['asia/china/' + x for x in ('beijing', 'shanghai', 'shandong', 'hunan', 'hong-kong', 'macau')],
+SRC = {'kr': ['asia/south-korea'], 'jp': ['asia/japan/' + x for x in ('hokkaido', 'tohoku', 'kanto', 'chubu', 'kansai', 'chugoku', 'shikoku', 'kyushu')], 'tw': ['asia/taiwan'], 'c2': ['asia/china/' + x for x in ('sichuan', 'liaoning', 'guangxi', 'zhejiang', 'heilongjiang', 'yunnan', 'fujian', 'shaanxi')], 'cn': ['asia/china/' + x for x in ('beijing', 'shanghai', 'shandong', 'hunan', 'hong-kong', 'macau')],
        'sea': ['asia/vietnam', 'asia/cambodia', 'asia/laos'], 'th': ['asia/thailand'], 'ph': ['asia/philippines'], 'my': ['asia/malaysia-singapore-brunei', 'asia/indonesia/nusa-tenggara'], 'gm': ['australia-oceania/american-oceania']}
 sh = lambda c: subprocess.run(c, shell=True, check=True)
 
