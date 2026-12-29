@@ -1,8 +1,9 @@
 // 어라운드툴 API — K링크 일정 저장·공유 (2026-12-04)
 // POST /trips  {일정 JSON} → {id}     GET /trips/:id → {data}     GET /health
 // 비밀값(SUPABASE_URL, SUPABASE_SECRET_KEY)은 GitHub Secrets → 배포 때 Workers secret으로만 들어간다.
-import { stories } from './stories.js';
+import { stories, me } from './stories.js';
 import { co } from './co.js';
+import { moim } from './moim.js';
 const ORIGINS = ['https://www.aroundtool.com', 'https://aroundtool.com'];
 const MAX_BYTES = 18000, DAY_LIMIT = 50;
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
@@ -40,6 +41,7 @@ export default {
       if (raw.length > MAX_BYTES) return json(req, { error: 'too_large' }, 413);
       let data; try { data = JSON.parse(raw); } catch (e) { return json(req, { error: 'bad_json' }, 400); }
       if (!validTrip(data)) return json(req, { error: 'bad_trip' }, 400);
+      delete data.co;   // co 는 서버만 붙이는 표시(co.js 1, moim.js 'moim'). 밖에서 넣어 가짜 모임방을 만들지 못하게
       const ip = req.headers.get('CF-Connecting-IP') || 'none';
       const ipHash = await sha(ip + '|' + new Date().toISOString().slice(0, 10) + '|aroundtool');
       const since = new Date(Date.now() - 864e5).toISOString();
@@ -289,6 +291,7 @@ export default {
     }
     // 회원 여행 이야기 (stories.js). 쓰기 요청은 우리 사이트에서만.
     if (req.method !== 'GET') { const o = req.headers.get('Origin') || ''; if (o && !ORIGINS.includes(o) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return json(req, { error: 'origin' }, 403); }
+    if (p === '/moim' || p.startsWith('/moim/') || p === '/admin/host') { const r = await moim(req, env, url, p, { json, sb, sha, me }); if (r) return r; }   // 2026-12-29 여행 이야기 모임 (moim.js)
     const st = await stories(req, env, url, p, { json, sb, newId, cors });
     if (st) return st;
     return json(req, { error: 'not_found' }, 404);

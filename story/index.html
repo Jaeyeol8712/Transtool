@@ -153,7 +153,8 @@ html body .at-header,html body .at-header *{letter-spacing:-.005em!important}htm
 .gt{display:inline-flex;gap:4px;background:#E9EDF6;margin:6px 0 10px;max-width:100%}.gt button{min-height:40px;padding:8px 14px;font-size:14px;color:#5B6478}.gt button.on{box-shadow:0 1px 4px rgba(13,27,62,.1)}.gt small{font-size:14px;font-weight:700;margin-left:4px;opacity:1}
 .fpan,.card,.post,.sec,.login{border:0;border-radius:20px;box-shadow:0 2px 12px rgba(13,27,62,.08)}
 .fo button{border:0;border-radius:12px;background:#F3F5FB;font-weight:600}.fo button.on{background:#E3EAFE;box-shadow:inset 0 0 0 1.5px var(--brand)}.fo .mr{background:#fff;box-shadow:inset 0 0 0 1px #D9E2FB}
-.card h2{font-weight:800}.bh .btn.ghost{border-color:#D9E2FB;color:var(--brand);font-weight:800;border-radius:12px}.fcnt{font-size:13.5px}.empty{border:0;background:#F3F5FB;border-radius:20px}
+.mo-row{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:13px 16px;border:2px solid #6A92F2;border-radius:18px;background:#E1EBFF;text-decoration:none}.mo-row span{flex:1;min-width:0}.mo-row b{display:block;font-size:17px;font-weight:800;line-height:1.35}.mo-row small{display:block;font-size:15px;font-weight:600;color:#33405F;line-height:1.45}.mo-row i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-style:normal;font-weight:800;font-size:17px;line-height:19px;text-align:center}
+.card h2{font-weight:800}.bh .btn.ghost{border-color:#D9E2FB;color:var(--brand);font-weight:800;border-radius:12px}.fcnt{font-size:14px}.empty{border:0;background:#F3F5FB;border-radius:20px}
 @media(min-width:900px){.list{grid-template-columns:1fr 1fr;gap:14px}.list .empty{grid-column:1/-1}}
 </style>
 </head>
@@ -317,6 +318,7 @@ function viewBrowse(q){
   var wu='/story/?write=1'+(F.region.length===1?'&region='+F.region[0]:'');
   app.appendChild(h('div',{class:'bh'},[h('h1',{text:'여행 이야기'}),h('button',{class:'btn ghost sm',onclick:function(){meReady.then(function(){ME?go(wu):login(wu)})}},['이야기 쓰기'])]));
   app.appendChild(h('p',{class:'lead',text:'추천 여행 코스와 회원이 다녀온 이야기를 모았어요.'}));
+  var mo=h('div');app.appendChild(mo);moimRow(mo);
   var tabs=h('div',{class:'gt',role:'tablist','aria-label':'국내·해외'});
   var inp=h('input',{type:'text',class:'sq',placeholder:'지역·제목·테마로 찾기','aria-label':'이야기 검색',autocomplete:'off',enterkeyhint:'search',maxlength:'40'});inp.value=F.q;
   var clr=h('button',{type:'button',class:'sx','aria-label':'검색어 지우기',onclick:function(){inp.value='';F.q='';F.p=1;draw();inp.focus()}},['×']);
@@ -375,6 +377,17 @@ function viewBrowse(q){
   function reset(){F.g='';F.q='';inp.value='';F.region=[];F.n=[];F.t=[];F.k=[];F.p=1;draw()}
   draw();
   loadAll(function(d,end,bad){if(!document.body.contains(list)||(fast&&(!end||bad)))return;if(!d){list.innerHTML='';list.appendChild(h('div',{class:'empty',text:'목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'}));return}D=d;done=end;draw()});
+}
+/* 2026-12-29 대표: 여행 이야기 모임(/moim/)으로 가는 한 줄. 열린 모임이 있을 때만 보이고, 대표·모임장에게는 늘 보인다 */
+var MO=null;
+function moimRow(box){
+  function draw(){
+    var L=(MO.data||[]).filter(function(x){return x.st==='on'}),n=L.map(function(x){return x.next}).filter(function(m){return m&&m.st==='on'&&(m.left||m.me)}).sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?-1:1})[0];
+    if(!L.length&&!MO.can)return;
+    var t='곧 열려요';if(n){var d=n.date.split('-').map(Number),w=new Date(Date.UTC(d[0],d[1]-1,d[2])).getUTCDay();t='다음 정모 '+d[1]+'월 '+d[2]+'일 ('+'일월화수목금토'[w]+') · '+(n.me?'참석해요':n.left+'자리 남음')}
+    box.innerHTML='';box.appendChild(h('a',{class:'mo-row',href:'/moim/',onclick:function(){track('moim_enter',{from:'story'})}},[h('span',null,[h('b',{text:'여행 이야기 모임'}),h('small',{text:L.length?t:'정모를 열면 여기에 보여요'})]),h('i',{'aria-hidden':'true',text:'›'})]))}
+  if(MO)return draw();
+  meReady.then(function(){return api('/moim')}).then(function(j){if(j&&j.data){MO=j;if(document.body.contains(box))draw()}}).catch(function(){});
 }
 function viewList(q){
   if(!q.get('mine'))return viewBrowse(q);
@@ -539,7 +552,7 @@ function viewMe(){
   app.appendChild(h('p',{class:'lead',text:'내 글, 저장한 K링크, 내 정보와 권한을 한곳에서 관리해요.'}));
   // 프로필
   app.appendChild(h('section',{class:'sec'},[h('div',{class:'prof'},[ME.pic?h('img',{class:'av',src:ME.pic,alt:''}):h('span',{class:'av'}),h('div',null,[h('b',{text:ME.name}),h('small',{style:'color:var(--sub)',text:pv(ME.provider)+'로 가입'+(ME.joined?' · '+fmtDay(ME.joined):'')+(ME.admin?' · 관리자':'')})])]),
-    h('div',{class:'acts',style:'border-top:0;padding-top:0'},[link('/story/?write=1','btn brand sm',['이야기 쓰기']),link('/story/?nick=1','btn ghost sm',['닉네임 바꾸기']),h('button',{class:'btn ghost sm',onclick:function(){saveAuth(null);ME=null;toast('로그아웃했어요');location.href='/'}},['로그아웃'])])]));
+    h('div',{class:'acts',style:'border-top:0;padding-top:0'},[link('/story/?write=1','btn brand sm',['이야기 쓰기']),link('/story/?nick=1','btn ghost sm',['닉네임 바꾸기']),(ME.admin||ME.host)?h('a',{class:'btn ghost sm',href:'/moim/?manage=1'},['모임 관리']):null,h('button',{class:'btn ghost sm',onclick:function(){saveAuth(null);ME=null;toast('로그아웃했어요');location.href='/'}},['로그아웃'])])]));
   // 내 글
   var mine=h('section',{class:'sec',id:'my-posts'},[h('h2',{text:'내가 쓴 이야기'}),h('p',{class:'lead',text:'제목을 누르면 글을 볼 수 있어요. 고치거나 지울 수 있어요.'}),h('div',{class:'sk',style:'height:60px'})]);
   app.appendChild(mine);

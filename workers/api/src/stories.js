@@ -4,6 +4,7 @@
 // 표: public.stories, 사진: Storage 버킷 'stories'(공개 읽기). 쓰기는 모두 이 Worker가 비밀 키로 한다.
 // 로그인 확인: 사용자의 Supabase access token을 /auth/v1/user 로 확인한다.
 
+import { moimDrop, moimNick } from './moim.js';
 const POST_DAY_LIMIT = 5, PHOTO_DAY_LIMIT = 30, MAX_PHOTO = 1048576;
 const LIST_COLS = 'id,title,region,author,author_pic,photos,views,created_at,status';
 const noPic = (rows, viewer) => { if (!viewer) rows.forEach(r => { r.author_pic = null; }); return rows; };   // 비회원에게는 닉네임만
@@ -11,7 +12,8 @@ const noPic = (rows, viewer) => { if (!viewer) rows.forEach(r => { r.author_pic 
 const base = env => env.SUPABASE_URL.replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
 const hdr = (env, extra = {}) => ({ apikey: env.SUPABASE_SECRET_KEY, Authorization: 'Bearer ' + env.SUPABASE_SECRET_KEY, ...extra });
 
-async function me(req, env) {
+const BOSS = /(운영자|관리자|어라운드툴|aroundtool|admin)/i;   // 운영자 사칭 낱말
+export async function me(req, env) {
   const a = req.headers.get('Authorization') || '';
   if (!/^Bearer [\w.-]{20,}$/.test(a)) return null;
   const r = await fetch(base(env) + '/auth/v1/user', { headers: { apikey: env.SUPABASE_SECRET_KEY, Authorization: a } });
@@ -21,11 +23,13 @@ async function me(req, env) {
   const m = u.user_metadata || {};
   const am = u.app_metadata || {};
   // 2026-12-14: 닉네임(app_metadata.nick)이 있으면 그것을 쓴다. 구글은 실명이 오므로 처음 로그인 때 닉네임을 정하게 한다(need_nick).
-  const name = String(am.nick || m.name || m.full_name || m.nickname || m.preferred_username || '여행자').slice(0, 30);
+  // 2026-12-29: 카카오는 프로필 이름이 그대로 오므로, 운영자로 보이는 이름이면 쓰지 않는다(안 보이는 글자를 끼워 넣은 것도).
+  const n0 = String(am.nick || m.name || m.full_name || m.nickname || m.preferred_username || '여행자').slice(0, 30);
+  const name = am.story_admin !== true && BOSS.test(n0.replace(/[\s\p{Cf}]/gu, '')) ? '여행자' : n0;
   const p0 = String(m.avatar_url || m.picture || '').replace(/^http:\/\//, 'https://');
   const pic = /^https:\/\/[^\s"'<>]+$/.test(p0) ? p0.slice(0, 300) : null;
   const provider = am.provider || 'kakao';
-  return { id: u.id, name, pic, joined: u.created_at || null, provider, providers: am.providers || [provider], nick: !!am.nick, need_nick: provider !== 'kakao' && !am.nick, email: !!u.email, admin: am.story_admin === true, travel: am.travel_type || null };
+  return { id: u.id, name, pic, joined: u.created_at || null, provider, providers: am.providers || [provider], nick: !!am.nick, need_nick: provider !== 'kakao' && !am.nick, email: !!u.email, admin: am.story_admin === true, host: am.moim_host === true, travel: am.travel_type || null };
 }
 
 const clean = (v, n) => (typeof v === 'string' ? v.replace(/\r\n/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, n) : '');
@@ -70,13 +74,14 @@ export async function stories(req, env, url, p, { json, sb, newId, cors }) {
     let b = {}; try { b = await req.json(); } catch (e) {}
     const nick = clean(b.nick, 40).replace(/\s+/g, ' ');
     if (!/^[가-힣A-Za-z0-9_ ]{2,12}$/.test(nick)) return json(req, { error: 'bad_nick' }, 400);
-    if (!u.admin && /(운영자|관리자|어라운드툴|aroundtool|admin)/i.test(nick.replace(/\s/g, ''))) return json(req, { error: 'reserved' }, 400);
+    if (!u.admin && BOSS.test(nick.replace(/\s/g, ''))) return json(req, { error: 'reserved' }, 400);
     const g = await fetch(base(env) + '/auth/v1/admin/users/' + u.id, { headers: hdr(env) });
     if (!g.ok) return json(req, { error: 'auth', status: g.status }, 502);
     const full = await g.json();
     const r = await fetch(base(env) + '/auth/v1/admin/users/' + u.id, { method: 'PUT', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ app_metadata: { ...(full.app_metadata || {}), nick } }) });
     if (!r.ok) return json(req, { error: 'auth', status: r.status }, 502);
     await sb(env, `stories?user_id=eq.${u.id}`, { method: 'PATCH', body: JSON.stringify({ author: nick }) });
+    if (!u.admin) try { await moimNick(env, sb, u.id, nick); } catch (e) {}   // 모임방에 보이는 이름도
     return json(req, { ok: true, nick });
   }
   // 2026-12-18 대표 지시: 회원의 MBTI 여행 성향 테스트 결과를 계정에 자동 저장(app_metadata.travel_type). 탈퇴하면 계정과 함께 지워진다.
@@ -111,7 +116,7 @@ export async function stories(req, env, url, p, { json, sb, newId, cors }) {
     const list = ((await r.json()).users || []).map(x => {
       const a = x.app_metadata || {}, m = x.user_metadata || {};
       return { id: x.id.slice(0, 8), name: String(a.nick || m.name || m.full_name || m.nickname || '여행자').slice(0, 30), provider: a.provider || 'kakao', providers: a.providers || [a.provider || 'kakao'],
-        joined: x.created_at || null, last: x.last_sign_in_at || null, admin: a.story_admin === true, me: x.id === u.id };
+        joined: x.created_at || null, last: x.last_sign_in_at || null, admin: a.story_admin === true, host: a.moim_host === true, me: x.id === u.id };
     }).sort((a, b) => (b.joined || '').localeCompare(a.joined || ''));
     return json(req, { data: list });
   }
@@ -281,6 +286,7 @@ export async function stories(req, env, url, p, { json, sb, newId, cors }) {
     const u = await me(req, env); if (!u) return json(req, { error: 'login' }, 401);
     let b = {}; try { b = await req.json(); } catch (e) {}
     if (b.confirm !== '탈퇴') return json(req, { error: 'confirm' }, 400);
+    try { await moimDrop(env, sb, u.id); } catch (e) { return json(req, { error: 'moim' }, 502); }   // 모임 참석·대화, 내가 연 모임방(moim.js). 지우지 못하면 계정도 남겨 두고 다시 하게 한다
     // 사진: stories/<user>/<날짜>/<파일>
     const ls = async prefix => { const r = await fetch(base(env) + '/storage/v1/object/list/stories', { method: 'POST', headers: hdr(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefix, limit: 1000 }) }); return r.ok ? r.json() : []; };
     const paths = [];

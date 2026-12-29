@@ -26,11 +26,12 @@ for fn in glob.glob(os.path.join(R, "scripts/story_admin/*.json")):
 _sn = [o for _, o in sorted(_sn, key=lambda y: y[0], reverse=True)]
 t = t.replace("/*SNAP*/[]", json.dumps(_sn, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 print("목록 담음", len(_sn))
-t = t.replace('<link rel="icon"', '<script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>\n'
+_ga = lambda x: x.replace('<link rel="icon"', '<script async src="https://www.googletagmanager.com/gtag/js?id=G-2LK65NYW74"></script>\n'
               "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LK65NYW74');</script>\n"
               '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P78J66BB"></script>\n'
               "<script>window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});</script>\n"
               '<link rel="icon"', 1)
+t = _ga(t)
 # 2026-12-22 위쪽 메뉴는 다른 카테고리와 같은 것을 쓴다: travel.html 의 헤더 + site.css 에서 헤더 규칙만 골라 넣음(다른 규칙은 섞이지 않게)
 _tv = open(os.path.join(R, "travel.html"), encoding="utf-8").read()
 _h = re.search(r'<header class="at-header".*?</header>', _tv, re.S).group(0)
@@ -61,6 +62,13 @@ t = t.replace("<!--AT_HEADER-->", _h).replace("/*AT_HEADER_CSS*/", _pick(_css))
 os.makedirs(os.path.join(R, "story"), exist_ok=True)
 open(os.path.join(R, "story/index.html"), "w", encoding="utf-8").write(t)
 print("story/index.html", len(t))
+# 2026-12-29 여행 이야기 모임(/moim/): 이야기와 같은 머리글·같은 로그인. 검색에는 나오지 않는다(noindex, 사이트맵에도 없음)
+_m = _ga(open(os.path.join(R, "scripts/moim_page.html"), encoding="utf-8").read())
+_c = '<li><span aria-current="page">이야기</span></li>'; assert _c in _h
+_m = _m.replace("<!--AT_HEADER-->", _h.replace(_c, '<li><a href="/story/">이야기</a></li><li><span aria-current="page">모임</span></li>')).replace("/*AT_HEADER_CSS*/", _pick(_css))
+os.makedirs(os.path.join(R, "moim"), exist_ok=True)
+open(os.path.join(R, "moim/index.html"), "w", encoding="utf-8").write(_m)
+print("moim/index.html", len(_m))
 # 마이페이지 '저장한 K링크'용 장소 이름표 (id → [이름, 지역])
 _k = open(os.path.join(R, "klink/app/data.js"), encoding="utf-8").read()
 _m = re.search(r'__PLACES__\s*=\s*(\[.*?\]);\s*(?:window|</script>|$)', _k, re.S)
