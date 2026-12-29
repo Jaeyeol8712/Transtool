@@ -5,7 +5,7 @@
   klink/way/<지역>-g.json 길 모양(누를 때만 받는다)
   klink/way/inter.json    국내 출발 도시 28곳과 지역 113곳 사이 자동차 시간(분)
 값은 앞 번호 < 뒤 번호인 짝만 한 줄로 늘어놓는다. 0 은 모름. 자료: © OpenStreetMap 기여자(ODbL), 높이 SRTM"""
-import glob, json, os, sys
+import glob, json, os, re, sys
 R = sys.argv[1]; T = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'); O = os.path.join(T, 'klink', 'way'); os.makedirs(O, exist_ok=True)
 W = lambda p, x: open(p, 'w', encoding='utf-8').write(json.dumps(x, ensure_ascii=False, separators=(',', ':')))
 B = os.path.join(T, 'scripts', 'klink', 'build'); KNOW = {p['id'] for f in ('places.json', 'shops.json') for p in json.load(open(os.path.join(B, f), encoding='utf-8'))}
@@ -20,8 +20,9 @@ def near(i, rg, la):
     """[역 [이름 ko,en,zh,ja, 종류, 미터], 화장실 미터, 주차 [미터, 유료 1·무료 0·모름 -1]]"""
     x = POI.get(i) or {}; o = [0, 0, 0]; s = (x.get('st') or [None])[0]
     if s and s[0] <= 1500:
-        t = s[1]; n = t.get('name', ''); en = t.get('name:en', ''); ko = t.get('name:ko') or ST.get(n) or ''
-        o[0] = [ko, en, t.get('name:zh') or t.get('name:zh-Hans') or '', t.get('name:ja') or '', n, t['t'], s[0]]
+        t = s[1]; n = t.get('name', ''); en = t.get('name:en', ''); ko = t.get('name:ko') or ST.get(n) or (n if re.search('[가-힣]', n) else '')
+        en = re.sub(r'^(?:[A-Z]{2}\d+[A-Z]? )+|\s*(?:Railway |MRT |BTS )?(?:Station|Stn)$', '', en); n = re.sub(r'^(?:[A-Z]{2}\d+[A-Z]? )+', '', n)
+        if len(n) > 1 and not re.fullmatch(r'[A-Z]{1,3}\d*', n): o[0] = [ko, en, t.get('name:zh') or t.get('name:zh-Hans') or '', t.get('name:ja') or '', n, t['t'], s[0]]
     w = (x.get('wc') or [None])[0]
     if w and w[0] <= 400: o[1] = max(10, w[0])
     P = [p for p in x.get('pk') or [] if p[0] <= 500]
