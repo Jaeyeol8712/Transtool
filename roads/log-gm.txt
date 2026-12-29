@@ -1,13 +1,14 @@
--rw-r--r-- 1 runner runner 5392149 Dec 29 01:32 american-oceania.osm.pbf
+-rw-r--r-- 1 runner runner 5392149 Dec 29 02:17 american-oceania.osm.pbf
+-rw-r--r-- 1 runner runner 3378309 Dec 29 02:17 american-oceania-a.osm.pbf
 total 3320
-drwxr-xr-x 4 runner root      4096 Dec 29 01:32 .
-drwxr-xr-x 3 root   root      4096 Dec 29 01:32 ..
--rw-r--r-- 1 runner runner 3378290 Dec 29 01:32 area.osm.pbf
--rw-r--r-- 1 runner runner     213 Dec 29 01:32 ex.json
-drwxr-xr-x 2 runner runner    4096 Dec 29 01:32 out
-drwxr-xr-x 3 runner runner    4096 Dec 29 01:32 pf
+drwxr-xr-x 4 runner root      4096 Dec 29 02:17 .
+drwxr-xr-x 3 root   root      4096 Dec 29 02:17 ..
+-rw-r--r-- 1 runner runner     343 Dec 29 02:17 area.geojson
+-rw-r--r-- 1 runner runner 3378290 Dec 29 02:17 area.osm.pbf
+drwxr-xr-x 2 runner runner    4096 Dec 29 02:17 out
+drwxr-xr-x 3 runner runner    4096 Dec 29 02:17 pf
 역 0 화장실 39 주차 896 이름 2950
 장소 35 이름 맞음 24
-guam 19 113
-saipan 19 103
-지역 2 216
+guam 19 168
+saipan 19 184
+지역 2 352
