@@ -1,0 +1,36 @@
+-rw-r--r-- 1 runner runner 37640837 Dec 29 02:03 beijing.osm.pbf
+-rw-r--r-- 1 runner runner 21052167 Dec 29 02:03 beijing-a.osm.pbf
+-rw-r--r-- 1 runner runner 26397014 Dec 29 02:04 shanghai.osm.pbf
+-rw-r--r-- 1 runner runner 15187110 Dec 29 02:04 shanghai-a.osm.pbf
+-rw-r--r-- 1 runner runner 73130348 Dec 29 02:05 shandong.osm.pbf
+-rw-r--r-- 1 runner runner 4276975 Dec 29 02:05 shandong-a.osm.pbf
+-rw-r--r-- 1 runner runner 52685585 Dec 29 02:05 hunan.osm.pbf
+-rw-r--r-- 1 runner runner 1041886 Dec 29 02:05 hunan-a.osm.pbf
+-rw-r--r-- 1 runner runner 38136986 Dec 29 02:05 hong-kong.osm.pbf
+-rw-r--r-- 1 runner runner 37090008 Dec 29 02:05 hong-kong-a.osm.pbf
+-rw-r--r-- 1 runner runner 2966334 Dec 29 02:05 macau.osm.pbf
+-rw-r--r-- 1 runner runner 2966230 Dec 29 02:05 macau-a.osm.pbf
+total 81396
+drwxr-xr-x 4 runner root       4096 Dec 29 02:05 .
+drwxr-xr-x 3 root   root       4096 Dec 29 02:03 ..
+-rw-r--r-- 1 runner runner     1608 Dec 29 02:05 area.geojson
+-rw-r--r-- 1 runner runner 83325960 Dec 29 02:05 area.osm.pbf
+drwxr-xr-x 2 runner runner     4096 Dec 29 02:03 out
+drwxr-xr-x 3 runner runner     4096 Dec 29 02:03 pf
+역 1792 화장실 5613 주차 14087 이름 297169
+장소 161 이름 맞음 148
+hongkong 58 1789
+macau 24 330
+shanghai 25 343
+qingdao 23 273
+zhangjiajie 17 123
+beijing 22 205
+xian 20 152
+hangzhou 20 153
+chengdu 21 136
+harbin 16 105
+kunming 16 67
+guilin 17 48
+xiamen 15 76
+dalian 15 91
+지역 14 3891
