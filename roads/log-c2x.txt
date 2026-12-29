@@ -1,0 +1,19 @@
+-rw-r--r-- 1 runner runner 92263574 Dec 29 02:18 zhejiang.osm.pbf
+-rw-r--r-- 1 runner runner 13774586 Dec 29 02:18 zhejiang-a.osm.pbf
+-rw-r--r-- 1 runner runner 57717293 Dec 29 02:18 guangxi.osm.pbf
+-rw-r--r-- 1 runner runner 6844241 Dec 29 02:18 guangxi-a.osm.pbf
+-rw-r--r-- 1 runner runner 37390717 Dec 29 02:19 heilongjiang.osm.pbf
+-rw-r--r-- 1 runner runner 2822824 Dec 29 02:19 heilongjiang-a.osm.pbf
+total 23020
+drwxr-xr-x 4 runner root       4096 Dec 29 02:19 .
+drwxr-xr-x 3 root   root       4096 Dec 29 02:17 ..
+-rw-r--r-- 1 runner runner      454 Dec 29 02:19 area.geojson
+-rw-r--r-- 1 runner runner 23548187 Dec 29 02:19 area.osm.pbf
+drwxr-xr-x 2 runner runner     4096 Dec 29 02:18 out
+drwxr-xr-x 3 runner runner     4096 Dec 29 02:18 pf
+역 519 화장실 578 주차 3262 이름 71515
+장소 50 이름 맞음 42
+hangzhou 20 176
+harbin 16 131
+guilin 17 69
+지역 3 376
