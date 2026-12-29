@@ -1,15 +1,20 @@
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1226 ms: Could not connect to server
-Traceback (most recent call last):
-  File "/home/runner/work/Transtool/Transtool/scripts/klink/roads/run.py", line 242, in <module>
-    {'pbf': pbf, 'poi': poi, 'way': way}[sys.argv[2]]()
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/home/runner/work/Transtool/Transtool/scripts/klink/roads/run.py", line 32, in pbf
-    n = u.split('/')[-1]; sh(f'curl -fsSL --retry 5 -o {n}.osm.pbf https://download.geofabrik.de/{u}-latest.osm.pbf && ls -la {n}.osm.pbf')
-                          ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Transtool/Transtool/scripts/klink/roads/run.py", line 14, in <lambda>
-    sh = lambda c: subprocess.run(c, shell=True, check=True)
-                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/subprocess.py", line 578, in run
-    raise CalledProcessError(retcode, process.args,
-                             output=stdout, stderr=stderr)
-subprocess.CalledProcessError: Command 'curl -fsSL --retry 5 -o philippines.osm.pbf https://download.geofabrik.de/asia/philippines-latest.osm.pbf && ls -la philippines.osm.pbf' returned non-zero exit status 7.
+-rw-r--r-- 1 runner runner 617960798 Dec 29 01:55 philippines.osm.pbf
+-rw-r--r-- 1 runner runner 119964876 Dec 29 01:55 philippines-a.osm.pbf
+total 117176
+drwxr-xr-x 4 runner root        4096 Dec 29 01:55 .
+drwxr-xr-x 3 root   root        4096 Dec 29 01:53 ..
+-rw-r--r-- 1 runner runner       920 Dec 29 01:55 area.geojson
+-rw-r--r-- 1 runner runner 119964857 Dec 29 01:55 area.osm.pbf
+drwxr-xr-x 2 runner runner      4096 Dec 29 01:53 out
+drwxr-xr-x 3 runner runner      4096 Dec 29 01:53 pf
+역 156 화장실 1122 주차 12511 이름 183782
+장소 124 이름 맞음 107
+cebu 35 257
+bohol 16 21
+clark 15 68
+boracay 16 159
+manila 23 242
+elnido 17 69
+siargao 14 35
+puertoprincesa 14 48
+지역 8 899
