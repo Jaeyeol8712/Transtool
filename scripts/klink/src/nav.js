@@ -69,7 +69,7 @@ window.addEventListener('popstate', () => {
 {
   let m = null;
   document.addEventListener('touchstart', e => { m = null; const md = e.target.closest && e.target.closest('.scrim .modal'); if (!md) return;
-    if (md.scrollTop > 0 && !e.target.closest('.grab2')) return; if (e.target.closest('input, textarea, select, .k-trows, .k-nl')) { if (!e.target.closest('.grab2')) return; }
+    if (md.scrollTop > 0 && !e.target.closest('.grab2')) return; if (e.target.closest('.t6-days .g')) return; if (e.target.closest('input, textarea, select, .k-trows, .k-nl')) { if (!e.target.closest('.grab2')) return; }
     m = { md, y: e.touches[0].clientY, t: Date.now(), on: false }; }, { passive: true });
   document.addEventListener('touchmove', e => { if (!m) return; const dy = e.touches[0].clientY - m.y;
     if (!m.on) { if (dy < -4) { m = null; return; } if (dy < 10) return; m.on = true; m.md.style.transition = 'none'; }
