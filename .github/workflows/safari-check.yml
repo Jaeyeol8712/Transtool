@@ -1,0 +1,32 @@
+name: 아이폰 사파리 시험
+
+# 2026-12-29 대표 컨펌 U32: 화면을 올릴 때마다 사파리(WebKit)로 scripts/test/smoke.mjs 를 돌린다. 사이트에는 아무것도 쓰지 않는다. 틀린 것은 이 작업의 표시(annotation)에 남는다.
+on:
+  push:
+    branches: [main, safari-run]
+    paths: ["klink/app/**", "klink/index.html", "assets/*.js", "assets/*.css", "scripts/test/smoke.mjs", ".github/workflows/safari-check.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: safari-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  safari:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 준비
+        run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y > /dev/null && npm i --no-save playwright@1 > /dev/null && npx playwright install --with-deps webkit > /dev/null
+      - name: 시험
+        run: |
+          python3 -m http.server 8770 > /dev/null 2>&1 &
+          sleep 2
+          NODE_PATH=/tmp/pw/node_modules BROWSER=webkit BASE=http://localhost:8770 node scripts/test/smoke.mjs | tee /tmp/r.txt
+      - name: 요약
+        if: always()
+        run: tail -60 /tmp/r.txt >> $GITHUB_STEP_SUMMARY || true
