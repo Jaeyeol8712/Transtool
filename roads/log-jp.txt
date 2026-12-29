@@ -1,1 +1,67 @@
--rw-r--r-- 1 runner runner 190606309 Dec 29 01:39 hokkaido.osm.pbf
+-rw-r--r-- 1 runner runner 190606309 Dec 29 01:40 hokkaido.osm.pbf
+-rw-r--r-- 1 runner runner 42986439 Dec 29 01:40 hokkaido-a.osm.pbf
+-rw-r--r-- 1 runner runner 315266991 Dec 29 01:41 tohoku.osm.pbf
+-rw-r--r-- 1 runner runner 44883208 Dec 29 01:41 tohoku-a.osm.pbf
+-rw-r--r-- 1 runner runner 534106766 Dec 29 01:43 kanto.osm.pbf
+-rw-r--r-- 1 runner runner 412568422 Dec 29 01:43 kanto-a.osm.pbf
+-rw-r--r-- 1 runner runner 526620795 Dec 29 01:44 chubu.osm.pbf
+-rw-r--r-- 1 runner runner 337804145 Dec 29 01:44 chubu-a.osm.pbf
+-rw-r--r-- 1 runner runner 359023729 Dec 29 01:45 kansai.osm.pbf
+-rw-r--r-- 1 runner runner 254737772 Dec 29 01:46 kansai-a.osm.pbf
+-rw-r--r-- 1 runner runner 240227256 Dec 29 01:46 chugoku.osm.pbf
+-rw-r--r-- 1 runner runner 84791468 Dec 29 01:46 chugoku-a.osm.pbf
+-rw-r--r-- 1 runner runner 93682657 Dec 29 01:46 shikoku.osm.pbf
+-rw-r--r-- 1 runner runner 65337898 Dec 29 01:47 shikoku-a.osm.pbf
+-rw-r--r-- 1 runner runner 321059589 Dec 29 01:47 kyushu.osm.pbf
+-rw-r--r-- 1 runner runner 204277473 Dec 29 01:47 kyushu-a.osm.pbf
+total 1426532
+drwxr-xr-x 4 runner root         4096 Dec 29 01:48 .
+drwxr-xr-x 3 root   root         4096 Dec 29 01:39 ..
+-rw-r--r-- 1 runner runner       3404 Dec 29 01:47 area.geojson
+-rw-r--r-- 1 runner runner 1460744060 Dec 29 01:48 area.osm.pbf
+drwxr-xr-x 2 runner runner       4096 Dec 29 01:39 out
+drwxr-xr-x 3 runner runner       4096 Dec 29 01:39 pf
+역 5760 화장실 29523 주차 577732 이름 1934364
+장소 907 이름 맞음 795
+못 받음 http://127.0.0.1:5001/table/v1/driving/139.76710,35.68120;139.79670,35.71480;139.79640,35.71180;139.77450,35.71480;139.7 [Errno 104] Connection reset by peer
+못 받음 http://127.0.0.1:5002/table/v1/foot/139.76710,35.68120;139.79670,35.71480;139.79640,35.71180;139.77450,35.71480;139.7745 [Errno 104] Connection reset by peer
+tokyo 72 0
+못 받음 http://127.0.0.1:5001/table/v1/driving/135.50230,34.69370;135.50130,34.66870;135.50100,34.67300;135.50630,34.66540;135.5 [Errno 104] Connection reset by peer
+osaka 57 258
+kyoto 68 1970
+fukuoka 51 1086
+sapporo 40 362
+okinawa 48 228
+nagoya 26 202
+hakodate 20 205
+beppu 20 166
+matsuyama 21 220
+kagoshima 22 172
+shizuoka 24 62
+takamatsu 21 79
+nagasaki 22 248
+hiroshima 22 177
+kobe 24 262
+hakone 21 218
+nara 22 326
+kanazawa 22 370
+kumamoto 21 131
+yokohama 23 326
+miyakojima 19 43
+sendai 22 144
+yufuin 16 172
+takayama 20 118
+miyazaki 19 39
+shimonoseki 18 151
+karuizawa 18 122
+kitakyushu 17 72
+aomori 15 30
+shirahama 13 49
+tokushima 16 40
+kochi 16 84
+matsumoto 15 43
+okayama 16 34
+toyama 15 49
+niigata 15 48
+ise 16 46
+지역 38 8352
