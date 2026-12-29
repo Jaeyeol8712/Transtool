@@ -1,0 +1,23 @@
+name: K링크 고른 사진 받기 (손으로 돌림)
+
+# 2026-12-29 C18. data-run 가지의 photo-queue.json 을 바꾸면 돈다. 결과는 klink-data 가지에 보통 올리기로 더한다.
+on:
+  push:
+    branches: [data-run]
+    paths: ["scripts/klink/roads/photo-queue.json"]
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      WORK: /tmp/w
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow && git fetch -q --depth 1 origin klink-data && mkdir -p /tmp/w/out && timeout 80m python3 scripts/klink/roads/photos.py
+      - if: always()
+        run: bash scripts/klink/roads/save.sh photos /tmp/w/out "고른 사진"
