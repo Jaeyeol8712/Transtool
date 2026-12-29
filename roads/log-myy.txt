@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/runner/work/Transtool/Transtool/scripts/klink/roads/run.py", line 239, in <module>
+    {'pbf': pbf, 'poi': poi, 'way': way}[sys.argv[2]]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/Transtool/Transtool/scripts/klink/roads/run.py", line 32, in pbf
+    for u in SRC[G]:
+             ~~~^^^
+KeyError: 'myy'
