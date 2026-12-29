@@ -43,7 +43,7 @@ jobs:
       - name: 준비
         run: |
           sudo mkdir -p /mnt/w && sudo chown $USER /mnt/w && mkdir -p /mnt/w/out
-          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool && pip install --quiet shapely
           docker pull -q osrm/osrm-backend:v5.25.0
           mkdir -p /mnt/w/pf && docker run --rm -v /mnt/w/pf:/o osrm/osrm-backend:v5.25.0 sh -c 'cp -r /opt/car.lua /opt/foot.lua /opt/lib /o/'
           sudo chown -R $USER /mnt/w/pf && sed -i -E 's/^( *)ferry *= *5,?/\1/' /mnt/w/pf/car.lua /mnt/w/pf/foot.lua && grep -n "ferry" /mnt/w/pf/*.lua | head || true

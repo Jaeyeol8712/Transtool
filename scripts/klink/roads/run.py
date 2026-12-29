@@ -30,14 +30,10 @@ def pbf():
     os.chdir(W); parts = []
     for u in SRC[G]:
         n = u.split('/')[-1]; sh(f'curl -fsSL --retry 5 -o {n}.osm.pbf https://download.geofabrik.de/{u}-latest.osm.pbf && ls -la {n}.osm.pbf')
-        info = json.loads(subprocess.run(['osmium', 'fileinfo', '-j', n + '.osm.pbf'], capture_output=True, text=True).stdout); bb = (info['header'].get('boxes') or [[-180, -90, 180, 90]])[0]
-        E = []
-        for i, b in enumerate(boxes()):
-            if b[2] < bb[0] or b[0] > bb[2] or b[3] < bb[1] or b[1] > bb[3]: continue
-            E.append({'output': f'{n}-{i}.osm.pbf', 'bbox': b})
-        for k in range(0, len(E), 40):
-            json.dump({'directory': W, 'extracts': E[k:k + 40]}, open('ex.json', 'w')); sh(f'osmium extract -c ex.json -s complete_ways --overwrite {n}.osm.pbf')
-        parts += [e['output'] for e in E]
+        from shapely.geometry import box, mapping   # 상자가 겹치면 하나로 합쳐 한 번에 자른다(상자마다 따로 자르면 메모리가 모자람)
+        from shapely.ops import unary_union
+        u_ = unary_union([box(*b) for b in boxes()]); g_ = mapping(u_ if u_.geom_type == 'MultiPolygon' else __import__('shapely.geometry', fromlist=['MultiPolygon']).MultiPolygon([u_]))
+        json.dump({'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'properties': {}, 'geometry': g_}]}, open('area.geojson', 'w')); sh(f'osmium extract -p area.geojson -s complete_ways --overwrite -o {n}-a.osm.pbf {n}.osm.pbf && ls -la {n}-a.osm.pbf'); parts.append(n + '-a.osm.pbf')
         if G != 'kr': os.remove(n + '.osm.pbf')
     sh('osmium merge --overwrite -o area.osm.pbf ' + ' '.join(parts)); sh('rm -f ' + ' '.join(parts) + '; ls -la')
 
