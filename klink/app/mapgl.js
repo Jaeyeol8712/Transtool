@@ -48,7 +48,7 @@ const MapGL = (() => {
       else if (l.type === 'line' && /motorway|trunk/.test(id) && !/casing/.test(id)) set(id, 'line-color', '#FBE3A6');
       else if (l.type === 'line' && /road|highway|bridge|tunnel|street|primary|secondary|tertiary|minor|service/.test(id) && !/rail|transit/.test(id)) set(id, 'line-color', '#FFFFFF');
       else if (l.type === 'line' && /boundary|admin/.test(id)) set(id, 'line-color', '#B8BFCC');
-      else if (l.type === 'symbol') { set(id, 'text-color', /water|ocean|sea|lake/.test(id) ? '#6F98C8' : '#7B8396'); set(id, 'text-halo-color', 'rgba(255,255,255,.9)'); }
+      else if (l.type === 'symbol') { set(id, 'text-color', /water|ocean|sea|lake/.test(id) ? '#2F5F96' : '#596275'); set(id, 'text-halo-color', 'rgba(255,255,255,.9)'); }
     }
   }
   function addLayers(inst) {
