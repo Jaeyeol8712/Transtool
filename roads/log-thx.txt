@@ -1,0 +1,15 @@
+-rw-r--r-- 1 runner runner 332286535 Dec 29 02:21 thailand.osm.pbf
+-rw-r--r-- 1 runner runner 17171445 Dec 29 02:22 thailand-a.osm.pbf
+total 16792
+drwxr-xr-x 4 runner root       4096 Dec 29 02:22 .
+drwxr-xr-x 3 root   root       4096 Dec 29 02:20 ..
+-rw-r--r-- 1 runner runner      428 Dec 29 02:21 area.geojson
+-rw-r--r-- 1 runner runner 17171426 Dec 29 02:22 area.osm.pbf
+drwxr-xr-x 2 runner runner     4096 Dec 29 02:20 out
+drwxr-xr-x 3 runner runner     4096 Dec 29 02:20 pf
+역 9 화장실 555 주차 2236 이름 25913
+장소 51 이름 맞음 39
+chiangmai 26 318
+samui 18 143
+sukhothai 14 79
+지역 3 540
