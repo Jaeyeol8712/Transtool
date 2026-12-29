@@ -219,11 +219,11 @@ def way():
                 if k < .03: continue
                 f = o['foot'][i][j]
                 if f and f <= 2600: job.append((i, j, 'f'))
-                if o['car'][i][j] and (k <= 9 or leg) and not (f and f < 500): job.append((i, j, 'c'))
+                if o['car'][i][j] and (k <= 45 or leg) and not (f and f < 500): job.append((i, j, 'c'))
         def one(t):
             i, j, m = t; d = get(f'http://127.0.0.1:{5001 if m == "c" else 5002}/route/v1/{"driving" if m == "c" else "foot"}/{A[i][1]:.5f},{A[i][0]:.5f};{A[j][1]:.5f},{A[j][0]:.5f}?overview=full&geometries=polyline')
             if d.get('code') != 'Ok': return None
-            L = dec(d['routes'][0]['geometry']); return t, enc(simp(L, 5 if m == 'f' else 14)), (climb(L) if m == 'f' and len(L) > 1 else None)
+            L = dec(d['routes'][0]['geometry']); return t, enc(simp(L, 5 if m == 'f' else 14 if hav(*A[i], *A[j]) <= 9 else 45)), (climb(L) if m == 'f' and len(L) > 1 else None)
         with ThreadPoolExecutor(8) as ex:
             for x in ex.map(one, job):
                 if x: o['geo'].setdefault(f'{N[x[0][0]][0]}~{N[x[0][1]][0]}', {})[x[0][2]] = [x[1], x[2]] if x[2] else [x[1]]
