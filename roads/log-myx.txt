@@ -1,0 +1,20 @@
+-rw-r--r-- 1 runner runner 255702924 Dec 29 02:19 malaysia-singapore-brunei.osm.pbf
+-rw-r--r-- 1 runner runner 36660136 Dec 29 02:19 malaysia-singapore-brunei-a.osm.pbf
+-rw-r--r-- 1 runner runner 178030469 Dec 29 02:20 nusa-tenggara.osm.pbf
+-rw-r--r-- 1 runner runner 34832961 Dec 29 02:20 nusa-tenggara-a.osm.pbf
+total 70376
+drwxr-xr-x 4 runner root       4096 Dec 29 02:21 .
+drwxr-xr-x 3 root   root       4096 Dec 29 02:17 ..
+-rw-r--r-- 1 runner runner      730 Dec 29 02:20 area.geojson
+-rw-r--r-- 1 runner runner 72042172 Dec 29 02:21 area.osm.pbf
+drwxr-xr-x 2 runner runner     4096 Dec 29 02:18 out
+drwxr-xr-x 3 runner runner     4096 Dec 29 02:18 pf
+역 484 화장실 1204 주차 8984 이름 89243
+장소 120 이름 맞음 104
+singapore 46 1257
+langkawi 18 147
+malacca 18 192
+lombok 17 72
+labuanbajo 15 73
+ipoh 17 145
+지역 6 1886
