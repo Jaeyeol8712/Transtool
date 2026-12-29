@@ -635,6 +635,7 @@ function legBetween(a, b, r) {
 function legRaw(a, b, r) {
   const km = hav(a, b);
   if (km < 0.05) return { mode: 'walk', min: 0, km: 0, cost: 0 };
+  if (km > 40 && inCar(r) && a && b && a.r && b.r && a.r !== b.r) { const m = carMin(a, b); return { mode: 'own', min: m, km, cost: 0 }; }   /* 12-29 K119: 가는 길에 들른 곳에서 여행지까지는 고속도로로 */
   if (km > 0.9 && inCar(r)) return { mode: 'own', min: km < 22 ? Math.round(6 + km * 1.3 * 1.9) : Math.round(10 + km * 1.3 * 1.25), km, cost: 0 };   /* 12-27 K75: 차로 간 여행은 여행지 안에서도 차로. 기름값·주차비는 직접 넣는다 */
   if (km > 0.35 && km <= 0.9 && S.trip.easy) return { mode: 'taxi', min: Math.round(5 + km * 1.3 * 1.9), km, cost: 4800, group: true };   /* 12-28 K85 덜 걷기 */
   if (km <= 0.9) return { mode: 'walk', min: Math.max(4, Math.round(km * 1.25 / 4.5 * 60)), km, cost: 0 };

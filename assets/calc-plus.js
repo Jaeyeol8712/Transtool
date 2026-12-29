@@ -76,7 +76,7 @@ window.atCalcPlus = function (C) {
   C.out().forEach(function (r) { new MutationObserver(function (l) { if (l.some(function (m) { return !holder.contains(m.target) && !C.tail.contains(m.target); })) upd(); }).observe(r, { childList: true, subtree: true, characterData: true }); });
   graph();
   /* 2026-12-29 E26~E29 밀어 보기·그림 저장·다음 계산기로·표에서 내 값 */
-  var ns = doc.createElement('script'); ns.src = '/assets/calc-next.js?v=1229'; ns.async = true; ns.onload = function () { try { next = window.atCalcNext(C, holder, { ev: ev, man: man }); window.__calcNext = next; } catch (e) { console.error(e); } }; doc.head.appendChild(ns);
+  var ns = doc.createElement('script'); ns.src = '/assets/calc-next.js?v=1229b'; ns.async = true; ns.onload = function () { try { next = window.atCalcNext(C, holder, { ev: ev, man: man }); window.__calcNext = next; } catch (e) { console.error(e); } }; doc.head.appendChild(ns);
   /* 2026-12-28 E20~E24 엑셀·모아 보기·푼 과정·모을 돈: 있는 쪽에서만 받는다 */
   if (C.cost || /^(loan|car_installment|card_installment|savings|compound|deposit_interest|severance|acquisition_tax|kerosene_heating_cost|gas_bill|fuel_economy|electricity_bill|heater_electricity_cost|discount_rate|stock_average_price|jeonwolse_conversion|wind_chill|apartment_fee_per_area|jeonse_loan_interest|savings_goal_monthly|brokerage_fee|percent)$/.test(pg)) { var ms = doc.createElement('script'); ms.src = '/assets/calc-more.js?v=1228'; ms.async = true; ms.onload = function () { try { more = window.atCalcMore(C, holder, { pg: pg, $: $, v: v, won: won, man: man, ev: ev }); window.__calcMore = more; } catch (e) { console.error(e); } }; doc.head.appendChild(ms); }
 };

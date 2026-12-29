@@ -515,7 +515,7 @@
     if (!PRIV && box.querySelector('input,select')) { var nt = document.createElement('small'); nt.textContent = '보내는 링크에는 넣은 값이 담겨요'; tail.appendChild(nt); }
     var r = out().pop(); if (app) r.appendChild(tail); else r.insertAdjacentElement('afterend', tail);
     /* 2026-12-28 E17~E19 그림·견주기·거꾸로: 처음 계산한 뒤에만 받는다 */
-    if (!PRIV && !/\/embed\//.test(location.pathname) && box.querySelector('input,select')) { var cs = document.createElement('script'); cs.src = '/assets/calc-plus.js?v=1229'; cs.async = true; cs.onload = function () { try { window.atCalcPlus({ box: box, tail: tail, out: out, lines: lines, press: press, btns: btns.filter(seen), labelOf: labelOf, app: app, given: given, cost: TRIP && /budget|travel|trip/.test(location.pathname) && !/cash_amount|budget_left/.test(location.pathname) ? cost : null }); } catch (e) { console.error(e); } }; document.head.appendChild(cs); }
+    if (!PRIV && !/\/embed\//.test(location.pathname) && box.querySelector('input,select')) { var cs = document.createElement('script'); cs.src = '/assets/calc-plus.js?v=1229b'; cs.async = true; cs.onload = function () { try { window.atCalcPlus({ box: box, tail: tail, out: out, lines: lines, press: press, btns: btns.filter(seen), labelOf: labelOf, app: app, given: given, cost: TRIP && /budget|travel|trip/.test(location.pathname) && !/cash_amount|budget_left/.test(location.pathname) ? cost : null }); } catch (e) { console.error(e); } }; document.head.appendChild(cs); }
   };
   /* 2026-12-28 C10: 아주 큰 값을 넣으면 'NaN원·∞원'이 나오던 것 — 결과를 가리고 이유를 알려 준다 */
   var huge = function () { var bad = /NaN|Infinity|∞/.test(out().map(function (r) { return r.textContent; }).join(' ')), p = box.querySelector('.at-huge'); if (!bad) { if (p) p.remove(); [].forEach.call(box.querySelectorAll('.at-hide'), function (r) { r.classList.remove('at-hide'); }); return false; }
@@ -700,6 +700,10 @@
       q('.n').addEventListener('click', next); q('.p').addEventListener('click', function () { put(); var j = i - 1; while (j > 0 && !seen(must[j])) j--; i = Math.max(0, j); draw(); }); draw(); if (window.gtag) gtag('event', 'calc_step_open', { calc: location.pathname });
     });
   })();
+  /* 2026-12-29 대표 컨펌 E30 한 줄로 넣기: 목록(scripts/line_pages.json)에 있는 계산기만. 누를 때 calc-line.js 를 받는다 */
+  (function () { if (!box.hasAttribute('data-line')) return; box.removeAttribute('data-line'); var p = document.createElement('p'); p.className = 'at-ask at-line'; p.innerHTML = '<span>숫자를 이어서 적어도 돼요</span><button type="button">한 줄로 넣기</button>'; box.insertAdjacentElement('afterbegin', p);
+    var go = function () { atLine.open(box, function (left) { left = left.filter(seen).filter(function (x) { return !/선택|없으면|비우|비움/.test((x.labels && x.labels[0] ? x.labels[0].textContent : '') + x.placeholder); }); if (left.length) { left[0].focus(); return; } var b = btns.filter(seen)[0]; if (b && !app) b.click(); }); };
+    p.querySelector('button').addEventListener('click', function () { if (window.atLine) { go(); return; } var s = document.createElement('script'); s.src = '/assets/calc-line.js?v=1229b'; s.onload = go; document.head.appendChild(s); }); })();
 })();
 
 /* 2026-12-23 대표 컨펌 E6: 계산기 목록 맨 위에 이 기기에서 최근 쓴 계산기 3개 */
@@ -801,6 +805,9 @@
   /* 2026-12-29 F47 글 읽어 주기: 계산기·추천 글은 빼고, 누를 때 바로 받는다 */
   if (window.speechSynthesis && window.SpeechSynthesisUtterance && !doc.querySelector('.at-tool') && !/^\/shop-/.test(path)) btn('글 읽어 주기', '듣기', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h3l4 3.5v-11L8 10zM15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg>', function () {
     if (window.atRead) { if (atRead.tts()) atRead.stop(); else atRead.say(); } else { window.atReadGo = 1; if (window.atReadLoad) atReadLoad(); } });
+  /* 2026-12-29 F54 핵심만 보기: 긴 글에만. 누를 때 받아서 표와 답만 남긴다(read-more.js) */
+  { var mn = doc.querySelector('main'); if (mn && !doc.querySelector('.at-tool') && mn.querySelectorAll('h2').length > 2 && mn.textContent.replace(/\s+/g, ' ').length > 2600) btn('핵심만 보기', '핵심만', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 11h8M5 16h11M18 11v6M15.5 14.5L18 17l2.5-2.5"/></svg>', function () {
+    if (window.atCore) atCore.set(!atCore.on()); else { window.atCoreGo = 1; if (window.atReadLoad) atReadLoad(); } }).className = 'at-core'; }
   crumb.appendChild(box);
 
   /* 2026-12-24 F15: 글 끝에 '틀린 정보 알리기' — 메일 제목에 글 이름과 주소를 채워 준다 */
@@ -827,7 +834,7 @@
 /* 2026-12-29 F45~F52 글 읽기 도구(장소 카드·원으로 보기·읽어 주기·목차·오늘 여는 곳·달력·사진 크게): 글이 다 뜬 뒤에 받는다. 추천 글과 목록 쪽에서는 받지 않는다. 계산기는 사진과 날짜만 */
 (function () {
   var p = location.pathname; if (!document.querySelector('.at-crumb') || !document.querySelector('main, article') || document.body.classList.contains('hub2') || /^\/(shop-|klink|embed|story|index|search|404|sitemap|about|privacy|terms|contact|editorial)/.test(p) || p === '/') return;
-  var on = 0; window.atReadLoad = function () { if (on) return; on = 1; var s = document.createElement('script'); s.src = '/assets/read-plus.js?v=1229'; s.async = true; document.head.appendChild(s); };
+  var on = 0; window.atReadLoad = function () { if (on) return; on = 1; var s = document.createElement('script'); s.src = '/assets/read-plus.js?v=1229b'; s.async = true; document.head.appendChild(s); };
   var go = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(window.atReadLoad, { timeout: 2500 }); };
   if (document.readyState === 'complete') go(); else addEventListener('load', go);
 })();
