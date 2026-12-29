@@ -552,12 +552,17 @@ def focusable_tables(s):
                        % (m.group(1), m.group(2)), s)
 
 
-def short_desc(d, n=40):
-    """설명 첫 문장만, 길면 단어 단위로 자르기."""
-    first = re.split(r"(?<=[다요])\.\s", d.strip(), maxsplit=1)[0].rstrip(".")
-    if len(first) <= n:
-        return first + "."
-    return first[:n].rsplit(" ", 1)[0] + "…"
+def whole_desc(d, n=90):
+    """목록 설명: '…'로 자르지 않고 온전한 문장만 (2026-12-29). 길면 괄호 속을 빼고, 그래도 길면 첫 문장만."""
+    S = re.split(r"(?<=[다요]\.)\s+", d.strip())
+    if len(S[0]) > n:
+        S[0] = re.sub(r"\s*\((?:[^()]|\([^()]*\))*\)", "", S[0])
+    out = S[0]
+    for x in S[1:]:
+        if len(out) + 1 + len(x) > n:
+            break
+        out += " " + x
+    return out
 
 
 def strip_tags(s):
@@ -3485,7 +3490,7 @@ def build_qguide(p):
     secs = "".join(parts)
     tool_btns = "".join(
         f'<a class="at-guide-tool" href="/{s}.html"><b>{esc(PAGES[s + ".html"]["name"])}{"" if "계산" in PAGES[s + ".html"]["name"] or "검사" in PAGES[s + ".html"]["name"] else " 계산기"}</b>'
-        f'<span>{esc(short_desc(PAGES[s + ".html"]["desc"]))}</span></a>'
+        '</a>'   # 2026-12-29 대표 '심플하게': 설명이 '…'로 잘려 뜻이 끊기던 것 → 이름만
         for s in g.get("tools", []) if s + ".html" in PAGES)
     src = "".join(f'<li><a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(n)}</a></li>' for n, u in g.get("sources", []))
     pool = sorted((x for x in GUIDES if x is not g), key=lambda x: (len(set(x.get("tools", [])) & set(g.get("tools", []))), x.get("date", "")), reverse=True)[:6]
@@ -3904,7 +3909,7 @@ def build_gu_hub(p):
                                           "address": {"@type": "PostalAddress", "addressRegion": p["region_name"], "addressLocality": p["gu"], "addressCountry": "KR"}}})
         else:
             li = f'<li><a href="/{q["file"]}"><span class="t">{esc(q["title"])}</span></a></li>'
-        desc = q["desc"][:90] + ("…" if len(q["desc"]) > 90 else "")
+        desc = whole_desc(q["desc"])
         cnt = f'<span class="c">{q["count"]}곳</span>' if q["count"] else ""
         if merged:
             blocks.append(f'<section class="at-gu-cat" id="c{k}"><h2>{esc(q["cat"])}{cnt}</h2>{merged_entries(q["file"])}</section>')

@@ -368,7 +368,7 @@ function v3CalM() { if (S.ui.calM != null) return S.ui.calM; const t0 = ymd(new 
 ACT.v3CalView = v => { S.ui.myView = v; persist(); renderPanel(); };
 
 /* ---------- 위쪽 줄(모든 K링크 화면 같은 자리): 로고 › K링크 · 로그인/닉네임 · 언어 (2026-12-19 대표) ---------- */
-const K3_LOGIN = { ko: '로그인 · 가입', en: 'Log in · Sign up', zh: '登录 · 注册', ja: 'ログイン · 登録' };
+const K3_LOGIN = { ko: '로그인 · 가입', en: 'Log in', zh: '登录', ja: 'ログイン' };   /* 12-29 좁은 화면에서 로고 옆 글자와 붙던 것 */
 function k3Top() {
   const kl = document.getElementById('k3kl'); if (kl) kl.textContent = (VT().brand || T.brand);
   const ac = document.getElementById('k3acct');
@@ -447,7 +447,7 @@ const HINT_NOW = {};
 function hintOnce(k) {
   if (HINT_NOW[k]) return Date.now() - HINT_NOW[k] < 6000; let m = {}; try { m = JSON.parse(localStorage.getItem('klink-hint') || '{}') || {}; } catch (e) {}
   if (m[k]) { HINT_NOW[k] = 1; return false; } HINT_NOW[k] = Date.now(); m[k] = 1; try { localStorage.setItem('klink-hint', JSON.stringify(m)); } catch (e) {} return true; }
-const PSW = () => ({ ko: ['정한 일정', MEMBER ? '자동 저장됨' : '이 창에 저장됨', '공유', '정한 일정 · 수정하기', '', '이 일정으로 정하기', ''], en: ['Confirmed', 'Draft', 'Share', 'Confirmed · Edit', 'Save draft', 'Confirm plan', 'Drafts save automatically'], zh: ['已确定', '草稿', '分享', '已确定 · 修改', '保存草稿', '确定行程', '草稿会自动保存'], ja: ['確定', '下書き', '共有', '確定済み · 編集', '下書き保存', '日程を確定', '下書きは自動で保存されます'] }[S.lang] || ['Confirmed', 'Draft', 'Share', 'Confirmed · Edit', 'Save draft', 'Confirm plan', 'Drafts save automatically']);
+const PSW = () => ({ ko: ['정한 일정', MEMBER ? '자동 저장됨' : '이 창에 저장됨', '공유', '수정하기', '', '이 일정으로 정하기', ''], en: ['Confirmed', 'Draft', 'Share', 'Edit', 'Save draft', 'Confirm plan', 'Drafts save automatically'], zh: ['已确定', '草稿', '分享', '修改', '保存草稿', '确定行程', '草稿会自动保存'], ja: ['確定', '下書き', '共有', '編集', '下書き保存', '日程を確定', '下書きは自動で保存されます'] }[S.lang] || ['Confirmed', 'Draft', 'Share', 'Edit', 'Save draft', 'Confirm plan', 'Drafts save automatically']);
 function v3Route() {
   const P = S.plan, ds = P.days, n = ds.length, i = clamp(S.ui.day, 0, n - 1), R = [...new Set(ds.map(d => d.r))];
   const dd = Math.round((toDate(ds[0].date) - toDate(ymd(new Date()))) / 864e5), [a, b] = v3Prep();
@@ -455,7 +455,8 @@ function v3Route() {
   /* 2026-12-29 대표 '사진 참고 오류': 날짜 줄과 상태 글이 겹치던 것. 제목 아래 한 줄에 차례로 놓아 겹칠 수 없게 하고, 저장 안내는 맨 아래 한 곳에서만 말한다 */
   const dl = dd >= 0 && !noDate(S.trip) ? (dd === 0 ? 'D-DAY' : 'D-' + dd) : '', tag = [P.fixed ? PSW()[0] : '', dl].filter(Boolean).join(' · ');
   const head = `<div class="v3-phd"><h1>${esc(R.map(rn).join(' · '))} ${esc(nn(n))}</h1><div class="ph-r"><button type="button" class="v3-when" data-act="trip" aria-label="${esc({ ko: '날짜·인원 바꾸기', zh: '更改日期和人数', ja: '日付・人数を変更' }[S.lang] || 'Change dates and people')}"><span>${noDate(S.trip) ? `<b>${esc(ND_T()[0])}</b>` : esc([...new Set([ds[0].date, ds[n - 1].date])].map(d => T.mdShort(toDate(d))).join(' – '))} · ${esc(T.ppl ? T.ppl(S.trip.people) : S.trip.people)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>${tag ? `<span class="dd${P.fixed ? ' on' : ''}">${esc(tag)}</span>` : ''}</div></div>`;
-  const L = { ko: ['일정', '경비', `준비물 ${a}/${b}`], en: ['Route', 'Budget', `Packing ${a}/${b}`], zh: ['路线', '费用', `清单 ${a}/${b}`], ja: ['ルート', '費用', `持ち物 ${a}/${b}`] }[S.lang] || ['Route', 'Budget', `Packing ${a}/${b}`];
+  const uv = (() => { try { return budgetCalc(P).used || 0; } catch (e) { return 0; } })(), wan = String(Math.round(uv / 1000) / 10), bu = !uv ? '' : ' ' + (ko ? manShort(uv) : S.lang === 'zh' || S.lang === 'ja' ? `₩${wan}万` : uv >= 1e6 ? `₩${(uv / 1e6).toFixed(2)}M` : `₩${Math.round(uv / 1000)}K`);   /* 2026-12-29 합계는 탭 이름에 한 번만 */
+  const L = { ko: ['일정', `경비${bu}`, `준비물 ${a}/${b}`], en: ['Route', `Budget${bu}`, `Packing ${a}/${b}`], zh: ['路线', `费用${bu}`, `清单 ${a}/${b}`], ja: ['ルート', `費用${bu}`, `持ち物 ${a}/${b}`] }[S.lang] || ['Route', `Budget${bu}`, `Packing ${a}/${b}`];
   const bar = `<div class="v3-pseg" role="tablist">${['route', 'cost', 'prep'].map((k, j) => `<button type="button" role="tab" aria-selected="${k === (S.ui.planSeg || 'route')}" class="${k === (S.ui.planSeg || 'route') ? 'on' : ''}" data-act="v3Seg" data-v="${k}">${esc(L[j])}</button>`).join('')}</div>`;
   return { head, bar, i };
 }
@@ -500,7 +501,7 @@ function v3Route() {
     const PT = PL_T[S.lang] || PL_T.ko, next = `<div class="k-nexts"><button type="button" data-act="shareSheet">${ICONS.copy}<span>${esc(PT.share)}</span></button></div>`;
     const ai = S.course && S.course.ai && S.aiFor ? `<p class="v3-ai"><span class="ai-b sm">AI</span>${ko ? '떠몽이(A.I)가 고른 코스' : 'Picked by AI'}${S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)}` : ''}${S.aiFor.wish ? ` · '${esc(S.aiFor.wish)}'` : ''}</p>` : '';
     const dock = P.fixed ? `<div class="v3-dock"><button type="button" class="btn ghost" data-act="shareTrip">${esc(PSW()[2])}</button><button type="button" class="btn ghost" data-act="v3Unfix">${esc(PSW()[3])}</button></div>`
-      : `<div class="v3-dock one"><button type="button" class="btn v3-fixbtn" data-act="v3Fix">${esc(PSW()[5])}<small>${esc({ ko: '달력 저장·공유까지 바로 할 수 있어요', zh: '可直接存入日历并分享', ja: 'カレンダー保存・共有もすぐできます' }[S.lang] || 'Then add to calendar or share')}</small></button></div>`;
+      : `<div class="v3-dock one"><button type="button" class="btn v3-fixbtn" data-act="v3Fix">${esc(PSW()[5])}</button></div>`;
     return `<div class="v3-plan">${head}${bar}${coBar()}${ban}${ai}${rt}${evMissBox(P)}${v3FitBox()}${cards}${unsH}${v3AskAgain(P)}${budgetFold(P)}${extra}${next}${guestLine() || (P.fixed ? '' : `<p class="k-saved">${ICONS.check}${esc(ko ? PSW()[1] : PSW()[6])}</p>`)}${dock}</div>`;
   };
 }

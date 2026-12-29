@@ -701,7 +701,7 @@
     });
   })();
   /* 2026-12-29 대표 컨펌 E30 한 줄로 넣기: 목록(scripts/line_pages.json)에 있는 계산기만. 누를 때 calc-line.js 를 받는다 */
-  (function () { if (!box.hasAttribute('data-line')) return; box.removeAttribute('data-line'); var p = document.createElement('p'); p.className = 'at-ask at-line'; p.innerHTML = '<span>숫자를 이어서 적어도 돼요</span><button type="button">한 줄로 넣기</button>'; box.insertAdjacentElement('afterbegin', p);
+  (function () { if (!box.hasAttribute('data-line')) return; box.removeAttribute('data-line'); var p = document.createElement('p'); p.className = 'at-ask at-line'; p.innerHTML = '<button type="button">숫자 한 줄로 넣기</button>'; box.insertAdjacentElement('afterbegin', p);
     var go = function () { atLine.open(box, function (left) { left = left.filter(seen).filter(function (x) { return !/선택|없으면|비우|비움/.test((x.labels && x.labels[0] ? x.labels[0].textContent : '') + x.placeholder); }); if (left.length) { left[0].focus(); return; } var b = btns.filter(seen)[0]; if (b && !app) b.click(); }); };
     p.querySelector('button').addEventListener('click', function () { if (window.atLine) { go(); return; } var s = document.createElement('script'); s.src = '/assets/calc-line.js?v=1229b'; s.onload = go; document.head.appendChild(s); }); })();
 })();
@@ -808,8 +808,8 @@
   /* 2026-12-29 F54 핵심만 보기: 긴 글에만. 누를 때 받아서 표와 답만 남긴다(read-more.js) */
   { var mn = doc.querySelector('main'); if (mn && !doc.querySelector('.at-tool') && mn.querySelectorAll('h2').length > 2 && mn.textContent.replace(/\s+/g, ' ').length > 2600) btn('핵심만 보기', '핵심만', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 11h8M5 16h11M18 11v6M15.5 14.5L18 17l2.5-2.5"/></svg>', function () {
     if (window.atCore) atCore.set(!atCore.on()); else { window.atCoreGo = 1; if (window.atReadLoad) atReadLoad(); } }).className = 'at-core'; }
-  /* 2026-12-29 새 모양 글: 담기·공유만 밖에 두고 나머지는 '더 보기' 안에 */
-  if (doc.body.classList.contains('lk-art')) {
+  /* 2026-12-29 담기·공유만 밖에 두고 나머지는 '더 보기' 안에. 대표 '심플하게': 새 모양 글뿐 아니라 단추가 넷이 넘는 모든 글에 */
+  if (doc.body.classList.contains('lk-art') || box.children.length > 3) {
     var L = [].filter.call(box.children, function (b) { return !b.classList.contains('at-heart') && b.title !== '공유하기'; }), mn_ = doc.createElement('div'); mn_.className = 'lk-menu'; mn_.hidden = true;
     var mb = btn('더 보기', '더 보기', '<svg class="dot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>', function (b) { mn_.hidden = !mn_.hidden; b.setAttribute('aria-expanded', !mn_.hidden); });
     mb.setAttribute('aria-expanded', 'false'); L.forEach(function (b) { mn_.appendChild(b); }); box.appendChild(mn_);
