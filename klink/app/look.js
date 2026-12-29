@@ -20,7 +20,8 @@ ACT.lkTools = () => { const t = LK_T[S.lang] || LK_T.en, tile = x => `<li><butto
     /* 1. 단추 모으기: 미리 보기·듣기·날짜 옮기기·하루 시간·길찾기 앱·더 보기 여덟 가지 */
     const L = [], add = e => { if (!e) return; const a = e.dataset.act === 'v3X' ? 'send' : e.dataset.act; if (L.some(x => x.a === a)) return; const s = e.querySelector('svg'); const tx = e.textContent.trim().replace(/\s*›$/, ''); L.push({ a, v: e.dataset.v, t: a === 'dayHr' ? `${esc(e.getAttribute('aria-label') || '')}<em>${esc(tx.replace(/\s/g, ''))}</em>` : esc(tx), i: LK_ICO[a] || (s ? s.outerHTML : LK_IC.grid) }); };
     D.querySelectorAll('.t6-pl button,.t5-hr').forEach(add); add(q('.v3-xb [data-v="send"]')); frag(hm).querySelectorAll('.v3-xm button').forEach(add);
-    const gb = R.querySelector('.t3-gb'); if (gb) { L.splice(0, L.length, ...L.filter(x => x.a !== 'goodDay')); const w = R.querySelector('.v3-when'); if (w) { const r = document.createElement('div'); r.className = 'lk-when'; w.replaceWith(r); r.append(w, gb); } }
+    /* 날짜는 작게: '1일 · 12.29 (화)'가 좁은 화면에서 두세 줄로 갈라지지 않게 */
+    R.querySelectorAll('.v3-day>.h>b,.v3-day>.lt-d>b').forEach(b => { const m = /^(.+?) · (.+)$/.exec(b.textContent); if (m) { b.textContent = m[1]; const i = document.createElement('i'); i.className = 'lk-dt'; i.textContent = m[2]; b.append(i); } });
     LK_TOOLS = L; ['.t6-pl', '.t5-hr', '.v3-xb', '.v3-xm'].forEach(s => { const e = q(s); if (e) e.remove(); });
     const act = document.createElement('span'); act.className = 'lk-act';
     act.innerHTML = (isDesk() ? '' : `<button type="button" data-act="v3X" data-v="map" aria-expanded="${x0 === 'map'}">${ICONS.map}${esc(t[0])}</button>`) + `<button type="button" data-act="lkTools">${LK_IC.grid}${esc(t[1])}</button>`; H.append(act);

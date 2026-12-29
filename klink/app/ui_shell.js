@@ -641,7 +641,7 @@ function openTrip(focus) {
       <div class="t2-f"><div class="t2-l">날짜<small>${n > 0 ? F.nights(n) : ''}</small></div>
         <div class="t2-dates"><label class="dbox t2-d"><b>${dl(t.start)}</b><input type="date" id="t-s" value="${t.start}"></label><span class="t2-ar">→</span><label class="dbox t2-d"><b>${dl(t.end)}</b><input type="date" id="t-e" value="${t.end}" min="${t.start}"></label></div>
         <div class="t2-chips t3-nt" role="group" aria-label="${esc(F.nights(2))}">${[1, 2, 3].map(k => `<button type="button" data-nt="${k}" class="${n === k ? 'on' : ''}" aria-pressed="${n === k}">${esc(F.nights(k))}</button>`).join('')}</div>
-        ${n >= 14 ? `<p class="note">${T.max14}</p>` : ''}</div>
+        ${S.plan && noDate(S.trip) ? `<button type="button" class="t2-gd" data-gd>${ICONS.cal}${esc(t3().gd)}<i aria-hidden="true">›</i></button>` : ''}${n >= 14 ? `<p class="note">${T.max14}</p>` : ''}</div>
       <div class="t2-f"><div class="t2-row t2-ppl"><span class="t2-l">인원</span><button class="t2-pm" data-pm="-1" aria-label="한 명 줄이기">−</button><b class="t2-pn">${t.people || 1}명</b><button class="t2-pm" data-pm="1" aria-label="한 명 늘리기">+</button></div>${ageRow(t)}</div>
       <details class="t2-more"${more ? ' open' : ''}><summary><b>출발지·예산·하루 일정</b><small>${esc(an(t.arr))} ${hm(t.arrT)}${H && t.car ? ' · ' + ownT(0) : ''} · ${t.money ? manShort(+t.money).replace(/만$/, '만원') : '예산 없음'} · ${T.paces[t.pace][0]}</small></summary>
       <div class="t2-f"><div class="t2-l">${H ? '오가는 길' : '항공편'}</div>
@@ -666,6 +666,7 @@ function openTrip(focus) {
     mIn.oninput = () => { const v = mNum(); mIn.value = v ? v.toLocaleString() : ''; t.money = v || null; band(); $$('[data-mq]', m).forEach(b => b.classList.toggle('on', +b.dataset.mq === v)); };
     $$('[data-mq]', m).forEach(b => b.onclick = () => { t.money = +b.dataset.mq; band(); re(); });
     $$('[data-pm]', m).forEach(b => b.onclick = () => { t.people = Math.max(1, Math.min(20, (t.people || 1) + +b.dataset.pm)); band(); re(); });
+    const gd = $('[data-gd]', m); if (gd) gd.onclick = () => { closeModal(); ACT.goodDay(); };
     ageWire(m, t, re);   /* K101 */
     $('#t-aa', m).onchange = e => { t.arr = e.target.value; if (!t.diffBack) t.dep = t.arr; }; if ($('#t-da', m)) $('#t-da', m).onchange = e => t.dep = e.target.value;
     $('#t-diff', m).onchange = e => { t.diffBack = e.target.checked; if (!t.diffBack) t.dep = t.arr; re(); };

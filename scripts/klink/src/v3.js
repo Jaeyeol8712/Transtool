@@ -452,7 +452,9 @@ function v3Route() {
   const P = S.plan, ds = P.days, n = ds.length, i = clamp(S.ui.day, 0, n - 1), R = [...new Set(ds.map(d => d.r))];
   const dd = Math.round((toDate(ds[0].date) - toDate(ymd(new Date()))) / 864e5), [a, b] = v3Prep();
   const ko = S.lang === 'ko';
-  const head = `<div class="v3-phd"><div><h1>${esc(R.map(rn).join(' · '))} ${esc(nn(n))}</h1><button type="button" class="v3-when" data-act="trip" aria-label="${ko ? '날짜·인원 바꾸기' : 'Change dates and people'}"><span>${noDate(S.trip) ? `<b>${esc(ND_T()[0])}</b>` : `${esc(F.date(ds[0].date))} – ${esc(F.date(ds[n - 1].date))}`} · ${esc(T.ppl ? T.ppl(S.trip.people) : S.trip.people)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>${`<span class="dd ${P.fixed ? 'on' : 'tmp'}">${esc(PSW()[P.fixed ? 0 : 1])}${dd >= 0 && !noDate(S.trip) ? ' · ' + (dd === 0 ? 'D-DAY' : 'D-' + dd) : ''}</span>`}</div>`;
+  /* 2026-12-29 대표 '사진 참고 오류': 날짜 줄과 상태 글이 겹치던 것. 제목 아래 한 줄에 차례로 놓아 겹칠 수 없게 하고, 저장 안내는 맨 아래 한 곳에서만 말한다 */
+  const dl = dd >= 0 && !noDate(S.trip) ? (dd === 0 ? 'D-DAY' : 'D-' + dd) : '', tag = [P.fixed ? PSW()[0] : '', dl].filter(Boolean).join(' · ');
+  const head = `<div class="v3-phd"><h1>${esc(R.map(rn).join(' · '))} ${esc(nn(n))}</h1><div class="ph-r"><button type="button" class="v3-when" data-act="trip" aria-label="${esc({ ko: '날짜·인원 바꾸기', zh: '更改日期和人数', ja: '日付・人数を変更' }[S.lang] || 'Change dates and people')}"><span>${noDate(S.trip) ? `<b>${esc(ND_T()[0])}</b>` : esc([...new Set([ds[0].date, ds[n - 1].date])].map(d => T.mdShort(toDate(d))).join(' – '))} · ${esc(T.ppl ? T.ppl(S.trip.people) : S.trip.people)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>${tag ? `<span class="dd${P.fixed ? ' on' : ''}">${esc(tag)}</span>` : ''}</div></div>`;
   const L = { ko: ['일정', '경비', `준비물 ${a}/${b}`], en: ['Route', 'Budget', `Packing ${a}/${b}`], zh: ['路线', '费用', `清单 ${a}/${b}`], ja: ['ルート', '費用', `持ち物 ${a}/${b}`] }[S.lang] || ['Route', 'Budget', `Packing ${a}/${b}`];
   const bar = `<div class="v3-pseg" role="tablist">${['route', 'cost', 'prep'].map((k, j) => `<button type="button" role="tab" aria-selected="${k === (S.ui.planSeg || 'route')}" class="${k === (S.ui.planSeg || 'route') ? 'on' : ''}" data-act="v3Seg" data-v="${k}">${esc(L[j])}</button>`).join('')}</div>`;
   return { head, bar, i };
@@ -499,7 +501,7 @@ function v3Route() {
     const ai = S.course && S.course.ai && S.aiFor ? `<p class="v3-ai"><span class="ai-b sm">AI</span>${ko ? '떠몽이(A.I)가 고른 코스' : 'Picked by AI'}${S.aiFor.mbti ? ` · ${esc(S.aiFor.mbti)}` : ''}${S.aiFor.wish ? ` · '${esc(S.aiFor.wish)}'` : ''}</p>` : '';
     const dock = P.fixed ? `<div class="v3-dock"><button type="button" class="btn ghost" data-act="shareTrip">${esc(PSW()[2])}</button><button type="button" class="btn ghost" data-act="v3Unfix">${esc(PSW()[3])}</button></div>`
       : `<div class="v3-dock one"><button type="button" class="btn v3-fixbtn" data-act="v3Fix">${esc(PSW()[5])}<small>${esc({ ko: '달력 저장·공유까지 바로 할 수 있어요', zh: '可直接存入日历并分享', ja: 'カレンダー保存・共有もすぐできます' }[S.lang] || 'Then add to calendar or share')}</small></button></div>`;
-    return `<div class="v3-plan">${head}${bar}${coBar()}${ban}${ai}${rt}${evMissBox(P)}${v3FitBox()}${cards}${unsH}${v3AskAgain(P)}${budgetFold(P)}${extra}${next}${guestLine()}${dock}</div>`;
+    return `<div class="v3-plan">${head}${bar}${coBar()}${ban}${ai}${rt}${evMissBox(P)}${v3FitBox()}${cards}${unsH}${v3AskAgain(P)}${budgetFold(P)}${extra}${next}${guestLine() || (P.fixed ? '' : `<p class="k-saved">${ICONS.check}${esc(ko ? PSW()[1] : PSW()[6])}</p>`)}${dock}</div>`;
   };
 }
 

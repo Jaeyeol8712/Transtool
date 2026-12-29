@@ -1,6 +1,6 @@
 // 2026-12-28 U24 올리기 전 시험. 하나라도 틀리면 1로 끝난다. 쓰는 법은 scripts/check_all.sh
 // 12-28 아침에 해외 일정으로만 시험해 국내 경비 창이 멈춘 일을 막으려고 늘 국내·해외·일정 없음을 모두 눌러 본다.
-import { createRequire } from 'module'; const PW = createRequire(import.meta.url)('playwright'), BN = process.env.BROWSER || 'chromium';   /* 2026-12-29 U32 BROWSER=webkit 이면 사파리로 같은 시험(깃허브 작업 safari-check) */
+import { createRequire } from 'module'; import { SCAN } from './overlap.mjs'; const PW = createRequire(import.meta.url)('playwright'), BN = process.env.BROWSER || 'chromium';   /* 2026-12-29 U32 BROWSER=webkit 이면 사파리로 같은 시험(깃허브 작업 safari-check) */
 const U = process.env.BASE || 'http://localhost:8765', b = await PW[BN].launch(), SLOW = BN === 'chromium' ? 1 : 2.5; let ok = 0; const bad = [];
 const lim = (p, ms, n) => Promise.race([p, new Promise((_, j) => setTimeout(() => j(new Error('멈춤: ' + n)), ms))]);
 for (const W of [360, 1280]) {
@@ -66,6 +66,13 @@ for (const W of [360, 1280]) {
     }
     await T(nm + ' 비 오는 날', p, () => p.evaluate(() => { ACT.rainDay('0'); return S.plan.days.length > 0; }));
     await p.context().close();
+    /* 2026-12-29 글자끼리 겹침·칸 밖·화면 밖: 대표가 휴대폰에서 '날짜 정하기'와 '이 창에 저장됨'이 겹친 것을 찾으심. 날짜 안 정함·정함·정한 일정·여행 당일을 모두 본다 */
+    const g = await mk(); await g.goto(U + '/klink/' + h); await g.waitForTimeout(3000); await g.evaluate(() => { const s = document.querySelector('.v2-splash'); if (s) s.remove(); });
+    for (const [st, d, fx] of h ? [['날짜 안 정함', -1, 0], ['날짜 정함', 1, 0], ['정한 일정', 1, 1], ['여행 당일', 0, 1]] : [['', -1, 0]]) await T(`${nm} 글자 겹침 ${st}`, g, async () => { const bad = [];
+      await g.evaluate(([d, fx]) => { if (!S.plan || d < 0) return; const n = S.plan.days.length; S.trip.pick = 1; S.trip.nd = 0; S.trip.start = addDays(ymd(new Date()), d); S.trip.end = addDays(S.trip.start, n - 1); S.plan.days.forEach((x, i) => { x.date = addDays(S.trip.start, i); }); S.plan.sig = planSig(); S.plan.fixed = fx; }, [d, fx]);
+      for (const t of ['home', 'map', 'theme', 'mine', ...(h ? ['route', 'cost', 'prep'] : ['plan'])]) { await g.evaluate(t => { const seg = ['route', 'cost', 'prep'].includes(t); if (seg) S.ui.planSeg = t; go(seg ? 'plan' : t); }, t); await g.waitForTimeout(260); for (const x of await g.evaluate(SCAN)) if (/겹침|칸 밖|화면 밖|값/.test(x.k)) bad.push(`${t} ${x.k} ${x.a}`); }
+      if (bad.length) throw new Error(bad.slice(0, 3).join(' / ')); return true; });
+    await g.context().close();
   }
   const p = await mk();
   await T('홈', p, async () => { await p.goto(U + '/'); return p.evaluate(() => document.querySelectorAll('.hm-c').length === 6 && document.querySelectorAll('.hm-ph a').length === 12 && document.querySelectorAll('.hm-hero .rt-st li').length > 3 && [...document.querySelectorAll('.hm a')].every(a => a.getAttribute('href'))); });

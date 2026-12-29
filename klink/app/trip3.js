@@ -164,5 +164,4 @@ function planTidy(P) { if (!P || !P.days.length) return P; const was = S.plan; S
   const _pp = panelPlan; panelPlan = function () { let h = _pp.apply(this, arguments); if (!S.plan) return h; const t = t3(), one = S.plan.days.length === 1 && !isOv(S.plan.days[0].r);
     if (one) h = h.replace(/<div class="sec"><h3>[^<]*<\/h3><\/div>(?=<div class="k-stays")[\s\S]*?(?=<\/div><div class="k-nexts">)/, '');
     h = h.replace(/(<button type="button" data-act="hist">[^<]*<\/button>)/, `$1<button type="button" data-act="goodDay">${esc(t.gd)}</button><button type="button" data-act="booking">${esc(x3('예약 문자 넣기'))}</button>`);
-    if (noDate(S.trip)) h = h.replace(/(<div class="v3-pseg")/, `<button type="button" class="t3-gb" data-act="goodDay">${esc(t.gd)} <i aria-hidden="true">›</i></button>$1`);
     return h.replace(/(<button type="button" data-act="offline">)/, `<button type="button" data-act="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z"/></svg><span>${esc(t.bk)}</span></button>$1`); }; }
