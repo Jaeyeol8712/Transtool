@@ -117,10 +117,8 @@ def home(content, pls_days, nm, good, big, PHOTOS, who_of):
     from bs4 import BeautifulSoup
     o = BeautifulSoup(content, "html.parser"); sec = lambda i: o.find(id=i).find_parent("section")
     T = lambda e: esc(e.get_text(strip=True)); rid, k = HOME; al = [p for d in pls_days for p in d]
-    K = ('<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#1D4ED8"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 15v35M23 33l20-12M23 33l21 13"/></g>'
-         '<g fill="#1D4ED8" stroke="#fff" stroke-width="3.5"><circle cx="23" cy="15" r="4.6"/><circle cx="23" cy="33" r="4.6"/><circle cx="43" cy="21" r="4.6"/><circle cx="44" cy="46" r="4.6"/></g></svg>')
-    rt = "".join(day(rid, d, i + 1, big, eager=True, flip=bool(i % 2)) for i, d in enumerate(pls_days))
-    ok = f'<span class="rt-ok">{IC["check"]}{len(good)}곳 모두 시간·요금 확인</span>' if good and all(good.values()) else ""
+    cp = next(x for x in al[2:] + al if photo(x["id"])[0])
+    def big4(href, pic_, title, sub, cls): return f'<a class="{cls}" href="{href}">{pic_}<div class="tx"><b>{title}</b>{sub}</div>{GO}</a>'
     who = []
     def tiles(ul):
         h = ""
@@ -144,11 +142,11 @@ def home(content, pls_days, nm, good, big, PHOTOS, who_of):
         s = sec(i); a = s.select_one(".ah-head a"); n = s.select_one("p.ah-note"); return f'<div class="hm-h"><h2 id="{i}">{T(s.h2)}</h2><a href="{a["href"]}">{T(a)}</a></div>' + (f'<p class="hm-n">{T(n)}</p>' if n else "")
     b = o.select("a.ah-bn"); h1 = o.h1
     return f"""<div class="hm">
-<section class="hm-hero" aria-labelledby="ah-h1">
-<div class="hm-tx"><p class="hm-br">{K}{T(b[0].b)}</p><h1 id="ah-h1">{h1.decode_contents()}</h1><a class="l-btn" href="{b[0]["href"]}">일정 짜기{GO}</a></div>
-<p class="hm-mong"><img src="/assets/mong/acf.webp" alt="지도와 카메라를 든 떠몽이" width="360" height="360" fetchpriority="high">떠몽이(A.I)와 함께</p>
-<a class="hm-rt" href="/klink/#course-{rid}-{k}"><span class="hm-ex"><b>{esc(nm)}</b>{ok}</span><div class="rt run">{rt}</div><span class="hm-see">이 코스 보기{GO}</span></a>
-<div class="hm-two"><a href="{b[1]["href"]}">{GO}<img src="/klink/img/ttmong.webp" alt="" width="52" height="52"><b>MBTI 여행 성향 테스트</b><small>12문항<em>, 나는 어떤 여행 떠몽이?</em></small></a><a href="{b[2]["href"]}">{GO}<i class="em" aria-hidden="true">🐑</i><b>2027 토정비결</b><small>음력 생일만 넣으면 무료로</small></a></div>
+<section class="hm-go" aria-labelledby="ah-h1">
+{big4(b[0]["href"], '<img src="/assets/mong/acf.webp" alt="지도와 카메라를 든 떠몽이" width="360" height="360" fetchpriority="high">', "여행 일정 짜기", f'<h1 id="ah-h1">{h1.decode_contents()}</h1>', "g1")}
+{big4(f"/klink/#course-{rid}-{k}", pic(cp, eager=True), esc(nm) + " 코스", "<small>완성된 일정 그대로 보기</small>", "g2")}
+{big4(b[1]["href"], '<img src="/klink/img/ttmong.webp" alt="" width="96" height="96">', "MBTI 여행 성향 테스트", "<small>12문항, 나는 어떤 여행 떠몽이?</small>", "g3")}
+{big4(b[2]["href"], '<i class="em" aria-hidden="true">🐑</i>', "2027 토정비결", "<small>음력 생일만 넣으면 무료로</small>", "g4")}
 </section>
 {sec("ah-now")}
 {sec("ah-saved")}
@@ -162,7 +160,7 @@ def home(content, pls_days, nm, good, big, PHOTOS, who_of):
 <section class="hm-c" aria-labelledby="ah-guides">{head("ah-guides")}<ul class="hm-li one">{gd}</ul></section>
 <section class="hm-c" aria-labelledby="ah-faq">{head("ah-faq")}{sec("ah-faq").select_one(".at-faq")}</section>
 </div>
-<details class="hm-cr"><summary>사진 출처</summary><p>코스 사진: {credits(al)}</p><p>여행지 사진: {esc(", ".join(who))}</p></details>
+<details class="hm-cr"><summary>사진 출처</summary><p>코스 사진: {credits([cp])}</p><p>여행지 사진: {esc(", ".join(who))}</p></details>
 </div>"""
 
 
