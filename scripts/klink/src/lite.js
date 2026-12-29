@@ -51,7 +51,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
     return ltt().src ? h.replace(/<p class="v3-src">[^<]*<\/p>/, `<p class="v3-src lt-src">${ICONS.check}${esc(ltt().src)}</p>`) : h; }; }
 
 /* 마이 여행: 보관 자리는 칸으로, 지우기 설명은 누른 뒤 확인 창에서 */
-{ const _m = panelMine; panelMine = function () { const t = ltt(); let h = _m.apply(this, arguments).replace(/(<div class="v2-reset"><button[^>]*>[^<]*<\/button>)<small>[^<]*<\/small>/, '$1'); const n = Math.min(5, (h.match(/class="v3-tw/g) || []).length); return h.replace(/<p class="v3-note">로그인하지 않으면[^<]*<\/p>/, `<div class="lt-sl"><span class="s" aria-hidden="true">${[0, 1, 2, 3, 4].map(k => `<i${k < n ? ' class="on"' : ''}></i>`).join('')}</span><span class="t"><b>${esc(t.slot(n, 5))}</b><small>${esc(t.slotS)}</small></span><a href="/story/?login=1" data-guest-login>${esc(GUEST_L())}</a></div>`); }; }
+{ const _m = panelMine; panelMine = function () { const t = ltt(); let h = _m.apply(this, arguments).replace(/(<div class="v2-reset"><button[^>]*>[^<]*<\/button>)<small>[^<]*<\/small>/, '$1'); const n = Math.min(5, (h.match(/class="v3-(?:tw|row)\b/g) || []).length); return h.replace(/<p class="v3-note">로그인하지 않으면[^<]*<\/p>/, `<div class="lt-sl"><span class="s" aria-hidden="true">${[0, 1, 2, 3, 4].map(k => `<i${k < n ? ' class="on"' : ''}></i>`).join('')}</span><span class="t"><b>${esc(t.slot(n, 5))}</b><small>${esc(t.slotS)}</small></span><a href="/story/?login=1" data-guest-login>${esc(GUEST_L())}</a></div>`); }; }
 const GUEST_L = () => ({ ko: '로그인', en: 'Sign in', zh: '登录', ja: 'ログイン' }[S.lang] || 'Sign in');
 
 /* 창: 붙여 넣는 법은 그림 세 칸 + 붙여넣기 단추, 대신 갈 곳·예산 찾기는 사진과 막대 */

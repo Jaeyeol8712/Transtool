@@ -2201,8 +2201,9 @@ html body .at-spot{border:0!important;border-bottom:1px solid var(--at-line)!imp
 html body .at-spot-d>summary>*{padding:0!important;min-height:0!important}
 @media(min-width:720px){html body .at-spot-list{align-items:start}}
 html body .at-fig figcaption:has(.at-credit){display:flex;justify-content:center;align-items:baseline;gap:8px;text-align:left}
-html body .at-fig figcaption>span{display:inline!important;flex:none;max-width:72%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html body .at-fig .at-credit{display:block;flex:0 1 auto;min-width:0;font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;opacity:1!important}
+html body .at-fig figcaption:has(.at-credit){flex-wrap:wrap;row-gap:0}
+html body .at-fig figcaption>span{display:inline!important;flex:0 1 auto;max-width:100%;word-break:keep-all}/* 2026-12-29 '(본 상품 아님)' 같은 설명이 '…'로 잘리던 것: 설명은 다 보이고, 자리가 모자라면 출처만 다음 줄로 */
+html body .at-fig .at-credit{display:block;flex:1 1 110px;min-width:0;font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;opacity:1!important}
 html body .at-fig figcaption:has(.at-credit:focus,.at-credit:focus-within){flex-wrap:wrap}
 html body .at-fig .at-credit:is(:focus,:focus-within){white-space:normal;flex:1 1 100%;text-align:center;outline:none;cursor:auto}
 html body .at-spot .at-fig .at-credit{min-width:0}
