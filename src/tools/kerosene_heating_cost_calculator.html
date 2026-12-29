@@ -1,7 +1,9 @@
 <label for="kpP">등유 가격 (원/L)</label>
 <input id="kpP" type="number" inputmode="numeric" value="1567"/>
-<label for="kpU">보일러 등유 소비량 (L/시간)</label>
-<input id="kpU" type="number" inputmode="decimal" placeholder="2.1"/>
+<label for="kpB">보일러 크기 (귀뚜라미 규격표 기준)</label>
+<select id="kpB" onchange="kpPick()"><option value="2.1">13K급 (일반)</option><option value="1.85">13K급 (콘덴싱)</option><option value="2.4">17K급 (일반)</option><option value="2.15">17K급 (콘덴싱)</option><option value="2.8">21K급 (일반)</option><option value="2.58">21K급 (콘덴싱)</option><option value="3.9">30K급 (일반)</option><option value="">직접 넣기 (명판 숫자)</option></select>
+<label for="kpU">시간당 등유 소비량 (L)</label>
+<input id="kpU" type="number" inputmode="decimal" placeholder="2.1" value="2.1" oninput="kpBack()"/>
 <label for="kpH">하루 버너 연소 시간 (시간)</label>
 <input id="kpH" type="number" inputmode="decimal" placeholder="3"/>
 <label for="kpD">일수 (일)</label>
@@ -13,6 +15,9 @@
 <div class="result-row"><span class="result-label">드럼(200L) 기준</span><span class="result-value" id="kpDr" style="font-size:1.1rem;color:var(--text);">-</span></div>
 </div>
 <script>
+/* 크기를 고르면 아래 표(제조사 규격표)의 시간당 소비량이 들어간다 */
+function kpPick(){ var b=document.getElementById('kpB'),u=document.getElementById('kpU'); if(b.value) u.value=b.value; else { u.value=''; u.focus(); } }
+function kpBack(){ var b=document.getElementById('kpB'),v=String(parseFloat(document.getElementById('kpU').value)); b.value=[].some.call(b.options,function(o){return o.value===v;})?v:''; }
 function calcKp(){
  var p=parseFloat(document.getElementById('kpP').value),u=parseFloat(document.getElementById('kpU').value),
      h=parseFloat(document.getElementById('kpH').value),d=parseFloat(document.getElementById('kpD').value);

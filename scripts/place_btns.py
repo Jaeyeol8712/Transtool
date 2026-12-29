@@ -34,6 +34,15 @@ def clean(soup):
             c.extract()
     for x in soup.find_all("p", class_="at-acts"):
         x.decompose()
+    # 2026-12-29 R35 '걸어서 갈 볼거리' 줄(at:walk)이 단추와 끝 표시 사이에 끼어, 만들 때마다 끝 표시(/at:auto)가 하나씩 늘던 것. 줄은 지우지 않는다
+    op = 0
+    for c in list(soup.find_all(string=lambda x: isinstance(x, Comment) and x.strip() in ("at:auto", "/at:auto"))):
+        if c.strip() == "at:auto":
+            op += 1
+        elif op:
+            op -= 1
+        else:
+            c.extract()      # 짝이 없는 끝 표시
     for x in soup.find_all("a", class_="at-mapi"):
         x.decompose()
     for x in soup.find_all("a", class_="at-tel"):
