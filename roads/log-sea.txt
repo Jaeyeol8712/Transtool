@@ -1,30 +1,30 @@
--rw-r--r-- 1 runner runner 336226733 Dec 29 02:01 vietnam.osm.pbf
--rw-r--r-- 1 runner runner 115819599 Dec 29 02:01 vietnam-a.osm.pbf
--rw-r--r-- 1 runner runner 41663718 Dec 29 02:02 cambodia.osm.pbf
--rw-r--r-- 1 runner runner 5842301 Dec 29 02:02 cambodia-a.osm.pbf
--rw-r--r-- 1 runner runner 54396087 Dec 29 02:02 laos.osm.pbf
--rw-r--r-- 1 runner runner 1195150 Dec 29 02:02 laos-a.osm.pbf
+-rw-r--r-- 1 runner runner 336226733 Dec 29 02:18 vietnam.osm.pbf
+-rw-r--r-- 1 runner runner 115819599 Dec 29 02:19 vietnam-a.osm.pbf
+-rw-r--r-- 1 runner runner 41663718 Dec 29 02:19 cambodia.osm.pbf
+-rw-r--r-- 1 runner runner 5842301 Dec 29 02:19 cambodia-a.osm.pbf
+-rw-r--r-- 1 runner runner 54396087 Dec 29 02:20 laos.osm.pbf
+-rw-r--r-- 1 runner runner 1195150 Dec 29 02:20 laos-a.osm.pbf
 total 119532
-drwxr-xr-x 4 runner root        4096 Dec 29 02:02 .
-drwxr-xr-x 3 root   root        4096 Dec 29 01:58 ..
--rw-r--r-- 1 runner runner      1536 Dec 29 02:02 area.geojson
--rw-r--r-- 1 runner runner 122377881 Dec 29 02:02 area.osm.pbf
-drwxr-xr-x 2 runner runner      4096 Dec 29 01:58 out
-drwxr-xr-x 3 runner runner      4096 Dec 29 01:58 pf
+drwxr-xr-x 4 runner root        4096 Dec 29 02:20 .
+drwxr-xr-x 3 root   root        4096 Dec 29 02:17 ..
+-rw-r--r-- 1 runner runner      1536 Dec 29 02:20 area.geojson
+-rw-r--r-- 1 runner runner 122377881 Dec 29 02:20 area.osm.pbf
+drwxr-xr-x 2 runner runner      4096 Dec 29 02:17 out
+drwxr-xr-x 3 runner runner      4096 Dec 29 02:17 pf
 역 204 화장실 1141 주차 3370 이름 144379
 장소 263 이름 맞음 210
-danang 30 211
-nhatrang 28 244
-hanoi 35 543
+danang 30 452
+nhatrang 28 414
+hanoi 35 592
 hochiminh 24 342
-phuquoc 23 67
-dalat 24 289
-sapa 18 135
-hue 23 158
-siemreap 21 96
-luangprabang 18 140
-quynhon 17 59
-muine 14 38
-hagiang 16 17
-condao 13 76
-지역 14 2415
+phuquoc 23 242
+dalat 24 333
+sapa 18 144
+hue 23 204
+siemreap 21 210
+luangprabang 18 197
+quynhon 17 124
+muine 14 88
+hagiang 16 57
+condao 13 83
+지역 14 3482
