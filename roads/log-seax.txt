@@ -1,0 +1,22 @@
+-rw-r--r-- 1 runner runner 336226733 Dec 29 02:21 vietnam.osm.pbf
+-rw-r--r-- 1 runner runner 67708709 Dec 29 02:21 vietnam-a.osm.pbf
+-rw-r--r-- 1 runner runner 41663718 Dec 29 02:22 cambodia.osm.pbf
+-rw-r--r-- 1 runner runner 92 Dec 29 02:22 cambodia-a.osm.pbf
+-rw-r--r-- 1 runner runner 54396087 Dec 29 02:22 laos.osm.pbf
+-rw-r--r-- 1 runner runner 113463 Dec 29 02:22 laos-a.osm.pbf
+total 66148
+drwxr-xr-x 4 runner root       4096 Dec 29 02:22 .
+drwxr-xr-x 3 root   root       4096 Dec 29 02:17 ..
+-rw-r--r-- 1 runner runner      638 Dec 29 02:22 area.geojson
+-rw-r--r-- 1 runner runner 67712425 Dec 29 02:22 area.osm.pbf
+drwxr-xr-x 2 runner runner     4096 Dec 29 02:18 out
+drwxr-xr-x 3 runner runner     4096 Dec 29 02:18 pf
+역 164 화장실 754 주차 2138 이름 80783
+장소 122 이름 맞음 104
+danang 30 452
+nhatrang 28 414
+hanoi 35 592
+sapa 18 146
+높이 없음 N16E107 <urlopen error [Errno 104] Connection reset by peer>
+hue 23 204
+지역 5 1808
