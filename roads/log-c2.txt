@@ -1,0 +1,34 @@
+-rw-r--r-- 1 runner runner 110858366 Dec 29 02:07 sichuan.osm.pbf
+-rw-r--r-- 1 runner runner 14761625 Dec 29 02:07 sichuan-a.osm.pbf
+-rw-r--r-- 1 runner runner 29220453 Dec 29 02:07 liaoning.osm.pbf
+-rw-r--r-- 1 runner runner 2729248 Dec 29 02:07 liaoning-a.osm.pbf
+-rw-r--r-- 1 runner runner 57717293 Dec 29 02:08 guangxi.osm.pbf
+-rw-r--r-- 1 runner runner 6739087 Dec 29 02:08 guangxi-a.osm.pbf
+-rw-r--r-- 1 runner runner 92263574 Dec 29 02:08 zhejiang.osm.pbf
+-rw-r--r-- 1 runner runner 13774586 Dec 29 02:08 zhejiang-a.osm.pbf
+-rw-r--r-- 1 runner runner 37390717 Dec 29 02:08 heilongjiang.osm.pbf
+-rw-r--r-- 1 runner runner 2822824 Dec 29 02:09 heilongjiang-a.osm.pbf
+-rw-r--r-- 1 runner runner 95934964 Dec 29 02:10 yunnan.osm.pbf
+-rw-r--r-- 1 runner runner 10934764 Dec 29 02:10 yunnan-a.osm.pbf
+-rw-r--r-- 1 runner runner 43164722 Dec 29 02:10 fujian.osm.pbf
+-rw-r--r-- 1 runner runner 4841672 Dec 29 02:10 fujian-a.osm.pbf
+-rw-r--r-- 1 runner runner 124339815 Dec 29 02:11 shaanxi.osm.pbf
+-rw-r--r-- 1 runner runner 18699012 Dec 29 02:12 shaanxi-a.osm.pbf
+total 73956
+drwxr-xr-x 4 runner root       4096 Dec 29 02:12 .
+drwxr-xr-x 3 root   root       4096 Dec 29 02:06 ..
+-rw-r--r-- 1 runner runner      978 Dec 29 02:11 area.geojson
+-rw-r--r-- 1 runner runner 75710282 Dec 29 02:12 area.osm.pbf
+drwxr-xr-x 2 runner runner     4096 Dec 29 02:06 out
+drwxr-xr-x 3 runner runner     4096 Dec 29 02:06 pf
+역 1922 화장실 2605 주차 9918 이름 169240
+장소 132 이름 맞음 108
+xian 20 189
+hangzhou 20 172
+chengdu 21 160
+harbin 16 132
+kunming 16 86
+guilin 17 71
+xiamen 15 88
+dalian 15 107
+지역 8 1005
