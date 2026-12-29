@@ -6,7 +6,79 @@
     <atom:link href="https://www.aroundtool.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>가고 싶은 곳만 고르면 여행 일정이 나와요. 국내·해외 여행 코스와 지역 맛집, 환율·여행 경비 계산기까지 무료로 쓰세요.</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 29 Dec 2026 11:29:40 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 11:28:50 +0900</lastBuildDate>
+    <item>
+      <title>속초 여행 — 코스·일정별·예산·교통·맛집</title>
+      <link>https://www.aroundtool.com/travel-sokcho.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/travel-sokcho.html</guid>
+      <category>여행</category>
+      <description>속초 1박 2일은 아바이마을 갯배(편도 500원)와 시장, 설악산을 넣으면 권금성 케이블카 왕복 어른 16,000원이 더해져 2명 34,000원입니다. 아이 요금과 시간도 담았습니다.</description>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>오사카 여행 — 코스·일정별·예산·교통·맛집</title>
+      <link>https://www.aroundtool.com/travel-osaka.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/travel-osaka.html</guid>
+      <category>여행</category>
+      <description>오사카 2박 3일 대표 입장료는 천수각 1,200엔·우메다 공중정원 2,000엔·츠텐카쿠 1,500엔으로 1인 4,700엔입니다. 천수각은 12월 28일~1월 1일 휴관이라 연말 일정을 점검했습니다.</description>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>제주도 여행 — 코스·일정별·예산·교통·맛집</title>
+      <link>https://www.aroundtool.com/travel-jeju.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/travel-jeju.html</guid>
+      <category>여행</category>
+      <description>제주도 2박3일부터 4박5일까지 일정별 코스와 항목별 예산, 공항에서 시내·서귀포 가는 교통 방법을 정리했습니다. 제주시·서귀포시 맛집 23곳 기록과 연결됩니다.</description>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>부산 해운대 여행 — 코스·일정별·예산·교통·맛집</title>
+      <link>https://www.aroundtool.com/travel-busan.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/travel-busan.html</guid>
+      <category>여행</category>
+      <description>부산 해운대 2박 3일 중 블루라인파크는 해변열차 1회 10,000원(청사포 출발 8,000원), 스카이캡슐 2인 50,000원부터입니다. 겨울 운행 시간과 박수별 비용을 담았습니다.</description>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>띄어쓰기 검사기 — 자기소개서·블로그 한글 띄어쓰기 교정 (의존명사 ‘수·것·때·줄’)</title>
+      <link>https://www.aroundtool.com/spacing_checker.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/spacing_checker.html</guid>
+      <category>생활툴</category>
+      <description>자기소개서·블로그 글에서 ‘할수있다’, ‘하는것’, ‘갈때’처럼 의존명사를 붙여 쓴 부분을 찾아 한글 띄어쓰기를 교정합니다. 입력 내용은 서버로 전송되지 않으며, 맞춤법은 맞춤법 검사기에서 따로 확인할 수 있습니다.</description>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>평수 계산기 — 평 계산기, 제곱미터 ↔ 평 변환 (전용·공급면적)</title>
+      <link>https://www.aroundtool.com/pyeong_calculator.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/pyeong_calculator.html</guid>
+      <category>생활툴</category>
+      <description>1평은 3.3058㎡, 전용 84㎡는 약 25.4평, 32평은 약 105.79㎡입니다. 평과 ㎡를 바로 변환하고 전용률 계산법, 전용·공급·계약면적 차이를 표로 정리했습니다.</description>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>평수 계산 — 전용·공급·계약면적 차이와 ㎡ 환산</title>
+      <link>https://www.aroundtool.com/guide-pyeong-area-types.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/guide-pyeong-area-types.html</guid>
+      <category>가이드</category>
+      <description>1평은 약 3.3058㎡라서 ㎡에 0.3025를 곱하면 평이 됩니다. 아파트 ‘34평형’이 전용 84㎡(약 25.4평)인 이유, 전용·주거공용·공급·계약면적이 각각 무엇인지 주택공급에 관한 규칙 기준으로 정리했습니다.</description>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>인테리어 견적서 항목 읽는 법 — 공정별 항목과 확인할 칸</title>
+      <link>https://www.aroundtool.com/guide-interior-estimate-items.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/guide-interior-estimate-items.html</guid>
+      <category>가이드</category>
+      <description>인테리어 견적서는 공정별 항목(철거·설비·목공·전기·타일·도배·바닥·욕실·주방)과 공통 비용, 관리비·이윤, 부가세로 이뤄집니다. 품명·규격·수량·단가 칸 읽는 법, ‘1식’ 표기 확인법, 가정 값 예시와 1,500만 원 이상 공사의 등록 업체 기준을 정리했습니다.</description>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>인테리어 비용 평수별 계산법 — 평당 단가는 어느 면적 기준인지부터</title>
+      <link>https://www.aroundtool.com/guide-interior-cost-by-pyeong.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/guide-interior-cost-by-pyeong.html</guid>
+      <category>가이드</category>
+      <description>인테리어 견적의 ‘평당 단가’는 공급면적 기준인지 전용면적 기준인지에 따라 총액이 크게 달라집니다. 면적 환산, 면적형·개수형 항목 나누기, 견적서 비교법, 1,500만 원 이상 공사의 등록 업체 기준과 하자보수 기간을 정리했습니다.</description>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>평창 여행 코스 — 당일·1박 2일 동선 정리</title>
       <link>https://www.aroundtool.com/travel-pyeongchang.html</link>
@@ -174,78 +246,6 @@
       <category>여행</category>
       <description>순천 여행 코스. 순천만습지 갈대·흑두루미, 순천만국가정원, 낙안읍성, 드라마촬영장을 당일·1박 2일로 묶고 KTX 이동 시간을 정리했습니다.</description>
       <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>삿포로 여행 코스 — 3박4일·4박5일 동선 정리</title>
-      <link>https://www.aroundtool.com/travel-sapporo.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/travel-sapporo.html</guid>
-      <category>여행</category>
-      <description>삿포로 여행 코스를 3박 4일·4박 5일로 정리했습니다. 오도리공원·TV타워, 스스키노, 오타루 운하, 비에이·후라노 근교, 2월 삿포로 눈축제를 권역별로 묶고 공항 이동 시간과 겨울 준비물을 담았습니다.</description>
-      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>전주 여행 코스 — 당일·1박2일 동선 정리</title>
-      <link>https://www.aroundtool.com/travel-jeonju.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/travel-jeonju.html</guid>
-      <category>여행</category>
-      <description>전주 여행 코스를 당일·1박 2일로 정리했습니다. 전주 한옥마을, 경기전, 전동성당, 오목대, 남부시장, 객리단길을 걸어서 도는 동선과 KTX 이동 시간, 전주 대표 음식과 자주 묻는 질문을 담았습니다.</description>
-      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>하노이 여행 코스 — 3박 5일·4박 6일 동선 정리</title>
-      <link>https://www.aroundtool.com/travel-hanoi.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/travel-hanoi.html</guid>
-      <category>여행</category>
-      <description>하노이 겨울 여행 코스. 호안끼엠 호수·구시가지, 문묘, 하롱베이 당일, 닌빈 짱안을 3박 5일·4박 6일로 묶고 무비자 45일 입국과 이동 시간을 정리했습니다.</description>
-      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>방콕 여행 코스 — 3박5일·4박6일 동선 정리</title>
-      <link>https://www.aroundtool.com/travel-bangkok.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/travel-bangkok.html</guid>
-      <category>여행</category>
-      <description>방콕 여행 코스를 3박 5일·4박 6일로 정리했습니다. 왕궁·왓포·왓아룬, 카오산로드, 시암·아속 쇼핑, 짜뚜짝 주말시장, 아유타야 당일치기를 권역별로 묶고 공항철도 이동 시간과 출발 전 확인할 점을 담았습니다.</description>
-      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>근무시간 계산기 — 출퇴근 시각·휴게시간으로 하루·주 근무시간</title>
-      <link>https://www.aroundtool.com/work_time_calculator.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/work_time_calculator.html</guid>
-      <category>생활툴</category>
-      <description>출근·퇴근 시각과 휴게 시간을 넣으면 하루 실근무시간과 한 주 근무시간을 계산합니다. 법정 근로시간 1일 8시간·1주 40시간, 휴게시간 기준, 주 52시간과 연장근로 가산 50%를 표와 계산 예시로 정리했습니다.</description>
-      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>타이어 제조일자 계산기 — DOT 4자리로 생산 주차·연도 확인</title>
-      <link>https://www.aroundtool.com/tire_date_calculator.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/tire_date_calculator.html</guid>
-      <category>생활툴</category>
-      <description>타이어 옆면 DOT 번호 끝 4자리를 넣으면 생산 연도와 주차, 대략적인 생산 월을 알려줍니다. DOT 번호 읽는 법, 현대·기아 취급설명서의 6년 교체 기준, 마모 한계 1.6mm, 신품 타이어 제조일 확인법을 정리했습니다.</description>
-      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>시차 계산기 — 한국 시각으로 해외 현지 시각 계산</title>
-      <link>https://www.aroundtool.com/time_difference_calculator.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/time_difference_calculator.html</guid>
-      <category>생활툴</category>
-      <description>한국 날짜·시각을 넣고 도시를 고르면 현지 시각과 시차를 계산합니다. 도쿄·방콕·하노이·세부·괌·파리·뉴욕 등 17곳, 서머타임 자동 반영. 2027년 미국·유럽 서머타임 날짜와 시차가 어긋나는 2주도 정리했습니다.</description>
-      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>시드니 완전 일주 7일 여행 코스 추천</title>
-      <link>https://www.aroundtool.com/shop-sydney-7days-full.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/shop-sydney-7days-full.html</guid>
-      <category>추천 모음</category>
-      <description>시드니 완전 일주 7일 여행 코스 추천을 시내 3일과 블루마운틴·맨리·헌터 밸리 근교로 묶은 예시, 시내에서 근교까지 이동 시간, 결제 전 확인할 포함 내역을 그림으로 정리했습니다.</description>
-      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>경동나비엔 온수매트 추천 가격 고르는 법</title>
-      <link>https://www.aroundtool.com/shop-navien-water-mat.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/shop-navien-water-mat.html</guid>
-      <category>추천 모음</category>
-      <description>경동나비엔 온수매트를 고를 때 볼 크기·좌우 분리 난방·물 관리·소음과 타이머, 2026년 &#x27;숙면매트 사계절&#x27; 발표 내용(웜 최대 35도 등), 모델명·소비전력·A/S 확인법을 그림으로 정리했습니다.</description>
-      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
     </item>
   </channel>
 </rss>
