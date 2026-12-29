@@ -34,19 +34,22 @@ jobs:
     env:
       WORK: /mnt/w
       G: ${{ matrix.g }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - name: 준비
         run: |
-          sudo mkdir -p /mnt/w && sudo chown $USER /mnt/w
+          sudo mkdir -p /mnt/w && sudo chown $USER /mnt/w && mkdir -p /mnt/w/out
           sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
           docker pull -q osrm/osrm-backend:v5.25.0
           mkdir -p /mnt/w/pf && docker run --rm -v /mnt/w/pf:/o osrm/osrm-backend:v5.25.0 sh -c 'cp -r /opt/car.lua /opt/foot.lua /opt/lib /o/'
           sudo chown -R $USER /mnt/w/pf && sed -i -E 's/^( *)ferry *= *5,?/\1/' /mnt/w/pf/car.lua /mnt/w/pf/foot.lua && grep -n "ferry" /mnt/w/pf/*.lua | head || true
       - name: 길 자료 받아 자르기
-        run: python3 scripts/klink/roads/run.py $G pbf
+        run: python3 scripts/klink/roads/run.py $G pbf 2>&1 | tee -a /mnt/w/out/log-$G.txt
       - name: 둘레 시설과 이름
-        run: python3 scripts/klink/roads/run.py $G poi
+        run: python3 scripts/klink/roads/run.py $G poi 2>&1 | tee -a /mnt/w/out/log-$G.txt
       - name: 길 재기
         run: |
           cd /mnt/w
@@ -55,7 +58,7 @@ jobs:
           serve() { docker run -d --name s$2 -p $2:5000 -v /mnt/w:/d osrm/osrm-backend:v5.25.0 osrm-routed --algorithm mld --max-table-size 1000 /d/$1.osrm; }
           build area.osm.pbf car car; build area.osm.pbf foot foot; serve car 5001; serve foot 5002
           if [ "$G" = kr ]; then build south-korea.osm.pbf all car; serve all 5003; fi
-          sleep 20; cd $GITHUB_WORKSPACE; python3 scripts/klink/roads/run.py $G way
+          sleep 20; cd $GITHUB_WORKSPACE; python3 scripts/klink/roads/run.py $G way 2>&1 | tee -a /mnt/w/out/log-$G.txt
       - name: 저장
         if: always()
         run: bash scripts/klink/roads/save.sh roads /mnt/w/out "길 자료 $G"
