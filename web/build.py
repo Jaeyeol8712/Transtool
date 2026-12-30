@@ -14,7 +14,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}a{col
 html=f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>모임</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta name="description" content="동네 사람들과 여행, 커피, 책 이야기를 가볍게 나누는 술 없는 모임이에요."><meta name="robots" content="noindex">
+<meta name="description" content="동네 사람들과 여행, 커피, 책 이야기를 가볍게 나누는 술 없는 모임이에요."><link rel="canonical" href="https://moim.aroundtool.com/">
 <meta name="theme-color" content="#F2F2F7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="모임"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="모임"><meta property="og:description" content="동네 사람들과 가볍게 이야기하는 술 없는 모임이에요."><meta property="og:url" content="https://moim.aroundtool.com/"><meta property="og:type" content="website">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="preconnect" href="https://moim-api.aroundtool.workers.dev" crossorigin>
@@ -22,7 +22,7 @@ html=f'''<!DOCTYPE html>
 <script>{R('runtime.js')}
 {R('app.js')}</script></body></html>'''
 W=lambda f,t:open(os.path.join(D,f),'w',encoding='utf-8').write(t)
-W('index.html',html);W('404.html','<!DOCTYPE html><meta charset="utf-8"><title>모임</title><script>location.replace("/")</script><a href="/">모임으로 가기</a>');W('CNAME','moim.aroundtool.com\n');W('.nojekyll','');W('robots.txt','User-agent: *\nDisallow: /\n')
+W('index.html',html);W('404.html','<!DOCTYPE html><meta charset="utf-8"><title>모임</title><script>location.replace("/")</script><a href="/">모임으로 가기</a>');W('CNAME','moim.aroundtool.com\n');W('.nojekyll','');W('robots.txt','User-agent: *\nAllow: /\nSitemap: https://moim.aroundtool.com/sitemap.xml\n');W('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://moim.aroundtool.com/</loc></url></urlset>')
 W('sw.js',"self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(clients.claim()));self.addEventListener('fetch',()=>{});\n")
 W('manifest.webmanifest',json.dumps({"name":"모임","short_name":"모임","start_url":"/","scope":"/","display":"standalone","background_color":"#F2F2F7","theme_color":"#F2F2F7","lang":"ko","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},ensure_ascii=False))
 for f in os.listdir(os.path.join(H,'static')): shutil.copy(os.path.join(H,'static',f),D)
