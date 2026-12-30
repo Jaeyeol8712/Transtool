@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/moim-edge-deploy.yml"]   # 다시 배포: 날짜를 바꿔 올린다. 2026-12-30-4
+    paths: [".github/workflows/moim-edge-deploy.yml"]   # 다시 배포: 날짜를 바꿔 올린다. 2026-12-30-5
 
 permissions:
   contents: read
