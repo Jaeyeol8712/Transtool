@@ -795,6 +795,9 @@ for _f in ("travel-muju.html", "travel-pyeongchang.html", "travel-jeongseon.html
 # 2026-12-29 간판 글 보강(대표 순서 12/29): 오사카·속초·부산 여행·평수 계산기·띄어쓰기 검사기 (블로그형)
 for _f in ("travel-osaka.html", "travel-sokcho.html", "travel-busan.html", "travel-jeju.html", "pyeong_calculator.html", "spacing_checker.html"):
     PAGES[_f]["updated"] = "2026-12-29"
+# 2026-12-30 간판 글 보강(대표 순서 12/30): 대구·포항·군산·울산 여행·단위 변환기·몇 주차 계산기 (블로그형)
+for _f in ("travel-daegu.html", "travel-pohang.html", "travel-gunsan.html"):
+    PAGES[_f]["updated"] = "2026-12-30"
 # 2026-12-24 토정비결: 애니메이션 화면·계산 바로잡음(태세수 19)·풀이와 표 보강 (대표 지시)
 PAGES["tojeong_bigyeol_2027.html"].update(updated="2026-12-24", og="/assets/og/tojeong-2027.jpg", og_alt="붉은 양과 다섯 봉우리 그림의 2027 토정비결")
 PAGES["sinnyeon_unse.html"].update(updated="2026-12-24", og="/assets/og/sinnyeon-2027.jpg", og_alt="열두 띠가 해를 둘러싼 2027 신년운세 그림")

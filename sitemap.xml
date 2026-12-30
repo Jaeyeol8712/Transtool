@@ -2691,7 +2691,9 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-daegu.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/c-daegu-seomun.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-daegu-daegu-national-museum.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-daejeon-attractions.html</loc>
@@ -2837,7 +2839,9 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-gunsan.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/gunsan-gs-museum.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/s24-gs-seonyudo.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-gwangju.html</loc>
@@ -3282,8 +3286,10 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-pohang.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-ph-lighthouse.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/p24-ph-yeongildae.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/kp-ph-homigot.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-pyeongchang.html</loc>

@@ -6,7 +6,31 @@
     <atom:link href="https://www.aroundtool.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>가고 싶은 곳만 고르면 여행 일정이 나와요. 국내·해외 여행 코스와 지역 맛집, 환율·여행 경비 계산기까지 무료로 쓰세요.</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 11:26:04 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 11:54:38 +0900</lastBuildDate>
+    <item>
+      <title>포항 여행 코스 — 당일·1박 2일 동선 정리</title>
+      <link>https://www.aroundtool.com/travel-pohang.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/travel-pohang.html</guid>
+      <category>여행</category>
+      <description>포항 1박 2일은 스페이스워크·영일대·죽도시장·호미곶·구룡포가 모두 무료라 입장료 0원이고, 포항크루즈(대인 15,000원)를 넣으면 어른 2명 30,000원입니다. 호미곶 해맞이 차량 통제와 뚜벅이 시티투어 요금도 담았습니다.</description>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>군산 여행 코스 — 당일·1박 2일 동선 정리</title>
+      <link>https://www.aroundtool.com/travel-gunsan.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/travel-gunsan.html</guid>
+      <category>여행</category>
+      <description>군산 당일 코스는 근대역사박물관 2,000원에 경암동 철길마을·은파호수공원이 무료라 1인 입장료 2,000원이고, 4곳 통합권은 3,000원입니다. 시티투어버스(성인 5,000원)와 겨울 날씨도 담았습니다.</description>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>대구 여행 코스 — 당일·1박 2일 동선 정리</title>
+      <link>https://www.aroundtool.com/travel-daegu.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/travel-daegu.html</guid>
+      <category>여행</category>
+      <description>대구 당일 여행은 근대골목·김광석길·서문시장이 모두 무료라 입장료 0원이고, 앞산 케이블카(왕복 14,000원)를 넣은 1박 2일은 어른 2명 28,000원입니다. 뚜벅이 지하철 요금과 겨울 날씨도 담았습니다.</description>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>속초 여행 — 코스·일정별·예산·교통·맛집</title>
       <link>https://www.aroundtool.com/travel-sokcho.html</link>
@@ -222,30 +246,6 @@
       <category>가이드</category>
       <description>홈택스 연말정산 미리보기는 1~9월 카드 사용액과 지난해 신고 자료로 예상 세액을 보여 주는 국세청 서비스입니다. 메뉴 위치, 3단계 이용법, 11월에 확인할 카드 사용·연말 납입·부양가족 자료 동의를 정리했습니다.</description>
       <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>2026 연말정산 달라진 점 — 카드 한도·자녀공제·월세 배우자</title>
-      <link>https://www.aroundtool.com/guide-year-end-tax-2026-changes.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/guide-year-end-tax-2026-changes.html</guid>
-      <category>가이드</category>
-      <description>2027년 1~2월에 하는 2026년 귀속 연말정산에서 바뀐 4가지(자녀 수에 따른 신용카드 공제 한도 상향, 자녀세액공제 9세 이상, 주소가 다른 배우자 월세 공제, 초등 1~2학년 예체능 학원비)를 정리했습니다.</description>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>2027 공휴일 달력 — 대체공휴일 7일·연휴 정리</title>
-      <link>https://www.aroundtool.com/guide-holidays-2027.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/guide-holidays-2027.html</guid>
-      <category>가이드</category>
-      <description>2027년 공휴일과 대체공휴일 7일(2월 9일, 5월 3일, 7월 19일, 8월 16일, 10월 4일·11일, 12월 27일), 설 연휴 2월 6~9일, 추석 연휴 9월 14~16일, 사흘 이상 쉬는 연휴 10번을 한국천문연구원 월력요항 기준으로 정리했습니다.</description>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>순천 여행 코스 — 당일·1박 2일 동선 정리</title>
-      <link>https://www.aroundtool.com/travel-suncheon.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/travel-suncheon.html</guid>
-      <category>여행</category>
-      <description>순천 여행 코스. 순천만습지 갈대·흑두루미, 순천만국가정원, 낙안읍성, 드라마촬영장을 당일·1박 2일로 묶고 KTX 이동 시간을 정리했습니다.</description>
-      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
     </item>
   </channel>
 </rss>
