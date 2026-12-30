@@ -28,6 +28,7 @@ jobs:
           apiToken: ${{ secrets.CF_API_TOKEN }}
           accountId: ${{ secrets.CF_ACCOUNT_ID }}
           workingDirectory: server
+          wranglerVersion: "4.177.0"
           secrets: |
             SUPABASE_URL
             SUPABASE_SECRET_KEY
@@ -40,4 +41,4 @@ jobs:
         run: |
           for i in 1 2 3 4 5 6; do sleep 8; curl -sf https://moim-api.aroundtool.workers.dev/health && exit 0; done; exit 1
       - name: 모임 표가 있는지
-        run: 'curl -s -w " [%{http_code}]" https://moim-api.aroundtool.workers.dev/meets | tee r.txt; grep -q "\[200\]" r.txt'
+        run: 'curl -s -w " [%{http_code}]" https://moim-api.aroundtool.workers.dev/meets | tee r.txt; grep -q "\[200\]" r.txt; curl -s -w " [%{http_code}]" https://moim-api.aroundtool.workers.dev/past | tee r.txt; grep -q "\[200\]" r.txt'
