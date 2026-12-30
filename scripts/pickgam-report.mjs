@@ -50,6 +50,12 @@ const out = {
   postClicks7: await safe("글별 클릭", () => ga(s7, Y, ["pagePath"], ["eventCount", "totalUsers"], CLICK, 100)),
   // 최근 7일 클릭 위치 (GA4 맞춤 측정기준 link_place·cta_index 등록 뒤부터 나옴)
   place7: await safe("클릭 위치", () => ga(s7, Y, ["customEvent:link_place", "customEvent:cta_index"], ["eventCount"], CLICK, 20)),
+  // 최근 14일 주요 클릭 한 건씩: 날짜, 시, 주소, 제목, 위치, 상자번호, 매체, 기기, 브라우저, 도시, 클릭 수
+  keyClicks: await safe("주요 클릭", async () => {
+    const base = ["date", "hour", "pagePath", "pageTitle"], tail = ["sessionSourceMedium", "deviceCategory", "browser", "city"];
+    try { return await ga(add(T, -14), Y, [...base, "customEvent:link_place", "customEvent:cta_index", ...tail], ["eventCount"], CLICK, 300); }
+    catch (e) { const r = await ga(add(T, -14), Y, [...base, ...tail], ["eventCount"], CLICK, 300); return r.map((x) => [...x.slice(0, 4), "", "", ...x.slice(4)]); }
+  }),
   // 최근 7일 유입 채널: 채널, 방문, 클릭 이벤트 없음
   channels7: await safe("유입 채널", () => ga(s7, Y, ["sessionDefaultChannelGroup"], ["sessions", "totalUsers"], null, 20)),
   sources7: await safe("유입 매체", () => ga(s7, Y, ["sessionSourceMedium"], ["sessions"], null, 20)),
