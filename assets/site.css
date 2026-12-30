@@ -2418,3 +2418,103 @@ html body:not(.lk-art) .at-do .lk-menu button{display:flex;flex-direction:row;al
 body.b .wt.wt.wt.wt table{width:100%!important;border-collapse:separate!important;border-spacing:3px!important;table-layout:fixed!important;margin:0 0 10px!important;border:0!important}body.b .wt.wt.wt.wt caption{caption-side:top;text-align:left;font-size:15px;color:#4a5568;padding:0 0 6px}body.b .wt.wt.wt.wt th,body.b .wt.wt.wt.wt td{padding:0!important;border:0!important;background:none!important;font-size:14px!important;line-height:1.3!important;text-align:center!important;vertical-align:middle!important;color:#0D1B3E;word-break:keep-all}body.b .wt.wt.wt.wt tbody th span{min-width:0}body.b .wt.wt.wt.wt tbody th{text-align:left!important;font-weight:700;overflow-wrap:anywhere;padding:6px 2px 6px 0!important}body.b .wt.wt.wt.wt .wt-m thead td{width:35%}body.b .wt.wt.wt.wt .wt-d thead td{width:40%}body.b .wt-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-right:5px;border-radius:50%;background:#0D1B3E;color:#fff;font-size:14px;font-weight:700;flex:none}body.b .wt.wt.wt.wt thead .wt-n{margin:0}body.b .wt-hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body.b .wt-r{display:flex;align-items:center}
 body.b .wt.wt.wt.wt td b{display:block;font-weight:800;white-space:nowrap}body.b .wt.wt.wt.wt .wt-m tbody td{height:46px;border-radius:10px}body.b .wt.wt.wt.wt td.wt-w,body.b .wt.wt.wt.wt span.wt-w{background:#DCE6FF!important;color:#1D4ED8!important}body.b .wt.wt.wt.wt td.wt-c,body.b .wt.wt.wt.wt span.wt-c{background:#F0F2F7!important;color:#0D1B3E}body.b .wt.wt.wt.wt td.wt-q{background:#F0F2F7!important;color:#5b6474}body.b .wt.wt.wt.wt .wt-d tbody td{height:36px;border-radius:8px;background:#F0F2F7!important}body.b .wt.wt.wt.wt .wt-d td.wt-x{background:#FF5500!important;font-weight:800}body.b .wt-k{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 18px!important}body.b .wt-k:last-child{margin-bottom:0!important}body.b .wt-k span{padding:3px 10px;border-radius:8px;font-size:14px;font-weight:700}body.b .wt-k small{font-size:14px;color:#5b6474;flex:1 1 220px;line-height:1.5}
 body.b .wt-l{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0!important;font-size:15px}body.b .wt-l b{flex:0 0 100%;font-size:15px;background:none!important}body.b .wt-l a{display:inline-flex;gap:6px;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;background:#EEF3FF;color:#0D1B3E;font-weight:700;text-decoration:none}body.b .wt-l i{font-style:normal;color:#1D4ED8}
+
+/* ── 2026-12-30 새 계산기 모양(대표 18:47 '이런 느낌으로 전체 변경'). 남색 판·큰 결과·숫자판. 틀은 scripts/calc_ui.py, 움직임은 assets/calc-ui.js ── */
+html body.b .at-tool.cu{--at-ink:#fff;--at-sub:#D3DEFA;--at-line:rgba(255,255,255,.16);--at-line-2:rgba(255,255,255,.24);--at-surface:#16274F;--at-sunk:#2C3C62;--at-brand:#B4C8FF;--at-brand-ink:#D5E0FF;--at-brand-tint:rgba(180,200,255,.2);--text:#fff;--muted:#D3DEFA;--primary:#D5E0FF;--border:rgba(255,255,255,.16);--card:#16274F;
+  background:#16274F!important;color:#fff;border-radius:30px;padding:22px 18px 20px!important;max-width:none;box-shadow:0 22px 44px -18px rgba(13,27,62,.5)!important;display:block;color-scheme:dark}
+html body.b .at-tool.cu :is(p,span,div,li,h2,h3,h4,label,small,summary,td,th,b,strong){border-color:var(--at-line)}
+.cu .cu-d{min-height:112px;padding:0 6px;position:relative}
+.cu .cu-d:not(:has(.result.show))::before{content:"0";display:block;text-align:right;font-size:50px;font-weight:600;line-height:1.15;letter-spacing:-.04em}
+.cu .cu-d:not(:has(.result.show))::after{content:"값을 넣으면 결과가 나와요";display:block;text-align:right;font-size:16px;font-weight:500;color:#D3DEFA;margin-top:4px}
+html body.b .cu .result{border:0;margin:0!important;padding:0;background:none}
+html body.b .cu .result-row{border:0;padding:5px 0;gap:14px}
+html body.b .cu .result-label{font-size:16px;font-weight:500;color:#D3DEFA}
+html body.b .cu .result-value{font-size:18px!important;font-weight:600;color:#fff!important;overflow-wrap:anywhere}
+html body.b .cu .result>.result-row:first-child{display:block;text-align:right;padding:0 0 8px}
+html body.b .cu .result>.result-row:first-child .result-label{display:block}
+html body.b .cu .result>.result-row:first-child .result-value{display:block;font-size:var(--fz,44px)!important;line-height:1.2;letter-spacing:-.045em}
+.cu .cu-f{margin-top:14px}
+html body.b .cu .cu-r{display:flex;align-items:center;gap:8px;min-height:56px;margin:0 0 6px;border-radius:16px;padding:0 0 0 14px;background:rgba(255,255,255,.07)}
+html body.b .cu .cu-r:is(.on,:focus-within){background:rgba(255,255,255,.17)}
+html body.b .cu .cu-r label{flex:none;max-width:60%;margin:0!important;font-size:16px!important;font-weight:500;color:#D3DEFA;line-height:1.3}
+html body.b .cu .cu-r :is(input,select){flex:1;min-width:0;width:auto;margin:0!important;height:56px!important;min-height:0;border:0!important;background-color:transparent!important;box-shadow:none!important;color:#fff;font-size:20px!important;font-weight:600;text-align:right;text-align-last:right;padding:0 14px;border-radius:16px;outline-offset:-3px}
+html body.b .cu .cu-r input:focus-visible,html body.b .cu .cu-r select:focus-visible{outline:2px solid #FFB08A}
+html body.b .cu .cu-r input[type=date],html body.b .cu .cu-r input[type=time],html body.b .cu .cu-r input[type=month]{justify-content:flex-end;font-size:18px!important}
+html body.b .cu input::placeholder,html body.b .cu textarea::placeholder{color:#A9B7DB;font-weight:500;opacity:1}
+html body.b .cu .cu-r input::placeholder{font-size:16px}
+html body.b .cu .cu-r.cu-w{flex-wrap:wrap;padding:12px 0 0 14px;gap:0}
+html body.b .cu .cu-r.cu-w label{flex:1 1 100%;max-width:none;padding-right:14px}
+html body.b .cu .cu-r.cu-w :is(input,select){flex:1 1 100%;height:46px!important}
+html body.b .cu select option{background:#16274F;color:#fff}
+html body.b .cu .cu-r.cu-g{background:none;padding:6px 0 0}
+html body.b .cu .cu-r.cu-g label{padding:0 8px 7px}
+html body.b .cu .cu-g select{position:absolute!important;width:1px!important;height:1px!important;flex:none!important;opacity:0;pointer-events:none;padding:0}
+html body.b .cu .cu-r.cu-g{position:relative}
+.cu .cu-s{display:flex;width:100%;background:rgba(255,255,255,.1);border-radius:16px;padding:4px}
+html body.b .cu .cu-s button{flex:1;width:auto;margin:0;padding:0 6px;min-height:46px;border:0;border-radius:13px;background:none;color:#D3DEFA;font-size:16px;font-weight:600}
+html body.b .cu .cu-s button.on{background:#fff;color:#16274F}
+.cu .cu-g:focus-within .cu-s{outline:2px solid #FFB08A;outline-offset:2px}
+html body.b .cu .cu-f>button:not(.secondary,.ghost),html body.b .cu.cu-x>button:not(.secondary,.ghost){background:#D14500;color:#fff;border:0;border-radius:18px;min-height:56px;font-size:18px;font-weight:700;margin-top:10px}
+html body.b .cu .cu-f>button:not(.secondary,.ghost):hover{background:#BA3D00}
+html body.b .cu button:is(.secondary,.ghost){background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:16px}
+/* 숫자판이 있으면 원래 단추는 숫자판의 '계산'이 대신 누른다. 화면에서만 숨긴다 */
+html body.b .cu.cu-n .cu-f>button{position:absolute;width:1px;height:1px;min-height:0;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cu .cu-k{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:16px}
+html body.b .cu .cu-k button{width:auto;height:60px;min-height:0;margin:0;padding:0;border:0;border-radius:20px;background:rgba(255,255,255,.11);color:#fff;font-size:26px;font-weight:500;letter-spacing:-.02em;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+html body.b .cu .cu-k button.o{background:rgba(255,255,255,.22);font-size:17px;font-weight:600}
+html body.b .cu .cu-k button.g{background:#D14500;font-size:20px;font-weight:700;grid-row:span 2;height:auto}
+html body.b .cu .cu-k button:active{background:rgba(255,255,255,.34)}html body.b .cu .cu-k button.g:active{background:#B33B00}
+html body.b .cu .cu-k button:disabled{opacity:.45}
+html body.b .cu.cu-n .at-uk{display:none!important}
+html body.b .cu :is(.at-read,.at-tip,.hint){color:#D3DEFA!important;margin:0 6px 10px!important;font-size:15px}
+html body.b :is(.at-tool.cu,main .app) .at-err{background:#FFE4D8!important;color:#8A2A00!important;border-radius:12px;margin:0 0 10px!important;padding:9px 13px}
+html body.b .cu .at-bad{outline:2px solid #FFB08A!important}
+html body.b .cu .at-old{opacity:.5}
+html body.b .cu textarea{background:rgba(255,255,255,.08)!important;color:#fff;border:0;border-radius:20px;font-size:17px;min-height:15rem;padding:16px}
+html body.b .cu.cu-x :is(input,select){color:#fff}
+@media (min-width:900px){
+  html body.b .at-tool.cu{padding:30px 30px 28px!important}
+  html body.b .at-tool.cu:not(.cu-x){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:34px;align-items:start}
+  .cu-n>.cu-d,.cu-n>.cu-f{grid-column:1}.cu-n>.cu-k{grid-column:2;grid-row:1/span 40;margin-top:0;align-self:stretch;grid-auto-rows:minmax(64px,1fr)}.cu-n .cu-k button{height:auto!important}
+  .cu:not(.cu-n,.cu-x)>.cu-d{grid-column:2;grid-row:1/span 40;position:sticky;top:96px;background:rgba(255,255,255,.06);border-radius:24px;padding:22px 20px;min-height:170px}
+  .cu:not(.cu-n,.cu-x)>:not(.cu-d){grid-column:1}.cu:not(.cu-n,.cu-x)>.cu-f{margin-top:0}
+}
+/* 급여·퇴직금처럼 두 단으로 짜인 계산기 10개 */
+html body.b main .app{--at-ink:#fff;--at-sub:#D3DEFA;--at-line:rgba(255,255,255,.16);--at-line-2:rgba(255,255,255,.24);--at-surface:#16274F;--at-sunk:rgba(255,255,255,.1);--at-brand:#C5D4FF;--at-brand-ink:#D5E0FF;--at-brand-tint:rgba(180,200,255,.18);--text:#fff;--muted:#D3DEFA;--ink:#fff;--sub:#D3DEFA;--line:rgba(255,255,255,.16);--soft:#D3DEFA;--panel:#16274F;--panel-alt:rgba(255,255,255,.1);--rule:rgba(255,255,255,.16);--rule-strong:rgba(255,255,255,.24);--brand:#C5D4FF;--brand-dark:#D5E0FF;--brand-tint:rgba(180,200,255,.18);--warn:#FFB08A;--t-warn:rgba(255,176,138,.16);--hot:#FFB08A;--t-hot:rgba(255,176,138,.16);--up:#FFB08A;--t-up:rgba(255,176,138,.16);background:#16274F!important;color:#fff;border:0!important;border-radius:30px!important;box-shadow:0 22px 44px -18px rgba(13,27,62,.5)!important;color-scheme:dark}
+html body.b main .app .ip :is(input,select){color:#fff!important;font-size:20px!important;font-weight:600;min-height:56px;border-radius:16px!important}
+html body.b main .app :is(.seg,.modes) button.on{background:#fff!important;color:#16274F!important}
+html body.b main .app .total{background:none!important;border:0!important;text-align:right}
+html body.b main .app .total-num{color:#fff!important;font-size:2.5rem!important;font-weight:600!important;letter-spacing:-.045em;line-height:1.2!important}
+html body.b main .app .card>h2,html body.b main .app .card>h2 .b-ht{color:#fff!important}
+html body.b main .app .ip .unit{color:#D3DEFA;top:28px!important;transform:translateY(-50%)!important}
+/* 칸 안 단위 글자는 어두운 바탕에 맞춰 밝게 */
+html body.b :is(.at-tool.cu,main .app) input.at-u-won{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='24'%3E%3Ctext x='20' y='18' text-anchor='end' font-family='Pretendard,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif' font-size='16' font-weight='600' fill='%23D3DEFA'%3E원%3C/text%3E%3C/svg%3E")!important;padding-right:38px!important}
+html body.b :is(.at-tool.cu,main .app) input.at-u-man{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='24'%3E%3Ctext x='44' y='18' text-anchor='end' font-family='Pretendard,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif' font-size='16' font-weight='600' fill='%23D3DEFA'%3E만 원%3C/text%3E%3C/svg%3E")!important;padding-right:62px!important}
+/* 글쓰기 도구·여러 식이 있는 도구의 단추도 주황 */
+html body.b .at-tool.cu.cu-x button:not(.secondary,.ghost,.at-cbar button,.cp button,.at-prev button,.at-ask button,.on,[aria-pressed],.at-uk button){background:#D14500;color:#fff}
+/* 결과 뒤에 붙는 상자(그림·비교·엑셀)는 흰 종이 그대로 */
+html body.b :is(.at-tool.cu,main .app) :is(.cp,.at-step){--at-ink:#0D1B3E;--at-sub:#4A5675;--at-line:#E6E9F0;--at-line-2:#D3D9E4;--at-surface:#fff;--at-sunk:#F4F6FB;--at-brand:#1D4ED8;--at-brand-ink:#1D4ED8;--at-brand-tint:#EEF3FF;--text:#0D1B3E;--muted:#4A5675;color:#0D1B3E;color-scheme:light}
+html body.b :is(.at-tool.cu,main .app) .at-ask{background:rgba(255,255,255,.1);color:#fff}
+html body.b :is(.at-tool.cu,main .app) .at-ask button{background:#fff!important;color:#16274F!important}
+html body.b .at-tool.cu .at-line{background:none;padding:0;justify-content:flex-end;margin:0 0 8px!important}
+html body.b .at-tool.cu .at-line button{background:rgba(255,255,255,.16)!important;color:#fff!important}
+@media (min-width:900px){html body.b .at-tool.cu:not(.cu-x)>:is(.at-cbar,.cp){grid-column:1/-1!important;margin-top:18px}
+  .cu-n>.cu-d{grid-row:1}.cu-n>.cu-f{grid-row:2}.cu-n>.cu-k{grid-row:1/span 2!important}
+  .cu:not(.cu-n,.cu-x)>.cu-d{grid-row:1!important}.cu:not(.cu-n,.cu-x)>.cu-f{grid-row:1}}
+.at-tool.cu:is([data-ask],[data-line]):has(>.cu-f)::before{display:none!important}.at-tool.cu[data-ask] .cu-f::before{content:"";display:block;height:86px}.at-tool.cu[data-line] .cu-f::before{content:"";display:block;height:52px}
+html body.b main .app :is(.notice,.bep){background:rgba(255,176,138,.14)!important;border-color:rgba(255,176,138,.3)!important}html body.b main .app :is(.notice,.bep),html body.b main .app :is(.notice,.bep) *{color:#FFE9DE!important}
+html body.b main .app :is(.badge,.it-tag){background:rgba(255,255,255,.14)!important;color:#fff!important}html body.b main .app :is(.day-f,.day-f *,.p){color:#FFC9AE!important}
+html body.b :is(.at-tool.cu,main .app) .at-2027{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:transparent!important;font-size:14px!important}
+html body.b .at-tool.cu [style*="#f9fafb"]{background:rgba(255,255,255,.08)!important;color:#D3DEFA!important;font-size:14px!important}
+html body.b .at-tool.cu button[style*="--card"],html body.b .at-tool.cu button[style*="--bg"]{background:rgba(255,255,255,.14)!important;color:#fff!important;border:0!important}
+html body.b .at-tool.cu [style*="#ef4444"]{color:#FFB4A8!important}html body.b .at-tool.cu [style*="#10b981"]{color:#8FE3BE!important}
+html body.b .cu .cu-r.cu-l :is(input,select){font-size:17px!important}html body.b .cu .cu-r.cu-w input{text-align:left}html body.b .cu .cu-r.cu-l input::placeholder{font-size:14px}
+html body.b .at-tool.cu .at-table{background:none!important}html body.b .at-tool.cu .at-table :is(th,td){background:none!important;color:#fff!important}html body.b .at-tool.cu.cu-x li span{font-size:14px}
+.at-tool.cu input[type=number]{appearance:textfield;-moz-appearance:textfield}.at-tool.cu input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+html body.b .at-tool.cu .at-ask b{background:none!important;text-decoration:none!important}
+html body.b .at-tool.cu .toolbar button{background:rgba(255,255,255,.16)!important;border:0!important;border-radius:14px!important}
+html body.b .cu .cu-r.cu-l select{font-size:15px!important}
+html body.b .at-tool.cu .fx-dir button[aria-pressed="true"]{background:#fff!important;color:#16274F!important}html body.b .at-tool.cu .fx-dir button{color:#D3DEFA}
+html body.b .at-tool.cu .fx-year{color:#0D1B3E;color-scheme:light;--at-ink:#0D1B3E;--at-sub:#4A5675;--at-brand:#1D4ED8;--at-line:#E6E9F0;--at-surface:#fff}
+html body.b .at-tool.cu .fx-out{font-size:2.5rem!important;font-weight:600!important;color:#fff!important;letter-spacing:-.04em}
+html body.b .at-tool.cu .at-table :is(table,thead,tbody,tr){background:none!important}html body.b .at-tool.cu .set-label{white-space:nowrap}

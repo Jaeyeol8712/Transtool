@@ -31,6 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from calc_content import CALCS  # noqa: E402
+import calc_ui
 from gu_extra import GU_EXTRA  # noqa: E402
 from calc_extra import LEGACY_STEPS, LEGACY_NOTE  # noqa: E402
 import b_layout  # noqa: E402
@@ -3211,6 +3212,7 @@ def build_calc(slug):
     ext_scripts = re.findall(r'<script[^>]+src="[^"]+"[^>]*>\s*</script>', tool)
     for x in ext_scripts:
         tool = tool.replace(x, "")
+    cu = calc_ui.dress(slug, tool.strip())   # 2026-12-30 계산기 겉틀(결과 위로·한 줄 칸·숫자판). 퍼가기에는 입히지 않는다
     steps = "".join(f"<li>{s}</li>" for s in c["steps"])
     formula = f'<h2>계산 방법</h2><div class="at-formula">{c["formula"]}</div>' if c.get("formula") else ""
     related = "".join(f'<li><a href="/{r}.html">{esc(PAGES[r + ".html"]["name"])}</a></li>'
@@ -3229,8 +3231,8 @@ def build_calc(slug):
   <p class="meta"><span>최종 수정 <time datetime="{p.get('updated', p['date'])}">{p.get('updated', p['date']).replace('-', '.')}</time></span></p>
 </header>
 <div class="at-page">
-<section class="at-tool" aria-label="{esc(c['h1'])}">
-{tool.strip()}
+<section class="at-tool {cu[0]}" aria-label="{esc(c['h1'])}">
+{cu[1].strip()}
 </section>
 <div class="at-prose">
 <div class="at-answer"><p>{c['answer']}</p></div>

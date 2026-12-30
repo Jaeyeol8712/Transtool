@@ -330,6 +330,7 @@
 (function () {
   var box = document.querySelector('.at-tool, main .app');
   if (!box) return;
+  if (box.matches('.cu')) { var ui = document.createElement('script'); ui.src = '/assets/calc-ui.js?v=1230a'; ui.async = true; document.head.appendChild(ui); }
   var labelOf = function (el) {
     var l = el.id && document.querySelector('label[for="' + el.id + '"]');
     if (!l) l = el.closest('label');
@@ -456,12 +457,12 @@
      E1 자판 '완료·이동'으로 계산 / E2 한 번 계산한 뒤에는 고치는 대로 결과가 바뀜 / E3 결과 복사·보내기
      E4 넣은 값을 이 기기에만 기억(at_calc) / E6 최근 쓴 계산기(at_recent) */
   var app = box.matches('.app'), tail = null, ran = [], quiet = false, fail = false, made = false;
-  var res = !app && box.querySelector(':scope > .result');
+  var res = !app && box.querySelector(':scope > .result, .cu-d > .result');
   if (res) { var wrap = document.createElement('div'); wrap.className = 'at-out'; res.parentNode.insertBefore(wrap, res); wrap.appendChild(res); }
   var name = ((document.querySelector('h1') || {}).textContent || '').trim();
   var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set: function (k, v) { try { if (v) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (e) {} } };
   var seen = function (x) { return x.getClientRects().length > 0; };
-  var btns = app ? [] : [].filter.call(box.querySelectorAll('button'), function (b) { return !/추가|복사|다운로드|기준|지우|자동(?!차)|→|^[−+-]$/.test(b.textContent.trim()); });
+  var btns = app ? [] : [].filter.call(box.querySelectorAll('button'), function (b) { return !b.closest('.cu-k,.cu-s') && !/추가|복사|다운로드|기준|지우|자동(?!차)|→|^[−+-]$/.test(b.textContent.trim()); });
   var btnFor = function (el) { var a = btns.filter(function (b) { return seen(b) && (el.compareDocumentPosition(b) & 4); }); return a[0] || btns.filter(seen).pop() || null; };
   var out = function () {                    /* 결과가 나오는 곳 */
     var r = app ? box.querySelector('.col-r .card') : box.querySelector('.result');
@@ -513,7 +514,7 @@
     if (navigator.share) add('보내기', function () { navigator.share({ title: name, text: text(), url: full() }).catch(function () {}); if (window.gtag) gtag('event', 'calc_share', { calc: location.pathname }); });
     if (box.querySelector('input,select')) add('처음부터', reset);
     if (!PRIV && box.querySelector('input,select')) { var nt = document.createElement('small'); nt.textContent = '보내는 링크에는 넣은 값이 담겨요'; tail.appendChild(nt); }
-    var r = out().pop(); if (app) r.appendChild(tail); else r.insertAdjacentElement('afterend', tail);
+    var r = out().pop(); if (app) r.appendChild(tail); else if (box.querySelector('.cu-f')) box.appendChild(tail); else r.insertAdjacentElement('afterend', tail);
     /* 2026-12-28 E17~E19 그림·견주기·거꾸로: 처음 계산한 뒤에만 받는다 */
     if (!PRIV && !/\/embed\//.test(location.pathname) && box.querySelector('input,select')) { var cs = document.createElement('script'); cs.src = '/assets/calc-plus.js?v=1229b'; cs.async = true; cs.onload = function () { try { window.atCalcPlus({ box: box, tail: tail, out: out, lines: lines, press: press, btns: btns.filter(seen), labelOf: labelOf, app: app, given: given, cost: TRIP && /budget|travel|trip/.test(location.pathname) && !/cash_amount|budget_left/.test(location.pathname) ? cost : null }); } catch (e) { console.error(e); } }; document.head.appendChild(cs); }
   };
@@ -545,10 +546,12 @@
   });
   var tm = 0;
   var again = function (e) {
-    if (quiet || !e.isTrusted) return;
+    if (quiet || !(e.isTrusted || e.cu)) return;
     clearTimeout(tm);
     if (app || !btns.length) { if (!made) { made = true; remember(); } tm = setTimeout(bar, 300); }
     else if (ran.indexOf(btnFor(e.target)) >= 0 && !/lotto/.test(location.pathname)) { var b = btnFor(e.target); tm = setTimeout(function () { press(b); }, 350); }
+    /* 2026-12-30 새 계산기: 칸을 다 채우면 단추를 누르지 않아도 계산한다 */
+    else if (box.matches('.cu:not(.cu-x)') && btns.filter(seen).length === 1 && ran.indexOf(btns.filter(seen)[0]) < 0 && ![].some.call(box.querySelectorAll('.cu-f input'), function (x) { return seen(x) && !/^(checkbox|radio)$/.test(x.type) && !String(x.value).trim(); })) tm = setTimeout(function () { var b = btns.filter(seen)[0]; press(b); if (fail || !out().length || huge()) { fail = false; return; } ran.push(b); if (!made) { made = true; remember(); } bar(); if (window.gtag) gtag('event', 'calc_live', { calc: location.pathname }); }, 500);
     save(e.target);
   };
   box.addEventListener('input', again); box.addEventListener('change', again);
@@ -570,6 +573,7 @@
       wait = 0;
       var r = innerWidth < 980 && out()[0], q = r && r.getBoundingClientRect(), b = box.getBoundingClientRect(), x = null;
       if (r && q.top - b.top > 900 && q.top > innerHeight - 40 && b.top < innerHeight * .6) x = sum();
+      else if (r && box.querySelector('.cu-f') && q.bottom < 60 && b.bottom > innerHeight * .8 && !box.matches('.cu-n')) x = sum();   /* 새 계산기는 결과가 맨 위라, 아래 칸을 고칠 때 띠로 보여 준다 */
       if (!x) { if (el) el.hidden = true; return; }
       if (!el) {
         el = document.createElement('div'); el.className = 'at-sum'; el.innerHTML = '<p><small></small><b></b></p><button type="button">내역 보기</button>'; document.body.appendChild(el);
@@ -648,7 +652,7 @@
     if (Array.isArray(got[2]) && got[2].length === steps.length) steps.forEach(function (st, i) { var d = got[2][i] - base[i], b = st.querySelectorAll('button'); if (b.length === 2) for (var n = 0; n < Math.min(30, Math.abs(d)); n++) b[d > 0 ? 1 : 0].click(); });
     Object.keys(got[0]).slice(0, 60).forEach(function (id) { var x = document.getElementById(id), v = got[0][id]; if (!x || !box.contains(x) || !x.matches('input,select')) return; if (x.type === 'checkbox' || x.type === 'radio') x.checked = v === true; else x.value = String(v).slice(0, 40); x.dispatchEvent(new Event('input', { bubbles: true })); x.dispatchEvent(new Event('change', { bubbles: true })); });
     mine = {}; var gn = document.createElement('p'); gn.className = 'at-prev'; gn.innerHTML = '받은 값으로 계산했어요 <button type="button">내 값으로 새로 하기</button>'; gn.querySelector('button').addEventListener('click', function () { history.replaceState(null, '', location.pathname); reset(); });
-    (app ? box.querySelector('.col-l .card') || box : box).insertAdjacentElement('afterbegin', gn);
+    (box.querySelector(app ? '.col-l .card' : '.cu-f') || box).insertAdjacentElement('afterbegin', gn);
     setTimeout(function () { var b = btns.filter(seen)[0]; if (b) { press(b); if (!fail && out().length) { if (ran.indexOf(b) < 0) ran.push(b); bar(); } } else bar(); }, 60);
   }
   if (KEEP && !PRIV && mine.d && day - mine.d <= 90) {
@@ -664,7 +668,7 @@
     if (hit) {
       var note = document.createElement('p'); note.className = 'at-prev'; note.innerHTML = '지난번에 넣은 값이에요 <button type="button">처음부터</button>';
       note.querySelector('button').addEventListener('click', reset);
-      (app ? box.querySelector('.col-l .card') || box : box).insertAdjacentElement('afterbegin', note);
+      (box.querySelector(app ? '.col-l .card' : '.cu-f') || box).insertAdjacentElement('afterbegin', note);
     }
   }
   /* 2026-12-24 대표 컨펌 U16: 날짜·인원이 이미 들어 있는 계산기는 열자마자 답을 보여 준다(값을 바꾸면 E2 처럼 따라 바뀐다) */
@@ -684,7 +688,7 @@
     if (!must.length || must.length > 10) return;
     var rest = F.filter(function (x) { return must.indexOf(x) < 0 && x.value; }).length;
     var go = document.createElement('p'); go.className = 'at-ask'; go.innerHTML = '<span>칸이 많죠? <b>' + must.length + '개만</b> 물어볼게요</span><button type="button">하나씩 답하기</button>';
-    box.insertAdjacentElement('afterbegin', go);
+    (box.querySelector('.cu-f') || box).insertAdjacentElement('afterbegin', go);
     go.querySelector('button').addEventListener('click', function () {
       var i = 0, w = document.createElement('div'), from = this; w.className = 'at-step'; w.innerHTML = '<div role="dialog" aria-modal="true" aria-label="하나씩 답하기"><button type="button" class="x" aria-label="닫기">×</button><i><u></u></i><small></small><label></label><div class="f"></div><div class="b"><button type="button" class="p">이전</button><button type="button" class="n">다음</button></div></div>'; document.body.appendChild(w);
       var q = function (s) { return w.querySelector(s); }, cur, end = function () { w.remove(); document.removeEventListener('keydown', key2, true); try { from.focus({ preventScroll: true }); } catch (e) {} };
@@ -701,7 +705,7 @@
     });
   })();
   /* 2026-12-29 대표 컨펌 E30 한 줄로 넣기: 목록(scripts/line_pages.json)에 있는 계산기만. 누를 때 calc-line.js 를 받는다 */
-  (function () { if (!box.hasAttribute('data-line')) return; box.removeAttribute('data-line'); var p = document.createElement('p'); p.className = 'at-ask at-line'; p.innerHTML = '<button type="button">숫자 한 줄로 넣기</button>'; box.insertAdjacentElement('afterbegin', p);
+  (function () { if (!box.hasAttribute('data-line')) return; box.removeAttribute('data-line'); var p = document.createElement('p'); p.className = 'at-ask at-line'; p.innerHTML = '<button type="button">숫자 한 줄로 넣기</button>'; (box.querySelector('.cu-f') || box).insertAdjacentElement('afterbegin', p);
     var go = function () { atLine.open(box, function (left) { left = left.filter(seen).filter(function (x) { return !/선택|없으면|비우|비움/.test((x.labels && x.labels[0] ? x.labels[0].textContent : '') + x.placeholder); }); if (left.length) { left[0].focus(); return; } var b = btns.filter(seen)[0]; if (b && !app) b.click(); }); };
     p.querySelector('button').addEventListener('click', function () { if (window.atLine) { go(); return; } var s = document.createElement('script'); s.src = '/assets/calc-line.js?v=1229b'; s.onload = go; document.head.appendChild(s); }); })();
 })();
