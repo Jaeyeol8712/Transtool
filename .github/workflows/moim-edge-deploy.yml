@@ -29,7 +29,7 @@ jobs:
           [ "${#MOIM_SALT}" -ge 20 ] || { echo "MOIM_SALT 없음"; exit 1; }
           D=supabase/functions/moim-api; mkdir -p $D; cp server/edge/index.ts $D/; cp server/src/index.js $D/app.js
           jq -nr '"export const SALT = \(env.MOIM_SALT|tojson);"' > $D/salt.ts
-          supabase functions deploy moim-api --project-ref wkhwhrozpijzpbrizuib --no-verify-jwt --use-api
+          supabase functions deploy moim-api --project-ref wkhwhrozpijzpbrizuib --no-verify-jwt --use-api --yes
       - name: 확인
         run: |
           B=https://wkhwhrozpijzpbrizuib.supabase.co/functions/v1/moim-api; sleep 5
