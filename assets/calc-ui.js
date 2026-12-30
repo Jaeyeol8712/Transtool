@@ -11,6 +11,21 @@
     ['value', 'selectedIndex'].forEach(function (k) { var d = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, k); Object.defineProperty(el, k, { configurable: true, enumerable: true, get: function () { return d.get.call(el); }, set: function (v) { d.set.call(el, v); draw(); } }); });
     el.addEventListener('change', draw); draw();
   });
+  /* 고른 이름이 칸보다 길면 잘리지 않게 두 줄로 보여 준다. 진짜 목록은 그대로 위에 있고 글자만 대신 그린다 */
+  var pen = document.createElement('canvas').getContext('2d');
+  all('.cu-r:not(.cu-g) select').forEach(function (el) {
+    var row = el.closest('.cu-r'), m = null, w0 = row.classList.contains('cu-w');
+    var draw = function () {
+      var o = el.options[el.selectedIndex], t = o ? o.textContent.trim() : ''; row.classList.remove('cu-t'); el.style.removeProperty('height'); row.classList.toggle('cu-w', w0); if (!row.clientWidth) return;
+      var g = getComputedStyle(el), room = el.clientWidth - parseFloat(g.paddingLeft) - parseFloat(g.paddingRight) - 20; pen.font = g.fontWeight + ' ' + g.fontSize + ' ' + g.fontFamily;
+      if (pen.measureText(t).width <= room) { if (m) m.hidden = true; return; }
+      if (!m) { m = document.createElement('span'); m.className = 'cu-m'; m.setAttribute('aria-hidden', 'true'); row.appendChild(m); }
+      m.hidden = false; m.textContent = ''; var cut = t.indexOf(' ('); if (cut > 0 && pen.measureText(t.slice(cut + 1)).width * 1.08 > row.clientWidth - 46) cut = 0;   /* 괄호 앞에서 줄을 나눈다. 괄호 안이 한 줄에 안 들어가면 고르게 나눈다 */
+      (cut > 0 ? [t.slice(0, cut), t.slice(cut + 1)] : [t]).forEach(function (x) { var s = document.createElement('span'); s.textContent = x.replace(/ ?·/g, function (d) { return (d.length > 1 ? '\u00a0' : '\u2060') + '·'; }); m.appendChild(s); }); row.classList.add('cu-t', 'cu-w'); el.style.setProperty('height', Math.max(62, m.scrollHeight) + 'px', 'important');
+    };
+    ['value', 'selectedIndex'].forEach(function (k) { var d = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, k); Object.defineProperty(el, k, { configurable: true, enumerable: true, get: function () { return d.get.call(el); }, set: function (v) { d.set.call(el, v); draw(); } }); });
+    el.addEventListener('change', draw); addEventListener('resize', draw); draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  });
   /* 맨 위 큰 숫자: 글자가 길면 줄인다 */
   var r = box.querySelector('.cu-d .result');
   if (r) {

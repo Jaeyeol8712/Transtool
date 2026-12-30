@@ -2518,3 +2518,6 @@ html body.b .at-tool.cu .fx-dir button[aria-pressed="true"]{background:#fff!impo
 html body.b .at-tool.cu .fx-year{color:#0D1B3E;color-scheme:light;--at-ink:#0D1B3E;--at-sub:#4A5675;--at-brand:#1D4ED8;--at-line:#E6E9F0;--at-surface:#fff}
 html body.b .at-tool.cu .fx-out{font-size:2.5rem!important;font-weight:600!important;color:#fff!important;letter-spacing:-.04em}
 html body.b .at-tool.cu .at-table :is(table,thead,tbody,tr){background:none!important}html body.b .at-tool.cu .set-label{white-space:nowrap}
+html body.b .cu .cu-r.cu-t{position:relative}html body.b .cu .cu-r.cu-t select{-webkit-text-fill-color:transparent}html body.b .cu .cu-r.cu-t select option{-webkit-text-fill-color:#fff}
+html body.b .cu .cu-m{position:absolute;right:30px;bottom:0;left:14px;box-sizing:border-box;min-height:62px;padding:4px 0 10px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right;font-size:16px;font-weight:600;line-height:1.45;color:#fff;word-break:keep-all;text-wrap:balance;pointer-events:none}html body.b .cu .cu-m[hidden]{display:none}
+@media (max-width:430px){html body.b .cu .cu-r.cu-t2 select{height:62px!important}}

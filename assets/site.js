@@ -330,7 +330,7 @@
 (function () {
   var box = document.querySelector('.at-tool, main .app');
   if (!box) return;
-  if (box.matches('.cu')) { var ui = document.createElement('script'); ui.src = '/assets/calc-ui.js?v=1230a'; ui.async = true; document.head.appendChild(ui); }
+  if (box.matches('.cu')) { var ui = document.createElement('script'); ui.src = '/assets/calc-ui.js?v=1230b'; ui.async = true; document.head.appendChild(ui); }
   var labelOf = function (el) {
     var l = el.id && document.querySelector('label[for="' + el.id + '"]');
     if (!l) l = el.closest('label');

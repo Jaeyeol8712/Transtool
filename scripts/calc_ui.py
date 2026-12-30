@@ -49,7 +49,9 @@ def dress(slug, tool):
         lab_w = min(px(t, 16), 175)
         wide = len(t) > 14 or lab_w + 22 + 28 + body + (44 if "만" in t and won else 24 if won else 0) > 290
         long = body + 40 > 285
-        row = o.new_tag("div", attrs={"class": "cu-r" + (" cu-w" if wide or seg else "") + (" cu-g" if seg else "") + (" cu-l" if long and not seg else "")})
+        first = next((x.get_text(strip=True) for x in el.find_all('option') if x.has_attr('selected')), opts[0] if opts else '')
+        two = bool(opts) and not seg and px(first, 15) + 48 > 310   # 처음 보이는 이름이 길면 두 줄 자리를 미리 비운다(움직임은 calc-ui.js)
+        row = o.new_tag("div", attrs={"class": "cu-r" + (" cu-w" if wide or seg else "") + (" cu-g" if seg else "") + (" cu-l" if long and not seg else "") + (" cu-t2" if two else "")})
         lab.insert_before(row)
         row.append(lab.extract()); row.append(el.extract())
         if seg:
