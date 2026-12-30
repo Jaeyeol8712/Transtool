@@ -293,6 +293,7 @@ export default {
     }
     // 회원 여행 이야기 (stories.js). 쓰기 요청은 우리 사이트에서만.
     if (req.method !== 'GET') { const o = req.headers.get('Origin') || ''; if (o && !ORIGINS.includes(o) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return json(req, { error: 'origin' }, 403); }
+    if ((p === '/moim' || p.startsWith('/moim/') || p === '/admin/host') && env.MOIM_ON !== 'on') return json(req, { error: 'moved', url: 'https://moim.aroundtool.com/' }, 410);   // 2026-12-30 모임은 별도 사이트(moim 저장소)로 옮겼다
     if (p === '/moim' || p.startsWith('/moim/') || p === '/admin/host') { const r = await moim(req, env, url, p, { json, sb, sha, me }); if (r) return r; }   // 2026-12-29 여행 이야기 모임 (moim.js)
     const st = await stories(req, env, url, p, { json, sb, newId, cors });
     if (st) return st;

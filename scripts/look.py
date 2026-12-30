@@ -144,7 +144,7 @@ def home(content, pls_days, nm, good, big, PHOTOS, who_of):
     return f"""<div class="hm">
 <section class="hm-go" aria-labelledby="ah-h1">
 {big4(b[0]["href"], '<img src="/assets/mong/acf.webp" alt="지도와 카메라를 든 떠몽이" width="360" height="360" fetchpriority="high">', "여행 일정 짜기", f'<h1 id="ah-h1">{h1.decode_contents()}</h1>', "g1")}
-{big4("/moim/", '<img src="/assets/mong/moim.webp" alt="" width="360" height="360">', "여행 이야기 모임", '<small>소규모로 만나<br> 여행 이야기를 나눠요</small>', "g2")}
+{big4("https://moim.aroundtool.com/", '<img src="/assets/mong/moim.webp" alt="" width="360" height="360">', "동네 모임", '<small>동네 사람들과 가볍게<br> 여행 이야기를 나눠요</small>', "g2")}
 {big4(b[2]["href"], '<i class="em" aria-hidden="true">🐑</i>', "2027 토정비결", "<small>음력 생일만 넣으면 무료로</small>", "g3")}
 </section>
 {sec("ah-now")}

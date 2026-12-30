@@ -1563,7 +1563,7 @@ body .b-more>section{border:0!important;margin:0!important}
 
 /* 2026-12-07 회원 로그인(카카오) 자리 + '이야기' 메뉴 */
 .at-header .at-in{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"logo auth open" "search search search" "nav nav nav"}
-.at-gnb ul{grid-template-columns:repeat(7,minmax(0,1fr))}
+.at-gnb ul{grid-template-columns:repeat(8,auto);justify-content:space-between}.at-gnb a{white-space:nowrap}@media(max-width:359px){.at-gnb a{padding:0 .05rem}}@media(min-width:60rem) and (max-width:1199px){.at-gnb a{padding:0 .6rem}}
 .at-auth{grid-area:auth;display:flex;align-items:center}
 .at-login{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 .8rem;border-radius:10px;background:#2443E8;color:#fff;font-weight:700;font-size:.875rem;text-decoration:none;white-space:nowrap}
 .at-login:hover{filter:brightness(.97)}

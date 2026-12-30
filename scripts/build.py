@@ -975,7 +975,9 @@ def indexable(p):
 GNB = [("klink/", "K링크", "g-klink", "klink"), ("travel.html", "여행", "g-trip", "trip"),
        ("food.html", "맛집", "g-food", "food"), ("tools.html", "계산기", "g-tool", "tools"),
        ("connect.html", "추천", "g-shop", "connect"), ("etc.html", "가이드", "g-etc", "guide"),
-       ("story/", "이야기", "g-story", "story")]  # 2026-12-07 대표: 가이드 옆 회원 여행 이야기
+       ("story/", "이야기", "g-story", "story"),
+       ("https://moim.aroundtool.com/", "모임", "g-moim", "moim")]  # 2026-12-30 대표: 모임은 별도 사이트. 메뉴에 주소만 건다
+#  # 2026-12-07 대표: 가이드 옆 회원 여행 이야기
 LOGO_SVG = ('<span class="at-logo-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" '
             'stroke-width="2.4" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 13h2M14 13h2M8 17h2M14 17h2"/></svg></span>')
 
@@ -1000,7 +1002,7 @@ def header_html(p):
         cur = ' aria-current="page"' if p["file"] == f else ""
         # i261112-17: 바탕 없는 글자 탭. K링크는 맨 앞 글자 'K'만 행동색으로 표시
         tx = '<b class="at-gnb-k">K</b>링크' if k == "klink" else label
-        items.append(f'<li><a class="{cls}{" is-on" if on else ""}" href="/{f}"{cur}>{tx}</a></li>')
+        items.append(f'<li><a class="{cls}{" is-on" if on else ""}" href="{f if f.startswith("https:") else "/" + f}"{cur}>{tx}</a></li>')
     return f"""<a class="at-skip" href="#at-main">본문 바로가기</a>
 <header class="at-header{" is-search" if p["section"] == "home" else ""}"><div class="at-in">
   <a class="at-logo" href="/" aria-label="{NAME} 홈">{LOGO_IMG}</a>

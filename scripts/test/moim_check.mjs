@@ -3,7 +3,7 @@
 //   node scripts/test/moim_check.mjs --serve 8799 [--open]   화면 시험용 가짜 서버(이용자는 토큰으로 고름)
 import http from 'node:http';
 globalThis.caches ||= { default: { match: async () => null, put: async () => {} } };
-const ENV = { SUPABASE_URL: 'https://fake.supabase.test', SUPABASE_SECRET_KEY: 'k' };
+const ENV = { SUPABASE_URL: 'https://fake.supabase.test', SUPABASE_SECRET_KEY: 'k', MOIM_ON: 'on' };
 const OPEN = { ...ENV, MOIM_FROM: '2026-01-01T00:00:00+09:00' }, LATER = { ...ENV, MOIM_FROM: '2999-01-01T00:00:00+09:00' };
 const U = {}, T = {}, DB = new Map(); let slow = 0;
 function user(key, name, app = {}) { const id = [...key.padEnd(8, '0')].map(c => (c.charCodeAt(0) % 16).toString(16)).join('') + '-0000-4000-8000-' + String(Object.keys(U).length).padStart(12, '0'); U[id] = { id, created_at: '2026-12-01T00:00:00Z', app_metadata: { provider: 'kakao', ...app }, user_metadata: { name } }; T[key] = 'tok-' + key.padEnd(24, 'x'); U[id].tok = T[key]; U[key] = undefined; delete U[key]; return id; }
