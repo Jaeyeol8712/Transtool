@@ -1,6 +1,6 @@
 {
- "done": 1176,
- "todo": 2415,
+ "done": 1177,
+ "todo": 2414,
  "regions": {
   "jeonju": [
    {
@@ -8449,11 +8449,6 @@
    {
     "id": "nk_tram",
     "name": "나가사키 노면전차",
-    "guide": true
-   },
-   {
-    "id": "nk_champon",
-    "name": "나가사키 짬뽕·사라우동",
     "guide": true
    },
    {

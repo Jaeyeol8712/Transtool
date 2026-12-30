@@ -1461,7 +1461,7 @@ A NGS 32.9169 129.9136 45 | 나가사키공항|长崎机场|Nagasaki (NGS)|長�
 S nk_s1 32.7520 129.8700 | 나가사키역|长崎站|Nagasaki Stn|長崎駅 | 공항 리무진·노면전차 출발 | Airport bus and tram hub
 S nk_s2 32.7414 129.8757 | 신치·데지마|新地·出岛|Shinchi & Dejima|新地・出島 | 중화가·글로버 가든 걸어서 | Walk to Chinatown and Glover Garden
 Z nk_z1 | 미나미야마테 | Minamiyamate
-P nk_glover palace 32.7339 129.8686 1.5 o=D | 글로버 가든|哥拉巴园|Glover Garden|グラバー園 | 항구가 보이는 언덕 위 서양식 주택 정원 | Hillside garden of Western-style houses over the harbour
+P nk_glover palace 32.7339 129.8686 1.5 o=8-18 | 글로버 가든|哥拉巴园|Glover Garden|グラバー園 | 항구가 보이는 언덕 위 서양식 주택 정원 | Hillside garden of Western-style houses over the harbour
 P nk_oura palace 32.7343 129.8701 0.75 am o=D | 오우라 천주당|大浦天主堂|Oura Cathedral|大浦天主堂 | 국보로 지정된 성당 · 글로버 가든 아래 | National Treasure church below Glover Garden
 P nk_oranda palace 32.7383 129.8732 0.5 | 오란다자카|荷兰坂|Dutch Slope|オランダ坂 | 서양식 집이 있는 돌길 | Stone slope with Western houses
 P nk_huis fun 33.0862 129.7883 5 | 하우스텐보스|豪斯登堡|Huis Ten Bosch|ハウステンボス | 네덜란드 테마파크 | Dutch theme park
@@ -1691,7 +1691,7 @@ P kz_station_gate palace 36.5778 136.6491 0.25 | 쓰즈미몬 (가나자와역)|
 Z kz_z2 | 겐로쿠엔·고린보 | Kenrokuen & Korinbo
 P kz_kenrokuen nature 36.5621 136.6627 1.5 am o=D | 겐로쿠엔|兼六园|Kenrokuen Garden|兼六園 | 일본 3대 정원, 고토지 석등과 겨울 유키즈리 | One of Japan's three great gardens, with snow-rope pines
 P kz_castle palace 36.5650 136.6597 1 am o=D | 가나자와성 공원|金泽城公园|Kanazawa Castle Park|金沢城公園 | 겐로쿠엔과 다리로 이어진 무료 성터 공원 | Free castle park linked to Kenrokuen by a bridge
-P kz_21museum fun 36.5609 136.6582 1.5 o=D x=1 | 가나자와 21세기 미술관|金泽21世纪美术馆|21st Century Museum of Contemporary Art|金沢21世紀美術館 | 둥근 유리 건물의 현대 미술관, 무료 구역 있음 | Round glass contemporary art museum with a free zone
+P kz_21museum fun 36.5609 136.6582 1.5 o=10-18 x=1 | 가나자와 21세기 미술관|金泽21世纪美术馆|21st Century Museum of Contemporary Art|金沢21世紀美術館 | 둥근 유리 건물의 현대 미술관, 무료 구역 있음 | Round glass contemporary art museum with a free zone
 P kz_nagamachi palace 36.5626 136.6489 1 am o=D | 나가마치 무사 저택 거리|长町武家宅邸遗迹|Nagamachi Samurai District|長町武家屋敷跡 | 흙담과 수로가 남은 옛 무사 마을 | Old samurai quarter of earthen walls and canals
 P kz_myoryuji palace 36.5554 136.6490 1 | 묘류지 (닌자데라)|妙立寺|Myoryuji (Ninja Temple)|妙立寺 | 숨은 장치가 있는 절 · 예약 | Temple of hidden traps; booking needed
 P kz_nishi palace 36.5580 136.6460 0.5 | 니시 차야가이|西茶屋街|Nishi Chaya District|にし茶屋街 | 조용한 찻집 거리 | Quiet teahouse street
