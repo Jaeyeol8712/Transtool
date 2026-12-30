@@ -1,0 +1,36 @@
+name: 모임 서버 배포 (Supabase)
+# 원본은 Jaeyeol8712/moim 저장소의 server/. 한국에서 가까운 길로 가도록 Supabase 안에서 돌린다
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/moim-edge-deploy.yml"]   # 다시 배포: 날짜를 바꿔 올린다. 2026-12-30-1
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Jaeyeol8712/moim
+          ref: main
+          persist-credentials: false
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: 배포
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          MOIM_SALT: ${{ secrets.MOIM_SALT }}
+        run: |
+          [ "${#MOIM_SALT}" -ge 20 ] || { echo "MOIM_SALT 없음"; exit 1; }
+          D=supabase/functions/moim-api; mkdir -p $D; cp server/edge/index.ts $D/; cp server/src/index.js $D/app.js
+          jq -nr '"export const SALT = \(env.MOIM_SALT|tojson);"' > $D/salt.ts
+          supabase functions deploy moim-api --project-ref wkhwhrozpijzpbrizuib --no-verify-jwt --use-api
+      - name: 확인
+        run: |
+          B=https://wkhwhrozpijzpbrizuib.supabase.co/functions/v1/moim-api; sleep 5
+          for p in health meets past; do curl -s -w " [%{http_code}]\n" "$B/$p" | tee -a r.txt; done; [ "$(grep -c '\[200\]' r.txt)" = 3 ]
