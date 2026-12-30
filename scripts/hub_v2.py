@@ -267,7 +267,7 @@ def shop():
     # 2026-12-23 대표: 자매 블로그 '픽 감별사' 안내 (일반 링크, 제휴 링크 아님)
     body += ('<section class="at-box" style="margin-top:1.5rem"><div class="at-box-head"><h2 style="margin:0;font-size:1rem">더 많은 제품 추천은 자매 블로그에서</h2></div>'
              '<div style="padding:.9rem 1.1rem"><p style="margin:0 0 .5rem">전자제품·생활용품·건강 제품을 공식 사양 기준으로 정리한 자매 블로그 <b>픽 감별사</b>에서 더 많은 추천 글을 볼 수 있습니다.</p>'
-             '<a href="https://jaeyeol8712.github.io/blog/" style="font-weight:700">픽 감별사 바로가기 ›</a></div></section>')
+             '<a href="https://pickgam.com/" style="font-weight:700">픽 감별사 바로가기 ›</a></div></section>')
     return body
 
 
