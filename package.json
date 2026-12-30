@@ -1,0 +1,1 @@
+{"name":"moim","private":true,"type":"module","scripts":{"test":"node test/server.mjs"},"devDependencies":{"@electric-sql/pglite":"*"}}

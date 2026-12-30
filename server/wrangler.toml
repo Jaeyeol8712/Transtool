@@ -1,0 +1,9 @@
+# 모임 서버. 어라운드툴 서버와 이름이 달라 서로 덮어쓰지 않는다.
+name = "moim-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+[triggers]
+crons = ["40 18 * * *"]   # 매일 새벽 3시 40분(한국): 보관 기간이 끝난 기록 지우기
+[vars]
+SPORT = "off"             # 운동 모임: 보험을 정한 뒤 "on"

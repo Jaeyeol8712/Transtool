@@ -1,0 +1,11 @@
+// 시험용: 진짜 서버 코드 + 메모리 데이터베이스 + 가짜 로그인. 실제 자료는 건드리지 않는다
+import http from 'http'; import fs from 'fs'; import path from 'path'; import { PGlite } from '@electric-sql/pglite'; import w from '../server/src/index.js';
+const D = new URL('../dist/', import.meta.url).pathname, db = new PGlite(); await db.exec(fs.readFileSync(new URL('../server/sql/moim.sql', import.meta.url), 'utf8'));
+const R = (x, s = 200) => new Response(JSON.stringify(x), { status: s }), usr = n => ({ id: 'u' + n, created_at: new Date().toISOString(), app_metadata: n === 'boss' ? { story_admin: true, nick: 'x' } : {}, identities: [{ provider: 'kakao', id: n }] });
+globalThis.fetch = async (u, o = {}) => { const p = String(u).replace('http://sb', ''); if (p === '/auth/v1/user') return R(usr(o.headers.Authorization.slice(27))); if (p.startsWith('/rest/v1/rpc/')) { const r = await db.query(`select ${p.slice(13)}($1::jsonb) r`, [JSON.stringify(JSON.parse(o.body).p)]); return R(r.rows[0].r); } return R([]); };
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.webmanifest': 'application/json' };
+http.createServer(async (q, s) => { const u = new URL(q.url, 'http://localhost:8788');
+  if (u.pathname === '/__sql') { let b = ''; for await (const c of q) b += c; const r = await db.query(b); s.end(JSON.stringify(r.rows)); return; }
+  if (u.pathname.startsWith('/api/')) { let b = ''; for await (const c of q) b += c; const r = await w.fetch(new Request('http://localhost:8788' + u.pathname.slice(4) + u.search, { method: q.method, headers: Object.fromEntries(Object.entries(q.headers).filter(([k]) => ['authorization', 'origin', 'content-type'].includes(k))), body: q.method === 'POST' ? b : undefined, redirect: 'manual' }), { SUPABASE_URL: 'http://sb', SUPABASE_SECRET_KEY: 'k', SPORT: 'on' }); s.writeHead(r.status, Object.fromEntries(r.headers)); s.end(Buffer.from(await r.arrayBuffer())); return; }
+  const f = path.join(D, u.pathname === '/' ? 'index.html' : u.pathname); if (!f.startsWith(D) || !fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'text/plain' }); s.end(fs.readFileSync(f));
+}).listen(8788, () => console.log('http://localhost:8788'));
