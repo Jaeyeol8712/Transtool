@@ -1,0 +1,45 @@
+name: 픽 감별사 보고 숫자
+
+# 매일 08:27(한국 시간) pickgam.com GA4·서치 콘솔 숫자를 모아 pickgam-report 브랜치에 쌓습니다.
+on:
+  schedule:
+    - cron: "27 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 구글 인증
+        id: gauth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/analytics.readonly,https://www.googleapis.com/auth/webmasters.readonly
+      - name: 서비스 계정 이메일 알리기
+        run: echo "이 계정을 픽 감별사 GA4·서치 콘솔에 뷰어로 추가 → ${{ vars.GCP_SERVICE_ACCOUNT }}" | tee -a $GITHUB_STEP_SUMMARY
+      - name: 숫자 모으기
+        run: node scripts/pickgam-report.mjs
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
+      - name: pickgam-report 브랜치에 쌓기
+        run: |
+          cp -r _pg /tmp/_pg
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin pickgam-report; then git checkout -q -B pickgam-report FETCH_HEAD; else git checkout -q --orphan pickgam-report; git rm -rq --cached . 2>/dev/null || true; fi
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name days -exec rm -rf {} +
+          mkdir -p days && cp /tmp/_pg/20*.json days/ && cp /tmp/_pg/latest.json .
+          git add -A -f days latest.json
+          git commit -qm "픽 감별사 보고 $(date +%F) [skip ci]" || exit 0
+          git push -q origin pickgam-report
