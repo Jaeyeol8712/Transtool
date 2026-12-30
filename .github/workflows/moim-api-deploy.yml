@@ -1,0 +1,43 @@
+name: 모임 서버 배포 (moim-api)
+# 원본은 Jaeyeol8712/moim 저장소의 server/. 비밀값이 이 저장소에 있어 여기서 배포한다. 어라운드툴 서버(aroundtool-api)는 건드리지 않는다
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/moim-api-deploy.yml"]   # 다시 배포: 아래 날짜를 바꿔 올린다. 2026-12-30-1
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 비밀값이 있는지
+        env:
+          S: ${{ secrets.MOIM_SALT }}
+        run: '[ "${#S}" -ge 20 ] || { echo "MOIM_SALT 가 없거나 너무 짧음"; exit 1; }'
+      - uses: actions/checkout@v4
+        with:
+          repository: Jaeyeol8712/moim
+          ref: main
+          persist-credentials: false
+      - name: 배포
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CF_API_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          workingDirectory: server
+          secrets: |
+            SUPABASE_URL
+            SUPABASE_SECRET_KEY
+            MOIM_SALT
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          MOIM_SALT: ${{ secrets.MOIM_SALT }}
+      - name: 서버가 뜨는지
+        run: |
+          for i in 1 2 3 4 5 6; do sleep 8; curl -sf https://moim-api.aroundtool.workers.dev/health && exit 0; done; exit 1
+      - name: 모임 표가 있는지
+        run: 'curl -s -w " [%{http_code}]" https://moim-api.aroundtool.workers.dev/meets | tee r.txt; grep -q "\[200\]" r.txt'
