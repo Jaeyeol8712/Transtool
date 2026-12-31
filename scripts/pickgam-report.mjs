@@ -62,11 +62,20 @@ const out = {
   // 최근 7일 유입 채널: 채널, 방문, 클릭 이벤트 없음
   channels7: await safe("유입 채널", () => ga(s7, Y, ["sessionDefaultChannelGroup"], ["sessions", "totalUsers"], null, 20)),
   sources7: await safe("유입 매체", () => ga(s7, Y, ["sessionSourceMedium"], ["sessions"], null, 20)),
+  // AI 답변에서 넘어온 방문(최근 28일): 날짜, 출처, 방문, 사용자
+  ai28: await safe("AI 유입", () => ga(s28, Y, ["date", "sessionSource"], ["sessions", "totalUsers"],
+    { filter: { fieldName: "sessionSource", stringFilter: { matchType: "PARTIAL_REGEXP", value: "chatgpt|openai|perplexity|gemini|bard|copilot|claude|you\\.com|wrtn|cue" } } }, 200)),
+  // 글 속 '직접 확인' 도구 사용(최근 7일): 주소, 결과(ok/ng), 횟수
+  tool7: await safe("도구 사용", () => ga(s7, Y, ["pagePath", "customEvent:tool_result"], ["eventCount"],
+    { filter: { fieldName: "eventName", stringFilter: { value: "tool_use" } } }, 50).catch(() => ga(s7, Y, ["pagePath"], ["eventCount"],
+    { filter: { fieldName: "eventName", stringFilter: { value: "tool_use" } } }, 50))),
   // 구글 검색(2~3일 늦음): 검색어, 클릭, 노출, 순위 / 글별
   gscQueries: await safe("구글 검색어", () => gsc(add(T, -10), add(T, -3), ["query"])),
   gscPages: await safe("구글 글별", () => gsc(add(T, -10), add(T, -3), ["page"])),
   gscDaily: await safe("구글 날짜별", () => gsc(s28, add(T, -3), ["date"])),
 };
+// 브랜드 검색(픽 감별사·pickgam) — AI 답변에서 이름을 보고 직접 찾아온 신호
+out.brandQueries = (out.gscQueries || []).filter((r) => /픽\s*감별사|pickgam/i.test(r[0]));
 out.errors = ERR;
 mkdirSync("_pg", { recursive: true });
 writeFileSync("_pg/latest.json", JSON.stringify(out));
