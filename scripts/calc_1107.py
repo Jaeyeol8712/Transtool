@@ -180,7 +180,10 @@ add("ev_charging_cost_calculator", date=D, name="전기차 충전비",
     title="전기차 충전비 계산기 — 공공 충전 요금 5단계 (2026.8~)",
     desc="충전 요금, 전비(km/kWh), 한 달 주행 거리를 넣으면 전기차 한 달 충전비와 1km당 비용, 한 번 충전 비용을 계산합니다. 2026년 8월 1일부터 바뀐 공공 충전 요금 5단계(295.0~393.1원/kWh)를 넣었습니다.",
     h1="전기차 충전비 계산기", lede="전기차 한 달 충전비를 미리 계산합니다.",
-    answer="충전비는 <b>주행 거리 ÷ 전비 × kWh당 요금</b>입니다. 한 달 1,200km, 전비 5km/kWh면 240kWh, 공공 급속(50~100kW) <b>325.6원</b>이면 약 <b>7만 8천 원</b>입니다. 2026년 8월 1일부터 공공 요금은 충전기 출력에 따라 5단계로 바뀌었습니다.",
+    answer="충전비는 <b>주행 거리 ÷ 전비 × kWh당 요금</b>입니다. 한 달 1,200km, 전비 5km/kWh면 240kWh, 공공 급속(50~100kW) <b>325.6원</b>이면 약 <b>7만 8천 원</b>입니다. 2026년 8월 1일부터 공공 요금은 충전기 출력에 따라 5단계로 바뀌었습니다.</p>"
+           "<ul class='b-facts'><li><span>공공 완속 (30kW 미만)</span><b>kWh당 295.0원</b></li><li><span>공공 급속 (100~200kW)</span><b>kWh당 348.4원</b></li>"
+           "<li><span>EV3 롱레인지를 0%에서 100%까지</span><b>완속 약 2만 4천 원</b></li><li><span>아이오닉 5로 한 달 1,000km</span><b>완속 약 5만 7천 원</b></li></ul>"
+           "<p>차종별 금액은 제조사가 밝힌 배터리 용량과 전비로 계산했습니다.",
     steps=["충전 방식을 고르면 공공 요금이 들어갑니다. 집·민간 충전기는 직접 넣습니다.", "차량 계기판의 전비(km/kWh)를 넣습니다.", "한 달 주행 거리를 넣습니다."],
     formula="필요 전력량(kWh) = 주행 거리 ÷ 전비<br>충전비 = 필요 전력량 × kWh당 요금<br>1km당 비용 = 요금 ÷ 전비",
     body="""<h2>공공 충전 요금 (2026년 8월 1일부터)</h2>
@@ -192,9 +195,32 @@ add("ev_charging_cost_calculator", date=D, name="전기차 충전비",
 <tr><th>200kW 이상</th><td>393.1원</td></tr>
 </tbody></table></div>
 <p>기후에너지환경부가 운영하는 공공 충전기와, 협약한 민간 충전기를 환경부 회원카드로 결제할 때 적용됩니다. 예전 요금은 완속 324.4원, 100kW 이상 347.2원이었습니다.</p>
+<h2>차종별 한 번 가득 충전 비용 (0→100%)</h2>
+<div class="at-table"><table><thead><tr><th>차종</th><th>배터리</th><th>완속 295.0원</th><th>급속 348.4원</th></tr></thead><tbody>
+<tr><th>기아 EV3 스탠다드</th><td>58.3kWh</td><td>17,198원</td><td>20,312원</td></tr>
+<tr><th>기아 EV3 롱레인지</th><td>81.4kWh</td><td>24,013원</td><td>28,360원</td></tr>
+<tr><th>현대 아이오닉 5 롱레인지</th><td>84.0kWh</td><td>24,780원</td><td>29,266원</td></tr>
+<tr><th>기아 EV6 롱레인지</th><td>84.0kWh</td><td>24,780원</td><td>29,266원</td></tr>
+<tr><th>기아 EV9 롱레인지</th><td>99.8kWh</td><td>29,441원</td><td>34,770원</td></tr>
+</tbody></table></div>
+<p>배터리 용량 × 요금으로 계산한 값입니다. 충전할 때 새는 전기가 있어 실제로는 조금 더 나올 수 있습니다. 급속은 보통 80%까지만 채우니, 그때는 채운 만큼(예: 10→80%면 70%)만 곱하세요.</p>
+<h2>한 달 1,000km 달리면</h2>
+<div class="at-table"><table><thead><tr><th>차종</th><th>전비 (km/kWh)</th><th>완속 295.0원</th><th>급속 348.4원</th></tr></thead><tbody>
+<tr><th>기아 EV3 스탠다드</th><td>5.2</td><td>56,731원</td><td>67,000원</td></tr>
+<tr><th>기아 EV3 롱레인지</th><td>5.4</td><td>54,630원</td><td>64,519원</td></tr>
+<tr><th>현대 아이오닉 5 롱레인지</th><td>5.2</td><td>56,731원</td><td>67,000원</td></tr>
+<tr><th>기아 EV6 롱레인지</th><td>5.3</td><td>55,660원</td><td>65,736원</td></tr>
+<tr><th>기아 EV9 롱레인지</th><td>4.2</td><td>70,238원</td><td>82,952원</td></tr>
+</tbody></table></div>
+<p>전비는 2륜구동에 기본(작은) 휠을 단 차의 정부 신고 복합 전비입니다. 휠이 크거나 4륜구동이면 전비가 낮아져 돈이 더 듭니다. 기름차와 비교하려면 <a href="/ev_vs_gasoline_cost_calculator.html">전기차 vs 휘발유차 연료비 계산기</a>를 쓰세요.</p>
 <h2>알아둘 것</h2>
-<p>민간 충전 사업자와 아파트 충전기는 요금이 따로 있고, 시간대별로 다를 수 있습니다. 겨울에는 히터와 배터리 온도 때문에 전비가 떨어져 충전비가 늘어납니다. 전비는 계기판이나 앱의 최근 평균을 넣으면 더 정확합니다.</p>""",
-    faq=[("공공 급속 충전 요금은 얼마인가요?", "2026년 8월 1일부터 50~100kW 325.6원, 100~200kW 348.4원, 200kW 이상 393.1원(kWh당)입니다."),
+<p>민간 충전 사업자와 아파트 충전기는 요금이 따로 있고, 시간대별로 다를 수 있습니다. 겨울에는 히터와 배터리 온도 때문에 전비가 떨어져 충전비가 늘어납니다. 전비는 계기판이나 앱의 최근 평균을 넣으면 더 정확합니다.</p>
+<h2>근거 자료 (2026년 12월 31일 확인)</h2>
+<ul><li><a href="https://www.electimes.com/news/articleView.html?idxno=369780" rel="nofollow noopener" target="_blank">전기신문 — 전기차 공공 충전요금 5단계 확정 (2026.7.1 기후에너지환경부 발표)</a></li>
+<li>기아 공식 제원 — <a href="https://www.kia.com/kr/vehicles/ev3/specification" rel="nofollow noopener" target="_blank">EV3</a> · <a href="https://www.kia.com/kr/vehicles/ev6/specification" rel="nofollow noopener" target="_blank">EV6</a> · <a href="https://www.kia.com/kr/vehicles/ev9/specification" rel="nofollow noopener" target="_blank">EV9</a></li>
+<li><a href="https://www.hyundai.com/kr/ko/e/vehicles/ioniq5/intro" rel="nofollow noopener" target="_blank">현대자동차 — 아이오닉 5 배터리 용량</a> · <a href="https://auto.danawa.com/auto/?Model=4624&amp;Work=model" rel="nofollow noopener" target="_blank">다나와 자동차 — 2027년형 복합 전비</a></li></ul>""",
+    faq=[("전기차를 가득 충전하면 얼마인가요?", "공공 완속(295.0원)으로 0%에서 100%까지 채우면 EV3 롱레인지(81.4kWh)는 약 24,000원, 아이오닉 5 롱레인지(84.0kWh)는 약 24,800원, EV9 롱레인지(99.8kWh)는 약 29,400원입니다."),
+         ("공공 급속 충전 요금은 얼마인가요?", "2026년 8월 1일부터 50~100kW 325.6원, 100~200kW 348.4원, 200kW 이상 393.1원(kWh당)입니다."),
          ("완속 충전 요금은요?", "공공 30kW 미만 충전기는 kWh당 295.0원입니다."),
          ("한 달 1,000km 타면 충전비는?", "전비 5km/kWh, 325.6원 기준 약 6만 5천 원입니다."),
          ("겨울에 충전비가 더 드는 이유는?", "히터 사용과 낮은 배터리 온도로 전비가 떨어지기 때문입니다."),

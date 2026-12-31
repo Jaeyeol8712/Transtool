@@ -802,6 +802,9 @@ for _f in ("travel-daegu.html", "travel-pohang.html", "travel-gunsan.html", "tra
 # 2026-12-31 간판 글 보강(대표 순서 12/31): 푸꾸옥·마쓰야마·미야코지마 여행, 환율·가스요금·체감온도 계산기 (블로그형)
 for _f in ("travel-phuquoc.html", "travel-matsuyama.html", "travel-miyakojima-attractions.html", "exchange_rate_calculator.html", "gas_bill_calculator.html", "wind_chill_calculator.html"):
     PAGES[_f]["updated"] = "2026-12-31"
+# 2027-01-01 보강(대표 12/31 18:12): 이사 비용·전기차 충전비·제주 렌트카 계산기에 금액 표 추가 (ChatGPT 답과 견줘 빠진 것)
+for _f in ("moving_cost_calculator.html", "ev_charging_cost_calculator.html", "jeju_rentcar_cost_calculator.html"):
+    PAGES[_f]["updated"] = "2027-01-01"
 # 2026-12-24 토정비결: 애니메이션 화면·계산 바로잡음(태세수 19)·풀이와 표 보강 (대표 지시)
 PAGES["tojeong_bigyeol_2027.html"].update(updated="2026-12-24", og="/assets/og/tojeong-2027.jpg", og_alt="붉은 양과 다섯 봉우리 그림의 2027 토정비결")
 PAGES["sinnyeon_unse.html"].update(updated="2026-12-24", og="/assets/og/sinnyeon-2027.jpg", og_alt="열두 띠가 해를 둘러싼 2027 신년운세 그림")
