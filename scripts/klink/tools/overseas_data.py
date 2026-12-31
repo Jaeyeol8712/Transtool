@@ -555,7 +555,7 @@ P sz_hamamatsu_castle palace 34.7116 137.7257 0.75 | 하마마쓰성|滨松城|H
 P sz_atami fun 35.0965 139.0718 3 | 아타미 온천|热海温泉|Atami Onsen|熱海温泉 | 바닷가 온천 마을 | Seaside hot spring town
 Z sz_z2 | 니혼다이라 | Nihondaira
 P sz_nihondaira nature 34.9735 138.4639 1.5 am | 니혼다이라||Nihondaira|日本平 | 후지산과 바다가 보이는 언덕 · 로프웨이 | Hilltop with Mt. Fuji and sea views, with a ropeway
-P sz_kunozan palace 34.9648 138.4676 1.5 am | 구노잔 도쇼구||Kunozan Toshogu Shrine|久能山東照宮 | 도쿠가와 이에야스를 모신 신사 · 니혼다이라에서 로프웨이 | Shrine to Tokugawa Ieyasu, by ropeway from Nihondaira
+P sz_kunozan palace 34.9648 138.4676 1.5 am o=9-17 | 구노잔 도쇼구||Kunozan Toshogu Shrine|久能山東照宮 | 도쿠가와 이에야스를 모신 신사 · 니혼다이라에서 로프웨이 | Shrine to Tokugawa Ieyasu, by ropeway from Nihondaira
 Z sz_z3 | 시미즈 | Shimizu
 P sz_miho nature 34.9953 138.5247 1.25 am | 미호노마쓰바라||Miho no Matsubara|三保の松原 | 소나무 해변 너머로 보는 후지산 | Mt. Fuji seen across a pine-lined beach
 P sz_shimizu shop 35.0090 138.4950 1.5 | 시미즈 항||Shimizu Port|清水港 | 항구 주변 상점·식당가 | Shops and restaurants around the port

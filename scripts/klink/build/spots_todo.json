@@ -1,6 +1,6 @@
 {
- "done": 1177,
- "todo": 2414,
+ "done": 1180,
+ "todo": 2411,
  "regions": {
   "jeonju": [
    {
@@ -577,16 +577,6 @@
    {
     "id": "suwon_banghwa",
     "name": "방화수류정",
-    "guide": true
-   },
-   {
-    "id": "suwon_janganmun",
-    "name": "장안문",
-    "guide": true
-   },
-   {
-    "id": "suwon_gwanggyo",
-    "name": "광교호수공원",
     "guide": true
    },
    {
@@ -5993,11 +5983,6 @@
     "id": "sz_atami",
     "name": "아타미 온천",
     "guide": false
-   },
-   {
-    "id": "sz_kunozan",
-    "name": "구노잔 도쇼구",
-    "guide": true
    },
    {
     "id": "sz_satta",
