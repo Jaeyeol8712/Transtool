@@ -19,7 +19,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/tools.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/etc.html</loc>
@@ -338,7 +338,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/exchange_rate_calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/t-won-1.jpg</image:loc></image:image>
   </url>
   <url>
@@ -409,7 +409,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/gas_bill_calculator.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/t-gas-3.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1212s-gasmeter-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1212s-thermostat-1.jpg</image:loc></image:image>
@@ -3097,11 +3097,15 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-matsuyama.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/p24-my-dogo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/kp-my-castle.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-miyakojima-attractions.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1204-miyako.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/kp-mk-maehama.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-miyazaki.html</loc>
@@ -3258,7 +3262,9 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-phuquoc.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-phuquoc-cablecar.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-phuquoc-sao.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/travel-pocheon-art-valley.html</loc>
@@ -3649,7 +3655,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/wind_chill_calculator.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1213s-blizzard.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-coldwave-1.jpg</image:loc></image:image>
   </url>
