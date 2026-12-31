@@ -25,7 +25,8 @@ async function ga(start, end, dims, mets, filter, limit = 200) {
   return ((await r.json()).rows || []).map((x) => [...(x.dimensionValues || []).map((v) => v.value), ...(x.metricValues || []).map((v) => +v.value)]);
 }
 const safe = async (name, f) => { try { return await f(); } catch (e) { ERR.push(`${name}: ${e.message}`); return null; } };
-const CLICK = { filter: { fieldName: "eventName", stringFilter: { value: "affiliate_click" } } };
+const CLICK = { filter: { fieldName: "eventName", inListFilter: { values: ["affiliate_click", "coupang_click"] } } };   // 네이버 + 쿠팡
+const COUPANG = { filter: { fieldName: "eventName", stringFilter: { value: "coupang_click" } } };
 
 async function gsc(start, end, dims) {
   const sites = await (await fetch("https://www.googleapis.com/webmasters/v3/sites", { headers: { Authorization: `Bearer ${TOKEN}` } })).json();
@@ -44,6 +45,8 @@ const out = {
   daily: await safe("날짜별", () => ga(s28, Y, ["date"], ["totalUsers", "sessions", "screenPageViews"], null, 40)),
   // 날짜별 구매 상자 클릭: 날짜, 클릭, 누른 사람
   clicksDaily: await safe("날짜별 클릭", () => ga(s28, Y, ["date"], ["eventCount", "totalUsers"], CLICK, 40)),
+  // 날짜별 쿠팡 클릭(쿠팡 파트너스 링크만): 날짜, 클릭, 누른 사람
+  coupangDaily: await safe("날짜별 쿠팡 클릭", () => ga(s28, Y, ["date"], ["eventCount", "totalUsers"], COUPANG, 40)),
   // 최근 7일 글별: 주소, 제목, 조회, 사용자, 평균 참여 시간(초)
   posts7: await safe("글별 조회", () => ga(s7, Y, ["pagePath", "pageTitle"], ["screenPageViews", "totalUsers", "userEngagementDuration"], null, 100)),
   // 최근 7일 글별 클릭: 주소, 클릭, 누른 사람
@@ -52,7 +55,7 @@ const out = {
   place7: await safe("클릭 위치", () => ga(s7, Y, ["customEvent:link_place", "customEvent:cta_index"], ["eventCount"], CLICK, 20)),
   // 최근 14일 주요 클릭 한 건씩: 날짜, 시, 주소, 제목, 위치, 상자번호, 매체, 기기, 브라우저, 도시, 클릭 수
   keyClicks: await safe("주요 클릭", async () => {
-    const base = ["date", "hour", "pagePath", "pageTitle"], tail = ["sessionSourceMedium", "deviceCategory", "browser", "city"];
+    const base = ["date", "hour", "pagePath", "pageTitle"], tail = ["sessionSourceMedium", "deviceCategory", "browser", "city", "eventName"];
     try { return await ga(add(T, -14), Y, [...base, "customEvent:link_place", "customEvent:cta_index", ...tail], ["eventCount"], CLICK, 300); }
     catch (e) { const r = await ga(add(T, -14), Y, [...base, ...tail], ["eventCount"], CLICK, 300); return r.map((x) => [...x.slice(0, 4), "", "", ...x.slice(4)]); }
   }),
