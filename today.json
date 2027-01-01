@@ -1,44 +1,39 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "reports": [
   {
    "type": "daily",
-   "file": "reports/daily-2026-12-31.html",
-   "title": "일간 보고서 · 2026-12-31(목)",
+   "file": "reports/daily-2027-01-01.html",
+   "title": "일간 보고서 · 2027-01-01(금)",
    "kpi": {
+    "views": 16,
+    "viewers": 11,
+    "clicks": 4,
+    "clickers": 4
+   },
+   "prev": {
     "views": 9,
     "viewers": 7,
     "clicks": 3,
     "clickers": 2
    },
-   "prev": {
-    "views": 4,
-    "viewers": 3,
-    "clicks": 2,
-    "clickers": 1
-   },
    "ai": {
-    "sessions": 18,
-    "users": 17,
+    "sessions": 15,
+    "users": 14,
     "sources": [
      {
       "name": "chatgpt.com",
-      "sessions": 13,
-      "users": 13
+      "sessions": 11,
+      "users": 11
      },
      {
       "name": "perplexity",
-      "sessions": 5,
-      "users": 4
+      "sessions": 4,
+      "users": 3
      }
     ]
    },
    "site": {
-    "20261225": {
-     "views": 335,
-     "users": 91,
-     "sessions": 98
-    },
     "20261226": {
      "views": 147,
      "users": 117,
@@ -68,18 +63,14 @@
      "views": 153,
      "users": 119,
      "sessions": 121
+    },
+    "20270101": {
+     "views": 197,
+     "users": 128,
+     "sessions": 138
     }
    },
    "days7": [
-    {
-     "key": "20261225",
-     "label": "12.25(금)",
-     "views": 8,
-     "viewers": 6,
-     "clicks": 2,
-     "clickers": 2,
-     "site": 335
-    },
     {
      "key": "20261226",
      "label": "12.26(토)",
@@ -133,6 +124,15 @@
      "clicks": 3,
      "clickers": 2,
      "site": 153
+    },
+    {
+     "key": "20270101",
+     "label": "1.1(금)",
+     "views": 16,
+     "viewers": 11,
+     "clicks": 4,
+     "clickers": 4,
+     "site": 197
     }
    ],
    "weeks8": [
@@ -210,18 +210,18 @@
      "key": "202653",
      "label": "12.28~(진행 중)",
      "done": false,
-     "views": 33,
-     "viewers": 28,
-     "clicks": 6,
-     "clickers": 4,
-     "site": 850
+     "views": 49,
+     "viewers": 38,
+     "clicks": 10,
+     "clickers": 7,
+     "site": 1047
     }
    ],
    "clickSrc7": [
     {
      "channel": "Organic Search",
      "keyword": "(검색어 미전달)",
-     "clicks": 9
+     "clicks": 11
     },
     {
      "channel": "Organic Search",
@@ -237,35 +237,35 @@
    "topPosts": [
     {
      "post": "갤럭시 S26 울트라 512GB 자급제 가격",
-     "views": 9,
-     "clicks": 4
+     "views": 11,
+     "clicks": 5
     },
     {
      "post": "경동나비엔 온수매트 추천 가격 고르는 법",
-     "views": 9,
-     "clicks": 2
+     "views": 11,
+     "clicks": 3
     },
     {
-     "post": "음식물처리기 추천 가격 비교 종류별 정리",
-     "views": 10,
+     "post": "동유럽 3개국 여행 코스 추천 정리",
+     "views": 8,
      "clicks": 1
     }
    ],
    "sources": [
     {
      "name": "m.search.naver.com / referral",
-     "sessions": 33,
-     "users": 33
+     "sessions": 35,
+     "users": 34
     },
     {
      "name": "naver / organic",
-     "sessions": 11,
-     "users": 11
+     "sessions": 12,
+     "users": 12
     },
     {
      "name": "(direct) / (none)",
-     "sessions": 6,
-     "users": 6
+     "sessions": 8,
+     "users": 8
     },
     {
      "name": "daum / organic",
@@ -278,36 +278,30 @@
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "food-waste-disposer",
-     "sessions": 8
+     "sessions": 7
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "navien-water-mat",
-     "sessions": 6
+     "sessions": 7
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "galaxy-s26-ultra",
-     "sessions": 5
+     "sessions": 6
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
      "post": "east-europe-3countries",
-     "sessions": 4
-    },
-    {
-     "engine": "네이버",
-     "query": "(검색어 미전달)",
-     "post": "prael-thermashot-ultimate",
      "sessions": 3
     },
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "student-office-laptop",
+     "post": "prael-thermashot-ultimate",
      "sessions": 3
     },
     {
@@ -319,7 +313,13 @@
     {
      "engine": "네이버",
      "query": "(검색어 미전달)",
-     "post": "galaxy-tab-s12-ultra",
+     "post": "queens-collagen-rg3",
+     "sessions": 2
+    },
+    {
+     "engine": "네이버",
+     "query": "(검색어 미전달)",
+     "post": "student-office-laptop",
      "sessions": 2
     }
    ],
