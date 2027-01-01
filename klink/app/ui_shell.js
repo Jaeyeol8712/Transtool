@@ -625,7 +625,7 @@ function openTrip(focus) {
   const fix = () => { const L = codes(); if (!L.includes(t.arr)) t.arr = L[0]; if (!L.includes(t.dep)) t.dep = L[0]; };
   fix();
   const draw = m => {
-    const ds = []; for (let d = t.start, k = 0; d <= t.end && k < 14; d = addDays(d, 1), k++) ds.push(d); const n = ds.length;
+    const ds = []; for (let d = t.start, k = 0; d <= t.end && k < 14; d = addDays(d, 1), k++) ds.push(d); const n = ds.length, pn = S.plan && S.plan.days ? S.plan.days.length : 0;   /* 12-31 K136: 담은 일정이 3박 4일 이상이면 그 일수 단추를 더한다 */
     const hrs = Array.from({ length: 19 }, (_, k) => 6 + k);
     const H = homeNow();
     const opt = (c, v) => `<option value="${c}" ${c === v ? 'selected' : ''}>${esc(an(c))}</option>`;
@@ -640,7 +640,7 @@ function openTrip(focus) {
     m.innerHTML = `<button class="t2-x" data-close aria-label="닫기">×</button><h3 class="t2-h">${T.tripTitle}</h3>
       <div class="t2-f"><div class="t2-l">날짜<small>${n > 0 ? F.nights(n) : ''}</small></div>
         <div class="t2-dates"><label class="dbox t2-d"><b>${dl(t.start)}</b><input type="date" id="t-s" value="${t.start}"></label><span class="t2-ar">→</span><label class="dbox t2-d"><b>${dl(t.end)}</b><input type="date" id="t-e" value="${t.end}" min="${t.start}"></label></div>
-        <div class="t2-chips t3-nt" role="group" aria-label="${esc(F.nights(2))}">${[1, 2, 3].map(k => `<button type="button" data-nt="${k}" class="${n === k ? 'on' : ''}" aria-pressed="${n === k}">${esc(F.nights(k))}</button>`).join('')}</div>
+        <div class="t2-chips t3-nt" role="group" aria-label="${esc(F.nights(2))}">${(pn > 3 && pn <= 14 ? [1, 2, 3, pn] : [1, 2, 3]).map(k => `<button type="button" data-nt="${k}" class="${n === k ? 'on' : ''}" aria-pressed="${n === k}">${esc(F.nights(k))}</button>`).join('')}</div>
         ${S.plan && noDate(S.trip) ? `<button type="button" class="t2-gd" data-gd>${ICONS.cal}${esc(t3().gd)}<i aria-hidden="true">›</i></button>` : ''}${n >= 14 ? `<p class="note">${T.max14}</p>` : ''}</div>
       <div class="t2-f"><div class="t2-row t2-ppl"><span class="t2-l">인원</span><button class="t2-pm" data-pm="-1" aria-label="한 명 줄이기">−</button><b class="t2-pn">${t.people || 1}명</b><button class="t2-pm" data-pm="1" aria-label="한 명 늘리기">+</button></div>${ageRow(t)}</div>
       <details class="t2-more"${more ? ' open' : ''}><summary><b>출발지·예산·하루 일정</b><small>${esc(an(t.arr))} ${hm(t.arrT)}${H && t.car ? ' · ' + ownT(0) : ''} · ${t.money ? manShort(+t.money).replace(/만$/, '만원') : '예산 없음'} · ${T.paces[t.pace][0]}</small></summary>
