@@ -2023,11 +2023,11 @@ body .hub-tiles a,body .hub-shop b{text-wrap:balance}
 .at-side .at-box-head a.more,body.hub2 .at-box-head a.more{color:#1D4ED8!important;font-weight:700!important}
 .at-box.is-shop .at-list li{border:0!important;padding:0!important;margin:0 0 6px!important}
 .at-box.is-shop .at-list a{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px!important;border-radius:14px;background:#F3F5FA;text-decoration:none!important;color:#0D1B3E!important}
-.at-box.is-shop .at-list .tag{font-size:12px!important;font-weight:800!important;padding:3px 8px!important;border-radius:8px!important;background:#EAF0FF!important;color:#1D4ED8!important;border:0!important}
-.at-box.is-shop .at-list .tag.is-trip{background:#FFF0E8!important;color:#E04B00!important}
+.at-box.is-shop .at-list .tag{font-size:14px!important;font-weight:800!important;padding:3px 8px!important;border-radius:8px!important;background:#EAF0FF!important;color:#1D4ED8!important;border:0!important}
+.at-box.is-shop .at-list .tag.is-trip{background:#FFF0E8!important;color:#B33B00!important}
 .at-box.is-shop .at-list .t{color:#0D1B3E!important;font-size:14px!important;font-weight:700!important;line-height:1.4!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;text-wrap:balance}
 .at-box.is-shop .at-list .n{display:inline-block!important;width:auto!important;height:auto!important;margin:0 5px 0 0;padding:0 5px!important;border-radius:6px!important;background:#FF5500!important;color:#fff!important;font-size:10px!important;font-weight:900!important;letter-spacing:0!important;line-height:16px;vertical-align:2px}
-.at-box.is-shop .at-list .d{font-size:12px!important;color:#8A93A8!important;white-space:nowrap}
+.at-box.is-shop .at-list .d{font-size:14px!important;color:#5F6982!important;white-space:nowrap}
 @media (max-width:43.99rem){body.hub2 .at-side{padding-left:16px!important;padding-right:16px!important}}
 
 /* 2026-12-19 대표: K링크 배너 우측 상단 책갈피(★ AI) + '떠몽이(A.I)와 함께' 표시 (A안) */
@@ -2521,3 +2521,7 @@ html body.b .at-tool.cu .at-table :is(table,thead,tbody,tr){background:none!impo
 html body.b .cu .cu-r.cu-t{position:relative}html body.b .cu .cu-r.cu-t select{-webkit-text-fill-color:transparent}html body.b .cu .cu-r.cu-t select option{-webkit-text-fill-color:#fff}
 html body.b .cu .cu-m{position:absolute;right:30px;bottom:0;left:14px;box-sizing:border-box;min-height:62px;padding:4px 0 10px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right;font-size:16px;font-weight:600;line-height:1.45;color:#fff;word-break:keep-all;text-wrap:balance;pointer-events:none}html body.b .cu .cu-m[hidden]{display:none}
 @media (max-width:430px){html body.b .cu .cu-r.cu-t2 select{height:62px!important}}
+/* 2027-01-01 누르는 자리 44px: 보이는 크기와 자리는 그대로, 손가락이 닿는 곳만 넓힌다 */
+.at-login{position:relative}
+.at-login::after{content:"";position:absolute;inset:-5px 0}
+html body .at-box-head a.more{padding:12px 8px;margin:-12px -8px}
