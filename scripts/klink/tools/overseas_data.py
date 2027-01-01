@@ -494,16 +494,16 @@ P my_botchan fun 33.8500 132.7860 0.25 | 봇짱 시계탑|少爷机关钟|Botcha
 P my_ishiteji palace 33.8480 132.7964 0.75 | 이시테지|石手寺|Ishite-ji Temple|石手寺 | 시코쿠 순례 51번 절 | Temple 51 of the Shikoku pilgrimage
 P my_tart food 33.8504 132.7851 0.5 | 도고 상점가 먹거리|道后美食|Dogo Street Food|道後食べ歩き | 미캉 주스·도미밥 | Mikan juice and sea-bream rice
 P my_asuka fun 33.8523 132.7847 1 o=6-23 | 도고온천 별관 아스카노유|道后温泉别馆飞鸟乃汤|Dogo Onsen Asuka-no-Yu|飛鳥乃湯泉 | 아스카 양식 별관 온천 | Asuka-style annex bath
-P my_bocchan_train fun 33.8450 132.7700 0.5 | 봇짱 열차|少爷列车|Botchan Train|坊っちゃん列車 | 증기기관차 모양 노면전차 | Steam-style tram
+P my_bocchan_train fun 33.8450 132.7700 0.5 o=9.25-15.75 x=1,2,3,4,5 | 봇짱 열차|少爷列车|Botchan Train|坊っちゃん列車 | 증기기관차 모양 노면전차 | Steam-style tram
 Z my_z2 | 시내 | City centre
 P my_castle palace 33.8456 132.7655 1.5 | 마쓰야마성||Matsuyama Castle|松山城 | 로프웨이로 오르는 언덕 위 성 | Hilltop castle reached by ropeway
 P my_okaido shop 33.8400 132.7700 1 | 오카이도||Okaido Arcade|大街道 | 시내 중심 아케이드 상점가 | Covered shopping arcade downtown
 P my_ropeway nature 33.8444 132.7699 0.5 | 마쓰야마성 로프웨이|松山城缆车|Matsuyama Castle Ropeway|松山城ロープウェイ | 성으로 오르는 리프트 | Chairlift up to the castle
 P my_bansuiso palace 33.8425 132.7682 0.5 o=9-18 x=1 | 반스이소|万翠庄|Bansuiso|萬翠荘 | 프랑스풍 옛 별장 | French-style former villa
 P my_taimeshi food 33.8412 132.7699 0.75 | 마쓰야마 도미밥|松山鲷鱼饭|Matsuyama Taimeshi|鯛めし | 도미 날밥·솥밥 | Sea-bream rice
-P my_shiki palace 33.8497 132.7870 0.5 o=9-17 | 시키 기념 박물관|子规纪念博物馆|Shiki Memorial Museum|子規記念博物館 | 하이쿠 시인 박물관 | Haiku poet museum
+P my_shiki palace 33.8497 132.7870 0.5 o=9-17 x=2 | 시키 기념 박물관|子规纪念博物馆|Shiki Memorial Museum|子規記念博物館 | 하이쿠 시인 박물관 | Haiku poet museum
 P my_iyo food 33.8398 132.7508 0.5 | 에히메 귤 주스 가게|爱媛橘子汁|Ehime Mikan Juice|愛媛みかんジュース | 귤 주스 수도꼭지 | Mikan juice taps
-P my_dogo_park nature 33.8483 132.7849 0.5 | 도고 공원|道后公园|Dogo Park|道後公園 | 성터 공원 | Castle-ruin park
+P my_dogo_park nature 33.8483 132.7849 0.5 o=0-24 | 도고 공원|道后公园|Dogo Park|道後公園 | 성터 공원 | Castle-ruin park
 Z my_z3 | 이요시 | Iyo
 P my_shimonada nature 33.6617 132.5896 1 eve | 시모나다역||Shimonada Station|下灘駅 | 바다 바로 앞 작은 역 · 차 약 40분 | Tiny station right by the sea, about 40 min by car
 P my_uchiko palace 33.5496 132.6500 1.5 | 우치코 옛 거리|内子|Uchiko Old Town|内子町 | 목랍 상인 옛 거리 | Old wax-merchant town

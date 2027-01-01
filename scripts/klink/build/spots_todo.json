@@ -1,6 +1,6 @@
 {
- "done": 1180,
- "todo": 2411,
+ "done": 1183,
+ "todo": 2408,
  "regions": {
   "jeonju": [
    {
@@ -1133,11 +1133,6 @@
     "id": "busan_amisan_observatory",
     "name": "아미산전망대",
     "guide": false
-   },
-   {
-    "id": "busan_marinecity",
-    "name": "마린시티",
-    "guide": true
    }
   ],
   "jeju": [
@@ -5841,11 +5836,6 @@
     "guide": true
    },
    {
-    "id": "my_bocchan_train",
-    "name": "봇짱 열차",
-    "guide": true
-   },
-   {
     "id": "my_ropeway",
     "name": "마쓰야마성 로프웨이",
     "guide": true
@@ -5859,11 +5849,6 @@
     "id": "my_iyo",
     "name": "에히메 귤 주스 가게",
     "guide": false
-   },
-   {
-    "id": "my_dogo_park",
-    "name": "도고 공원",
-    "guide": true
    },
    {
     "id": "my_uchiko",
