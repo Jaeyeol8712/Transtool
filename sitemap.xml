@@ -19,7 +19,7 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/tools.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.aroundtool.com/etc.html</loc>
@@ -79,8 +79,9 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/bmi_calculator.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/t-salad-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1209s-scale-digital.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/bmr_calculator.html</loc>
@@ -141,10 +142,12 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/character_counter.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/t-writing-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-1209s-manuscript-grid.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/tablet-stylus.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/s-laptop-6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/mechanical-keyboard.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/christmas_gift_budget_calculator.html</loc>
@@ -242,7 +245,8 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/date_calculator.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/t-calendar-7.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/deposit_interest_calculator.html</loc>
@@ -1084,8 +1088,9 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/japan_travel_calculator.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/fukuoka-city-view.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/c-ic-card.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/osaka-castle.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.aroundtool.com/assets/photos/k-tk-sensoji.jpg</image:loc></image:image>
   </url>
@@ -3625,7 +3630,9 @@
   </url>
   <url>
     <loc>https://www.aroundtool.com/vat_calculator.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/t-calculator-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.aroundtool.com/assets/photos/b-cardpay-1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.aroundtool.com/vietnam_dong_phuquoc_budget_calculator.html</loc>

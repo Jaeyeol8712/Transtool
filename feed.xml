@@ -6,7 +6,47 @@
     <atom:link href="https://www.aroundtool.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>가고 싶은 곳만 고르면 여행 일정이 나와요. 국내·해외 여행 코스와 지역 맛집, 환율·여행 경비 계산기까지 무료로 쓰세요.</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 11:33:32 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 12:02:26 +0900</lastBuildDate>
+    <item>
+      <title>부가세 계산기 — 공급가액·부가세 10%·합계 금액</title>
+      <link>https://www.aroundtool.com/vat_calculator.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/vat_calculator.html</guid>
+      <category>생활툴</category>
+      <description>공급가액 100만 원이면 부가세 10만 원·합계 110만 원이고, 부가세 포함 100만 원이면 공급가액 909,091원·부가세 90,909원입니다. 한쪽 금액만 넣으면 나머지를 나눠 주며, 개인 일반과세자의 2026년 2기 확정신고는 2027년 1월 25일(월)까지입니다.</description>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>일본여행 경비 계산기 — 일본여행 비용, 도시별 항공·숙박·식비</title>
+      <link>https://www.aroundtool.com/japan_travel_calculator.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/japan_travel_calculator.html</guid>
+      <category>생활툴</category>
+      <description>일본 3박 4일 1인 경비는 후쿠오카 약 45만~112만 원, 도쿄 약 59만~144만 원이고 1~2월 비수기엔 항공권이 0.8배로 내려갑니다. 도시·기간·스타일로 항공권·숙박·식비·교통비와 일자별 코스를 계산합니다.</description>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>날짜 계산기 — 두 날짜 사이 일수·D-day·100일 후 날짜</title>
+      <link>https://www.aroundtool.com/date_calculator.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/date_calculator.html</guid>
+      <category>생활툴</category>
+      <description>2027년 1월 1일을 1일로 세면 100일째는 4월 10일, 200일째는 7월 19일이고, 설날 연휴 시작(2월 6일)까지는 36일입니다. 두 날짜 사이 일수·D-day·N일 뒤 날짜를 계산하고 시작일을 넣는 방식과 빼는 방식의 차이도 보여 줍니다.</description>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>글자수 세기 — 글자수 계산기, 공백 포함·제외·바이트</title>
+      <link>https://www.aroundtool.com/character_counter.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/character_counter.html</guid>
+      <category>생활툴</category>
+      <description>자기소개서·블로그 원고를 붙여 넣으면 공백 포함·제외 글자 수, 단어 수, 문장 수, 줄 수, 바이트를 실시간으로 세는 글자수 세기 계산기입니다. 입력 내용은 서버로 전송되지 않습니다.</description>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>BMI 계산기 — 키·몸무게로 체질량지수와 비만 단계 판정</title>
+      <link>https://www.aroundtool.com/bmi_calculator.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/bmi_calculator.html</guid>
+      <category>생활툴</category>
+      <description>키 170cm에 68kg이면 BMI 23.5로 비만 전단계, 72.2kg부터는 BMI 25로 비만입니다. 키와 몸무게로 체질량지수를 계산해 저체중·정상·비만 전단계·1~3단계 비만을 판정하고, 키별 BMI 23·25 체중과 허리둘레 기준을 정리했습니다.</description>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>체감온도 계산기 — 기온과 바람으로 겨울 추위 계산</title>
       <link>https://www.aroundtool.com/wind_chill_calculator.html</link>
@@ -205,46 +245,6 @@
       <guid isPermaLink="true">https://www.aroundtool.com/travel-chuncheon.html</guid>
       <category>여행</category>
       <description>춘천 당일 코스는 남이섬 19,000원·소양강 스카이워크 2,000원·삼악산 케이블카 24,000원 중 두 곳입니다. 1월 9~31일 화천 산천어축제 입장료와 시간, ITX 이동 시간도 담았습니다.</description>
-      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>퍼센트 계산기 — 백분율 계산기, 몇 %인지·N% 값 바로 계산</title>
-      <link>https://www.aroundtool.com/percent_calculator.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/percent_calculator.html</guid>
-      <category>생활툴</category>
-      <description>5,000원 20% 할인은 4,000원, 1억의 1%는 100만 원, 6,600원 영수증의 부가세는 600원입니다. 전체의 N%와 일부가 전체의 몇 %인지 빈칸에 숫자만 넣어 바로 계산하고, 5000*0.8 같은 곱셈 값도 표로 정리했습니다.</description>
-      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>퍼센트포인트(%p) 뜻 — 퍼센트와 차이·계산 예시</title>
-      <link>https://www.aroundtool.com/guide-percent-vs-percentage-point.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/guide-percent-vs-percentage-point.html</guid>
-      <category>가이드</category>
-      <description>퍼센트(%)는 전체에 대한 비율이고, 퍼센트포인트(%p)는 두 퍼센트 값의 차이입니다. 금리 3%가 4%가 되면 1%p 오른 것이고, 비율로는 33.3% 오른 것입니다. 계산식과 금리·지지율·실업률 예시로 정리했습니다.</description>
-      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>퍼센트 계산 공식 모음 — 비율·할인·증가율 한 번에</title>
-      <link>https://www.aroundtool.com/guide-percent-formulas.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/guide-percent-formulas.html</guid>
-      <category>가이드</category>
-      <description>전체의 몇 %가 얼마인지, A가 B의 몇 %인지, 할인가·할인율, 증가율, 퍼센트포인트까지 자주 쓰는 퍼센트 계산 공식 7가지를 예시와 함께 정리했습니다.</description>
-      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>증가율 계산 공식 — 전년 대비 몇 % 올랐나 (증감률 구하는 법)</title>
-      <link>https://www.aroundtool.com/guide-increase-rate-formula.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/guide-increase-rate-formula.html</guid>
-      <category>가이드</category>
-      <description>증감률은 (올해 값 − 작년 값) ÷ 작년 값 × 100으로 구합니다. 최저임금·김장 비용 실제 숫자로 본 예시, 연평균 증가율(CAGR), 퍼센트포인트와의 차이, 엑셀 수식까지 정리했습니다.</description>
-      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>더치페이 정산 — 연말 모임 N분의 1·술값 따로</title>
-      <link>https://www.aroundtool.com/guide-dutch-pay-settlement.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/guide-dutch-pay-settlement.html</guid>
-      <category>가이드</category>
-      <description>연말 모임 비용은 총액 ÷ 인원을 100원 단위로 올려 걷으면 송금이 편합니다. 술 안 마신 사람 빼고 나누기, 1차·2차를 다른 사람이 결제했을 때 누가 누구에게 얼마 보낼지 예시로 정리했습니다.</description>
       <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
     </item>
   </channel>
