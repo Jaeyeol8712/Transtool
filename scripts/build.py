@@ -3828,6 +3828,10 @@ def build_home():
     html_ = html_.replace('<div class="at-content" id="at-main" tabindex="-1">', '<div class="at-home" id="at-main" tabindex="-1">', 1)
     html_ = html_.replace('<div class="at-layout">', '<div class="at-layout is-home">', 1).replace(side_html(), "", 1)
     html_ = re.sub(r'\s*<small class="at-foot-visitors"[^>]*>.*?</small>', "", html_, count=1, flags=re.S)
+    # 2027-01-01 구글 검색 아이콘은 48의 배수 크기를 요구한다. 구글은 홈의 것을 읽으므로 홈에만 연결
+    _ic = '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">'
+    assert html_.count(_ic) == 1
+    html_ = html_.replace(_ic, '<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">\n<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">\n' + _ic)
     write("index.html", html_)
 
 
