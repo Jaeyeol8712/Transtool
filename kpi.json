@@ -90,9 +90,9 @@
    "end": "2027-01-03",
    "done": false,
    "users": 608,
-   "sessions": 642,
+   "sessions": 641,
    "views": 850,
-   "organic": 381
+   "organic": 380
   }
  ],
  "lastWeek": {
@@ -233,12 +233,12 @@
    "position": 42.9
   }
  ],
- "made": "2026-12-31T23:51:35.817Z",
+ "made": "2027-01-01T03:49:17.305Z",
  "range": "2026-12-25 ~ 2026-12-31",
  "prevRange": "2026-12-18 ~ 2026-12-24",
  "cur": {
   "users": 967,
-  "sessions": 1026,
+  "sessions": 1027,
   "views": 1571
  },
  "prev": {
@@ -247,16 +247,16 @@
   "views": 1610
  },
  "organic": {
-  "cur": 606,
+  "cur": 607,
   "prev": 603
  },
  "channels": {
   "cur": {
-   "Organic Search": 606,
+   "Organic Search": 607,
    "Direct": 345,
    "Organic Social": 52,
    "AI Assistant": 12,
-   "Unassigned": 9,
+   "Unassigned": 5,
    "Referral": 4
   },
   "prev": {
@@ -709,8 +709,8 @@
     "bing": 0,
     "ai": 0,
     "direct": 15,
-    "other": 13,
-    "total": 125
+    "other": 9,
+    "total": 121
    }
   ],
   "monthly": [
@@ -761,13 +761,13 @@
    {
     "month": "2026-12",
     "google": 7,
-    "naver": 2107,
+    "naver": 2106,
     "daum": 129,
     "bing": 21,
     "ai": 54,
     "direct": 791,
-    "other": 241,
-    "total": 3350
+    "other": 237,
+    "total": 3345
    }
   ],
   "note": "세션 기준. google·naver·daum·bing = 각 검색엔진(자연 검색), ai = ChatGPT·Perplexity 등, direct = 직접 방문, other = SNS·다른 사이트·광고"
@@ -943,7 +943,7 @@
     "users": 4
    },
    {
-    "page": "",
+    "page": "(not set)",
     "sessions": 3,
     "users": 3
    },
@@ -1118,7 +1118,7 @@
     "sessions": 3
    },
    {
-    "name": "",
+    "name": "(not set)",
     "sessions": 2
    },
    {
@@ -1149,7 +1149,11 @@
    },
    {
     "name": "returning",
-    "sessions": 2
+    "sessions": 1
+   },
+   {
+    "name": "(not set)",
+    "sessions": 1
    }
   ],
   "rows": [
@@ -1194,7 +1198,7 @@
     "device": "desktop",
     "browser": "Chrome",
     "city": "Incheon",
-    "visitor": "returning",
+    "visitor": "(not set)",
     "sessions": 1,
     "users": 1
    },
@@ -1220,7 +1224,7 @@
     "page": "/travel-muju.html",
     "device": "desktop",
     "browser": "Chrome",
-    "city": "",
+    "city": "(not set)",
     "visitor": "new",
     "sessions": 1,
     "users": 1
@@ -1238,7 +1242,7 @@
     "page": "/travel-pyeongchang.html",
     "device": "desktop",
     "browser": "Chrome",
-    "city": "",
+    "city": "(not set)",
     "visitor": "new",
     "sessions": 1,
     "users": 1
@@ -1454,11 +1458,11 @@
   "range": "2026-12-25 ~ 2026-12-31",
   "note": "평균 참여시간(초)=사용자 1명당 화면을 보고 있던 시간. 글 단위는 세션 5 이상만",
   "site": {
-   "users": 966,
-   "sessions": 1026,
+   "users": 965,
+   "sessions": 1027,
    "avgSec": 55,
-   "engRate": 54.4,
-   "bounce": 45.6
+   "engRate": 54.6,
+   "bounce": 45.4
   },
   "pages": [
    {
@@ -1714,8 +1718,8 @@
     "users": 8,
     "sessions": 15,
     "avgSec": 33,
-    "engRate": 93.3,
-    "bounce": 6.7
+    "engRate": 100,
+    "bounce": 0
    },
    {
     "page": "/shop-navien-water-mat.html",
@@ -1784,14 +1788,6 @@
   ],
   "landing": [
    {
-    "page": "",
-    "users": 3,
-    "sessions": 6,
-    "avgSec": 314,
-    "engRate": 0,
-    "bounce": 100
-   },
-   {
     "page": "/guide-sapa-from-hanoi.html",
     "users": 5,
     "sessions": 5,
@@ -1801,11 +1797,11 @@
    },
    {
     "page": "(not set)",
-    "users": 11,
-    "sessions": 13,
-    "avgSec": 7,
-    "engRate": 7.7,
-    "bounce": 92.3
+    "users": 13,
+    "sessions": 16,
+    "avgSec": 6,
+    "engRate": 6.3,
+    "bounce": 93.8
    },
    {
     "page": "/shop-food-waste-disposer.html",
@@ -2102,6 +2098,14 @@
     "avgSec": 160,
     "engRate": 80,
     "bounce": 20
+   },
+   {
+    "page": "/wind_chill_calculator.html",
+    "users": 16,
+    "sessions": 16,
+    "avgSec": 41,
+    "engRate": 81.3,
+    "bounce": 18.8
    }
   ],
   "landingChannel": [
@@ -2144,11 +2148,11 @@
    {
     "page": "(not set)",
     "channel": "Organic Search",
-    "users": 9,
-    "sessions": 11,
-    "avgSec": 9,
-    "engRate": 9.1,
-    "bounce": 90.9
+    "users": 11,
+    "sessions": 14,
+    "avgSec": 7,
+    "engRate": 7.1,
+    "bounce": 92.9
    },
    {
     "page": "/shop-food-waste-disposer.html",
@@ -2594,16 +2598,16 @@
     "users": 484,
     "sessions": 528,
     "avgSec": 76,
-    "engRate": 74.4,
-    "bounce": 25.6
+    "engRate": 74.8,
+    "bounce": 25.2
    },
    {
     "name": "desktop",
-    "users": 478,
+    "users": 477,
     "sessions": 496,
     "avgSec": 33,
-    "engRate": 33.1,
-    "bounce": 66.9
+    "engRate": 33.3,
+    "bounce": 66.7
    },
    {
     "name": "tablet",
@@ -2618,14 +2622,14 @@
    {
     "name": "Organic Search",
     "users": 571,
-    "sessions": 606,
-    "avgSec": 80,
-    "engRate": 79.4,
-    "bounce": 20.6
+    "sessions": 607,
+    "avgSec": 82,
+    "engRate": 79.7,
+    "bounce": 20.3
    },
    {
     "name": "Direct",
-    "users": 324,
+    "users": 323,
     "sessions": 345,
     "avgSec": 15,
     "engRate": 15.1,
@@ -2649,11 +2653,11 @@
    },
    {
     "name": "Unassigned",
-    "users": 8,
-    "sessions": 9,
-    "avgSec": 183,
-    "engRate": 44.4,
-    "bounce": 55.6
+    "users": 4,
+    "sessions": 5,
+    "avgSec": 50,
+    "engRate": 80,
+    "bounce": 20
    },
    {
     "name": "Referral",
@@ -2670,32 +2674,24 @@
     "users": 958,
     "sessions": 958,
     "avgSec": 53,
-    "engRate": 54.4,
-    "bounce": 45.6
+    "engRate": 54.7,
+    "bounce": 45.3
    },
    {
     "name": "returning",
-    "users": 39,
-    "sessions": 60,
-    "avgSec": 63,
-    "engRate": 60,
-    "bounce": 40
-   },
-   {
-    "name": "",
-    "users": 0,
-    "sessions": 4,
-    "avgSec": 0,
-    "engRate": 0,
-    "bounce": 100
+    "users": 40,
+    "sessions": 61,
+    "avgSec": 61,
+    "engRate": 57.4,
+    "bounce": 42.6
    },
    {
     "name": "(not set)",
     "users": 0,
-    "sessions": 4,
+    "sessions": 7,
     "avgSec": 0,
-    "engRate": 25,
-    "bounce": 75
+    "engRate": 28.6,
+    "bounce": 71.4
    }
   ]
  },
@@ -2757,9 +2753,9 @@
     {
      "country": "South Korea",
      "sessions": 106,
-     "users": 103,
-     "avgSec": 68,
-     "engRate": 71.7
+     "users": 102,
+     "avgSec": 69,
+     "engRate": 73.6
     },
     {
      "country": "United States",
@@ -2807,10 +2803,38 @@
    "20270101": [
     {
      "country": "South Korea",
-     "sessions": 9,
-     "users": 7,
-     "avgSec": 28,
-     "engRate": 66.7
+     "sessions": 18,
+     "users": 16,
+     "avgSec": 75,
+     "engRate": 72.2
+    },
+    {
+     "country": "United States",
+     "sessions": 5,
+     "users": 5,
+     "avgSec": 0,
+     "engRate": 20
+    },
+    {
+     "country": "Germany",
+     "sessions": 1,
+     "users": 1,
+     "avgSec": 0,
+     "engRate": 0
+    },
+    {
+     "country": "Ireland",
+     "sessions": 1,
+     "users": 1,
+     "avgSec": 0,
+     "engRate": 100
+    },
+    {
+     "country": "Sweden",
+     "sessions": 1,
+     "users": 1,
+     "avgSec": 7,
+     "engRate": 100
     }
    ]
   },
@@ -2833,7 +2857,7 @@
     "device": "desktop",
     "browser": "Chrome",
     "screen": "2000x2000",
-    "sessions": 5,
+    "sessions": 6,
     "engaged": 0,
     "sec": 0
    },
@@ -2844,6 +2868,17 @@
     "device": "desktop",
     "browser": "Chrome",
     "screen": "375x812",
+    "sessions": 3,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "United States",
+    "city": "Fort Worth",
+    "source": "m.facebook.com / referral",
+    "device": "mobile",
+    "browser": "Chrome",
+    "screen": "412x915",
     "sessions": 3,
     "engaged": 0,
     "sec": 0
@@ -2862,6 +2897,17 @@
    {
     "country": "Ireland",
     "city": "Dublin",
+    "source": "facebook.com / referral",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "2000x2000",
+    "sessions": 2,
+    "engaged": 2,
+    "sec": 7
+   },
+   {
+    "country": "Ireland",
+    "city": "Dublin",
     "source": "m.facebook.com / referral",
     "device": "mobile",
     "browser": "Chrome",
@@ -2871,14 +2917,14 @@
     "sec": 0
    },
    {
-    "country": "United States",
-    "city": "Fort Worth",
+    "country": "Sweden",
+    "city": "Lulea",
     "source": "m.facebook.com / referral",
     "device": "mobile",
     "browser": "Chrome",
     "screen": "412x915",
     "sessions": 2,
-    "engaged": 0,
+    "engaged": 1,
     "sec": 0
    },
    {
@@ -2970,15 +3016,15 @@
     "sec": 0
    },
    {
-    "country": "Ireland",
-    "city": "Dublin",
-    "source": "facebook.com / referral",
+    "country": "Germany",
+    "city": "Frankfurt am Main",
+    "source": "(direct) / (none)",
     "device": "desktop",
     "browser": "Chrome",
-    "screen": "2000x2000",
+    "screen": "375x812",
     "sessions": 1,
-    "engaged": 1,
-    "sec": 7
+    "engaged": 0,
+    "sec": 0
    },
    {
     "country": "Malaysia",
@@ -3019,10 +3065,10 @@
     "source": "m.facebook.com / referral",
     "device": "mobile",
     "browser": "Chrome",
-    "screen": "412x915",
+    "screen": "2000x2000",
     "sessions": 1,
-    "engaged": 0,
-    "sec": 0
+    "engaged": 1,
+    "sec": 7
    },
    {
     "country": "Thailand",
@@ -3048,6 +3094,17 @@
    },
    {
     "country": "United States",
+    "city": "",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
+   },
+   {
+    "country": "United States",
     "city": "Altoona",
     "source": "facebook.com / referral",
     "device": "desktop",
@@ -3056,6 +3113,17 @@
     "sessions": 1,
     "engaged": 1,
     "sec": 7
+   },
+   {
+    "country": "United States",
+    "city": "Chicago",
+    "source": "(direct) / (none)",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "375x812",
+    "sessions": 1,
+    "engaged": 0,
+    "sec": 0
    },
    {
     "country": "United States",
@@ -3078,6 +3146,17 @@
     "sessions": 1,
     "engaged": 0,
     "sec": 0
+   },
+   {
+    "country": "United States",
+    "city": "Fort Worth",
+    "source": "facebook.com / referral",
+    "device": "desktop",
+    "browser": "Chrome",
+    "screen": "2000x2000",
+    "sessions": 1,
+    "engaged": 1,
+    "sec": 1
    },
    {
     "country": "United States",
