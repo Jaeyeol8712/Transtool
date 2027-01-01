@@ -13,7 +13,8 @@
     return;
   }
   if (popq) popq.hidden = true;
-  if (Date.now() >= Date.UTC(2026, 11, 29, 15)) try { var rq = JSON.parse(localStorage.getItem('at_q') || '[]').filter(function (w) { return w !== q; }); rq.unshift(q); localStorage.setItem('at_q', JSON.stringify(rq.slice(0, 8))); } catch (e) {}
+  /* 2027-01-01 U34: 찾은 글이 있던 말만 '최근 찾은 말'에 남긴다(결과가 나온 뒤 아래에서 부른다) */
+  var saveQ = function () { if (Date.now() >= Date.UTC(2026, 11, 29, 15)) try { var rq = JSON.parse(localStorage.getItem('at_q') || '[]').filter(function (w) { return w !== q; }); rq.unshift(q); localStorage.setItem('at_q', JSON.stringify(rq.slice(0, 8))); } catch (e) {} };
 
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var norm = function (s) { return String(s).toLowerCase().replace(/[^0-9a-z가-힣]/g, ''); };
@@ -146,6 +147,7 @@
     if (tabs) tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { cur = b.getAttribute('data-k'); lim = 20; draw(); } });
     box.addEventListener('click', function (e) { if (e.target.closest('[data-more]')) { lim += 30; draw(); } });
     draw();
+    if (hits.length) saveQ();
     if (window.gtag) gtag('event', 'site_search', { search_term: q, results: hits.length, fixed: fixed ? 1 : 0 });
 
     /* 2026-12-28 F42 글 속 그 자리로: 지역 이름 말고 찾는 말이 더 있을 때만 소제목 자료를 받는다 */
