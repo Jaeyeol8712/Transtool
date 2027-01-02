@@ -803,7 +803,7 @@ for _f in ("travel-daegu.html", "travel-pohang.html", "travel-gunsan.html", "tra
 for _f in ("travel-phuquoc.html", "travel-matsuyama.html", "travel-miyakojima-attractions.html", "exchange_rate_calculator.html", "gas_bill_calculator.html", "wind_chill_calculator.html"):
     PAGES[_f]["updated"] = "2026-12-31"
 # 2027-01-01 보강(대표 12/31): 금액 표 추가. 하루 한 쪽씩
-for _f, _d in {"moving_cost_calculator.html": "2027-01-01"}.items():
+for _f, _d in {"moving_cost_calculator.html": "2027-01-01", "ev_charging_cost_calculator.html": "2027-01-02"}.items():
     PAGES[_f]["updated"] = _d
 # 2027-01-01 간판 글 보강(대표 순서 1/1): 글자수·날짜·부가세·BMI·일본 여행 경비 계산기 (블로그형)
 for _f in ("character_counter.html", "date_calculator.html", "vat_calculator.html", "bmi_calculator.html", "japan_travel_calculator.html"):
