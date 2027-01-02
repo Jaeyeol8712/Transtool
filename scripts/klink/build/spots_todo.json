@@ -1,6 +1,6 @@
 {
- "done": 1183,
- "todo": 2408,
+ "done": 1187,
+ "todo": 2404,
  "regions": {
   "jeonju": [
    {
@@ -1093,11 +1093,6 @@
     "id": "busan_haeundaemarket",
     "name": "해운대시장",
     "guide": false
-   },
-   {
-    "id": "busan_millak",
-    "name": "민락 회센터",
-    "guide": true
    },
    {
     "id": "busan_gijang",
@@ -8464,18 +8459,8 @@
   ],
   "hiroshima": [
    {
-    "id": "hs_dome",
-    "name": "원폭 돔",
-    "guide": true
-   },
-   {
     "id": "hs_children",
     "name": "원폭 어린이상",
-    "guide": true
-   },
-   {
-    "id": "hs_okonomi",
-    "name": "히로시마 오코노미야키",
     "guide": true
    },
    {
@@ -8510,11 +8495,6 @@
    }
   ],
   "kobe": [
-   {
-    "id": "kb_beef",
-    "name": "고베규 식당가 (산노미야)",
-    "guide": true
-   },
    {
     "id": "kb_sake",
     "name": "나다 사케 양조장 (기쿠마사무네)",

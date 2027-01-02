@@ -785,7 +785,7 @@ S mc_s1 22.1900 113.5420 | 마카오 반도|澳门半岛|Macau Peninsula|マカ�
 S mc_s2 22.1450 113.5620 | 코타이|路氹|Cotai|コタイ | 리조트 · 무료 셔틀 | Resorts · free shuttles
 Z mc_z1 | 구시가지 | Old town
 P mc_senado palace 22.1936 113.5399 0.75 o=A | 세나도 광장|议事亭前地|Senado Square| | 물결무늬 바닥의 옛 광장 | Old square with wave-pattern paving
-P mc_stpaul palace 22.1975 113.5409 0.75 am o=A | 성 바울 성당 유적|大三巴牌坊|Ruins of St. Paul's| | 계단 위에 남은 성당 정면 | Church façade standing atop a stairway
+P mc_stpaul palace 22.1975 113.5409 0.75 am o=0-24 | 성 바울 성당 유적|大三巴牌坊|Ruins of St. Paul's| | 계단 위에 남은 성당 정면 | Church façade standing atop a stairway
 P mc_rua shop 22.1960 113.5410 0.75 | 육포·에그타르트 골목|手信街|Rua do Cunha & Snack Street|手信街 | 육포·쿠키 기념품 거리 | Jerky and cookie souvenir lanes
 P mc_monte palace 22.1980 113.5420 0.75 | 몬테 요새|大炮台|Monte Fort|モンテの砦 | 성 바울 성당 위 요새 · 박물관 | Fort above St Paul's with a museum
 P mc_redmarket food 22.2054 113.5448 0.75 | 마카오 레드마켓|红街市|Red Market|紅街市 | 현지 재래시장 | Local wet market
@@ -1492,7 +1492,7 @@ S hs_s1 34.3978 132.4753 | 히로시마역|广岛站|Hiroshima Stn|広島駅 | �
 S hs_s2 34.3940 132.4580 | 핫초보리·가미야초|八丁堀·纸屋町|Hatchobori & Kamiyacho|八丁堀・紙屋町 | 평화기념공원·히로시마성 걸어서 | Walk to Peace Park and the castle
 Z hs_z1 | 평화기념공원 | Peace Memorial Park
 P hs_peace palace 34.3925 132.4527 2 am o=A | 평화기념공원|和平纪念公园|Peace Memorial Park|平和記念公園 | 원폭 돔과 평화기념자료관이 있는 공원 | Park with the Atomic Bomb Dome and Peace Memorial Museum
-P hs_dome palace 34.3960 132.4541 0.5 | 원폭 돔|原爆圆顶屋|Atomic Bomb Dome|原爆ドーム | 유네스코 세계유산 | UNESCO World Heritage
+P hs_dome palace 34.3960 132.4541 0.5 o=0-24 | 원폭 돔|原爆圆顶屋|Atomic Bomb Dome|原爆ドーム | 유네스코 세계유산 | UNESCO World Heritage
 P hs_museum2 palace 34.3918 132.4521 1.5 o=7.5-18 | 히로시마 평화기념자료관|广岛和平纪念资料馆|Hiroshima Peace Memorial Museum|広島平和記念資料館 | 원폭 기록 박물관 | Atomic bomb museum
 P hs_children palace 34.3941 132.4528 0.25 | 원폭 어린이상|原爆之子像|Children's Peace Monument|原爆の子の像 | 종이학 기념비 | Paper crane monument
 Z hs_z2 | 히로시마성·핫초보리 | Castle & Hatchobori
