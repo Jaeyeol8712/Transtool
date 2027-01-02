@@ -6,7 +6,47 @@
     <atom:link href="https://www.aroundtool.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>가고 싶은 곳만 고르면 여행 일정이 나와요. 국내·해외 여행 코스와 지역 맛집, 환율·여행 경비 계산기까지 무료로 쓰세요.</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 11:33:19 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 12:07:26 +0900</lastBuildDate>
+    <item>
+      <title>여수 여행 코스 — 1박2일·2박3일 동선 정리</title>
+      <link>https://www.aroundtool.com/travel-yeosu.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/travel-yeosu.html</guid>
+      <category>여행</category>
+      <description>여수 1박 2일 어른 2명 입장료는 113,800원입니다. 해상케이블카 일반 왕복 34,000원, 동백열차 4,000원, 아쿠아플라넷 75,800원이고 향일암·오동도는 무료입니다. 케이블카 겨울 운영은 09:30~21:00입니다 (2027.3.31까지).</description>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>나트랑 여행 코스 — 3박 5일·4박 6일 동선 정리</title>
+      <link>https://www.aroundtool.com/travel-nhatrang.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/travel-nhatrang.html</guid>
+      <category>여행</category>
+      <description>나트랑 1월 평균기온은 24.4℃, 월 강수량은 69.1mm로 12월(228.4mm)의 약 30%입니다. 3박 5일 어른 2명 빈원더스·포나가르 탑 입장료는 2,160,000동(약 11만 원)이고 공항 택시는 약 35만~40만 동입니다.</description>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>경주 여행 코스 — 1박2일·2박3일 동선 정리</title>
+      <link>https://www.aroundtool.com/travel-gyeongju.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/travel-gyeongju.html</guid>
+      <category>여행</category>
+      <description>경주 1박 2일 어른 2명 입장료와 10번 버스비는 17,800원입니다. 동궁과 월지·천마총 각 3,000원, 불국사·석굴암은 무료이고 첨성대는 겨울 21시, 동궁과 월지는 22시까지 엽니다.</description>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>강릉 여행 코스 — 당일·1박2일 동선 정리</title>
+      <link>https://www.aroundtool.com/travel-gangneung.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/travel-gangneung.html</guid>
+      <category>여행</category>
+      <description>강릉 당일치기 어른 2명 입장료는 오죽헌 6,000원뿐이고 경포해변·중앙시장은 무료입니다. 1월 평균 최저기온은 −2.7℃, 평균 풍속은 3.4m/s로 1년 중 가장 세서 체감온도는 약 −7.1℃입니다.</description>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>동유럽 3개국 여행 코스 추천 정리</title>
+      <link>https://www.aroundtool.com/shop-east-europe-3countries.html</link>
+      <guid isPermaLink="true">https://www.aroundtool.com/shop-east-europe-3countries.html</guid>
+      <category>추천 모음</category>
+      <description>동유럽 3개국 8일 코스는 프라하에서 빈까지 약 4시간, 빈에서 부다페스트까지 약 2시간 40분입니다. 1월 평균기온은 프라하 -0.8℃, 부다페스트 0.0℃이고 ETIAS 요금은 20유로로 정해졌지만 아직 시행 전입니다.</description>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>부가세 계산기 — 공급가액·부가세 10%·합계 금액</title>
       <link>https://www.aroundtool.com/vat_calculator.html</link>
@@ -206,46 +246,6 @@
       <category>가이드</category>
       <description>인테리어 견적서는 공정별 항목(철거·설비·목공·전기·타일·도배·바닥·욕실·주방)과 공통 비용, 관리비·이윤, 부가세로 이뤄집니다. 품명·규격·수량·단가 칸 읽는 법, ‘1식’ 표기 확인법, 가정 값 예시와 1,500만 원 이상 공사의 등록 업체 기준을 정리했습니다.</description>
       <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>인테리어 비용 평수별 계산법 — 평당 단가는 어느 면적 기준인지부터</title>
-      <link>https://www.aroundtool.com/guide-interior-cost-by-pyeong.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/guide-interior-cost-by-pyeong.html</guid>
-      <category>가이드</category>
-      <description>인테리어 견적의 ‘평당 단가’는 공급면적 기준인지 전용면적 기준인지에 따라 총액이 크게 달라집니다. 면적 환산, 면적형·개수형 항목 나누기, 견적서 비교법, 1,500만 원 이상 공사의 등록 업체 기준과 하자보수 기간을 정리했습니다.</description>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>평창 여행 코스 — 당일·1박 2일 동선 정리</title>
-      <link>https://www.aroundtool.com/travel-pyeongchang.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/travel-pyeongchang.html</guid>
-      <category>여행</category>
-      <description>평창 당일 코스는 월정사 전나무숲길(무료)과 양떼목장(성인 9,000원), 1박 2일에 발왕산 케이블카 왕복 27,000원을 더하면 2명 입장료는 72,000원입니다. 1월 날씨도 담았습니다.</description>
-      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>무주 여행 코스 — 당일·1박 2일 동선 정리</title>
-      <link>https://www.aroundtool.com/travel-muju.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/travel-muju.html</guid>
-      <category>여행</category>
-      <description>무주 당일 코스는 덕유산 곤돌라 어른 왕복 27,000원, 2명 1박 2일은 곤돌라·곤충박물관·머루와인동굴 입장료 68,000원입니다. 뚜벅이 셔틀 시간과 아이 요금도 담았습니다.</description>
-      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>정선 여행 코스 — 당일·1박 2일 동선 정리</title>
-      <link>https://www.aroundtool.com/travel-jeongseon.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/travel-jeongseon.html</guid>
-      <category>여행</category>
-      <description>정선 당일은 5일장(2·7일) 정선아리랑시장과 아우라지, 1박 2일은 하이원 케이블카(마운틴 어른 20,000원)를 더한 코스입니다. 케이블카 요금·운행 시간과 5일장 날짜표를 담았습니다.</description>
-      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>춘천 여행 코스 — 당일·1박 2일 동선 정리</title>
-      <link>https://www.aroundtool.com/travel-chuncheon.html</link>
-      <guid isPermaLink="true">https://www.aroundtool.com/travel-chuncheon.html</guid>
-      <category>여행</category>
-      <description>춘천 당일 코스는 남이섬 19,000원·소양강 스카이워크 2,000원·삼악산 케이블카 24,000원 중 두 곳입니다. 1월 9~31일 화천 산천어축제 입장료와 시간, ITX 이동 시간도 담았습니다.</description>
-      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
     </item>
   </channel>
 </rss>

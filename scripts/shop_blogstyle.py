@@ -8,13 +8,13 @@
 """
 from visual_blocks import check, hl
 
-_EE_TABLE = "<div class='at-table'><table><thead><tr><th>항목</th><th>확인할 것</th></tr></thead><tbody><tr><td>동유럽 3개국 입국(EES)</td><td>솅겐 국경에서 얼굴 사진·지문 등을 기록, 2026년 4월 10일부터 전면 시행, 사전 신청은 필요 없음</td></tr><tr><td>솅겐 무비자 체류</td><td>단기 방문은 180일 중 90일 이내</td></tr><tr><td>여권 유효기간</td><td>솅겐 지역을 떠나는 날 뒤로 3개월 이상, 발급한 지 10년 이내</td></tr><tr><td>유럽 ETIAS</td><td>아직 시행 전, 시작일은 EU가 몇 달 전에 알림</td></tr><tr><td>체코·헝가리 콘센트</td><td>둘 다 230V, 헝가리는 C·F형</td></tr></tbody></table></div>"
+_EE_TABLE = "<div class='at-table'><table><thead><tr><th>항목</th><th>확인할 것</th></tr></thead><tbody><tr><td>동유럽 3개국 입국(EES)</td><td>솅겐 국경에서 얼굴 사진·지문 등을 기록, 2026년 4월 10일부터 전면 시행, 사전 신청은 필요 없음</td></tr><tr><td>솅겐 무비자 체류</td><td>단기 방문은 180일 중 90일 이내</td></tr><tr><td>여권 유효기간</td><td>솅겐 지역을 떠나는 날 뒤로 3개월 이상, 발급한 지 10년 이내</td></tr><tr><td>유럽 ETIAS</td><td>아직 시행 전, 요금은 이전 7유로에서 20유로로 정해졌고 시작일은 EU가 몇 달 전에 알림</td></tr><tr><td>체코·헝가리 콘센트</td><td>둘 다 230V, 헝가리는 C·F형</td></tr></tbody></table></div>"
 _FW_TABLE = "<div class='at-table'><table><thead><tr><th>음식물처리기</th><th>기준</th></tr></thead><tbody><tr><td>분쇄기 하수 배출</td><td>20% 미만</td></tr><tr><td>분쇄기 회수 비율</td><td>80% 이상</td></tr><tr><td>불법 사용 과태료</td><td>100만원 이하</td></tr><tr><td>불법 판매 징역</td><td>2년 이하</td></tr><tr><td>불법 판매 벌금</td><td>2천만원 이하</td></tr></tbody></table></div>"
 _NV_TABLE = "<div class='at-table'><table><thead><tr><th>항목</th><th>설명서 내용</th></tr></thead><tbody><tr><td>온수매트 소비전력</td><td>350W (최대 출력으로 1시간이면 0.35kWh)</td></tr><tr><td>온수매트 물 보충</td><td>킹 약 1,500ml, 퀸 약 1,350ml, 싱글 약 1,050ml, 물 교체는 월 1회 권장</td></tr><tr><td>온수매트 온도</td><td>난방 설정 28~45도, 오래 잘 때는 쿠션형 35도·슬림형 33도 이하 권장</td></tr><tr><td>온수매트 크기</td><td>킹 1,950×1,650mm, 퀸 1,950×1,450mm, 싱글 1,950×1,000mm</td></tr><tr><td>온수매트 A/S</td><td>가정용 품질보증 3년, 부품 보유 5년</td></tr></tbody></table></div>"
 
 BLOGSTYLE = {
 "east-europe-3countries": {
-  "updated": "2026-12-25",
+  "updated": "2027-01-02",
   "lead": ["프라하의 노을, 빈의 커피, 부다페스트의 강변 야경.",
            "하나만 고르기 아깝다면 셋 다 넣어도 괜찮아요. 동유럽 3개국은 8일이면 한 번에 이어지거든요."],
   "top_hook": "이 상품은 어느 도시까지 데려다줄까요?",
@@ -55,6 +55,10 @@ BLOGSTYLE = {
     "입국은 한결 단순해요. 세 나라 모두 솅겐 지역이라 규칙이 같거든요. EU와 각국 관광청 안내를 옮겼어요(2026년 12월 12일 확인).",
     _EE_TABLE,
     "공식 안내는 <a href='https://home-affairs.ec.europa.eu/news/main-differences-between-ees-and-etias-what-travellers-need-know-2026-04-28_en' rel='noopener' target='_blank'>EU 집행위원회 EES·ETIAS 안내</a>, <a href='https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm' rel='noopener' target='_blank'>EU 입국 서류 안내</a>에서 볼 수 있어요. 유럽 전자 사전 승인 제도는 도입 일정이 바뀌어 왔으니, 출발 전 외교부 해외안전여행에서 한 번 더 확인하세요.",
+    "<h2>동유럽 1월 날씨와 옷차림</h2>",
+    "겨울에 가면 제일 궁금한 게 추위예요. 일본 기상청이 싣는 세계 평년값으로 1월을 보면 프라하는 평균 -0.8℃에 강수 20.0mm, 부다페스트는 평균 0.0℃에 강수 31.0mm예요.",
+    "<div class='at-table'><table><thead><tr><th>도시</th><th>1월 평균기온</th><th>1월 강수</th></tr></thead><tbody><tr><td>프라하</td><td>-0.8℃</td><td>20.0mm</td></tr><tr><td>부다페스트</td><td>0.0℃</td><td>31.0mm</td></tr><tr><td>빈</td><td>확인 필요</td><td>확인 필요</td></tr></tbody></table></div>",
+    "두 도시 기온 차이는 0.8℃로 거의 같지만 부다페스트가 11.0mm(31.0 - 20.0) 더 내려요. 평균이 영하 1도에서 영도 사이라 해가 진 뒤 카를교나 다뉴브 강변을 걸 때는 장갑과 목도리, 방수되는 겉옷을 챙기는 쪽이 편해요. 표의 프라하는 루지네 공항, 부다페스트는 페슈트센틀뢰링츠 관측소 값이고, 빈 값은 이번에 열어 보지 못해 확인 필요로 뒀어요(2027년 1월 2일 확인).",
     check("동유럽 3개국 여행 코스 추천 상품 결제 전 체크리스트", [
       ("이동 수단", "도시 간 이동이 전용 차량인지 기차인지"),
       ("입장권 포함", "프라하성·쇤브룬 같은 입장료가 포함인지"),

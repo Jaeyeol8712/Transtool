@@ -808,6 +808,9 @@ for _f, _d in {"moving_cost_calculator.html": "2027-01-01", "ev_charging_cost_ca
 # 2027-01-01 간판 글 보강(대표 순서 1/1): 글자수·날짜·부가세·BMI·일본 여행 경비 계산기 (블로그형)
 for _f in ("character_counter.html", "date_calculator.html", "vat_calculator.html", "bmi_calculator.html", "japan_travel_calculator.html"):
     PAGES[_f]["updated"] = "2027-01-01"
+# 2027-01-02 간판 글 보강(대표 순서 1/2): 경주·강릉·여수·나트랑 여행 (블로그형). 추천 글 동유럽은 shop_blogstyle.py 의 updated
+for _f in ("travel-gyeongju.html", "travel-gangneung.html", "travel-yeosu.html", "travel-nhatrang.html"):
+    PAGES[_f]["updated"] = "2027-01-02"
 # 2026-12-24 토정비결: 애니메이션 화면·계산 바로잡음(태세수 19)·풀이와 표 보강 (대표 지시)
 PAGES["tojeong_bigyeol_2027.html"].update(updated="2026-12-24", og="/assets/og/tojeong-2027.jpg", og_alt="붉은 양과 다섯 봉우리 그림의 2027 토정비결")
 PAGES["sinnyeon_unse.html"].update(updated="2026-12-24", og="/assets/og/sinnyeon-2027.jpg", og_alt="열두 띠가 해를 둘러싼 2027 신년운세 그림")
