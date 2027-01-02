@@ -3304,8 +3304,13 @@ def buy_button(post, label=None):
             f'<span>광고 링크 · 구매 시 사이트가 수수료를 받으며, 구매자가 내는 가격은 같습니다.</span></p>')
 
 
+from shop_pick import PICK  # noqa: E402
+
+
 def cta_label(post):
     """버튼 문구: 제품은 '제품 가격 알아보기 >>', 여행은 '여행 비용 알아보기 >>'."""
+    if post["slug"] in PICK:
+        return PICK[post["slug"]]["btn"]
     return "여행 비용 알아보기 >>" if post.get("kind") == "travel" else "제품 가격 알아보기 >>"
 
 
@@ -3331,7 +3336,7 @@ def popup_html(post):
     cp = post.get("cta_photo")
     pop_visual = (f'<div class="at-pop-imgbox"><img class="at-pop-img" src="{esc(cp["src"])}" alt="{esc(cp["alt"])}" width="320" height="180" loading="lazy" decoding="async"></div>' if cp
                   else f'<p class="at-pop-emoji" aria-hidden="true">{"✈️" if is_trip else "🎁"}</p>')
-    return f"""<div class="at-pop" data-at-popup="{esc(post['slug'])}" hidden>
+    return f"""<div class="at-pop" data-at-popup="{esc(post['slug'])}"{' data-at-when="half"' if post['slug'] in PICK else ''} hidden>
   <div class="at-pop-back" data-pop-close></div>
   <div class="at-pop-box" role="dialog" aria-modal="true" aria-labelledby="at-pop-h">
     <button type="button" class="at-pop-x" data-pop-close aria-label="닫기">×</button>
@@ -3373,6 +3378,17 @@ def top_photo(post):
     size = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
     return (f'<figure class="vx-cta-photo vx-cta-top"><img src="{esc(cp["src"])}" alt="{esc(cp["alt"])}"{size} fetchpriority="high" decoding="async">'
             f'<figcaption>{esc(cp.get("caption", ""))}</figcaption></figure>')
+
+
+def pick_card(post):
+    """첫 화면 제품 카드: 사진·한 줄 결론·핵심 3개·버튼·맞는 분 (scripts/shop_pick.py 에 있는 글만)."""
+    x, cp = PICK[post["slug"]], post["cta_photo"]
+    wh = img_size(cp["src"])
+    size = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
+    nums = "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in x["nums"])
+    return (f'<section class="at-pick" aria-label="제품 한눈에 보기"><div class="pk-t"><img src="{esc(cp["src"])}" alt="{esc(cp["alt"])}"{size} fetchpriority="high" decoding="async">'
+            f'<p><b>{esc(x["name"])}</b><span>{esc(x["one"])}</span></p></div><dl class="pk-n">{nums}</dl>{link_card(post, "top")}'
+            f'<dl class="pk-f"><dt>맞는 분</dt><dd>{esc(x["yes"])}</dd><dt>안 맞는 분</dt><dd>{esc(x["no"])}</dd></dl><p class="pk-s">{esc(x["note"])}</p></section>\n')
 
 
 def first_answer(post):
@@ -3455,13 +3471,18 @@ def build_connect_blog(p):
         extra_html += f'<h2>근거 자료</h2><ul class="at-sources">{li}</ul>'
     trust = TRUST_NOTE_TRAVEL if post.get("kind") == "travel" else TRUST_NOTE
     extra_html += f'<h2>이 글의 기준</h2><p class="at-note">{trust}</p>'
+    if post["slug"] in PICK:
+        first_screen = pick_card(post) + lead_html(post) + first_answer(post)
+    else:
+        hook = f'<p class="vx-top-hook">{esc(post["top_hook"])}</p>' if post.get("top_hook") else ""
+        first_screen = f'{lead_html(post)}{first_answer(post)}<div class="at-og-wrap">{top_photo(post)}{hook}{link_card(post, "top")}</div>'
     content = f"""<article>
 <header class="at-page-head">
   <h1>{esc(post['title'])}</h1>
   <p class="meta"><span>{esc(KINDS[kind_of(p)])} · 광고</span>{f"<span>{esc(post['brand'])}</span>" if post.get('brand') else ''}<span>작성 <time datetime="{p['date']}">{p['date'].replace('-', '.')}</time></span>{f'<span>수정 <time datetime="{post["updated"]}">{post["updated"].replace("-", ".")}</time></span>' if str(post.get("updated") or "") >= BLOG_FROM else ""}</p>
 </header>
 {disclosure_box(post)}
-{lead_html(post)}{first_answer(post)}<div class="at-og-wrap">{top_photo(post)}{f'<p class="vx-top-hook">{esc(post["top_hook"])}</p>' if post.get("top_hook") else ""}{link_card(post, "top")}</div>
+{first_screen}
 <div class="at-page"><div class="at-prose at-blog">
 {"".join(parts)}
 {closing}

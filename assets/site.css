@@ -2525,3 +2525,19 @@ html body.b .cu .cu-m{position:absolute;right:30px;bottom:0;left:14px;box-sizing
 .at-login{position:relative}
 .at-login::after{content:"";position:absolute;inset:-5px 0}
 html body .at-box-head a.more{padding:12px 8px;margin:-12px -8px}
+/* 2027-01-02 추천 글 첫 화면 제품 카드 (scripts/shop_pick.py) */
+html body.b .at-disclose:has(+.at-pick){margin:0 0 14px;padding-top:0;padding-bottom:0}
+html body.b .at-pick{max-width:40rem;margin:0 auto 28px;padding:16px;border:1px solid #D5DAE5;border-radius:16px;background:#fff;box-sizing:border-box}
+html body.b .at-pick .pk-t{display:flex;gap:14px;align-items:center}
+html body.b .at-pick .pk-t img{flex:none;width:96px;height:96px;object-fit:cover;border-radius:12px;margin:0}
+html body.b .at-pick .pk-t p{margin:0;min-width:0;word-break:keep-all}
+html body.b .at-pick .pk-t b{display:block;margin-bottom:4px;font-size:18px;line-height:1.35;color:#0D1B3E;background:none}
+html body.b .at-pick .pk-t span{display:block;font-size:15px;line-height:1.5;color:#333B4F}
+html body.b .at-pick .pk-n{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0;padding:8px 0;border:solid #E6E9F0;border-width:1px 0;text-align:center}
+html body.b .at-pick .pk-n dt{margin:0;font-size:14px;font-weight:400;line-height:1.5;color:#5A6378}
+html body.b .at-pick .pk-n dd{margin:0;font-size:16px;font-weight:700;line-height:1.5;color:#0D1B3E;white-space:nowrap}
+html body.b .at-pick .at-cta{margin:0;width:100%;max-width:none;box-sizing:border-box}
+html body.b .at-pick .pk-f{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline;margin:14px 0 0;font-size:15px;line-height:1.5}
+html body.b .at-pick .pk-f dt{margin:0;font-size:15px;font-weight:700;color:#1D4ED8}html body.b .at-pick .pk-f dt:nth-of-type(2){color:#5A6378}
+html body.b .at-pick .pk-f dd{margin:0;font-size:15px;color:#1B2437;word-break:keep-all}
+html body.b .at-pick .pk-s{margin:10px 0 0;font-size:14px;line-height:1.5;color:#5A6378;word-break:keep-all}

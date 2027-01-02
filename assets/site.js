@@ -208,12 +208,15 @@
       else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
     });
     /* 탭이 보이는 동안만 3초를 셉니다 (다른 탭에 가 있던 시간은 제외) */
+    /* data-at-when="half" 인 글은 3초가 지나고 글을 절반쯤 내려 읽었을 때 띄웁니다 */
+    var half = pop.getAttribute('data-at-when') === 'half', art = document.querySelector('main article');
+    var ready = function () { if (!half || !art) return true; var r = art.getBoundingClientRect(); return window.innerHeight - r.top >= r.height / 2; };
     var shown = 0, last = Date.now();
     var tick = setInterval(function () {
       var now = Date.now();
       if (document.visibilityState === 'visible') shown += now - last;
       last = now;
-      if (shown >= 3000) { clearInterval(tick); openPop(); }
+      if (shown >= 3000 && ready()) { clearInterval(tick); openPop(); }
     }, 500);
   }
 
